@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ゼル",
-  "en": "",
+  "en": "Zell",
   "max": 61
  },
  {
@@ -12,7 +12,7 @@
   "off": 3,
   "kind": "name",
   "ja": "アーヴァイン",
-  "en": "",
+  "en": "Irvine",
   "max": 61
  },
  {
@@ -20,7 +20,7 @@
   "off": 10,
   "kind": "name",
   "ja": "キスティス",
-  "en": "",
+  "en": "Quistis",
   "max": 61
  },
  {
@@ -28,7 +28,7 @@
   "off": 16,
   "kind": "name",
   "ja": "セルフィ",
-  "en": "",
+  "en": "Selphie",
   "max": 61
  },
  {
@@ -36,7 +36,7 @@
   "off": 21,
   "kind": "name",
   "ja": "サイファー",
-  "en": "",
+  "en": "Seifer",
   "max": 61
  },
  {
@@ -44,7 +44,7 @@
   "off": 27,
   "kind": "name",
   "ja": "イデア",
-  "en": "",
+  "en": "Edea",
   "max": 61
  },
  {
@@ -52,7 +52,7 @@
   "off": 31,
   "kind": "name",
   "ja": "ラグナ",
-  "en": "",
+  "en": "Laguna",
   "max": 61
  },
  {
@@ -60,7 +60,7 @@
   "off": 35,
   "kind": "name",
   "ja": "キロス",
-  "en": "",
+  "en": "Kiros",
   "max": 61
  },
  {
@@ -68,7 +68,7 @@
   "off": 39,
   "kind": "name",
   "ja": "ウォード",
-  "en": "",
+  "en": "Ward",
   "max": 61
  }
 ]

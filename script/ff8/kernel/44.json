@@ -12,7 +12,7 @@
   "off": 5,
   "kind": "desc",
   "ja": "「たたかう」を「ぶんどる」に変えます",
-  "en": "",
+  "en": "Changes \"Attack\" into \"Plunder\"",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 25,
   "kind": "name",
   "ja": "くすりのちしき",
-  "en": "",
+  "en": "Medicine Lore",
   "max": 84
  },
  {
@@ -28,7 +28,7 @@
   "off": 33,
   "kind": "desc",
   "ja": "くすりの効果を２倍にします",
-  "en": "",
+  "en": "Doubles the effect of medicine",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 50,
   "kind": "name",
   "ja": "カウンター",
-  "en": "",
+  "en": "Counter",
   "max": 84
  },
  {
@@ -44,7 +44,7 @@
   "off": 56,
   "kind": "desc",
   "ja": "敵の攻撃を受けたら反撃します",
-  "en": "",
+  "en": "Strikes back when hit by an enemy attack",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 77,
   "kind": "name",
   "ja": "ダメージがえし",
-  "en": "",
+  "en": "Return Dmg",
   "max": 84
  },
  {
@@ -60,7 +60,7 @@
   "off": 85,
   "kind": "desc",
   "ja": "受けたダメージの１／４を相手に返します",
-  "en": "",
+  "en": "Returns 1/4 of damage taken to the attacker",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 109,
   "kind": "name",
   "ja": "かばう",
-  "en": "",
+  "en": "Cover",
   "max": 84
  },
  {
@@ -76,7 +76,7 @@
   "off": 113,
   "kind": "desc",
   "ja": "味方のかわりに攻撃を受けます",
-  "en": "",
+  "en": "Takes attacks in place of allies",
   "max": 288
  },
  {
@@ -84,7 +84,7 @@
   "off": 133,
   "kind": "name",
   "ja": "さきがけ",
-  "en": "",
+  "en": "Vanguard",
   "max": 84
  },
  {
@@ -92,7 +92,7 @@
   "off": 138,
   "kind": "desc",
   "ja": "バトルが始まると、すぐ行動できます",
-  "en": "",
+  "en": "Can act as soon as battle begins",
   "max": 288
  },
  {
@@ -100,7 +100,7 @@
   "off": 159,
   "kind": "name",
   "ja": "歩くとＨＰ回復",
-  "en": "",
+  "en": "Walk Heal",
   "max": 84
  },
  {
@@ -108,7 +108,7 @@
   "off": 170,
   "kind": "desc",
   "ja": "歩くとＨＰが回復します",
-  "en": "",
+  "en": "Walking restores HP",
   "max": 288
  },
  {
@@ -116,7 +116,7 @@
   "off": 185,
   "kind": "name",
   "ja": "ＨＰボーナス",
-  "en": "",
+  "en": "HP Bonus",
   "max": 84
  },
  {
@@ -124,7 +124,7 @@
   "off": 192,
   "kind": "desc",
   "ja": "レベルアップしたときにＨＰに＋３０のボーナスが入ります",
-  "en": "",
+  "en": "Gives a +30 HP bonus on level up",
   "max": 288
  },
  {
@@ -132,7 +132,7 @@
   "off": 221,
   "kind": "name",
   "ja": "力ボーナス",
-  "en": "",
+  "en": "Str Bonus",
   "max": 84
  },
  {
@@ -140,7 +140,7 @@
   "off": 228,
   "kind": "desc",
   "ja": "レベルアップしたときに力に＋１のボーナスが入ります",
-  "en": "",
+  "en": "Gives a +1 Str bonus on level up",
   "max": 288
  },
  {
@@ -148,7 +148,7 @@
   "off": 256,
   "kind": "name",
   "ja": "体力ボーナス",
-  "en": "",
+  "en": "Vit Bonus",
   "max": 84
  },
  {
@@ -156,7 +156,7 @@
   "off": 265,
   "kind": "desc",
   "ja": "レベルアップしたときに体力に＋１のボーナスが入ります",
-  "en": "",
+  "en": "Gives a +1 Vit bonus on level up",
   "max": 288
  },
  {
@@ -164,7 +164,7 @@
   "off": 295,
   "kind": "name",
   "ja": "魔力ボーナス",
-  "en": "",
+  "en": "Mag Bonus",
   "max": 84
  },
  {
@@ -172,7 +172,7 @@
   "off": 304,
   "kind": "desc",
   "ja": "レベルアップしたときに魔力に＋１のボーナスが入ります",
-  "en": "",
+  "en": "Gives a +1 Mag bonus on level up",
   "max": 288
  },
  {
@@ -180,7 +180,7 @@
   "off": 334,
   "kind": "name",
   "ja": "精神ボーナス",
-  "en": "",
+  "en": "Spr Bonus",
   "max": 84
  },
  {
@@ -188,7 +188,7 @@
   "off": 343,
   "kind": "desc",
   "ja": "レベルアップしたときに精神に＋１のボーナスが入ります",
-  "en": "",
+  "en": "Gives a +1 Spr bonus on level up",
   "max": 288
  },
  {
@@ -196,7 +196,7 @@
   "off": 373,
   "kind": "name",
   "ja": "オートプロテス",
-  "en": "",
+  "en": "Auto-Protect",
   "max": 84
  },
  {
@@ -204,7 +204,7 @@
   "off": 381,
   "kind": "desc",
   "ja": "バトルで「プロテス」が自動でかかります",
-  "en": "",
+  "en": "\"Protect\" is cast automatically in battle",
   "max": 288
  },
  {
@@ -212,7 +212,7 @@
   "off": 403,
   "kind": "name",
   "ja": "オートシェル",
-  "en": "",
+  "en": "Auto-Shell",
   "max": 84
  },
  {
@@ -220,7 +220,7 @@
   "off": 410,
   "kind": "desc",
   "ja": "バトルで「シェル」が自動でかかります",
-  "en": "",
+  "en": "\"Shell\" is cast automatically in battle",
   "max": 288
  },
  {
@@ -228,7 +228,7 @@
   "off": 431,
   "kind": "name",
   "ja": "オートリフレク",
-  "en": "",
+  "en": "Auto-Reflect",
   "max": 84
  },
  {
@@ -236,7 +236,7 @@
   "off": 439,
   "kind": "desc",
   "ja": "バトルで「リフレク」が自動でかかります",
-  "en": "",
+  "en": "\"Reflect\" is cast automatically in battle",
   "max": 288
  },
  {
@@ -244,7 +244,7 @@
   "off": 461,
   "kind": "name",
   "ja": "オートヘイスト",
-  "en": "",
+  "en": "Auto-Haste",
   "max": 84
  },
  {
@@ -252,7 +252,7 @@
   "off": 469,
   "kind": "desc",
   "ja": "バトルで「ヘイスト」が自動でかかります",
-  "en": "",
+  "en": "\"Haste\" is cast automatically in battle",
   "max": 288
  },
  {
@@ -260,7 +260,7 @@
   "off": 491,
   "kind": "name",
   "ja": "オートポーション",
-  "en": "",
+  "en": "Auto-Potion",
   "max": 84
  },
  {
@@ -268,7 +268,7 @@
   "off": 500,
   "kind": "desc",
   "ja": "ダメージを受けると自動的に回復アイテムを使います",
-  "en": "",
+  "en": "Uses a recovery item automatically when hurt",
   "max": 288
  },
  {
@@ -276,7 +276,7 @@
   "off": 532,
   "kind": "name",
   "ja": "ダブル消費１",
-  "en": "",
+  "en": "Double Cost 1",
   "max": 84
  },
  {
@@ -284,7 +284,7 @@
   "off": 541,
   "kind": "desc",
   "ja": "ダブルでも魔法を１個しか使いません",
-  "en": "",
+  "en": "Double uses up only 1 magic",
   "max": 288
  },
  {
@@ -292,7 +292,7 @@
   "off": 563,
   "kind": "name",
   "ja": "トリプル消費１",
-  "en": "",
+  "en": "Triple Cost 1",
   "max": 84
  },
  {
@@ -300,7 +300,7 @@
   "off": 573,
   "kind": "desc",
   "ja": "トリプルでも魔法を１個しか使いません",
-  "en": "",
+  "en": "Triple uses up only 1 magic",
   "max": 288
  },
  {
@@ -308,7 +308,7 @@
   "off": 596,
   "kind": "name",
   "ja": "リボン",
-  "en": "",
+  "en": "Ribbon",
   "max": 84
  },
  {
@@ -316,7 +316,7 @@
   "off": 600,
   "kind": "desc",
   "ja": "全てのステータス異常を防ぎます",
-  "en": "",
+  "en": "Prevents all status ailments",
   "max": 288
  }
 ]

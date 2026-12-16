@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "けいかい",
-  "en": "",
+  "en": "Alert",
   "max": 90
  },
  {
@@ -12,7 +12,7 @@
   "off": 5,
   "kind": "desc",
   "ja": "バックアタックを防ぎます",
-  "en": "",
+  "en": "Prevents back attacks",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 19,
   "kind": "name",
   "ja": "隠しポイント発見",
-  "en": "",
+  "en": "Find Hidden",
   "max": 90
  },
  {
@@ -28,7 +28,7 @@
   "off": 31,
   "kind": "desc",
   "ja": "隠れたセーブポイント・ドローポイントを発見できます",
-  "en": "",
+  "en": "Finds hidden save points and draw points",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 60,
   "kind": "name",
   "ja": "エンカウント半減",
-  "en": "",
+  "en": "Encounter Half",
   "max": 90
  },
  {
@@ -44,7 +44,7 @@
   "off": 71,
   "kind": "desc",
   "ja": "エンカウント率を半分にします",
-  "en": "",
+  "en": "Halves the encounter rate",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 89,
   "kind": "name",
   "ja": "エンカウントなし",
-  "en": "",
+  "en": "No Encounters",
   "max": 90
  },
  {
@@ -60,7 +60,7 @@
   "off": 98,
   "kind": "desc",
   "ja": "エンカウントしません",
-  "en": "",
+  "en": "No encounters occur",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 109,
   "kind": "name",
   "ja": "レアアイテム",
-  "en": "",
+  "en": "Rare Item",
   "max": 90
  },
  {
@@ -76,7 +76,7 @@
   "off": 116,
   "kind": "desc",
   "ja": "レアアイテムの入手率が上がります",
-  "en": "",
+  "en": "Raises the odds of getting rare items",
   "max": 288
  }
 ]

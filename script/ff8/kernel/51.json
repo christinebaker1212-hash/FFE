@@ -12,7 +12,7 @@
   "off": 8,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -28,7 +28,7 @@
   "off": 28,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -44,7 +44,7 @@
   "off": 47,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -60,7 +60,7 @@
   "off": 66,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -76,7 +76,7 @@
   "off": 87,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -92,7 +92,7 @@
   "off": 108,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -108,7 +108,7 @@
   "off": 129,
   "kind": "desc",
   "ja": "敵全体にダメージ",
-  "en": "",
+  "en": "Damage to all enemies",
   "max": 288
  },
  {
@@ -124,7 +124,7 @@
   "off": 149,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -140,7 +140,7 @@
   "off": 172,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -156,7 +156,7 @@
   "off": 197,
   "kind": "desc",
   "ja": "敵全体にダメージ",
-  "en": "",
+  "en": "Damage to all enemies",
   "max": 288
  }
 ]

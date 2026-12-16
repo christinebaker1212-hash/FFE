@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "リボルバー",
-  "en": "",
+  "en": "Revolver",
   "max": 106
  },
  {
@@ -12,7 +12,7 @@
   "off": 6,
   "kind": "name",
   "ja": "キアストレート",
-  "en": "",
+  "en": "Kiastraight",
   "max": 106
  },
  {
@@ -20,7 +20,7 @@
   "off": 14,
   "kind": "name",
   "ja": "カッテングトリガー",
-  "en": "",
+  "en": "Cutting Trigger",
   "max": 106
  },
  {
@@ -28,7 +28,7 @@
   "off": 24,
   "kind": "name",
   "ja": "フレイムタン",
-  "en": "",
+  "en": "Flame Tongue",
   "max": 106
  },
  {
@@ -36,7 +36,7 @@
   "off": 31,
   "kind": "name",
   "ja": "ランスオブスリット",
-  "en": "",
+  "en": "Lance of Slit",
   "max": 106
  },
  {
@@ -44,7 +44,7 @@
   "off": 41,
   "kind": "name",
   "ja": "クライム＆ペナルティ",
-  "en": "",
+  "en": "Crime & Penalty",
   "max": 106
  },
  {
@@ -52,7 +52,7 @@
   "off": 52,
   "kind": "name",
   "ja": "ライオンハート",
-  "en": "",
+  "en": "Lionheart",
   "max": 106
  },
  {
@@ -60,7 +60,7 @@
   "off": 60,
   "kind": "name",
   "ja": "メタルナックル",
-  "en": "",
+  "en": "Metal Knuckle",
   "max": 106
  },
  {
@@ -68,7 +68,7 @@
   "off": 68,
   "kind": "name",
   "ja": "マーベリック",
-  "en": "",
+  "en": "Maverick",
   "max": 106
  },
  {
@@ -76,7 +76,7 @@
   "off": 75,
   "kind": "name",
   "ja": "ガントレット",
-  "en": "",
+  "en": "Gauntlet",
   "max": 106
  },
  {
@@ -84,7 +84,7 @@
   "off": 82,
   "kind": "name",
   "ja": "エアガイツ",
-  "en": "",
+  "en": "Ehrgeiz",
   "max": 106
  },
  {
@@ -92,7 +92,7 @@
   "off": 88,
   "kind": "name",
   "ja": "バリアント",
-  "en": "",
+  "en": "Valiant",
   "max": 106
  },
  {
@@ -100,7 +100,7 @@
   "off": 94,
   "kind": "name",
   "ja": "ユリシーズ",
-  "en": "",
+  "en": "Ulysses",
   "max": 106
  },
  {
@@ -108,7 +108,7 @@
   "off": 100,
   "kind": "name",
   "ja": "ビスマルク",
-  "en": "",
+  "en": "Bismarck",
   "max": 106
  },
  {
@@ -116,7 +116,7 @@
   "off": 106,
   "kind": "name",
   "ja": "エクゼター",
-  "en": "",
+  "en": "Exeter",
   "max": 106
  },
  {
@@ -124,7 +124,7 @@
   "off": 112,
   "kind": "name",
   "ja": "チェーンウィップ",
-  "en": "",
+  "en": "Chain Whip",
   "max": 106
  },
  {
@@ -132,7 +132,7 @@
   "off": 121,
   "kind": "name",
   "ja": "スレイプニルテイル",
-  "en": "",
+  "en": "Sleipnir Tail",
   "max": 106
  },
  {
@@ -140,7 +140,7 @@
   "off": 131,
   "kind": "name",
   "ja": "レッドスコルピオン",
-  "en": "",
+  "en": "Red Scorpion",
   "max": 106
  },
  {
@@ -148,7 +148,7 @@
   "off": 141,
   "kind": "name",
   "ja": "セイブ・ザ・クイーン",
-  "en": "",
+  "en": "Save the Queen",
   "max": 106
  },
  {
@@ -156,7 +156,7 @@
   "off": 152,
   "kind": "name",
   "ja": "円月輪",
-  "en": "",
+  "en": "Full Moon Ring",
   "max": 106
  },
  {
@@ -164,7 +164,7 @@
   "off": 159,
   "kind": "name",
   "ja": "ヴァルキリー",
-  "en": "",
+  "en": "Valkyrie",
   "max": 106
  },
  {
@@ -172,7 +172,7 @@
   "off": 166,
   "kind": "name",
   "ja": "ライジングサン",
-  "en": "",
+  "en": "Rising Sun",
   "max": 106
  },
  {
@@ -180,7 +180,7 @@
   "off": 174,
   "kind": "name",
   "ja": "カーディナル",
-  "en": "",
+  "en": "Cardinal",
   "max": 106
  },
  {
@@ -188,7 +188,7 @@
   "off": 181,
   "kind": "name",
   "ja": "シューティングスター",
-  "en": "",
+  "en": "Shooting Star",
   "max": 106
  },
  {
@@ -196,7 +196,7 @@
   "off": 192,
   "kind": "name",
   "ja": "フレイル",
-  "en": "",
+  "en": "Flail",
   "max": 106
  },
  {
@@ -204,7 +204,7 @@
   "off": 197,
   "kind": "name",
   "ja": "モーニングスター",
-  "en": "",
+  "en": "Morning Star",
   "max": 106
  },
  {
@@ -212,7 +212,7 @@
   "off": 206,
   "kind": "name",
   "ja": "クレセントウィッシュ",
-  "en": "",
+  "en": "Crescent Wish",
   "max": 106
  },
  {
@@ -220,7 +220,7 @@
   "off": 217,
   "kind": "name",
   "ja": "ゆめかまぼろしか",
-  "en": "",
+  "en": "Dream or Mirage",
   "max": 106
  },
  {
@@ -228,7 +228,7 @@
   "off": 226,
   "kind": "name",
   "ja": "ハイペリオン",
-  "en": "",
+  "en": "Hyperion",
   "max": 106
  },
  {
@@ -236,7 +236,7 @@
   "off": 233,
   "kind": "name",
   "ja": "なし",
-  "en": "",
+  "en": "None",
   "max": 106
  },
  {
@@ -244,7 +244,7 @@
   "off": 236,
   "kind": "name",
   "ja": "マシンガン",
-  "en": "",
+  "en": "Machine Gun",
   "max": 106
  },
  {
@@ -252,7 +252,7 @@
   "off": 242,
   "kind": "name",
   "ja": "カタール",
-  "en": "",
+  "en": "Katar",
   "max": 106
  },
  {
@@ -260,7 +260,7 @@
   "off": 247,
   "kind": "name",
   "ja": "ハープーン",
-  "en": "",
+  "en": "Harpoon",
   "max": 106
  }
 ]

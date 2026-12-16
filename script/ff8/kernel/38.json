@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ポーション",
-  "en": "",
+  "en": "Potion",
   "max": 96
  },
  {
@@ -12,7 +12,7 @@
   "off": 6,
   "kind": "desc",
   "ja": "ＨＰを２００回復します",
-  "en": "",
+  "en": "Restores 200 HP",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 20,
   "kind": "name",
   "ja": "ポーション改",
-  "en": "",
+  "en": "Potion+",
   "max": 96
  },
  {
@@ -28,7 +28,7 @@
   "off": 28,
   "kind": "desc",
   "ja": "ＨＰを４００回復します",
-  "en": "",
+  "en": "Restores 400 HP",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 42,
   "kind": "name",
   "ja": "ハイポーション",
-  "en": "",
+  "en": "Hi-Potion",
   "max": 96
  },
  {
@@ -44,7 +44,7 @@
   "off": 50,
   "kind": "desc",
   "ja": "ＨＰを１０００回復します",
-  "en": "",
+  "en": "Restores 1000 HP",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 65,
   "kind": "name",
   "ja": "ハイポーション改",
-  "en": "",
+  "en": "Hi-Potion+",
   "max": 96
  },
  {
@@ -60,7 +60,7 @@
   "off": 75,
   "kind": "desc",
   "ja": "ＨＰを２０００回復します",
-  "en": "",
+  "en": "Restores 2000 HP",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 90,
   "kind": "name",
   "ja": "エクスポーション",
-  "en": "",
+  "en": "X-Potion",
   "max": 96
  },
  {
@@ -76,7 +76,7 @@
   "off": 99,
   "kind": "desc",
   "ja": "ＨＰを全快にします",
-  "en": "",
+  "en": "Fully restores HP",
   "max": 288
  },
  {
@@ -84,7 +84,7 @@
   "off": 111,
   "kind": "name",
   "ja": "メガポーション",
-  "en": "",
+  "en": "Mega-Potion",
   "max": 96
  },
  {
@@ -92,7 +92,7 @@
   "off": 119,
   "kind": "desc",
   "ja": "味方全体のＨＰを１０００回復します",
-  "en": "",
+  "en": "Restores 1000 HP to all allies",
   "max": 288
  },
  {
@@ -100,7 +100,7 @@
   "off": 143,
   "kind": "name",
   "ja": "フェニックスの尾",
-  "en": "",
+  "en": "Phoenix Tail",
   "max": 96
  },
  {
@@ -108,7 +108,7 @@
   "off": 153,
   "kind": "desc",
   "ja": "戦闘不能を回復させます",
-  "en": "",
+  "en": "Cures KO",
   "max": 288
  },
  {
@@ -116,7 +116,7 @@
   "off": 171,
   "kind": "name",
   "ja": "メガフェニックス",
-  "en": "",
+  "en": "Mega Phoenix",
   "max": 96
  },
  {
@@ -124,7 +124,7 @@
   "off": 180,
   "kind": "desc",
   "ja": "味方全体の戦闘不能を回復させます",
-  "en": "",
+  "en": "Cures KO for all allies",
   "max": 288
  },
  {
@@ -132,7 +132,7 @@
   "off": 207,
   "kind": "name",
   "ja": "エリクサー",
-  "en": "",
+  "en": "Elixir",
   "max": 96
  },
  {
@@ -140,7 +140,7 @@
   "off": 213,
   "kind": "desc",
   "ja": "ＨＰを全快にして、ステータス異常を治します",
-  "en": "",
+  "en": "Fully restores HP and cures status ailments",
   "max": 288
  },
  {
@@ -148,7 +148,7 @@
   "off": 240,
   "kind": "name",
   "ja": "ラストエリクサー",
-  "en": "",
+  "en": "Last Elixir",
   "max": 96
  },
  {
@@ -156,7 +156,7 @@
   "off": 249,
   "kind": "desc",
   "ja": "味方全体のＨＰを全快にして、ステータス異常を治します",
-  "en": "",
+  "en": "Fully restores all allies' HP, cures ailments",
   "max": 288
  },
  {
@@ -164,7 +164,7 @@
   "off": 285,
   "kind": "name",
   "ja": "毒消し",
-  "en": "",
+  "en": "Antidote",
   "max": 96
  },
  {
@@ -172,7 +172,7 @@
   "off": 291,
   "kind": "desc",
   "ja": "毒を治します",
-  "en": "",
+  "en": "Cures Poison",
   "max": 288
  },
  {
@@ -180,7 +180,7 @@
   "off": 300,
   "kind": "name",
   "ja": "金の針",
-  "en": "",
+  "en": "Gold Needle",
   "max": 96
  },
  {
@@ -188,7 +188,7 @@
   "off": 306,
   "kind": "desc",
   "ja": "石化を治します",
-  "en": "",
+  "en": "Cures Petrify",
   "max": 288
  },
  {
@@ -196,7 +196,7 @@
   "off": 317,
   "kind": "name",
   "ja": "目薬",
-  "en": "",
+  "en": "Eye Drops",
   "max": 96
  },
  {
@@ -204,7 +204,7 @@
   "off": 322,
   "kind": "desc",
   "ja": "暗闇を治します",
-  "en": "",
+  "en": "Cures Darkness",
   "max": 288
  },
  {
@@ -212,7 +212,7 @@
   "off": 333,
   "kind": "name",
   "ja": "山彦草",
-  "en": "",
+  "en": "Echo Grass",
   "max": 96
  },
  {
@@ -220,7 +220,7 @@
   "off": 340,
   "kind": "desc",
   "ja": "沈黙を治します",
-  "en": "",
+  "en": "Cures Silence",
   "max": 288
  },
  {
@@ -228,7 +228,7 @@
   "off": 351,
   "kind": "name",
   "ja": "聖水",
-  "en": "",
+  "en": "Holy Water",
   "max": 96
  },
  {
@@ -236,7 +236,7 @@
   "off": 356,
   "kind": "desc",
   "ja": "ゾンビ・カーズを治します",
-  "en": "",
+  "en": "Cures Zombie and Curse",
   "max": 288
  },
  {
@@ -244,7 +244,7 @@
   "off": 370,
   "kind": "name",
   "ja": "万能薬",
-  "en": "",
+  "en": "Panacea",
   "max": 96
  },
  {
@@ -260,7 +260,7 @@
   "off": 393,
   "kind": "name",
   "ja": "万能薬改",
-  "en": "",
+  "en": "Panacea+",
   "max": 96
  },
  {
@@ -268,7 +268,7 @@
   "off": 402,
   "kind": "desc",
   "ja": "ステータス異常や魔法効果を治します",
-  "en": "",
+  "en": "Cures status ailments and magic effects",
   "max": 288
  },
  {
@@ -276,7 +276,7 @@
   "off": 427,
   "kind": "name",
   "ja": "英雄の薬　試作型",
-  "en": "",
+  "en": "Hero Drug Beta",
   "max": 96
  },
  {
@@ -284,7 +284,7 @@
   "off": 442,
   "kind": "desc",
   "ja": "ときどき、無敵状態にします",
-  "en": "",
+  "en": "Sometimes grants Invincible",
   "max": 288
  },
  {
@@ -292,7 +292,7 @@
   "off": 460,
   "kind": "name",
   "ja": "英雄の薬",
-  "en": "",
+  "en": "Hero Drug",
   "max": 96
  },
  {
@@ -300,7 +300,7 @@
   "off": 468,
   "kind": "desc",
   "ja": "無敵状態にします",
-  "en": "",
+  "en": "Grants Invincible",
   "max": 288
  },
  {
@@ -308,7 +308,7 @@
   "off": 481,
   "kind": "name",
   "ja": "聖戦の薬　試作型",
-  "en": "",
+  "en": "Crusade Beta",
   "max": 96
  },
  {
@@ -316,7 +316,7 @@
   "off": 496,
   "kind": "desc",
   "ja": "ときどき、味方全体を無敵状態にします",
-  "en": "",
+  "en": "Sometimes makes all allies Invincible",
   "max": 288
  },
  {
@@ -324,7 +324,7 @@
   "off": 523,
   "kind": "name",
   "ja": "聖戦の薬",
-  "en": "",
+  "en": "Crusade Drug",
   "max": 96
  },
  {
@@ -332,7 +332,7 @@
   "off": 531,
   "kind": "desc",
   "ja": "味方全体を無敵状態にします",
-  "en": "",
+  "en": "Makes all allies Invincible",
   "max": 288
  },
  {
@@ -340,7 +340,7 @@
   "off": 553,
   "kind": "name",
   "ja": "シェルストーン",
-  "en": "",
+  "en": "Shell Stone",
   "max": 96
  },
  {
@@ -348,7 +348,7 @@
   "off": 561,
   "kind": "desc",
   "ja": "魔法「シェル」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Shell\"",
   "max": 288
  },
  {
@@ -356,7 +356,7 @@
   "off": 584,
   "kind": "name",
   "ja": "プロテスストーン",
-  "en": "",
+  "en": "Protect Stone",
   "max": 96
  },
  {
@@ -364,7 +364,7 @@
   "off": 593,
   "kind": "desc",
   "ja": "魔法「プロテス」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Protect\"",
   "max": 288
  },
  {
@@ -372,7 +372,7 @@
   "off": 617,
   "kind": "name",
   "ja": "オーラストーン",
-  "en": "",
+  "en": "Aura Stone",
   "max": 96
  },
  {
@@ -380,7 +380,7 @@
   "off": 625,
   "kind": "desc",
   "ja": "魔法「オーラ」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Aura\"",
   "max": 288
  },
  {
@@ -388,7 +388,7 @@
   "off": 648,
   "kind": "name",
   "ja": "デスストーン",
-  "en": "",
+  "en": "Death Stone",
   "max": 96
  },
  {
@@ -396,7 +396,7 @@
   "off": 655,
   "kind": "desc",
   "ja": "魔法「デス」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Death\"",
   "max": 288
  },
  {
@@ -404,7 +404,7 @@
   "off": 677,
   "kind": "name",
   "ja": "ホーリーストーン",
-  "en": "",
+  "en": "Holy Stone",
   "max": 96
  },
  {
@@ -412,7 +412,7 @@
   "off": 686,
   "kind": "desc",
   "ja": "魔法「ホーリー」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Holy\"",
   "max": 288
  },
  {
@@ -420,7 +420,7 @@
   "off": 710,
   "kind": "name",
   "ja": "フレアストーン",
-  "en": "",
+  "en": "Flare Stone",
   "max": 96
  },
  {
@@ -428,7 +428,7 @@
   "off": 718,
   "kind": "desc",
   "ja": "魔法「フレア」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Flare\"",
   "max": 288
  },
  {
@@ -436,7 +436,7 @@
   "off": 741,
   "kind": "name",
   "ja": "メテオストーン",
-  "en": "",
+  "en": "Meteor Stone",
   "max": 96
  },
  {
@@ -444,7 +444,7 @@
   "off": 749,
   "kind": "desc",
   "ja": "魔法「メテオ」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Meteor\"",
   "max": 288
  },
  {
@@ -452,7 +452,7 @@
   "off": 772,
   "kind": "name",
   "ja": "アルテマストーン",
-  "en": "",
+  "en": "Ultima Stone",
   "max": 96
  },
  {
@@ -460,7 +460,7 @@
   "off": 781,
   "kind": "desc",
   "ja": "魔法「アルテマ」と同じ効果があります",
-  "en": "",
+  "en": "Same effect as the magic \"Ultima\"",
   "max": 288
  },
  {
@@ -468,7 +468,7 @@
   "off": 805,
   "kind": "name",
   "ja": "ギサールの野菜",
-  "en": "",
+  "en": "Gysahl Greens",
   "max": 96
  },
  {
@@ -476,7 +476,7 @@
   "off": 815,
   "kind": "desc",
   "ja": "チョコボくさい……",
-  "en": "",
+  "en": "Smells like chocobo...",
   "max": 288
  },
  {
@@ -484,7 +484,7 @@
   "off": 825,
   "kind": "name",
   "ja": "フェニックスの羽",
-  "en": "",
+  "en": "Phoenix Plume",
   "max": 96
  },
  {
@@ -492,7 +492,7 @@
   "off": 835,
   "kind": "desc",
   "ja": "戦闘中に使うと……",
-  "en": "",
+  "en": "If used in battle...",
   "max": 288
  },
  {
@@ -500,7 +500,7 @@
   "off": 849,
   "kind": "name",
   "ja": "ゆうじょうのあかし",
-  "en": "",
+  "en": "Friend Token",
   "max": 96
  },
  {
@@ -508,7 +508,7 @@
   "off": 859,
   "kind": "desc",
   "ja": "戦闘中に使うと……",
-  "en": "",
+  "en": "If used in battle...",
   "max": 288
  }
 ]

@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "値切る",
-  "en": "",
+  "en": "Haggle",
   "max": 100
  },
  {
@@ -12,7 +12,7 @@
   "off": 6,
   "kind": "desc",
   "ja": "店で買い物をするとき、安く買えます",
-  "en": "",
+  "en": "Buy for less when shopping at stores",
   "max": 298
  },
  {
@@ -20,7 +20,7 @@
   "off": 29,
   "kind": "name",
   "ja": "高値で売る",
-  "en": "",
+  "en": "Sell High",
   "max": 100
  },
  {
@@ -28,7 +28,7 @@
   "off": 38,
   "kind": "desc",
   "ja": "店に物を売るとき、高く売れます",
-  "en": "",
+  "en": "Sell for more when selling to stores",
   "max": 298
  },
  {
@@ -36,7 +36,7 @@
   "off": 59,
   "kind": "name",
   "ja": "顔なじみ",
-  "en": "",
+  "en": "Regular",
   "max": 100
  },
  {
@@ -44,7 +44,7 @@
   "off": 65,
   "kind": "desc",
   "ja": "めずらしい物を買いやすくなります",
-  "en": "",
+  "en": "Makes rare goods easier to buy",
   "max": 298
  },
  {
@@ -52,7 +52,7 @@
   "off": 84,
   "kind": "name",
   "ja": "ショップ呼び出し",
-  "en": "",
+  "en": "Call Shop",
   "max": 100
  },
  {
@@ -60,7 +60,7 @@
   "off": 95,
   "kind": "desc",
   "ja": "メニューから店を呼べます",
-  "en": "",
+  "en": "Calls a shop from the menu",
   "max": 298
  },
  {
@@ -68,7 +68,7 @@
   "off": 110,
   "kind": "name",
   "ja": "ジャンク屋呼び出し",
-  "en": "",
+  "en": "Call Junk Shop",
   "max": 100
  },
  {
@@ -76,7 +76,7 @@
   "off": 123,
   "kind": "desc",
   "ja": "メニューからジャンク屋を呼べます",
-  "en": "",
+  "en": "Calls the junk shop from the menu",
   "max": 298
  },
  {
@@ -84,7 +84,7 @@
   "off": 142,
   "kind": "name",
   "ja": "雷魔法精製",
-  "en": "",
+  "en": "Thunder Refine",
   "max": 100
  },
  {
@@ -92,7 +92,7 @@
   "off": 153,
   "kind": "desc",
   "ja": "アイテムから雷・風系の魔法を精製します",
-  "en": "",
+  "en": "Refines thunder/wind magic from items",
   "max": 298
  },
  {
@@ -100,7 +100,7 @@
   "off": 180,
   "kind": "name",
   "ja": "冷気魔法精製",
-  "en": "",
+  "en": "Cold Refine",
   "max": 100
  },
  {
@@ -108,7 +108,7 @@
   "off": 193,
   "kind": "desc",
   "ja": "アイテムから水・冷気系の魔法を精製します",
-  "en": "",
+  "en": "Refines water/cold magic from items",
   "max": 298
  },
  {
@@ -116,7 +116,7 @@
   "off": 222,
   "kind": "name",
   "ja": "炎魔法精製",
-  "en": "",
+  "en": "Fire Refine",
   "max": 100
  },
  {
@@ -124,7 +124,7 @@
   "off": 233,
   "kind": "desc",
   "ja": "アイテムから炎系の魔法を精製します",
-  "en": "",
+  "en": "Refines fire magic from items",
   "max": 298
  },
  {
@@ -132,7 +132,7 @@
   "off": 257,
   "kind": "name",
   "ja": "生命魔法精製",
-  "en": "",
+  "en": "Life Refine",
   "max": 100
  },
  {
@@ -140,7 +140,7 @@
   "off": 270,
   "kind": "desc",
   "ja": "アイテムから生命・回復系の魔法を精製します",
-  "en": "",
+  "en": "Refines life/recovery magic from items",
   "max": 298
  },
  {
@@ -148,7 +148,7 @@
   "off": 301,
   "kind": "name",
   "ja": "時空魔法精製",
-  "en": "",
+  "en": "Time Refine",
   "max": 100
  },
  {
@@ -156,7 +156,7 @@
   "off": 314,
   "kind": "desc",
   "ja": "アイテムから時間・空間系の魔法を精製します",
-  "en": "",
+  "en": "Refines time/space magic from items",
   "max": 298
  },
  {
@@ -164,7 +164,7 @@
   "off": 345,
   "kind": "name",
   "ja": "ＳＴ魔法精製",
-  "en": "",
+  "en": "ST Refine",
   "max": 100
  },
  {
@@ -172,7 +172,7 @@
   "off": 356,
   "kind": "desc",
   "ja": "アイテムからステータス系の魔法を精製します",
-  "en": "",
+  "en": "Refines status magic from items",
   "max": 298
  },
  {
@@ -180,7 +180,7 @@
   "off": 383,
   "kind": "name",
   "ja": "サポート魔法精製",
-  "en": "",
+  "en": "Support Refine",
   "max": 100
  },
  {
@@ -188,7 +188,7 @@
   "off": 396,
   "kind": "desc",
   "ja": "アイテムからキャラをサポートする魔法を精製します",
-  "en": "",
+  "en": "Refines character support magic from items",
   "max": 298
  },
  {
@@ -196,7 +196,7 @@
   "off": 425,
   "kind": "name",
   "ja": "禁断魔法精製",
-  "en": "",
+  "en": "Forbid Refine",
   "max": 100
  },
  {
@@ -204,7 +204,7 @@
   "off": 438,
   "kind": "desc",
   "ja": "アイテムから禁断魔法を精製します",
-  "en": "",
+  "en": "Refines forbidden magic from items",
   "max": 298
  },
  {
@@ -212,7 +212,7 @@
   "off": 461,
   "kind": "name",
   "ja": "回復薬精製",
-  "en": "",
+  "en": "Med Refine",
   "max": 100
  },
  {
@@ -220,7 +220,7 @@
   "off": 472,
   "kind": "desc",
   "ja": "アイテムから回復薬を精製します",
-  "en": "",
+  "en": "Refines recovery medicine from items",
   "max": 298
  },
  {
@@ -228,7 +228,7 @@
   "off": 493,
   "kind": "name",
   "ja": "ＳＴ薬精製",
-  "en": "",
+  "en": "ST Med Refine",
   "max": 100
  },
  {
@@ -236,7 +236,7 @@
   "off": 502,
   "kind": "desc",
   "ja": "アイテムからステータス回復薬を精製します",
-  "en": "",
+  "en": "Refines status-curing medicine from items",
   "max": 298
  },
  {
@@ -244,7 +244,7 @@
   "off": 528,
   "kind": "name",
   "ja": "弾薬精製",
-  "en": "",
+  "en": "Ammo Refine",
   "max": 100
  },
  {
@@ -252,7 +252,7 @@
   "off": 537,
   "kind": "desc",
   "ja": "アイテムから弾薬を精製します",
-  "en": "",
+  "en": "Refines ammo from items",
   "max": 298
  },
  {
@@ -260,7 +260,7 @@
   "off": 556,
   "kind": "name",
   "ja": "道具精製",
-  "en": "",
+  "en": "Tool Refine",
   "max": 100
  },
  {
@@ -268,7 +268,7 @@
   "off": 565,
   "kind": "desc",
   "ja": "アイテムから道具を精製します",
-  "en": "",
+  "en": "Refines tools from items",
   "max": 298
  },
  {
@@ -276,7 +276,7 @@
   "off": 584,
   "kind": "name",
   "ja": "禁断薬精製",
-  "en": "",
+  "en": "Forbid Med RF",
   "max": 100
  },
  {
@@ -284,7 +284,7 @@
   "off": 595,
   "kind": "desc",
   "ja": "アイテムから禁断薬を精製します",
-  "en": "",
+  "en": "Refines forbidden medicine from items",
   "max": 298
  },
  {
@@ -292,7 +292,7 @@
   "off": 616,
   "kind": "name",
   "ja": "ＧＦ回復薬精製",
-  "en": "",
+  "en": "GF Med Refine",
   "max": 100
  },
  {
@@ -300,7 +300,7 @@
   "off": 629,
   "kind": "desc",
   "ja": "アイテムからＧ．Ｆ．を回復させる薬を精製します",
-  "en": "",
+  "en": "Refines G.F. recovery medicine from items",
   "max": 298
  },
  {
@@ -308,7 +308,7 @@
   "off": 658,
   "kind": "name",
   "ja": "ＧＦ能力薬精製",
-  "en": "",
+  "en": "GF Abl Refine",
   "max": 100
  },
  {
@@ -316,7 +316,7 @@
   "off": 671,
   "kind": "desc",
   "ja": "アイテムからＧ．Ｆ．にアビリティを修得させる薬を精製します",
-  "en": "",
+  "en": "Refines G.F. ability medicine from items",
   "max": 298
  },
  {
@@ -324,7 +324,7 @@
   "off": 706,
   "kind": "name",
   "ja": "中クラス魔法精製",
-  "en": "",
+  "en": "Mid-Mag Refine",
   "max": 100
  },
  {
@@ -332,7 +332,7 @@
   "off": 720,
   "kind": "desc",
   "ja": "魔法から中クラスの魔法を精製します",
-  "en": "",
+  "en": "Refines mid-class magic from magic",
   "max": 298
  },
  {
@@ -340,7 +340,7 @@
   "off": 745,
   "kind": "name",
   "ja": "上クラス魔法精製",
-  "en": "",
+  "en": "High-Mag Refine",
   "max": 100
  },
  {
@@ -348,7 +348,7 @@
   "off": 759,
   "kind": "desc",
   "ja": "魔法から上クラスの魔法を精製します",
-  "en": "",
+  "en": "Refines high-class magic from magic",
   "max": 298
  },
  {
@@ -356,7 +356,7 @@
   "off": 784,
   "kind": "name",
   "ja": "薬レベルアップ",
-  "en": "",
+  "en": "Med Level Up",
   "max": 100
  },
  {
@@ -364,7 +364,7 @@
   "off": 793,
   "kind": "desc",
   "ja": "薬をレベルアップします",
-  "en": "",
+  "en": "Levels up medicine",
   "max": 298
  },
  {
@@ -372,7 +372,7 @@
   "off": 806,
   "kind": "name",
   "ja": "カード変化",
-  "en": "",
+  "en": "Card Change",
   "max": 100
  },
  {
@@ -380,7 +380,7 @@
   "off": 814,
   "kind": "desc",
   "ja": "カードからアイテムを精製します",
-  "en": "",
+  "en": "Refines items from cards",
   "max": 298
  }
 ]

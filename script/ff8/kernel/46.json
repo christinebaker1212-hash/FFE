@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "召喚魔法＋１０％",
-  "en": "",
+  "en": "Summon+10%",
   "max": 88
  },
  {
@@ -12,7 +12,7 @@
   "off": 13,
   "kind": "desc",
   "ja": "召喚魔法のダメージを１０％アップします",
-  "en": "",
+  "en": "Raises summon magic damage by 10%",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 37,
   "kind": "name",
   "ja": "召喚魔法＋２０％",
-  "en": "",
+  "en": "Summon+20%",
   "max": 88
  },
  {
@@ -28,7 +28,7 @@
   "off": 50,
   "kind": "desc",
   "ja": "召喚魔法のダメージを２０％アップします",
-  "en": "",
+  "en": "Raises summon magic damage by 20%",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 74,
   "kind": "name",
   "ja": "召喚魔法＋３０％",
-  "en": "",
+  "en": "Summon+30%",
   "max": 88
  },
  {
@@ -44,7 +44,7 @@
   "off": 87,
   "kind": "desc",
   "ja": "召喚魔法のダメージを３０％アップします",
-  "en": "",
+  "en": "Raises summon magic damage by 30%",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 111,
   "kind": "name",
   "ja": "召喚魔法＋４０％",
-  "en": "",
+  "en": "Summon+40%",
   "max": 88
  },
  {
@@ -60,7 +60,7 @@
   "off": 124,
   "kind": "desc",
   "ja": "召喚魔法のダメージを４０％アップします",
-  "en": "",
+  "en": "Raises summon magic damage by 40%",
   "max": 288
  },
  {
@@ -68,7 +68,7 @@
   "off": 148,
   "kind": "name",
   "ja": "ＧＦＨＰ＋１０％",
-  "en": "",
+  "en": "GFHP+10%",
   "max": 88
  },
  {
@@ -76,7 +76,7 @@
   "off": 157,
   "kind": "desc",
   "ja": "Ｇ．Ｆ．のＨＰを１０％アップします",
-  "en": "",
+  "en": "Raises G.F. HP by 10%",
   "max": 288
  },
  {
@@ -84,7 +84,7 @@
   "off": 175,
   "kind": "name",
   "ja": "ＧＦＨＰ＋２０％",
-  "en": "",
+  "en": "GFHP+20%",
   "max": 88
  },
  {
@@ -92,7 +92,7 @@
   "off": 184,
   "kind": "desc",
   "ja": "Ｇ．Ｆ．のＨＰを２０％アップします",
-  "en": "",
+  "en": "Raises G.F. HP by 20%",
   "max": 288
  },
  {
@@ -100,7 +100,7 @@
   "off": 202,
   "kind": "name",
   "ja": "ＧＦＨＰ＋３０％",
-  "en": "",
+  "en": "GFHP+30%",
   "max": 88
  },
  {
@@ -108,7 +108,7 @@
   "off": 211,
   "kind": "desc",
   "ja": "Ｇ．Ｆ．のＨＰを３０％アップします",
-  "en": "",
+  "en": "Raises G.F. HP by 30%",
   "max": 288
  },
  {
@@ -116,7 +116,7 @@
   "off": 229,
   "kind": "name",
   "ja": "ＧＦＨＰ＋４０％",
-  "en": "",
+  "en": "GFHP+40%",
   "max": 88
  },
  {
@@ -124,7 +124,7 @@
   "off": 238,
   "kind": "desc",
   "ja": "Ｇ．Ｆ．のＨＰを４０％アップします",
-  "en": "",
+  "en": "Raises G.F. HP by 40%",
   "max": 288
  },
  {
@@ -132,7 +132,7 @@
   "off": 256,
   "kind": "name",
   "ja": "おうえん",
-  "en": "",
+  "en": "Cheer",
   "max": 88
  },
  {
@@ -140,7 +140,7 @@
   "off": 261,
   "kind": "desc",
   "ja": "Ｇ．Ｆ．をおうえんできるようになります",
-  "en": "",
+  "en": "Lets you cheer on the G.F.",
   "max": 288
  }
 ]

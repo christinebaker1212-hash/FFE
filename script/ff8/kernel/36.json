@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ラフディバイド",
-  "en": "",
+  "en": "Rough Divide",
   "max": 103
  },
  {
@@ -12,7 +12,7 @@
   "off": 8,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  },
  {
@@ -20,7 +20,7 @@
   "off": 20,
   "kind": "name",
   "ja": "フェイテッドサークル",
-  "en": "",
+  "en": "Fated Circle",
   "max": 103
  },
  {
@@ -28,7 +28,7 @@
   "off": 31,
   "kind": "desc",
   "ja": "敵全体にダメージ",
-  "en": "",
+  "en": "Damage to all enemies",
   "max": 288
  },
  {
@@ -36,7 +36,7 @@
   "off": 43,
   "kind": "name",
   "ja": "ブラスティングゾーン",
-  "en": "",
+  "en": "Blasting Zone",
   "max": 103
  },
  {
@@ -44,7 +44,7 @@
   "off": 54,
   "kind": "desc",
   "ja": "敵全体にダメージ",
-  "en": "",
+  "en": "Damage to all enemies",
   "max": 288
  },
  {
@@ -52,7 +52,7 @@
   "off": 66,
   "kind": "name",
   "ja": "エンドオブハート",
-  "en": "",
+  "en": "End of Heart",
   "max": 103
  },
  {
@@ -60,7 +60,7 @@
   "off": 75,
   "kind": "desc",
   "ja": "敵単体にダメージ",
-  "en": "",
+  "en": "Damage to one enemy",
   "max": 288
  }
 ]

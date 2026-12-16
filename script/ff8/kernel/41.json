@@ -4,7 +4,7 @@
   "off": 0,
   "kind": "name",
   "ja": "ＨＰＪ",
-  "en": "",
+  "en": "HP-J",
   "max": 78
  },
  {
@@ -12,7 +12,7 @@
   "off": 4,
   "kind": "desc",
   "ja": "ＨＰにジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to HP",
   "max": 303
  },
  {
@@ -20,7 +20,7 @@
   "off": 25,
   "kind": "name",
   "ja": "力Ｊ",
-  "en": "",
+  "en": "Str-J",
   "max": 78
  },
  {
@@ -28,7 +28,7 @@
   "off": 29,
   "kind": "desc",
   "ja": "力にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Str",
   "max": 303
  },
  {
@@ -36,7 +36,7 @@
   "off": 50,
   "kind": "name",
   "ja": "体力Ｊ",
-  "en": "",
+  "en": "Vit-J",
   "max": 78
  },
  {
@@ -44,7 +44,7 @@
   "off": 56,
   "kind": "desc",
   "ja": "体力にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Vit",
   "max": 303
  },
  {
@@ -52,7 +52,7 @@
   "off": 79,
   "kind": "name",
   "ja": "魔力Ｊ",
-  "en": "",
+  "en": "Mag-J",
   "max": 78
  },
  {
@@ -60,7 +60,7 @@
   "off": 85,
   "kind": "desc",
   "ja": "魔力にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Mag",
   "max": 303
  },
  {
@@ -68,7 +68,7 @@
   "off": 108,
   "kind": "name",
   "ja": "精神Ｊ",
-  "en": "",
+  "en": "Spr-J",
   "max": 78
  },
  {
@@ -76,7 +76,7 @@
   "off": 114,
   "kind": "desc",
   "ja": "精神にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Spr",
   "max": 303
  },
  {
@@ -84,7 +84,7 @@
   "off": 137,
   "kind": "name",
   "ja": "早さＪ",
-  "en": "",
+  "en": "Spd-J",
   "max": 78
  },
  {
@@ -92,7 +92,7 @@
   "off": 142,
   "kind": "desc",
   "ja": "早さにジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Spd",
   "max": 303
  },
  {
@@ -100,7 +100,7 @@
   "off": 164,
   "kind": "name",
   "ja": "回避Ｊ",
-  "en": "",
+  "en": "Eva-J",
   "max": 78
  },
  {
@@ -108,7 +108,7 @@
   "off": 170,
   "kind": "desc",
   "ja": "回避にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Eva",
   "max": 303
  },
  {
@@ -116,7 +116,7 @@
   "off": 193,
   "kind": "name",
   "ja": "命中Ｊ",
-  "en": "",
+  "en": "Hit-J",
   "max": 78
  },
  {
@@ -124,7 +124,7 @@
   "off": 199,
   "kind": "desc",
   "ja": "命中にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Hit",
   "max": 303
  },
  {
@@ -132,7 +132,7 @@
   "off": 222,
   "kind": "name",
   "ja": "運Ｊ",
-  "en": "",
+  "en": "Luck-J",
   "max": 78
  },
  {
@@ -140,7 +140,7 @@
   "off": 226,
   "kind": "desc",
   "ja": "運にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Luck",
   "max": 303
  },
  {
@@ -148,7 +148,7 @@
   "off": 247,
   "kind": "name",
   "ja": "属性攻撃Ｊ",
-  "en": "",
+  "en": "ElemAtk-J",
   "max": 78
  },
  {
@@ -156,7 +156,7 @@
   "off": 257,
   "kind": "desc",
   "ja": "属性攻撃にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Elemental Attack",
   "max": 303
  },
  {
@@ -164,7 +164,7 @@
   "off": 284,
   "kind": "name",
   "ja": "ＳＴ攻撃Ｊ",
-  "en": "",
+  "en": "ST-Atk-J",
   "max": 78
  },
  {
@@ -172,7 +172,7 @@
   "off": 292,
   "kind": "desc",
   "ja": "ステータス攻撃にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Status Attack",
   "max": 303
  },
  {
@@ -180,7 +180,7 @@
   "off": 320,
   "kind": "name",
   "ja": "属性防御Ｊ",
-  "en": "",
+  "en": "ElemDef-J",
   "max": 78
  },
  {
@@ -188,7 +188,7 @@
   "off": 330,
   "kind": "desc",
   "ja": "属性防御にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Elemental Defense",
   "max": 303
  },
  {
@@ -196,7 +196,7 @@
   "off": 357,
   "kind": "name",
   "ja": "ＳＴ防御Ｊ",
-  "en": "",
+  "en": "ST-Def-J",
   "max": 78
  },
  {
@@ -204,7 +204,7 @@
   "off": 365,
   "kind": "desc",
   "ja": "ステータス防御にジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction to Status Defense",
   "max": 303
  },
  {
@@ -212,7 +212,7 @@
   "off": 393,
   "kind": "name",
   "ja": "属性防御Ｊ×２",
-  "en": "",
+  "en": "ElemDef-Jx2",
   "max": 78
  },
  {
@@ -220,7 +220,7 @@
   "off": 406,
   "kind": "desc",
   "ja": "属性防御に２つまでジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction up to 2 Elemental Defense",
   "max": 303
  },
  {
@@ -228,7 +228,7 @@
   "off": 437,
   "kind": "name",
   "ja": "属性防御Ｊ×４",
-  "en": "",
+  "en": "ElemDef-Jx4",
   "max": 78
  },
  {
@@ -236,7 +236,7 @@
   "off": 450,
   "kind": "desc",
   "ja": "属性防御に４つまでジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction up to 4 Elemental Defense",
   "max": 303
  },
  {
@@ -244,7 +244,7 @@
   "off": 481,
   "kind": "name",
   "ja": "ＳＴ防御Ｊ×２",
-  "en": "",
+  "en": "ST-Def-Jx2",
   "max": 78
  },
  {
@@ -252,7 +252,7 @@
   "off": 492,
   "kind": "desc",
   "ja": "ステータス防御に２つまでジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction up to 2 Status Defense",
   "max": 303
  },
  {
@@ -260,7 +260,7 @@
   "off": 524,
   "kind": "name",
   "ja": "ＳＴ防御Ｊ×４",
-  "en": "",
+  "en": "ST-Def-Jx4",
   "max": 78
  },
  {
@@ -268,7 +268,7 @@
   "off": 535,
   "kind": "desc",
   "ja": "ステータス防御に４つまでジャンクションできるようになります",
-  "en": "",
+  "en": "Lets you junction up to 4 Status Defense",
   "max": 303
  },
  {
@@ -276,7 +276,7 @@
   "off": 567,
   "kind": "name",
   "ja": "アビリティ×３",
-  "en": "",
+  "en": "Abilityx3",
   "max": 78
  },
  {
@@ -284,7 +284,7 @@
   "off": 576,
   "kind": "desc",
   "ja": "アビリティを３つまで装備できるようになります",
-  "en": "",
+  "en": "Lets you equip up to 3 abilities",
   "max": 303
  },
  {
@@ -292,7 +292,7 @@
   "off": 601,
   "kind": "name",
   "ja": "アビリティ×４",
-  "en": "",
+  "en": "Abilityx4",
   "max": 78
  },
  {
@@ -300,7 +300,7 @@
   "off": 610,
   "kind": "desc",
   "ja": "アビリティを４つまで装備できるようになります",
-  "en": "",
+  "en": "Lets you equip up to 4 abilities",
   "max": 303
  }
 ]
