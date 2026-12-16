@@ -7,7 +7,9 @@ What is replaced (see docs/ff8-text-engine.md):
   * root 130: system font with the English glyphs (font_en);
   * every field DAT: section 8 (MSD) rebuilt from script/ff8/field/<name>.json, the following
     sections moved and the 12 header pointers updated, then LZS-compressed again;
-  * the field file table inside root 2 and the root table in sector 0 of FF8DISCn.IMG.
+  * the field file table inside root 2 and the root table in sector 0 of FF8DISCn.IMG;
+  * the kernel, the menu archive, the battle files and the other overlays (inserts.py), and
+    the boot executable where its tables or text change.
 A file that no longer fits in its old sectors is written after the end of the image and its
 table entry points there; FF8DISCn.IMG's size in the ISO directory and the volume size grow
 to cover it.  Unchanged files keep their sectors."""
@@ -60,6 +62,7 @@ class Builder:
         self.D = disc.FF8Disc(src)
         self.total = os.path.getsize(src) // 2352
         self.new = {}            # (kind, index) -> stored bytes
+        self.exe = self.D.exe    # the boot executable (same size; written back in place)
         self.notes = []
 
     def entries(self):
@@ -142,6 +145,9 @@ class Builder:
                 else: sub = bytes([0, 0, 8, 0, 0, 0, 8, 0])
                 f.seek(q * 2352); f.write(cdsector.sector(q, sub, chunk))
         for lba, data in self.writes: write(lba, data)
+        if self.exe != D.exe:
+            assert len(self.exe) == len(D.exe)
+            write(D.exe_lba, self.exe)
         # root table (IMG sector 0)
         hdr = bytearray(D.iso.sector(D.img_lba))
         for j, (l, s) in enumerate(root): struct.pack_into('<II', hdr, 8 * j, l, s)

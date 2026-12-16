@@ -30,7 +30,7 @@ class FF8Disc:
             if name.startswith('FF8DISC') and name.endswith('.IMG'):
                 self.img_lba, self.img_size = lba, sz; self.disc_no = int(name[7])
             elif name.startswith('SLPS_'):
-                self.exe = self.iso.read(lba, sz); self.exe_name = name
+                self.exe = self.iso.read(lba, sz); self.exe_name = name; self.exe_lba = lba
         hdr = self.iso.sector(self.img_lba)
         self.root = []
         for i in range(256):
