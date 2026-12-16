@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "{03:34}\n「しばらく{0E:24}を離れなくっちゃ」",
-  "en": ""
+  "en": "{03:34}\n\"I have to leave {0E:24} for a while\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「ね、わたしを安全な場所まで連れだして」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, take me someplace safe\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「これは命令で～す。\n　クライアントの依頼で～す」",
-  "en": ""
+  "en": "{03:34}\n\"This is an or~der.\n A request from your clie~nt\""
  },
  {
   "id": 3,

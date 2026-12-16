@@ -2,132 +2,132 @@
  {
   "id": 0,
   "ja": "{0E:20}兵\n「レジスタンスの野郎を通したら……\n　おまえのかわいいお子ちゃまが\n　どうなるか……{09:60}わかってるよな」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"If you let any resistance punks through...\n you know what happens to\n your cute little kiddo...{09:60} right\""
  },
  {
   "id": 1,
   "ja": "警備兵\n「……」",
-  "en": ""
+  "en": "Guard\n\"...\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「早く{06:25}【放送局】{06:27}へ向かわないと……\n　彼らにも迷惑がかかるわ」",
-  "en": ""
+  "en": "{03:34}\n\"We have to hurry to the {06:25}[TV Station]{06:27}...\n or we'll cause trouble for them too\""
  },
  {
   "id": 3,
   "ja": "{0E:20}兵\n「おまえら、{0E:24}の奴らは\n　全員がレジスタンスの味方なんだってな」{01}「バカだよな……ほんと。\n　ちょっとガマンして、言いなりになりゃ\n　この街だって、もっと繁栄するってのに……」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"You {0E:24} people,\n you're all on the resistance's side, huh\"{01}\"Real stupid... honestly.\n Just put up with it a little and obey,\n and this town would prosper more...\""
  },
  {
   "id": 4,
   "ja": "警備兵\n「……そういうおまえは\n　言いなりになって\n　今……{09:60}幸せなのか？」",
-  "en": ""
+  "en": "Guard\n\"...And you, who obey,\n are you...{09:60}\n happy now?\""
  },
  {
   "id": 5,
   "ja": "警備兵\n「我々は、繁栄は求めていない。\n　ただ、自分で立ちたい、それだけだ」{01}「そんなこともわからないおまえたちは\n　一生かかっても、我々の心を\n　理解することはできないだろうな」",
-  "en": ""
+  "en": "Guard\n\"We don't seek prosperity.\n We just want to stand on our own, that's all\"{01}\"People like you who can't understand that\n will never understand our hearts,\n not even in a lifetime\""
  },
  {
   "id": 6,
   "ja": "警備兵\n「私に言わせれば……\n　自分の足で自ら歩むことを放棄した\n　おまえのほうがバカだ」",
-  "en": ""
+  "en": "Guard\n\"If you ask me...\n you, who gave up walking\n on your own feet, are the stupid one\""
  },
  {
   "id": 7,
   "ja": "{0E:20}兵\n「言わせておけば……！！！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Why, you...!!!\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「だめ！」",
-  "en": ""
+  "en": "{03:34}\n\"Don't!\""
  },
  {
   "id": 9,
   "ja": "警備兵\n「ありがとう……\n　少しカッ……となってしまった」",
-  "en": ""
+  "en": "Guard\n\"Thank you...\n I lost my temper... a bit there\""
  },
  {
   "id": 10,
   "ja": "警備兵\n「助かったよ……\n　だが……このゲートは……無理なんだ。\n　通せない……{09:60}すまない……」",
-  "en": ""
+  "en": "Guard\n\"You saved me...\n but... this gate... I can't.\n I can't let you through...{09:60} I'm sorry...\""
  },
  {
   "id": 11,
   "ja": "警備兵\n「すまないが……\n　このゲートは……通せない……」{01}「脅しだとわかっていても\n　娘を盾にとられると\n　……{09:60}弱いんだ……すまない」",
-  "en": ""
+  "en": "Guard\n\"I'm sorry...\n I can't... let you through this gate...\"{01}\"Even knowing it's a threat,\n with my daughter held as a shield...\n ...{09:60}I'm weak... I'm sorry\""
  },
  {
   "id": 12,
   "ja": "警備兵\n「街中も外も、今は\n　{0E:20}兵がうろうろしている」{01}「大統領の訪問がひと段落するまでは\n　活動しにくいだろうが頑張れよ！」",
-  "en": ""
+  "en": "Guard\n\"In town and out, right now,\n {0E:20} soldiers are swarming around\"{01}\"It'll be hard to act until the President's\n visit settles down, but hang in there!\""
  },
  {
   "id": 13,
   "ja": "警備兵\n「すまないが……\n　このゲートは通せない」",
-  "en": ""
+  "en": "Guard\n\"I'm sorry...\n I can't let you through this gate\""
  },
  {
   "id": 14,
   "ja": "警備兵\n「おばさんの家に行くんだろ？\n　早く行ったほうがいいぞ」{01}「幼なじみだったんだが……\n　昔、毛虫投げたら、逆に\n　ナメクジ２０匹背中に入れられたよ」{01}「ほんと……恐いから……\n　言うことは聞いておいたほうが\n　……{09:30}自分の身のためだぞ」",
-  "en": ""
+  "en": "Guard\n\"You're going to the lady's house, right?\n Better hurry\"{01}\"We were childhood friends...\n I threw a caterpillar at her once, and she\n put 20 slugs down my back in return\"{01}\"Really... she's scary...\n so it's best to do as she says...\n ...{09:30}for your own good\""
  },
  {
   "id": 15,
   "ja": "警備兵\n「確か……ゾーンとワッツが\n　君たち捜しにどこか行ったが……」{01}「なんか……紙袋さげてたな。\n　たぶん、変装セットだと思うけど……\n　うろうろして、見つからなきゃいいが……」",
-  "en": ""
+  "en": "Guard\n\"I believe... Zone and Watts\n went off somewhere looking for you...\"{01}\"They were... carrying paper bags.\n Probably disguise kits, I'd guess...\n Hope they don't get caught wandering...\""
  },
  {
   "id": 16,
   "ja": "警備兵\n「おい……！\n　列車には乗らないのか？\n　街の外を徒歩で行くつもりか？」",
-  "en": ""
+  "en": "Guard\n\"Hey...!\n You're not taking the train?\n You mean to go outside town on foot?\""
  },
  {
   "id": 17,
   "ja": "警備兵\n「今、街を出たら\n　列車は出てしまうぞ？」{01}「それを逃したら\n　当分、次の列車は\n　出ないと聞いているが……」",
-  "en": ""
+  "en": "Guard\n\"If you leave town now,\n the train'll leave without you\"{01}\"Miss it, and I hear\n there won't be another one\n for quite a while...\""
  },
  {
   "id": 18,
   "ja": "警備兵\n「{06:25}【学園東の駅】{06:27}近くなら\n　けっこう歩くと思うが……」\n外には出ない\n徒歩でもいい、外に行く",
-  "en": ""
+  "en": "Guard\n\"If it's near {06:25}[Garden East Station]{06:27},\n I think that's quite a walk...\"\nDon't go outside\nI'll walk, go outside"
  },
  {
   "id": 19,
   "ja": "警備兵\n「そのほうがいい。\n　列車で行ったほうが確実だよ」",
-  "en": ""
+  "en": "Guard\n\"That's better.\n The train's the surer way\""
  },
  {
   "id": 20,
   "ja": "警備兵\n「本当にいいんだな？」\nやっぱり、外には出ない\n徒歩でもいい、外に行く",
-  "en": ""
+  "en": "Guard\n\"You're really sure?\"\nOn second thought, don't go\nI'll walk, go outside"
  },
  {
   "id": 21,
   "ja": "警備兵\n「……最終列車が出発したみたいだな」{01}「じゃぁ……{09:50}\n　気を付けてな！」",
-  "en": ""
+  "en": "Guard\n\"...Looks like the last train left\"{01}\"Well then...{09:50}\n take care!\""
  },
  {
   "id": 22,
   "ja": "警備兵\n「{06:25}【ガルバディア・ガーデン】{06:27}は、どこかだって？」{01}「列車で行くのが普通だが……\n　それ以外の交通手段といえば、徒歩しかないな」{01}「街を出たら{06:25}【北西に向かう道路】{06:27}に\n　そって歩いて行けば……」{01}「いずれ{06:25}【学園東の駅】{06:27}が見えてくる。\n　駅近くの谷間に、森が見えるはずだ」{01}「森を抜ければ{06:25}【ガルバディア・ガーデン】{06:27}さ。\n　歩いて行くなら、モンスターには気を付けろよ」",
-  "en": ""
+  "en": "Guard\n\"Where's {06:25}[Galbadia Garden]{06:27}, you ask?\"{01}\"Usually you go by train...\n other than that, the only way is on foot\"{01}\"Once out of town, follow the\n {06:25}[road heading northwest]{06:27}...\"{01}\"and in time you'll see {06:25}[Garden East Station]{06:27}.\n You should see a forest in the valley near it\"{01}\"Through the forest is {06:25}[Galbadia Garden]{06:27}.\n If you're walking, watch out for monsters\""
  },
  {
   "id": 23,
   "ja": "警備兵\n「当分、派手な行動は控えたほうがいいな」{01}「個人的には、派手な立ち回り\n　……{09:50}大歓迎なんだがな」",
-  "en": ""
+  "en": "Guard\n\"Better hold off on flashy moves for a while\"{01}\"Personally, a flashy brawl...\n ...{09:50}I'd welcome it\""
  },
  {
   "id": 24,
   "ja": "警備兵\n「……何があってもうろたえない」{01}「それが……{09:50}\n　プロってものさ」",
-  "en": ""
+  "en": "Guard\n\"...Never flustered, no matter what\"{01}\"That's...{09:50}\n what a pro is\""
  },
  {
   "id": 25,
   "ja": "警備兵\n「いくら娘が猫好きだからって」{01}「……{09:50}それは\n　どうかと思うぞ……相棒よ」",
-  "en": ""
+  "en": "Guard\n\"Even if your daughter loves cats\"{01}\"...{09:50}that's\n a bit much... partner\""
  },
  {
   "id": 26,
@@ -137,42 +137,42 @@
  {
   "id": 27,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことバラムのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Balamb's\n and play me a game\""
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことガルバディアのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Galbadia's\n and play me a game\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことトラビアのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Trabia's\n and play me a game\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことセントラのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Centra's\n and play me a game\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことドールのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Dollet's\n and play me a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with F.H.'s\n and play me a game\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　ここと宇宙のルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Space's\n and play me a game\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知っているようだな。\n　こことエスタのルールをまぜて\n　ゲームをやってもらおうか」",
-  "en": ""
+  "en": "\"Seems you know rules\n not from this area.\n Mix the rules here with Esta's\n and play me a game\""
  },
  {
   "id": 35,
