@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "ラグナ\n「おまえら……\n　今のうちに反省しとけよ」{01}「天才をバカにするやつは\n　天才に泣くっていうからな」",
-  "en": "Laguna\n\"You guys...\n better repent while you can.\"{01}\"Those who mock a genius\n weep over a genius, they say.\""
+  "en": "Laguna\n\"You guys...\n better repent while you can.\"{01}\"Laugh at a genius and you'll\n cry over a genius, they say.\""
  },
  {
   "id": 6,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ラグナ\n「何事もやってみなけりゃ、わかんねぇ！\n　だから、やらない奴には、一生わかんねぇ！」",
-  "en": "Laguna\n\"You never know till you try!\n So those who don't try never know, ever!\""
+  "en": "Laguna\n\"You never know till you try!\n So if you don't try, you'll never know!\""
  },
  {
   "id": 14,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ラグナ\n「ただ……レバーをいじると\n　向こうには行けなくなるのは覚えとけ！」{01}「仕掛けたワナに……\n　自分でかかるわけにはいかねぇからな」",
-  "en": "Laguna\n\"Just... remember, if I mess with the lever,\n we can't go over there anymore!\"{01}\"We can't go...\n fallin' into our own trap.\""
+  "en": "Laguna\n\"Just... remember, if I mess with the lever,\n we can't go over there anymore!\"{01}\"Can't have us...\n fallin' into our own trap.\""
  },
  {
   "id": 16,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "キロス\n「すでに、道は行き止まりだ」{01}「それなのに、今来た道を\n　わざわざふさぐワナを作るつもりか？」{01}「このレバーを上げても……{09:30}\n　普通は、意味がないな」",
-  "en": "Kiros\n\"The path is already a dead end.\"{01}\"And yet you mean to set a trap\n that blocks the way we just came?\"{01}\"Raising this lever...{09:30}\n normally, would be pointless.\""
+  "en": "Kiros\n\"The path is already a dead end.\"{01}\"And yet you mean to set a trap\n that blocks the way we just came?\"{01}\"Raising this lever...{09:30}\n would normally be pointless.\""
  },
  {
   "id": 24,
