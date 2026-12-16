@@ -457,7 +457,7 @@
  {
   "id": 91,
   "ja": "「うぅ～、しっぱ～い」",
-  "en": "\"Ugh, my baaad.\""
+  "en": "\"Owww, I messed uuup.\""
  },
  {
   "id": 92,
@@ -517,7 +517,7 @@
  {
   "id": 103,
   "ja": "「私、さっき\n　転校してきたばっかりなの。\n　よかったら、ここのガーデン案内して」",
-  "en": "\"I just transferred here\n a little while ago.\n If you like, show me around this Garden.\""
+  "en": "\"I just transferred here\n a little while ago.\n Would you show me around this Garden?\""
  },
  {
   "id": 104,
@@ -552,7 +552,7 @@
  {
   "id": 110,
   "ja": "{03:30}\n「とりあえず、この先のエレベーターで\n　１Ｆロビーに行って、中央にある\n　{06:25}【行き先板】{06:27}で案内しよう」",
-  "en": "{03:30}\n\"First, take the elevator ahead\n to the 1F lobby, and show her around\n with the {06:25}[Directory]{06:27} in the center.\""
+  "en": "{03:30}\n\"First, I'll take the elevator ahead\n to the 1F lobby and use the {06:25}[Directory]{06:27}\n in the center to show her around.\""
  },
  {
   "id": 111,
@@ -577,122 +577,122 @@
  {
   "id": 115,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:22}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:22} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:22} rules and play, OK?\""
  },
  {
   "id": 116,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:20}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:20} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:20} rules and play, OK?\""
  },
  {
   "id": 117,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:25}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:25} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:25} rules and play, OK?\""
  },
  {
   "id": 118,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:26}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:26} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:26} rules and play, OK?\""
  },
  {
   "id": 119,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:23}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:23} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:23} rules and play, OK?\""
  },
  {
   "id": 120,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、Ｆ．Ｈ．のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the F.H. rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the F.H. rules and play, OK?\""
  },
  {
   "id": 121,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、宇宙のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the Space rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the Space rules and play, OK?\""
  },
  {
   "id": 122,
   "ja": "「ねぇねぇ、ここにはないルールを\n　知っているんだってね。\n　じゃあ、{0E:21}のルールと\n　まぜて勝負しましょ？」",
-  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's play it mixed\n with the {0E:21} rules?\""
+  "en": "\"Hey, hey, I hear you know a rule\n we don't have here.\n Then let's mix in\n the {0E:21} rules and play, OK?\""
  },
  {
   "id": 123,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:22}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:22} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:22} rules and play?\""
  },
  {
   "id": 124,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:20}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:20} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:20} rules and play?\""
  },
  {
   "id": 125,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:25}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:25} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:25} rules and play?\""
  },
  {
   "id": 126,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:26}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:26} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:26} rules and play?\""
  },
  {
   "id": 127,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:23}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:23} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:23} rules and play?\""
  },
  {
   "id": 128,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　Ｆ．Ｈ．のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the F.H. rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the F.H. rules and play?\""
  },
  {
   "id": 129,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　宇宙のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the Space rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the Space rules and play?\""
  },
  {
   "id": 130,
   "ja": "「あっ、ここにはないルールを\n　知っているんだ。\n　{0E:21}のルールとまぜて勝負する？」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Play it mixed with the {0E:21} rules?\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Want to mix in the {0E:21} rules and play?\""
  },
  {
   "id": 131,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:22}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:22} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:22} rules and play!\""
  },
  {
   "id": 132,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:20}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:20} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:20} rules and play!\""
  },
  {
   "id": 133,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:25}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:25} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:25} rules and play!\""
  },
  {
   "id": 134,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:26}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:26} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:26} rules and play!\""
  },
  {
   "id": 135,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:23}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:23} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:23} rules and play!\""
  },
  {
   "id": 136,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、Ｆ．Ｈ．のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the F.H. rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the F.H. rules and play!\""
  },
  {
   "id": 137,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、宇宙のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the Space rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the Space rules and play!\""
  },
  {
   "id": 138,
   "ja": "「おっ、ここにはないルールを\n　知っているんだ。\n　よし、{0E:21}のルールとまぜて勝負だ」",
-  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, a match mixed with the {0E:21} rules!\""
+  "en": "\"Oh, so you know a rule\n we don't have here.\n Right, let's mix in the {0E:21} rules and play!\""
  },
  {
   "id": 139,
