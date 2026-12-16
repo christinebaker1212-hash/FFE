@@ -680,7 +680,7 @@
   "file": 210,
   "kind": "text",
   "ja": "{03:33}「ボム……、炎属性のモンスターね」",
-  "en": "{03:33}: \"Bomb... a Fire-element monster\""
+  "en": "{03:33}: \"Bomb... a Fire-element monster.\""
  },
  {
   "id": 4302,
@@ -701,7 +701,7 @@
   "file": 210,
   "kind": "text",
   "ja": "{03:33}「ボム……、炎属性のモンスターね」",
-  "en": "{03:33}: \"Bomb... a Fire-element monster\""
+  "en": "{03:33}: \"Bomb... a Fire-element monster.\""
  },
  {
   "id": 4400,
@@ -1186,7 +1186,7 @@
   "file": 232,
   "kind": "text",
   "ja": "{03:30}「まあいいか……オレたちがもらうさ」",
-  "en": "{03:30}: \"Whatever... We'll take it\""
+  "en": "{03:30}: \"Whatever... We'll take it.\""
  },
  {
   "id": 6508,
@@ -1351,14 +1351,14 @@
   "file": 234,
   "kind": "text",
   "ja": "バハムート「……恐るるべきは人間どもよ」",
-  "en": "Bahamut: \"...Humans are what is to be feared.\""
+  "en": "Bahamut: \"...Humans are the ones to fear.\""
  },
  {
   "id": 6711,
   "file": 234,
   "kind": "text",
   "ja": "バハムート「戦いに……こたえは見えたか？」",
-  "en": "Bahamut: \"In battle... found your answer?\""
+  "en": "Bahamut: \"Did battle... show you an answer?\""
  },
  {
   "id": 6712,
@@ -1453,7 +1453,7 @@
   "file": 236,
   "kind": "text",
   "ja": "「足止めさせてもらうぞ」",
-  "en": "\"I'll be holding you here.\""
+  "en": "\"I'll hold you right here!\""
  },
  {
   "id": 6905,
@@ -2006,7 +2006,7 @@
   "file": 250,
   "kind": "text",
   "ja": "ちょっと、びびったみたいだ",
-  "en": "It seems a little scared"
+  "en": "It seems a little scared."
  },
  {
   "id": 8302,
@@ -2027,7 +2027,7 @@
   "file": 250,
   "kind": "text",
   "ja": "ちょっと、びびったみたいだ",
-  "en": "It seems a little scared"
+  "en": "It seems a little scared."
  },
  {
   "id": 8400,
@@ -2043,14 +2043,14 @@
   "file": 251,
   "kind": "text",
   "ja": "ジャボテンダーは、あせっている",
-  "en": "Jabotender is panicking"
+  "en": "Jabotender is panicking."
  },
  {
   "id": 8402,
   "file": 251,
   "kind": "text",
   "ja": "ジャボテンダーは、あせっている",
-  "en": "Jabotender is panicking"
+  "en": "Jabotender is panicking."
  },
  {
   "id": 8500,
@@ -2073,7 +2073,7 @@
   "file": 252,
   "kind": "text",
   "ja": "サイファー「この俺が負けただと！？」",
-  "en": "Seifer: \"Me... lost!?\""
+  "en": "Seifer: \"I, of all people, lost!?\""
  },
  {
   "id": 8503,
@@ -2087,7 +2087,7 @@
   "file": 252,
   "kind": "text",
   "ja": "サイファー「俺は死なねえよ、夢をかなえるまではな！」",
-  "en": "Seifer: \"I won't die, not till my dream's real!\""
+  "en": "Seifer: \"I won't die till my dream comes true!\""
  },
  {
   "id": 8505,
@@ -2240,14 +2240,14 @@
   "file": 255,
   "kind": "text",
   "ja": "{03:34}「だから来たの！　わたしも戦うから」",
-  "en": "{03:34}: \"That's why I came! I'll fight too\""
+  "en": "{03:34}: \"That's why I came! I'll fight too.\""
  },
  {
   "id": 8803,
   "file": 255,
   "kind": "text",
   "ja": "{03:32}「あのままじゃカッコ悪すぎだよな」",
-  "en": "{03:32}: \"Leaving it like that'd be way too uncool\""
+  "en": "{03:32}: \"Leaving it like that'd be way too uncool.\""
  },
  {
   "id": 8804,
@@ -2316,7 +2316,7 @@
   "file": 258,
   "kind": "text",
   "ja": "{03:31}「なんだぁ？　こいつは」",
-  "en": "{03:31}: \"Huh? What's this thing\""
+  "en": "{03:31}: \"Huh? What's this thing?\""
  },
  {
   "id": 9102,
@@ -2337,7 +2337,7 @@
   "file": 258,
   "kind": "text",
   "ja": "{03:31}「なんだぁ？　こいつは」",
-  "en": "{03:31}: \"Huh? What's this thing\""
+  "en": "{03:31}: \"Huh? What's this thing?\""
  },
  {
   "id": 9200,
@@ -2374,7 +2374,7 @@
   "file": 259,
   "kind": "text",
   "ja": "{03:31}「おい、今のうちに逃げようぜ」",
-  "en": "{03:31}: \"Hey, let's run while we can\""
+  "en": "{03:31}: \"Hey, let's run while we can.\""
  },
  {
   "id": 9205,
@@ -2388,14 +2388,14 @@
   "file": 259,
   "kind": "text",
   "ja": "{03:30}「よし、撤収だ」",
-  "en": "{03:30}: \"Right, we're pulling out\""
+  "en": "{03:30}: \"Right, we're pulling out.\""
  },
  {
   "id": 9207,
   "file": 259,
   "kind": "text",
   "ja": "{05:20}、{05:21}を同時に押し続けると逃げられます",
-  "en": "Hold {05:20} and {05:21} together to escape"
+  "en": "Hold {05:20} and {05:21} together to escape."
  },
  {
   "id": 9208,
@@ -2565,7 +2565,7 @@
   "file": 267,
   "kind": "text",
   "ja": "イデア「負けたか……　使えぬ男よ」",
-  "en": "Edea: \"Defeated... Useless man.\""
+  "en": "Edea: \"So he lost... What a useless man.\""
  },
  {
   "id": 10002,
@@ -2586,7 +2586,7 @@
   "file": 267,
   "kind": "text",
   "ja": "イデア「負けたか……　使えぬ男よ」",
-  "en": "Edea: \"Defeated... Useless man.\""
+  "en": "Edea: \"So he lost... What a useless man.\""
  },
  {
   "id": 10100,
@@ -2716,14 +2716,14 @@
   "file": 269,
   "kind": "text",
   "ja": "{03:33}「ガルバディアの対人兵器ね」",
-  "en": "{03:33}: \"Galbadia's anti-personnel weapon\""
+  "en": "{03:33}: \"It's Galbadia's anti-personnel weapon.\""
  },
  {
   "id": 10205,
   "file": 269,
   "kind": "text",
   "ja": "{03:30}「行くぞ！　一気にたたきつぶす！」",
-  "en": "{03:30}: \"Let's go! We crush it in one go!\""
+  "en": "{03:30}: \"Let's go! We'll crush it in one go!\""
  },
  {
   "id": 10206,
@@ -2746,7 +2746,7 @@
   "file": 270,
   "kind": "text",
   "ja": "{03:30}「骨のモンスター……アンデッドだな」",
-  "en": "{03:30}: \"A bone monster... undead\""
+  "en": "{03:30}: \"A bone monster... it's undead.\""
  },
  {
   "id": 10302,
@@ -2833,7 +2833,7 @@
   "file": 275,
   "kind": "text",
   "ja": "「作戦どおり、ガーデンの人間は全て処理しろ！」",
-  "en": "\"As planned, dispose of all in the Garden!\""
+  "en": "\"As planned, dispose of all Garden personnel!\""
  },
  {
   "id": 10802,
@@ -3244,7 +3244,7 @@
   "file": 288,
   "kind": "text",
   "ja": "「おまえの思う、最も強い者を召喚してやろう」",
-  "en": "\"I'll summon the strongest one you imagine.\""
+  "en": "\"I'll summon the strongest you can imagine.\""
  },
  {
   "id": 12102,
@@ -3279,7 +3279,7 @@
   "file": 288,
   "kind": "text",
   "ja": "「おまえの思う、最も強い者を召喚してやろう」",
-  "en": "\"I'll summon the strongest one you imagine.\""
+  "en": "\"I'll summon the strongest you can imagine.\""
  },
  {
   "id": 12200,
@@ -3323,7 +3323,7 @@
   "file": 289,
   "kind": "text",
   "ja": "「本当のＧ．Ｆ．の恐ろしさはそんなものではない」",
-  "en": "\"The true terror of G.F. is no such thing.\""
+  "en": "\"The true terror of G.F. is nothing like that.\""
  },
  {
   "id": 12206,
@@ -3464,7 +3464,7 @@
   "file": 293,
   "kind": "text",
   "ja": "「すべての時間を圧縮し」",
-  "en": "\"I shall compress all time.\""
+  "en": "\"I shall compress all time,\""
  },
  {
   "id": 12605,
@@ -3478,49 +3478,49 @@
   "file": 293,
   "kind": "text",
   "ja": "アルティミシア「思い出したことがあるかい」",
-  "en": "Ultimecia: \"Have you ever remembered.\""
+  "en": "Ultimecia: \"Have you ever thought back\""
  },
  {
   "id": 12607,
   "file": 293,
   "kind": "text",
   "ja": "「子供の頃を」",
-  "en": "\"your childhood.\""
+  "en": "\"on your childhood?\""
  },
  {
   "id": 12608,
   "file": 293,
   "kind": "text",
   "ja": "「その感触」",
-  "en": "\"how it felt.\""
+  "en": "\"How it felt...\""
  },
  {
   "id": 12609,
   "file": 293,
   "kind": "text",
   "ja": "「そのときの言葉」",
-  "en": "\"the words of that time.\""
+  "en": "\"The words of that time...\""
  },
  {
   "id": 12610,
   "file": 293,
   "kind": "text",
   "ja": "「そのときの気持ち」",
-  "en": "\"the feelings of that time.\""
+  "en": "\"The feelings of that time...\""
  },
  {
   "id": 12611,
   "file": 293,
   "kind": "text",
   "ja": "「大人になっていくにつれ」",
-  "en": "\"As you grow up.\""
+  "en": "\"As you grow up,\""
  },
  {
   "id": 12612,
   "file": 293,
   "kind": "text",
   "ja": "「何かを残して　何かを捨てていくのだろう」",
-  "en": "\"you keep some things  and cast others away.\""
+  "en": "\"you keep some things and cast others away.\""
  },
  {
   "id": 12613,
@@ -3534,14 +3534,14 @@
   "file": 293,
   "kind": "text",
   "ja": "「にぎりしめても」",
-  "en": "\"Even if you hold it tight.\""
+  "en": "\"Even if you hold it tight,\""
  },
  {
   "id": 12615,
   "file": 293,
   "kind": "text",
   "ja": "「ひらいたと同時に離れていく」",
-  "en": "\"the moment you open your hand  it's gone.\""
+  "en": "\"the moment you open your hand, it's gone.\""
  },
  {
   "id": 12616,
@@ -3819,7 +3819,7 @@
   "file": 300,
   "kind": "text",
   "ja": "「か弱き人間の身で、いどもうというのか……？」",
-  "en": "\"do you dare challenge me, as frail humans...?\""
+  "en": "\"would you frail humans dare challenge me...?\""
  },
  {
   "id": 13304,
@@ -3849,7 +3849,7 @@
   "file": 301,
   "kind": "text",
   "ja": "ウェッジ「こいつらに関わるとロクな事がないな」",
-  "en": "Wedge: \"Nothing good comes of these guys.\""
+  "en": "Wedge: \"These guys are never good news.\""
  },
  {
   "id": 13403,
@@ -4037,7 +4037,7 @@
   "file": 304,
   "kind": "text",
   "ja": "雷神「サイファーがライバルと認めるだけはあるもんよ」",
-  "en": "Raijin: \"Worthy of Seifer's rival, ya know.\""
+  "en": "Raijin: \"Seifer's rival, all right, ya know.\""
  },
  {
   "id": 13706,
@@ -4131,7 +4131,7 @@
   "file": 309,
   "kind": "text",
   "ja": "{03:30}「化け物め……」",
-  "en": "{03:30}: \"Monster...\""
+  "en": "{03:30}: \"Damn monster...\""
  },
  {
   "id": 14203,
