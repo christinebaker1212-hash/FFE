@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "{06:25}【デリングシティ駅前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 44,

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "キスティス\n「私たちが魔女をここで足止めしておく。\n　そしたら後はあなたたちの出番よ」",
-  "en": "Quistis\n\"We hold the Witch here.\n Then it's your turn.\""
+  "en": "Quistis\n\"We'll hold the Witch here.\n Then it's your turn.\""
  },
  {
   "id": 6,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゼル\n「そういわれたって……」",
-  "en": "Zell\n\"Even if you say that...\""
+  "en": "Zell\n\"You say that, but...\""
  },
  {
   "id": 14,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "カーウェイ大佐\n「この瞬間、{06:22}【凱旋門チーム】{06:27}は\n　制御盤を操作、鉄格子を降ろす」",
-  "en": "Colonel Caraway\n\"At this moment, the {06:22}[Arch Team]{06:27}\n operates the control panel, lowers the bars.\""
+  "en": "Colonel Caraway\n\"At this moment, the {06:22}[Arch Team]{06:27}\n works the control panel and lowers the bars.\""
  },
  {
   "id": 16,
   "ja": "カーウェイ大佐\n「魔女を凱旋門に閉じ込めるのだ」",
-  "en": "Colonel Caraway\n\"They trap the Witch in the arch.\""
+  "en": "Colonel Caraway\n\"The Witch will be trapped in the arch.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "カーウェイ大佐\n「ただし」{01}「外に出ても問題は起こさないでくれよ」",
-  "en": "Colonel Caraway\n\"However.\"{01}\"Don't cause any trouble when you're out.\""
+  "en": "Colonel Caraway\n\"One thing, though.\"{01}\"Don't cause any trouble when you're out.\""
  },
  {
   "id": 19,

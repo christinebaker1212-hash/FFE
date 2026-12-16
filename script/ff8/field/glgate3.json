@@ -172,12 +172,12 @@
  {
   "id": 34,
   "ja": "{06:25}【大統領官邸前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to {06:25}[Presidential Residence]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to {06:25}[Presidential Residence]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 35,
   "ja": "{06:25}【デリングシティ駅前】{06:27}行きです。\nのりますか？\nはい\nいいえ",
-  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWill you ride?\nYes\nNo"
+  "en": "This goes to {06:25}[Deling City Station]{06:27}.\nWould you like to ride?\nYes\nNo"
  },
  {
   "id": 36,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "「Ｇ．Ｆ．カードやキャラクターカードは\n　この世に一枚しかないからのぉ」",
-  "en": "\"G.F. cards and Character cards,\n there's only one of each in the world, y'see.\""
+  "en": "\"There's only one of each G.F. card\n and Character card in the world, y'see.\""
  },
  {
   "id": 38,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "{0E:20}兵\n「鬼に金棒、{0E:20}に魔女ってね。\n　ま、恐いもんなしってか？がはははは！」",
-  "en": "{0E:20} Soldier\n\"A club for an ogre, a Witch for {0E:20}.\n Nothin' to fear now, eh?  Gahahahaha!\""
+  "en": "{0E:20} Soldier\n\"An ogre with a club, {0E:20} with a Witch.\n Nothin' to fear now, eh?  Gahahahaha!\""
  },
  {
   "id": 41,

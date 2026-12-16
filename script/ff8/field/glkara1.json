@@ -32,12 +32,12 @@
  {
   "id": 6,
   "ja": "{03:30}\n「いいから撃て」",
-  "en": "{03:30}\n\"Never mind, just shoot.\""
+  "en": "{03:30}\n\"Doesn't matter. Just shoot.\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「僕の銃弾が魔女を倒すんだ。\n　歴史に残る大事件だ」{01}「この{0E:20}の、世界の未来を\n　変えてしまうような事件だ」",
-  "en": "Irvine\n\"My bullet takes down the Witch.\n A huge event that'll go down in history.\"{01}\"An event that'll change the future\n of this {0E:20}, of the world.\""
+  "en": "Irvine\n\"My bullet takes down the Witch.\n A huge event that'll go down in history.\"{01}\"An event that'll change the future\n of {0E:20}, of the whole world.\""
  },
  {
   "id": 8,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:30}\n「たのむ」",
-  "en": "{03:30}\n\"Please\""
+  "en": "{03:30}\n\"I'm counting on you.\""
  },
  {
   "id": 18,
