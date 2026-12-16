@@ -2,92 +2,92 @@
  {
   "id": 0,
   "ja": "「あんた、お客さんみたいだよ。\n　行っておくれ！」",
-  "en": ""
+  "en": "\"Looks like you've got a customer, dear.\n Go on!\""
  },
  {
   "id": 1,
   "ja": "「なんだ？　泊まりでいいのか？」\n　ああ\n　ちがう",
-  "en": ""
+  "en": "\"What?  You want to stay the night?\"\n  Yeah\n  No"
  },
  {
   "id": 2,
   "ja": "「上の階、自由に使っていいぜ」",
-  "en": ""
+  "en": "\"Feel free to use the upstairs\""
  },
  {
   "id": 3,
   "ja": "「悪いが、今は宿屋しかやってないよ」",
-  "en": ""
+  "en": "\"Sorry, we're only running the inn right now\""
  },
  {
   "id": 4,
   "ja": "「昼間は客なんか来ないんだが\n　別段、やることもないしね」",
-  "en": ""
+  "en": "\"No customers come by in the daytime,\n but then, there's nothing much to do anyway\""
  },
  {
   "id": 5,
   "ja": "「ここで一服してると\n　いつの間にか日が沈んで\n　一日が終わってしまうのさ」",
-  "en": ""
+  "en": "\"When you take a break here,\n before you know it the sun goes down\n and the day's over\""
  },
  {
   "id": 6,
   "ja": "「あんたたちみたいな　よそ者は\n　この村では歓迎されないよ」",
-  "en": ""
+  "en": "\"Outsiders like you folks\n aren't welcome in this village\""
  },
  {
   "id": 7,
   "ja": "「宿くらいは貸してやるから\n　先を急いだ方がいいと思うけどね」",
-  "en": ""
+  "en": "\"I'll rent you a room at least,\n but I think you'd better move along\""
  },
  {
   "id": 8,
   "ja": "「金がないじゃないか」",
-  "en": ""
+  "en": "\"You don't have the money\""
  },
  {
   "id": 9,
   "ja": "「うちの旦那はカードやらないから\n　毎日がつまらないのよ」\nはい\nいいえ",
-  "en": ""
+  "en": "\"My husband doesn't play cards,\n so every day's so boring\"\nYes\nNo"
  },
  {
   "id": 10,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 11,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 12,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 13,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 14,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 15,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知っているって顔ね。\n　こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area.\n Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 18,
@@ -282,7 +282,7 @@
  {
   "id": 56,
   "ja": "クイーン\n「ここセントラで採用されている\n　ルールは以下のものです」",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Centra are as follows\""
  },
  {
   "id": 57,
@@ -332,7 +332,7 @@
  {
   "id": 66,
   "ja": "クイーン\n「このルールをセントラエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Centra area?\"\nYes\nNo"
  },
  {
   "id": 67,
@@ -467,6 +467,6 @@
  {
   "id": 93,
   "ja": "クイーン\n「ここセントラエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the Centra area\""
  }
 ]

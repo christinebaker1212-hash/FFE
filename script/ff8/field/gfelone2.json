@@ -12,131 +12,131 @@
  {
   "id": 2,
   "ja": "「ラグナおじちゃん、お客さんだよ」",
-  "en": ""
+  "en": "\"Uncle Laguna, you got a visitor\""
  },
  {
   "id": 3,
   "ja": "ラグナ\n「あ～？　オレに客？\n　どんなヤツだった？」",
-  "en": ""
+  "en": "Laguna\n\"Huh~?  A visitor for me?\n What kinda guy was it?\""
  },
  {
   "id": 4,
   "ja": "「変な服のおじさん。\n　いま、レインとはなしてるの」",
-  "en": ""
+  "en": "\"A mister in funny clothes.\n He's talkin' with Raine right now\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「ん？　店にいるのか？」",
-  "en": ""
+  "en": "Laguna\n\"Hm?  He's at the bar?\""
  },
  {
   "id": 6,
   "ja": "「そうだよ、だからエルが\n　ラグナおじちゃんをよびにきたの」",
-  "en": ""
+  "en": "\"Yeah, that's why Elle\n came to get you, Uncle Laguna\""
  },
  {
   "id": 7,
   "ja": "エル\n「えらい？」",
-  "en": ""
+  "en": "Elle\n\"Aren't I good?\""
  },
  {
   "id": 8,
   "ja": "ラグナ\n「えらくない！」",
-  "en": ""
+  "en": "Laguna\n\"Not good!\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「１人で危ないじゃないか。\n　モンスターに襲われたらどうするんだ？」",
-  "en": ""
+  "en": "Laguna\n\"It's dangerous all by yourself.\n What if a monster attacks you?\""
  },
  {
   "id": 10,
   "ja": "エル\n「となりだもん、だいじょうぶだよ！」",
-  "en": ""
+  "en": "Elle\n\"It's just next door, I'm okay!\""
  },
  {
   "id": 11,
   "ja": "ラグナ\n「となりでも危ないの！」",
-  "en": ""
+  "en": "Laguna\n\"Even next door's dangerous!\""
  },
  {
   "id": 12,
   "ja": "ラグナ\n「エルなんか小さくてかわいいから\n　モンスターに狙われてるんだぞ！」{01}「つかまって、ちゅーちゅー血を\n　吸われちゃうんだぞ！」",
-  "en": ""
+  "en": "Laguna\n\"Little Elle's so small and cute,\n the monsters are after you!\"{01}\"They'll grab you and go slurp slurp\n and suck your blood!\""
  },
  {
   "id": 13,
   "ja": "ラグナ\n「そんなことになったら\n　おじちゃんは泣いちゃうぞ～」",
-  "en": ""
+  "en": "Laguna\n\"If that happened,\n your Uncle'd cry, y'know~\""
  },
  {
   "id": 14,
   "ja": "エル\n「だいじょうぶだもん」{01}「ラグナおじちゃんよぶもん。\n　すぐきてくれるんだよね？」",
-  "en": ""
+  "en": "Elle\n\"I'm okay\"{01}\"I'll call Uncle Laguna.\n You'll come right away, right?\""
  },
  {
   "id": 15,
   "ja": "ラグナ\n「あ、待てよ、エルオーネ！」",
-  "en": ""
+  "en": "Laguna\n\"Ah, wait, Ellone!\""
  },
  {
   "id": 16,
   "ja": "ラグナ\n「ちくっと休むか……」\n（休む）\n（まだまだ働く）",
-  "en": ""
+  "en": "Laguna\n\"Take a little rest...?\"\n(Rest)\n(Keep working)"
  },
  {
   "id": 17,
   "ja": "ラグナ\n「ふひ～」",
-  "en": ""
+  "en": "Laguna\n\"Phew~\""
  },
  {
   "id": 18,
   "ja": "ラグナ\n「だよな～。\n　起きたばっかりだもんな」",
-  "en": ""
+  "en": "Laguna\n\"Yeah~.\n I only just woke up, after all\""
  },
  {
   "id": 19,
   "ja": "ラグナ\n「まだまだ行けるもんな」",
-  "en": ""
+  "en": "Laguna\n\"I can still keep goin'\""
  },
  {
   "id": 20,
   "ja": "ラグナ\n「さ～て、ひと休みすっかあ？」",
-  "en": ""
+  "en": "Laguna\n\"Aaall righty, time for a break?\""
  },
  {
   "id": 21,
   "ja": "キロス\n「ん？　どうした？」",
-  "en": ""
+  "en": "Kiros\n\"Hm?  What's wrong?\""
  },
  {
   "id": 22,
   "ja": "ラグナ\n「ときどき恐くなるんだよな」",
-  "en": ""
+  "en": "Laguna\n\"Sometimes I get scared, y'know\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「目がさめたらここじゃないどこかで\n　エルオーネがいなくて……」",
-  "en": ""
+  "en": "Laguna\n\"That I'll wake up somewhere that isn't here,\n and Ellone won't be there...\""
  },
  {
   "id": 24,
   "ja": "キロス\n「レインもいなくて？」",
-  "en": ""
+  "en": "Kiros\n\"And Raine won't be there?\""
  },
  {
   "id": 25,
   "ja": "ラグナ\n「オレ、どうしちまったんだろうな。\n　こんな気持ち……なんだこれ？」",
-  "en": ""
+  "en": "Laguna\n\"What the heck's happened to me?\n This feeling... what is this?\""
  },
  {
   "id": 26,
   "ja": "ラグナ\n「ああ、目が覚めても\n　この部屋でありますように！」{01}「このちっこいベッドで\n　目が覚めますように！」",
-  "en": ""
+  "en": "Laguna\n\"Ahh, when I wake up,\n please let me still be in this room!\"{01}\"Please let me wake up\n in this teeny bed!\""
  },
  {
   "id": 27,
   "ja": "キロス\n「変わったな、ラグナくん」",
-  "en": ""
+  "en": "Kiros\n\"You've changed, Laguna-kun\""
  }
 ]

@@ -7,147 +7,147 @@
  {
   "id": 1,
   "ja": "「１階レストラン、２階ラブリーホテルで～す。\n　ご宿泊は（仮）ギルで～す」\n（レストランだ）\n（…………宿泊だ）\n（用はなかったな）",
-  "en": ""
+  "en": "\"1st floor restaurant, 2nd floor Lovely Hotel~.\n A stay is (TEMP) Gil~\"\n(The restaurant)\n(......A stay)\n(Never mind)"
  },
  {
   "id": 2,
   "ja": "「ストランは休業中で～す」",
-  "en": ""
+  "en": "\"Estaurant is closed for now~\""
  },
  {
   "id": 3,
   "ja": "「泊って雰囲気ですね。\n　ではでは、ごゆっくり～」",
-  "en": ""
+  "en": "\"Feels like a stay, huh.\n Well then, enjoy~\""
  },
  {
   "id": 4,
   "ja": "「……私、それダメなんですよう」",
-  "en": ""
+  "en": "\"...I'm no good with that, y'know\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「……レ",
-  "en": ""
+  "en": "{03:30}\n\"...Re"
  },
  {
   "id": 6,
   "ja": "{03:30}\n「……宿",
-  "en": ""
+  "en": "{03:30}\n\"...Sta"
  },
  {
   "id": 7,
   "ja": "「……ふふふ」",
-  "en": ""
+  "en": "\"...Heh heh heh\""
  },
  {
   "id": 8,
   "ja": "「ふふ……やるんだね？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Heh heh... so you'll play?\"\nYes\nNo"
  },
  {
   "id": 9,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　バラムルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Balamb rules... heh heh?\""
  },
  {
   "id": 10,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　ガルバディアルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Galbadia rules... heh heh?\""
  },
  {
   "id": 11,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　トラビアルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Trabia rules... heh heh?\""
  },
  {
   "id": 12,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　セントラルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Centra rules... heh heh?\""
  },
  {
   "id": 13,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　ドールルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Dollet rules... heh heh?\""
  },
  {
   "id": 14,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　ＦＨルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With FH rules... heh heh?\""
  },
  {
   "id": 15,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　宇宙ルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Space rules... heh heh?\""
  },
  {
   "id": 16,
   "ja": "「うふふ……この地方にはないルールを\n　知っているみたいだな。\n　エスタルールで……ふふ？」",
-  "en": ""
+  "en": "\"Ufufu... looks like you know rules\n not found in this region.\n With Esta rules... heh heh?\""
  },
  {
   "id": 17,
   "ja": "「うふふ……カード５枚以上ないと\n　ゲームできないよ」",
-  "en": ""
+  "en": "\"Ufufu... you can't play\n without at least 5 cards\""
  },
  {
   "id": 18,
   "ja": "「手札オープンのルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Open Hand rule came to this town\""
  },
  {
   "id": 19,
   "ja": "「ドローのルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Draw rule came to this town\""
  },
  {
   "id": 20,
   "ja": "「ジャストのルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Just rule came to this town\""
  },
  {
   "id": 21,
   "ja": "「ランダム手札のルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Random Hand rule came to this town\""
  },
  {
   "id": 22,
   "ja": "「くりかえすのルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Repeat rule came to this town\""
  },
  {
   "id": 23,
   "ja": "「リトライのルールがこの街に伝わった」",
-  "en": ""
+  "en": "\"The Retry rule came to this town\""
  },
  {
   "id": 24,
   "ja": "「この街から手札オープンの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Open Hand rule\n died out in this town\""
  },
  {
   "id": 25,
   "ja": "「この街からドローの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Draw rule\n died out in this town\""
  },
  {
   "id": 26,
   "ja": "「この街からジャストの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Just rule\n died out in this town\""
  },
  {
   "id": 27,
   "ja": "「この街からランダム手札の\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Random Hand rule\n died out in this town\""
  },
  {
   "id": 28,
   "ja": "「この街からくりかえすの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Repeat rule\n died out in this town\""
  },
  {
   "id": 29,
   "ja": "「この街からリトライの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"The Retry rule\n died out in this town\""
  },
  {
   "id": 30,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "「ＦＨ」",
-  "en": ""
+  "en": "\"FH\""
  },
  {
   "id": 36,

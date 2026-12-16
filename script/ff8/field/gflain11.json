@@ -7,301 +7,301 @@
  {
   "id": 1,
   "ja": "ラグナ\n「な、あれからどれくらいだっけ？\n　オレたちのセントラ大脱出からよ」",
-  "en": ""
+  "en": "Laguna\n\"Hey, how long's it been again?\n Since our Great Escape from Centra\""
  },
  {
   "id": 2,
   "ja": "キロス\n「あれは……。\n　惨めな敗走と言うな、普通は」",
-  "en": ""
+  "en": "Kiros\n\"That was...\n Normally you'd call it a miserable rout\""
  },
  {
   "id": 3,
   "ja": "レイン\n「や～っぱり」",
-  "en": ""
+  "en": "Raine\n\"I kne~w it\""
  },
  {
   "id": 4,
   "ja": "キロス\n「ま、とにかく、あれから１年近くだ」",
-  "en": ""
+  "en": "Kiros\n\"Anyway, it's been nearly a year since then\""
  },
  {
   "id": 5,
   "ja": "ラグナ\n「オレはその半分以上はベッドの上だったぜ。\n　もう、身体中のホネがばらっばら」",
-  "en": ""
+  "en": "Laguna\n\"I spent more'n half of it in bed.\n Every bone in my body was in pieces\""
  },
  {
   "id": 6,
   "ja": "レイン\n「わたしが看病しました～」",
-  "en": ""
+  "en": "Raine\n\"I nursed him~\""
  },
  {
   "id": 7,
   "ja": "キロス\n「ありがとう。\n　私からも礼を言う」",
-  "en": ""
+  "en": "Kiros\n\"Thank you.\n Let me offer my thanks as well\""
  },
  {
   "id": 8,
   "ja": "キロス\n「私のケガは１ヶ月くらいで治って\n　そのあとは……あんたを捜していた」",
-  "en": ""
+  "en": "Kiros\n\"My injuries healed in about a month,\n and after that... I was looking for you\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「なんで？」",
-  "en": ""
+  "en": "Laguna\n\"How come?\""
  },
  {
   "id": 10,
   "ja": "キロス\n「軍を辞めて……まあ、退屈しのぎだな」{01}「あんたという娯楽がないと\n　人生は退屈だ」",
-  "en": ""
+  "en": "Kiros\n\"I quit the army... well, to kill boredom\"{01}\"Without the entertainment that is you,\n life is boring\""
  },
  {
   "id": 11,
   "ja": "ラグナ\n「ひでえこと言うよな。\n　オレは日々マジメに生きてるんだぜ」",
-  "en": ""
+  "en": "Laguna\n\"That's a rotten thing to say.\n I live every day all serious, y'know\""
  },
  {
   "id": 12,
   "ja": "レイン\n「でも、わかるわ」",
-  "en": ""
+  "en": "Raine\n\"But I understand\""
  },
  {
   "id": 13,
   "ja": "キロス\n「さて、何か聞きたいことは？」",
-  "en": ""
+  "en": "Kiros\n\"Now, anything you want to ask?\""
  },
  {
   "id": 14,
   "ja": "ラグナ\n「う～ん……」",
-  "en": ""
+  "en": "Laguna\n\"Hmmm...\""
  },
  {
   "id": 15,
   "ja": "（ウォードのことを聞かせてくれ）\n（……ジュリアのことを聞かせてくれ）\n（……ここはどこだ？）",
-  "en": ""
+  "en": "(Tell me about Ward)\n(...Tell me about Julia)\n(...Where is this?)"
  },
  {
   "id": 16,
   "ja": "（ウォードのことを聞かせてくれ）\n（……ジュリアのことを聞かせてくれ）\n{06:21}（……ここはどこだ？）{06:27}\n（……話はいいや、また今度な）",
-  "en": ""
+  "en": "(Tell me about Ward)\n(...Tell me about Julia)\n{06:21}(...Where is this?){06:27}\n(...Never mind the talk, some other time)"
  },
  {
   "id": 17,
   "ja": "ラグナ\n「ウォード、元気か？」",
-  "en": ""
+  "en": "Laguna\n\"How's Ward?\""
  },
  {
   "id": 18,
   "ja": "キロス\n「ウォードも軍をやめた」{01}「幸運にも就職が決まって\n　元気に働いている」",
-  "en": ""
+  "en": "Kiros\n\"Ward quit the army too\"{01}\"Luckily he landed a job,\n and he's working happily\""
  },
  {
   "id": 19,
   "ja": "ラグナ\n「なにやってんだ？」",
-  "en": ""
+  "en": "Laguna\n\"Doin' what?\""
  },
  {
   "id": 20,
   "ja": "キロス\n「Ｄ地区収容所でクリーンアップサービス」",
-  "en": ""
+  "en": "Kiros\n\"Cleanup service at the D-District Prison\""
  },
  {
   "id": 21,
   "ja": "ラグナ\n「ひゅ～」",
-  "en": ""
+  "en": "Laguna\n\"Whew~\""
  },
  {
   "id": 22,
   "ja": "ラグナ\n「ち～っと似合わねえけど\n　元気ならいっか」",
-  "en": ""
+  "en": "Laguna\n\"Doesn't su~it him much,\n but if he's doin' fine, I guess that's okay\""
  },
  {
   "id": 23,
   "ja": "キロス\n「結局、声は戻らなかった」{01}「まあ、顔を見れば\n　何が言いたいのかわかるけどな」",
-  "en": ""
+  "en": "Kiros\n\"In the end, his voice never came back\"{01}\"Well, if you look at his face,\n you can tell what he wants to say\""
  },
  {
   "id": 24,
   "ja": "ラグナ\n「……ジュリアはどうしてるのかな？」",
-  "en": ""
+  "en": "Laguna\n\"...I wonder how Julia's doin'?\""
  },
  {
   "id": 25,
   "ja": "キロス\n「……さあ」",
-  "en": ""
+  "en": "Kiros\n\"...Who knows\""
  },
  {
   "id": 26,
   "ja": "レイン\n「ジュリアって、歌手の？」",
-  "en": ""
+  "en": "Raine\n\"Julia, the singer?\""
  },
  {
   "id": 27,
   "ja": "キロス\n「そうだ」{01}「ラグナくんはジュリアにあこがれて\n　非番の夜は必ずクラブへ行ってた」",
-  "en": ""
+  "en": "Kiros\n\"That's right\"{01}\"Laguna-kun was smitten with Julia,\n and went to the club every night off duty\""
  },
  {
   "id": 28,
   "ja": "ラグナ\n「やめろよ！\n　いいじゃねっかよ～！」",
-  "en": ""
+  "en": "Laguna\n\"Cut it out!\n What's it matter, huh~!\""
  },
  {
   "id": 29,
   "ja": "レイン\n「ジュリアってクラブで歌ってたの？」",
-  "en": ""
+  "en": "Raine\n\"Julia sang at the club?\""
  },
  {
   "id": 30,
   "ja": "キロス\n「いや、歌っていなかった。\n　ピアノを弾いていただけだ」",
-  "en": ""
+  "en": "Kiros\n\"No, she didn't sing.\n She only played the piano\""
  },
  {
   "id": 31,
   "ja": "レイン\n「じゃあ、初めて歌った曲が\n　『アイズ・オン・ミー』なの？」",
-  "en": ""
+  "en": "Raine\n\"Then the first song she sang\n was 'Eyes On Me'?\""
  },
  {
   "id": 32,
   "ja": "ラグナ\n「ど、どんな歌だった？」",
-  "en": ""
+  "en": "Laguna\n\"Wh-what kinda song was it?\""
  },
  {
   "id": 33,
   "ja": "レイン\n「知らないの？」",
-  "en": ""
+  "en": "Raine\n\"You don't know it?\""
  },
  {
   "id": 34,
   "ja": "ラグナ\n「聞かせてくれなかったろ～？」",
-  "en": ""
+  "en": "Laguna\n\"You never let me hear it~, did ya?\""
  },
  {
   "id": 35,
   "ja": "レイン\n「あなたが音楽聞くなんて\n　思わなかったもの」{01}「曲はね、ああ、恋してるんだって\n　感じがして……私は好きよ」",
-  "en": ""
+  "en": "Raine\n\"I didn't think you\n listened to music\"{01}\"The song, well, it makes you feel\n like, ah, she's in love... I like it\""
  },
  {
   "id": 36,
   "ja": "キロス\n「最近結婚したらしいな」",
-  "en": ""
+  "en": "Kiros\n\"I hear she got married recently\""
  },
  {
   "id": 37,
   "ja": "レイン\n「そうそう！」{01}「軍の少佐と結婚したのよね。\n　カーウェイ少佐だっけ？」",
-  "en": ""
+  "en": "Raine\n\"That's right!\"{01}\"She married a Major in the army.\n Major Caraway, was it?\""
  },
  {
   "id": 38,
   "ja": "キロス\n「よく知らないな」",
-  "en": ""
+  "en": "Kiros\n\"I wouldn't know\""
  },
  {
   "id": 39,
   "ja": "レイン\n「ええと、雑誌に載ってたんだけど\n　好きな人が戦地に行って行方不明」{01}「それで落ち込んでるところを\n　少佐がはげましてくれて\n　それが結婚のキッカケなんだって」",
-  "en": ""
+  "en": "Raine\n\"Um, it was in a magazine,\n the man she loved went to war, went missing\"{01}\"And while she was feeling down,\n the Major cheered her up,\n and that's how they came to marry\""
  },
  {
   "id": 40,
   "ja": "キロス\n「……戦地に行った男の帰りを\n　待ったりはしないものなのか？」",
-  "en": ""
+  "en": "Kiros\n\"...So she doesn't wait for the man\n who went to war to come home?\""
  },
  {
   "id": 41,
   "ja": "ラグナ\n「いいじゃねえかよ、そんなことは！」",
-  "en": ""
+  "en": "Laguna\n\"Who cares about stuff like that!\""
  },
  {
   "id": 42,
   "ja": "ラグナ\n「ジュリアは結婚してシアワセなんだろ？\n　それでいいじゃねえか！」",
-  "en": ""
+  "en": "Laguna\n\"Julia's married and happy, right?\n Then that's fine, isn't it!\""
  },
  {
   "id": 43,
   "ja": "ラグナ\n「なあ、エル、そうだよな～」",
-  "en": ""
+  "en": "Laguna\n\"Right, Elle, isn't that so~\""
  },
  {
   "id": 44,
   "ja": "エルオーネ\n「そうだよな～」",
-  "en": ""
+  "en": "Ellone\n\"Isn't that so~\""
  },
  {
   "id": 45,
   "ja": "エルオーネ\n「ラグナおじちゃんはレインと」",
-  "en": ""
+  "en": "Ellone\n\"Uncle Laguna and Raine\""
  },
  {
   "id": 46,
   "ja": "ラグナ\n「あーーーーーーーーーーーッ！」",
-  "en": ""
+  "en": "Laguna\n\"Aaaaaaaaaaaaaaaaaaaaaaah!\""
  },
  {
   "id": 47,
   "ja": "ラグナ\n「この話はおしまいだ！」",
-  "en": ""
+  "en": "Laguna\n\"This conversation is over!\""
  },
  {
   "id": 48,
   "ja": "（元気でなによりだぜ～）",
-  "en": ""
+  "en": "(Glad he's doin' fine~)"
  },
  {
   "id": 49,
   "ja": "（まあ、ちょっとした思い出か～）",
-  "en": ""
+  "en": "(Well, it's just a little memory~)"
  },
  {
   "id": 50,
   "ja": "ラグナ\n「あ、また今度にしようぜ。\n　そろそろ仕事しなくちゃ」",
-  "en": ""
+  "en": "Laguna\n\"Ah, let's save it for another time.\n I gotta get to work soon\""
  },
  {
   "id": 51,
   "ja": "キロス\n「……そうか」",
-  "en": ""
+  "en": "Kiros\n\"...I see\""
  },
  {
   "id": 52,
   "ja": "ラグナ\n「んで、どうすんだ？\n　しばらくここにいられんだろ？」",
-  "en": ""
+  "en": "Laguna\n\"So, what're you gonna do?\n You can stay here for a while, right?\""
  },
  {
   "id": 53,
   "ja": "キロス\n「いいだろうか？」",
-  "en": ""
+  "en": "Kiros\n\"Would that be all right?\""
  },
  {
   "id": 54,
   "ja": "レイン\n「働かざるもの食うべからず。\n　それでよければどうぞ」",
-  "en": ""
+  "en": "Raine\n\"Those who don't work don't eat.\n If that's all right with you, go ahead\""
  },
  {
   "id": 55,
   "ja": "ラグナ\n「……妖精さん、来てるみたいだ」",
-  "en": ""
+  "en": "Laguna\n\"...Looks like the fairies are here\""
  },
  {
   "id": 56,
   "ja": "キロス\n「……妖精さん？\n　ああ、そう言われればそうだな」",
-  "en": ""
+  "en": "Kiros\n\"...Fairies?\n Ah, now that you mention it, so they are\""
  },
  {
   "id": 57,
   "ja": "ラグナ\n「じゃあ、今日の仕事は楽そうだな」",
-  "en": ""
+  "en": "Laguna\n\"Then today's work oughta be easy\""
  },
  {
   "id": 58,
   "ja": "キロス\n「バトルが楽しみだ」",
-  "en": ""
+  "en": "Kiros\n\"I'm looking forward to the battles\""
  },
  {
   "id": 59,
   "ja": "（いや、なんかいるのはわかるけど\n　なに言ってっかわかんねえんだよな……）",
-  "en": ""
+  "en": "(Well, I can tell somethin's there,\n but I can't make out what it's sayin'...)"
  },
  {
   "id": 60,
   "ja": "（……なんなんだよこれ）",
-  "en": ""
+  "en": "(...What the heck is this)"
  }
 ]
