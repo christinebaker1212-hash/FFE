@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "女の子\n「今ね、広い世界の話をしていたの」",
-  "en": "Girl\n\"Right now we were talking about the big world.\""
+  "en": "Girl\n\"We were just talking about the big wide world.\""
  },
  {
   "id": 1,
@@ -12,7 +12,7 @@
  {
   "id": 2,
   "ja": "女の子\n「そんなふうに、いろんな\n　世界を旅してみたいな」",
-  "en": "Girl\n\"I'd like to travel around\n all kinds of worlds like that.\""
+  "en": "Girl\n\"I wanna travel to\n all kinds of places like that.\""
  },
  {
   "id": 3,
@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「むかしむかし。\n　この世界ができたばかりのころ\n　世界には『ハイン』という強い神様がいました」",
-  "en": "\"Once upon a time,\n when this world had just been made,\n the world had a mighty god called 'Hyne'\""
+  "en": "\"Once upon a time,\n when this world had just been made,\n there lived a mighty god called 'Hyne.'\""
  },
  {
   "id": 7,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「そうだよ。　けれど、神様は起きてビックリしました。\n　人がいつのまにか、たくさんになっていたからです」",
-  "en": "\"Yes. But the god woke up and was shocked.\n Before he knew it, there were lots of people.\""
+  "en": "\"Yes. But when the god awoke, he was shocked.\n Without his noticing, the people had multiplied.\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「ハインは人を減らそうと考えて\n　ひどいことに、子供を消していきました」",
-  "en": "\"Hyne thought to reduce the people,\n and, cruelly, made the children disappear.\""
+  "en": "\"Hyne decided to thin out the people,\n and, cruelly, he made the children vanish.\""
  },
  {
   "id": 14,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "「そして、ハインとの戦いが始まりました。\n　人は小さいけれどね、たくさんの知恵を集めて\n　とうとう、ハインを追いつめました」",
-  "en": "\"And so the battle with Hyne began.\n People are small, you know, but they gathered\n much wisdom and finally cornered Hyne.\""
+  "en": "\"And so the battle with Hyne began.\n People are small, you see, but they pooled\n all their wisdom and finally cornered Hyne.\""
  },
  {
   "id": 17,
@@ -92,12 +92,12 @@
  {
   "id": 18,
   "ja": "「困ったハインはどうしたかと言うとね。\n　自分の半分を人に与えて\n　残りの半分になって、逃げてしまいました」",
-  "en": "\"And what did Hyne do in his trouble?\n He gave half of himself to the people,\n became the remaining half, and ran away.\""
+  "en": "\"And what did Hyne do in his fix?\n He gave half of himself to the people,\n and fled as the other half.\""
  },
  {
   "id": 19,
   "ja": "女の子\n「そんなことできるの？」",
-  "en": "Girl\n\"Can you do that?\""
+  "en": "Girl\n\"He could do that?\""
  },
  {
   "id": 20,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "「そうだなぁ。\n　すぐ近くにいるかもしれない。\n　おまえのことを見ているかもな」",
-  "en": "\"Let's see.\n It may be right nearby.\n It may be watching you.\""
+  "en": "\"Well now.\n It might be right nearby.\n It might be watching you.\""
  },
  {
   "id": 24,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "「今日もまた\n　坂道でおどかされたの！」",
-  "en": "\"He scared me on the\n hill road again today!\""
+  "en": "\"He jumped out and scared me\n on the hill again today!\""
  },
  {
   "id": 28,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "「そして、\n　滅びた{0E:26}……」",
-  "en": "\"And\n {0E:26}, which perished...\""
+  "en": "\"And\n {0E:26}, which fell to ruin...\""
  },
  {
   "id": 31,
@@ -182,7 +182,7 @@
  {
   "id": 36,
   "ja": "「この前のやつらは\n　{0E:20}って国だったんだって」",
-  "en": "\"Those guys the other day\n were from a country called {0E:20}\""
+  "en": "\"Those guys the other day\n were from a country called {0E:20}.\""
  },
  {
   "id": 37,
@@ -232,7 +232,7 @@
  {
   "id": 46,
   "ja": "おじいさん\n「なにはともあれ\n　みんな無事で良かった良かった」",
-  "en": "Old Man\n\"Be that as it may,\n I'm so glad everyone's safe.\""
+  "en": "Old Man\n\"Well, all in all,\n I'm just glad everyone's safe.\""
  },
  {
   "id": 47,
@@ -247,42 +247,42 @@
  {
   "id": 49,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことバラムのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Balamb rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Balamb's\n and play a game.\""
  },
  {
   "id": 50,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことガルバディアのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Galbadia rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Galbadia's\n and play a game.\""
  },
  {
   "id": 51,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことトラビアのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Trabia rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Trabia's\n and play a game.\""
  },
  {
   "id": 52,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことセントラのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Centra rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Centra's\n and play a game.\""
  },
  {
   "id": 53,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことドールのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Dollet rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Dollet's\n and play a game.\""
  },
  {
   "id": 54,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the F.H. rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with F.H.'s\n and play a game.\""
  },
  {
   "id": 55,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　ここと宇宙のルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Space rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Space's\n and play a game.\""
  },
  {
   "id": 56,
   "ja": "「おにいちゃんは、こことは違うルールを\n　知っているんでしょ？\n　こことエスタのルールをまぜて\n　ゲームをやりましょ」",
-  "en": "\"Mister, you know rules\n different from here, right?\n Let's mix in the Esta rules with ours\n and play a game.\""
+  "en": "\"Mister, you know rules\n they don't play around here, right?\n Let's mix the rules here with Esta's\n and play a game.\""
  },
  {
   "id": 57,

@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "受付の女性\n「こちらのお客さん\n　{0E:20}からいらしたそうよ」",
-  "en": "Receptionist\n\"This guest here\n came all the way from {0E:20}\""
+  "en": "Receptionist\n\"This guest here\n came all the way from {0E:20}.\""
  },
  {
   "id": 8,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "「ふふふ。\n　期待しないで、お待ちしております」",
-  "en": "\"Hehehe.\n I'll wait, without expectations.\""
+  "en": "\"Hehe.\n I'll wait, but I won't hold my breath.\""
  },
  {
   "id": 12,

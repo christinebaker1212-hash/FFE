@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ゼル\n「いいか、少しは遠慮しろよ！\n　オレはこう見えても、きれい好きなん……」",
-  "en": "Zell\n\"Listen, show a little restraint!\n I may not look it, but I'm a neat fr...\""
+  "en": "Zell\n\"Listen, try to have some manners!\n I may not look it, but I'm a neat fr...\""
  },
  {
   "id": 1,
@@ -12,12 +12,12 @@
  {
   "id": 2,
   "ja": "ゼル\n「おいっ！\n　言ってるそばから、飛び乗るな！」",
-  "en": "Zell\n\"Hey!\n Right as I'm sayin' it, don't jump on that!\""
+  "en": "Zell\n\"Hey!\n Don't go jumpin' on it the second I say that!\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「なんだよ～。\n　ゼルってば　、{09:40}か{09:30}な{09:30}り{09:50}、心せまーい」",
-  "en": "Selphie\n\"Jeez~.\n Zell, you're ,{09:40}re{09:30}al{09:30}ly{09:50}, sooo petty.\""
+  "en": "Selphie\n\"Jeez~.\n Zell, you're{09:40} re{09:30}al{09:30}ly{09:50} sooo petty.\""
  },
  {
   "id": 4,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "「感謝して欲しいくらいだよ。\n　ね、{03:30}」",
-  "en": "\"You oughta be thanking me.\n Right, {03:30}\""
+  "en": "\"You oughta be thanking me.\n Right, {03:30}?\""
  },
  {
   "id": 6,
   "ja": "{03:30}\nそう言われてみれば、そうだな\nいや、迷惑だろう",
-  "en": "{03:30}\nNow that you mention it, that's true\nNo, he'd mind"
+  "en": "{03:30}\nNow that you mention it, you're right\nNo, he probably minds"
  },
  {
   "id": 7,
@@ -42,12 +42,12 @@
  {
   "id": 8,
   "ja": "セルフィ\n「へ～！　{03:30}って、全然わかってない感じなのに\n　けっこう、わかってるんじゃん！」",
-  "en": "Selphie\n\"Ooh~! {03:30} seems totally clueless,\n but he gets it pretty well!\""
+  "en": "Selphie\n\"Ooh~! {03:30} acts like he doesn't get anything,\n but he totally gets it!\""
  },
  {
   "id": 9,
   "ja": "「それに比べて、ゼル君ってば\n　ぜんぜんダメ～」",
-  "en": "\"Compared to him, Zell\n is no good at aaall~\""
+  "en": "\"Zell, on the other hand,\n is just hopeless~\""
  },
  {
   "id": 10,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "「{03:30}君とゼル君の\n　ランクダウン、けってーい」",
-  "en": "\"{03:30} and Zell,\n rank down, it's decided.\""
+  "en": "\"{03:30} and Zell:\n demoted! It's deciiided.\""
  },
  {
   "id": 14,
