@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "{03:30}\n「……確かに……何だ？」",
-  "en": "{03:30}\n\"...Sure enough... what is it?\""
+  "en": "{03:30}\n\"...You're right... What is it?\""
  },
  {
   "id": 2,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "アーヴァイン\n「なになに～動くわけ？」",
-  "en": "Irvine\n\"What what~ it moves?\""
+  "en": "Irvine\n\"What, what~? It moves?\""
  },
  {
   "id": 9,
@@ -52,17 +52,17 @@
  {
   "id": 10,
   "ja": "{03:34}\n「なんなのかしら、ここ……\n　下に伸びてるみたいだけど」",
-  "en": "{03:34}\n\"What is this place...\n Looks like it extends downward.\""
+  "en": "{03:34}\n\"What is this place, I wonder...\n It looks like it goes further down.\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「……ところで、あれ、なんだろね？」",
-  "en": "{03:34}\n\"...By the way, what's that, I wonder?\""
+  "en": "{03:34}\n\"...By the way, what do you suppose that is?\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「多層構造みたいだなあ……\n　海底に何かあるのか？」",
-  "en": "Zell\n\"Looks like a multi-layer structure...\n Is somethin' on the seafloor?\""
+  "en": "Zell\n\"Looks like it's built in layers...\n Is there somethin' down on the seafloor?\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "アーヴァイン\n「おおがかりだね～、なにしてたんだろ？」",
-  "en": "Irvine\n\"Pretty large-scale~, what were they doing?\""
+  "en": "Irvine\n\"Big operation~. What were they up to?\""
  },
  {
   "id": 15,
@@ -107,12 +107,12 @@
  {
   "id": 21,
   "ja": "「リセットしました。　第２階層への扉ロック解除確認。\n　予備蒸気圧『{06:22}１６{06:27}』確保」",
-  "en": "\"Reset done.  Door lock to Level 2 released.\n Reserve steam pressure '{06:22}16{06:27}' secured.\""
+  "en": "\"Reset complete. Door lock to Level 2 released.\n Reserve steam pressure '{06:22}16{06:27}' secured.\""
  },
  {
   "id": 22,
   "ja": "「レポート\n　６層構造タワーにて海をつらぬき\n　海底遺跡までつながっています\n　{06:25}＝＝＝＝＝＝＝＝＝＝＝＝＝＝＝\n　{06:2B}▽{06:27}エネルギー不足により\n　下のルートは限定されていますが\n　エネルギー量を効率よく{06:22}選択{06:27}し\n　下層を回転させ、移動可能です」",
-  "en": "\"Report\n A 6-layer tower pierces the sea,\n connecting to undersea ruins\n {06:25}===================\n {06:2B}▽{06:27}Due to an energy shortage,\n routes below are limited, but by\n {06:22}selecting{06:27} energy amounts efficiently,\n lower layers can be rotated for travel.\""
+  "en": "\"Report\n A 6-layer tower pierces the sea,\n connecting to the undersea ruins.\n {06:25}===================\n {06:2B}▽{06:27}Due to an energy shortage,\n routes below are limited, but by\n {06:22}selecting{06:27} energy amounts efficiently,\n lower layers can be rotated for travel.\""
  },
  {
   "id": 23,
@@ -152,7 +152,7 @@
  {
   "id": 30,
   "ja": "{06:22}『{06:27}次の層よりエネルギー選択を{06:22}』",
-  "en": "{06:22}\"{06:27}Select energy from the next layer on{06:22}.\""
+  "en": "{06:22}\"{06:27}Energy selection begins at the next layer{06:22}.\""
  },
  {
   "id": 31,
