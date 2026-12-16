@@ -2,62 +2,62 @@
  {
   "id": 0,
   "ja": "ゼル\n「おい、{03:30}！\n　大丈夫か？！」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}!\n You okay?!\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「{03:30}、大丈夫？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, are you okay?\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「{03:30}、大丈夫なの？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, are you all right?\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「{03:30}、大丈夫なのか～？」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, you okay~?\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「……ああ」",
-  "en": ""
+  "en": "{03:30}\n\"...Yeah\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「もうダメかと思ったぜ。\n　おまえもそう思ったんじゃないのか？」",
-  "en": ""
+  "en": "Zell\n\"I thought you were done for.\n Didn't you think so too?\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「心配したぞ～」{01}「でも、{03:30}も\n　ちょっとドキドキだったんじゃないの？」",
-  "en": ""
+  "en": "{03:34}\n\"I was worried~\"{01}\"But, {03:30}, weren't you\n a little scared too?\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「今度ばかりは\n　ダメかと思ったわ」{01}「さすがのあなたも今回は\n　身の危険を感じたでしょ？」",
-  "en": ""
+  "en": "Quistis\n\"This time I really\n thought it was over\"{01}\"Even you must've felt\n you were in danger this time, right?\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「今回はマジで\n　ヤバかったんじゃないの～？」",
-  "en": ""
+  "en": "Irvine\n\"This time it was\n seriously dicey, wasn't it~?\""
  },
  {
   "id": 9,
   "ja": "（………………）\n　（確かにヤバかった）\n　（ヤバかったような気がする）\n　（……べつに）",
-  "en": ""
+  "en": "(.........)\n  (It was definitely dicey)\n  (I think it was dicey)\n  (...Not really)"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「確かに危険だったけど、今は\n　無事を喜んでる場合じゃない」{01}「ここにミサイルが\n　飛んできているかもしれないんだ。\n　それを忘れるな」",
-  "en": ""
+  "en": "{03:30}\n\"It was dangerous, sure, but now's\n no time to celebrate being safe\"{01}\"Missiles might be\n flying here.\n Don't forget that\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「危なかった{09:60}…{09:60}…{09:60}ような気がする。\n　{09:40}でも、そんなことはどうでもいい」{01}「今はミサイルからこのガーデンを\n　守らなければならないんだ。\n　喜ぶのはその後にしてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"It was close{09:60}...{09:60}...{09:60}I think.\n {09:40}But that doesn't matter\"{01}\"Right now we have to protect\n this Garden from the missiles.\n Celebrate after that\""
  },
  {
   "id": 12,
@@ -67,6 +67,6 @@
  {
   "id": 13,
   "ja": "{03:30}\n「そんなことより、先を急ごう」{01}「いつミサイルが来るか\n　わからないんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Never mind that, let's hurry on\"{01}\"There's no telling when\n the missiles will come\""
  }
 ]

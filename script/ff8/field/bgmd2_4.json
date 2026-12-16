@@ -2,257 +2,257 @@
  {
   "id": 0,
   "ja": "（……行き止まりか？）",
-  "en": ""
+  "en": "(...Dead end?)"
  },
  {
   "id": 1,
   "ja": "ゼル\n「またハシゴかよ……」",
-  "en": ""
+  "en": "Zell\n\"Another ladder...\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「え～っ、またハシゴのぼるの？」",
-  "en": ""
+  "en": "{03:34}\n\"Whaaa~, climb another ladder?\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「このハシゴをのぼるしか\n　他になさそうね……」",
-  "en": ""
+  "en": "Quistis\n\"Climbing this ladder looks like\n our only option...\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「またハシゴぉ～？\n　もうカンベンしてって感じぃ～」",
-  "en": ""
+  "en": "Irvine\n\"Another ladder~?\n Gimme a break already~\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「これはどこにつながってるんだ？」",
-  "en": ""
+  "en": "Zell\n\"Where's this lead?\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「これってどこにつながってるの？」",
-  "en": ""
+  "en": "{03:34}\n\"Where does this lead?\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「この先はどこにつながるのかしら？」",
-  "en": ""
+  "en": "Quistis\n\"Where does this lead, I wonder?\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「こりゃ～どこにつながってるんだ？」",
-  "en": ""
+  "en": "Irvine\n\"Where's this go~?\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「あそこか……」",
-  "en": ""
+  "en": "Zell\n\"Over there, huh...\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「あの部屋につながってるみたい」",
-  "en": ""
+  "en": "{03:34}\n\"Looks like it leads to that room\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「あの部屋につながってるみたいね……」",
-  "en": ""
+  "en": "Quistis\n\"It seems to lead to that room...\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「あそこにいけるみたいだねぇ」",
-  "en": ""
+  "en": "Irvine\n\"Looks like we can get over there\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「{03:30}、どうするんだ？」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, what're we doing?\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「{03:30}、どうする？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, what do we do?\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「{03:30}、どうするか決めて」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, decide what we do\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「{03:30}、どうするんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, what're we doing~?\""
  },
  {
   "id": 17,
   "ja": "（……また俺が決めるのか？）\n　（とにかく行くしかないだろ……）\n　（俺が様子を見てくるか……）\n　（誰かに様子を見てきてもらおう……）",
-  "en": ""
+  "en": "(...I'm deciding again?)\n  (We'll just have to go...)\n  (I'll go check it out...)\n  (I'll have someone check it out...)"
  },
  {
   "id": 18,
   "ja": "{03:30}\n「みんな行くしかないだろ。\n　他にどうしろって言うんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"We'll all just have to go.\n What else do you want me to do?\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「でもこのハシゴ、\n　３人つかまったら絶対やばいぜ」",
-  "en": ""
+  "en": "Zell\n\"But this ladder, with 3 on it,\n it's gonna give for sure\""
  },
  {
   "id": 20,
   "ja": "{03:34}\n「このハシゴ、ちょっとヤバそうだよ。\n　３人とも行くことはないんじゃない？」",
-  "en": ""
+  "en": "{03:34}\n\"This ladder looks kinda dicey.\n We don't all three need to go, do we?\""
  },
  {
   "id": 21,
   "ja": "キスティス\n「このハシゴ、大丈夫かしら？\n　他のよりも痛んでるようだけど……」",
-  "en": ""
+  "en": "Quistis\n\"Will this ladder hold?\n It looks more worn than the others...\""
  },
  {
   "id": 22,
   "ja": "アーヴァイン\n「このハシゴさぁ、な～んかボロっちいぜ。\n　３人もつかまって大丈夫なの～？」",
-  "en": ""
+  "en": "Irvine\n\"This ladder, man, it's kinda rickety.\n Is it okay with 3 hangin' on it~?\""
  },
  {
   "id": 23,
   "ja": "（………………）",
-  "en": ""
+  "en": "(.........)"
  },
  {
   "id": 24,
   "ja": "{03:30}\n「もういい、わかった」{01}「俺が行って様子を見てくる。\n　他の二人はここで待機していてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Fine, I get it\"{01}\"I'll go check it out.\n The other two, stand by here\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「俺が行って様子を見てくる。\n　他の二人はここで待機していてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"I'll go check it out.\n The other two, stand by here\""
  },
  {
   "id": 26,
   "ja": "（誰かに様子を見てきてもらうか？）",
-  "en": ""
+  "en": "(Have someone check it out?)"
  },
  {
   "id": 27,
   "ja": "（ゼルと{03:34}か……）",
-  "en": ""
+  "en": "(Zell and {03:34}, huh...)"
  },
  {
   "id": 28,
   "ja": "（ゼルとキスティスか……）",
-  "en": ""
+  "en": "(Zell and Quistis, huh...)"
  },
  {
   "id": 29,
   "ja": "（ゼルとアーヴァインか……）",
-  "en": ""
+  "en": "(Zell and Irvine, huh...)"
  },
  {
   "id": 30,
   "ja": "（{03:34}とゼルか……）",
-  "en": ""
+  "en": "({03:34} and Zell, huh...)"
  },
  {
   "id": 31,
   "ja": "（{03:34}とキスティスか……）",
-  "en": ""
+  "en": "({03:34} and Quistis, huh...)"
  },
  {
   "id": 32,
   "ja": "（{03:34}とアーヴァインか……）",
-  "en": ""
+  "en": "({03:34} and Irvine, huh...)"
  },
  {
   "id": 33,
   "ja": "（キスティスとゼルか……）",
-  "en": ""
+  "en": "(Quistis and Zell, huh...)"
  },
  {
   "id": 34,
   "ja": "（キスティスと{03:34}か……）",
-  "en": ""
+  "en": "(Quistis and {03:34}, huh...)"
  },
  {
   "id": 35,
   "ja": "（キスティスとアーヴァインか……）",
-  "en": ""
+  "en": "(Quistis and Irvine, huh...)"
  },
  {
   "id": 36,
   "ja": "（アーヴァインとゼルか……）",
-  "en": ""
+  "en": "(Irvine and Zell, huh...)"
  },
  {
   "id": 37,
   "ja": "（アーヴァインと{03:34}か……）",
-  "en": ""
+  "en": "(Irvine and {03:34}, huh...)"
  },
  {
   "id": 38,
   "ja": "（アーヴァインとキスティスか……）",
-  "en": ""
+  "en": "(Irvine and Quistis, huh...)"
  },
  {
   "id": 39,
   "ja": "（ゼルの場合…………）",
-  "en": ""
+  "en": "(If it's Zell......)"
  },
  {
   "id": 40,
   "ja": "（{03:34}の場合…………）",
-  "en": ""
+  "en": "(If it's {03:34}......)"
  },
  {
   "id": 41,
   "ja": "（キスティスの場合…………）",
-  "en": ""
+  "en": "(If it's Quistis......)"
  },
  {
   "id": 42,
   "ja": "（アーヴァインの場合…………）",
-  "en": ""
+  "en": "(If it's Irvine......)"
  },
  {
   "id": 43,
   "ja": "ゼル\n「{03:30}、どうした？」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, what's up?\""
  },
  {
   "id": 44,
   "ja": "{03:34}\n「{03:30}、どうしたの？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, what's wrong?\""
  },
  {
   "id": 45,
   "ja": "キスティス\n「{03:30}、どうかしたの？」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, is something wrong?\""
  },
  {
   "id": 46,
   "ja": "アーヴァイン\n「{03:30}、どうしたんだ～？」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, what's up~?\""
  },
  {
   "id": 47,
   "ja": "（………………）\n　（ちょっと気になっただけだ）\n　（……実は怖かった）\n　（……べつに）",
-  "en": ""
+  "en": "(.........)\n  (Something just bugged me)\n  (...Actually, I was scared)\n  (...Nothing)"
  },
  {
   "id": 48,
   "ja": "{03:30}\n「ちょっと気になっただけだ。\n　モンスターには気をつけろ」",
-  "en": ""
+  "en": "{03:30}\n\"Something just bugged me.\n Watch out for monsters\""
  },
  {
   "id": 49,
   "ja": "（……怖い？）{01}（一体、何が怖いんだ？）",
-  "en": ""
+  "en": "(...Scared?){01}(What on earth would I be scared of?)"
  },
  {
   "id": 50,
   "ja": "{03:30}\n「いや、何でもない」{01}「俺が戻るまで\n　ここを確保していてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"No, it's nothing\"{01}\"Until I get back,\n hold this spot\""
  },
  {
   "id": 51,
@@ -262,21 +262,21 @@
  {
   "id": 52,
   "ja": "ゼル\n「べつに？」",
-  "en": ""
+  "en": "Zell\n\"Nothing?\""
  },
  {
   "id": 53,
   "ja": "{03:34}\n「べつに？」",
-  "en": ""
+  "en": "{03:34}\n\"Nothing?\""
  },
  {
   "id": 54,
   "ja": "キスティス\n「べつに」",
-  "en": ""
+  "en": "Quistis\n\"Nothing.\""
  },
  {
   "id": 55,
   "ja": "アーヴァイン\n「べつにぃ～？」",
-  "en": ""
+  "en": "Irvine\n\"Nothiiing~?\""
  }
 ]

@@ -2,46 +2,46 @@
  {
   "id": 0,
   "ja": "{03:30}\n「オイル層だな……\n　ここは{06:22}【炎に弱い敵】{06:27}が多そうだ」{01}「炎属性の魔法をジャンクションすれば\n　戦いがずっとらくになる」",
-  "en": ""
+  "en": "{03:30}\n\"An oil layer...\n Looks like lots of {06:22}[fire-weak enemies]{06:27} here\"{01}\"If we junction fire-elemental magic,\n the fights will be much easier\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「俺たちは{06:22}【属性攻撃Ｊ】{06:27}のアビリティを……」\n（ああ、持っている）\n（いや、まだない）",
-  "en": ""
+  "en": "{03:30}\n\"We have the {06:22}[Elem-Atk-J]{06:27} ability...\"\n(Yeah, we have it)\n(No, not yet)"
  },
  {
   "id": 2,
   "ja": "{03:30}\n「{06:22}【属性攻撃Ｊ】{06:27}のアビリティをもっていれば\n　魔法をジャンクションさせることで物理攻撃に\n　その魔法の属性をプラスすることができるんだ」{01}「例えば{06:22}【ファイア】{06:27}を{06:22}【属攻】{06:27}にジャンクション\n　すれば、『たたかう』を選んだときの通常の武器攻撃に\n　{06:22}【炎の属性】{06:27}がプラスされることになる。\n　そうすれば炎に弱い敵には有利に戦えるだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"With the {06:22}[Elem-Atk-J]{06:27} ability, junctioning\n magic lets you add that magic's\n element to physical attacks\"{01}\"Say you junction {06:22}[Fire]{06:27} to {06:22}[Elem-Atk]{06:27}:\n your normal attack when you pick 'Fight'\n gets the {06:22}[fire element]{06:27} added.\n That gives you the edge on fire-weak foes\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「{06:22}【属攻】{06:27}に魔法をジャンクションする\n　やりかたは……」\n（忘れた……確認しておこう）\n（ちゃんとおぼえている）",
-  "en": ""
+  "en": "{03:30}\n\"The way to junction magic\n to {06:22}[Elem-Atk]{06:27} is...\"\n(Forgot... better check)\n(I remember it fine)"
  },
  {
   "id": 4,
   "ja": "{03:30}\n「{05:24}でメニューをひらき{06:22}【ジャンクション】\n　【ターゲットキャラ（例えば俺、{03:30}）】{06:27}を選ぶと\n　ジャンクション画面になる」{01}「{06:22}【ジャンクション】【まほう】{06:27}をえらぶと\n　カーソルが一番下の【能力値】のウインドウに移動する。\n　そこで{06:25}【方向キー左】{06:27}を押すと{06:22}【属性Ｊ】{06:27}の\n　ウインドウになる」{01}「{06:22}【属攻】{06:27}を選ぶとカーソルがそのキャラクターが\n　もっている魔法のウインドウに移動する。\n　{06:22}【ファイア】【ファイラ】【ファイガ】{06:27}などを\n　選べばジャンクション完了、というわけだ」",
-  "en": ""
+  "en": "{03:30}\n\"Open the menu with {05:24}, choose {06:22}[Junction]\n [Target character (say, me, {03:30})]{06:27},\n and you get the junction screen\"{01}\"Choose {06:22}[Junction] [Magic]{06:27} and the cursor\n moves to the [Stats] window at the bottom.\n Press {06:25}[Left on the D-pad]{06:27} there and it\n becomes the {06:22}[Elem-J]{06:27} window\"{01}\"Choose {06:22}[Elem-Atk]{06:27} and the cursor moves\n to the window of that character's magic.\n Pick {06:22}[Fire] [Fira] [Firaga]{06:27} or such,\n and the junction's done, see\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「じゃあ、実際にやってみるか……」",
-  "en": ""
+  "en": "{03:30}\n\"Well, let's actually try it...\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「準備ＯＫ、だよな？」\n（もう一度確認しておくか）\n（ＯＫ！）",
-  "en": ""
+  "en": "{03:30}\n\"Ready, right?\"\n(Better check once more)\n(OK!)"
  },
  {
   "id": 7,
   "ja": "{03:30}\n「属性に関してくわしく知りたいときはメニューの\n　{06:22}【チュートリアル】【ヘルプ】【属性】{06:27}を見ればいい」",
-  "en": ""
+  "en": "{03:30}\n\"To learn more about elements, see\n {06:22}[Tutorial] [Help] [Elements]{06:27} in the menu\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「さあ、行こうか」",
-  "en": ""
+  "en": "{03:30}\n\"Now, let's go\""
  }
 ]
