@@ -7,211 +7,211 @@
  {
   "id": 1,
   "ja": "（……ここはどこだ）",
-  "en": ""
+  "en": "(...Where am I)"
  },
  {
   "id": 2,
   "ja": "キスティス\n「あ、おかえりなさい、ゼル。\n　『あっちの世界』？」",
-  "en": ""
+  "en": "Quistis\n\"Oh, welcome back, Zell.\n 'The other world'?\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「おお」",
-  "en": ""
+  "en": "Zell\n\"Yeah\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「ラグナ、元気だった？」",
-  "en": ""
+  "en": "Selphie\n\"Was Laguna doing okay?\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「元気だったぜ。\n　友だち思いのいいやつだよな」",
-  "en": ""
+  "en": "Zell\n\"He was doin' fine.\n He's a good guy who cares about his friends\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「わからねえ、会えなかった」",
-  "en": ""
+  "en": "Zell\n\"Dunno, didn't get to see him\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「ウォードのこと\n　全部わかるわけじゃないけど……」",
-  "en": ""
+  "en": "Zell\n\"I don't get everything\n about Ward, but...\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「ラグナたちは{0E:26}ってところに行って\n　ヒドイ目にあったんだろ？」",
-  "en": ""
+  "en": "Zell\n\"Laguna and them went to a place called {0E:26}\n and got roughed up bad, right?\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「そのあと、ウォードだけ」",
-  "en": ""
+  "en": "Zell\n\"After that, just Ward\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「どこかの刑務所みたいなとこで\n　働くことになったんだ」",
-  "en": ""
+  "en": "Zell\n\"ended up workin' at some place\n like a prison somewhere\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「そしたらよ、しばらくしてから\n　ラグナがむかえに来てよ！」",
-  "en": ""
+  "en": "Zell\n\"And then, after a while,\n Laguna came to get him!\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「ウォードはすっげえ喜んでたぜ」",
-  "en": ""
+  "en": "Zell\n\"Ward was super happy\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「ウォードはタイクツでしょうがなくてよ」",
-  "en": ""
+  "en": "Zell\n\"Ward was bored outta his mind\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「またラグナたちといっしょに戦う夢みて\n　暮らしてるぜ」",
-  "en": ""
+  "en": "Zell\n\"He lives dreamin' of fightin' alongside\n Laguna and them again\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「それで、結局、この現象ってなに？」",
-  "en": ""
+  "en": "Quistis\n\"So, in the end, what is this phenomenon?\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「それをオレに聞くなって！」",
-  "en": ""
+  "en": "Zell\n\"Don't ask me that!\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「ね、ウォードって人、刑務所みたいなとこで\n　働いてるって言ったよね」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, you said that Ward guy works\n at some place like a prison, right\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「おう、そうだぜ」",
-  "en": ""
+  "en": "Zell\n\"Yeah, that's right\""
  },
  {
   "id": 19,
   "ja": "{03:34}\n「ウォードって人は\n　{0E:20}の人なんでしょ？」",
-  "en": ""
+  "en": "{03:34}\n\"That Ward guy is\n from {0E:20}, right?\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「うん、兵士だぜ」",
-  "en": ""
+  "en": "Zell\n\"Yeah, he's a soldier\""
  },
  {
   "id": 21,
   "ja": "キスティス\n「{03:30}はどうしたのかしら……。\n　彼もここに運ばれたのかしら……」",
-  "en": ""
+  "en": "Quistis\n\"What happened to {03:30}, I wonder....\n Was he brought here too...\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「刑務所といえば脱獄……。\n　どうせなら派手にいきたいよね～」",
-  "en": ""
+  "en": "Selphie\n\"Speaking of prisons, it's prison breaks....\n If we're gonna do it, let's go big~\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「わたし、よくわからないけど\n　ゼルは『あっちの世界』では\n　ウォードなんでしょ？」",
-  "en": ""
+  "en": "{03:34}\n\"I don't really get it, but\n in 'the other world', Zell,\n you're Ward, right?\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「さっきはな」",
-  "en": ""
+  "en": "Zell\n\"Just now I was\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「この部屋、見おぼえない？」",
-  "en": ""
+  "en": "{03:34}\n\"Don't you recognize this room?\""
  },
  {
   "id": 26,
   "ja": "（あるわけねえだろ……）",
-  "en": ""
+  "en": "(Course I don't...)"
  },
  {
   "id": 27,
   "ja": "（おいおいおい……こりゃあ）",
-  "en": ""
+  "en": "(Hey hey hey... this is...)"
  },
  {
   "id": 28,
   "ja": "ゼル\n「見おぼえあるぜ！」",
-  "en": ""
+  "en": "Zell\n\"I recognize it!\""
  },
  {
   "id": 29,
   "ja": "ゼル\n「みんな聞いてくれ！」{01}「ここはウォードが働いている刑務所だ！\n　ウォードは掃除してたぜ！」",
-  "en": ""
+  "en": "Zell\n\"Everybody listen!\"{01}\"This is the prison where Ward works!\n Ward was cleanin' it!\""
  },
  {
   "id": 30,
   "ja": "ゼル\n「同じような部屋がたくさんあってよ！」{01}「まちがいないぜ！」",
-  "en": ""
+  "en": "Zell\n\"There were tons of rooms just like this!\"{01}\"No doubt about it!\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「{0E:20}には反政府的な人を\n　入れるための刑務所があるの」",
-  "en": ""
+  "en": "{03:34}\n\"{0E:20} has a prison for\n putting away anti-government people\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「ウォードって人が働いてるのは\n　ここだと思うの」",
-  "en": ""
+  "en": "{03:34}\n\"I think this is where\n that Ward guy works\""
  },
  {
   "id": 33,
   "ja": "{03:34}\n「わたしたち、その中にいるんだわ。\n　きっとそうよ！」",
-  "en": ""
+  "en": "{03:34}\n\"We're inside it.\n I'm sure of it!\""
  },
  {
   "id": 34,
   "ja": "キスティス\n「魔女をおそって現行犯逮捕されたから\n　刑務所入りは当然と言えば当然ね」",
-  "en": ""
+  "en": "Quistis\n\"Caught red-handed attacking the Witch,\n so prison's only natural\""
  },
  {
   "id": 35,
   "ja": "{03:34}\n「大統領にはむかったんだもん\n　わたしたち、このまま処刑だわ……」",
-  "en": ""
+  "en": "{03:34}\n\"We defied the President.\n They'll just execute us like this...\""
  },
  {
   "id": 36,
   "ja": "キスティス\n「その大統領、もういないわ」",
-  "en": ""
+  "en": "Quistis\n\"That President's gone now\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「{0E:20}は魔女が支配する国に\n　なったんだ……」{01}「どうなるのかな、わたしたち」",
-  "en": ""
+  "en": "{03:34}\n\"{0E:20} has become a country\n ruled by a Witch...\"{01}\"What'll happen to us, I wonder\""
  },
  {
   "id": 38,
   "ja": "セルフィ\n「あんまり～、いいことなさそ」",
-  "en": ""
+  "en": "Selphie\n\"Nothin' too~ good, looks like\""
  },
  {
   "id": 39,
   "ja": "（マジでよう、どうなるんだ？）",
-  "en": ""
+  "en": "(Seriously, what's gonna happen?)"
  },
  {
   "id": 40,
   "ja": "（それによ、アーヴァインの野郎は\n　どこ行ったんだ？）",
-  "en": ""
+  "en": "(And besides, where'd that Irvine\n jerk go?)"
  },
  {
   "id": 41,
   "ja": "（いや、あんなヤツはどうでもいい）",
-  "en": ""
+  "en": "(Nah, who cares about that guy)"
  },
  {
   "id": 42,
   "ja": "（{03:30}……どこにいるんだ？\n　まさか魔女に……）",
-  "en": ""
+  "en": "({03:30}... where are you?\n Don't tell me the Witch...)"
  }
 ]
