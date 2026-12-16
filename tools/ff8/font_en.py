@@ -85,7 +85,8 @@ def build(root130):
     return bytes(d)
 
 def encode(text):
-    """English text (ASCII + “ ” ‘ ’ … —) -> FF8 bytes. Straight quotes become curly by position.
+    """English text (ASCII + “ ” ‘ ’ … —) -> FF8 bytes. Straight quotes become curly by position
+    (a ' after a space or opening bracket/quote is ‘, otherwise ’).
     Tokens: \\n -> 02, {XX} / {XX:YY} -> control bytes."""
     import re
     out = bytearray(); i = 0; prev = ' '
@@ -99,6 +100,7 @@ def encode(text):
         if ch == '\n': out.append(0x02); prev = ' '
         else:
             if ch == '"': ch = '“' if prev in ' \n([“‘-—' else '”'
+            elif ch == "'" and prev in ' \n([“‘-—': ch = '‘'
             out.append(CODE[ch]); prev = ch
         i += 1
     return bytes(out)

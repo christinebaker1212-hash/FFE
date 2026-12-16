@@ -402,7 +402,7 @@
  {
   "id": 80,
   "ja": "カードが５枚以上ないと\nゲームはできません",
-  "en": ""
+  "en": "You need at least 5 cards\nto play the game."
  },
  {
   "id": 81,
@@ -512,12 +512,12 @@
  {
   "id": 102,
   "ja": "「Ｆ．Ｈ．」",
-  "en": ""
+  "en": "\"F.H.\""
  },
  {
   "id": 103,
   "ja": "「宇宙」",
-  "en": ""
+  "en": "\"Space\""
  },
  {
   "id": 104,
@@ -527,7 +527,7 @@
  {
   "id": 105,
   "ja": "「オプションルール無し」",
-  "en": ""
+  "en": "\"No optional rules\""
  },
  {
   "id": 106,
@@ -537,7 +537,7 @@
  {
   "id": 107,
   "ja": "カードが５枚以上ないと\nゲームはできません",
-  "en": ""
+  "en": "You need at least 5 cards\nto play the game."
  },
  {
   "id": 108,

@@ -7,416 +7,416 @@
  {
   "id": 1,
   "ja": "カドワキ先生\n「あぁ、{03:30}\n　これから、試験なんだろ？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Ah, {03:30}.\n You've got your exam coming up, right?\""
  },
  {
   "id": 2,
   "ja": "カドワキ先生\n「ケガはもういいのかい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Is your injury all better now?\""
  },
  {
   "id": 3,
   "ja": "カドワキ先生\n「あんまり無茶するんじゃないよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Don't go doing anything too reckless.\""
  },
  {
   "id": 4,
   "ja": "カドワキ先生\n「ん、なんだい。\n　また、怪我でもしたのかい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Hm, what is it?\n Did you get yourself hurt again?\""
  },
  {
   "id": 5,
   "ja": "カドワキ先生\n「あぁ、{03:30}。\n　私はチョット保健室をあけるんで\n　後はよろしく頼むよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Ah, {03:30}.\n I'm stepping out of the infirmary a bit,\n so I'll leave things to you.\""
  },
  {
   "id": 6,
   "ja": "カドワキ先生\n「マスター派だ学園長派だって\n　いったい、何をやってるんだろうね\n　まったく」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Master's faction, Headmaster's faction...\n What on earth are they all doing,\n honestly.\""
  },
  {
   "id": 7,
   "ja": "カドワキ先生\n「あぁ、シド学園長かい？\n　見ての通り、ここにはいないよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Ah, Headmaster Cid?\n As you can see, he isn't here.\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「いったい、どこに……」",
-  "en": ""
+  "en": "{03:30}\n\"Where on earth...\""
  },
  {
   "id": 9,
   "ja": "カドワキ先生\n「さぁね、シュウなら\n　知ってるんじゃないのかい？」{01}「と、言っても、そのシュウも\n　何処にいるかわからないけどね」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Who knows. Wouldn't Xu\n know, maybe?\"{01}\"Mind you, nobody knows\n where Xu is either.\""
  },
  {
   "id": 10,
   "ja": "カドワキ先生\n「そうだ、学園長に\n　なんのようなんだい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Oh yes, what is it you\n want with the Headmaster?\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「ここにミサイルが\n　飛んでくるかもしれない」{01}「先生も逃げた方がいい」",
-  "en": ""
+  "en": "{03:30}\n\"Missiles may come\n flying in here.\"{01}\"You'd better get away too, Doctor.\""
  },
  {
   "id": 12,
   "ja": "カドワキ先生\n「なんだって！？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"What did you say?!\""
  },
  {
   "id": 13,
   "ja": "カドワキ先生\n「ますます\n　逃げるわけにはいかないね」{01}「私がいなくなったら\n　誰が怪我人をみるんだい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Then all the more reason\n I can't run away.\"{01}\"If I'm gone, who'll look\n after the injured?\""
  },
  {
   "id": 14,
   "ja": "カドワキ先生\n「{03:30}、薬がいるだろ\n　持っていきな」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"{03:30}, you'll need medicine.\n Take this with you.\""
  },
  {
   "id": 15,
   "ja": "『エリクサー』を手にいれた！",
-  "en": ""
+  "en": "Received \"Elixir\"!"
  },
  {
   "id": 16,
   "ja": "「うっ……\n　すまない……」",
-  "en": ""
+  "en": "\"Ugh...\n Thanks...\""
  },
  {
   "id": 17,
   "ja": "カドワキ先生\n「学園長に用かい？」\n（後でいい）\n（会いたい）",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Here to see the Headmaster?\"\n(It can wait.)\n(I want to see him.)"
  },
  {
   "id": 18,
   "ja": "カドワキ先生\n「ん、そうかいそうかい」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Mm, I see, I see.\""
  },
  {
   "id": 19,
   "ja": "カドワキ先生\n「う～ん、今、学園長はねえ……」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Hmmm, right now the Headmaster is...\""
  },
  {
   "id": 20,
   "ja": "シド学園長\n「カドワキさん、もう大丈夫です」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Mrs. Kadowaki, I'm all right now.\""
  },
  {
   "id": 21,
   "ja": "カドワキ先生\n「……ほんとにいいのかい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"...Are you really all right?\""
  },
  {
   "id": 22,
   "ja": "シド学園長\n「ええ。\n　もう、じゅうぶん泣かせてもらいました」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Yes.\n You've let me cry quite enough.\""
  },
  {
   "id": 23,
   "ja": "カドワキ先生\n「……無理するんじゃないよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"...Don't push yourself too hard.\""
  },
  {
   "id": 24,
   "ja": "カドワキ先生\n「いろいろ、あるんだよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"There's a lot going on, you know.\""
  },
  {
   "id": 25,
   "ja": "シド学園長\n『これからのみなさんの生活に関する\n　重要なお知らせです』",
-  "en": ""
+  "en": "Headmaster Cid\n\"This is an important announcement\n regarding your lives from here on.\""
  },
  {
   "id": 26,
   "ja": "シド学園長\n『ガーデンは移動装置の復旧作業中です』{01}『この作業が終わり次第、我々は\n　Ｆ・Ｈを離れ、旅に出ます』",
-  "en": ""
+  "en": "Headmaster Cid\n\"Garden's mobile device is under repair.\"{01}\"As soon as the work is done, we will\n leave F.H. and set out on a journey.\""
  },
  {
   "id": 27,
   "ja": "カドワキ先生\n「ん？　なんだいカードかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Hm? What's that, cards?\"\nYes\nNo"
  },
  {
   "id": 28,
   "ja": "カドワキ先生\n「昔はよくやったんだけどねぇ\n　最近は全然だよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"I used to play a lot in my day,\n but lately not at all.\""
  },
  {
   "id": 29,
   "ja": "カードが５枚以上ないと\nゲームはできません",
-  "en": ""
+  "en": "You need at least 5 cards\nto play the game."
  },
  {
   "id": 30,
   "ja": "カドワキ先生\n「すごいじゃないか{03:30}\n　ＣＣ団四天王を破ったんだって？」{01}「ん？\n　あぁ、早とちりするんじゃないよ。\n　私はもう、ＣＣ団とは関係ないよ」{01}「そうだねぇ\n　アンタには教えてもいいか……」{01}「私は長い事『キング』をしてたのさ。\n　でも、４年前に『彼女』に\n　キングの座をゆずったって訳だよ」{01}「『彼女』って誰だって？\n　悪いけど、こればっかりは\n　教えるわけにはいかないよ」{01}「自分で探すんだね。\n　でも、四天王を破ったんだから\n　そのうち、現れると思うよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Well, aren't you something, {03:30}.\n You beat the CC Group's Big Four?\"{01}\"Hm?\n Oh, don't jump to conclusions.\n I've got nothing to do with the CC Group now.\"{01}\"Let's see...\n I suppose I can tell you...\"{01}\"I was \"King\" for a long time.\n But four years ago I handed\n the King's seat over to \"her.\"\"{01}\"\"Her,\" who's that, you ask?\n Sorry, but this one thing\n I just can't tell you.\"{01}\"Find her yourself.\n But since you beat the Big Four,\n I expect she'll show up before long.\""
  },
  {
   "id": 31,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:22}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:22} rules.\""
  },
  {
   "id": 32,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:20}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:20} rules.\""
  },
  {
   "id": 33,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:25}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:25} rules.\""
  },
  {
   "id": 34,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:26}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:26} rules.\""
  },
  {
   "id": 35,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:23}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:23} rules.\""
  },
  {
   "id": 36,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「Ｆ．Ｈ．のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the F.H. rules.\""
  },
  {
   "id": 37,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「宇宙のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the Space rules.\""
  },
  {
   "id": 38,
   "ja": "カドワキ先生\n「ここにはないルールを\n　知っているんだね？」{01}「{0E:21}のルールとまぜて\n　やりましょうか」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So you know a rule\n we don't have here?\"{01}\"Let's play it mixed with\n the {0E:21} rules.\""
  },
  {
   "id": 39,
   "ja": "{06:25}『オープン』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule came to this Garden."
  },
  {
   "id": 40,
   "ja": "{06:25}『セイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule came to this Garden."
  },
  {
   "id": 41,
   "ja": "{06:25}『プラス』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule came to this Garden."
  },
  {
   "id": 42,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule came to this Garden."
  },
  {
   "id": 43,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this Garden."
  },
  {
   "id": 44,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to this Garden."
  },
  {
   "id": 45,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule came to this Garden."
  },
  {
   "id": 46,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule came to this Garden."
  },
  {
   "id": 47,
   "ja": "このガーデンから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in this Garden."
  },
  {
   "id": 48,
   "ja": "このガーデンから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 49,
   "ja": "このガーデンから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in this Garden."
  },
  {
   "id": 50,
   "ja": "このガーデンから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this Garden."
  },
  {
   "id": 51,
   "ja": "このガーデンから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this Garden."
  },
  {
   "id": 52,
   "ja": "このガーデンから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in this Garden."
  },
  {
   "id": 53,
   "ja": "このガーデンから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 54,
   "ja": "このガーデンから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in this Garden."
  },
  {
   "id": 55,
   "ja": "「{0E:22}」",
-  "en": ""
+  "en": "\"{0E:22}\""
  },
  {
   "id": 56,
   "ja": "「{0E:20}」",
-  "en": ""
+  "en": "\"{0E:20}\""
  },
  {
   "id": 57,
   "ja": "「{0E:25}」",
-  "en": ""
+  "en": "\"{0E:25}\""
  },
  {
   "id": 58,
   "ja": "「{0E:26}」",
-  "en": ""
+  "en": "\"{0E:26}\""
  },
  {
   "id": 59,
   "ja": "「{0E:23}」",
-  "en": ""
+  "en": "\"{0E:23}\""
  },
  {
   "id": 60,
   "ja": "「Ｆ．Ｈ．」",
-  "en": ""
+  "en": "\"F.H.\""
  },
  {
   "id": 61,
   "ja": "「宇宙」",
-  "en": ""
+  "en": "\"Space\""
  },
  {
   "id": 62,
   "ja": "「{0E:21}」",
-  "en": ""
+  "en": "\"{0E:21}\""
  },
  {
   "id": 63,
   "ja": "「オプションルール無し」",
-  "en": ""
+  "en": "\"No optional rules\""
  },
  {
   "id": 64,
   "ja": "カドワキ先生\n「おや、{03:30}」{01}「めずらしいね、おまえさんが\n　女子と歩いてるなんて。\n　彼女かい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Oh my, {03:30}.\"{01}\"That's rare, you out walking\n with a girl.\n Is she your girlfriend?\""
  },
  {
   "id": 65,
   "ja": "そうです\nいや、ただ案内してるだけ",
-  "en": ""
+  "en": "She is.\nNo, I'm just showing her around."
  },
  {
   "id": 66,
   "ja": "{03:30}\n「そうです」",
-  "en": ""
+  "en": "{03:30}\n\"She is.\""
  },
  {
   "id": 67,
   "ja": "{03:34}\n「ホンキ？　{03:30}？」",
-  "en": ""
+  "en": "{03:34}\n\"For real? {03:30}?\""
  },
  {
   "id": 68,
   "ja": "{03:34}\n「本気にしちゃうよ」",
-  "en": ""
+  "en": "{03:34}\n\"I'll take that seriously, you know.\""
  },
  {
   "id": 69,
   "ja": "ああ\n冗談だ",
-  "en": ""
+  "en": "Yeah.\nJust kidding."
  },
  {
   "id": 70,
   "ja": "{03:30}\n「ああ、本気だ」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, I'm serious.\""
  },
  {
   "id": 71,
   "ja": "{03:34}\n「て、てれるぜ」",
-  "en": ""
+  "en": "{03:34}\n\"G-gee, I'm blushing, pal.\""
  },
  {
   "id": 72,
   "ja": "{03:30}\n「本気で冗談を言ってる」",
-  "en": ""
+  "en": "{03:30}\n\"I'm seriously joking.\""
  },
  {
   "id": 73,
   "ja": "{03:30}\n「ああ、冗談だ」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, just kidding.\""
  },
  {
   "id": 74,
   "ja": "{03:34}\n「はぁ…」",
-  "en": ""
+  "en": "{03:34}\n\"Sigh...\""
  },
  {
   "id": 75,
   "ja": "{03:34}\n「ま、{03:30}にしては\n　ましな、冗談ですか」",
-  "en": ""
+  "en": "{03:34}\n\"Well, for {03:30}, I guess\n that was a decent joke.\""
  },
  {
   "id": 76,
   "ja": "{03:30}\n「いや、ただ案内してるだけです」",
-  "en": ""
+  "en": "{03:30}\n\"No, I'm just showing her around.\""
  },
  {
   "id": 77,
   "ja": "{03:34}\n「{03:30}…」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}...\""
  },
  {
   "id": 78,
   "ja": "{03:34}\n「こういう時は、嘘でも\n　『そうだ』くらい言えないかなぁ」",
-  "en": ""
+  "en": "{03:34}\n\"At times like this, can't you\n at least say \"she is,\" even as a lie?\""
  },
  {
   "id": 79,
   "ja": "{03:30}\n「じゃあ、『そうだ』」",
-  "en": ""
+  "en": "{03:30}\n\"Then, \"she is.\"\""
  },
  {
   "id": 80,
   "ja": "{03:34}\n「もう、いいって」",
-  "en": ""
+  "en": "{03:34}\n\"Forget it already.\""
  },
  {
   "id": 81,
   "ja": "カドワキ先生\n「ははははは\n　面白いねアンタたち」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Hahahaha,\n you two are a riot.\""
  },
  {
   "id": 82,
   "ja": "カドワキ先生\n「ああ、そうだ。アンタたち、シド学園長が\n　どこにいるか知らないかい？」{01}「あの人、働きすぎなんだよ。\n　どこかで会ったらね、\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Oh, that's right. Do you two know where\n Headmaster Cid is?\"{01}\"That man works too hard.\n If you run into him somewhere,\n tell him to come to the infirmary.\""
  },
  {
   "id": 83,
   "ja": "カドワキ先生\n「シド学園長に会ったら\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"If you see Headmaster Cid,\n tell him to come to the infirmary.\""
  }
 ]

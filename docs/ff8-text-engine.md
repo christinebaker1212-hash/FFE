@@ -96,7 +96,10 @@ field's **background** file (first file of the triple), found by tracing the cod
   cells of 12x12 per row.
 
 `tools/ff8/fieldfont.py` reads these blocks. The 8,384 used slots are 967 distinct bitmaps; each
-was read by eye from the game's own glyph and checked against the sentences that use it. The result
+was read by eye from the game's own glyph and then checked, one by one, against a sentence that
+uses it (lookalikes such as 撮/掃, 科/料, 般/船, 営/宮, 誉/営, 逮/速, 普/音, 郎/朗, 護/讃, 鍛/般,
+慮/虚, 璧/壁, 讐/誉, 嘆/喫, 渋/法 were caught this way). The main kanji table in `table.py` got
+the same context pass (fixes: 1ACF 窟, 1A92 刊, 1B74 菜, 1BE8 葉). The result
 is `script/ff8/field_kanji.json` (`{field: {"20": "丈", ...}}`). One bitmap is blank (all pixels 0;
 it is used, e.g. bcmin22a, cwwood1) and is written as `　`. Some fields use
 roman letters, symbols (◎★☆■◆▽□▼♂♪→↑※Ⅲ “ ” ［ ］ ＿ ￣) from this bank too.

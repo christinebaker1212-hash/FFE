@@ -2,406 +2,406 @@
  {
   "id": 0,
   "ja": "てすと",
-  "en": ""
+  "en": "test"
  },
  {
   "id": 1,
   "ja": "{03:30}\n「……」\n１階\n３階",
-  "en": ""
+  "en": "{03:30}\n\"...\"\n1st Floor\n3rd Floor"
  },
  {
   "id": 2,
   "ja": "「どうも。\n　そういえば、アナタ\n　ＳｅｅＤ試験、今日でしたよね？」{01}「試験当日まで課題のＧ．Ｆ．を\n　手に入れないなんて……」{01}「余裕ってやつですか？」",
-  "en": ""
+  "en": "\"Hello.\n Come to think of it, your\n SeeD exam is today, isn't it?\"{01}\"Not getting the assigned G.F.\n until the very day of the exam...\"{01}\"Is that what they call composure?\""
  },
  {
   "id": 3,
   "ja": "「どうも。\n　これからＳｅｅＤ試験ですよね？」{01}「こんなところをプラプラしていて\n　余裕ってやつですか？」",
-  "en": ""
+  "en": "\"Hello.\n You've got your SeeD exam now, right?\"{01}\"Wandering around a place like this...\n is that what they call composure?\""
  },
  {
   "id": 4,
   "ja": "「あれ？\n　初仕事もらったって聞きましたけど」{01}「こんなところ、うろついてるなんて……\n　余裕ってやつですか？」",
-  "en": ""
+  "en": "\"Huh?\n I heard you got your first job.\"{01}\"Loitering around a place like this...\n is that what they call composure?\""
  },
  {
   "id": 5,
   "ja": "「どうも。\n　さっきまで隠れてたら\n　こんな事になってました」{01}「やはりアナタは\n　こんなでも余裕ってやつですか？」",
-  "en": ""
+  "en": "\"Hello.\n I was hiding until a moment ago,\n and then all this happened.\"{01}\"So even like this, you still\n have that composure of yours?\""
  },
  {
   "id": 6,
   "ja": "「どうも。\n　大変な事になりましたよね」{01}「まさか、ガーデンが飛ぶとは\n　思いませんでした。\n　アナタは予想してました？」",
-  "en": ""
+  "en": "\"Hello.\n Things have gotten serious, huh.\"{01}\"I never dreamed the Garden\n would fly.\n Did you see it coming?\""
  },
  {
   "id": 7,
   "ja": "「どうも委員長\n　いつも、お疲れさまです」{01}「学園内の見回りですか？」",
-  "en": ""
+  "en": "\"Hello, Chairman.\n Thanks for all your hard work.\"{01}\"Patrolling the school grounds?\""
  },
  {
   "id": 8,
   "ja": "そうだ\n忘れてた……",
-  "en": ""
+  "en": "That's right.\nI forgot..."
  },
  {
   "id": 9,
   "ja": "「どうも」",
-  "en": ""
+  "en": "\"Hello.\""
  },
  {
   "id": 10,
   "ja": "「さ、さすが……\n　（自信家ですね……）」",
-  "en": ""
+  "en": "\"A-as expected...\n (So self-confident...)\""
  },
  {
   "id": 11,
   "ja": "「さ、さすが……\n　（大物ですね……）」",
-  "en": ""
+  "en": "\"A-as expected...\n (What a big shot...)\""
  },
  {
   "id": 12,
   "ja": "「どうも、あっ、そうだ\n　よかったら、どうですこれ」{01}「弟がくれたカードなんですが\n　どうにも、僕は興味がなくて……\n　もし、よろしかったら、どうぞ」",
-  "en": ""
+  "en": "\"Hello. Oh, that's right,\n how about this, if you like.\"{01}\"They're cards my little brother gave me,\n but I just have no interest in them...\n Please take them, if you'd like.\""
  },
  {
   "id": 13,
   "ja": "「えっ？\n　カードの遊び方ですか？」{01}「う～ん、私に聞くよりも\n　メニューを開いて、チュートリアルの\n　カード説明を見た方が\n　よくわかると思いますよ」",
-  "en": ""
+  "en": "\"Huh?\n How to play cards?\"{01}\"Hmmm, rather than asking me,\n I think you'd understand better\n if you opened the menu and read\n the card explanation in the Tutorial.\""
  },
  {
   "id": 14,
   "ja": "「それと、人とカードで\n　遊びたい場合は{05:27}で\n　話し掛けると『カードで遊ぼう』って\n　意味になるそうです」",
-  "en": ""
+  "en": "\"Also, if you want to play\n cards with someone, they say\n talking to them with {05:27} means\n \"Let's play cards.\"\""
  },
  {
   "id": 15,
   "ja": "「あっ、ちなみに\n　私はカードができませんので\n　あしからず」",
-  "en": ""
+  "en": "\"Oh, by the way,\n I can't play cards myself,\n so sorry about that.\""
  },
  {
   "id": 16,
   "ja": "会員Ｎｏ．１０９\n「あんまり\n　トゥリープ先生の手を\n　やかすんじゃねぇぞ」",
-  "en": ""
+  "en": "Member No. 109\n\"Don't you go giving\n Instructor Trepe\n too much trouble.\""
  },
  {
   "id": 17,
   "ja": "会員Ｎｏ．１０９\n「あぁ……\n　なんか、授業うける気が\n　半減してるよな……」",
-  "en": ""
+  "en": "Member No. 109\n\"Ahh...\n I've kinda lost half my will\n to sit through class...\""
  },
  {
   "id": 18,
   "ja": "会員Ｎｏ．１０９\n「もう、いったい何が起こってるんだよ！\n　ガーデンが移動できるなんて\n　聞いてねぇっちゅうの」",
-  "en": ""
+  "en": "Member No. 109\n\"What the heck is going on here!\n Nobody told me the Garden\n could move, dammit.\""
  },
  {
   "id": 19,
   "ja": "会員Ｎｏ．１０９\n「あっ、先生。\n　じゃないんですよね、もう……」{01}「あっ、俺、かげながら\n　応援してますからがんばって下さい」",
-  "en": ""
+  "en": "Member No. 109\n\"Oh, Instructor.\n That's not right anymore, is it...\"{01}\"Oh, I'm cheering you on from the\n sidelines, so hang in there.\""
  },
  {
   "id": 20,
   "ja": "会員Ｎｏ．１０９\n「おう！\n　一時はどうなる事かと思ったけど\n　人って慣れるもんだな」",
-  "en": ""
+  "en": "Member No. 109\n\"Yo!\n For a while I wondered what'd happen,\n but people sure get used to things.\""
  },
  {
   "id": 21,
   "ja": "会員Ｎｏ．１０９\n「お、委員長\n　がんばれよな、かげながら応援してるぜ」",
-  "en": ""
+  "en": "Member No. 109\n\"Oh, Chairman.\n Hang in there. I'm cheering you on.\""
  },
  {
   "id": 22,
   "ja": "会員Ｎｏ．１０９\n「おう、突然だけど\n　カードもらっちまったぜ」{01}「これ、結構いいな。\n　集めたくなってきたよ。\n　なんだったら、勝負しようぜ」",
-  "en": ""
+  "en": "Member No. 109\n\"Yo, out of the blue\n somebody gave me cards.\"{01}\"These are pretty good.\n Makes me want to collect them.\n If you want, let's have a match.\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「ＳｅｅＤ！\n　シード！\n　し～～どぉ～～！」",
-  "en": ""
+  "en": "Selphie\n\"SeeD!\n SEED!\n Seeeeeeed!\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「おう！\n　{03:30}！！\n　はやく教室戻ろうぜ」",
-  "en": ""
+  "en": "Zell\n\"Yo!\n {03:30}!!\n Let's hurry back to the classroom.\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「えっ？　なにって\n　いつもＳｅｅＤになった奴が\n　やってるだろ」{01}「クラスのみんなに挨拶！\n　その後は\n　就任パーティー！」",
-  "en": ""
+  "en": "Zell\n\"Huh? What do you mean, what?\n Everybody who becomes SeeD\n always does it, right?\"{01}\"Say hi to everyone in class!\n And after that,\n the inauguration party!\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「ＳｅｅＤばんざ～い」",
-  "en": ""
+  "en": "Zell\n\"Hooray for SeeD!\""
  },
  {
   "id": 27,
   "ja": "「ふっ、苦節１７年\n　ついに俺にも主役のチャンスが！」",
-  "en": ""
+  "en": "\"Heh, after 17 years of hardship,\n my chance to be the star has come!\""
  },
  {
   "id": 28,
   "ja": "「はっ！！\n　な、なんだい{03:30}」",
-  "en": ""
+  "en": "\"Hah!!\n Wh-what is it, {03:30}?\""
  },
  {
   "id": 29,
   "ja": "「（ふふ、いつの日かこのガーデンを\n　　動かすほどの男になってやる……）」",
-  "en": ""
+  "en": "\"(Heh heh, someday I'll be a man\n  who can move this whole Garden...)\""
  },
  {
   "id": 30,
   "ja": "「どうも。\n　さすがですね。\n　まさか、ダイヤを倒してしまうとは…」{01}「そうです、私がＣＣ団四天王が１人\n　カードプリンス『スペード』」{01}「ここまで、来た方は\n　ホントに久しぶりです……」{01}「さぁ、始めましょうか……\n　っと、知ってるとは思いますが\n　勝負をする時は{05:27}でお願いします」",
-  "en": ""
+  "en": "\"Hello.\n Impressive.\n To think you defeated Diamond...\"{01}\"That's right, I am one of the CC Group's\n Big Four, Card Prince \"Spade.\"\"{01}\"It's truly been a long time since\n anyone made it this far...\"{01}\"Now, shall we begin...\n Oh, I think you know this, but\n please use {05:27} to challenge me.\""
  },
  {
   "id": 31,
   "ja": "スペード\n「さぁ、勝負しましょう」\nはい\nいいえ",
-  "en": ""
+  "en": "Spade\n\"Now, let's have a match.\"\nYes\nNo"
  },
  {
   "id": 32,
   "ja": "カードが５枚以上ないと\nゲームはできません",
-  "en": ""
+  "en": "You need at least 5 cards\nto play the game."
  },
  {
   "id": 33,
   "ja": "スペード\n「ふぅ、なるほど強いですね……\n　私の負けです」{01}「世界中を旅してカードを\n　集めているだけはありますね」{01}「あなたは、あの人に似ている。\n　そしてまた、彼女のような才能も……」{01}「おっと、しゃべりすぎましたか」{01}「さて、四天王も残すところ\n　後１人となってしまいました。\n　でも『ハート』は強いですよ」{01}「カード歴わずか３ヶ月で\n　ＣＣ団トップまで成り上がった\n　天才です」{01}「でも私は\n　アナタに同じものを感じますよ……」{01}「さて少し、話が長くなって\n　しまったようです」{01}「敗者は去るとしましょう\n　それでは…」",
-  "en": ""
+  "en": "Spade\n\"Whew, I see, you are strong...\n I lose.\"{01}\"You truly live up to someone who\n travels the world collecting cards.\"{01}\"You resemble that person.\n And you have talent like hers, too...\"{01}\"Oops, have I said too much?\"{01}\"Well, only one of the Big Four\n now remains.\n But \"Heart\" is strong.\"{01}\"A genius who rose to the top\n of the CC Group with only\n three months of card experience.\"{01}\"But I sense the same thing\n in you...\"{01}\"Well, I seem to have gone on\n a little long.\"{01}\"The loser shall take his leave.\n Farewell...\""
  },
  {
   "id": 34,
   "ja": "「あっと、僕と戦いたい時は\n　いつでも、ここに来て下さい\n　よろしければ、お相手いたしましょう」{01}「では」",
-  "en": ""
+  "en": "\"Ah, whenever you want to play me,\n come here anytime.\n If you like, I'll be your opponent.\"{01}\"Good day.\""
  },
  {
   "id": 35,
   "ja": "スペード\n「どうも。\n　おひまでしたら、どうです１戦」",
-  "en": ""
+  "en": "Spade\n\"Hello.\n If you have time, how about a game?\""
  },
  {
   "id": 36,
   "ja": "スペード\n「いつでも、勝負\n　お受けしますよ」",
-  "en": ""
+  "en": "Spade\n\"I'll accept a match\n anytime.\""
  },
  {
   "id": 37,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:22}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:22} rules.\""
  },
  {
   "id": 38,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:20}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:20} rules.\""
  },
  {
   "id": 39,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:25}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:25} rules.\""
  },
  {
   "id": 40,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:26}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:26} rules.\""
  },
  {
   "id": 41,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:23}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:23} rules.\""
  },
  {
   "id": 42,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、Ｆ．Ｈ．のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the F.H. rules.\""
  },
  {
   "id": 43,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、宇宙のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the Space rules.\""
  },
  {
   "id": 44,
   "ja": "スペード\n「ここにはないルールを\n　知っているんですね？」{01}「では、{0E:21}のルールとまぜて\n　勝負しましょう」",
-  "en": ""
+  "en": "Spade\n\"So you know a rule\n we don't have here?\"{01}\"Then let's play mixed with\n the {0E:21} rules.\""
  },
  {
   "id": 45,
   "ja": "「こういうのって、覚えたては\n　やりたくて、しょうがねぇんだよ\n　って事で勝負、勝負」\nはい\nいいえ",
-  "en": ""
+  "en": "\"When you've just learned this stuff,\n you can't help wanting to play.\n So, a match, a match!\"\nYes\nNo"
  },
  {
   "id": 46,
   "ja": "カードが５枚以上ないと\nゲームはできません",
-  "en": ""
+  "en": "You need at least 5 cards\nto play the game."
  },
  {
   "id": 47,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:22}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:22} rule.\""
  },
  {
   "id": 48,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:20}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:20} rule.\""
  },
  {
   "id": 49,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:25}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:25} rule.\""
  },
  {
   "id": 50,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:26}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:26} rule.\""
  },
  {
   "id": 51,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:23}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:23} rule.\""
  },
  {
   "id": 52,
   "ja": "「なになに、新しいルールか？\n　よしよし、そのＦ．Ｈ．のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that F.H. rule.\""
  },
  {
   "id": 53,
   "ja": "「なになに、新しいルールか？\n　よしよし、その宇宙のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that Space rule.\""
  },
  {
   "id": 54,
   "ja": "「なになに、新しいルールか？\n　よしよし、その{0E:21}のルールとまぜて\n　勝負しようぜ」",
-  "en": ""
+  "en": "\"What's this, a new rule?\n All right, let's play it mixed\n with that {0E:21} rule.\""
  },
  {
   "id": 55,
   "ja": "{06:25}『オープン』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule came to this Garden."
  },
  {
   "id": 56,
   "ja": "{06:25}『セイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule came to this Garden."
  },
  {
   "id": 57,
   "ja": "{06:25}『プラス』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule came to this Garden."
  },
  {
   "id": 58,
   "ja": "{06:25}『ランダムハンド』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule came to this Garden."
  },
  {
   "id": 59,
   "ja": "{06:25}『サドンデス』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule came to this Garden."
  },
  {
   "id": 60,
   "ja": "{06:25}『リトライ』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule came to this Garden."
  },
  {
   "id": 61,
   "ja": "{06:25}『ウォールセイム』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule came to this Garden."
  },
  {
   "id": 62,
   "ja": "{06:25}『エレメンタル』{06:27}ルールがこのガーデンに伝わった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule came to this Garden."
  },
  {
   "id": 63,
   "ja": "このガーデンから{06:25}『オープン』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Open\"{06:27} rule died out in this Garden."
  },
  {
   "id": 64,
   "ja": "このガーデンから{06:25}『セイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 65,
   "ja": "このガーデンから{06:25}『プラス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Plus\"{06:27} rule died out in this Garden."
  },
  {
   "id": 66,
   "ja": "このガーデンから{06:25}『ランダムハンド』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Random Hand\"{06:27} rule died out in this Garden."
  },
  {
   "id": 67,
   "ja": "このガーデンから{06:25}『サドンデス』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Sudden Death\"{06:27} rule died out in this Garden."
  },
  {
   "id": 68,
   "ja": "このガーデンから{06:25}『リトライ』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Retry\"{06:27} rule died out in this Garden."
  },
  {
   "id": 69,
   "ja": "このガーデンから{06:25}『ウォールセイム』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Wall Same\"{06:27} rule died out in this Garden."
  },
  {
   "id": 70,
   "ja": "このガーデンから{06:25}『エレメンタル』{06:27}ルールがすたれていった",
-  "en": ""
+  "en": "{06:25}\"Elemental\"{06:27} rule died out in this Garden."
  },
  {
   "id": 71,
   "ja": "「{0E:22}」",
-  "en": ""
+  "en": "\"{0E:22}\""
  },
  {
   "id": 72,
   "ja": "「{0E:20}」",
-  "en": ""
+  "en": "\"{0E:20}\""
  },
  {
   "id": 73,
   "ja": "「{0E:25}」",
-  "en": ""
+  "en": "\"{0E:25}\""
  },
  {
   "id": 74,
   "ja": "「{0E:26}」",
-  "en": ""
+  "en": "\"{0E:26}\""
  },
  {
   "id": 75,
   "ja": "「{0E:23}」",
-  "en": ""
+  "en": "\"{0E:23}\""
  },
  {
   "id": 76,
   "ja": "「Ｆ．Ｈ．」",
-  "en": ""
+  "en": "\"F.H.\""
  },
  {
   "id": 77,
   "ja": "「宇宙」",
-  "en": ""
+  "en": "\"Space\""
  },
  {
   "id": 78,
   "ja": "「{0E:21}」",
-  "en": ""
+  "en": "\"{0E:21}\""
  },
  {
   "id": 79,
   "ja": "「オプションルール無し」",
-  "en": ""
+  "en": "\"No optional rules\""
  },
  {
   "id": 80,
   "ja": "『カード』を７枚手にいれた！",
-  "en": ""
+  "en": "Received 7 \"Cards\"!"
  }
 ]

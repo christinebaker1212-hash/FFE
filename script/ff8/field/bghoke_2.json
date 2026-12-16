@@ -12,92 +12,92 @@
  {
   "id": 2,
   "ja": "カドワキ先生\n「大丈夫……だね？」\n（ああ）\n（ひたいが痛む）",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"You're all right... aren't you?\"\n(Yeah.)\n(My forehead hurts.)"
  },
  {
   "id": 3,
   "ja": "「……はい」",
-  "en": ""
+  "en": "\"...Yes.\""
  },
  {
   "id": 4,
   "ja": "カドワキ先生\n「あんまりムチャするんじゃないよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Don't go doing anything too reckless.\""
  },
  {
   "id": 5,
   "ja": "「……ひたいが痛みます」",
-  "en": ""
+  "en": "\"...My forehead hurts.\""
  },
  {
   "id": 6,
   "ja": "カドワキ先生\n「そりゃ、仕方ないでしょうねえ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Well, that can't be helped, can it.\""
  },
  {
   "id": 7,
   "ja": "カドワキ先生\n「ん、目つきもしっかりしてきたね」{01}「もう、大丈夫そうだ。\n　自分の名前、言ってみな？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Mm, your eyes are steadier now, too.\"{01}\"Looks like you'll be fine now.\n Try telling me your name?\""
  },
  {
   "id": 8,
   "ja": "カドワキ先生\n「さてさて、あんたの指導教官は……」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Now then, your instructor is...\""
  },
  {
   "id": 9,
   "ja": "カドワキ先生\n「キスティス先生だね。\n　連絡するから、ちょっと待ってなさい」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Instructor Quistis, isn't it.\n I'll call her, so wait a little.\""
  },
  {
   "id": 10,
   "ja": "カドワキ先生\n「キスティス？\n　あんたの生徒、引き取りに来てよ」{01}「…………はいはい」{01}「うん、ケガは大丈夫だね。\n　まあ、跡が残るだろうけど」{01}「…………そうそう。\n　じゃ、早く来ておくれ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Quistis?\n Come pick up your student.\"{01}\"......Yes, yes.\"{01}\"Mm, the wound is fine.\n Well, it'll probably leave a scar.\"{01}\"......Right, right.\n Well, hurry over, would you.\""
  },
  {
   "id": 11,
   "ja": "カドワキ先生\n「訓練の時は少し手加減したら？\n　そのうちトンデモないことになるよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Why not go easier in training?\n Something awful will happen one day.\""
  },
  {
   "id": 12,
   "ja": "{03:30}\n「サイファーに言ってください」",
-  "en": ""
+  "en": "{03:30}\n\"Tell that to Seifer.\""
  },
  {
   "id": 13,
   "ja": "カドワキ先生\n「あの子はねえ……\n　なにを言ってもムダってやつだね」{01}「相手しなけりゃいいんじゃないの？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"That boy, well...\n he's the kind no use talking to.\"{01}\"Why not just not take him on?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「逃げるわけにはいかないから」",
-  "en": ""
+  "en": "{03:30}\n\"Because I can't run away.\""
  },
  {
   "id": 15,
   "ja": "カドワキ先生\n「カッコつけたい年頃なんだねえ。\n　まあ、ほどほどにしておきな」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"You're at the age to act cool, huh.\n Well, don't overdo it.\""
  },
  {
   "id": 16,
   "ja": "カドワキ先生\n「キスティス先生が来るまで寝てなよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Sleep till Instructor Quistis comes.\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「もう！　絶対、あなたか\n　サイファーだと思ったわ！」",
-  "en": ""
+  "en": "Quistis\n\"Honestly! I just knew it was\n either you or Seifer!\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「さあ、行くわよ。\n　実地試験、今日に決まったんだから」",
-  "en": ""
+  "en": "Quistis\n\"Come on, let's go.\n The field exam's been set for today.\""
  },
  {
   "id": 19,
   "ja": "シド学園長\n「君たちには、恥ずかしいところを\n　たくさん見られてしまいますねえ」",
-  "en": ""
+  "en": "Headmaster Cid\n\"You all keep seeing me at such\n embarrassing moments, don't you.\""
  },
  {
   "id": 20,
@@ -107,246 +107,246 @@
  {
   "id": 21,
   "ja": "キスティス\n『{03:30}、聞いてる？』{01}『急いで{06:25}【イデアの家】{06:27}へ\n　行ってちょうだい』{01}『魔女イデア……ママ先生が\n　あの孤児院に帰ってるらしいの』",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, are you listening?\"{01}\"Hurry and go to {06:25}[Edea's House]{06:27},\n would you?\"{01}\"Witch Edea... Mama Teacher seems\n to have gone back to that orphanage.\""
  },
  {
   "id": 22,
   "ja": "（{03:34}……こんなに冷たい）",
-  "en": ""
+  "en": "({03:34}... she's so cold.)"
  },
  {
   "id": 23,
   "ja": "（……ずっとこのままなのか？）",
-  "en": ""
+  "en": "(...Will she stay like this forever?)"
  },
  {
   "id": 24,
   "ja": "{03:30}\n「…………」",
-  "en": ""
+  "en": "{03:30}\n\"......\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「俺には何もできないのか！」",
-  "en": ""
+  "en": "{03:30}\n\"Is there nothing I can do!\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「……あんなに元気にしていた{03:34}」",
-  "en": ""
+  "en": "{03:30}\n\"...{03:34}, who was always so lively.\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「それなのに、声も出さずに……」",
-  "en": ""
+  "en": "{03:30}\n\"And now, not even a sound...\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「俺あんたの声が聞きたい……」",
-  "en": ""
+  "en": "{03:30}\n\"I want to hear your voice...\""
  },
  {
   "id": 29,
   "ja": "（これじゃあ、壁に話してるのと同じだ）",
-  "en": ""
+  "en": "(This is like talking to a wall.)"
  },
  {
   "id": 30,
   "ja": "{03:30}\n「{03:34}……俺の名前を呼んでくれ」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}... call my name.\""
  },
  {
   "id": 31,
   "ja": "（う……）",
-  "en": ""
+  "en": "(Ngh...)"
  },
  {
   "id": 32,
   "ja": "（俺は……{03:34}の声が聞きたい）",
-  "en": ""
+  "en": "(I... want to hear {03:34}'s voice.)"
  },
  {
   "id": 33,
   "ja": "{03:30}\n「過去に行けばあんたに会える！\n　うまくやれば過去を変えることだって！」",
-  "en": ""
+  "en": "{03:30}\n\"If I go to the past, I can see you!\n If it goes right, I could even change it!\""
  },
  {
   "id": 34,
   "ja": "{03:30}\n「エルオーネ！」",
-  "en": ""
+  "en": "{03:30}\n\"Ellone!\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「エルオーネ！　聞こえるか？！」",
-  "en": ""
+  "en": "{03:30}\n\"Ellone! Can you hear me?!\""
  },
  {
   "id": 36,
   "ja": "{03:30}\n「俺を過去に送りこめ！\n　{03:34}がこんなになったあの瞬間に！」",
-  "en": ""
+  "en": "{03:30}\n\"Send me to the past!\n To the moment {03:34} became like this!\""
  },
  {
   "id": 37,
   "ja": "（エルオーネ、答えてくれないのか……）\n　（白いＳｅｅＤの船に乗ってるんだったな……）{01}（白いＳｅｅＤ……、イデアのＳｅｅＤ……\n　イデアのＳｅｅＤ？）",
-  "en": ""
+  "en": "(Ellone, won't you answer me...)\n (Right, she's on the White SeeD ship...){01}(White SeeD..., Edea's SeeD...\n Edea's SeeD?)"
  },
  {
   "id": 38,
   "ja": "{03:30}\n「そうか、イデアに聞けば\n　あの船の場所がわかるかもしれない！」",
-  "en": ""
+  "en": "{03:30}\n\"That's it, if I ask Edea, maybe\n I can find out where that ship is!\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「そうすれば、エルオーネに会える\n　そうすれば、過去に……」",
-  "en": ""
+  "en": "{03:30}\n\"Then I can see Ellone.\n Then, to the past...\""
  },
  {
   "id": 40,
   "ja": "（行こう、{03:34}。\n　エルオーネに会いに行こう）",
-  "en": ""
+  "en": "(Let's go, {03:34}.\n Let's go see Ellone.)"
  },
  {
   "id": 41,
   "ja": "（エルオーネが俺たちを会わせてくれる）",
-  "en": ""
+  "en": "(Ellone will bring us together.)"
  },
  {
   "id": 42,
   "ja": "シド学園長\n「さて、どんなお話をしましょうか？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Now, what shall we talk about?\""
  },
  {
   "id": 43,
   "ja": "（報告したい）\n（ＳｅｅＤの本当の意味）\n（魔女イデアのこと）\n（マスター「ノーグ」のこと）\n（今後のこと）",
-  "en": ""
+  "en": "(I want to report.)\n(The true meaning of SeeD)\n(About Witch Edea)\n(About Master \"Norg\")\n(About what happens now)"
  },
  {
   "id": 44,
   "ja": "{03:30}\n「報告したい」",
-  "en": ""
+  "en": "{03:30}\n\"I want to report.\""
  },
  {
   "id": 45,
   "ja": "シド学園長\n「いやいや\n　それにはおよびません」{01}「だいたい何が起こったのか\n　想像がつきますから」",
-  "en": ""
+  "en": "Headmaster Cid\n\"No, no,\n there's no need for that.\"{01}\"I can more or less imagine\n what happened.\""
  },
  {
   "id": 46,
   "ja": "{03:30}\n「……ＳｅｅＤの本当の意味を\n　教えてください」",
-  "en": ""
+  "en": "{03:30}\n\"...Tell me the true meaning\n of SeeD.\""
  },
  {
   "id": 47,
   "ja": "シド学園長\n「……ＳｅｅＤはＳｅｅＤ。\n　{0E:22}・ガーデンが誇る傭兵」",
-  "en": ""
+  "en": "Headmaster Cid\n\"...SeeD is SeeD.\n The mercenaries of {0E:22} Garden's pride.\""
  },
  {
   "id": 48,
   "ja": "シド学園長\n「いやいや、君はなにか\n　気づいているようですね」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Well, well, it seems you've\n noticed something.\""
  },
  {
   "id": 49,
   "ja": "（……俺はいつだって何もしらない）",
-  "en": ""
+  "en": "(...I never know anything. Ever.)"
  },
  {
   "id": 50,
   "ja": "シド学園長\n「ＳｅｅＤは魔女を倒します。\n　ガーデンはＳｅｅＤを育てます」{01}「ＳｅｅＤが各地の任務に出かけるのは\n　魔女を倒す日のための訓練の\n　ようなものです」{01}「でも、魔女が世界に恐怖をもたらす\n　存在となった今、ＳｅｅＤの本当の\n　戦いが始まったと言えましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"SeeD defeats the Witch.\n Garden raises SeeD.\"{01}\"SeeD going out on missions everywhere\n is a kind of training for the day\n they defeat the Witch.\"{01}\"But now that a witch has become\n a terror to the world, SeeD's true\n battle has begun, you might say.\""
  },
  {
   "id": 51,
   "ja": "（ＳｅｅＤは魔女を倒す……）",
-  "en": ""
+  "en": "(SeeD defeats the Witch...)"
  },
  {
   "id": 52,
   "ja": "{03:30}\n「魔女イデアのことを教えてください。\n　学園長の奥さんだと聞きました」",
-  "en": ""
+  "en": "{03:30}\n\"Tell me about Witch Edea.\n I heard she's your wife, Headmaster.\""
  },
  {
   "id": 53,
   "ja": "シド学園長\n「……そうです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"...That's right.\""
  },
  {
   "id": 54,
   "ja": "シド学園長\n「イデアはこどものころから魔女でした。\n　私はそれを知りながら結婚しました」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Edea was a witch from childhood.\n I married her knowing that.\""
  },
  {
   "id": 55,
   "ja": "シド学園長\n「幸せでした。\n　２人で力を合わせて働きました。\n　とても幸せでした」",
-  "en": ""
+  "en": "Headmaster Cid\n\"We were happy.\n The two of us worked side by side.\n We were very happy.\""
  },
  {
   "id": 56,
   "ja": "シド学園長\n「ある日、イデアはガーデンを作って\n　ＳｅｅＤを育てると言い出しました」{01}「その計画に私は夢中になりましたが\n　ＳｅｅＤの目的だけが気がかりでした。\n　イデアとＳｅｅＤが戦うことにならないか、と」",
-  "en": ""
+  "en": "Headmaster Cid\n\"One day Edea said she would build\n a Garden and raise SeeD.\"{01}\"I threw myself into the plan, but\n SeeD's purpose alone worried me.\n Would Edea and SeeD end up fighting?\""
  },
  {
   "id": 57,
   "ja": "シド学園長\n「イデアは笑って言いました。\n　それは絶対にない、と」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Edea laughed and said\n that would never happen.\""
  },
  {
   "id": 58,
   "ja": "シド学園長\n「それなのに……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"And yet...\""
  },
  {
   "id": 59,
   "ja": "{03:30}\n「マスター・ノーグのことを\n　教えてください」",
-  "en": ""
+  "en": "{03:30}\n\"Tell me about\n Master Norg.\""
  },
  {
   "id": 60,
   "ja": "シド学園長\n「あれはシュミ族の者です。\n　一族の変わり者とでもいいましょうか」",
-  "en": ""
+  "en": "Headmaster Cid\n\"He is one of the Shumi tribe.\n The odd one of his clan, you might say.\""
  },
  {
   "id": 61,
   "ja": "シド学園長\n「私がガーデン建造の資金づくりに\n　走り回っているときに知り合いました」{01}「ガーデン建設に興味をしめして\n　私たちは意気投合……彼のお金で\n　ガーデンは完成」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I met him while I was rushing about\n raising funds to build the Garden.\"{01}\"He took an interest in building it,\n we hit it off... and with his money\n the Garden was completed.\""
  },
  {
   "id": 62,
   "ja": "シド学園長\n「ところが、ガーデンの維持にも\n　莫大な費用が必要でした」{01}「我々はそのお金を得るために\n　ＳｅｅＤの派遣業務を\n　始めたのです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"But keeping the Garden running\n also cost an enormous amount.\"{01}\"To earn that money we began\n the business of sending SeeD\n out for hire.\""
  },
  {
   "id": 63,
   "ja": "シド学園長\n「私はＳｅｅＤ派遣も卒業生を\n　各国軍に入れることにも反対でした」{01}「しかし……ＳｅｅＤの最終的な\n　目的を考えると、ガーデン内の訓練だけでは\n　足りないというノーグの意見もまた事実でした」{01}「ＳｅｅＤを希望しない生徒の進路も\n　考えなくてはなりませんでしたし\n　……なにより、お金が必要でした」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I opposed hiring out SeeD and placing\n graduates in the nations' armies.\"{01}\"But... given SeeD's ultimate goal,\n Norg's view that training inside Garden\n was not enough was also true.\"{01}\"We had to think of the futures of\n students who didn't want to be SeeD\n ...and above all, we needed money.\""
  },
  {
   "id": 64,
   "ja": "シド学園長\n「ノーグのお金もうけのアイディアは\n　ことごとく当たりました」{01}「莫大なお金がガーデンに\n　入ってくるようになりました」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Norg's money-making ideas\n all hit the mark, every one.\"{01}\"Enormous sums of money began\n flowing into the Garden.\""
  },
  {
   "id": 65,
   "ja": "シド学園長\n「そしてガーデンは変わっていきました」{01}「最初の理想は失われ、真実は\n　おおいかくされ……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"And the Garden changed.\"{01}\"The original ideals were lost,\n the truth covered up...\""
  },
  {
   "id": 66,
   "ja": "シド学園長\n「……このへんでいいですか？」{01}「ハッキリした態度を示さなかった\n　私が一番悪いのですから……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"...Is that enough for now?\"{01}\"I am the most to blame, after all,\n for never taking a clear stand...\""
  },
  {
   "id": 67,
   "ja": "{03:30}\n「これからガーデンは\n　どうなるんですか？」",
-  "en": ""
+  "en": "{03:30}\n\"What will happen to Garden\n from here on?\""
  },
  {
   "id": 68,
   "ja": "シド学園長\n「まず、この漂流状態を\n　早く終わらせて……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"First, we end this drifting\n as soon as we can...\""
  },
  {
   "id": 69,
   "ja": "シド学園長\n「そのあとは……ガーデンとＳｅｅＤ。\n　本来の姿に帰れるといいのですが……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"And after that... Garden and SeeD.\n I hope they can be what they were...\""
  }
 ]
