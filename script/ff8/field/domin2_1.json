@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "「なんじゃ、こ……この……\n　白い骨のラクガキは～～！」",
-  "en": "\"What th... wh-what's this...\n graffiti of white bones~~!\""
+  "en": "\"What the... wh-what is this...\n this white bone graffiti~~!\""
  },
  {
   "id": 1,
@@ -17,17 +17,17 @@
  {
   "id": 3,
   "ja": "「今度イタズラしたら\n　首の後ろこちょこちょじゃ！\n　わかったな！」",
-  "en": "\"Pull another prank and\n it's tickles on the back of your neck!\n Understand!\""
+  "en": "\"Pull another prank and\n it's tickles on the back of your neck!\n You hear me!\""
  },
  {
   "id": 4,
   "ja": "「新しい絵を出しておいたら\n　すぐにラクガキをしおって\n　まったく……！」{01}「今度イタズラしたら\n　足の裏こちょこちょじゃ！\n　わかったな！」",
-  "en": "\"I put out a new painting,\n and right away you scribble on it,\n honestly...!\"{01}\"Pull another prank and\n it's tickles on the soles of your feet!\n Understand!\""
+  "en": "\"I put out a new painting\n and right away you scribble on it.\n Honestly...!\"{01}\"Pull another prank and\n it's tickles on the soles of your feet!\n You hear me!\""
  },
  {
   "id": 5,
   "ja": "「またか……\n　次から次へとラクガキをしおって\n　うむむ……！」{01}「今度イタズラしたら\n　脇腹こちょこちょじゃ！\n　わかったな！」",
-  "en": "\"Again...\n scribbling on one after another,\n grrr...!\"{01}\"Pull another prank and\n it's tickles on your sides!\n Understand!\""
+  "en": "\"Again...\n You scribble on one after another...\n Grrr...!\"{01}\"Pull another prank and\n it's tickles on your sides!\n You hear me!\""
  },
  {
   "id": 6,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "「首の後ろこちょこちょにも\n　ボクは負けなかったよ！」{01}「これからのゲイジュツカは\n　戦わなくっちゃ、やってけないんだぜ！」",
-  "en": "\"Tickles on the back of the neck,\n I didn't lose to 'em!\"{01}\"Artistes from now on\n can't make it without fighting!\""
+  "en": "\"Even tickles on the back of my neck\n couldn't beat me!\"{01}\"The artistes of tomorrow\n gotta fight if they wanna make it!\""
  },
  {
   "id": 8,
@@ -47,7 +47,7 @@
  {
   "id": 9,
   "ja": "「脇腹こちょこちょは……\n　ボクは……だめなんだ……\n　だから、もうイタズラはやめたよ」{01}「でも……ちゃんと言いたいこと\n　言ったら、すっきりした！\n　少し大人になった気分さ」",
-  "en": "\"Tickles on the sides...\n I... can't take...\n So I quit pulling pranks.\"{01}\"But... saying what I wanted\n to say felt good!\n I feel a little more grown up.\""
+  "en": "\"Tickles on the sides...\n I... can't take those...\n So I quit pulling pranks.\"{01}\"But... saying what I wanted\n to say felt good!\n I feel a little more grown up.\""
  },
  {
   "id": 10,
@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「何もない……」",
-  "en": "{03:30}\n\"Nothing...\""
+  "en": "{03:30}\n\"Nothing here...\""
  },
  {
   "id": 12,

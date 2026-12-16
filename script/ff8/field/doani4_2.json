@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "{03:30}\n「何をしている！」",
-  "en": "{03:30}\n\"What are you doing!\""
+  "en": "{03:30}\n\"What are you doing!?\""
  },
  {
   "id": 1,
@@ -72,12 +72,12 @@
  {
   "id": 14,
   "ja": "サイファー\n「撤収！？\n　まだ敵はいるんだろ？」",
-  "en": "Seifer\n\"Withdraw!?\n There's still enemies, right?\""
+  "en": "Seifer\n\"Withdraw!?\n There are still enemies around, aren't there?\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「あたしはただの伝令だから\n　そ～んなこと言われたって」",
-  "en": "Selphie\n\"I'm just the messenger,\n so don't sa~y that to me.\""
+  "en": "Selphie\n\"I'm just the messenger,\n so don't go compla~ining to me.\""
  },
  {
   "id": 16,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "サイファー\n「何時集合だって？」",
-  "en": "Seifer\n\"What time's assembly?\""
+  "en": "Seifer\n\"What time did you say we assemble?\""
  },
  {
   "id": 18,
@@ -112,12 +112,12 @@
  {
   "id": 22,
   "ja": "セルフィ\n「あ！　自分だけズル～い！」",
-  "en": "Selphie\n\"Ah!  Just yourself, no faaair!\""
+  "en": "Selphie\n\"Ah!  Just saving yourself? No faaair!\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「あいつ、オレたちを\n　なんだと思ってるんだ！！」",
-  "en": "Zell\n\"What does that guy\n think we are!!\""
+  "en": "Zell\n\"Who does that guy\n think we are!?\""
  },
  {
   "id": 24,
