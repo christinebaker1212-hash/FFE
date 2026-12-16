@@ -2,475 +2,475 @@
  {
   "id": 0,
   "ja": "改造に必要なアイテム",
-  "en": "",
+  "en": "Items needed for remodeling",
   "max": 324
  },
  {
   "id": 1,
   "ja": "月刊武器　創刊号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  First Issue                             1/4",
   "max": 324
  },
  {
   "id": 2,
   "ja": "　剣と銃、その両方の特性を持つ武器、ガンブレード。\n　その最強モデルが、この「ライオンハート」だ！\n　高性能なだけに、改造には、かなりレアなアイテムが必要だ\nが、あきらめずに、がんばって改造してほしい。",
-  "en": "",
+  "en": "  The gunblade: a weapon that is both sword and gun.\n  Its strongest model is this, the \"Lionheart\"!\n  With such high performance, remodeling it takes\nsome very rare items, but don't give up. Keep at it!",
   "max": 324
  },
  {
   "id": 3,
   "ja": "月刊武器　創刊号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  First Issue                            2/4",
   "max": 324
  },
  {
   "id": 4,
   "ja": "　次に紹介するのは、飛び道具としては最高の性能を持つ\n「シューティングスター」である。\n　天使の羽をイメージして作られたこの武器は、見た目とは\nうらはらに、敵に大ダメージを与えること確実である。",
-  "en": "",
+  "en": "  Next up is the \"Shooting Star,\" the projectile\nweapon with the finest performance of all.\n  Designed with angel wings in mind, this weapon belies\nits looks and is sure to deal heavy damage.",
   "max": 324
  },
  {
   "id": 5,
   "ja": "月刊武器　創刊号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  First Issue                            3/4",
   "max": 324
  },
  {
   "id": 6,
   "ja": "　ガンタイプの武器の中でも、最も威力が高いものというと\nこの「エクゼター」の名が思い出される。\n　シンプルな作りのガンであるが、実は多くのレアメタルを使\n用した、ぜいたくな武器である。",
-  "en": "",
+  "en": "  Among gun-type weapons, for sheer power, the\nname \"Exeter\" springs to mind.\n  A gun of simple build, it is in fact a luxury weapon\nmade with a great deal of rare metal.",
   "max": 324
  },
  {
   "id": 7,
   "ja": "月刊武器　創刊号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  First Issue                            4/4",
   "max": 324
  },
  {
   "id": 8,
   "ja": "　この「ゆめかまぼろしか」は、使用する者に特殊な効果を与え、\n攻撃が必ず命中するようにさせるという、一風変わった能力を\n持っていることで有名なヌンチャクであるが、非常に手に入れ\nにくいという点でも有名である。\n",
-  "en": "",
+  "en": "  \"Dream or Mirage\" gives its user a special effect\nthat makes every attack hit. This nunchaku is\nfamous for that odd ability, and just as famous for\nbeing so very hard to get.\n",
   "max": 324
  },
  {
   "id": 9,
   "ja": "月刊武器　３月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  March Issue                          1/4",
   "max": 324
  },
  {
   "id": 10,
   "ja": "　今回は、基本的な武器について解説しようと思う。\n　ガンブレード、この新しいタイプの武器のオリジナルモデル\nが、この「リボルバー」である。\n　威力がやや低いものの、信頼性の高さが光る武器である。",
-  "en": "",
+  "en": "  This time, let's go over the basic weapons.\n  The gunblade: the original model of this new type of\nweapon is this, the \"Revolver.\"\n  Its power is a bit low, but its reliability shines.",
   "max": 324
  },
  {
   "id": 11,
   "ja": "月刊武器　３月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  March Issue                          2/4",
   "max": 324
  },
  {
   "id": 12,
   "ja": "　己のパンチを武器とする者は多いが、素手で直接、攻撃\nしても、そのダメージはたかが知れている。\n　そこでグラブを使用するわけだが、この「メタルナックル」は、\nこうしたグラブの中でも、最もポピュラーなタイプである。",
-  "en": "",
+  "en": "  Many make their fists their weapon, but a\nbare-handed attack does only so much damage.\n  So gloves are used, and this \"Metal Knuckle\" is the\nmost popular type of glove.",
   "max": 324
  },
  {
   "id": 13,
   "ja": "月刊武器　３月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  March Issue                          3/4",
   "max": 324
  },
  {
   "id": 14,
   "ja": "　ヌンチャクは、非力な者でも大きなダメージを与えることが\nできる武器であるが、使い方が難しいのも事実である。\n　そんなヌンチャクの中でも、この「フレイル」は、使いやすい、\n初心者向けのモデルとして、長い間、人々に愛用されている。",
-  "en": "",
+  "en": "  Nunchaku let even the weak deal big damage, but\nthey're admittedly hard to use.\n  Among nunchaku, the easy-to-use \"Flail\" has long\nbeen loved as a model for beginners.",
   "max": 324
  },
  {
   "id": 15,
   "ja": "月刊武器　３月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  March Issue                          4/4",
   "max": 324
  },
  {
   "id": 16,
   "ja": "　ウィップ系の武器は、近くの敵だけでなく、遠くの敵に対して\nも、楽に攻撃することができる。\n　この「チェーンウィップ」も、こうしたウィップ系の武器のひとつ\nで、質素な作りながら、実戦レベルの威力を持っている。",
-  "en": "",
+  "en": "  Whip-type weapons can easily attack enemies both\nnear and far.\n  This \"Chain Whip\" is one of them: plainly made, yet\nwith power fit for real combat.",
   "max": 324
  },
  {
   "id": 17,
   "ja": "月刊武器　４月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  April Issue                            1/4",
   "max": 324
  },
  {
   "id": 18,
   "ja": "　信頼性が高く、使いやすかったが、威力が今ひとつであった、\n「リボルバー」を改良したのが、この「キアストレート」である。\n　ブレード部分は「リボルバー」と同じであるが、ガン部分は、より\n強力なタイプに換装されている。",
-  "en": "",
+  "en": "  The \"Revolver\" was reliable and easy to use, but\nlacked power. Its improved form is this \"Kiastraight.\"\n  The blade is the \"Revolver's,\" but the gun part has\nbeen swapped for a stronger type.",
   "max": 324
  },
  {
   "id": 19,
   "ja": "月刊武器　４月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  April Issue                            2/4",
   "max": 324
  },
  {
   "id": 20,
   "ja": "　格闘者のパンチの威力をダイレクトに敵に伝えるグラブが、\nこの「マーベリック」である。\n　ブラックレザーに、アクセントとして、メタル製の止め具が光\nるだけのシンプルな形状が、この武器の性格を表している。",
-  "en": "",
+  "en": "  The glove that delivers a fighter's punch straight\nto the enemy is this, the \"Maverick.\"\n  Black leather, with metal fasteners shining as\naccents: its simple form shows its character.",
   "max": 324
  },
  {
   "id": 21,
   "ja": "月刊武器　４月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  April Issue                            3/4",
   "max": 324
  },
  {
   "id": 22,
   "ja": "　近づくことなく、遠くから攻撃できる武器を使用することは、\nそれだけで他の武器よりも有利に戦うことができる。\n　この「円月輪」は、こうした遠くから攻撃できる武器の１種で\nある、飛び道具系武器のスタンダードモデルである。",
-  "en": "",
+  "en": "  Using a weapon that strikes from afar, without\nclosing in, is itself an edge over other weapons.\n  This \"Full Moon Ring\" is one such weapon, the\nstandard model of projectile weapons.",
   "max": 324
  },
  {
   "id": 23,
   "ja": "月刊武器　４月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  April Issue                            4/4",
   "max": 324
  },
  {
   "id": 24,
   "ja": "　銃という武器は、遠くから攻撃できるという利点があるも\nのの、威力という点では、剣などの武器に劣っている。\n　しかし、この「バリアント」は、強力な弾薬を使用することに\nより、剣などと同等の威力の出せる銃として有名である。",
-  "en": "",
+  "en": "  Guns can strike from afar, but in power they fall\nshort of swords and the like.\n  But this \"Valiant\" is famous as a gun whose\npowerful ammo gives it a sword's power.",
   "max": 324
  },
  {
   "id": 25,
   "ja": "月刊武器　５月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  May Issue                             1/4",
   "max": 324
  },
  {
   "id": 26,
   "ja": "　名器「リボルバー」のブレード部分を、威力の高い剣として有\n名な「カッテングソード」に換装したガンブレード。\n　ソード部分の名をとって「カッテングトリガー」と名づけられた、\n現行の最新ガンブレードである。\n",
-  "en": "",
+  "en": "  This gunblade swaps the classic \"Revolver\" blade\nfor the \"Cutting Sword,\" famed for its power.\n  Named the \"Cutting Trigger\" after its sword, it's\nthe latest gunblade out there.\n",
   "max": 324
  },
  {
   "id": 27,
   "ja": "月刊武器　５月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  May Issue                            2/4",
   "max": 324
  },
  {
   "id": 28,
   "ja": "　この「ヴァルキリー」は、その刃先で敵にダメージを与える飛\n行タイプの飛び道具で、刃の左右の安定翼の効果により、回\n転することなく敵に対して飛行し、ダメージを与えることが\nできる。",
-  "en": "",
+  "en": "  This \"Valkyrie\" is a flying projectile that cuts foes\nwith its blade edge. The stabilizing wings on either\nside let it fly at the enemy without spinning and deal\ndamage.",
   "max": 324
  },
  {
   "id": 29,
   "ja": "月刊武器　５月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  May Issue                            3/4",
   "max": 324
  },
  {
   "id": 30,
   "ja": "　スマートさには欠けるが、そのことを差し引いても、あまりあ\nる性能を持つ銃が、この「ユリシーズ」である。\n　その無骨で古臭いデザインも、より増大した発射時のショッ\nクを吸収するために、あえて選ばれたものである。",
-  "en": "",
+  "en": "  It lacks elegance, but this \"Ulysses\" is a gun with\npower to more than make up for it.\n  Its rugged, old-fashioned design was chosen on\npurpose to absorb the greater recoil.",
   "max": 324
  },
  {
   "id": 31,
   "ja": "月刊武器　５月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  May Issue                            4/4",
   "max": 324
  },
  {
   "id": 32,
   "ja": "　伝説のＧ．Ｆ．オーディンが乗っている、スレイプニルの名にあ\nやかって作られたのが、この「スレイプニルテイル」である。\n　その名の通り、すばやい動きと、一撃必殺の威力は、なみの\nウィップの比ではない。",
-  "en": "",
+  "en": "  This \"Sleipnir Tail\" was named after Sleipnir, the\nsteed of the legendary G.F. Odin.\n  True to its name, its speed and one-hit-kill power\nare beyond any ordinary whip.",
   "max": 324
  },
  {
   "id": 33,
   "ja": "月刊武器　６月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  June Issue                            1/4",
   "max": 324
  },
  {
   "id": 34,
   "ja": "　この「フレイムタン」は、「カッテングトリガー」のガン部分を\n「キアストレート」と同じタイプに変更した、マイナーチェンジ\nモデルで、赤くぬられた刃先から、炎の剣「フレイムタン」の\n名前が思いおこされたことにより、この名がつけられた。",
-  "en": "",
+  "en": "  The \"Flame Tongue\" is a minor-change model: the\n\"Cutting Trigger\" with a \"Kiastraight\" type gun. Its\nred-painted blade edge called to mind the flaming\nsword \"Flame Tongue,\" and so it got its name.",
   "max": 324
  },
  {
   "id": 35,
   "ja": "月刊武器　６月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  June Issue                            2/4",
   "max": 324
  },
  {
   "id": 36,
   "ja": "　グラブ系の武器は、手自体の威力をスムーズに与えるのを\n優先するタイプと、グラブ自体の威力を敵に与えるタイプの\n２種類があるが、この「ガントレット」は後者のタイプである。\n　そのため、金属パーツがふんだんに使用されている。",
-  "en": "",
+  "en": "  Gloves come in two types: those that smoothly pass\non the hand's own power, and those that strike with\nthe glove's own power. This \"Gauntlet\" is the latter.\n  That's why it uses metal parts so lavishly.",
   "max": 324
  },
  {
   "id": 37,
   "ja": "月刊武器　６月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  June Issue                            3/4",
   "max": 324
  },
  {
   "id": 38,
   "ja": "　この「モーニングスター」は、命中したときに、より大きなダメ\nージを相手に与えられるようにトゲのついた鉄球を取りつけた\nヌンチャクで、ちょっと地味なイメージの武器だが、威力自体\nは中々のものである。",
-  "en": "",
+  "en": "  The \"Morning Star\" is a nunchaku fitted with a\nspiked iron ball so it deals more damage when it hits.\nIt may seem a rather plain weapon, but its power\nitself is quite something.",
   "max": 324
  },
  {
   "id": 39,
   "ja": "月刊武器　６月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  June Issue                            4/4",
   "max": 324
  },
  {
   "id": 40,
   "ja": "　ウィップ系の武器は、どんなアイテムでムチ部分を作るか\nによって、その性能が大きく変わってくるが、この「レッドスコ\nルピオン」は、強く、かつ、しなやかさに優れているオチューの\n触手を使った、めずらしいウィップである。\n",
-  "en": "",
+  "en": "  How a whip performs depends greatly on the item its\nlash is made from. This \"Red Scorpion\" is a rare whip\nmade with Ochu tentacles, which are strong and very\nsupple.\n",
   "max": 324
  },
  {
   "id": 41,
   "ja": "月刊武器　７月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  July Issue                             1/4",
   "max": 324
  },
  {
   "id": 42,
   "ja": "　２つの刃を持つ刀身を装備したガンブレードで、刃と刃の\n間の、すきまから「ランスオブスリット」と呼ばれている。\n　敵を斬りつけたときには、２つの刃による相乗効果で、高\n威力をみせるが、重いので使いにくいガンブレードである。\n",
-  "en": "",
+  "en": "  A gunblade with a twin-edged blade, it's called the\n\"Lance of Slit\" for the slit between its edges.\n  Slashing a foe, the two edges combine for high\npower, but it's a heavy, hard-to-use gunblade.\n",
   "max": 324
  },
  {
   "id": 43,
   "ja": "月刊武器　７月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  July Issue                            2/4",
   "max": 324
  },
  {
   "id": 44,
   "ja": "　この「ライジングサン」は、「円月輪」のパワーアップ・ヴァージ\nョンであり、回りの刃の部分をノコギリ状に変更している。\n　そのため、命中すると敵の身体を内部まで斬りさき、極めて\n大きなダメージを与えることができる。",
-  "en": "",
+  "en": "  This \"Rising Sun\" is a powered-up \"Full Moon Ring,\"\nits outer blade made saw-toothed.\n  So when it hits, it slices deep into the foe's body,\ndealing extremely heavy damage.",
   "max": 324
  },
  {
   "id": 45,
   "ja": "月刊武器　７月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  July Issue                            3/4",
   "max": 324
  },
  {
   "id": 46,
   "ja": "　即応性を高めるために銃身など、射撃に直接影響する\n以外の部分を極力切りつめたのが、この「ビスマルク」である。\n　その結果、威力の割に振り回しやすい銃になったが、反動が\n大きく、使うにはかなりの体力が必要になってしまっている。",
-  "en": "",
+  "en": "  For quick response, all but the barrel and other\nparts key to firing were cut away: the \"Bismarck.\"\n  As a result it's easy to wield for its power, but the\nrecoil is big, and it takes real stamina to use.",
   "max": 324
  },
  {
   "id": 47,
   "ja": "月刊武器　７月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  July Issue                            4/4",
   "max": 324
  },
  {
   "id": 48,
   "ja": "　あまりの威力のため、一撃ごとに相手に星が飛び散るさまを\n見せるというヌンチャクが、この「クレセントウィッシュ」である。\n　左右の月と星のかざりは、そのすさまじい威力が判った後で\nつけられたものである。",
-  "en": "",
+  "en": "  So powerful that stars fly from the foe with each\nblow: that's the nunchaku \"Crescent Wish.\"\n  The moon and star ornaments on each side were\nadded after its fearsome power came to light.",
   "max": 324
  },
  {
   "id": 49,
   "ja": "月刊武器　８月号　　　　　　　　　　　　　　　　　　　　　　　　１／４",
-  "en": "",
+  "en": "Weapons Monthly  August Issue                         1/4",
   "max": 324
  },
  {
   "id": 50,
   "ja": "　「ランスオブスリット」の改良型で、現在の所、最高ランクの\nガンブレードと言えるのが、この「クライム＆ペナルティ」である。\n　これを上回るガンブレードは、創刊号で紹介した「ライオンハ\nート」くらいなものである。",
-  "en": "",
+  "en": "  An improved \"Lance of Slit,\" and now the top-rank\ngunblade, is this \"Crime & Penalty.\"\n  About the only gunblade above it is the \"Lionheart\"\nfrom our first issue.",
   "max": 324
  },
  {
   "id": 51,
   "ja": "月刊武器　８月号　　　　　　　　　　　　　　　　　　　　　　　　２／４",
-  "en": "",
+  "en": "Weapons Monthly  August Issue                        2/4",
   "max": 324
  },
  {
   "id": 52,
   "ja": "　赤は、武道家にとって特別なイメージがある、古来より赤の\n武器・防具は戦いを恐れない者のみが使ってきたからである。\n　この「エアガイツ」は、そうした戦士のみが使う武器として作\nられた物で、グラブ系の中では最強の力を持っている。",
-  "en": "",
+  "en": "  Red is special to martial artists: from ancient\ntimes, only the fearless have borne red arms.\n  This \"Ehrgeiz\" was made for such warriors alone,\nand is the mightiest of all gloves.",
   "max": 324
  },
  {
   "id": 53,
   "ja": "月刊武器　８月号　　　　　　　　　　　　　　　　　　　　　　　　３／４",
-  "en": "",
+  "en": "Weapons Monthly  August Issue                        3/4",
   "max": 324
  },
  {
   "id": 54,
   "ja": "　飛行タイプの飛び道具の最新型が、「カーディナル」である。\n　本体から突き出した左右の翼が、飛行時の安定を高めて\nおり、その威力は、同じ飛行タイプの「ヴァルキリー」をはるか\nに上回っている。",
-  "en": "",
+  "en": "  The newest flying-type projectile is the \"Cardinal.\"\n  The wings jutting from either side of its body\nsteady it in flight, and its power far outdoes the\n\"Valkyrie,\" of the same flying type.",
   "max": 324
  },
  {
   "id": 55,
   "ja": "月刊武器　８月号　　　　　　　　　　　　　　　　　　　　　　　　４／４",
-  "en": "",
+  "en": "Weapons Monthly  August Issue                        4/4",
   "max": 324
  },
  {
   "id": 56,
   "ja": "　ウィップ系の最強武器が、この「セイブ・ザ・クイーン」である。\n　オチューの触手を上回る強度を持つ、モルボルの触手を使う\nことにより、ウィップでありながら、武器として世界有数の威力\nを持たせることに成功している。",
-  "en": "",
+  "en": "  The strongest whip-type weapon is the \"Save the\nQueen.\"\n  With Morbol tentacles, even tougher than an Ochu's,\nthis whip is among the world's mightiest weapons.",
   "max": 324
  },
  {
   "id": 57,
   "ja": "格闘王　００１　　海の力！！ドルフィンブロウ",
-  "en": "",
+  "en": "Fight King 001  Power of the Sea!! Dolphin Blow",
   "max": 324
  },
  {
   "id": 58,
   "ja": "\n　君たちはイルカを知っているかい？\n　海にすむ、とってもステキな生き物さ、\n　この{06:25}ドルフィンブロウ{06:27}は、そんなイルカの力の秘密を解き\n明かして、その力をもって、敵を攻撃する格闘技だ！！\n　精神を集中させて、海に生きるイルカのごとく技を出せ！！\n",
-  "en": "",
+  "en": "\n  Do you guys know about dolphins?\n  They're super-cool creatures that live in the sea!\n  This {06:25}Dolphin Blow{06:27} unlocks the secret of the dolphin's\npower and turns it on the enemy!!\n  Focus and strike like a dolphin of the sea!!\n",
   "max": 324
  },
  {
   "id": 59,
   "ja": "ドルフィンブロウ",
-  "en": "",
+  "en": "Dolphin Blow",
   "max": 324
  },
  {
   "id": 60,
   "ja": "　いつもと、ちょっと違うパターンで技を出すので、間違わな\nいように注意して使おう！\n　でも、人に対しては使ってはいけない！　約束だぞ！\n",
-  "en": "",
+  "en": "  It's input in a slightly different pattern than usual,\nso be careful not to mess it up!\n  But never use it on people! Promise!\n",
   "max": 324
  },
  {
   "id": 61,
   "ja": "格闘王　００２　　　荒技！メテオストライク",
-  "en": "",
+  "en": "Fight King 002   Rough Stuff! Meteor Strike",
   "max": 324
  },
  {
   "id": 62,
   "ja": "\n　敵にダメージを与える上で、最も効率的なのは、敵を持ち\n上げ、地面にたたきつけることである！\n　こうされると、技を受けた敵は受け身もとれないまま、身体\nの大きさに応じたダメージを受けてしまうのだ。\n　それを実現する技が、この{06:25}メテオストライク{06:27}なのである！\n",
-  "en": "",
+  "en": "\n  The most efficient way to damage an enemy is to\nlift them up and slam them into the ground!\n  The foe can't even break their fall, and takes\ndamage according to their size.\n  The move that does it is this {06:25}Meteor Strike{06:27}!\n",
   "max": 324
  },
  {
   "id": 63,
   "ja": "メテオストライク",
-  "en": "",
+  "en": "Meteor Strike",
   "max": 324
  },
  {
   "id": 64,
   "ja": "　これまでの技に比べると、出すのが難しくなっているが、\n　しっかり練習して、いつでも出せるようにして欲しい！\n　でも、人に対しては使ってはいけない！　約束だぞ！",
-  "en": "",
+  "en": "  It's harder to pull off than the moves so far, but\n  practice hard so you can use it anytime!\n  But never use it on people! Promise!",
   "max": 324
  },
  {
   "id": 65,
   "ja": "格闘王　００３　　　一撃粉砕！メテオバレット",
-  "en": "",
+  "en": "Fight King 003   One-Hit Smash! Meteor Bullet",
   "max": 324
  },
  {
   "id": 66,
   "ja": "\n　生と死の間を生きる格闘家たるもの、死中に活を見い出\nしてこそ、一人前と言えよう。\n　今回、紹介する{06:25}メテオバレット{06:27}は、己の持つ全エナジーを\n放出しつつ、敵に体当たりを行なうという、まさに死中に\n活を見い出す必殺技である！",
-  "en": "",
+  "en": "\n  A fighter living between life and death is only a true\nmaster once he finds life in the jaws of death.\n  The {06:25}Meteor Bullet{06:27} we present this time is a deadly\nmove: you ram the enemy while releasing all your\nenergy, truly finding life in the jaws of death!",
   "max": 324
  },
  {
   "id": 67,
   "ja": "メテオバレット",
-  "en": "",
+  "en": "Meteor Bullet",
   "max": 324
  },
  {
   "id": 68,
   "ja": "　威力はすさまじいが、フィニッシュブローであるだけに、戦いの\n最後に、落ち着いて出さなければならない！練習あるのみだ！！\n　でも、人に対しては使ってはいけない！　約束だぞ！",
-  "en": "",
+  "en": "  Its power is huge, but as a finisher, unleash it\ncalmly at the fight's end! Practice is everything!!\n  But never use it on people! Promise!",
   "max": 324
  },
  {
   "id": 69,
   "ja": "格闘王　００４　空中殺法！ディファレントビート",
-  "en": "",
+  "en": "Fight King 004  Aerial Assault! Different Beat",
   "max": 324
  },
  {
   "id": 70,
   "ja": "\n　敵を空中に持ち上げてしまう攻撃は、敵が行動するのを\n不可能にした状態で一方的に攻撃することができるという\n利点を持っている。\n　この{06:25}ディファレントビート{06:27}は、連続キックで敵を空中に持ち\n上げるいう、物理学さえも超越した、強力な技である。\n",
-  "en": "",
+  "en": "\n  Attacks that lift the enemy into the air have the\nadvantage of letting you attack one-sidedly while\nthey can't act.\n  This {06:25}Different Beat{06:27} lifts the foe into the air with a\nkick combo, a powerful move defying even physics.\n",
   "max": 324
  },
  {
   "id": 71,
   "ja": "ディファレントビート",
-  "en": "",
+  "en": "Different Beat",
   "max": 324
  },
  {
   "id": 72,
   "ja": "　大気圏さえも突破しかねない、この技を使いこなすには\n特訓あるのみである！ひたすら練習してくれ！！\n　でも、人に対しては使ってはいけない！　約束だぞ！",
-  "en": "",
+  "en": "  This move could pierce the atmosphere; mastering it\ntakes training! Practice, practice!!\n  But never use it on people! Promise!",
   "max": 324
  },
  {
   "id": 73,
   "ja": "格闘王　００５　超高速ダッシュ！！俺式ファイナルヘブン",
-  "en": "",
+  "en": "Fight King 005  Super-Speed Dash!! My Final Heaven",
   "max": 324
  },
  {
   "id": 74,
   "ja": "\n　Ｆ　＝　１／２　×　Ｍ　×　Ｖ　×　Ｖ　という式がある。\n　Ｆ：威力は、Ｍ：重さに、Ｖ：速度の２乗をかけたものだというこ\nとを表しているのだが、この式からわかるように、速度が上がれ\nば、威力はそれを上回るペースで、加速度的に上がるのである。\n　この原理を生かし、速度を光速にまで高めた必殺技がこれだ！",
-  "en": "",
+  "en": "\n  There is a formula: F = 1/2 x M x V x V.\n  It shows that F, power, is M, mass, times V,\nvelocity, squared. As you can see, when speed goes\nup, power climbs even faster, accelerating.\n  Applying this, here's a deadly move at light speed!",
   "max": 324
  },
  {
   "id": 75,
   "ja": "俺式ファイナルヘブン",
-  "en": "",
+  "en": "My Final Heaven",
   "max": 324
  },
  {
   "id": 76,
   "ja": "　名づけて{06:25}俺式ファイナルヘブン{06:27}！！\n　めくるめく超高速の世界を、ぜひ諸君たちも体験して欲しい。\n　でも、人に対しては使ってはいけない！　約束だぞ！\n",
-  "en": "",
+  "en": "  We call it {06:25}My Final Heaven{06:27}!!\n  Do experience its dizzying super speed, you guys!\n  But never use it on people! Promise!\n",
   "max": 324
  },
  {
   "id": 77,
   "ja": "ペット通信　１号",
-  "en": "",
+  "en": "Pet News  No. 1",
   "max": 324
  },
  {
   "id": 78,
   "ja": "　犬好きの皆さん、ようこそペット通信へ。\n　この雑誌は、愛犬家の皆さんに、ペットに\n関する最新情報をおとどけする情報雑誌です。\n　創刊記念の今号は、あなたにかわって愛犬が\n悪いやつをやっつける必殺技を紹介します。\n　この技は、あなたがピンチのときに、愛犬が\n乱入して、そのパワーで、敵をほうりなげると\nいうカッコイイ技です。名づけて…\n　　{06:25}××ストライク{06:27}　（××にはあなたの愛犬の名前を入れてね）\n　愛犬家なら、すでに知っていると思いますが、この技を覚え\nさせるには、愛犬といっしょに、ひたすら歩き回って下さいね。",
-  "en": "",
+  "en": "  Dog lovers, welcome to Pet News.\n  This magazine brings dog lovers\nthe latest news on their pets.\n  To mark our first issue, we present a deadly\nmove where your dog beats the bad guys for you.\n  When you're in a pinch, your dog\ncharges in and uses its power to hurl\nthe enemy. A cool move! We call it...\n    {06:25}XX Strike{06:27}  (Put your dog's name in place of XX)\n  Dog lovers probably know already, but to teach it\nthis move, just walk and walk with your dog.",
   "max": 324
  },
  {
@@ -482,13 +482,13 @@
  {
   "id": 80,
   "ja": "ペット通信　２号",
-  "en": "",
+  "en": "Pet News  No. 2",
   "max": 324
  },
  {
   "id": 81,
   "ja": "　皆さんは、戦闘でピンチになったときに、\n「反撃するより助けてくれ」と思ったことは\nありませんか？\n　そんな皆さまに、ぜひぜひ御紹介したい\nのが、今回の技です。\n　この技は、ピンチな人に対して、ポーション\nなどの薬を使ってくれる、というスグレものの\n技で、しかも使うポーションは、愛犬が勝手に見つけて\nくるので、フトコロもイタミません。名づけて…\n　　{06:25}××リカバー{06:27}　（××にはあなたの愛犬の名前を入れてね）\nぜひ愛犬に覚えさせて下さい。",
-  "en": "",
+  "en": "  In battle, when you're in a pinch,\nhas the thought \"Don't fight back,\njust help me!\" ever crossed your mind?\n  For all of you out there, this\nis the move we just have to share.\n  This move has your dog use a Potion\nor other medicine on whoever's in a\npinch. A real gem! And your dog finds the Potions\nitself, so it won't hurt your wallet. We call it...\n    {06:25}XX Recover{06:27}  (Put your dog's name in place of XX)\nDo teach it to your dog.",
   "max": 324
  },
  {
@@ -500,13 +500,13 @@
  {
   "id": 83,
   "ja": "ペット通信　３号",
-  "en": "",
+  "en": "Pet News  No. 3",
   "max": 324
  },
  {
   "id": 84,
   "ja": "　犬の能力は、月と密接なカンケイあり、\nという研究結果があります。\n　ちょっと、ロマンチックな話ですね。\n　さて、この月に関わる力を、引き出すことに\nより皆さんを助ける技があるのは、ご存知で\nしょうか？　その名は…\n　　　{06:25}インビジブルムーン{06:27}\n　月の力により、パーティ全員を一時的に無敵にするという\nミステリアスな技の威力を御知りになりたい方は、ぜひとも\n歩いて、歩いて、歩き回って、愛犬に覚えさせて下さい。\nお気に召すこと、うけあいです。",
-  "en": "",
+  "en": "  Research says a dog's abilities are\nclosely tied to the moon.\n  A rather romantic story, isn't it?\n  Now, did you know there's a move\nthat helps you by drawing out this\nlunar power? Its name is...\n      {06:25}Invisible Moon{06:27}\n  This mysterious move uses lunar power to make\nthe whole party briefly invincible. To see its might,\nwalk, walk, and walk around, and teach it to your dog.\nYou're guaranteed to love it.",
   "max": 324
  },
  {
@@ -518,13 +518,13 @@
  {
   "id": 86,
   "ja": "ペット通信　４号",
-  "en": "",
+  "en": "Pet News  No. 4",
   "max": 324
  },
  {
   "id": 87,
   "ja": "　皆さんは、モンスターに襲われたとき、戦闘\n不能になってしまい、もうどうしようもない、\nといった経験はありませんか？\n　せっかく蘇生させても、すぐ戦闘不能になっ\nてしまう、サイアクなパターンです。\n　「こんなとき、誰かが助けてくれたら！」\nというときに、どうにかしてくれるのが、この…\n　{06:25}××リバース{06:27}　　（××にはあなたの愛犬の名前を入れてね）\nです。\n　愛犬が、どこからともなく見つけてきたフェニックスの尾で、\n戦闘不能な人を回復させてくれるという、ウレシイ技です。",
-  "en": "",
+  "en": "  Have you ever been attacked by\nmonsters, been KO'd, and found\nyourself totally helpless?\n  You finally revive someone and they're\nKO'd again: the absolute worst.\n  \"If only someone would help at a time like this!\"\nAt that moment, what saves the day is this...\n  {06:25}XX Reverse{06:27}   (Put your dog's name in place of XX)\nThat's it.\n  With a Phoenix Tail it found heaven knows where,\nyour dog revives anyone KO'd. What a lovely move.",
   "max": 324
  },
  {
@@ -536,13 +536,13 @@
  {
   "id": 89,
   "ja": "ペット通信　５号",
-  "en": "",
+  "en": "Pet News  No. 5",
   "max": 324
  },
  {
   "id": 90,
   "ja": "　アイテムさ・が・し…\n　大切だってことは判っているけど、何かジミ\nで面倒くさそうな、ヒビキですよね。\n　でも、何をするにしてもアイテムが必要なの\nも事実です。\n　となると…、ここはやはり愛犬の出番でしょう。\n　この…\n　　{06:25}××サーチ{06:27}　（××にはあなたの愛犬の名前を入れてね）\n　は、バトル中に愛犬が勝手にアイテムを探してくれる、\nという超スグレものの技です。\n　アイテムを見つけたときは、思いっきりほめてあげてください！\n",
-  "en": "",
+  "en": "  Item s-e-a-r-c-h-i-n-g...\n  We know it's important, but it sounds\nkind of plain and a hassle, right?\n  But it's also a fact that whatever\nyou do, you need items.\n  Which means... it's your dog's turn to shine.\n  This...\n    {06:25}XX Search{06:27}  (Put your dog's name in place of XX)\n  is a super gem of a move where your dog hunts\nfor items all on its own during battle.\n  When it finds an item, give it all the praise you can!\n",
   "max": 324
  },
  {
@@ -554,13 +554,13 @@
  {
   "id": 92,
   "ja": "ペット通信　６号",
-  "en": "",
+  "en": "Pet News  No. 6",
   "max": 324
  },
  {
   "id": 93,
   "ja": "　ペットと一心同体で何かするというのは、\n愛犬家にとって最大の夢ですよね？\n　その夢を、実現しちゃうのが、ペットと力を\nあわせて敵をやっつける究極の攻撃技、\n　　{06:25}ウィッシュスター{06:27}\nです。\n　しかも、力をあわせるっていっても、１＋１＝２\nとかいうハンパな威力じゃなくて、愛の力とでもいえばいい\nのかな？　１＋１が、１０にも２０にもなる、そんなスゴイ技です。\n　愛犬と力をあわせて戦う、そんなステキな経験をぜひとも\n体験してみて下さい！\n",
-  "en": "",
+  "en": "  Doing something as one with your pet is\na dog lover's greatest dream, isn't it?\n  Making that dream real is the ultimate\nattack where you team up to beat foes:\n    {06:25}Wishing Star{06:27}\nThere it is.\n  And teaming up doesn't mean some measly 1 + 1 = 2\nkind of power. Maybe you'd call it the power of love?\n1 + 1 becomes 10, even 20. It's that amazing a move.\n  By all means, try the wonderful experience of\nfighting side by side with your dog!\n",
   "max": 324
  },
  {
@@ -572,97 +572,97 @@
  {
   "id": 95,
   "ja": "　月刊オカルトファン　Ｉ　　　　　　　　　　　　　　　　事件特集号\n犯人はいったい！？謎のモンスター怪死事件！！！！",
-  "en": "",
+  "en": "  Monthly Occult Fan  I                   Incident Special\nWho did it!? The Mystery of the Monster Deaths!!!!",
   "max": 324
  },
  {
   "id": 96,
   "ja": "ティンバー在住のオーデル・バークさん\n（６７）は、畑で作業中、すさまじい激\n突音にびっくりして後を振り返った。\nすると、そこには、死んだばかりのモン\nスターだけが倒れていたのである！\n",
-  "en": "",
-  "max": 324
+  "en": "Odel Burke (67) of Timber was\nworking in his field when a huge\ncrash startled him. He turned to\nfind nothing there but a monster\nlying dead, freshly killed!\n",
+  "max": 200
  },
  {
   "id": 97,
   "ja": "バークさんは、犯人は見\nていないが、「ワシが鉄\nパイプで畑のサクを作っ\nいるときに事件がおき\nたのじゃ」と話している。\n",
-  "en": "",
-  "max": 324
+  "en": "Mr. Burke didn't see\nthe culprit, but says,\n\"It happened while I\nwas puttin' up a fence\nof iron pipe, ye see.\"\n",
+  "max": 133
  },
  {
   "id": 98,
   "ja": "極めて不審な\n死に方である！？\n",
-  "en": "",
-  "max": 324
+  "en": "A most dubious\nway to die!?\n",
+  "max": 98
  },
  {
   "id": 99,
   "ja": "　月刊オカルトファン　ＩＩ　　　　　　　　　　　　　　　写真特集号\n",
-  "en": "",
+  "en": "  Monthly Occult Fan  II                     Photo Special\n",
   "max": 324
  },
  {
   "id": 100,
   "ja": "飛行機？モンスター？空飛ぶ謎の物体？",
-  "en": "",
+  "en": "A plane? A monster? A mystery flying object?",
   "max": 324
  },
  {
   "id": 101,
   "ja": "　左の写真は、はるか南\nのエスタ近くで写された\nものだが、中心に写って\nいる謎の飛行物体に注\n目してほしい。\n　我々の知っている、いか\n",
-  "en": "",
-  "max": 324
+  "en": "  This photo, at left,\nwas taken far south,\nnear Esta. Look at\nthe mysterious flying\nobject in its center.\n  It's unlike any\n",
+  "max": 138
  },
  {
   "id": 102,
   "ja": "なるモンスター、飛行機とも違う何かが写っているではないか！？\n　正体に関しては、エスタ軍の秘密兵器なのでは？という説も\n出ているが、ふきんの住民の話によると、謎の飛行物体は、モル\nボルが大発生すると現れる、古くからいる何かであるという。",
-  "en": "",
+  "en": "monster or plane we know. Something else is there!?\n  Some say it's a secret Esta army weapon, but\nlocals say the mystery object is an ancient thing\nthat appears when Morbols swarm.",
   "max": 324
  },
  {
   "id": 103,
   "ja": "　月刊オカルトファン　ＩＩＩ　　　　　　　　　　　　　　魔界特集号\n",
-  "en": "",
+  "en": "  Monthly Occult Fan  III          Demon World Special\n",
   "max": 324
  },
  {
   "id": 104,
   "ja": "君は知っているか？？　謎の召喚伝説！！",
-  "en": "",
+  "en": "Do you know?? The mysterious summoning legend!!",
   "max": 324
  },
  {
   "id": 105,
   "ja": "　左の写真を見て欲しい。\n　これは、我が編集部が入手した極\n秘写真であり、情報では、Ｇ．Ｆ．を手\nに入れる召喚の指輪の写真だという。\n　この指輪は、古くは、とある王族が\n持っていたという話が残っているが、\n",
-  "en": "",
-  "max": 324
+  "en": "  Look at the photo at left.\n  This is a top-secret photo our\neditors obtained, said to show a\nsummoning ring for gaining a G.F.\n  Stories say this ring was once\nowned by a certain royal family,\n",
+  "max": 204
  },
  {
   "id": 106,
   "ja": "現在どこにあるのか、その名前は？といったことは全く判って\nいない、まるっきり謎の指輪なのである。\n　ただ、伝説によると、Ｇ．Ｆ．を召喚するためには、６６６のアイ\nテムが必要であると伝えられている。\n",
-  "en": "",
+  "en": "but its whereabouts and its name remain unknown.\nIt's a ring shrouded in total mystery.\n  Legend says, though, that to summon the G.F.\nyou need 666 items.\n",
   "max": 324
  },
  {
   "id": 107,
   "ja": "　月刊オカルトファンＩＶ　　　　　　　　　　　　　　　　報道特集号\n空飛ぶ謎の飛行物体の正体は？？",
-  "en": "",
+  "en": "  Monthly Occult Fan IV                       News Special\nThe truth behind the mysterious flying object??",
   "max": 324
  },
  {
   "id": 108,
   "ja": "　いま話題の、人を襲う謎の飛行物体に\n関する編集部の調査結果を発表しよう。\n　飛行物体の正体に関する説の１つが、\n左イラストのような魔神が、空を飛ぶと\n",
-  "en": "",
-  "max": 324
+  "en": "  Our editors' findings on the\npeople-attacking flying object\neveryone's talking about! One\ntheory: it's a demon, like at left,\n",
+  "max": 219
  },
  {
   "id": 109,
   "ja": "いう魔神説である。\n　もう１つは、右のよう\nな異星人説である。\n",
-  "en": "",
-  "max": 324
+  "en": "soaring in the sky.\n  The other: it's\nan alien, at right.\n",
+  "max": 123
  },
  {
   "id": 110,
   "ja": "　どちらの説にも決定打はないが、襲われ\nた人は、必ずＳＴ全回復の薬を持っていた\nということが重大な手がかりかも知れない。\n",
-  "en": "",
-  "max": 324
+  "en": "  Neither theory is conclusive, but\nevery victim carried a full status\ncure. That may be a vital clue.\n",
+  "max": 233
  }
 ]
