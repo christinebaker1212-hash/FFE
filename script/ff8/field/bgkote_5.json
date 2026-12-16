@@ -17,231 +17,231 @@
  {
   "id": 3,
   "ja": "ゼル\n「みんないいかッ！」",
-  "en": ""
+  "en": "Zell\n\"Everybody ready!\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「この戦いがきっと最後だぜ！\n　なにがなんでも勝利だぜ！」",
-  "en": ""
+  "en": "Zell\n\"This fight's gotta be the last!\n We win, no matter what!\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「おう、{03:30}！\n　ここはまかせてくれ！」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}!\n Leave this to me!\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「おまえ、寝てたんじゃないのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Weren't you asleep?\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「そうだけどよ、あんたの放送聞いて\n　飛び起きたぜ」",
-  "en": ""
+  "en": "Zell\n\"Yeah, but I heard your announcement\n and jumped right up\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「あのな、{03:30}\n　ちょっと来てくれ」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30},\n c'mere a sec\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「こんな時になんだけど……」",
-  "en": ""
+  "en": "Zell\n\"I know it's a bad time, but...\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「おまえ指輪してるよな？」",
-  "en": ""
+  "en": "Zell\n\"You wear a ring, right?\""
  },
  {
   "id": 11,
   "ja": "（なんだよ……）",
-  "en": ""
+  "en": "(What...)"
  },
  {
   "id": 12,
   "ja": "ゼル\n「その指輪、オレにくれ。\n　いや、貸してくれるだけでいい」{01}「無くしたりしないからよ！\n　な、貸してくれ！」",
-  "en": ""
+  "en": "Zell\n\"Give me that ring.\n No, just lending it's fine\"{01}\"I won't lose it!\n C'mon, lend it to me!\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「どうする気だ？」",
-  "en": ""
+  "en": "{03:30}\n\"What do you want it for?\""
  },
  {
   "id": 14,
   "ja": "ゼル\n「理由は言えねえ」",
-  "en": ""
+  "en": "Zell\n\"Can't tell you why\""
  },
  {
   "id": 15,
   "ja": "ゼル\n「でも、貸してくれ」",
-  "en": ""
+  "en": "Zell\n\"But lend it to me\""
  },
  {
   "id": 16,
   "ja": "（なんだよ……\n　この指輪、気に入ってるんだからな。\n　まあ、貸すくらいならいいか）",
-  "en": ""
+  "en": "(What...\n I like this ring, you know.\n Well, I guess lending it is okay)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「無くすなよ」",
-  "en": ""
+  "en": "{03:30}\n\"Don't lose it\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「感謝するぜ、{03:30}！」{01}「これでオレのプライドも守れる。\n　{03:34}も喜ぶ！」",
-  "en": ""
+  "en": "Zell\n\"Thanks, {03:30}!\"{01}\"Now my pride's safe.\n And {03:34}'ll be happy!\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「{03:34}？」",
-  "en": ""
+  "en": "{03:30}\n\"{03:34}?\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「おっし、{03:30}！\n　ここはオレに任せてくれ！」",
-  "en": ""
+  "en": "Zell\n\"All right, {03:30}!\n Leave this to me!\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「ダメだ。\n　貸すわけにはいかない」",
-  "en": ""
+  "en": "{03:30}\n\"No.\n I can't lend it.\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「ケチくさいこと言うなよ」",
-  "en": ""
+  "en": "Zell\n\"Don't be so stingy\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「わかったよ！」{01}「{03:30}はケチな奴。\n　忘れてたぜ」",
-  "en": ""
+  "en": "Zell\n\"Fine!\"{01}\"{03:30}'s a cheapskate.\n Forgot about that\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「さ、{03:30}。\n　ここはオレにまかせて\n　あんた、行けよ」",
-  "en": ""
+  "en": "Zell\n\"Go on, {03:30}.\n Leave this to me,\n you go\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「ここが戦場になるなんて\n　最後にしてえよな……」",
-  "en": ""
+  "en": "Zell\n\"Let's make this the last time\n this place turns into a battlefield...\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「ゼル、いたの！？」",
-  "en": ""
+  "en": "Quistis\n\"Zell, you were here!?\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「ゼル、どこにいたんだよ～」",
-  "en": ""
+  "en": "Irvine\n\"Zell, where were you~\""
  },
  {
   "id": 28,
   "ja": "セルフィ\n「もう～！\n　ゼル、いたあ～」",
-  "en": ""
+  "en": "Selphie\n\"Jeez~!\n Zell, there you aaare~\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「……わたし、戦うから。\n　守られるだけじゃイヤだから戦う」{01}「わたしにも誰かが守れるなら、戦う。\n　みんなと一緒にいたいから、戦う」",
-  "en": ""
+  "en": "{03:34}\n\"...I'm going to fight.\n I don't want to just be protected, so I'll fight\"{01}\"If I can protect someone too, I'll fight.\n I want to be with everyone, so I'll fight\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「戦わなくちゃ、あなたに認めて\n　もらえないなら……戦う」",
-  "en": ""
+  "en": "{03:34}\n\"If I have to fight for you\n to accept me... then I'll fight\""
  },
  {
   "id": 31,
   "ja": "{03:30}\n「……気をつけろよ」",
-  "en": ""
+  "en": "{03:30}\n\"...Be careful\""
  },
  {
   "id": 32,
   "ja": "ニーダ\n「{03:30}！！\n　{06:25}【ブリッジ】{06:27}に戻って来てくれ！」",
-  "en": ""
+  "en": "Nida\n\"{03:30}!!\n Come back to the {06:25}[Bridge]{06:27}!\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「ゼル！\n　ここはまかせたぞ」",
-  "en": ""
+  "en": "{03:30}\n\"Zell!\n I'm leaving this to you\""
  },
  {
   "id": 34,
   "ja": "ゼル\n「っっしぃ！」",
-  "en": ""
+  "en": "Zell\n\"Yesss!\""
  },
  {
   "id": 35,
   "ja": "キスティス\n「ここが外部からの侵入の\n　可能性がある場所ね」{01}「それだけに重要な守備拠点よ」",
-  "en": ""
+  "en": "Quistis\n\"This is where an invasion from\n outside could happen\"{01}\"Which makes it a vital defense point\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「な～る、ここが外部からの侵入の\n　可能性がある場所」{01}「だから重要な守備拠点なのね」",
-  "en": ""
+  "en": "Selphie\n\"I see~, this is where an invasion\n from outside could happen\"{01}\"So it's a vital defense point\""
  },
  {
   "id": 37,
   "ja": "アーヴァイン\n「ここが外部からの侵入の\n　可能性がある場所か」{01}「それだけに重要な守備拠点なんだ」",
-  "en": ""
+  "en": "Irvine\n\"So this is where an invasion\n from outside could happen\"{01}\"Which makes it a vital defense point\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「もっともっと走れ！\n　敵はこの先からやってくる」",
-  "en": ""
+  "en": "Zell\n\"Run, run harder!\n The enemy's coming from up ahead\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「あ！」",
-  "en": ""
+  "en": "Zell\n\"Ah!\""
  },
  {
   "id": 40,
   "ja": "ゼル\n「{03:34}、これ」",
-  "en": ""
+  "en": "Zell\n\"{03:34}, here\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「{03:30}から借りたんだ」{01}「これ見ながら同じの作ってやるよ。\n　だからそれまで持っててくれ」",
-  "en": ""
+  "en": "Zell\n\"I borrowed it from {03:30}\"{01}\"I'll look at it and make you one just like it.\n So hold on to it till then\""
  },
  {
   "id": 42,
   "ja": "{03:34}\n「なんて言って借りたの？」",
-  "en": ""
+  "en": "{03:34}\n\"What did you say to borrow it?\""
  },
  {
   "id": 43,
   "ja": "ゼル\n「あん？\n　ただ貸せって言っただけだぜ」",
-  "en": ""
+  "en": "Zell\n\"Huh?\n I just told him to lend it to me\""
  },
  {
   "id": 44,
   "ja": "{03:34}\n「……かっこいいけど\n　サイズ大きすぎ」",
-  "en": ""
+  "en": "{03:34}\n\"...It's cool, but\n way too big\""
  },
  {
   "id": 45,
   "ja": "キスティス\n「みんな戦ってるんだから後にしましょ。\n　さあ、行くわよ」",
-  "en": ""
+  "en": "Quistis\n\"Everyone's fighting, let's do that later.\n Come on, let's go\""
  },
  {
   "id": 46,
   "ja": "アーヴァイン\n「それをするわけじゃないんだろ～？\n　さ～、行こうぜ～！」",
-  "en": ""
+  "en": "Irvine\n\"You're not gonna do that now, right~?\n C'mon, let's go~!\""
  },
  {
   "id": 47,
   "ja": "セルフィ\n「後にしようよ～！」",
-  "en": ""
+  "en": "Selphie\n\"Let's do it later~!\""
  },
  {
   "id": 48,
   "ja": "ゼル\n「ちっくしょー！\n　何か助けになるものはねえのかよ！」",
-  "en": ""
+  "en": "Zell\n\"Dammiiit!\n Isn't there anything that can help!\""
  }
 ]
