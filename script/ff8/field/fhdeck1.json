@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "「我々は戦闘行為が嫌いだ。\n　街の中ではバトル禁止。\n　それがこの街のルールだ」",
-  "en": "\"We hate combat.\n No battles inside the town.\n That's this town's rule.\""
+  "en": "\"We hate combat.\n No battles inside the town.\n That's the rule in this town.\""
  },
  {
   "id": 2,
@@ -37,22 +37,22 @@
  {
   "id": 7,
   "ja": "「町の真ん中に、{06:25}【駅長の家】{06:27}があるから\n　一応、あいさつしといてくれ」",
-  "en": "\"The {06:25}[Stationmaster's House]{06:27}'s mid-town,\n so go say hi, just in case.\""
+  "en": "\"The {06:25}[Stationmaster's House]{06:27}'s in the center,\n so at least drop by and say hi.\""
  },
  {
   "id": 8,
   "ja": "「駅長ってのは\n　Ｆ．Ｈ．の長の事ね」",
-  "en": "\"Stationmaster means\n the head of F.H.\""
+  "en": "\"'Stationmaster' means\n the head of F.H.\""
  },
  {
   "id": 9,
   "ja": "「いい感じだ……」",
-  "en": "\"Good feeling...\""
+  "en": "\"Feels good...\""
  },
  {
   "id": 10,
   "ja": "「あん？知ってるもなにも……」",
-  "en": "\"Huh? Know it? More than that...\""
+  "en": "\"Huh? Know it? I'll say...\""
  },
  {
   "id": 11,
@@ -127,6 +127,6 @@
  {
   "id": 25,
   "ja": "「出てきたよ」",
-  "en": "\"They came out.\""
+  "en": "\"Here they come.\""
  }
 ]
