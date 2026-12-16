@@ -22,12 +22,12 @@
  {
   "id": 4,
   "ja": "他の３人も同じ場所にいなければ\nメンバーの入れ替えはできません",
-  "en": "Members can't be swapped unless the\nother 3 are in the same place too"
+  "en": "Members can't be swapped unless the\nother 3 are in the same place, too."
  },
  {
   "id": 5,
   "ja": "魔女アルティミシアのしもべの力により\n{03:30}たちの能力の一部が封印された",
-  "en": "By the power of the Witch Ultimecia's servants,\nsome abilities of {03:30}'s party were sealed"
+  "en": "By the power of the Witch Ultimecia's servants,\n{03:30} and company had some abilities sealed."
  },
  {
   "id": 6,
@@ -37,6 +37,6 @@
  {
   "id": 7,
   "ja": "封印の力はこの城の中にいる限りは\n影響しつづける",
-  "en": "The sealing power remains in effect\nas long as you are inside this castle"
+  "en": "The sealing power remains in effect\nas long as you are inside this castle."
  }
 ]

@@ -27,17 +27,17 @@
  {
   "id": 5,
   "ja": "『牢獄の鍵』でロックされている",
-  "en": "Locked with the \"Prison Key\""
+  "en": "Locked with the \"Prison Key.\""
  },
  {
   "id": 6,
   "ja": "向こう側から閉じられている",
-  "en": "It's closed from the other side"
+  "en": "It's closed from the other side."
  },
  {
   "id": 7,
   "ja": "『牢獄の鍵』をつかって扉オートロックシステム解除",
-  "en": "Released door auto-lock with the \"Prison Key\""
+  "en": "Released the door lock with the \"Prison Key.\""
  },
  {
   "id": 8,

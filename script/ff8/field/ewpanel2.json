@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "{06:24}『ＯＣＳ表示テストメニュー』\n　『カラーチェック』\n　『カモフラージュテスト』\n　『ランダム』\n　『テスト終了』{06:24}",
-  "en": "{06:24}\"OCS Display Test Menu.\"\n  \"Color Check.\"\n  \"Camouflage Test.\"\n  \"Random\"\n  \"End Test.\"{06:24}"
+  "en": "{06:24}\"OCS Display Test Menu\"\n  \"Color Check\"\n  \"Camouflage Test\"\n  \"Random\"\n  \"End Test\"{06:24}"
  },
  {
   "id": 4,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "キスティス\n「……なるほどね」{01}「何もない空間に穴があいたんじゃなくて、\n　あそこにはこのパネルがならんでたってわけね！」",
-  "en": "Quistis\n\"...I see.\"{01}\"A hole didn't open in empty space,\n these panels were lined up there!\""
+  "en": "Quistis\n\"...I see.\"{01}\"No hole opened up in empty space.\n These panels were lined up there!\""
  },
  {
   "id": 18,

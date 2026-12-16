@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "他の３人も同じ場所にいなければ\nメンバーの入れ替えはできません",
-  "en": "Members can't be swapped unless the\nother 3 are in the same place too"
+  "en": "Members can't be swapped unless the\nother 3 are in the same place, too."
  },
  {
   "id": 5,
   "ja": "レバーを押さえました",
-  "en": "Held down the lever"
+  "en": "Held down the lever."
  },
  {
   "id": 6,
   "ja": "レバーをはなしました",
-  "en": "Released the lever"
+  "en": "Released the lever."
  },
  {
   "id": 7,
@@ -47,6 +47,6 @@
  {
   "id": 9,
   "ja": "錆ついて動かない",
-  "en": "It's rusted and won't move"
+  "en": "It's rusted and won't move."
  }
 ]
