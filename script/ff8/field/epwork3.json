@@ -7,12 +7,12 @@
  {
   "id": 1,
   "ja": "（……ウォード）",
-  "en": "(...Ward)"
+  "en": "(...Ward.)"
  },
  {
   "id": 2,
   "ja": "（……キロス）",
-  "en": "(...Kiros)"
+  "en": "(...Kiros.)"
  },
  {
   "id": 3,
@@ -27,12 +27,12 @@
  {
   "id": 5,
   "ja": "セルフィ\n「（あれ、ラグナさまだ……ホンモノだよ……\n　　どうしよう{03:30}）」",
-  "en": "Selphie\n\"(It's Sir Laguna... the real one...\n  What do I do, {03:30})\""
+  "en": "Selphie\n\"(It's Sir Laguna... the real one...\n  What do I do, {03:30}?)\""
  },
  {
   "id": 6,
   "ja": "（ここはエスタの大統領執務室だろ？\n　ここのいるのはあの３人組）",
-  "en": "(This is the Esta President's office, right?\n And here are those 3.)"
+  "en": "(This is the Esta President's office, right?\n And here are those 3 guys.)"
  },
  {
   "id": 7,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "（なんだよ）",
-  "en": "(What)"
+  "en": "(What?)"
  },
  {
   "id": 11,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "オダイン博士\n「パターン化ができれば\n　機械にするのは簡単でおじゃった」{01}「今はまだおもちゃみたいな機械じゃが\n　改良に改良を重ねて魔女アルティミシアの時代には\n　立派な機械になっているのでおじゃるよ」",
-  "en": "Dr. Odine\n\"Once it was a pattern, making it\n into a machine was easy, forsooth.\"{01}\"Now it is still a toy-like machine, but improved\n and improved, by the Witch Ultimecia's era it\n shall be a splendid machine, forsooth.\""
+  "en": "Dr. Odine\n\"Once it was a pattern, making it\n into a machine was easy, forsooth.\"{01}\"'Tis but a toy-like machine now, but improved\n time and again, by the Witch Ultimecia's era\n it shall be a splendid machine, forsooth.\""
  },
  {
   "id": 36,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "オダイン博士\n「ここでアルティミシアの行動から\n　推理してみるでおじゃる」",
-  "en": "Dr. Odine\n\"Now let us deduce from\n Ultimecia's actions, forsooth.\""
+  "en": "Dr. Odine\n\"Now let us reason it out from\n Ultimecia's actions, forsooth.\""
  },
  {
   "id": 54,
@@ -277,7 +277,7 @@
  {
   "id": 55,
   "ja": "オダイン博士\n「さらに、この時代でエルオーネを\n　捜そうとしたということは\n　もっと過去に行く必要があるのでおじゃるな」{01}「そうでなければ、この時代もすでに\n　圧縮されているはずでおじゃる」",
-  "en": "Dr. Odine\n\"Furthermore, that she sought Ellone\n in this era means she\n must go further into the past, forsooth.\"{01}\"Otherwise, this era would already\n have been compressed, forsooth.\""
+  "en": "Dr. Odine\n\"Furthermore, her seeking Ellone\n in this era means she\n must go further into the past, forsooth.\"{01}\"Otherwise, this era would already\n have been compressed, forsooth.\""
  },
  {
   "id": 56,
@@ -362,17 +362,17 @@
  {
   "id": 72,
   "ja": "ラグナ\n「エルオーネが２歳くらいのときに\n　エスタの女の子狩りがあった」{01}「ウィンヒルにもエスタ兵が現れて\n　抵抗したエルの両親は\n　やられちまった」",
-  "en": "Laguna\n\"When Ellone was about 2,\n there was Esta's girl hunt.\"{01}\"Esta soldiers showed up in Winhill too,\n and Elle's parents, who resisted,\n got killed.\""
+  "en": "Laguna\n\"When Ellone was about 2,\n there was Esta's girl hunt.\"{01}\"Esta soldiers showed up in Winhill too,\n and Elle's parents fought back\n and got killed.\""
  },
  {
   "id": 73,
   "ja": "ラグナ\n「あ、女の子狩りってのは\n　エスタの支配者、魔女アデルの\n　後継者捜しのことだ」",
-  "en": "Laguna\n\"Ah, the girl hunt was\n Esta's ruler, the Witch Adel,\n lookin' for a successor.\""
+  "en": "Laguna\n\"Ah, the 'girl hunt' means\n Esta's ruler, the Witch Adel,\n lookin' for a successor.\""
  },
  {
   "id": 74,
   "ja": "ラグナ\n「そのあととなりのレインに育てられて\n　オレとも仲良くなったけど……」{01}「知ってんだろ？\n　またまたエスタの女の子狩りだ」",
-  "en": "Laguna\n\"After that she was raised by Raine next door,\n and she and I got close too, but...\"{01}\"Ya know, right?\n Another of Esta's girl hunts.\""
+  "en": "Laguna\n\"After that she was raised by Raine next door,\n and she and I got close too, but...\"{01}\"Ya know, right?\n Esta had another girl hunt.\""
  },
  {
   "id": 75,
@@ -407,7 +407,7 @@
  {
   "id": 81,
   "ja": "ラグナ\n「でも……いろんな事情があったんだ」",
-  "en": "Laguna\n\"But... there were all sorts of circumstances.\""
+  "en": "Laguna\n\"But... there was all kinds of stuff goin' on.\""
  },
  {
   "id": 82,
@@ -427,7 +427,7 @@
  {
   "id": 85,
   "ja": "ラグナ\n「オダインじいさんがエルオーネの\n　不思議な力に気づいて研究したがって\n　チマナコなって探し回ってたんだ」",
-  "en": "Laguna\n\"Old man Odine noticed Ellone's\n mysterious power, wanted to study it,\n and was searchin' for her bloodshot-eyed.\""
+  "en": "Laguna\n\"Old man Odine noticed Ellone's\n mysterious power, wanted to study it,\n and was searchin' for her like crazy.\""
  },
  {
   "id": 86,
@@ -457,7 +457,7 @@
  {
   "id": 91,
   "ja": "ラグナ\n「つい最近、その船がガルバディアに\n　襲われてるところを、エスタの船が\n　助けてやっとオレのところにたどりついたわけだ」",
-  "en": "Laguna\n\"Just recently, that ship was bein'\n attacked by Galbadia, an Esta ship saved it,\n and she finally made it to me.\""
+  "en": "Laguna\n\"Just recently, Galbadia attacked that ship,\n and an Esta ship saved it, so she\n finally made her way to me.\""
  },
  {
   "id": 92,
@@ -477,7 +477,7 @@
  {
   "id": 95,
   "ja": "{03:30}\n「宇宙からは無事に帰ってきたんだろ？」",
-  "en": "{03:30}\n\"You made it back from space safe, right?\""
+  "en": "{03:30}\n\"She made it back from space safely, right?\""
  },
  {
   "id": 96,
@@ -557,7 +557,7 @@
  {
   "id": 111,
   "ja": "{03:30}\n「そしてエルオーネがエスタに誘拐されて\n　あんたは旅に出た」{01}「エルオーネを取り返すためだ。\n　雑誌に記事を書いたり、映画に出たり\n　金を稼ぎながらエスタに入る方法を探した」",
-  "en": "{03:30}\n\"Then Ellone was kidnapped by Esta,\n and you set out on a journey.\"{01}\"To get Ellone back.\n Writing magazine articles, being in a movie,\n earning money, looking for a way into Esta.\""
+  "en": "{03:30}\n\"Then Ellone was kidnapped by Esta,\n and you set out on a journey.\"{01}\"To get Ellone back.\n Writing magazine articles, being in a movie,\n earning cash and seeking a way into Esta.\""
  },
  {
   "id": 112,
@@ -582,7 +582,7 @@
  {
   "id": 116,
   "ja": "ラグナ\n「聞くか？　聞きたいか？\n　んじゃ、聞かせてやる」",
-  "en": "Laguna\n\"Ya'll listen? Ya wanna hear?\n Okay, I'll tell ya.\""
+  "en": "Laguna\n\"Gonna listen? Ya wanna hear?\n Okay, I'll tell ya.\""
  },
  {
   "id": 117,
@@ -597,7 +597,7 @@
  {
   "id": 119,
   "ja": "ラグナ\n「なんと言っても、魔女アデルが支配して\n　天才だが人でなしのオダインがいる国だ」{01}「おまけに、その頃の２人の興味は\n　ちっちゃいエルオーネにあったしな」",
-  "en": "Laguna\n\"After all, it was a country ruled by Witch Adel,\n with Odine, a genius but inhuman, in it.\"{01}\"Plus, back then, the 2 of 'em were\n interested in little Ellone.\""
+  "en": "Laguna\n\"After all, it was a country ruled by Witch Adel,\n with Odine there, a genius but a monster.\"{01}\"Plus, back then, the 2 of 'em were\n interested in little Ellone.\""
  },
  {
   "id": 120,
@@ -637,7 +637,7 @@
  {
   "id": 127,
   "ja": "ラグナ\n「……まあ、ぜんぶオレがやってきたことだ。\n　良かったのも悪かったのもオレだからな」",
-  "en": "Laguna\n\"...Well, it's all stuff I did myself.\n The good and the bad were both me.\""
+  "en": "Laguna\n\"...Well, it's all stuff I did myself.\n The good and the bad, it was all me.\""
  },
  {
   "id": 128,
@@ -652,12 +652,12 @@
  {
   "id": 130,
   "ja": "ラグナ\n「ひきうけてくれっか？」\nいいだろう\nいろいろ聞きたい",
-  "en": "Laguna\n\"Will ya take it on?\"\nAll right\nI want to ask a lot"
+  "en": "Laguna\n\"Will ya take it on?\"\nAll right\nI have a lot of questions"
  },
  {
   "id": 131,
   "ja": "（なんだよこの国は……）",
-  "en": "(What is with this country...)"
+  "en": "(What's with this country...)"
  },
  {
   "id": 132,
@@ -677,7 +677,7 @@
  {
   "id": 135,
   "ja": "「会いたかったぜ、妖精さんたち！」",
-  "en": "\"I wanted to meet ya, fairies!\""
+  "en": "\"Been wantin' to meet ya, fairies!\""
  },
  {
   "id": 136,
@@ -707,7 +707,7 @@
  {
   "id": 141,
   "ja": "ラグナ\n「でよ、でよ、こんな大変な時じゃなけりゃ\n　もっとゆっくり話すんだけどよ、\n　ああ、まあ、ちょっとくらいいいか」",
-  "en": "Laguna\n\"So, so, if this weren't such a crisis,\n we'd talk more leisurely,\n ah, well, maybe a little's okay.\""
+  "en": "Laguna\n\"So, so, if this weren't such a crisis,\n we could take our time talkin',\n ah, well, I guess a little's okay.\""
  },
  {
   "id": 142,
@@ -752,7 +752,7 @@
  {
   "id": 150,
   "ja": "ラグナ\n「１回乗りたかったんだ、あれ。\n　オレと名前にてるしな！」",
-  "en": "Laguna\n\"I always wanted to ride that thing once.\n Its name's like mine, too!\""
+  "en": "Laguna\n\"Always wanted to ride that thing.\n Its name's like mine, too!\""
  },
  {
   "id": 151,
