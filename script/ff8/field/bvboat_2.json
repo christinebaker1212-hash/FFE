@@ -2,56 +2,56 @@
  {
   "id": 0,
   "ja": "シュウ\n「着席！」",
-  "en": ""
+  "en": "Xu\n\"Be seated!\""
  },
  {
   "id": 1,
   "ja": "シュウ\n「本件のクライアントは{0E:23}公国議会」",
-  "en": ""
+  "en": "Xu\n\"The client here is the {0E:23} Dukedom Council\""
  },
  {
   "id": 2,
   "ja": "シュウ\n「ＳｅｅＤ派遣の\n　要請があったのは１８時間前だ」",
-  "en": ""
+  "en": "Xu\n\"The request for SeeD\n dispatch came 18 hours ago\""
  },
  {
   "id": 3,
   "ja": "シュウ\n「{0E:23}公国は７２時間ほど前から\n　ガ軍の攻撃を受けている」",
-  "en": ""
+  "en": "Xu\n\"The Dukedom of {0E:23} has been under\n G-Army attack for about 72 hours\""
  },
  {
   "id": 4,
   "ja": "シュウ\n「開戦から４９時間後\n　{0E:23}公国は市街区域を放棄」",
-  "en": ""
+  "en": "Xu\n\"49 hours after the fighting began,\n the Dukedom of {0E:23} abandoned the city area\""
  },
  {
   "id": 5,
   "ja": "「現在は周辺の山間部に退避し\n　部隊の再編を急いでいる」",
-  "en": ""
+  "en": "\"Now they've fled to the nearby mountains\n and are hurrying to regroup their forces\""
  },
  {
   "id": 6,
   "ja": "シュウ\n「以上が現在の状況だ」{01}「次に具体的な任務と\n　作戦の説明に入る」",
-  "en": ""
+  "en": "Xu\n\"That's the current situation\"{01}\"Next, I'll move on to the specific\n mission and the strategy\""
  },
  {
   "id": 7,
   "ja": "シュウ\n「報告によるとガ軍は周辺山間部の\n　{0E:23}軍排除作戦を展開中」",
-  "en": ""
+  "en": "Xu\n\"Reports say the G-Army is mounting an op\n to purge {0E:23}'s army from the mountains\""
  },
  {
   "id": 8,
   "ja": "シュウ\n「我々はルプタン・ビーチから上陸」",
-  "en": ""
+  "en": "Xu\n\"We land at Luptan Beach\""
  },
  {
   "id": 9,
   "ja": "「市街地に残るガ軍を排除しつつ\n　速やかに市街地を解放する」",
-  "en": ""
+  "en": "\"We eliminate G-Army troops left in the city\n and swiftly liberate the city area\""
  },
  {
   "id": 10,
   "ja": "シュウ\n「その後、我々ＳｅｅＤは\n　山間部から戻るであろうガ軍を\n　市街地周辺部にて迎撃のため待機する」",
-  "en": ""
+  "en": "Xu\n\"After that, we SeeD will wait\n around the city's edge to intercept\n the G-Army as it returns from the mountains\""
  }
 ]

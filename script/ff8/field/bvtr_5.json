@@ -7,37 +7,37 @@
  {
   "id": 1,
   "ja": "車内アナウンス\n「た、ただいまの振動による\n　列車の被害はございません」",
-  "en": ""
+  "en": "Train Announcement\n\"Th-the train has suffered no damage\n from the tremor just now\""
  },
  {
   "id": 2,
   "ja": "車内アナウンス\n「く、繰り返し申し上げます」",
-  "en": ""
+  "en": "Train Announcement\n\"I-I repeat\""
  },
  {
   "id": 3,
   "ja": "車内アナウンス\n「ただいまの……」",
-  "en": ""
+  "en": "Train Announcement\n\"The tremor just now...\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「……着いた早々\n　何があるかわからねえから……」",
-  "en": ""
+  "en": "Zell\n\"...Can't tell what'll happen\n the second we get there, so...\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「体あっためとくのさ」",
-  "en": ""
+  "en": "Zell\n\"I'm warmin' up\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「この拳が、うなる時は……\n　そう遠くなさそうだぜ！」",
-  "en": ""
+  "en": "Zell\n\"The time for these fists to roar...\n ain't that far off, looks like!\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「おまえは、何してんだ……」",
-  "en": ""
+  "en": "{03:30}\n\"What are you doing...\""
  },
  {
   "id": 8,
@@ -47,406 +47,406 @@
  {
   "id": 9,
   "ja": "{03:30}\n（まもなくって……いつになったら着くんだ？）\n……さっさと着いたらどうなんだ\nまあ、退屈しない連中がいるから……な",
-  "en": ""
+  "en": "{03:30}\n(Shortly... when are we going to get there?)\n...How about getting there already\nWell, with this crowd, I won't get bored... right"
  },
  {
   "id": 10,
   "ja": "{03:30}\n（退屈……できそうにないな）",
-  "en": ""
+  "en": "{03:30}\n(Bored... doesn't look like I'll get the chance)"
  },
  {
   "id": 11,
   "ja": "ゼル\n「これ見て、何か感じない？」",
-  "en": ""
+  "en": "Zell\n\"Don't you feel anything, seein' this?\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「ないの」",
-  "en": ""
+  "en": "Zell\n\"Nothin', huh\""
  },
  {
   "id": 13,
   "ja": "（こいつもか……）",
-  "en": ""
+  "en": "(Him too...)"
  },
  {
   "id": 14,
   "ja": "ゼル\n「よおおおおおし」",
-  "en": ""
+  "en": "Zell\n\"Aaall riiight\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「まだだめ～？\n　はやく行こ～よ～」",
-  "en": ""
+  "en": "Selphie\n\"Not yet~?\n C'mon, let's go~\""
  },
  {
   "id": 16,
   "ja": "チェッカー\n「３名タイシュツカクニン\n　モウシワケアリマセン\n　再入場ハデキマセン」",
-  "en": ""
+  "en": "Checker\n\"3 PERSONS EXIT CONFIRMED\n WE APOLOGIZE\n Re-ENTRY Is NOT PERMITTED\""
  },
  {
   "id": 17,
   "ja": "（めんどうだな……ほっておくか……）",
-  "en": ""
+  "en": "(What a pain... I'll leave it...)"
  },
  {
   "id": 18,
   "ja": "車内アナウンス\n「長らくの御乗車\n　おつかれ様でした。\n　まもなくティンバーに到着いたします」",
-  "en": ""
+  "en": "Train Announcement\n\"Thank you for riding\n with us for so long.\n We will shortly arrive at Timber\""
  },
  {
   "id": 19,
   "ja": "アーヴァイン\n「{03:34}……」",
-  "en": ""
+  "en": "Irvine\n\"{03:34}...\""
  },
  {
   "id": 20,
   "ja": "キスティス\n「アーヴァイン・キニアス！\n　あなた今回の作戦の主役なのよ。\n　もっとしっかりしてちょうだい」",
-  "en": ""
+  "en": "Quistis\n\"Irvine Kinneas!\n You're the star of this operation.\n Pull yourself together\""
  },
  {
   "id": 21,
   "ja": "アーヴァイン\n「……誰もわかってくれない」",
-  "en": ""
+  "en": "Irvine\n\"...Nobody understands me\""
  },
  {
   "id": 22,
   "ja": "アーヴァイン\n「狙撃手はひとりぼっちなんだ……」",
-  "en": ""
+  "en": "Irvine\n\"A sniper is all alone...\""
  },
  {
   "id": 23,
   "ja": "アーヴァイン\n「ひとりぼっちの世界で精神をとぎすまして\n　一発の弾丸に自分の存在をかけるんだ」",
-  "en": ""
+  "en": "Irvine\n\"Honing my mind in a world all alone,\n I stake my existence on a single bullet\""
  },
  {
   "id": 24,
   "ja": "アーヴァイン\n「その瞬間のプレッシャー。\n　その瞬間の緊張感」",
-  "en": ""
+  "en": "Irvine\n\"The pressure of that moment.\n The tension of that moment\""
  },
  {
   "id": 25,
   "ja": "アーヴァイン\n「僕はこれから……\n　それに耐えなくちゃならない」",
-  "en": ""
+  "en": "Irvine\n\"From here on...\n I have to endure that\""
  },
  {
   "id": 26,
   "ja": "アーヴァイン\n「……こわいんだ」",
-  "en": ""
+  "en": "Irvine\n\"...I'm scared\""
  },
  {
   "id": 27,
   "ja": "アーヴァイン\n「だから、ちょっとくらい……」",
-  "en": ""
+  "en": "Irvine\n\"So, just a little...\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「ちょっとくらいハメはずしても……\n　いいじゃねっかよ～！」",
-  "en": ""
+  "en": "Irvine\n\"Lettin' loose just a little...\n what's the harm in that~!\""
  },
  {
   "id": 29,
   "ja": "アーヴァイン\n「なんて言ったりしてみた」",
-  "en": ""
+  "en": "Irvine\n\"Is what I tried saying\""
  },
  {
   "id": 30,
   "ja": "アーヴァイン\n「……セルフィはかわいいな」",
-  "en": ""
+  "en": "Irvine\n\"...Selphie's cute, huh\""
  },
  {
   "id": 31,
   "ja": "（……何を考えてるのか　わからない）",
-  "en": ""
+  "en": "(...No idea what he's  thinking)"
  },
  {
   "id": 32,
   "ja": "アーヴァイン\n「……{03:34}もいいんだよなあ」",
-  "en": ""
+  "en": "Irvine\n\"...{03:34}'s nice too, y'know\""
  },
  {
   "id": 33,
   "ja": "（……いちいちからんでくる）",
-  "en": ""
+  "en": "(...She picks at everything)"
  },
  {
   "id": 34,
   "ja": "アーヴァイン\n「……キスティスも美人だよな」",
-  "en": ""
+  "en": "Irvine\n\"...Quistis is a beauty too, huh\""
  },
  {
   "id": 35,
   "ja": "（……言うことが説教くさい）",
-  "en": ""
+  "en": "(...She talks like she's lecturing)"
  },
  {
   "id": 36,
   "ja": "アーヴァイン\n「……あんた、誰をねらってるんだ？」",
-  "en": ""
+  "en": "Irvine\n\"...Who're you going after?\""
  },
  {
   "id": 37,
   "ja": "（……考えたこともない）",
-  "en": ""
+  "en": "(...Never even thought about it)"
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「あんた、女子は苦手って感じだな」",
-  "en": ""
+  "en": "Irvine\n\"You seem like you're not good with girls\""
  },
  {
   "id": 39,
   "ja": "（……女子は苦手？\n　……そうかもな）",
-  "en": ""
+  "en": "(...Not good with girls?\n ...Maybe so)"
  },
  {
   "id": 40,
   "ja": "（たしかに優秀な兵士に男も女もない）",
-  "en": ""
+  "en": "(True, top soldiers are neither man nor woman)"
  },
  {
   "id": 41,
   "ja": "（でも、トレーニングなんかで\n　いっしょに過ごす時間がふえると……）",
-  "en": ""
+  "en": "(But when you spend more time together,\n in training and stuff...)"
  },
  {
   "id": 42,
   "ja": "（そのうち言い出すんだ）",
-  "en": ""
+  "en": "(Eventually they start saying it)"
  },
  {
   "id": 43,
   "ja": "（好きとかなんとか……\n　つき合うとかなんとか……）",
-  "en": ""
+  "en": "(I like you or whatever...\n Going out or whatever...)"
  },
  {
   "id": 44,
   "ja": "（そういうのは\n　カンベンしてくれって感じだ）",
-  "en": ""
+  "en": "(That kind of thing,\n I'd rather be spared)"
  },
  {
   "id": 45,
   "ja": "（どうしろってんだ？\n　……俺に何を求めてるんだ？）",
-  "en": ""
+  "en": "(What am I supposed to do?\n ...What do they want from me?)"
  },
  {
   "id": 46,
   "ja": "（いっしょにいてくれって言うから\n　いっしょにいたら……）",
-  "en": ""
+  "en": "(She said stay with her,\n so I stayed with her, and...)"
  },
  {
   "id": 47,
   "ja": "（あれは誰だった？\n　顔もおぼえてない……）",
-  "en": ""
+  "en": "(Who was that?\n I don't even remember her face...)"
  },
  {
   "id": 48,
   "ja": "（どうして何も話さないのかだって？\n　……話すことなんてないだろ？）",
-  "en": ""
+  "en": "(Why don't I say anything, she asks?\n ...There's nothing to talk about, right?)"
  },
  {
   "id": 49,
   "ja": "（……めんどうだ）",
-  "en": ""
+  "en": "(...It's a pain)"
  },
  {
   "id": 50,
   "ja": "（……めんどうなんだ\n　そういうことは）",
-  "en": ""
+  "en": "(...It's a pain,\n that kind of thing)"
  },
  {
   "id": 51,
   "ja": "キスティス\n「……暗殺って\n　ＳｅｅＤの中では一番嫌われている任務なのよ」",
-  "en": ""
+  "en": "Quistis\n\"...Assassination, you know,\n is the most hated mission among SeeD\""
  },
  {
   "id": 52,
   "ja": "キスティス\n「裏の仕事って感じじゃない？\n　はなやかさがないのよね」",
-  "en": ""
+  "en": "Quistis\n\"It feels like dirty work, doesn't it?\n There's nothing glamorous about it\""
  },
  {
   "id": 53,
   "ja": "キスティス\n「裏の、表のだとか\n言ってる場合じゃないけどね」",
-  "en": ""
+  "en": "Quistis\n\"Though this is no time to be\ntalking about dirty work or clean\""
  },
  {
   "id": 54,
   "ja": "ゼル\n「あのなあ……」",
-  "en": ""
+  "en": "Zell\n\"Look...\""
  },
  {
   "id": 55,
   "ja": "ゼル\n「これからいよいよだぜ！　って時に\n　あっちの世界に行っちまったらどうする？」",
-  "en": ""
+  "en": "Zell\n\"What if, right when it's go time,\n we get sent off to that other world?\""
  },
  {
   "id": 56,
   "ja": "ゼル\n「そんなことにならないように\n　お願いするしかないけどよ」",
-  "en": ""
+  "en": "Zell\n\"All we can do is pray\n that doesn't happen, though\""
  },
  {
   "id": 57,
   "ja": "（……お願い？　誰に？）",
-  "en": ""
+  "en": "(...Pray? To who?)"
  },
  {
   "id": 58,
   "ja": "{03:30}\n「あれは誰かの仕業なのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Is that somebody's doing?\""
  },
  {
   "id": 59,
   "ja": "ゼル\n「よせよ！\n　オレにわかるわけないだろ！」",
-  "en": ""
+  "en": "Zell\n\"Knock it off!\n How would I know!\""
  },
  {
   "id": 60,
   "ja": "ゼル\n「誰かの仕業……ねえ」",
-  "en": ""
+  "en": "Zell\n\"Somebody's doing... huh\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「ほんとはデリングシティに\n　あんまり行きたくないんだあ……」",
-  "en": ""
+  "en": "{03:34}\n\"Truth is, I don't really wanna\n go to Deling City...\""
  },
  {
   "id": 62,
   "ja": "{03:30}\n「そうか……」",
-  "en": ""
+  "en": "{03:30}\n\"I see...\""
  },
  {
   "id": 63,
   "ja": "{03:34}\n「…………」",
-  "en": ""
+  "en": "{03:34}\n\"......\""
  },
  {
   "id": 64,
   "ja": "{03:34}\n「……」",
-  "en": ""
+  "en": "{03:34}\n\"...\""
  },
  {
   "id": 65,
   "ja": "{03:34}\n「あのね、魔女のことなんだけど」",
-  "en": ""
+  "en": "{03:34}\n\"Um, it's about the Witch\""
  },
  {
   "id": 66,
   "ja": "{03:34}\n「魔女って、魔法使うんでしょ？\n　あなたたちも魔法トレーニングするでしょ？」",
-  "en": ""
+  "en": "{03:34}\n\"The Witch uses magic, right?\n You guys do magic training too, right?\""
  },
  {
   "id": 67,
   "ja": "{03:34}\n「いろんな国の軍隊にも魔法を使える\n　兵士がいるって聞いてるけど……\n　その魔法と魔女の魔法ってどう違うの？」",
-  "en": ""
+  "en": "{03:34}\n\"I hear the armies of lots of countries\n have soldiers who can use magic too...\n How's that magic different from the Witch's?\""
  },
  {
   "id": 68,
   "ja": "（……説明するのがめんどうだ）",
-  "en": ""
+  "en": "(...Explaining is a pain)"
  },
  {
   "id": 69,
   "ja": "{03:34}\n「あ、いいのいいの。\n　知らないならいいの」",
-  "en": ""
+  "en": "{03:34}\n\"Oh, it's OK, it's OK.\n If you don't know, it's fine\""
  },
  {
   "id": 70,
   "ja": "（……知らない？俺がそんな基礎もしらないとでも？）\n……そう思われてもいいさ\n少し手間だが……説明してやるか",
-  "en": ""
+  "en": "(...Don't know? Thinks I don't know the basics?)\n...She can think that if she wants\nA little trouble, but... guess I'll explain"
  },
  {
   "id": 71,
   "ja": "{03:34}\n「おしえてくれる？」",
-  "en": ""
+  "en": "{03:34}\n\"Will you tell me?\""
  },
  {
   "id": 72,
   "ja": "（……どうするかな）\n……めんどうだな\n……説明してやるか",
-  "en": ""
+  "en": "(...What to do)\n...What a pain\n...Guess I'll explain"
  },
  {
   "id": 73,
   "ja": "{03:30}\n「俺たちの魔法は{06:22}疑似魔法{06:27}だ」",
-  "en": ""
+  "en": "{03:30}\n\"Our magic is {06:22}pseudo-magic{06:27}\""
  },
  {
   "id": 74,
   "ja": "{03:30}\n「対象をエーテル・スキャンして\n　有効エネルギー素を検出、{06:22}ドロー{06:27}する技術」",
-  "en": ""
+  "en": "{03:30}\n\"A technique to ether-scan a target,\n detect effective energy elements, {06:22}Draw{06:27} them\""
  },
  {
   "id": 75,
   "ja": "{03:30}\n「これに加えて自己精神内にフローさせた\n　有効エネルギー素をイメージコンバートして\n　放出あるいは{06:22}ストック{06:27}する技術」",
-  "en": ""
+  "en": "{03:30}\n\"Plus a technique to image-convert the\n effective energy elements flowed into the mind,\n and release or {06:22}Stock{06:27} them\""
  },
  {
   "id": 76,
   "ja": "{03:30}\n「この技術の組み合わせで\n　俺たちは{06:22}疑似魔法{06:27}を使うことができるわけだ」",
-  "en": ""
+  "en": "{03:30}\n\"Combining these techniques,\n we're able to use {06:22}pseudo-magic{06:27}\""
  },
  {
   "id": 77,
   "ja": "{03:30}\n「しかし、これには条件がある」",
-  "en": ""
+  "en": "{03:30}\n\"But there's a condition\""
  },
  {
   "id": 78,
   "ja": "{03:30}\n「{06:22}ガーディアン・フォース。{06:27}\n　通称{06:22}Ｇ．Ｆ．{06:27}と呼ばれる自律エネルギー体を\n　意識下に常駐させることが必要だ」",
-  "en": ""
+  "en": "{03:30}\n\"{06:22}Guardian Force.{06:27}\n You have to keep an autonomous energy body,\n called a {06:22}G.F.{06:27}, resident in your subconscious\""
  },
  {
   "id": 79,
   "ja": "{03:30}\n「{06:22}Ｇ．Ｆ．{06:27}と{06:22}通常魔法{06:27}の関係は複雑だ」",
-  "en": ""
+  "en": "{03:30}\n\"The {06:22}G.F.{06:27}-{06:22}ordinary magic{06:27} relation is complex\""
  },
  {
   "id": 80,
   "ja": "{03:30}\n「ガーデンに行くことがあれば\n　端末から知ることができる。\n　全部公開されている情報だからな」",
-  "en": ""
+  "en": "{03:30}\n\"If you ever go to Garden,\n you can learn about it from a terminal.\n It's all public information\""
  },
  {
   "id": 81,
   "ja": "{03:30}\n「{06:22}Ｇ．Ｆ．{06:27}というのは\n　いわゆる意志を持ったエネルギー体であり\n　これを自分の中に常駐させることはきわめて危険だ」",
-  "en": ""
+  "en": "{03:30}\n\"A {06:22}G.F.{06:27} is, so to speak,\n an energy body with its own will,\n and housing one inside you is very dangerous\""
  },
  {
   "id": 82,
   "ja": "{03:30}\n「ヘタをすると精神をおかされる可能性がある。\n　それを回避するために編み出されたのが\n　{06:22}オダイン・ボックス{06:27}と呼ばれる……」",
-  "en": ""
+  "en": "{03:30}\n\"Done wrong, it could infect your mind.\n What was devised to avoid that\n is what's called the {06:22}Odine Box{06:27}...\""
  },
  {
   "id": 83,
   "ja": "{03:34}\n「あの～」",
-  "en": ""
+  "en": "{03:34}\n\"Ummm~\""
  },
  {
   "id": 84,
   "ja": "{03:34}\n「えっと\n　つまりこういうこと？」",
-  "en": ""
+  "en": "{03:34}\n\"So, um,\n basically it's like this?\""
  },
  {
   "id": 85,
   "ja": "{03:34}\n「魔女は、そういう技術やトレーニング……\n　Ｇ．Ｆ．なしで魔法を使える」",
-  "en": ""
+  "en": "{03:34}\n\"The Witch can use magic without those\n techniques and training... and G.F.\""
  },
  {
   "id": 86,
   "ja": "{03:30}\n「簡単に言うとそういうことだ」",
-  "en": ""
+  "en": "{03:30}\n\"Simply put, that's right\""
  },
  {
   "id": 87,
   "ja": "{03:34}\n「魔女って強いの？」",
-  "en": ""
+  "en": "{03:34}\n\"Is the Witch strong?\""
  },
  {
   "id": 88,
   "ja": "{03:30}\n「魔力は魔女によって違うと考えられている」",
-  "en": ""
+  "en": "{03:30}\n\"Magic power is thought to vary by witch\""
  },
  {
   "id": 89,
   "ja": "……あの魔女はどのレベルだ？",
-  "en": ""
+  "en": "...What level is that Witch?"
  }
 ]

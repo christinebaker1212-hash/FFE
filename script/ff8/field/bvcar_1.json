@@ -2,37 +2,37 @@
  {
   "id": 0,
   "ja": "ゼル\n「な、{03:30}。\n　ガンブレード、見せてくれよ」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}.\n Show me your gunblade\""
  },
  {
   "id": 1,
   "ja": "ゼル\n「いいじゃねっかよー！」",
-  "en": ""
+  "en": "Zell\n\"Aw, c'mon, what's the harm!\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「な、ちょっとでいいから！」",
-  "en": ""
+  "en": "Zell\n\"Hey, just for a little bit!\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「わかったよ」",
-  "en": ""
+  "en": "Zell\n\"Fine\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「はいはい」",
-  "en": ""
+  "en": "Zell\n\"Yeah, yeah\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「おまえはケチな奴。\n　そういうことでいいんだな」",
-  "en": ""
+  "en": "Zell\n\"You're a stingy guy.\n That's how it is, huh\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「なんとか言えよ！\n　な？　なにを考えてるんだ？」",
-  "en": ""
+  "en": "Zell\n\"Say somethin'!\n Huh? What're you thinkin'?\""
  },
  {
   "id": 7,
@@ -52,61 +52,61 @@
  {
   "id": 10,
   "ja": "ゼル\n「………………」",
-  "en": ""
+  "en": "Zell\n\"......\""
  },
  {
   "id": 11,
   "ja": "サイファー\n「ウザイんだよ」",
-  "en": ""
+  "en": "Seifer\n\"You're annoying\""
  },
  {
   "id": 12,
   "ja": "サイファー\n「……チキン野郎」",
-  "en": ""
+  "en": "Seifer\n\"...Chicken boy\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「あ・ん・だ・と？」",
-  "en": ""
+  "en": "Zell\n\"Wha-t'd-you-say?\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「ククク……」",
-  "en": ""
+  "en": "Seifer\n\"Heh heh heh...\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「いい加減にしなさい！」",
-  "en": ""
+  "en": "Quistis\n\"That's enough!\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「……先生」",
-  "en": ""
+  "en": "{03:30}\n\"...Instructor\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「今朝、保健室にいた女子は誰だ？」",
-  "en": ""
+  "en": "{03:30}\n\"Who was the girl in the infirmary this AM?\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「誰かいたの？\n　気づかなかったけど」",
-  "en": ""
+  "en": "Quistis\n\"Was someone there?\n I didn't notice\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「なにか問題あり？」",
-  "en": ""
+  "en": "Quistis\n\"Is there some problem?\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「いや、べつに……」",
-  "en": ""
+  "en": "{03:30}\n\"No, not really...\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「……最高だ」{01}「俺のチームはチキン野郎と\n　色気づいた兄ちゃんか」",
-  "en": ""
+  "en": "Seifer\n\"...Just great\"{01}\"My team's a chicken boy\n and a kid who's started noticing girls\""
  }
 ]

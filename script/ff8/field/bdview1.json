@@ -17,41 +17,41 @@
  {
   "id": 3,
   "ja": "キスティス\n「{03:30}いよいよね。　準備ＯＫ？\n　Ｇ．Ｆ．をジャンクションするの、忘れてない？」\n（ＯＫだ）\n（Ｇ．Ｆ．……自信がないんだよな）",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, this is it.  Ready, OK?\n You didn't forget to junction a G.F., did you?\"\n(I'm OK)\n(G.F.... I'm not too confident)"
  },
  {
   "id": 4,
   "ja": "キスティス\n「よろしい、行きましょう」",
-  "en": ""
+  "en": "Quistis\n\"Very well, let's go\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「だめじゃない！\n　{0E:22}ガーデンの生徒ならＧ．Ｆ．は必須でしょ？」",
-  "en": ""
+  "en": "Quistis\n\"That's no good!\n A {0E:22} Garden student must have a G.F., right?\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「Ｇ．Ｆ．は持ってるでしょ？」\n（ああ、それは持ってる）\n（ない）",
-  "en": ""
+  "en": "Quistis\n\"You do have a G.F., right?\"\n(Yeah, I have that)\n(No)"
  },
  {
   "id": 7,
   "ja": "キスティス\n「なにやってるの？\n　今すぐ教室に戻って学習パネルを見てきなさい」",
-  "en": ""
+  "en": "Quistis\n\"What are you doing?\n Back to class now, and see the Study Panel\""
  },
  {
   "id": 8,
   "ja": "キスティス\n「まずは{06:22}【Ｇ．Ｆ．】{06:27}をジャンクションさせて。\n　そうすれば{06:22}【アビリティ】{06:27}をセットする\n　ことができるわ」",
-  "en": ""
+  "en": "Quistis\n\"First, junction a {06:22}[G.F.]{06:27}.\n Then you'll be able to set\n {06:22}[Abilities]{06:27}\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「アビリティのセットを忘れると\n　戦いどころじゃなくなるから気をつけてね」{01}「とりあえず、私のおすすめは\n　{06:22}【Ｇ．Ｆ．】{06:27}＋{06:22}【ドロー】{06:27}＋{06:22}【アイテム】{06:27}か\n　{06:22}【まほう】{06:27}＋{06:22}【ドロー】{06:27}＋{06:22}【アイテム】{06:27}のどちらかね」{01}「Ｇ．Ｆ．をセットすることによって\n　{06:22}【魔法をジャンクション】{06:27}することが\n　できるようにもなるの」{01}「きたえたい能力に魔法をジャンクションさせると\n　その能力を伸ばすことができるわ。\n　ストックした魔法は有効につかってね」",
-  "en": ""
+  "en": "Quistis\n\"If you forget to set abilities,\n fighting's out of the question, so be careful\"{01}\"For now, I recommend either\n {06:22}[G.F.]{06:27}+{06:22}[Draw]{06:27}+{06:22}[Item]{06:27} or\n {06:22}[Magic]{06:27}+{06:22}[Draw]{06:27}+{06:22}[Item]{06:27}\"{01}\"Setting a G.F. will\n also let you\n {06:22}[Junction Magic]{06:27}\"{01}\"Junction magic to a stat you want to train,\n and you can raise that stat.\n Make good use of the magic you stock\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「私の説明でわからなかったら\n　{06:22}【チュートリアル】{06:27}で確認して」{01}「{05:24}でメニューをひらき{06:22}【チュートリアル】{06:27}を選択。\n　{06:22}【ジャンクションのしかた】{06:27}を選ぶと\n　詳しい説明がでるわ。覚えておいて」",
-  "en": ""
+  "en": "Quistis\n\"If my explanation wasn't clear,\n check the {06:22}[Tutorial]{06:27}\"{01}\"Open the menu with {05:24} and select {06:22}[Tutorial]{06:27}.\n Choose {06:22}[How to Junction]{06:27} for\n a detailed explanation. Remember that\""
  }
 ]

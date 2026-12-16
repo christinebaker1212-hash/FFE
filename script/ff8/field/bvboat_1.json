@@ -2,221 +2,221 @@
  {
   "id": 0,
   "ja": "シュウ\n「やあ、キスティス」",
-  "en": ""
+  "en": "Xu\n\"Hey, Quistis\""
  },
  {
   "id": 1,
   "ja": "キスティス\n「これが今回のＢ班のメンバー。\n　よろしくね、シュウ」",
-  "en": ""
+  "en": "Quistis\n\"These are the members of this B Squad.\n Take care of them, Xu\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「よろしくお願いします！」",
-  "en": ""
+  "en": "Zell\n\"Pleased to work with you!\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「……よろしくお願いします」",
-  "en": ""
+  "en": "{03:30}\n\"...Pleased to work with you\""
  },
  {
   "id": 4,
   "ja": "シュウ\n「サイファー、何度目？」",
-  "en": ""
+  "en": "Xu\n\"Seifer, how many times is this?\""
  },
  {
   "id": 5,
   "ja": "サイファー\n「俺は試験が好きなんだ」",
-  "en": ""
+  "en": "Seifer\n\"I like exams\""
  },
  {
   "id": 6,
   "ja": "シュウ\n「状況および任務の説明を始める」",
-  "en": ""
+  "en": "Xu\n\"I'll begin explaining the situation and mission\""
  },
  {
   "id": 7,
   "ja": "シュウ\n「着席！」",
-  "en": ""
+  "en": "Xu\n\"Be seated!\""
  },
  {
   "id": 8,
   "ja": "シュウ\n「本件のクライアントは{0E:23}公国議会」",
-  "en": ""
+  "en": "Xu\n\"The client here is the {0E:23} Dukedom Council\""
  },
  {
   "id": 9,
   "ja": "シュウ\n「ＳｅｅＤ派遣の\n　要請があったのは１８時間前だ」",
-  "en": ""
+  "en": "Xu\n\"The request for SeeD\n dispatch came 18 hours ago\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「俺たちは何をするんだ？」",
-  "en": ""
+  "en": "Seifer\n\"What are we doing?\""
  },
  {
   "id": 11,
   "ja": "シュウ\n「君たちＳｅｅＤ候補生には\n　市街地に入り込んだガ軍を排除してもらう」",
-  "en": ""
+  "en": "Xu\n\"You SeeD candidates will eliminate\n the G-Army forces that got into the city\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「責任重大だ！」",
-  "en": ""
+  "en": "Zell\n\"Big responsibility!\""
  },
  {
   "id": 13,
   "ja": "サイファー\n「楽しくないな」",
-  "en": ""
+  "en": "Seifer\n\"Not fun\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「ようするに、ＳｅｅＤの連中の\n　おこぼれちょうだいだろ？」",
-  "en": ""
+  "en": "Seifer\n\"So basically, we get the\n SeeD crew's leftovers, right?\""
  },
  {
   "id": 15,
   "ja": "シュウ\n「まもなく上陸だ」{01}「下船直後から戦闘が予想される。\n　準備おこたりなく、だな」",
-  "en": ""
+  "en": "Xu\n\"We'll be landing shortly\"{01}\"Combat is expected right after disembarking.\n Don't neglect your preparations\""
  },
  {
   "id": 16,
   "ja": "シュウ\n「………………」",
-  "en": ""
+  "en": "Xu\n\"......\""
  },
  {
   "id": 17,
   "ja": "シュウ\n「ああ、言うまでもないことだが……」",
-  "en": ""
+  "en": "Xu\n\"Ah, it goes without saying, but...\""
  },
  {
   "id": 18,
   "ja": "「撤退の命令は絶対だ。\n　これは忘れるな」",
-  "en": ""
+  "en": "\"An order to withdraw is absolute.\n Don't forget that\""
  },
  {
   "id": 19,
   "ja": "シュウ\n「以上だ」{01}「何か質問のある者は\n　キスティスに聞くように」",
-  "en": ""
+  "en": "Xu\n\"That is all\"{01}\"Anyone with questions\n should ask Quistis\""
  },
  {
   "id": 20,
   "ja": "（さて、どうしようか……）\n　キスティスに話しかける\n　サイファーに話しかける\n　ゼルに話しかける\n　何もしない",
-  "en": ""
+  "en": "(Now, what should I do...)\n  Talk to Quistis\n  Talk to Seifer\n  Talk to Zell\n  Do nothing"
  },
  {
   "id": 21,
   "ja": "キスティス\n「{03:30}、どうしたの？」\n　もう一度説明してくれ\n　いや、何でもない",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, what is it?\"\n  Explain it once more\n  No, it's nothing"
  },
  {
   "id": 22,
   "ja": "キスティス\n「簡単に説明するわね」",
-  "en": ""
+  "en": "Quistis\n\"I'll explain it simply\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「もう一度だけよ」",
-  "en": ""
+  "en": "Quistis\n\"Just one more time\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「今回の作戦は{0E:23}市街地に侵入した\n　{0E:20}兵を排除するのが目的」{01}「それから、撤退は最重要命令だから、\n　もし撤退命令が出たら、\n　すぐに海岸に戻ること」",
-  "en": ""
+  "en": "Quistis\n\"The goal of this operation is to eliminate\n the {0E:20} soldiers who invaded {0E:23}'s city\"{01}\"Also, withdrawal is the top-priority order,\n so if a withdrawal order is issued,\n return to the shore immediately\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「もうわかったでしょ？\n　説明はおしまい」",
-  "en": ""
+  "en": "Quistis\n\"You've got it by now, right?\n End of explanation\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「もうすぐ上陸よ。\n　しっかりね、{03:30}」",
-  "en": ""
+  "en": "Quistis\n\"We're landing soon.\n Stay sharp, {03:30}\""
  },
  {
   "id": 27,
   "ja": "サイファー\n「いいか、よく聞けよ」{01}「今回の作戦の目的は\n　{0E:23}の街に侵入した\n　{0E:20}のクソヤローどもを\n　片っ端からブチのめすことだ」{01}「おまえたちは\n　班長である俺の命令にだけ\n　従っておけばいいんだ」",
-  "en": ""
+  "en": "Seifer\n\"All right, listen up\"{01}\"The goal of this operation\n is to pound every last one of\n those {0E:20} bastards\n who invaded the town of {0E:23}\"{01}\"All you guys gotta do\n is follow the orders of me,\n your squad leader\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「初の実戦か…。\n　緊張するぜ」",
-  "en": ""
+  "en": "Zell\n\"My first real combat...\n I'm nervous\""
  },
  {
   "id": 29,
   "ja": "サイファー\n「ビビってチビるなよ」",
-  "en": ""
+  "en": "Seifer\n\"Don't wet yourself from fright\""
  },
  {
   "id": 30,
   "ja": "ゼル\n「あん？\n　誰に言ってるんだ？」",
-  "en": ""
+  "en": "Zell\n\"Huh?\n Who're you talkin' to?\""
  },
  {
   "id": 31,
   "ja": "サイファー\n「ククク…」",
-  "en": ""
+  "en": "Seifer\n\"Heh heh heh...\""
  },
  {
   "id": 32,
   "ja": "ゼル\n「…ムカつく野郎だぜ」",
-  "en": ""
+  "en": "Zell\n\"...What an irritating jerk\""
  },
  {
   "id": 33,
   "ja": "キスティス\n「おしゃべりはその辺でおしまい」{01}「間もなく上陸よ。\n　それぞれ準備して」",
-  "en": ""
+  "en": "Quistis\n\"That's enough chitchat\"{01}\"We'll be landing shortly.\n Everyone, get ready\""
  },
  {
   "id": 34,
   "ja": "「間もなく上陸よ。\n　それぞれ準備して」",
-  "en": ""
+  "en": "\"We'll be landing shortly.\n Everyone, get ready\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「了解」",
-  "en": ""
+  "en": "{03:30}\n\"Understood\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「了解」",
-  "en": ""
+  "en": "Zell\n\"Roger\""
  },
  {
   "id": 37,
   "ja": "サイファー\n「りょーかい」",
-  "en": ""
+  "en": "Seifer\n\"Rooger\""
  },
  {
   "id": 38,
   "ja": "サイファー\n「さて、{03:30}。\n　おまえ、外の様子を見てこい」",
-  "en": ""
+  "en": "Seifer\n\"Now, {03:30}.\n Go check out what's going on outside\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「…………」\n　…………了解\n　イヤだ",
-  "en": ""
+  "en": "{03:30}\n\"......\"\n  ......Roger\n  No way"
  },
  {
   "id": 40,
   "ja": "{03:30}\n「…………了解」",
-  "en": ""
+  "en": "{03:30}\n\"......Roger\""
  },
  {
   "id": 41,
   "ja": "サイファー\n「当然だな。\n　班長命令だからな」",
-  "en": ""
+  "en": "Seifer\n\"Of course.\n It's a squad leader's order, after all\""
  },
  {
   "id": 42,
   "ja": "{03:30}\n「……イヤだ」",
-  "en": ""
+  "en": "{03:30}\n\"...No way\""
  },
  {
   "id": 43,
   "ja": "サイファー\n「これは班長命令だぞ、{03:30}。\n　さあ、外の様子を見てくるんだ！」",
-  "en": ""
+  "en": "Seifer\n\"This is a squad leader's order, {03:30}.\n Now, go check out what's going on outside!\""
  }
 ]

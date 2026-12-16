@@ -2,167 +2,167 @@
  {
   "id": 0,
   "ja": "{03:30}\n「疲れているなら、少し休むといい」",
-  "en": ""
+  "en": "{03:30}\n\"If you're tired, you should rest a bit\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「おい、大丈夫か？」",
-  "en": ""
+  "en": "{03:30}\n\"Hey, you OK?\""
  },
  {
   "id": 2,
   "ja": "セルフィ\n「なんか……へんなの」",
-  "en": ""
+  "en": "Selphie\n\"Something's... weird\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「すっごく眠いの……」",
-  "en": ""
+  "en": "Selphie\n\"I'm sooo sleepy...\""
  },
  {
   "id": 4,
   "ja": "ゼル\n「ははは！こいつはいいぜ」",
-  "en": ""
+  "en": "Zell\n\"Hahaha! This is great\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「な、{03:30}、ティンバーのこと知ってるか？」\nどうでもいい\nあまり知らない",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}, know anything about Timber?\"\nDon't care\nNot much"
  },
  {
   "id": 6,
   "ja": "ゼル\n「そりゃないぜ、{03:30}」",
-  "en": ""
+  "en": "Zell\n\"That's harsh, {03:30}\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「だろ？じゃあ、ちょっと聞いてくれ」",
-  "en": ""
+  "en": "Zell\n\"Right? Then hear me out for a sec\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「雑誌までおいてあるんだ」",
-  "en": ""
+  "en": "Zell\n\"They even got magazines here\""
  },
  {
   "id": 9,
   "ja": "『ペット通信　１号』を手にいれた！",
-  "en": ""
+  "en": "Received \"Pet News No. 1\"!"
  },
  {
   "id": 10,
   "ja": "{03:30}\n「……喜んでもらえて何よりだ」",
-  "en": ""
+  "en": "{03:30}\n\"...Glad you're enjoying it\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「す……げえよなあ、この客室。\n　ＳｅｅＤになってよかったぜ」",
-  "en": ""
+  "en": "Zell\n\"This cabin's... aaawesome, huh.\n Glad I became SeeD\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「なあ、俺のティンバーのことを\n　話させろよ！」",
-  "en": ""
+  "en": "Zell\n\"Hey, let me tell you\n all my Timber stuff!\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「そう言わずに、説明させろよ」\nいや、別にいいよ\nわかった……",
-  "en": ""
+  "en": "Zell\n\"Don't be like that, lemme explain\"\nNo, it's fine\nFine..."
  },
  {
   "id": 14,
   "ja": "ゼル\n「なあ！知ってること、話したいんだよっ！」\nうるさい、黙ってろ\n仕方がない……話せよ",
-  "en": ""
+  "en": "Zell\n\"C'mon! I wanna tell you what I know!\"\nShut up, keep quiet\nCan't be helped... go on"
  },
  {
   "id": 15,
   "ja": "ゼル\n「…………」",
-  "en": ""
+  "en": "Zell\n\"......\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「うんうん、そうこなくちゃ」",
-  "en": ""
+  "en": "Zell\n\"Uh-huh, that's more like it\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「じゃあ、手短に説明させてくれ」",
-  "en": ""
+  "en": "Zell\n\"OK, lemme explain it quick\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「ティンバーは森林に囲まれた国だった」",
-  "en": ""
+  "en": "Zell\n\"Timber was a country surrounded by forests\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「ところが１８年前、ガルバディアが\n　攻め込んできたんだな、うん」",
-  "en": ""
+  "en": "Zell\n\"But 18 years ago, Galbadia\n invaded, see, uh-huh\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「そしてアッサリ占領されちまった。\n　それからガルバディア領ティンバーってわけだ」",
-  "en": ""
+  "en": "Zell\n\"And it got occupied, just like that.\n Since then it's been Galbadian-ruled Timber\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「デカイの小さいの合わせて\n　たくさんのレジスタンス組織が\n　あるって話だぜ」",
-  "en": ""
+  "en": "Zell\n\"Word is, big ones and small ones together,\n there's a whole lot of\n resistance groups\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「……それで？」",
-  "en": ""
+  "en": "{03:30}\n\"...And?\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「いや、そんだけ」",
-  "en": ""
+  "en": "Zell\n\"Nah, that's it\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「……ありがとう、物知りゼル」",
-  "en": ""
+  "en": "{03:30}\n\"...Thanks, Zell the Know-It-All\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「……あ、あれ？」",
-  "en": ""
+  "en": "Zell\n\"...Huh, what?\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「な、なんだあ！？」",
-  "en": ""
+  "en": "Zell\n\"Wh-what the!?\""
  },
  {
   "id": 27,
   "ja": "ゼル\n「あ……なんか、俺も変だ。\n　ね、ねむい」",
-  "en": ""
+  "en": "Zell\n\"Ah... I feel weird too.\n S-sleepy\""
  },
  {
   "id": 28,
   "ja": "{03:30}\n「おい、どうした？」",
-  "en": ""
+  "en": "{03:30}\n\"Hey, what's wrong?\""
  },
  {
   "id": 29,
   "ja": "{03:30}\n「うっ！？」",
-  "en": ""
+  "en": "{03:30}\n\"Ugh!?\""
  },
  {
   "id": 30,
   "ja": "{03:30}\n「……なんだ、これは？」",
-  "en": ""
+  "en": "{03:30}\n\"...What is this?\""
  },
  {
   "id": 31,
   "ja": "セルフィ\n「あたしも～」",
-  "en": ""
+  "en": "Selphie\n\"Me too~\""
  },
  {
   "id": 32,
   "ja": "ゼル\n「おお！まかせてくれって」",
-  "en": ""
+  "en": "Zell\n\"Oh! Leave it to me\""
  },
  {
   "id": 33,
@@ -172,121 +172,121 @@
  {
   "id": 34,
   "ja": "列車アナウンス\n「次の停車駅は～\n　ティンバー～\n　ティンバーです」",
-  "en": ""
+  "en": "Train Announcement\n\"Our next stop is~\n Timber~\n Timber\""
  },
  {
   "id": 35,
   "ja": "列車アナウンス\n「まもなく～ティンバーに到着です。\n　お降りの方は\n　お忘れ物なきよう御注意下さい」",
-  "en": ""
+  "en": "Train Announcement\n\"We'll soon be~ arriving at Timber.\n Passengers getting off, please take care\n not to forget anything\""
  },
  {
   "id": 36,
   "ja": "{03:30}\n「うぐっ……」",
-  "en": ""
+  "en": "{03:30}\n\"Ugh...\""
  },
  {
   "id": 37,
   "ja": "ゼル\n「そういや、そろそろ到着するんだっけ」",
-  "en": ""
+  "en": "Zell\n\"Oh yeah, we're about to get there, huh\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「さてっと……\n　元気だして行こうぜ！」",
-  "en": ""
+  "en": "Zell\n\"Well then...\n Let's go, and keep our spirits up!\""
  },
  {
   "id": 39,
   "ja": "ゼル\n「催眠ガスとか吸わされたんじゃねえだろな？\n　ＳｅｅＤが動くと困る奴ら多いぜ」",
-  "en": ""
+  "en": "Zell\n\"We didn't get dosed with sleeping gas, did we?\n Lotsa folks have it rough when SeeD moves\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「俺たち……みんなで眠ってたのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Were we... all asleep?\""
  },
  {
   "id": 41,
   "ja": "（……それはあるかも。\n　用心しとくか）",
-  "en": ""
+  "en": "(...That's possible.\n Better be on guard)"
  },
  {
   "id": 42,
   "ja": "セルフィ\n「何かなくなってるぅ？　何かされた～？」",
-  "en": ""
+  "en": "Selphie\n\"Is anything missing~? Did they do stuff~?\""
  },
  {
   "id": 43,
   "ja": "{03:30}\n「……そういう気配はない」",
-  "en": ""
+  "en": "{03:30}\n\"...No sign of that\""
  },
  {
   "id": 44,
   "ja": "セルフィ\n「よかった～」",
-  "en": ""
+  "en": "Selphie\n\"Phew~\""
  },
  {
   "id": 45,
   "ja": "セルフィ\n「それなら、あたしはＯＫだよ～」",
-  "en": ""
+  "en": "Selphie\n\"Then I'm OK~\""
  },
  {
   "id": 46,
   "ja": "セルフィ\n「楽しい夢、見てたからね」",
-  "en": ""
+  "en": "Selphie\n\"I was having a fun dream, after all\""
  },
  {
   "id": 47,
   "ja": "（俺も夢見てたな。\n　楽しくはなかったけど……）",
-  "en": ""
+  "en": "(I was dreaming too.\n It wasn't fun, though...)"
  },
  {
   "id": 48,
   "ja": "（バカな男になる夢だ……）",
-  "en": ""
+  "en": "(A dream of being a foolish man...)"
  },
  {
   "id": 49,
   "ja": "セルフィ\n「でも、ラグナ様、カッコ良かったな～」",
-  "en": ""
+  "en": "Selphie\n\"But Sir Laguna was so cool~\""
  },
  {
   "id": 50,
   "ja": "ゼル\n「オレの夢にもラグナって出てきたぜ！\n　ガルバディアの兵士だろ？」",
-  "en": ""
+  "en": "Zell\n\"Laguna showed up in my dream too!\n He's a Galbadian soldier, right?\""
  },
  {
   "id": 51,
   "ja": "{03:30}\n「ラグナとキロスとウォード……」",
-  "en": ""
+  "en": "{03:30}\n\"Laguna, Kiros and Ward...\""
  },
  {
   "id": 52,
   "ja": "ゼル\n「え！」",
-  "en": ""
+  "en": "Zell\n\"Huh!\""
  },
  {
   "id": 53,
   "ja": "ゼル\n「それだ！」",
-  "en": ""
+  "en": "Zell\n\"That's it!\""
  },
  {
   "id": 54,
   "ja": "{03:30}\n「どういうことだ……」",
-  "en": ""
+  "en": "{03:30}\n\"What's going on...\""
  },
  {
   "id": 55,
   "ja": "セルフィ\n「きっと～、考えてもわかんないよ～。\n　それより初任務、はりきっていこう！」",
-  "en": ""
+  "en": "Selphie\n\"I bet~ thinking about it won't help~.\n Anyway, let's go all out on our first mission!\""
  },
  {
   "id": 56,
   "ja": "（……確かに）",
-  "en": ""
+  "en": "(...True)"
  },
  {
   "id": 57,
   "ja": "{03:30}\n「この件は保留にしよう。\n　ガーデンに帰ってから学園長に報告する」",
-  "en": ""
+  "en": "{03:30}\n\"Let's put this on hold.\n I'll report to the Headmaster back at Garden\""
  }
 ]

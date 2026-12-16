@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "イフリート倒す\nフラグたてる",
-  "en": ""
+  "en": "Ifrit defeated\nSet flag"
  },
  {
   "id": 1,
@@ -17,11 +17,11 @@
  {
   "id": 3,
   "ja": "キスティス\n「さあ、ここからが本番よ。\n　心の準備、ＯＫ？」",
-  "en": ""
+  "en": "Quistis\n\"Now, this is where it gets real.\n Are you mentally prepared, OK?\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「ぜんぜんＯＫって感じね」",
-  "en": ""
+  "en": "Quistis\n\"You look totally OK\""
  }
 ]
