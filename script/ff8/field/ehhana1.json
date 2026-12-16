@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キスティス\n「{03:30}が自分のまわりに\n　はりめぐらせている壁をものともせず\n　ぐいぐい中にはいろうとする{03:34}」",
-  "en": "Quistis\n\"{03:34}, pushing her way in, paying\n no heed to the walls {03:30} put up\n all around himself.\""
+  "en": "Quistis\n\"{03:34} kept pushing her way in,\n paying no heed to the walls {03:30}\n had put up all around himself.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「{03:34}にはかないません、と思ったわ」{01}「あとは{03:30}が１００％保証付きの場所を\n　良しとするかが問題だったけど……」",
-  "en": "Quistis\n\"I thought, 'I'm no match for {03:34}'\"{01}\"Then the issue was whether {03:30} would\n accept a place with a 100% guarantee...\""
+  "en": "Quistis\n\"I thought, 'I'm no match for {03:34}.'\"{01}\"Then the issue was whether {03:30} would\n accept a place with a 100% guarantee...\""
  },
  {
   "id": 5,
@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "セルフィ\n「あ、あたし？　あたしは、おおぜいで\n　ワイワイしてるのがいいなあ」",
-  "en": "Selphie\n\"Wh-me? Me, I like it better\n whooping it up with lots of people.\""
+  "en": "Selphie\n\"M-me? Me, I'd rather\n have fun with a whole bunch of people.\""
  },
  {
   "id": 17,
@@ -107,7 +107,7 @@
  {
   "id": 21,
   "ja": "ゼル\n「いや～、でも{03:30}がねえ、ふ～ん」",
-  "en": "Zell\n\"Wo~w, but {03:30}, huh, hmm~\""
+  "en": "Zell\n\"Wo~w, but {03:30}, huh? Hmm~\""
  },
  {
   "id": 22,
@@ -117,7 +117,7 @@
  {
   "id": 23,
   "ja": "ゼル\n「え！？　なんだそれ」",
-  "en": "Zell\n\"Huh!? What's that supposed to mean.\""
+  "en": "Zell\n\"Huh!? What's that supposed to mean?\""
  },
  {
   "id": 24,
@@ -162,7 +162,7 @@
  {
   "id": 32,
   "ja": "キスティス\n「{03:34}、呼んでくるから\n　{03:30}はここにいてね」",
-  "en": "Quistis\n\"I'll go get {03:34},\n so you stay here, {03:30}\""
+  "en": "Quistis\n\"I'll go get {03:34},\n so you stay here, {03:30}.\""
  },
  {
   "id": 33,
@@ -187,7 +187,7 @@
  {
   "id": 37,
   "ja": "{03:34}\n「どうなっちゃうのかな、わたし」",
-  "en": "{03:34}\n\"What's going to happen to me.\""
+  "en": "{03:34}\n\"What's going to happen to me?\""
  },
  {
   "id": 38,
@@ -197,7 +197,7 @@
  {
   "id": 39,
   "ja": "{03:30}\n「{03:34}もそうなればいい」",
-  "en": "{03:30}\n\"You can be one too, {03:34}\""
+  "en": "{03:30}\n\"You just have to be one too, {03:34}.\""
  },
  {
   "id": 40,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "{03:34}\n「今度は……どうなるんだろう」",
-  "en": "{03:34}\n\"What'll happen... next time.\""
+  "en": "{03:34}\n\"What'll happen... next time?\""
  },
  {
   "id": 43,
   "ja": "{03:34}\n「今度は……何をしちゃうんだろう」",
-  "en": "{03:34}\n\"What'll I... do next time.\""
+  "en": "{03:34}\n\"What'll I... do next time?\""
  },
  {
   "id": 44,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "{03:30}\n「また俺が{03:34}を取り戻しに行く」",
-  "en": "{03:30}\n\"I'd just go get you back again, {03:34}\""
+  "en": "{03:30}\n\"I'd just go get you back again, {03:34}.\""
  },
  {
   "id": 68,
@@ -347,7 +347,7 @@
  {
   "id": 69,
   "ja": "{03:34}\n「あ」",
-  "en": "{03:34}\n\"Ah\""
+  "en": "{03:34}\n\"Ah!\""
  },
  {
   "id": 70,
@@ -367,7 +367,7 @@
  {
   "id": 73,
   "ja": "{03:30}\n「なんだよ、それ」",
-  "en": "{03:30}\n\"What're you talking about.\""
+  "en": "{03:30}\n\"What're you talking about?\""
  },
  {
   "id": 74,
@@ -402,12 +402,12 @@
  {
   "id": 80,
   "ja": "{03:34}\n「うん」",
-  "en": "{03:34}\n\"Yeah\""
+  "en": "{03:34}\n\"Yeah.\""
  },
  {
   "id": 81,
   "ja": "{03:34}\n「あのね、しゃべっていい？」",
-  "en": "{03:34}\n\"Hey, can I talk?\""
+  "en": "{03:34}\n\"Hey, can I tell you something?\""
  },
  {
   "id": 82,
@@ -472,7 +472,7 @@
  {
   "id": 94,
   "ja": "{03:30}\n「ちゃんと約束しなかったからだ」",
-  "en": "{03:30}\n\"Is because we didn't make a real promise.\""
+  "en": "{03:30}\n\"...is because we never made a real promise.\""
  },
  {
   "id": 95,
@@ -492,7 +492,7 @@
  {
   "id": 98,
   "ja": "{03:34}\n「いるから、なに？」",
-  "en": "{03:34}\n\"You'll be here, and?\""
+  "en": "{03:34}\n\"You'll be here, and...?\""
  },
  {
   "id": 99,
@@ -507,7 +507,7 @@
  {
   "id": 101,
   "ja": "{03:30}\n「俺、ここで{03:34}を待ってるから\n　……来てくれ」",
-  "en": "{03:30}\n\"I'll be here waiting for you, {03:34}\n ...so come.\""
+  "en": "{03:30}\n\"I'll be here, waiting for {03:34}...\n ...so come.\""
  },
  {
   "id": 102,
@@ -517,7 +517,7 @@
  {
   "id": 103,
   "ja": "{03:34}\n「これで今度は会えるね！」",
-  "en": "{03:34}\n\"Now we'll meet next time!\""
+  "en": "{03:34}\n\"This way we'll find each other next time!\""
  },
  {
   "id": 104,
