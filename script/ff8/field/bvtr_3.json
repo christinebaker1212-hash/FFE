@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "ゼル\n「オレたちも早く行こうぜ、{03:30}」",
-  "en": "Zell\n\"Let's hurry and go too, {03:30}\""
+  "en": "Zell\n\"Let's hurry and go too, {03:30}.\""
  },
  {
   "id": 19,
@@ -197,12 +197,12 @@
  {
   "id": 39,
   "ja": "{03:34}\n「デリングシティ行くのって\n　この列車乗るしかないもんね」",
-  "en": "{03:34}\n\"To go to Deling City,\n this train's the only way, huh?\""
+  "en": "{03:34}\n\"If you're going to Deling City,\n this train's the only way, huh?\""
  },
  {
   "id": 40,
   "ja": "{03:34}\n「まだ発車しないのかしら？」",
-  "en": "{03:34}\n\"Isn't it departing yet?\""
+  "en": "{03:34}\n\"Isn't it leaving yet?\""
  },
  {
   "id": 41,
@@ -212,12 +212,12 @@
  {
   "id": 42,
   "ja": "ゼル\n「どうすんだ？あれ」",
-  "en": "Zell\n\"What're we gonna do? About that.\""
+  "en": "Zell\n\"What're we gonna do about that?\""
  },
  {
   "id": 43,
   "ja": "アーヴァイン\n「セルフィ・{03:34}・キスティス……\n　決める事が出来るのか？僕に……」",
-  "en": "Irvine\n\"Selphie, {03:34}, Quistis...\n Can I make a choice? Me...?\""
+  "en": "Irvine\n\"Selphie, {03:34}, Quistis...\n Can I really choose...? Me...?\""
  },
  {
   "id": 44,
@@ -237,7 +237,7 @@
  {
   "id": 47,
   "ja": "キスティス\n「まだ発車しないのかしら？」",
-  "en": "Quistis\n\"Isn't it departing yet?\""
+  "en": "Quistis\n\"Isn't it leaving yet?\""
  },
  {
   "id": 48,

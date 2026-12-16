@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "{03:30}\n（退屈……できそうにないな）",
-  "en": "{03:30}\n(Bored... doesn't look like I'll get the chance)"
+  "en": "{03:30}\n(Bored... doesn't look like I'll get the chance.)"
  },
  {
   "id": 11,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "（めんどうだな……ほっておくか……）",
-  "en": "(What a pain... I'll leave it...)"
+  "en": "(What a pain... I'll just leave it...)"
  },
  {
   "id": 18,
@@ -147,7 +147,7 @@
  {
   "id": 29,
   "ja": "アーヴァイン\n「なんて言ったりしてみた」",
-  "en": "Irvine\n\"Is what I tried saying.\""
+  "en": "Irvine\n\"...Or so I tried saying.\""
  },
  {
   "id": 30,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "（……何を考えてるのか　わからない）",
-  "en": "(...No idea what he's  thinking.)"
+  "en": "(...No idea what he's thinking.)"
  },
  {
   "id": 32,
@@ -167,7 +167,7 @@
  {
   "id": 33,
   "ja": "（……いちいちからんでくる）",
-  "en": "(...She picks at everything.)"
+  "en": "(...She's always needling me.)"
  },
  {
   "id": 34,
@@ -202,7 +202,7 @@
  {
   "id": 40,
   "ja": "（たしかに優秀な兵士に男も女もない）",
-  "en": "(True, top troops are neither man nor woman.)"
+  "en": "(Sure, good soldiers aren't male or female.)"
  },
  {
   "id": 41,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "（好きとかなんとか……\n　つき合うとかなんとか……）",
-  "en": "(I like you or whatever...\n Going out or whatever...)"
+  "en": "('I like you' or whatever...\n 'Let's go out' or whatever...)"
  },
  {
   "id": 44,
@@ -297,7 +297,7 @@
  {
   "id": 59,
   "ja": "ゼル\n「よせよ！\n　オレにわかるわけないだろ！」",
-  "en": "Zell\n\"Knock it off!\n How would I know!\""
+  "en": "Zell\n\"Knock it off!\n How would I know!?\""
  },
  {
   "id": 60,
@@ -372,7 +372,7 @@
  {
   "id": 74,
   "ja": "{03:30}\n「対象をエーテル・スキャンして\n　有効エネルギー素を検出、{06:22}ドロー{06:27}する技術」",
-  "en": "{03:30}\n\"A technique to ether-scan a target,\n detect effective energy elements, {06:22}Draw{06:27} them.\""
+  "en": "{03:30}\n\"A technique to ether-scan a target, detect\n effective energy elements, and {06:22}Draw{06:27} them.\""
  },
  {
   "id": 75,
@@ -397,7 +397,7 @@
  {
   "id": 79,
   "ja": "{03:30}\n「{06:22}Ｇ．Ｆ．{06:27}と{06:22}通常魔法{06:27}の関係は複雑だ」",
-  "en": "{03:30}\n\"The {06:22}G.F.{06:27}-{06:22}ordinary magic{06:27} relation is complex.\""
+  "en": "{03:30}\n\"The {06:22}G.F.{06:27}-{06:22}magic{06:27} relationship is complex.\""
  },
  {
   "id": 80,
@@ -412,7 +412,7 @@
  {
   "id": 82,
   "ja": "{03:30}\n「ヘタをすると精神をおかされる可能性がある。\n　それを回避するために編み出されたのが\n　{06:22}オダイン・ボックス{06:27}と呼ばれる……」",
-  "en": "{03:30}\n\"Done wrong, it could infect your mind.\n What was devised to avoid that\n is what's called the {06:22}Odine Box{06:27}...\""
+  "en": "{03:30}\n\"Done wrong, it can corrupt your mind.\n What was devised to avoid that\n is what's called the {06:22}Odine Box{06:27}...\""
  },
  {
   "id": 83,
