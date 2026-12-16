@@ -2,32 +2,32 @@
  {
   "id": 0,
   "ja": "ちょっと派手な銃撃音",
-  "en": ""
+  "en": "Rather flashy gunfire sounds"
  },
  {
   "id": 1,
   "ja": "セルフィ\n「ここでいいの？」",
-  "en": ""
+  "en": "Selphie\n\"Is this the place?\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「ここから出られれば\n　いいんだけど……」",
-  "en": ""
+  "en": "Quistis\n\"I hope we can\n get out from here...\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「砂……？」",
-  "en": ""
+  "en": "{03:30}\n\"Sand...?\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「………」{01}「埋まってる……？\n　地下ってことかしら？」",
-  "en": ""
+  "en": "Quistis\n\".........\"{01}\"Buried...?\n Does that mean we're underground?\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「どっちにしろ\n　ここからは出られないってことね……」",
-  "en": ""
+  "en": "Quistis\n\"Either way, it means\n we can't get out from here...\""
  },
  {
   "id": 6,
@@ -37,26 +37,26 @@
  {
   "id": 7,
   "ja": "キスティス\n「銃撃音？」",
-  "en": ""
+  "en": "Quistis\n\"Gunfire?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「ずいぶん、派手に\n　やってるようだな」",
-  "en": ""
+  "en": "{03:30}\n\"Sounds like they're really\n going at it\""
  },
  {
   "id": 9,
   "ja": "一同\n「…………」",
-  "en": ""
+  "en": "Everyone\n\"............\""
  },
  {
   "id": 10,
   "ja": "キスティス＆セルフィ\n「ゼル！！！」",
-  "en": ""
+  "en": "Quistis & Selphie\n\"Zell!!!\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「急いで戻りましょう！」",
-  "en": ""
+  "en": "Quistis\n\"Let's hurry back!\""
  }
 ]

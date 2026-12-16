@@ -2,41 +2,41 @@
  {
   "id": 0,
   "ja": "起動音～ガゴンと大きな音",
-  "en": ""
+  "en": "Startup sound - big clanking noise"
  },
  {
   "id": 1,
   "ja": "キスティス\n「へぇ、ここがアームの制御室ね」",
-  "en": ""
+  "en": "Quistis\n\"Huh, so this is the arm's control room\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「お～い、聞こえるか？」",
-  "en": ""
+  "en": "Zell\n\"Heeey, can ya hear me?\""
  },
  {
   "id": 3,
   "ja": "セルフィ\n「ゼル～、聞こえるよ～」",
-  "en": ""
+  "en": "Selphie\n\"Ze~ll, we hear you~\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「で、どうすればいいんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"So, what do I do?\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「正面パネルの\n　赤いボタンを押してくれ」",
-  "en": ""
+  "en": "Zell\n\"Push the red button\n on the front panel\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「あとは、こっちで\n　…{09:40}…{09:40}…{09:30}」",
-  "en": ""
+  "en": "Zell\n\"The rest we'll handle\n ..{09:40}..{09:40}..{09:30}\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「よっと！」",
-  "en": ""
+  "en": "Zell\n\"Hup!\""
  }
 ]

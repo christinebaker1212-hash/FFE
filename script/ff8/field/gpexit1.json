@@ -2,66 +2,66 @@
  {
   "id": 0,
   "ja": "制作中イベントです\nキャラの座標等、ムービーとあっていません\nしばらくお待ち下さい",
-  "en": ""
+  "en": "This event is under construction\nCharacter coords etc. don't match the movie\nPlease wait a while"
  },
  {
   "id": 1,
   "ja": "セルフィ\n「外だ、外だ～\n　だっしゅつ、だっしゅつ～」",
-  "en": ""
+  "en": "Selphie\n\"Outside, outside~\n Escape, escape~\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「今度こそ、本当の外ね」",
-  "en": ""
+  "en": "Quistis\n\"This time it's really outside\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「おっしゃ！\n　外に出たぜ！！」",
-  "en": ""
+  "en": "Zell\n\"All right!\n We're out!!\""
  },
  {
   "id": 4,
   "ja": "『これより先の\n　囚人の進入は許可されていません。\n　強制排除します』",
-  "en": ""
+  "en": "\"Prisoners are not permitted\n to enter beyond this point.\n Initiating forced removal\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「来るぞ！！」",
-  "en": ""
+  "en": "{03:30}\n\"Here it comes!!\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「な、な、なんだこりゃ！！！」{01}「こ、これじゃ\n　外に出ても、意味ねぇじゃねぇか」",
-  "en": ""
+  "en": "Zell\n\"Wh-wh-what the hell is this!!!\"{01}\"W-with this,\n there's no point gettin' outside\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「うそ…\n　私がさっき、入ってきた時は\n　チャント…」",
-  "en": ""
+  "en": "{03:34}\n\"No way...\n When I came in just now,\n it was proper...\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「う～ん…\n　どうやって、降りるの？」",
-  "en": ""
+  "en": "Selphie\n\"Hmmm...\n How do we get down?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「………\n　なに、これは…」",
-  "en": ""
+  "en": "Quistis\n\".........\n What is this...\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「取りあえず\n　向こうの建物に行こう」",
-  "en": ""
+  "en": "{03:30}\n\"For now,\n let's go to that building\""
  },
  {
   "id": 11,
   "ja": "ガーピーみたいな、放送の入る音",
-  "en": ""
+  "en": "A squawky sound of the PA coming on"
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「お～い、{03:30}聞こえるか～」",
-  "en": ""
+  "en": "Irvine\n\"Heeey, {03:30}, can you hear me~\""
  }
 ]
