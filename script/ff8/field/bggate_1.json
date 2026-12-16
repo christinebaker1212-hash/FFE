@@ -17,12 +17,12 @@
  {
   "id": 3,
   "ja": "キスティス\n「はい、おつかれさま」{01}「後は部屋に戻ったら、制服に着替えて\n　{06:25}【１階ロビー】{06:27}に集合よ」",
-  "en": "Quistis\n\"There, good work.\"{01}\"Now go back to your room, change into\n uniform, and meet in the {06:25}[1F Lobby]{06:27}.\""
+  "en": "Quistis\n\"There, good work.\"{01}\"Now go back to your room, change into\n your uniform, and meet in the {06:25}[1F Lobby]{06:27}.\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「着替えが済んだら{06:25}【１階ロビー】{06:27}ね」",
-  "en": "Quistis\n\"Once you've changed, the {06:25}[1F Lobby]{06:27}.\""
+  "en": "Quistis\n\"Once you've changed, go to the {06:25}[1F Lobby]{06:27}.\""
  },
  {
   "id": 5,
@@ -37,7 +37,7 @@
  {
   "id": 7,
   "ja": "セルフィ\n「ホント、ほんと」",
-  "en": "Selphie\n\"Totally, totally.\""
+  "en": "Selphie\n\"Yeah, really.\""
  },
  {
   "id": 8,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "アーヴァイン\n「良かったな～、おい！」",
-  "en": "Irvine\n\"Thank goodness~, man!\""
+  "en": "Irvine\n\"Man, what a relief~!\""
  },
  {
   "id": 15,

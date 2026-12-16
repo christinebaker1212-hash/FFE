@@ -17,7 +17,7 @@
  {
   "id": 3,
   "ja": "ゼル\n「{03:30}！！\n　{03:34}が、{03:34}が！」",
-  "en": "Zell\n\"{03:30}!!\n {03:34}'s, {03:34}'s...!\""
+  "en": "Zell\n\"{03:30}!!\n {03:34}, {03:34}'s in trouble!\""
  },
  {
   "id": 4,
@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "ゼル\n「{03:30}、{03:34}が！」",
-  "en": "Zell\n\"{03:30}, {03:34}'s...!\""
+  "en": "Zell\n\"{03:30}, what about {03:34}!?\""
  },
  {
   "id": 11,
@@ -132,7 +132,7 @@
  {
   "id": 26,
   "ja": "（セルフィ、キスティス）\n（キスティス、アーヴァイン）\n（アーヴァイン、セルフィ）",
-  "en": "(Selphie, Quistis.)\n(Quistis, Irvine)\n(Irvine, Selphie)"
+  "en": "(Selphie, Quistis)\n(Quistis, Irvine)\n(Irvine, Selphie)"
  },
  {
   "id": 27,
