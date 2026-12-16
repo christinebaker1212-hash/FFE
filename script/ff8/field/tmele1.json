@@ -2,46 +2,46 @@
  {
   "id": 0,
   "ja": "「御座り下さい」",
-  "en": ""
+  "en": "\"Please, be seated\""
  },
  {
   "id": 1,
   "ja": "「ようこそ……シュミ族の村に」",
-  "en": ""
+  "en": "\"Welcome... to the village of the Shumi tribe\""
  },
  {
   "id": 2,
   "ja": "「通常は特定の商人にしか\n　許可しておりませんが……」",
-  "en": ""
+  "en": "\"Normally we permit entry\n only to certain merchants...\""
  },
  {
   "id": 3,
   "ja": "「あなた方の御来訪は許可されました\n　ごゆるりとお過ごし下さい」",
-  "en": ""
+  "en": "\"Your visit has been permitted.\n Please make yourselves at ease\""
  },
  {
   "id": 4,
   "ja": "「このエレベーターは\n　まもなく地下の{06:25}村入口{06:27}に到着致します」",
-  "en": ""
+  "en": "\"This elevator will shortly arrive\n at the underground {06:25}village entrance{06:27}\""
  },
  {
   "id": 5,
   "ja": "「到着致しました」",
-  "en": ""
+  "en": "\"We have arrived\""
  },
  {
   "id": 6,
   "ja": "おつきの声\n「{06:22}今のシュミ族を見て欲しいし、\n　今のラグナ殿を見てみたい……{06:27}」",
-  "en": ""
+  "en": "Attendant's Voice\n\"{06:22}I want him to see the Shumi of today,\n and I wish to see Sir Laguna as he is today...{06:27}\""
  },
  {
   "id": 7,
   "ja": "おつきの声\n「{06:22}ラグナ……{06:27}」",
-  "en": ""
+  "en": "Attendant's Voice\n\"{06:22}Laguna...{06:27}\""
  },
  {
   "id": 8,
   "ja": "おつきの声\n「{06:22}シュミ族……{06:27}」",
-  "en": ""
+  "en": "Attendant's Voice\n\"{06:22}The Shumi tribe...{06:27}\""
  }
 ]

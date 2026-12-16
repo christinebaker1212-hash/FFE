@@ -2,47 +2,47 @@
  {
   "id": 0,
   "ja": "「は～い、いらっしゃいませ」",
-  "en": ""
+  "en": "\"He~llo, welcome\""
  },
  {
   "id": 1,
   "ja": "「見えませんね。ちょっとお待ちを」",
-  "en": ""
+  "en": "\"I can't see it. One moment, please\""
  },
  {
   "id": 2,
   "ja": "「え～と、お金足りないみたいですね」",
-  "en": ""
+  "en": "\"Um~, looks like you're short on money\""
  },
  {
   "id": 3,
   "ja": "「またお越しください～」",
-  "en": ""
+  "en": "\"Please come again~\""
  },
  {
   "id": 4,
   "ja": "「あらゆる困難を\n　努力と工夫で克服する。\n　それがシュミ族です」",
-  "en": ""
+  "en": "\"Overcoming every hardship\n through effort and ingenuity.\n That is the Shumi tribe\""
  },
  {
   "id": 5,
   "ja": "「いらっしゃいませ\n　お泊まりですか？」\nああ\nいや、また来る",
-  "en": ""
+  "en": "\"Welcome.\n Staying the night?\"\nYeah\nNo, I'll come back"
  },
  {
   "id": 6,
   "ja": "「ごゆっくりと」",
-  "en": ""
+  "en": "\"Please, take your time\""
  },
  {
   "id": 7,
   "ja": "「そうですか\n　またお越しください」",
-  "en": ""
+  "en": "\"I see.\n Please come again\""
  },
  {
   "id": 8,
   "ja": "　この曲……　",
-  "en": ""
+  "en": " This song... "
  },
  {
   "id": 9,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "クイーン\n「ここトラビアで採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in Trabia are as follows"
  },
  {
   "id": 39,
@@ -242,7 +242,7 @@
  {
   "id": 48,
   "ja": "クイーン\n「このルールをトラビアエリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the Trabia area?\"\nYes\nNo"
  },
  {
   "id": 49,
@@ -377,6 +377,6 @@
  {
   "id": 75,
   "ja": "クイーン\n「ここトラビアエリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no added rules at all\n here in the Trabia area\""
  }
 ]
