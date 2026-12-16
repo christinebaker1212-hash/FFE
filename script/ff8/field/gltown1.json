@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "エラー１です",
-  "en": ""
+  "en": "This is Error 1"
  },
  {
   "id": 1,
   "ja": "エラー２です",
-  "en": ""
+  "en": "This is Error 2"
  },
  {
   "id": 2,
   "ja": "エラー３です",
-  "en": ""
+  "en": "This is Error 3"
  },
  {
   "id": 3,
   "ja": "エラー４です",
-  "en": ""
+  "en": "This is Error 4"
  },
  {
   "id": 4,
@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{06:25}【カーウェイ邸前】{06:27}・おりる時は{05:26}",
-  "en": ""
+  "en": "{06:25}[Caraway Mansion]{06:27} - To get off: {05:26}"
  },
  {
   "id": 6,
@@ -57,217 +57,217 @@
  {
   "id": 11,
   "ja": "{0E:20}兵\n「大統領のセレモニーが終わるまで\n　この先通行禁止だ」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"No passage beyond this point\n until the President's ceremony is over\""
  },
  {
   "id": 12,
   "ja": "（{0E:20}軍の事実上のＮＯ１。\n　カーウェイ大佐のクーデターか？）{01}（いや、大統領を倒そうというわけでは\n　ないらしい……）",
-  "en": ""
+  "en": "(The de facto No. 1 of the {0E:20} Army.\n A coup by Colonel Caraway?){01}(No, it seems he's not trying\n to overthrow the President...)"
  },
  {
   "id": 13,
   "ja": "カーウェイ大佐\n「セレモニー会場は大統領官邸だ」",
-  "en": ""
+  "en": "Colonel Caraway\n\"Ceremony venue: the Presidential Residence\""
  },
  {
   "id": 14,
   "ja": "「魔女のパレードだって。\n　いったいどんなのかな？」",
-  "en": ""
+  "en": "\"A parade for the Witch, they say.\n What'll it be like?\""
  },
  {
   "id": 15,
   "ja": "「すっごい人よ」",
-  "en": ""
+  "en": "\"So many people\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「あのさ……。\n　ＳｅｅＤは任務に関して『なぜ』って\n　質問しないって本当か？」",
-  "en": ""
+  "en": "Irvine\n\"Say...\n is it true SeeDs don't ask 'why'\n about their missions?\""
  },
  {
   "id": 17,
   "ja": "（知りたくなる時だってある。\n　たとえば……今がそうだ。\n　でも……）",
-  "en": ""
+  "en": "(There are times you want to know.\n Like... right now.\n But...)"
  },
  {
   "id": 18,
   "ja": "大佐邸警備兵\n「カーウェイ大佐の邸宅は\n　この門を入ったところです……んが」{01}「簡単にここを通すわけにはいきません」",
-  "en": ""
+  "en": "Mansion Guard\n\"Colonel Caraway's residence is\n through this gate... buuut\"{01}\"I can't just let you through here\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「俺たちがここに来ることは\n　連絡ずみのはずでは？」",
-  "en": ""
+  "en": "{03:30}\n\"Weren't they notified\n that we were coming?\""
  },
  {
   "id": 20,
   "ja": "大佐邸警備兵\n「連絡は受けています……んが」{01}「カーウェイ大佐は、あなたがたの実力を\n　自分で確かめるまではここを通すなと」",
-  "en": ""
+  "en": "Mansion Guard\n\"We were notified... buuut\"{01}\"Colonel Caraway says not to let you through\n until he's confirmed your abilities himself\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「なめられたもんだぜ」",
-  "en": ""
+  "en": "Zell\n\"They're lookin' down on us\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「相変わらず人を信用しない人ね」",
-  "en": ""
+  "en": "{03:34}\n\"He never trusts anybody, as usual\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「うたぐりぶかいね～」",
-  "en": ""
+  "en": "Selphie\n\"So suspicio~us\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「ご苦労なこと」",
-  "en": ""
+  "en": "Quistis\n\"How tiresome\""
  },
  {
   "id": 25,
   "ja": "{03:30}\n「実力？\n　いったい何をすればいい？」",
-  "en": ""
+  "en": "{03:30}\n\"Abilities?\n What exactly do we have to do?\""
  },
  {
   "id": 26,
   "ja": "大佐邸警備兵\n「街を出て北東にある{06:25}【名もなき王の墓】{06:27}」{01}「そこに行くだけでいいです。\n　簡単なことです……んが」{01}「ただ行って帰ればいいわけでありません。\n　証明のための暗号が必要です」",
-  "en": ""
+  "en": "Mansion Guard\n\"NE of town: the {06:25}[Tomb of the Nameless King]{06:27}\"{01}\"All you have to do is go there.\n It's simple... buuut\"{01}\"It's not enough to just go and come back.\n You'll need a code as proof\""
  },
  {
   "id": 27,
   "ja": "{03:30}\n「暗号？」",
-  "en": ""
+  "en": "{03:30}\n\"A code?\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「こんなとこまできて\n　きもだめしみてぇなことさせるなんて\n　ＳｅｅＤもなめられたもんだぜ」",
-  "en": ""
+  "en": "Zell\n\"Comin' all this way and makin' us\n do some kinda test of nerve,\n they're lookin' down on SeeD\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「ここまできてきもだめし\n　させるの？」",
-  "en": ""
+  "en": "{03:34}\n\"After coming all this way, he's making\n you do a test of nerve?\""
  },
  {
   "id": 30,
   "ja": "セルフィ\n「はぁ～、それ、宿題？」",
-  "en": ""
+  "en": "Selphie\n\"Hah~, is it homework?\""
  },
  {
   "id": 31,
   "ja": "キスティス\n「試験させられるなんて\n　ＳｅｅＤもなめられたものね」",
-  "en": ""
+  "en": "Quistis\n\"Making us take a test,\n they're looking down on SeeD\""
  },
  {
   "id": 32,
   "ja": "大佐邸警備兵\n「あなたたちと同様に大佐を訪問してくる\n　学生は毎日後をたちません」{01}「昨日も一人、{0E:20}ガーデンの\n　学生が来ましたが{06:25}【名もなき王の墓】{06:27}の試練から\n　いまだ戻ってこないのです」",
-  "en": ""
+  "en": "Mansion Guard\n\"Students like you come to visit the Colonel\n every single day\"{01}\"Yesterday a student came from {0E:20} Garden,\n but he still hasn't returned from the trial of\n the {06:25}[Tomb of the Nameless King]{06:27}\""
  },
  {
   "id": 33,
   "ja": "大佐邸警備兵\n「街を出て{06:25}【北東の方角】{06:27}にすすめば\n　{06:25}【名もなき王の墓】{06:27}があります」{01}「{06:25}【名もなき王の墓】{06:27}に行って彼の\n　痕跡をさがし出し、出席番号を覚えてくるのが\n　あなたたちの課題です」",
-  "en": ""
+  "en": "Mansion Guard\n\"Leave the city and head {06:25}[northeast]{06:27},\n you'll find the {06:25}[Tomb of the Nameless King]{06:27}\"{01}\"Go to the {06:25}[Tomb of the Nameless King]{06:27},\n find his traces, and learn his roll number:\n that is your task\""
  },
  {
   "id": 34,
   "ja": "大佐邸警備兵\n「目的のものは入口はいってすぐの\n　ところに落ちています。\n　それを調べれば番号はわかるはずです」{01}「間違っても初心者はその奥に進んでは\n　いけません。\n　二度と帰ってこれなくなりますよ」",
-  "en": ""
+  "en": "Mansion Guard\n\"What you're looking for is lying\n just past the entrance.\n Check it and you should find the number\"{01}\"Beginners must on no account go\n further in.\n You'll never come back again\""
  },
  {
   "id": 35,
   "ja": "大佐邸警備兵\n「とりあえず地図だけは渡します。\n　{06:25}【名もなき王の墓】{06:27}の中で{05:28}を\n　押せばいつでもマップを見れます」",
-  "en": ""
+  "en": "Mansion Guard\n\"I'll give you a map, at least.\n Inside the {06:25}[Tomb of the Nameless King]{06:27}, press {05:28}\n to view the map anytime\""
  },
  {
   "id": 36,
   "ja": "大佐邸警備兵\n「更にマップ表示中に{05:36}を押せば\n　ダンジョンを脱出できます。\n　でもＳｅｅＤランクが落ちるので気をつけて」",
-  "en": ""
+  "en": "Mansion Guard\n\"Also, press {05:36} while the map is shown\n to escape the dungeon.\n But be careful, your SeeD Rank will drop\""
  },
  {
   "id": 37,
   "ja": "大佐邸警備兵\n「何か用ですか？」",
-  "en": ""
+  "en": "Mansion Guard\n\"What can I do for you?\""
  },
  {
   "id": 38,
   "ja": "答えをいう\n３０００ギルでヒントをきく\n５０００ギルで現在地表示機能を買う\n話をする\n街の外まで連れていってもらう",
-  "en": ""
+  "en": "Give the answer\nHear a hint for 3000 Gil\nBuy location display for 5000 Gil\nTalk\nGet taken outside the city"
  },
  {
   "id": 39,
   "ja": "大佐邸警備兵\n「では街の出口までお送りしましょう。\n　外のフィールドを移動するときは街の\n　出口のレンタカーを利用すると便利ですよ」",
-  "en": ""
+  "en": "Mansion Guard\n\"Then I'll see you to the city exit.\n On the field outside, the rental car\n at the city exit is handy\""
  },
  {
   "id": 40,
   "ja": "大佐邸警備兵\n「もうヒントはないです」",
-  "en": ""
+  "en": "Mansion Guard\n\"There are no more hints\""
  },
  {
   "id": 41,
   "ja": "大佐邸警備兵\n「もうマップはないです」",
-  "en": ""
+  "en": "Mansion Guard\n\"There are no more maps\""
  },
  {
   "id": 42,
   "ja": "大佐邸警備兵\n「もう現在地表示機能はないです」",
-  "en": ""
+  "en": "Mansion Guard\n\"There are no more location displays\""
  },
  {
   "id": 43,
   "ja": "大佐邸警備兵\n「お金がたりないですね」",
-  "en": ""
+  "en": "Mansion Guard\n\"You don't have enough money\""
  },
  {
   "id": 44,
   "ja": "大佐邸警備兵\n「マップを買わないと意味ないですよ」",
-  "en": ""
+  "en": "Mansion Guard\n\"It's no use unless you buy the map\""
  },
  {
   "id": 45,
   "ja": "大佐邸警備兵\n「{06:25}【名もなき王の墓】{06:27}の中で\n　{05:28}を押せば\n　いつでもマップを見れます」",
-  "en": ""
+  "en": "Mansion Guard\n\"Inside the {06:25}[Tomb of the Nameless King]{06:27},\n press {05:28}\n to view the map anytime\""
  },
  {
   "id": 46,
   "ja": "大佐邸警備兵\n「その時に現在自分のいる位置も\n　バツマークで表示されます」",
-  "en": ""
+  "en": "Mansion Guard\n\"Your current position will also be\n shown with an X mark then\""
  },
  {
   "id": 47,
   "ja": "大佐邸警備兵\n「{06:25}【名もなき王の墓】{06:27}の中にはＧ．Ｆ．がいます。\n　もしあなたが腕に自信があるならば\n　挑戦する価値があるかもしれません」{01}「その時は現在位置表示機能を\n　を買うことをおすすめします。\n　軽い気持ちでいると、後悔しますよ」",
-  "en": ""
+  "en": "Mansion Guard\n\"The {06:25}[Tomb of the Nameless King]{06:27} has a G.F.\n If you're confident in your skills,\n it might be worth a challenge\"{01}\"If so, I recommend buying the\n the location display.\n Go in lightly, and you'll regret it\""
  },
  {
   "id": 48,
   "ja": "大佐邸警備兵\n「洞窟奥のＧ．Ｆ．には弱点があります。\n　『地に足をつかせないこと』\n　これが勝利のコツです」",
-  "en": ""
+  "en": "Mansion Guard\n\"The G.F. deep in the cave has a weakness.\n 'Don't let it touch the ground'\n That's the key to victory\""
  },
  {
   "id": 49,
   "ja": "大佐邸警備兵\n「さ、答えを教えてもらいましょう」",
-  "en": ""
+  "en": "Mansion Guard\n\"Now, let's hear your answer\""
  },
  {
   "id": 50,
   "ja": "１００の位の入力\n０\n１",
-  "en": ""
+  "en": "Enter the hundreds digit\n0\n1"
  },
  {
   "id": 51,
   "ja": "１０の位の入力\n０\n１\n２\n３\n４\n５\n６\n７\n８\n９",
-  "en": ""
+  "en": "Enter the tens digit\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9"
  },
  {
   "id": 52,
   "ja": "１の位の入力\n０\n１\n２\n３\n４\n５\n６\n７\n８\n９",
-  "en": ""
+  "en": "Enter the ones digit\n0\n1\n2\n3\n4\n5\n6\n7\n8\n9"
  },
  {
   "id": 53,
   "ja": "０",
-  "en": ""
+  "en": "0"
  },
  {
   "id": 54,
@@ -282,81 +282,81 @@
  {
   "id": 56,
   "ja": "３",
-  "en": ""
+  "en": "3"
  },
  {
   "id": 57,
   "ja": "４",
-  "en": ""
+  "en": "4"
  },
  {
   "id": 58,
   "ja": "５",
-  "en": ""
+  "en": "5"
  },
  {
   "id": 59,
   "ja": "６",
-  "en": ""
+  "en": "6"
  },
  {
   "id": 60,
   "ja": "７",
-  "en": ""
+  "en": "7"
  },
  {
   "id": 61,
   "ja": "８",
-  "en": ""
+  "en": "8"
  },
  {
   "id": 62,
   "ja": "９",
-  "en": ""
+  "en": "9"
  },
  {
   "id": 63,
   "ja": "【{04:21}】",
-  "en": ""
+  "en": "[{04:21}]"
  },
  {
   "id": 64,
   "ja": "【{04:22}】",
-  "en": ""
+  "en": "[{04:22}]"
  },
  {
   "id": 65,
   "ja": "【{04:23}】",
-  "en": ""
+  "en": "[{04:23}]"
  },
  {
   "id": 66,
   "ja": "『{04:20}』",
-  "en": ""
+  "en": "\"{04:20}\""
  },
  {
   "id": 67,
   "ja": "大佐邸警備兵\n「あたり！\n　どうぞお入りください」",
-  "en": ""
+  "en": "Mansion Guard\n\"Correct!\n Please, go on in\""
  },
  {
   "id": 68,
   "ja": "大佐邸警備兵\n「う～む\n　あてずっぽはいけません」",
-  "en": ""
+  "en": "Mansion Guard\n\"Hmmm\n No wild guessing, now\""
  },
  {
   "id": 69,
   "ja": "『出席番号{04:20}男子』",
-  "en": ""
+  "en": "\"Roll No. {04:20}, Male\""
  },
  {
   "id": 70,
   "ja": "{0E:20}兵\n「カーウェイ大佐は魔女政権に\n　なってから事実上任務から\n　はずされてしまったよ」{01}「うわさでは例の暗殺計画に\n　かんでいたっていうはなしだからな」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Since the Witch's regime began,\n Colonel Caraway's been effectively\n removed from duty\"{01}\"Rumor has it he was mixed up\n in that assassination plot\""
  },
  {
   "id": 71,
   "ja": "{0E:20}兵\n「サイファーが指導者になっても\n　カーウェイ大佐は軍からほされた\n　まんまさ」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Even with Seifer as leader,\n Colonel Caraway's still\n shut out of the army\""
  }
 ]

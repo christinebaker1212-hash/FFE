@@ -17,27 +17,27 @@
  {
   "id": 3,
   "ja": "{03:34}\n「あの……」",
-  "en": ""
+  "en": "{03:34}\n\"Um...\""
  },
  {
   "id": 4,
   "ja": "{03:34}\n「わたし、この{0E:20}の、軍の、\n　大佐の、カーウェイの娘です」",
-  "en": ""
+  "en": "{03:34}\n\"I'm this {0E:20}'s, army's,\n colonel's, Caraway's daughter\""
  },
  {
   "id": 5,
   "ja": "{03:34}\n「これから、父がお世話になると思って\n　本日は、ご挨拶に、来ました、あ、参りました」",
-  "en": ""
+  "en": "{03:34}\n\"Since my father will be in your care from now,\n today I came, to, greet you, er, I have come\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「それで、あの、わたしから贈り物が\n　あるので、あの、ぜ、ぜひ……」",
-  "en": ""
+  "en": "{03:34}\n\"And so, um, I have a gift\n for you, so, um, p-please...\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「うっ」",
-  "en": ""
+  "en": "{03:34}\n\"Ugh\""
  },
  {
   "id": 8,
@@ -47,51 +47,51 @@
  {
   "id": 9,
   "ja": "{03:34}\n「こわかった……」",
-  "en": ""
+  "en": "{03:34}\n\"I was scared...\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「こわかったの、わたし、こわかったの」",
-  "en": ""
+  "en": "{03:34}\n\"I was scared, I, I was so scared\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「もう終わった」",
-  "en": ""
+  "en": "{03:30}\n\"It's over now\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「こわかったんだよ……」{01}「ほんとに、こわかったんだよ」",
-  "en": ""
+  "en": "{03:34}\n\"I was scared...\"{01}\"I was really, really scared\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「バトルはいつものことだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"Battle's nothing new, right?\""
  },
  {
   "id": 14,
   "ja": "{03:34}\n「だめだったの、ひとりじゃだめだったの」{01}「わたし、ひとりじゃ戦えなかったの」",
-  "en": ""
+  "en": "{03:34}\n\"I couldn't, I couldn't do it alone\"{01}\"I couldn't fight by myself\""
  },
  {
   "id": 15,
   "ja": "（……そのへんがシロウトなんだよな）",
-  "en": ""
+  "en": "(...That's what makes her an amateur)"
  },
  {
   "id": 16,
   "ja": "{03:30}\n「もう行く」",
-  "en": ""
+  "en": "{03:30}\n\"I'm going now\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「あんたの命令はおぼえている」",
-  "en": ""
+  "en": "{03:30}\n\"I remember your orders\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「俺のそばから離れるな」",
-  "en": ""
+  "en": "{03:30}\n\"Don't leave my side\""
  }
 ]
