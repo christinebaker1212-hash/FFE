@@ -57,7 +57,7 @@
  {
   "id": 11,
   "ja": "{03:30}\n「俺たちが、この船にエルオーネをさがしに来たのは\n　ある人物より先に保護するのが目的だ……でも」{01}「エルオーネに{03:34}を会わせることができれば……\n　うまくいけば……もしかしたら、{03:34}を……」",
-  "en": "{03:30}\n\"We came to this ship to look for Ellone,\n to protect her before a certain person... but.\"{01}\"If we could have {03:34} meet Ellone...\n if it goes well... maybe, {03:34} could...\""
+  "en": "{03:30}\n\"We came to this ship to look for Ellone,\n to secure her before someone else did... but.\"{01}\"If we could have {03:34} meet Ellone...\n if it goes well... maybe, {03:34} could...\""
  },
  {
   "id": 12,
@@ -67,7 +67,7 @@
  {
   "id": 13,
   "ja": "ゾーン\n「……わかった。\n　{03:30}……もう一度言っとくけど」{01}「今度こそ、{03:34}になにかあったら\n　その時は、許さないからな」",
-  "en": "Zone\n\"...Fine.\n {03:30}... I'll say it one more time.\"{01}\"This time, if anything happens to {03:34},\n I won't forgive you, got it.\""
+  "en": "Zone\n\"...Fine.\n {03:30}... I'll say it one more time.\"{01}\"This time, if anything happens to {03:34},\n I won't forgive you, got it?\""
  },
  {
   "id": 14,

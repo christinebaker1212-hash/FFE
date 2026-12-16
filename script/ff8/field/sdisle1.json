@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "キスティス\n「何なの？このでたらめな島は？」",
-  "en": "Quistis\n\"What is this? This absurd island?\""
+  "en": "Quistis\n\"What is this absurd island?\""
  },
  {
   "id": 1,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "ゼル\n「オレの中の『物知りゼル』が\n　発動しそうだぜ、{03:30}」\n　いやいい\n　期待してるよ……",
-  "en": "Zell\n\"The 'Know-It-All Zell' inside me\n is about to kick in, {03:30}\"\n Nah, I'm good\n Can't wait..."
+  "en": "Zell\n\"The 'Know-It-All Zell' inside me\n is about to kick in, {03:30}.\"\n Nah, I'm good\n Can't wait..."
  },
  {
   "id": 9,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "ゼル\n「お？そうか！\n　んじゃ話すぜ」",
-  "en": "Zell\n\"Oh? Yeah!\n Then here goes.\""
+  "en": "Zell\n\"Oh? All right!\n Then here goes.\""
  },
  {
   "id": 16,
@@ -97,7 +97,7 @@
  {
   "id": 19,
   "ja": "{03:30}\n「……それで？\n　こんな大掛かりで何を？」",
-  "en": "{03:30}\n\"...And?\n Something this big, for what?\""
+  "en": "{03:30}\n\"...And?\n What's something this big for?\""
  },
  {
   "id": 20,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "ゼル\n「こんなとこに流れてたなんてなあ。\n　結構派手に研究してたらしくてな\n　噂じゃＧ．Ｆ．ですら研究対象にしてたとかで\n　宝島のように探されてたんだぜ」",
-  "en": "Zell\n\"Can't believe it drifted here.\n Seems they did some pretty wild research,\n rumor is they even studied G.F.s,\n folks hunted for it like a treasure island.\""
+  "en": "Zell\n\"Can't believe it drifted here.\n Seems their research was pretty wild.\n Rumor is they even studied G.F.s,\n so folks hunted for it like treasure.\""
  },
  {
   "id": 23,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "{03:30}\n「各地の研究材料を採集するための\n　移動島があったらしい」",
-  "en": "{03:30}\n\"Apparently there was a mobile island\n for collecting research material everywhere.\""
+  "en": "{03:30}\n\"Apparently there was a mobile island\n that collected research material all over.\""
  },
  {
   "id": 29,

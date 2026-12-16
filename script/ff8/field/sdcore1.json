@@ -52,7 +52,7 @@
  {
   "id": 10,
   "ja": "キスティス\n「何なの！？あれ……」",
-  "en": "Quistis\n\"What is that!? ...\""
+  "en": "Quistis\n\"What is it!? That thing...\""
  },
  {
   "id": 11,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "蒼き光が死へと導く……先に進まぬことだ",
-  "en": "The blue light leads to death... Go no further"
+  "en": "The blue light leads to death... Go no further."
  },
  {
   "id": 18,
@@ -102,17 +102,17 @@
  {
   "id": 20,
   "ja": "我との闘いを望むか……試させてもらおう\n別に望んでる訳じゃない……",
-  "en": "You seek battle with me... Then I shall test you\nIt's not like I want to..."
+  "en": "You seek battle with me... I shall test you.\nIt's not like I want to."
  },
  {
   "id": 21,
   "ja": "我に慈悲を乞うか？\nああ……仕方がないな\n悪いが……それはできない",
-  "en": "Do you beg me for mercy?\nYeah... no choice\nSorry... I can't do that"
+  "en": "Do you beg me for mercy?\nYeah... I have no choice.\nSorry... I can't do that."
  },
  {
   "id": 22,
   "ja": "愚かなる者よ、何故に『闘い』に身を置く？\n何かを守るためだ\nそういう話は……興味ない\n　　　　　　　　　　　　　　　{06:21}・{06:27}",
-  "en": "Foolish one, why place yourself in 'battle'?\nTo protect something\nThat kind of talk... doesn't interest me\n                              {06:21}-{06:27}"
+  "en": "Foolish one, why place yourself in 'battle'?\nTo protect something.\nThat kind of talk... doesn't interest me.\n                              {06:21}-{06:27}"
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "{06:21}愚かなる者よ、何故に『闘い』に身を置く？\n　何かを守るためだ\n　そういう話は……興味ない{06:27}\n　（その存在が……）",
-  "en": "{06:21}Foolish one, why place yourself in 'battle'?\n To protect something\n That kind of talk... doesn't interest me{06:27}\n (Its very existence...)"
+  "en": "{06:21}Foolish one, why place yourself in 'battle'?\n To protect something.\n That kind of talk... doesn't interest me.{06:27}\n (Its very existence...)"
  },
  {
   "id": 25,
