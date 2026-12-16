@@ -2,42 +2,42 @@
  {
   "id": 0,
   "ja": "「あなた……{09:30}あの時の！{09:50}\n　ほら、パーティ会場で踊った……」{01}「じゃぁ……　　　　もしかして{09:30}\n　あなたが、ＳｅｅＤなの！？」",
-  "en": ""
+  "en": "\"You...{09:30} from that night!{09:50}\n You know, we danced at the party...\"{01}\"Then...        could it be{09:30}\n you're the SeeD!?\""
  },
  {
   "id": 1,
   "ja": "{03:30}\n「俺が班長の{03:30}だ。\n　あと２人来ている」",
-  "en": ""
+  "en": "{03:30}\n\"I'm the squad leader, {03:30}.\n Two others came too\""
  },
  {
   "id": 2,
   "ja": "「やった～！\n　ＳｅｅＤが来てくれた～！」",
-  "en": ""
+  "en": "\"Yaaay~!\n SeeD came for us~!\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「大げさだな」",
-  "en": ""
+  "en": "{03:30}\n\"You're overdoing it\""
  },
  {
   "id": 4,
   "ja": "「だって、うれしいんだもん」{01}「ず～っとガーデンに依頼してたけど\n　全然来てくれなかったんだから」",
-  "en": ""
+  "en": "\"But I'm just so happy\"{01}\"We kept asking Garden for so lo~ng,\n and nobody ever came\""
  },
  {
   "id": 5,
   "ja": "「やっぱ直接シドさんに話して\n　良かった～！」",
-  "en": ""
+  "en": "\"Talking to Cid directly\n was the right call after all~!\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「……そうか」{01}「パーティーで捜してたのは\n　学園長だったのか？」",
-  "en": ""
+  "en": "{03:30}\n\"...I see\"{01}\"So the one you were looking for\n at the party was the Headmaster?\""
  },
  {
   "id": 7,
   "ja": "「サイファー、知ってる？」",
-  "en": ""
+  "en": "\"Do you know Seifer?\""
  },
  {
   "id": 8,
@@ -47,122 +47,122 @@
  {
   "id": 9,
   "ja": "「わたし、アイツと知り合いなのね。\n　で、シドさんを紹介してもらったの」",
-  "en": ""
+  "en": "\"He and I know each other, see.\n And he introduced me to Cid\""
  },
  {
   "id": 10,
   "ja": "「シドさん、いい人だよね」",
-  "en": ""
+  "en": "\"Cid's a nice guy, isn't he\""
  },
  {
   "id": 11,
   "ja": "「ウチらみたいな貧乏グループのとこに\n　ＳｅｅＤは来てくれないって思ってたんだ」{01}「でも、シドさんに事情話したら\n　す～ぐＯＫだったよ」",
-  "en": ""
+  "en": "\"I figured SeeD would never come\n to a poor group like ours\"{01}\"But when I told Cid our situation,\n he said OK ri~ght away\""
  },
  {
   "id": 12,
   "ja": "「ＳｅｅＤが来てくれたんだから\n　今まで出来なかった、あんな作戦こんな作戦\n　よりどりミドリっ！」",
-  "en": ""
+  "en": "\"Now that SeeD's here, all the plans\n we couldn't do before, this one, that one,\n take your pick-a-dee-doo!\""
  },
  {
   "id": 13,
   "ja": "「ん？」",
-  "en": ""
+  "en": "\"Hm?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「俺はみんなのところへ戻るぞ」",
-  "en": ""
+  "en": "{03:30}\n\"I'm going back to the others\""
  },
  {
   "id": 15,
   "ja": "「よし、行こっか！」",
-  "en": ""
+  "en": "\"Okay, let's go!\""
  },
  {
   "id": 16,
   "ja": "「ね、{03:30}。\n　アイツは来てないの？」",
-  "en": ""
+  "en": "\"Hey, {03:30}.\n Didn't he come?\""
  },
  {
   "id": 17,
   "ja": "（アイツ？）",
-  "en": ""
+  "en": "(He?)"
  },
  {
   "id": 18,
   "ja": "「サイファー」",
-  "en": ""
+  "en": "\"Seifer\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「ああ。\n　ヤツはＳｅｅＤじゃない」",
-  "en": ""
+  "en": "{03:30}\n\"Right.\n He's not a SeeD\""
  },
  {
   "id": 20,
   "ja": "「……そっかあ」",
-  "en": ""
+  "en": "\"...I see\""
  },
  {
   "id": 21,
   "ja": "「あ、わたしの名前は……」",
-  "en": ""
+  "en": "\"Oh, my name is...\""
  },
  {
   "id": 22,
   "ja": "{03:34}\n「よろしくね、{03:30}」",
-  "en": ""
+  "en": "{03:34}\n\"Nice to meet you, {03:30}\""
  },
  {
   "id": 23,
   "ja": "{03:34}\n「ね、ＳｅｅＤはダンスも\n　じょうずなんだね」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, so SeeDs are good\n at dancing too, huh\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「ダンスパーティーにまぎれこんで\n　ターゲットに近づく……」{01}「そんな任務もあるかもしれない。\n　任務に役立つ技術なら\n　なんでも身につけるのがＳｅｅＤだ」",
-  "en": ""
+  "en": "{03:30}\n\"Slipping into a dance party\n to get close to a target...\"{01}\"There may be missions like that.\n SeeD learns any skill\n that could be useful on a mission\""
  },
  {
   "id": 25,
   "ja": "{03:34}\n「な～んだ。\n　お仕事用ですかぁ」",
-  "en": ""
+  "en": "{03:34}\n\"Oh, is tha~t all.\n So it's just for work\""
  },
  {
   "id": 26,
   "ja": "{03:34}\n「かなりいい感じだったのにな」",
-  "en": ""
+  "en": "{03:34}\n\"And it was going so well, too\""
  },
  {
   "id": 27,
   "ja": "（……いい感じ？）",
-  "en": ""
+  "en": "(...Going well?)"
  },
  {
   "id": 28,
   "ja": "{03:34}\n「あ、紹介しとくね」",
-  "en": ""
+  "en": "{03:34}\n\"Oh, let me introduce you\""
  },
  {
   "id": 29,
   "ja": "{03:34}\n「わたしのパートナー。\n　名前は……」",
-  "en": ""
+  "en": "{03:34}\n\"My partner.\n His name is...\""
  },
  {
   "id": 30,
   "ja": "{03:34}\n「これから大事なお仕事があるから\n　良い子にして待っててね、{03:40}」",
-  "en": ""
+  "en": "{03:34}\n\"I've got important work to do now,\n so be a good boy and wait, {03:40}\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「じゃ、先行くね」",
-  "en": ""
+  "en": "{03:34}\n\"Okay, I'll go on ahead\""
  },
  {
   "id": 32,
   "ja": "『ペット通信　２号』を手にいれた！",
-  "en": ""
+  "en": "Received \"Pet News No. 2\"!"
  },
  {
   "id": 33,
