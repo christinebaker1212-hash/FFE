@@ -24,8 +24,8 @@ TOK = re.compile(r'\{[0-9A-F]{2}(?::[0-9A-F]{2}){0,2}\}')
 ALLOWED = set("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,!?'\"-:;()/%&+…\n")
 # Symbols allowed only where the Japanese line has them too (signs, diagrams, per-field glyphs).
 SYMBOLS = set('[]=*~#_◎★☆■◆▽□▼♂♪→↑※Ⅲ￣')
-NAMES = {'{03:30}': 'Squall', '{03:34}': 'Rinoa', '{03:38}': 'Laguna', '{03:40}': 'Griever',
-         '{03:60}': 'Angelo', '{03:35}': 'Selphie'}
+NAMES = {'{03:30}': 'Squall', '{03:34}': 'Rinoa', '{03:38}': 'Laguna', '{03:40}': 'Angelo',
+         '{03:60}': 'Boko', '{03:35}': 'Selphie'}
 MAXW, SLACK = 288, 16
 
 GROUPS = ['kernel', 'menu', 'battle', 'world', 'exe']
