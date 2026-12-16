@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "{03:34}\n「こっちよ、{03:30}！」",
-  "en": ""
+  "en": "{03:34}\n\"Over here, {03:30}!\""
  },
  {
   "id": 1,
   "ja": "{03:34}\n「もうすぐ{06:25}【護衛車両】{06:27}に追いつくから\n　乗り移ろっか？」{01}「ある程度、追いついた時に\n　タイミング良く、ジャンプすれば\n　少しは時間がかせげるよ、きっと」",
-  "en": ""
+  "en": "{03:34}\n\"We're about to catch up to the {06:25}[escort car]{06:27},\n so shall we hop over?\"{01}\"If you time your jump right\n once we're close enough,\n we can save a little time, I bet\""
  },
  {
   "id": 2,
   "ja": "{03:34}\n「２回の切り放しも含めて、作戦終了まで\n　今から……{09:60}{06:22}５分！{06:27}」{01}「ここで時間がかかると\n　先がつらいから、頑張ろうね？\n　{03:30}、ゼル、セルフィ」",
-  "en": ""
+  "en": "{03:34}\n\"Including the 2 decouplings, till the\n operation ends, from now...{09:60}{06:22}5 minutes!{06:27}\"{01}\"If we waste time here,\n it'll be rough later, so let's do our best?\n {03:30}, Zell, Selphie\""
  },
  {
   "id": 3,
   "ja": "{05:35}　でジャンプ開始",
-  "en": ""
+  "en": "{05:35}  to start jump"
  },
  {
   "id": 4,
