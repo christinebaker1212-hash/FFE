@@ -2,182 +2,182 @@
  {
   "id": 0,
   "ja": "ゼル\n「母さん、無事だったか！」",
-  "en": ""
+  "en": "Zell\n\"Ma, you're OK!\""
  },
  {
   "id": 1,
   "ja": "ディンお母さん\n「ゼル！\n　どうやって街に入ったの！？」",
-  "en": ""
+  "en": "Mother Din\n\"Zell!\n How did you get into town!?\""
  },
  {
   "id": 2,
   "ja": "ゼル\n「そりゃあ、頭の使いようさ。\n　エルオーネの情報を持ってるって言ったら\n　何の確認もなしにパスさ」",
-  "en": ""
+  "en": "Zell\n\"Well, it's all about usin' your head.\n Said I had info on Ellone,\n and they let me through, no questions\""
  },
  {
   "id": 3,
   "ja": "ディンお母さん\n「良かったわ。\n　また、私は、あなたが考えなしに\n　兵士をぶん殴ってしまったのかと思ったわ」",
-  "en": ""
+  "en": "Mother Din\n\"Thank goodness.\n I thought you'd gone and punched\n a soldier without thinking again\""
  },
  {
   "id": 4,
   "ja": "「もし騒ぎが起きたら\n　魔女がこの街を一瞬で焼き尽くすって\n　あの兵士たちは、言っているから」",
-  "en": ""
+  "en": "\"Those soldiers are saying that\n if there's any trouble, the witch\n will burn this town to ashes in an instant\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「魔女イデアか？\n　ここに来ているのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Witch Edea?\n Is she here?\""
  },
  {
   "id": 6,
   "ja": "ディンお母さん\n「ガルバディア軍の中に、女性がいたのは見たわ。\n　灰色の髪をして、片目を隠した……」",
-  "en": ""
+  "en": "Mother Din\n\"I did see a woman among the Galbadian Army.\n Gray hair, one eye covered...\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「風神だな。\n　あいつらが来ているのか」",
-  "en": ""
+  "en": "{03:30}\n\"That's Fujin.\n So they're here\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「まっかしとけ！\n　俺がヤツらを、おっぱらってやるぜ！」",
-  "en": ""
+  "en": "Zell\n\"Leave it to me!\n I'll run those guys outta here!\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n（……サイファーも\n　来ているのか？）",
-  "en": ""
+  "en": "{03:30}\n(...Is Seifer\n here too?)"
  },
  {
   "id": 10,
   "ja": "ディンお母さん\n「数日間で解放すると言っているけれど\n　それは本当なのかしら？」",
-  "en": ""
+  "en": "Mother Din\n\"They say they'll free us in a few days,\n but I wonder if that's true?\""
  },
  {
   "id": 11,
   "ja": "「街全体がピリピリしているの。\n　街の人も、兵士たちも……」",
-  "en": ""
+  "en": "\"The whole town's on edge.\n The townspeople and the soldiers both...\""
  },
  {
   "id": 12,
   "ja": "ディンお母さん\n「気を引き締めていきなさい、ゼル。\n　暴れればどうにかなるような\n　喧嘩じゃないんだからね」",
-  "en": ""
+  "en": "Mother Din\n\"Stay on your toes, Zell.\n This isn't the kind of fight\n you can win just by cutting loose\""
  },
  {
   "id": 13,
   "ja": "チビ暴れん坊\n「待ってたぜ、ゼル兄貴！\n　俺、この日のために必殺技を準備してきたんだ！」",
-  "en": ""
+  "en": "Little Rascal\n\"Been waitin' for you, big bro Zell!\n I got a special move ready for this day!\""
  },
  {
   "id": 14,
   "ja": "「それっ！\n　スーパー・ミラクル・きーーっく！！！」",
-  "en": ""
+  "en": "\"Hyah!\n Super Miracle Kiiiick!!!\""
  },
  {
   "id": 15,
   "ja": "チビ暴れん坊のママ\n「こら！\n　人の家で暴れるなって言っているでしょ！」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"Hey!\n No running wild in other people's homes!\""
  },
  {
   "id": 16,
   "ja": "チビ暴れん坊\n「必殺技だもん、\n　必殺な時にしか使わないから安心してくれよな！」",
-  "en": ""
+  "en": "Little Rascal\n\"It's a special move, so I only use it\n when it's special, so don't worry!\""
  },
  {
   "id": 17,
   "ja": "「じゃ、オイラ\n　さっそく、情報収集に行ってくるぜ」",
-  "en": ""
+  "en": "\"Well, I'm\n off to gather info right now\""
  },
  {
   "id": 18,
   "ja": "チビ暴れん坊のママ\n「また、あの子！\n　危ないから家にいろっていうのに！」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"That kid, again!\n I told him to stay inside, it's dangerous!\""
  },
  {
   "id": 19,
   "ja": "チビ暴れん坊のママ\n「ゼル、あの子を見かけたら\n　引きずってでも、ここへ連れてきてね」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"Zell, if you see him,\n drag him back here if you have to\""
  },
  {
   "id": 20,
   "ja": "チビ暴れん坊のママ\n「こんな大変な時なのに\n　お邪魔させてもらってて、ごめんなさい」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"I'm sorry for imposing on you\n at such a difficult time\""
  },
  {
   "id": 21,
   "ja": "「ゼル、街のみんなは\n　あなたに期待していると思うけれど\n　あんまり無理をしちゃだめよ」",
-  "en": ""
+  "en": "\"Zell, I think everyone in town\n is counting on you,\n but don't push yourself too hard\""
  },
  {
   "id": 22,
   "ja": "「でも、無理をしない程度に\n　ガツンと一発、食らわせてあげなさい」",
-  "en": ""
+  "en": "\"But without pushing too hard,\n give them one good wallop\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「おいおい、\n　俺のことが心配だったんじゃないのかよ！」",
-  "en": ""
+  "en": "Zell\n\"Hey, hey,\n weren't you worried about me!\""
  },
  {
   "id": 24,
   "ja": "「ま、見てなって。\n　ドカバスーン！と食らわせてやるぜ！」",
-  "en": ""
+  "en": "\"Well, just watch.\n I'll give 'em a KA-BLAMMO!\""
  },
  {
   "id": 25,
   "ja": "チビ暴れん坊のママ\n「あの子、大丈夫かしら……」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"I wonder if he's all right...\""
  },
  {
   "id": 26,
   "ja": "チビ暴れん坊のママ\n「なにかしら、このにおい！\n　服にしみこむような、イヤーな『におい』ね！」",
-  "en": ""
+  "en": "Little Rascal's Mom\n\"What is this smell!\n What an awful 'smell,' it soaks into clothes!\""
  },
  {
   "id": 27,
   "ja": "「カード？　ゼル、余裕なのねぇ……」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards? Zell, you've got time on your hands...\"\nYes\nNo"
  },
  {
   "id": 28,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことバラムのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 29,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことガルバディアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 30,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことトラビアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 31,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことセントラのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 32,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことドールのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 33,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 34,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、ここと宇宙のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 35,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことエスタのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 36,

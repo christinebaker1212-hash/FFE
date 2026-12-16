@@ -2,122 +2,122 @@
  {
   "id": 0,
   "ja": "ゼル\n「ただいま！」",
-  "en": ""
+  "en": "Zell\n\"I'm home!\""
  },
  {
   "id": 1,
   "ja": "「あれ？」",
-  "en": ""
+  "en": "\"Huh?\""
  },
  {
   "id": 2,
   "ja": "ディンお母さん\n「さっき、台所を貸してくれって\n　ガルバディアの偉い人が来て……」",
-  "en": ""
+  "en": "Mother Din\n\"A Galbadian bigwig came by a while ago\n asking to borrow the kitchen...\""
  },
  {
   "id": 3,
   "ja": "「魚を焼いていったみたい。\n　部屋中が、変な『におい』で、いっぱいだわ」",
-  "en": ""
+  "en": "\"Looks like he grilled some fish.\n The whole place is full of a weird 'smell'\""
  },
  {
   "id": 4,
   "ja": "ディンお母さん\n「こんな『におい』を出す魚なんて\n　ろくな魚じゃないと思うけれど、\n　あの人、本当に食べる気かしら？」",
-  "en": ""
+  "en": "Mother Din\n\"A fish that gives off a 'smell' like this\n can't be any good, I'd think,\n but does that man really mean to eat it?\""
  },
  {
   "id": 5,
   "ja": "「あの人は、部下たちと一緒に食べる\n　って言っていたの。\n　何事も起きなければいいけど……」",
-  "en": ""
+  "en": "\"He said he'd eat it\n with his men.\n I hope nothing happens...\""
  },
  {
   "id": 6,
   "ja": "ディンお母さん\n「こんな煙の中でカードなんて出来ませんよ。\n　また、後でね」",
-  "en": ""
+  "en": "Mother Din\n\"I can't play cards in all this smoke.\n Later, dear\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「おい、{03:30}！」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30}!\""
  },
  {
   "id": 8,
   "ja": "「そっちはオレの部屋だ！\n　神聖だ！　立入禁止なんだ～！」",
-  "en": ""
+  "en": "\"That's my room!\n It's sacred! Off limits~!\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「……{09:30}\n　わかったよ……」",
-  "en": ""
+  "en": "{03:30}\n\"...{09:30}\n Fine...\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「仕方ねぇなぁ！\n　ホテルが使えないんじゃあな～」",
-  "en": ""
+  "en": "Zell\n\"Can't be helped!\n Not when we can't use the hotel~\""
  },
  {
   "id": 11,
   "ja": "「オレの部屋で休もうぜ」",
-  "en": ""
+  "en": "\"Let's rest in my room\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「いいか～？\n　招待したってわけじゃ～{09:30}　ないからな！」",
-  "en": ""
+  "en": "Zell\n\"Got it~?\n It's not like I'm~{09:30} invitin' ya or anything!\""
  },
  {
   "id": 13,
   "ja": "ディンお母さん\n「やっと、　煙と『におい』が\n　なくなったようね。\n　もう、におわないでしょう？」",
-  "en": ""
+  "en": "Mother Din\n\"Looks like the smoke and 'smell'\n are finally gone.\n It doesn't smell anymore, does it?\""
  },
  {
   "id": 14,
   "ja": "「少し、休んでいったら？」",
-  "en": ""
+  "en": "\"Why not rest a while?\""
  },
  {
   "id": 15,
   "ja": "「カード？　ゼル、余裕なのねぇ……」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Cards? Zell, you've got time on your hands...\"\nYes\nNo"
  },
  {
   "id": 16,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことバラムのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Balamb rules\n with ours and play a game\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことガルバディアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Galbadia rules\n with ours and play a game\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことトラビアのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Trabia rules\n with ours and play a game\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことセントラのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Centra rules\n with ours and play a game\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことドールのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Dollet rules\n with ours and play a game\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the F.H. rules\n with ours and play a game\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、ここと宇宙のルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Space rules\n with ours and play a game\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはないルールを\n　知ってるの？\n　なら、こことエスタのルールをまぜて\n　ゲームをやりましょうか」",
-  "en": ""
+  "en": "\"You know rules\n not found in this area?\n Then shall we mix in the Esta rules\n with ours and play a game\""
  },
  {
   "id": 24,
