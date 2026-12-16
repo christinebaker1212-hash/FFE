@@ -7,7 +7,7 @@
  {
   "id": 1,
   "ja": "【セーブポイント】\nメニューを開いて（セーブ）を選ぶと\nゲームの状態を保存できます。",
-  "en": ""
+  "en": "[Save Point]\nOpen the menu and select (Save)\nto save the state of the game."
  },
  {
   "id": 2,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "『メガポーション』を手にいれた！",
-  "en": ""
+  "en": "Received \"Mega-Potion\"!"
  },
  {
   "id": 25,

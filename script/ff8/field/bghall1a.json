@@ -17,51 +17,51 @@
  {
   "id": 3,
   "ja": "シュウ\n「{03:30}！\n　{06:25}【正門】{06:27}から敵が来る！」",
-  "en": ""
+  "en": "Xu\n\"{03:30}!\n Enemies coming from the {06:25}[Front Gate]{06:27}!\""
  },
  {
   "id": 4,
   "ja": "ニーダ\n「{03:30}！{06:25}【２Ｆ教室】{06:27}へ急いでくれ！\n　敵が空からどんどん侵入してくる」",
-  "en": ""
+  "en": "Nida\n\"{03:30}! Hurry to the {06:25}[2F Classroom]{06:27}!\n The enemy keeps pouring in from the sky\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「{06:25}【２Ｆ教室】{06:27}へ急げ！」",
-  "en": ""
+  "en": "{03:30}\n\"To the {06:25}[2F Classroom]{06:27}, hurry!\""
  },
  {
   "id": 6,
   "ja": "『……でも、聞いてくれ。\n　勝利のチャンスのために力を貸してくれ』",
-  "en": ""
+  "en": "\"...But, listen.\n Lend me your strength, for a shot at victory.\""
  },
  {
   "id": 7,
   "ja": "『俺たちはこれから最後の戦いに向かう。\n　敵の攻撃部隊がやってくる前に\n　こっちから敵陣に乗り込む』",
-  "en": ""
+  "en": "\"We're heading into our final battle now.\n Before the enemy's attack force arrives,\n we'll storm their camp ourselves.\""
  },
  {
   "id": 8,
   "ja": "正門守備隊男子\n「{03:30}さんがんばって。\n　われわれ全員でサポートします」",
-  "en": ""
+  "en": "Front Gate Guard Boy\n\"Good luck, {03:30}.\n All of us will support you.\""
  },
  {
   "id": 9,
   "ja": "正門守備隊長男子\n「正門隊の準備は終了しました」{01}「みんなの士気は高まってます。\n　これもあなたのおかげですよ」",
-  "en": ""
+  "en": "Front Gate Guard Captain Boy\n\"The Front Gate Unit is ready.\"{01}\"Everyone's morale is high.\n That's thanks to you, too.\""
  },
  {
   "id": 10,
   "ja": "校庭第２援護班女子\n「{03:30}さんは{06:25}【校庭】{06:27}の指揮を\n　とられるんですよね？」{01}「わたしも後から行きます。\n　がんばってください！」",
-  "en": ""
+  "en": "Schoolyard 2nd Support Squad Girl\n\"{03:30}, you'll be commanding\n the {06:25}[Schoolyard]{06:27}, right?\"{01}\"I'll be there later, too.\n Good luck!\""
  },
  {
   "id": 11,
   "ja": "情報伝達班女子\n「あなたと一緒に戦えて光栄です」",
-  "en": ""
+  "en": "Info Relay Squad Girl\n\"It's an honor to fight alongside you.\""
  },
  {
   "id": 12,
   "ja": "正門第２援護班女子\n「{03:30}さん！\n　いよいよですね！」",
-  "en": ""
+  "en": "Front Gate 2nd Support Squad Girl\n\"{03:30}!\n This is it, huh!\""
  }
 ]

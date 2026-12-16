@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "ニーダ\n「くりかえす。エレベーターをあがって\n　{06:25}【３Ｆブリッジ】{06:27}に戻って来くれ！」",
-  "en": ""
+  "en": "Nida\n\"I repeat. Take the elevator up and\n come back to the {06:25}[3F Bridge]{06:27}!\""
  },
  {
   "id": 1,
@@ -17,41 +17,41 @@
  {
   "id": 3,
   "ja": "【セーブポイント】\nメニューを開いて（セーブ）を選ぶと\nゲームの状態を保存できます。",
-  "en": ""
+  "en": "[Save Point]\nOpen the menu and select (Save)\nto save the state of the game."
  },
  {
   "id": 4,
   "ja": "ゼル\n「こっち行ってもしょうがないな」",
-  "en": ""
+  "en": "Zell\n\"No point going this way\""
  },
  {
   "id": 5,
   "ja": "校庭守備隊男子\n「絶対に勝ちましょう！」",
-  "en": ""
+  "en": "Schoolyard Guard Boy\n\"Let's win this, no matter what!\""
  },
  {
   "id": 6,
   "ja": "補給班男子\n「よっ！{03:30}\n　頼りにしてるぜ！」",
-  "en": ""
+  "en": "Supply Squad Boy\n\"Yo! {03:30}\n We're counting on you!\""
  },
  {
   "id": 7,
   "ja": "補給班男子\n「セーブポイントの整備も完全です！」",
-  "en": ""
+  "en": "Supply Squad Boy\n\"Save point maintenance is complete, too!\""
  },
  {
   "id": 8,
   "ja": "校庭守備隊女子\n「{03:30}さんと一緒の班だなんて……\n　なんかドキドキしちゃいます」",
-  "en": ""
+  "en": "Schoolyard Guard Girl\n\"In the same squad as {03:30}...\n My heart's kind of pounding\""
  },
  {
   "id": 9,
   "ja": "校庭守備隊女子\n「がんばっちゃいましょう！」",
-  "en": ""
+  "en": "Schoolyard Guard Girl\n\"Let's give it our all!\""
  },
  {
   "id": 10,
   "ja": "電子情報戦略班男子\n「敵はガーデンの風穴から侵入してきます」{01}「つまり外界と接している部分。\n　正門と{06:25}【校庭】{06:27}です」",
-  "en": ""
+  "en": "E-Intel Strategy Squad Boy\n\"The enemy will get in through Garden's gaps\"{01}\"In other words, where we meet the outside.\n The front gate and the {06:25}[Schoolyard]{06:27}\""
  }
 ]

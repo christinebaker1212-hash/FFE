@@ -17,131 +17,131 @@
  {
   "id": 3,
   "ja": "ゼル\n「{03:30}！！\n　{03:34}が、{03:34}が！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}!!\n {03:34}'s, {03:34}'s...!\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「かなりマズイぜ～」",
-  "en": ""
+  "en": "Irvine\n\"This is pretty bad~\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「危険な状態になってるの！」",
-  "en": ""
+  "en": "Quistis\n\"She's in real danger!\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「校庭から落ちそうになってる！」",
-  "en": ""
+  "en": "Selphie\n\"She's about to fall off the schoolyard!\""
  },
  {
   "id": 7,
   "ja": "（……くそっ）",
-  "en": ""
+  "en": "(...Damn.)"
  },
  {
   "id": 8,
   "ja": "ニーダ\n『{03:30}、聞こえるか！\n　教室が敵におそわれている！』{01}『あそこには年少クラスがいるんだ。\n　はやくなんとかしてやらないと！』",
-  "en": ""
+  "en": "Nida\n\"{03:30}, can you hear me!\n The classrooms are under enemy attack!\"{01}\"The junior class is in there.\n We've gotta do something, fast!\""
  },
  {
   "id": 9,
   "ja": "シュウ\n「敵！旋回している！」",
-  "en": ""
+  "en": "Xu\n\"Enemy! It's coming around!\""
  },
  {
   "id": 10,
   "ja": "ゼル\n「{03:30}、{03:34}が！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, {03:34}'s...!\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「わかってる！！\n　でも、危険なのは{03:34}だけじゃない」",
-  "en": ""
+  "en": "{03:30}\n\"I know!!\n But {03:34}'s not the only one in danger\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「冷たいぜ、{03:30}。\n　{03:34}はさ～！」",
-  "en": ""
+  "en": "Irvine\n\"That's cold, {03:30}.\n What about {03:34}~!\""
  },
  {
   "id": 13,
   "ja": "{03:30}\n「セルフィは\n　シュウ先輩とここで」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie,\n stay here with Xu\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「アーヴァインは\n　シュウ先輩とここで」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine,\n stay here with Xu\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「キスティスは\n　シュウ先輩とここで」",
-  "en": ""
+  "en": "{03:30}\n\"Quistis,\n stay here with Xu\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「オ～ケイ！」",
-  "en": ""
+  "en": "Irvine\n\"O~kay!\""
  },
  {
   "id": 17,
   "ja": "セルフィ\n「は～い」",
-  "en": ""
+  "en": "Selphie\n\"Okaaay\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「了解」",
-  "en": ""
+  "en": "Quistis\n\"Understood\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「アーヴァインとセルフィは俺と来い。\n　{06:25}【教室】{06:27}の方へ行く」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine and Selphie, come with me.\n We're heading for the {06:25}[Classroom]{06:27}\""
  },
  {
   "id": 20,
   "ja": "{03:30}\n「セルフィとキスティスは俺と来い。\n　{06:25}【教室】{06:27}の方へ行く」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie and Quistis, come with me.\n We're heading for the {06:25}[Classroom]{06:27}\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「キスティスとアーヴァインは俺と来い。\n　{06:25}【教室】{06:27}の方へ行く」",
-  "en": ""
+  "en": "{03:30}\n\"Quistis and Irvine, come with me.\n We're heading for the {06:25}[Classroom]{06:27}\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「それとゼル\n　{03:34}を助ける方法を探してくれ」",
-  "en": ""
+  "en": "{03:30}\n\"And Zell,\n find a way to save {03:34}\""
  },
  {
   "id": 23,
   "ja": "{03:30}\n「絶対助けだすんだ。\n　頼んだぞ！」",
-  "en": ""
+  "en": "{03:30}\n\"Get her out, no matter what.\n I'm counting on you!\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「うっしゃぁ～～！」",
-  "en": ""
+  "en": "Zell\n\"Yeaaah~~!\""
  },
  {
   "id": 25,
   "ja": "（パーティを３班にわけなくては……。\n　俺と一緒に行動するのは誰だ？）",
-  "en": ""
+  "en": "(I have to split the party into 3 groups....\n Who's coming with me?)"
  },
  {
   "id": 26,
   "ja": "（セルフィ、キスティス）\n（キスティス、アーヴァイン）\n（アーヴァイン、セルフィ）",
-  "en": ""
+  "en": "(Selphie, Quistis)\n(Quistis, Irvine)\n(Irvine, Selphie)"
  },
  {
   "id": 27,
   "ja": "『そのために、このガーデンを\n　むこうにぶつけることにしたんだ』",
-  "en": ""
+  "en": "\"That's why I decided to\n ram this Garden into theirs.\""
  },
  {
   "id": 28,
   "ja": "『でかい衝撃に耐えられる準備しといてくれ。\n　まわりに年少クラスの子がいたらよろしく頼む』",
-  "en": ""
+  "en": "\"Get ready to brace for a big impact.\n Look after any junior class kids nearby.\""
  }
 ]

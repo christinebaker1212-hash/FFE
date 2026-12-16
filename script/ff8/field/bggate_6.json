@@ -2,32 +2,32 @@
  {
   "id": 0,
   "ja": "バトル\nバトル",
-  "en": ""
+  "en": "Battle\nBattle"
  },
  {
   "id": 1,
   "ja": "「こりゃ！」",
-  "en": ""
+  "en": "\"Hey, you!\""
  },
  {
   "id": 2,
   "ja": "「許可無く制服で外に出ちゃイカン！\n　外に出るなら、私服に着替えんか！」",
-  "en": ""
+  "en": "\"No goin' out in uniform without permission!\n If yer goin' out, change into yer own clothes!\""
  },
  {
   "id": 3,
   "ja": "「ＳｅｅＤ候補生は{06:25}【２階廊下教室前】{06:27}に\n　集合と放送があったじゃろうが！」",
-  "en": ""
+  "en": "\"Didn't ya hear? SeeD candidates meet at\n the {06:25}[2F Hallway, by the Classroom]{06:27}!\""
  },
  {
   "id": 4,
   "ja": "「夜間は外出禁止じゃ！」",
-  "en": ""
+  "en": "\"No goin' out at night!\""
  },
  {
   "id": 5,
   "ja": "「何度、言ったらわかるんじゃ！\n　そんな物分かりが、悪い奴は\n　教官に言いつけて減点じゃ！！」",
-  "en": ""
+  "en": "\"How many times do I gotta tell ya!\n Any whippersnapper that thick-headed,\n I'll tell the instructors, and it's demerits!!\""
  },
  {
   "id": 6,
@@ -37,82 +37,82 @@
  {
   "id": 7,
   "ja": "「よ、よぉ……、{03:30}\n　マスター派が訓練施設の\n　モンスターを放ったんだ……」{01}「建物の中にもうろついてるから\n　気をつけろよ……」",
-  "en": ""
+  "en": "\"H-hey..., {03:30}\n The Master's faction let loose the\n monsters from the Training Center...\"{01}\"They're prowling inside the buildings too,\n so be careful...\""
  },
  {
   "id": 8,
   "ja": "「そうだ、中に入るなら\n　これ持っていけよ」",
-  "en": ""
+  "en": "\"Oh yeah, if you're going in,\n take this with you\""
  },
  {
   "id": 9,
   "ja": "『メガポーション』を手にいれた！",
-  "en": ""
+  "en": "Received \"Mega-Potion\"!"
  },
  {
   "id": 10,
   "ja": "「今はここから\n　外に出られる状況ではないわい。\n　中に入っちょれ」",
-  "en": ""
+  "en": "\"Right now ya can't\n go outside from here.\n Stay on in, ya hear.\""
  },
  {
   "id": 11,
   "ja": "「わしゃ、ガーデンが設立されたときから\n　ずっとここにおるんじゃ」",
-  "en": ""
+  "en": "\"I been here ever since\n the day Garden was founded\""
  },
  {
   "id": 12,
   "ja": "「一時は\n　どうなる事かと思ったわい」",
-  "en": ""
+  "en": "\"For a while there, I didn't know\n what was gonna happen\""
  },
  {
   "id": 13,
   "ja": "「毎年、毎年、悪ガキどもが\n　入って来るから叱りがいがあるわい」",
-  "en": ""
+  "en": "\"Every year, every year, the brats come in,\n so I always got plenty to scold\""
  },
  {
   "id": 14,
   "ja": "「なんじゃ、わしと勝負するつもりか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"What's this, ya mean to take me on?\"\nYes\nNo"
  },
  {
   "id": 15,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:22}のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:22} rules\n and have us a match\""
  },
  {
   "id": 16,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:20}のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:20} rules\n and have us a match\""
  },
  {
   "id": 17,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:25}のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:25} rules\n and have us a match\""
  },
  {
   "id": 18,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:26}のルール\n　とまぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:26} rules\n and have us a match\""
  },
  {
   "id": 19,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:23}のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:23} rules\n and have us a match\""
  },
  {
   "id": 20,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、Ｆ．Ｈ．のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the F.H. rules\n and have us a match\""
  },
  {
   "id": 21,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、宇宙のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the Space rules\n and have us a match\""
  },
  {
   "id": 22,
   "ja": "「ほう、ここにはないルールを\n　知っちょるのか？」{01}「よし、{0E:21}のルールと\n　まぜて勝負じゃ」",
-  "en": ""
+  "en": "\"Oho, ya know rules\n we ain't got here?\"{01}\"All right, we'll mix in the {0E:21} rules\n and have us a match\""
  },
  {
   "id": 23,

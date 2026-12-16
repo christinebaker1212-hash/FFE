@@ -7,86 +7,86 @@
  {
   "id": 1,
   "ja": "キスティス\n「さ、いきましょうか」{01}「試験に使う{06:25}【炎の洞窟】{06:27}は\n　{06:25}【ここから東】{06:27}に行ったところにあるわ」",
-  "en": ""
+  "en": "Quistis\n\"Well, shall we go?\"{01}\"The {06:25}[Fire Cavern]{06:27} for the exam\n is out to the {06:25}[east of here]{06:27}\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「ん、何か忘れ物？」{01}「いいわ、ここで待ってるから\n　取ってらっしゃい」",
-  "en": ""
+  "en": "Quistis\n\"Hm, forget something?\"{01}\"Fine, I'll wait here,\n so go get it\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「はい、おつかれさま」{01}「後は部屋に戻ったら、制服に着替えて\n　{06:25}【１階ロビー】{06:27}に集合よ」",
-  "en": ""
+  "en": "Quistis\n\"There, good work.\"{01}\"Now go back to your room, change into\n uniform, and meet in the {06:25}[1F Lobby]{06:27}\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「着替えが済んだら{06:25}【１階ロビー】{06:27}ね」",
-  "en": ""
+  "en": "Quistis\n\"Once you've changed, the {06:25}[1F Lobby]{06:27}\""
  },
  {
   "id": 5,
   "ja": "ゼル\n「ふわぁ～～～～～～～！」",
-  "en": ""
+  "en": "Zell\n\"Phwaaaaaaaah~~~~~~~!\""
  },
  {
   "id": 6,
   "ja": "ゼル\n「やっと、ついたな」",
-  "en": ""
+  "en": "Zell\n\"Finally made it back\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「ホント、ほんと」",
-  "en": ""
+  "en": "Selphie\n\"Totally, totally\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「さてと\n　あとは試験結果を待つのみ」",
-  "en": ""
+  "en": "Zell\n\"Well then,\n all that's left is waiting for the results\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「んじゃ\n　{03:30}、またあとでな」",
-  "en": ""
+  "en": "Zell\n\"Okay,\n {03:30}, see ya later\""
  },
  {
   "id": 10,
   "ja": "セルフィ\n「そんじゃねぇ～」",
-  "en": ""
+  "en": "Selphie\n\"See ya~\""
  },
  {
   "id": 11,
   "ja": "ゼル\n「やったぜ！　無事だぜ！」",
-  "en": ""
+  "en": "Zell\n\"All right! We're safe!\""
  },
  {
   "id": 12,
   "ja": "{03:34}\n「無事みたいだよ！　良かったね～！」",
-  "en": ""
+  "en": "{03:34}\n\"Looks like we're safe! Thank goodness~!\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「ふう……良かった」",
-  "en": ""
+  "en": "Quistis\n\"Phew... thank goodness\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「良かったな～、おい！」",
-  "en": ""
+  "en": "Irvine\n\"Thank goodness~, man!\""
  },
  {
   "id": 15,
   "ja": "（セルフィたち、うまくやってくれたんだな）",
-  "en": ""
+  "en": "(Selphie and the others pulled it off)"
  },
  {
   "id": 16,
   "ja": "（いや……ミサイルはこれからかも）",
-  "en": ""
+  "en": "(No... the missiles may still be coming)"
  },
  {
   "id": 17,
   "ja": "{03:30}\n「早くシド学園長に知らせよう」",
-  "en": ""
+  "en": "{03:30}\n\"Let's tell Headmaster Cid, quick\""
  }
 ]

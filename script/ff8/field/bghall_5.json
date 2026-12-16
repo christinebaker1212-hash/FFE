@@ -32,7 +32,7 @@
  {
   "id": 6,
   "ja": "「走って、走って\n　誰にも負けない体力をつけてやるぞぉ」",
-  "en": ""
+  "en": "\"Running, running,\n I'll build stamina no one can beat\""
  },
  {
   "id": 7,
@@ -77,12 +77,12 @@
  {
   "id": 15,
   "ja": "ガーデン教師\n「生徒Ｎｏ．４１２６９\n　{03:30}か？」",
-  "en": ""
+  "en": "Garden Faculty\n\"Student No. 41269,\n {03:30}?\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「はい」",
-  "en": ""
+  "en": "{03:30}\n\"Yes.\""
  },
  {
   "id": 17,
@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "{03:30}\n「{06:25}【マスタールーム】{06:27}？\n　どこですか？」",
-  "en": ""
+  "en": "{03:30}\n\"The {06:25}[Master Room]{06:27}?\n Where is it?\""
  },
  {
   "id": 19,
@@ -272,7 +272,7 @@
  {
   "id": 54,
   "ja": "「兄ちゃんカードで勝負する？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Big bro, wanna play cards?\"\nYes\nNo"
  },
  {
   "id": 55,
@@ -332,42 +332,42 @@
  {
   "id": 66,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:22}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:22} rules\n mixed in?\""
  },
  {
   "id": 67,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:20}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:20} rules\n mixed in?\""
  },
  {
   "id": 68,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:25}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:25} rules\n mixed in?\""
  },
  {
   "id": 69,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:26}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:26} rules\n mixed in?\""
  },
  {
   "id": 70,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:23}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:23} rules\n mixed in?\""
  },
  {
   "id": 71,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、Ｆ．Ｈ．のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the F.H. rules\n mixed in?\""
  },
  {
   "id": 72,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、宇宙のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the Space rules\n mixed in?\""
  },
  {
   "id": 73,
   "ja": "「兄ちゃん、ここにはないルールを\n　知っているんだって？」{01}「よ～し、{0E:21}のルールと\n　まぜて勝負だ？」",
-  "en": ""
+  "en": "\"Big bro, I hear you know rules\n we don't have here?\"{01}\"Okaaay, a match with the {0E:21} rules\n mixed in?\""
  },
  {
   "id": 74,

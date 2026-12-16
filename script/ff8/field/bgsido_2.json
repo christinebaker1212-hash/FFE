@@ -102,17 +102,17 @@
  {
   "id": 20,
   "ja": "シド学園長\n「ああ、そうだ{03:30}\n　これを、忘れてました」{01}「呪われたアイテムですが\n　力のある者が使えば\n　大きな助けになるはずです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Oh, that's right, {03:30},\n I forgot this.\"{01}\"It is a cursed item, but\n in the hands of one with power\n it should be a great help\""
  },
  {
   "id": 21,
   "ja": "『魔法のランプ』を手にいれた！",
-  "en": ""
+  "en": "Received \"Magic Lamp\"!"
  },
  {
   "id": 22,
   "ja": "シド学園長\n「初任務です、がんばりなさい」",
-  "en": ""
+  "en": "Headmaster Cid\n\"It's your first mission, do your best\""
  },
  {
   "id": 23,
@@ -342,7 +342,7 @@
  {
   "id": 68,
   "ja": "【セーブポイント】\nメニューを開いて（セーブ）を選ぶと\nゲームの状態を保存できます。",
-  "en": ""
+  "en": "[Save Point]\nOpen the menu and select (Save)\nto save the state of the game."
  },
  {
   "id": 69,

@@ -7,147 +7,147 @@
  {
   "id": 1,
   "ja": "「シド学園長をみなかったかって？\n　いや、見てないよ」",
-  "en": ""
+  "en": "\"Did I see Headmaster Cid?\n No, haven't seen him\""
  },
  {
   "id": 2,
   "ja": "「ボぉ～～……」{01}「……さっき、図書館に歩いて行った娘\n　かわいかったなぁ……」{01}「って、いつから\n　そこに立ってるんだよ！」",
-  "en": ""
+  "en": "\"Duhhh~~...\"{01}\"...That girl who walked to the library just now,\n she sure was cute...\"{01}\"Hey, how long have you\n been standing there!\""
  },
  {
   "id": 3,
   "ja": "「び、びっくりした……」",
-  "en": ""
+  "en": "\"Y-you startled me...\""
  },
  {
   "id": 4,
   "ja": "「{0E:20}では\n　なにか、特別な勉強とかあるのかい？」",
-  "en": ""
+  "en": "\"In {0E:20},\n do they teach anything special?\""
  },
  {
   "id": 5,
   "ja": "「ぼ、僕も戦ったぞ。\n　そ、そして、勝ったんだ！！」",
-  "en": ""
+  "en": "\"I-I fought too.\n A-and we won!!\""
  },
  {
   "id": 6,
   "ja": "「おつかれさまです委員長」",
-  "en": ""
+  "en": "\"Good work, Chairman\""
  },
  {
   "id": 7,
   "ja": "「ま、まぁ、力もある程度は必要だけどね。\n　でも、やっぱり、頭もきたえなきゃね」",
-  "en": ""
+  "en": "\"W-well, you need some strength, sure.\n But you gotta train your head too, after all\""
  },
  {
   "id": 8,
   "ja": "「走って、走って\n　誰にも負けない体力をつけてやるぞぉ」",
-  "en": ""
+  "en": "\"Running, running,\n I'll build stamina no one can beat\""
  },
  {
   "id": 9,
   "ja": "「学園長先生？\n　見てないよ」",
-  "en": ""
+  "en": "\"The Headmaster?\n Haven't seen him\""
  },
  {
   "id": 10,
   "ja": "「さっき、図書館に行った\n　お姉さんにお菓子もらっちゃった」",
-  "en": ""
+  "en": "\"The big sister who went to the library\n just now gave me some candy\""
  },
  {
   "id": 11,
   "ja": "「こ、こわかったよ～\n　で、でもＳｅｅＤは\n　これくらいじゃ泣かないの」",
-  "en": ""
+  "en": "\"I-it was scary~\n B-but SeeD don't cry\n over something like this\""
  },
  {
   "id": 12,
   "ja": "「ねぇ、もう恐いの終わり？\n　終わったんだよね？」",
-  "en": ""
+  "en": "\"Hey, is the scary stuff over now?\n It's over, right?\""
  },
  {
   "id": 13,
   "ja": "「私も、ＳｅｅＤになるの\n　がんばるの」",
-  "en": ""
+  "en": "\"I'm gonna try hard\n to become SeeD too\""
  },
  {
   "id": 14,
   "ja": "「訓練施設」",
-  "en": ""
+  "en": "\"Training Center\""
  },
  {
   "id": 15,
   "ja": "「図書館」",
-  "en": ""
+  "en": "\"Library\""
  },
  {
   "id": 16,
   "ja": "ゼル\n「よぉ、{03:30}\n　{0E:22}に戻るんだって？」{01}「へへっ、久しぶりって感じだよな\n　おふくろ、元気してっかなぁ」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30},\n we're going back to {0E:22}?\"{01}\"Heh, feels like it's been a while.\n Wonder how my ma's doing\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「そういやぁ\n　セルフィがいないって\n　アーヴァインが探してたぞ」{01}「ま、その内、ひょっこり\n　出てくるだろうけどな」",
-  "en": ""
+  "en": "Zell\n\"Oh yeah,\n Irvine was looking for Selphie,\n said she's gone missing\"{01}\"Well, she'll probably\n pop up sooner or later\""
  },
  {
   "id": 18,
   "ja": "ゼル\n「風神、雷神、サイファー\n　次あったら、敵同士になるわけか…」{01}「ま、俺がバシッと、ぶん殴って\n　目を覚まさせてやるぜ！」",
-  "en": ""
+  "en": "Zell\n\"Fujin, Raijin, Seifer...\n next time we meet, we're enemies, huh...\"{01}\"Well, I'll smack 'em one good\n and knock some sense into 'em!\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「ふぅ、{0E:22}の街が壊されなくて\n　よかったぜ、ホント」",
-  "en": ""
+  "en": "Zell\n\"Phew, glad the town of {0E:22}\n didn't get wrecked, seriously\""
  },
  {
   "id": 20,
   "ja": "ゼル\n「よ、よぉ、{03:30}\n　なんか、昔の事思い出したら…\n　こう、テレるな」",
-  "en": ""
+  "en": "Zell\n\"H-hey, {03:30}\n Remembering stuff from back then...\n it's kinda embarrassing\""
  },
  {
   "id": 21,
   "ja": "ゼル\n「よ、よぉ、あのよぉ\n　えっと、{03:34}の様子どうだ？」{01}「まだ、意識は戻らねぇのか？\n　気ぃ落とすなよな。\n　そのうち元気に、飛び起きるからよ」",
-  "en": ""
+  "en": "Zell\n\"H-hey, uh, listen,\n um, how's {03:34} doing?\"{01}\"She still hasn't come to?\n Don't lose heart.\n She'll jump right up good as new\""
  },
  {
   "id": 22,
   "ja": "ゼル\n「魔女イデア……\n　ママ先生……\n　と、とにかく話を聞きてぇな」",
-  "en": ""
+  "en": "Zell\n\"Witch Edea...\n Mama Teacher...\n A-anyway, I wanna hear her out\""
  },
  {
   "id": 23,
   "ja": "ゼル\n「よぉ、エルオーネっちゅうか\n　白ＳｅｅＤの船は、まだみつかんねぇのか？」",
-  "en": ""
+  "en": "Zell\n\"Hey, Ellone, or rather the White\n SeeD ship, still haven't found it?\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「{0E:21}って、どんなところなんだ？\n　オレ、よく知らねぇんだよな」",
-  "en": ""
+  "en": "Zell\n\"What's {0E:21} like?\n I don't really know much about it\""
  },
  {
   "id": 25,
   "ja": "ゼル\n「さぁ、行こうぜ、{03:30}！！」",
-  "en": ""
+  "en": "Zell\n\"Come on, let's go, {03:30}!!\""
  },
  {
   "id": 26,
   "ja": "ゼル\n「よぉ、{03:30}\n　モンスターエリアで\n　一汗流そうぜ」",
-  "en": ""
+  "en": "Zell\n\"Hey, {03:30},\n let's work up a sweat\n in the monster area\""
  },
  {
   "id": 27,
   "ja": "ゼル\n「おう、{03:30}、カードか？\n　へへっ、俺も１セットもらっちゃったぁ」",
-  "en": ""
+  "en": "Zell\n\"Oh, {03:30}, cards?\n Heh, I got me a set too\""
  },
  {
   "id": 28,
   "ja": "ゼル\n「ＣＣ団のナントカとか、いう奴が\n　Ｄ収容所で巻き上げたもの\n　らしいんだけどな」",
-  "en": ""
+  "en": "Zell\n\"Supposedly some CC Group whatsit\n swiped 'em in the D Detention\n Center, or so I hear\""
  },
  {
   "id": 29,
   "ja": "ゼル\n「へへっ、いっちょやるか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Zell\n\"Heh, wanna go a round?\"\nYes\nNo"
  },
  {
   "id": 30,
@@ -157,27 +157,27 @@
  {
   "id": 31,
   "ja": "シド学園長\n「{03:30}君！　ＳｅｅＤの{03:30}君！\n　すぐに学園長室まで来なさい」{01}「繰り返します。\n　{03:30}君、学園長室まで来てください！」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}! SeeD {03:30}!\n Come to the Headmaster's office at once\"{01}\"I repeat.\n {03:30}, please come to my office!\""
  },
  {
   "id": 32,
   "ja": "カドワキ先生\n「シド学園長、どこ行ったんだい？\n　あの人、働きすぎなんだよ」{01}「どこかで会ったらね\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Where'd Headmaster Cid run off to?\n That man works too hard\"{01}\"If you run into him,\n tell him to come to the infirmary\""
  },
  {
   "id": 33,
   "ja": "カドワキ先生\n「シド学園長に会ったらね\n　保健室に来るように言っとくれ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"If you run into Headmaster Cid,\n tell him to come to the infirmary\""
  },
  {
   "id": 34,
   "ja": "「シクシク……」",
-  "en": ""
+  "en": "\"Sob, sob...\""
  },
  {
   "id": 35,
   "ja": "「彼の代わりなの……」\nはい\nいいえ",
-  "en": ""
+  "en": "\"In his place...\"\nYes\nNo"
  },
  {
   "id": 36,
@@ -187,67 +187,67 @@
  {
   "id": 37,
   "ja": "「あの日から…\n　ここを元気に走ってた、あの男の子……\n　いなくなちゃったの……」{01}「カードだけが\n　訓練施設に落ちてて……」",
-  "en": ""
+  "en": "\"Since that day...\n that boy who ran around here so lively...\n he's gone...\"{01}\"Only his cards were\n left in the Training Center...\""
  },
  {
   "id": 38,
   "ja": "「おい！」",
-  "en": ""
+  "en": "\"Hey!\""
  },
  {
   "id": 39,
   "ja": "「なに、勝手に殺してるんだよ\n　オイラのカード持ってっちゃってるし」",
-  "en": ""
+  "en": "\"Who said you could kill me off?\n And you went and took my cards\""
  },
  {
   "id": 40,
   "ja": "「えっ！？\n　生きて……」",
-  "en": ""
+  "en": "\"Huh!?\n You're alive...\""
  },
  {
   "id": 41,
   "ja": "「へへっ！\n　あれくらいで死んでたまるかっての」{01}「でも、ちょっぴり怪我しちゃったんで\n　部屋でずっ～～と寝てたのさ」",
-  "en": ""
+  "en": "\"Heh!\n Like I'd die from something like that\"{01}\"But I got a little hurt,\n so I was in bed in my room the whooole time\""
  },
  {
   "id": 42,
   "ja": "「やっと、動けるようになって\n　落としたカードを拾いに行ったら\n　根こそぎなくなってるし」",
-  "en": ""
+  "en": "\"When I could finally move and went\n to get the cards I dropped,\n every last one was gone\""
  },
  {
   "id": 43,
   "ja": "「あっ\n　オイラのカード減ってる！？」",
-  "en": ""
+  "en": "\"Ah,\n I've got fewer cards!?\""
  },
  {
   "id": 44,
   "ja": "「ご、ごめんなさい！」",
-  "en": ""
+  "en": "\"I-I'm sorry!\""
  },
  {
   "id": 45,
   "ja": "「ま、いいさ\n　カードなんて、すぐ集まるさ」",
-  "en": ""
+  "en": "\"Eh, it's fine.\n Cards, I'll collect 'em again in no time\""
  },
  {
   "id": 46,
   "ja": "「よし、さっそく\n　休んでたぶん取り戻すぞ！」",
-  "en": ""
+  "en": "\"All right, time to make up\n for all that time in bed!\""
  },
  {
   "id": 47,
   "ja": "「よかった……\n　早とちりだったみたい」",
-  "en": ""
+  "en": "\"Thank goodness...\n Looks like I jumped to conclusions\""
  },
  {
   "id": 48,
   "ja": "「年少クラスの子もへっちゃった……\n　でも、私はまだＳｅｅＤを目指すの！」",
-  "en": ""
+  "en": "\"There are fewer junior class kids now...\n But I'm still aiming for SeeD!\""
  },
  {
   "id": 49,
   "ja": "「ふっ、僕と勝負するつもりかい？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Heh, you mean to challenge me?\"\nYes\nNo"
  },
  {
   "id": 50,
@@ -257,122 +257,122 @@
  {
   "id": 51,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:22}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:22} rules\n mixed in.\""
  },
  {
   "id": 52,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:20}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:20} rules\n mixed in.\""
  },
  {
   "id": 53,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:25}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:25} rules\n mixed in.\""
  },
  {
   "id": 54,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:26}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:26} rules\n mixed in.\""
  },
  {
   "id": 55,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、{0E:23}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the {0E:23} rules\n mixed in.\""
  },
  {
   "id": 56,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、Ｆ．Ｈ．のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the F.H. rules\n mixed in.\""
  },
  {
   "id": 57,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？」{01}「では、宇宙のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\"{01}\"Then, a match with the Space rules\n mixed in.\""
  },
  {
   "id": 58,
   "ja": "「ほう、ここにはないルールを\n　知っているようだね？\n」{01}「では、{0E:21}のルールと\n　まぜて勝負です」",
-  "en": ""
+  "en": "\"Oho, it seems you know\n rules we don't have here?\n\"{01}\"Then, a match with the {0E:21} rules\n mixed in.\""
  },
  {
   "id": 59,
   "ja": "「ここにはないルール……\n　{0E:22}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:22} rules...?\""
  },
  {
   "id": 60,
   "ja": "「ここにはないルール……\n　{0E:20}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:20} rules...?\""
  },
  {
   "id": 61,
   "ja": "「ここにはないルール……\n　{0E:25}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:25} rules...?\""
  },
  {
   "id": 62,
   "ja": "「ここにはないルール……\n　{0E:26}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:26} rules...?\""
  },
  {
   "id": 63,
   "ja": "「ここにはないルール……\n　{0E:23}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:23} rules...?\""
  },
  {
   "id": 64,
   "ja": "「ここにはないルール……\n　Ｆ．Ｈ．のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the F.H. rules...?\""
  },
  {
   "id": 65,
   "ja": "「ここにはないルール……\n　宇宙のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the Space rules...?\""
  },
  {
   "id": 66,
   "ja": "「ここにはないルール……\n　{0E:21}のルールとまぜて……？」",
-  "en": ""
+  "en": "\"Rules we don't have here...\n mixed with the {0E:21} rules...?\""
  },
  {
   "id": 67,
   "ja": "ゼル\n「なに？　{0E:22}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:22} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 68,
   "ja": "ゼル\n「なに？　{0E:20}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:20} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 69,
   "ja": "ゼル\n「なに？　{0E:25}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:25} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 70,
   "ja": "ゼル\n「なに？　{0E:26}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:26} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 71,
   "ja": "ゼル\n「なに？　{0E:23}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:23} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 72,
   "ja": "ゼル\n「なに？　Ｆ．Ｈ．ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? F.H. rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 73,
   "ja": "ゼル\n「なに？　宇宙ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? Space rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 74,
   "ja": "ゼル\n「なに？　{0E:21}ルール？\n　まぁ、なんでもいいや\n　その、なんとかのルールとまぜてやろうぜ」",
-  "en": ""
+  "en": "Zell\n\"What? {0E:21} rules?\n Well, whatever.\n Let's mix in those whatsit rules and play\""
  },
  {
   "id": 75,
