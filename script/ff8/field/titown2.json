@@ -2,62 +2,62 @@
  {
   "id": 0,
   "ja": "{0E:20}兵\n「新入りを装って……\n　情報収集していた奴がいたと？」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Someone posing as a new recruit...\n was gathering intel, you say?\""
  },
  {
   "id": 1,
   "ja": "{0E:20}兵\n「大統領の訪問について\n　いろいろ聞いていたであります！」{01}「『～ッス』といいながら\n　連絡事項を何度も確認するので\n　新入りにしては変だと思ったであります」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"He asked all sorts about the\n President's visit, I report!\"{01}\"He kept saying '..., sir' and\n double-checking orders over and over,\n which I deemed odd for a recruit, I report!\""
  },
  {
   "id": 2,
   "ja": "{0E:20}兵\n「事件前後に、そのような口調の男を見たであります！」{01}「バラムから来たあやしい３人組を\n　先導していたであります！」{01}「とりあえず、あやしい若者を\n　チェックするであります！！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"I saw a man talk like that near the incident!\"{01}\"He was leading a suspicious trio\n from Balamb, I report!\"{01}\"For now, I shall check\n all suspicious youths, I report!!\""
  },
  {
   "id": 3,
   "ja": "{0E:20}兵\n「だめだ！\n　手当たり次第にチェックするのはやめ……」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"No!\n Stop checking people at random...\""
  },
  {
   "id": 4,
   "ja": "{0E:20}兵\n「コホン。\n　一般市民には危害を……」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Ahem.\n No harm is to come to civilians...\""
  },
  {
   "id": 5,
   "ja": "{0E:20}兵\n「大統領を拉致しようとするなど……」{01}「大統領だけではなく、我々{0E:20}兵に対する\n　挑戦だと受け取ったであります！」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"Trying to kidnap the President...\"{01}\"I take it as a challenge not only to the\n President, but to us {0E:20} soldiers, I report!\""
  },
  {
   "id": 6,
   "ja": "{0E:20}兵\n「……{09:60}頼むから……{09:60}\n　人の話は……{09:50}最後まで聞け……」",
-  "en": ""
+  "en": "{0E:20} Soldier\n\"...{09:60}Please...{09:60}\n hear people out...{09:50} to the end...\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「やっぱり、今は列車\n　止められてるみたいだね……」{01}「いつもはローカル線が走ってて……\n　ここからの眺めは\n　けっこう好きなんだけどな……」",
-  "en": ""
+  "en": "{03:34}\n\"Looks like the trains really\n are stopped right now...\"{01}\"Usually the local line runs...\n and I kinda like\n the view from here...\""
  },
  {
   "id": 8,
   "ja": "「あの……その……{03:34}……ちゃん？\n　き、き……今日も……{09:50}\n　……いい……天気だね……」",
-  "en": ""
+  "en": "\"Um... uh... {03:34}... dear?\n N-n-nice... weather...{09:50}\n ...today... too...\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「うん。\n　いいお天気だね」",
-  "en": ""
+  "en": "{03:34}\n\"Yeah.\n It's nice weather\""
  },
  {
   "id": 10,
   "ja": "（何でもっと……気のきいたことが\n　言えないんだぁぁ……オレってばダメダメ野郎～）",
-  "en": ""
+  "en": "(Why can't I... say something smarter...\n I'm such a hopeless loser~)"
  },
  {
   "id": 11,
   "ja": "「あっ……{03:34}……ちゃん？\n　えっと……その……こ……ここ」{01}「これ……ど、どうぞ！\n　……そ、それじゃ……」",
-  "en": ""
+  "en": "\"Ah... {03:34}... dear?\n Um... uh... h-h-here\"{01}\"Th-this... p-please take it!\n ...W-well then...\""
  },
  {
   "id": 12,
@@ -67,57 +67,57 @@
  {
   "id": 13,
   "ja": "「あっ……キスティス……さん？\n　えっと……その……スタジオで……見て……」{01}「これ……ど、どうぞ！\n　……そ、それじゃ……」",
-  "en": ""
+  "en": "\"Ah... Miss... Quistis?\n Um... uh... I saw you... at the studio...\"{01}\"Th-this... p-please take it!\n ...W-well then...\""
  },
  {
   "id": 14,
   "ja": "「あれ……？\n　{03:34}……ちゃんは……？」{01}「いないの……か……\n　そっか……」",
-  "en": ""
+  "en": "\"Huh...?\n Where's... {03:34}... dear...?\"{01}\"She's not... here...\n I see...\""
  },
  {
   "id": 15,
   "ja": "「え……っと……その……カード勝負ですか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Um... uh... a card match?\"\nYes\nNo"
  },
  {
   "id": 16,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことバラムの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Balamb's...\n and play... a game...\""
  },
  {
   "id": 17,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことガルバディアの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Galbadia's...\n and play... a game...\""
  },
  {
   "id": 18,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことトラビアの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Trabia's...\n and play... a game...\""
  },
  {
   "id": 19,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことセントラの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Centra's...\n and play... a game...\""
  },
  {
   "id": 20,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことドールの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Dollet's...\n and play... a game...\""
  },
  {
   "id": 21,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことＦ．Ｈ．の……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and F.H.'s...\n and play... a game...\""
  },
  {
   "id": 22,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　ここと宇宙の……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Space's...\n and play... a game...\""
  },
  {
   "id": 23,
   "ja": "「このエリアにはない……ルールを\n　知っている……みたいだ……よね……\n　こことエスタの……ルールをまぜて\n　ゲーム……やりましょう……」",
-  "en": ""
+  "en": "\"Looks like... you know rules...\n not from... this area... huh...\n Let's mix... the rules here and Esta's...\n and play... a game...\""
  },
  {
   "id": 24,

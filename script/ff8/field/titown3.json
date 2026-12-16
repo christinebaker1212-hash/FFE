@@ -2,17 +2,17 @@
  {
   "id": 0,
   "ja": "「オーライ、オーライ」",
-  "en": ""
+  "en": "\"Come on back, come on back\""
  },
  {
   "id": 1,
   "ja": "「あわわわ～～！\n　あぶないッス～～～～！！」",
-  "en": ""
+  "en": "\"Whoa whoa whoa~~!\n Look out, sir~~~~!!\""
  },
  {
   "id": 2,
   "ja": "「なにしてんだよぉ！\n　あれほど、列車の前に出るなって……\n　いっつも、いっつも、何回いえば……」",
-  "en": ""
+  "en": "\"What're you doin'!\n How many times do I gotta tell you\n not to get in front of the train...\""
  },
  {
   "id": 3,
@@ -22,17 +22,17 @@
  {
   "id": 4,
   "ja": "（あいつらが、例の奴らか？）",
-  "en": ""
+  "en": "(Are those the guys?)"
  },
  {
   "id": 5,
   "ja": "（ん～～～……あいつら……\n　合いこと……ば……\n　間違え……てた……ッス）",
-  "en": ""
+  "en": "(Hmm~~~... those guys...\n got the... pass... word...\n wrong... sir)"
  },
  {
   "id": 6,
   "ja": "（だぁぁ～～！\n　ぐだぐだ言ってねぇで呼べよ！）{01}（高い金出してんのに\n　帰られたらどうすんだよ！）",
-  "en": ""
+  "en": "(Daaah~~!\n Quit mumblin' and call 'em!){01}(We're payin' big money,\n what if they go home!)"
  },
  {
   "id": 7,
@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「ようこそ、{0E:24}へ……ッス\n　ついてきて来てくださいッス」",
-  "en": ""
+  "en": "\"Welcome to {0E:24}... sir\n Please follow me follow, sir\""
  },
  {
   "id": 9,
@@ -57,142 +57,142 @@
  {
   "id": 11,
   "ja": "セルフィ\n「……」",
-  "en": ""
+  "en": "Selphie\n\"...\""
  },
  {
   "id": 12,
   "ja": "「ようこそ……っておまえ\n　寝たまま言うなよ！」",
-  "en": ""
+  "en": "\"'Welcome'... don't say it\n while you're lyin' down!\""
  },
  {
   "id": 13,
   "ja": "「いや、いや、すみませんね。\n　さ、どうぞこちらへ」",
-  "en": ""
+  "en": "\"No, no, sorry about that.\n Now, this way please\""
  },
  {
   "id": 14,
   "ja": "「やってらんねぇッスよ\n　まったく……」",
-  "en": ""
+  "en": "\"This is ridiculous, sir,\n honestly...\""
  },
  {
   "id": 15,
   "ja": "「あぁ……！！」",
-  "en": ""
+  "en": "\"Ah...!!\""
  },
  {
   "id": 16,
   "ja": "「置いてっちゃいやッス～～～～！」",
-  "en": ""
+  "en": "\"Don't leave me behind, sir~~~~!\""
  },
  {
   "id": 17,
   "ja": "「どうぞ、どうぞ\n　こちらへッス！」",
-  "en": ""
+  "en": "\"This way, this way,\n please, sir!\""
  },
  {
   "id": 18,
   "ja": "ワッツ\n「……{09:60}あっ！　思い出したッス！」",
-  "en": ""
+  "en": "Watts\n\"...{09:60}Oh!  I remember, sir!\""
  },
  {
   "id": 19,
   "ja": "ワッツ\n「{06:25}【{0E:24}・マニアックス】{06:27}ってビルの向こうに\n　{06:25}【放送局】{06:27}が見えた記憶があるッス！」",
-  "en": ""
+  "en": "Watts\n\"I remember seein' the {06:25}[TV Station]{06:27} past\n the {06:25}[{0E:24} Maniacs]{06:27} building, sir!\""
  },
  {
   "id": 20,
   "ja": "「そっち向かってみてほしいッス！{09:60}\n　……だからってビルに向かってずっと進んだら\n　壁に当たったとかいう……いいがかりは無しッスよ！」",
-  "en": ""
+  "en": "\"Please try headin' that way, sir!{09:60}\n ...But no blamin' me if you walk straight\n at the building and hit a wall, sir!\""
  },
  {
   "id": 21,
   "ja": "ゾーン\n「ワ～～～～～{09:50}ッツ！！！\n　何してんだ、早く戻れ！\n　{0E:20}兵が来るぞ！！」",
-  "en": ""
+  "en": "Zone\n\"Wa~~~~~{09:50}tts!!!\n What're you doin', get back here!\n {0E:20} soldiers are comin'!!\""
  },
  {
   "id": 22,
   "ja": "ワッツ\n「街には警備の兵士がいっぱいッス！\n　気を付けてくださいッス！」{01}「ホテルも今は泊めてもらえないらしいッスよ。\n　調子悪くなったら『フクロウの涙』ッスよ！\n　むちゃむちゃ効くッス！」{01}「確か、街のはずれに住んでる爺さんの家に……{09:60}\n　……まぁいいッスよね、ＳｅｅＤさんたち\n　強いッスから、大丈夫ッスよね」",
-  "en": ""
+  "en": "Watts\n\"Town's full of guard soldiers, sir!\n Please be careful, sir!\"{01}\"Hotel won't take anyone now either, sir.\n If you feel bad, it's 'Owl's Tears', sir!\n Works like crazy, sir!\"{01}\"I think at the old man's place at town's edge...{09:60}\n ...well, never mind, sir, you SeeDs\n are strong, so you'll be fine, sir\""
  },
  {
   "id": 23,
   "ja": "「……ん？\n　オイラはゾーンじゃないべさ」{01}「でも……{09:30}\n　そう見えたんなら……{09:30}\n　たいそう嬉しいべさ」",
-  "en": ""
+  "en": "\"...Huh?\n I ain't Zone, no sirree\"{01}\"But...{09:30}\n if that's how I looked...{09:30}\n that makes me mighty happy, it does\""
  },
  {
   "id": 24,
   "ja": "ゾーンのそっくりさん\n「オイラ、まんずはゾーン兄貴の\n　格好だけでも真似すれば」{01}「ちったぁ\n　兄貴に近づけるかなぁと\n　思ったけんども」{01}「田舎さ出てきたかいが\n　あったべさ……\n　よがっだ、よがっだ」",
-  "en": ""
+  "en": "Zone Look-alike\n\"I figured if I jus' copied\n Big Bro Zone's getup first\"{01}\"I'd get a mite\n closer to Big Bro,\n I reckoned\"{01}\"Comin' out from the sticks\n was worth it, it was...\n Good thing, good thing\""
  },
  {
   "id": 25,
   "ja": "ゾーンのそっくりさん\n「最初この街さ来た時は\n　えれぇ迷ったんだけんども……」{01}「おみやげ屋さんの『列車ガイド』\n　見せてもらって、だいぶん\n　迷わんようになったべさ」",
-  "en": ""
+  "en": "Zone Look-alike\n\"When I first came to this town,\n I got mighty lost, but...\"{01}\"The souvenir shop showed me\n their 'Train Guide', an' now\n I don't get lost near as much\""
  },
  {
   "id": 26,
   "ja": "このホームには{06:25}【{0E:2D}】{06:27}行き列車がまいります。{01}お乗りの方は列車到着時までその場でお待ち下さい。",
-  "en": ""
+  "en": "The train for {06:25}[{0E:2D}]{06:27} arrives at this platform.{01}Passengers, please wait here until it arrives."
  },
  {
   "id": 27,
   "ja": "「{06:25}【{0E:2D}】{06:27}行きの列車に……」\n３０００ギルで乗る\n乗らない",
-  "en": ""
+  "en": "\"Train bound for {06:25}[{0E:2D}]{06:27}...\"\nRide for 3000 Gil\nDon't ride"
  },
  {
   "id": 28,
   "ja": "「お金の足りない方は、ご乗車できません」",
-  "en": ""
+  "en": "\"Passengers short on money can't board\""
  },
  {
   "id": 29,
   "ja": "只今{06:25}【{0E:2D}】{06:27}行きの列車は運休中です。",
-  "en": ""
+  "en": "The train for {06:25}[{0E:2D}]{06:27} is not running now."
  },
  {
   "id": 30,
   "ja": "「カードで勝負さ、したいんだべか？」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Ya wanna have yerself a card match?\"\nYes\nNo"
  },
  {
   "id": 31,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことバラムのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Balamb's\n an' play us a game?\""
  },
  {
   "id": 32,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことガルバディアのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Galbadia's\n an' play us a game?\""
  },
  {
   "id": 33,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことトラビアのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Trabia's\n an' play us a game?\""
  },
  {
   "id": 34,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことセントラのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Centra's\n an' play us a game?\""
  },
  {
   "id": 35,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことドールのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Dollet's\n an' play us a game?\""
  },
  {
   "id": 36,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことＦ．Ｈ．のルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' F.H.'s\n an' play us a game?\""
  },
  {
   "id": 37,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　ここと宇宙のルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Space's\n an' play us a game?\""
  },
  {
   "id": 38,
   "ja": "「こんのエリアにねぇルールを\n　知っとるようじゃけんども……\n　こことエスタのルールさまぜて\n　ゲームやったらえぇんじゃねぇべか」",
-  "en": ""
+  "en": "\"Looks like ya know rules\n that ain't from these parts...\n Reckon we mix the rules here an' Esta's\n an' play us a game?\""
  },
  {
   "id": 39,
