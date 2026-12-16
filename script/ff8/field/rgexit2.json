@@ -7,202 +7,202 @@
  {
   "id": 1,
   "ja": "シュウ\n「{03:30}！」",
-  "en": ""
+  "en": "Xu\n\"{03:30}!\""
  },
  {
   "id": 2,
   "ja": "シュウ\n「{03:30}！　キスティス！」",
-  "en": ""
+  "en": "Xu\n\"{03:30}!  Quistis!\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「シュウ！」",
-  "en": ""
+  "en": "Quistis\n\"Xu!\""
  },
  {
   "id": 4,
   "ja": "シュウ\n「よ、よかったぁ～\n　私たち、ＣＣ団のメンツで\n　{03:30}に挑戦しようとして」{01}「ここに、来たんだけど\n　誰もいないなぁ～\n　なんて、思ってた矢先に\n　外は凄いことになって……」{01}「もう、わけわかんないわ。\n　これも、あのアルティミシアという\n　魔女の仕業なの？」",
-  "en": ""
+  "en": "Xu\n\"Th-thank goodness~\n We got the CC Group together\n to challenge {03:30},\"{01}\"and came here, but\n no one was around~\n and right as I was thinking that,\n things got crazy outside...\"{01}\"I just don't get it anymore.\n Is this the work of that Witch\n called Ultimecia, too?\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「そうよ。　時間圧縮が始まったの」{01}「早く、アルティミシアを倒さないと\n　この世界の時間が圧縮されてしまうわ」",
-  "en": ""
+  "en": "Quistis\n\"Yes.  Time Compression has begun\"{01}\"If we don't defeat Ultimecia soon,\n this world's time will be compressed\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「ああ、時間圧縮が始まっている」{01}「早く、アルティミシアを倒さないと\n　この世界の時間が圧縮されてしまう」",
-  "en": ""
+  "en": "{03:30}\n\"Yeah, Time Compression has begun\"{01}\"If we don't defeat Ultimecia soon,\n this world's time will be compressed\""
  },
  {
   "id": 7,
   "ja": "シュウ\n「うぅ～～～。\n　よく分からないけど\n　スゴイことになってるのはわかるわ」{01}「世界の命運が\n　あなた達にかかってるってこともね」{01}「超がんばるのよ！！」",
-  "en": ""
+  "en": "Xu\n\"Ugh~~~.\n I don't really get it, but\n I can tell things are crazy\"{01}\"And that the fate of the world\n is riding on you guys\"{01}\"Give it your super best!!\""
  },
  {
   "id": 8,
   "ja": "シュウ\n「あぁっと、それと{03:30}。\n　せっかくＣＣ団がそろってるんだから」{01}「こんな時だけど、気が向いたら\n　カード勝負してよね。\n　みんなで、世界中のルールも\n　覚えてきたんだから」{01}「あと、キスティスじゃなかった……\n　カードマスター『キング』の\n　担当はエアロックね」",
-  "en": ""
+  "en": "Xu\n\"Oh, and also, {03:30}.\n Since the CC Group's all here,\"{01}\"I know it's a time like this, but\n play cards if you feel like it.\n We all learned the rules\n from around the world too\"{01}\"Also, Quistis-- I mean...\n Card Master 'King'\n is posted at the airlock\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「はい、はい。\n　わかりました」",
-  "en": ""
+  "en": "Quistis\n\"Yes, yes.\n Understood\""
  },
  {
   "id": 10,
   "ja": "シュウ\n「ガーデンのみんな\n　大丈夫かしら？」",
-  "en": ""
+  "en": "Xu\n\"I wonder if everyone\n at Garden is okay?\""
  },
  {
   "id": 11,
   "ja": "シュウ\n「早く、アルティミシアを\n　倒すように、超がんばってね」",
-  "en": ""
+  "en": "Xu\n\"Give it your super best\n and beat Ultimecia fast\""
  },
  {
   "id": 12,
   "ja": "シュウ\n「おかえり～。\n　って、そんなノンキな状況じゃないか」",
-  "en": ""
+  "en": "Xu\n\"Welcome back~.\n Wait, guess this isn't the time to relax\""
  },
  {
   "id": 13,
   "ja": "シュウ\n「こんな時でもカード……\n　その心意気よ！」\nはい\nいいえ",
-  "en": ""
+  "en": "Xu\n\"Cards even at a time like this...\n That's the spirit!\"\nYes\nNo"
  },
  {
   "id": 14,
   "ja": "シュウ\n「ちょっと、待って\n　カードを選ぶから」",
-  "en": ""
+  "en": "Xu\n\"Hang on,\n let me pick my cards\""
  },
  {
   "id": 15,
   "ja": "シュウ\n「はい、ＯＫよ」",
-  "en": ""
+  "en": "Xu\n\"There, all set\""
  },
  {
   "id": 16,
   "ja": "シュウ\n「{03:30}……\n　カードは５枚以上ないと\n　遊べないのよ」",
-  "en": ""
+  "en": "Xu\n\"{03:30}...\n You can't play unless\n you have at least 5 cards\""
  },
  {
   "id": 17,
   "ja": "シュウ\n「あっ、{0E:22}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:22} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 18,
   "ja": "シュウ\n「あっ、{0E:20}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:20} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 19,
   "ja": "シュウ\n「あっ、{0E:25}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:25} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 20,
   "ja": "シュウ\n「あっ、{0E:26}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:26} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 21,
   "ja": "シュウ\n「あっ、{0E:23}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:23} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 22,
   "ja": "シュウ\n「あっ、Ｆ．Ｈ．ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, F.H. rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 23,
   "ja": "シュウ\n「あっ、宇宙ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, Space rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 24,
   "ja": "シュウ\n「あっ、{0E:21}ルールね？\n　よし、まぜて勝負！」",
-  "en": ""
+  "en": "Xu\n\"Oh, {0E:21} rules, huh?\n Okay, mix 'em in and let's play!\""
  },
  {
   "id": 25,
   "ja": "シュウ\n「次から{06:25}『オープン』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Open'{06:27} rule\""
  },
  {
   "id": 26,
   "ja": "シュウ\n「次から{06:25}『セイム』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Same'{06:27} rule\""
  },
  {
   "id": 27,
   "ja": "シュウ\n「次から{06:25}『プラス』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Plus'{06:27} rule\""
  },
  {
   "id": 28,
   "ja": "シュウ\n「次から{06:25}『ランダムハンド』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Random Hand'{06:27} rule\""
  },
  {
   "id": 29,
   "ja": "シュウ\n「次から{06:25}『サドンデス』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Sudden Death'{06:27} rule\""
  },
  {
   "id": 30,
   "ja": "シュウ\n「次から{06:25}『リトライ』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Retry'{06:27} rule\""
  },
  {
   "id": 31,
   "ja": "シュウ\n「次から{06:25}『ウォールセイム』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Wall Same'{06:27} rule\""
  },
  {
   "id": 32,
   "ja": "シュウ\n「次から{06:25}『エレメンタル』{06:27}ルールを使うわよ」",
-  "en": ""
+  "en": "Xu\n\"From now on I'll use the {06:25}'Elemental'{06:27} rule\""
  },
  {
   "id": 33,
   "ja": "シュウ\n「もう{06:25}『オープン』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Open'{06:27} rule~\""
  },
  {
   "id": 34,
   "ja": "シュウ\n「もう{06:25}『セイム』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Same'{06:27} rule~\""
  },
  {
   "id": 35,
   "ja": "シュウ\n「もう{06:25}『プラス』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Plus'{06:27} rule~\""
  },
  {
   "id": 36,
   "ja": "シュウ\n「もう{06:25}『ランダムハンド』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Random Hand'{06:27} rule~\""
  },
  {
   "id": 37,
   "ja": "シュウ\n「もう{06:25}『サドンデス』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Sudden Death'{06:27} rule~\""
  },
  {
   "id": 38,
   "ja": "シュウ\n「もう{06:25}『リトライ』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Retry'{06:27} rule~\""
  },
  {
   "id": 39,
   "ja": "シュウ\n「もう{06:25}『ウォールセイム』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Wall Same'{06:27} rule~\""
  },
  {
   "id": 40,
   "ja": "シュウ\n「もう{06:25}『エレメンタル』{06:27}ルールはや～めた」",
-  "en": ""
+  "en": "Xu\n\"I'm done with the {06:25}'Elemental'{06:27} rule~\""
  },
  {
   "id": 41,
