@@ -7,17 +7,17 @@
  {
   "id": 1,
   "ja": "制服か…。\nやっぱりいいか\n着替えるか",
-  "en": ""
+  "en": "The uniform....\nNever mind\nChange"
  },
  {
   "id": 2,
   "ja": "ＳｅｅＤの正装か……。\nまだいいや\n着替えるか",
-  "en": ""
+  "en": "SeeD formal dress.......\nNot yet\nChange"
  },
  {
   "id": 3,
   "ja": "私服か…。\nいまのままでいるか\n着替えるか",
-  "en": ""
+  "en": "Civvies....\nStay as I am\nChange"
  },
  {
   "id": 4,
@@ -27,11 +27,11 @@
  {
   "id": 5,
   "ja": "{03:30}\n「着替えたらホールへ集合だったな…」",
-  "en": ""
+  "en": "{03:30}\n\"Once changed, we're to gather in the hall...\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「少し休むか…」\n休む\nやめる",
-  "en": ""
+  "en": "{03:30}\n\"Should I rest a bit...\"\nRest\nDon't"
  }
 ]

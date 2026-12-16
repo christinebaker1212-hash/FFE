@@ -17,257 +17,257 @@
  {
   "id": 3,
   "ja": "アーヴァイン\n「僕だって仲間だろ～？」",
-  "en": ""
+  "en": "Irvine\n\"I'm one of the team too, aren't I~?\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「ああ、悪かった」",
-  "en": ""
+  "en": "{03:30}\n\"Ah, my bad\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「たのむよ～、もう」",
-  "en": ""
+  "en": "Irvine\n\"Come onnn, jeez\""
  },
  {
   "id": 6,
   "ja": "セルフィ\n「ガーデン対魔女、最終決戦。\n　やるぞ～」",
-  "en": ""
+  "en": "Selphie\n\"Garden versus witch, the final showdown.\n Let's dooo it~\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「それで、私たちはどうすればいい？」",
-  "en": ""
+  "en": "Quistis\n\"So, what should we do?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「俺たちが手分けして\n　他の生徒の指揮を執るつもりだ。\n　ゼルが来たら分担を決める」",
-  "en": ""
+  "en": "{03:30}\n\"We'll split up and\n take command of the other students.\n Once Zell's here, we'll divide the roles\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「あ、ゼルねえ、きっと眠ってるんだよ」{01}「もう、ぜんぜん眠ってないって\n　言ってたもん」",
-  "en": ""
+  "en": "Selphie\n\"Oh, Zell, I bet he's sleeping\"{01}\"He said he hadn't\n slept at all\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「ああ、あれ？」",
-  "en": ""
+  "en": "Quistis\n\"Oh, that?\""
  },
  {
   "id": 11,
   "ja": "{03:30}\n「なんの話だ？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you talking about?\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「ひみつ」",
-  "en": ""
+  "en": "Quistis\n\"It's a secret\""
  },
  {
   "id": 13,
   "ja": "（……何やってんだよ。\n　待ってられないな）",
-  "en": ""
+  "en": "(...What's he doing.\n I can't wait around)"
  },
  {
   "id": 14,
   "ja": "{03:30}\n「俺は{06:25}【校庭】{06:27}の様子を見てくる。\n　いっしょに行くのは……」",
-  "en": ""
+  "en": "{03:30}\n\"I'm going to check the {06:25}[Schoolyard]{06:27}.\n Coming with me is...\""
  },
  {
   "id": 15,
   "ja": "{03:30}\n「キスティスはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Quistis, find Zell and join up.\n Take command of the front gate group\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「了解！」",
-  "en": ""
+  "en": "Quistis\n\"Roger!\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「セルフィはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie, find Zell and join up.\n Take command of the front gate group\""
  },
  {
   "id": 18,
   "ja": "セルフィ\n「りょうか～い！」",
-  "en": ""
+  "en": "Selphie\n\"Rogerrr!\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「アーヴァインはゼルを見つけて合流。\n　正門グループの指揮をとってくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Irvine, find Zell and join up.\n Take command of the front gate group\""
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「オッケ～！」",
-  "en": ""
+  "en": "Irvine\n\"Okaaay!\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「敵との接触までには時間がある。\n　まだ{06:22}【Ｇ．Ｆ．の装備はしなくていい！】{06:27}」",
-  "en": ""
+  "en": "{03:30}\n\"There's time before we meet the enemy.\n {06:22}[No need to equip G.F. yet!]{06:27}\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「さ、{06:25}【校庭】{06:27}まで行くぞ。\n　俺についてきてくれ！」",
-  "en": ""
+  "en": "{03:30}\n\"All right, on to the {06:25}[Schoolyard]{06:27}.\n Follow me!\""
  },
  {
   "id": 23,
   "ja": "カドワキ先生\n「どんな感じなの？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"How's it looking?\""
  },
  {
   "id": 24,
   "ja": "{03:30}\n「第１波、第２波は\n　なんとかくいとめたと思う」{01}「その代わり、生徒たちはボロボロだ。\n　もう１波きたらもう……」",
-  "en": ""
+  "en": "{03:30}\n\"I think we somehow held off\n the first and second waves\"{01}\"But the students are in tatters.\n If one more wave comes...\""
  },
  {
   "id": 25,
   "ja": "カドワキ先生\n「そっちは？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"And your side?\""
  },
  {
   "id": 26,
   "ja": "セルフィ\n「正門部隊も今はなんとか\n　くいとめているけど……」",
-  "en": ""
+  "en": "Selphie\n\"The front gate unit's somehow\n holding them off for now, but...\""
  },
  {
   "id": 27,
   "ja": "キスティス\n「正門部隊も今はなんとか\n　くいとめているけど……」",
-  "en": ""
+  "en": "Quistis\n\"The front gate unit's somehow\n holding them off for now, but...\""
  },
  {
   "id": 28,
   "ja": "アーヴァイン\n「正門部隊も今はなんとか\n　くいとめているけど……」",
-  "en": ""
+  "en": "Irvine\n\"The front gate unit's somehow\n holding them off for now, but...\""
  },
  {
   "id": 29,
   "ja": "カドワキ先生\n「もう、ここまでってことかい？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"So this is as far as we go?\""
  },
  {
   "id": 30,
   "ja": "キスティス\n「あっちのガーデンに乗ってるのは\n　ほとんどがプロの兵士みたいね」{01}「こっちは訓練中の生徒ばかり。\n　{03:30}の言うとおり\n　あと１回でも攻撃を受けたら……」",
-  "en": ""
+  "en": "Quistis\n\"Most of those aboard the other Garden\n seem to be professional soldiers\"{01}\"Over here it's all students in training.\n Like {03:30} said,\n if we take even one more attack...\""
  },
  {
   "id": 31,
   "ja": "（守備を固めた俺の作戦が\n　間違っていたのか……\n　最初から攻撃していれば……）",
-  "en": ""
+  "en": "(Was my strategy of\n fortifying our defense wrong...\n If we'd attacked from the start...)"
  },
  {
   "id": 32,
   "ja": "カドワキ先生\n「あっちにはサイファーがいるんだろ？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Seifer's over there, isn't he?\""
  },
  {
   "id": 33,
   "ja": "カドワキ先生\n「あんた、あの子から逃げるわけには\n　いかないんだろ？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"You can't run away\n from that boy, can you?\""
  },
  {
   "id": 34,
   "ja": "カドワキ先生\n「カッコつけるんなら\n　今しかないよ！」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"If you're gonna look cool,\n it's now or never!\""
  },
  {
   "id": 35,
   "ja": "カドワキ先生\n「ここまで来て何考えてるんだい？\n　逃げるんじゃないだろうね？」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"What are you thinking, after coming this far?\n You're not running away, are you?\""
  },
  {
   "id": 36,
   "ja": "（逃げたりなんかしない）",
-  "en": ""
+  "en": "(I'm not running away)"
  },
  {
   "id": 37,
   "ja": "{03:30}\n「そんなことはしない。\n　こっちから攻め込めばチャンスはある」{01}「問題は、どうやって\n　向こうのガーデンに乗り込むかだ」",
-  "en": ""
+  "en": "{03:30}\n\"I won't do that.\n If we go on the attack, we have a chance\"{01}\"The problem is how\n to get aboard their Garden\""
  },
  {
   "id": 38,
   "ja": "アーヴァイン\n「このガーデンをぶつけてみるか？\n　そうすれば乗り移れるだろ？」{01}「あっちのガーデンの操縦士がやってるんだ。\n　ニーダにできないわけないさ」",
-  "en": ""
+  "en": "Irvine\n\"Why not ram 'em with this Garden?\n Then we can jump over, right?\"{01}\"Their Garden's pilot is doing it.\n No way Nida can't\""
  },
  {
   "id": 39,
   "ja": "{03:30}\n「決まりだな」",
-  "en": ""
+  "en": "{03:30}\n\"That settles it\""
  },
  {
   "id": 40,
   "ja": "{03:30}\n「{03:34}は？」",
-  "en": ""
+  "en": "{03:30}\n\"Where's {03:34}?\""
  },
  {
   "id": 41,
   "ja": "ゼル\n「ダメだ、{03:30}。\n　校庭に行く道がないんだ」{01}「やつらがバリケードをはって\n　とおさないんだ」",
-  "en": ""
+  "en": "Zell\n\"No good, {03:30}.\n There's no way to the schoolyard\"{01}\"They've set up barricades\n and won't let anyone through\""
  },
  {
   "id": 42,
   "ja": "ゼル\n「屋根を伝って行くか\n　空でも飛ばない限り\n　{03:34}のところにいくのは無理だ」",
-  "en": ""
+  "en": "Zell\n\"Unless you go across the roofs\n or fly through the sky,\n there's no getting to {03:34}\""
  },
  {
   "id": 43,
   "ja": "（……{03:34}）",
-  "en": ""
+  "en": "(...{03:34})"
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「ちょっと待てよ。\n　あんた、今、あきらめたろ」",
-  "en": ""
+  "en": "Irvine\n\"Hold on.\n You just gave up, didn't you\""
  },
  {
   "id": 45,
   "ja": "アーヴァイン\n「頼みがある。\n　……あんた、{03:34}を助けろ」{01}「どうにもならないのかもしれない。\n　それでも、もう、どうしようもないって\n　思うまで努力してみてくれ」",
-  "en": ""
+  "en": "Irvine\n\"I've got a favor to ask.\n ...You, save {03:34}\"{01}\"Maybe nothing can be done.\n Even so, keep trying until you\n think there's really no other way\""
  },
  {
   "id": 46,
   "ja": "{03:30}\n「俺は攻撃部隊の……」",
-  "en": ""
+  "en": "{03:30}\n\"I'm in charge of the assault...\""
  },
  {
   "id": 47,
   "ja": "アーヴァイン\n「あんたの事情も気持ちも\n　どうでもいいんだ」{01}「ただ、{03:34}のために\n　そうしてやってくれ」",
-  "en": ""
+  "en": "Irvine\n\"I don't care about your situation\n or your feelings\"{01}\"Just do it\n for {03:34}'s sake\""
  },
  {
   "id": 48,
   "ja": "キスティス\n「私たち、{03:34}のこと好きなのよ」",
-  "en": ""
+  "en": "Quistis\n\"We like {03:34}, you know\""
  },
  {
   "id": 49,
   "ja": "セルフィ\n「もう、仲間なんだからね～」",
-  "en": ""
+  "en": "Selphie\n\"She's one of us now~\""
  },
  {
   "id": 50,
   "ja": "ゼル\n「{03:34}の喜ぶ顔、見たいぜ」{01}「それには、おまえじゃなくちゃ\n　ダメなんだ」",
-  "en": ""
+  "en": "Zell\n\"I wanna see {03:34}'s happy face\"{01}\"And for that, it's gotta\n be you\""
  },
  {
   "id": 51,
   "ja": "アーヴァイン\n「僕は{0E:20}ガーデンの中は\n　詳しいから、みんなを案内する」",
-  "en": ""
+  "en": "Irvine\n\"I know my way around inside\n {0E:20} Garden, so I'll guide everyone\""
  },
  {
   "id": 52,
   "ja": "キスティス\n「私たちで道を切り開いておく。\n　{03:30}が来たら、最後の攻撃よ」",
-  "en": ""
+  "en": "Quistis\n\"We'll clear a path ahead.\n When {03:30} arrives, it's the final attack\""
  },
  {
   "id": 53,
   "ja": "カドワキ先生\n「{03:30}、あんたここに\n　もう一仕事残ってるよ」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"{03:30}, you've still got\n one more job to do here\""
  },
  {
   "id": 54,
@@ -277,11 +277,11 @@
  {
   "id": 55,
   "ja": "カドワキ先生\n「生徒たちに勇気をあげなさい。\n　あんたはみんなの指揮官なんだからね」",
-  "en": ""
+  "en": "Dr. Kadowaki\n\"Give the students courage.\n You're everyone's commander, after all\""
  },
  {
   "id": 56,
   "ja": "ニーダ\n「あんた、結構みんなに\n　慕われてるんだぞ」",
-  "en": ""
+  "en": "Nida\n\"You know, everyone\n looks up to you quite a bit\""
  }
 ]

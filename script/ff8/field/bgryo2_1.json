@@ -22,202 +22,202 @@
  {
   "id": 4,
   "ja": "セルフィ\n「{03:30}、ＳｅｅＤ初仕事よ！」{01}「あたしたち、{06:25}【{0E:24}】{06:27}へ行くみたい。\n　私服で{06:25}【カードリーダー前】{06:27}に集合！」{01}「急げ～！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, it's our first SeeD job!\"{01}\"Looks like we're going to {06:25}[{0E:24}]{06:27}.\n Gather in civvies {06:25}[By the Card Reader]{06:27}!\"{01}\"Hurry~!\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「……、もう寝よう……」",
-  "en": ""
+  "en": "{03:30}\n\"..., I should just sleep...\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「ベットに向かって……\n　{05:25}で休む\n　{05:27}で着替えだったな」",
-  "en": ""
+  "en": "{03:30}\n\"Facing the bed...\n {05:25} to rest,\n {05:27} to change, right\""
  },
  {
   "id": 7,
   "ja": "{03:30}\n「少し休むか……」\n休む\nやめる",
-  "en": ""
+  "en": "{03:30}\n\"Should I rest a bit...\"\nRest\nDon't"
  },
  {
   "id": 8,
   "ja": "１人にしてくれ……\n少し休むか……\nやめよう",
-  "en": ""
+  "en": "Leave me alone...\nRest a bit...\nBetter not"
  },
  {
   "id": 9,
   "ja": "{03:30}\n「悪いな、１人にしてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Sorry, leave me alone\""
  },
  {
   "id": 10,
   "ja": "（少し休もう……）",
-  "en": ""
+  "en": "(I'll rest a bit...)"
  },
  {
   "id": 11,
   "ja": "（やめだ……）",
-  "en": ""
+  "en": "(Forget it...)"
  },
  {
   "id": 12,
   "ja": "{03:30}\n「たまには制服に着替えるか……」\n着替える\nやめる",
-  "en": ""
+  "en": "{03:30}\n\"Maybe I'll change into uniform for once...\"\nChange\nDon't"
  },
  {
   "id": 13,
   "ja": "（ガーデンが動きはじめてから何時間だ？）",
-  "en": ""
+  "en": "(How many hours since Garden began to move?)"
  },
  {
   "id": 14,
   "ja": "（マスター派が解き放った訓練用モンスターや\n　ＭＤ層にすみついていたモンスターを退治して……\n　あとはすることがない）",
-  "en": ""
+  "en": "(Took out the training monsters the Master's\n faction let loose, and the MD level dwellers...\n after that, nothing to do)"
  },
  {
   "id": 15,
   "ja": "（ああ、シド学園長に報告しなくちゃな……\n　いろいろ聞きたいこともあるんだよな……）",
-  "en": ""
+  "en": "(Ah, I have to report to Headmaster Cid...\n There's a lot I want to ask him, too...)"
  },
  {
   "id": 16,
   "ja": "（学園長、大変だろうな。\n　このガーデンのコントロールを\n　取り戻せるのか？）",
-  "en": ""
+  "en": "(The Headmaster must have it rough.\n Can he get back control\n of this Garden?)"
  },
  {
   "id": 17,
   "ja": "（……海、海、海）",
-  "en": ""
+  "en": "(...Sea, sea, sea)"
  },
  {
   "id": 18,
   "ja": "（退屈、ひま、てもちぶさた……）",
-  "en": ""
+  "en": "(Bored, idle, twiddling my thumbs...)"
  },
  {
   "id": 19,
   "ja": "（ありあまる時間……嫌いだ……\n　いろんな考えが頭の中に……）",
-  "en": ""
+  "en": "(Time to spare... I hate it...\n All kinds of thoughts in my head...)"
  },
  {
   "id": 20,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　{03:34}、ゼル……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   {03:34}, Zell... do you resent me?)"
  },
  {
   "id": 21,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　{03:34}、キスティス……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   {03:34}, Quistis... do you resent me?)"
  },
  {
   "id": 22,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　{03:34}、アーヴァイン……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   {03:34}, Irvine... do you resent me?)"
  },
  {
   "id": 23,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　キスティス、ゼル……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   Quistis, Zell... do you resent me?)"
  },
  {
   "id": 24,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　キスティス、アーヴァイン……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   Quistis, Irvine... do you resent me?)"
  },
  {
   "id": 25,
   "ja": "（セルフィ、生きてるか？\n　行かせて……良かったのか？\n　　ゼル、アーヴァイン……俺をうらんでるか？）",
-  "en": ""
+  "en": "(Selphie, are you alive?\n Was it... right to let you go?\n   Zell, Irvine... do you resent me?)"
  },
  {
   "id": 26,
   "ja": "（魔女……あれはなんだ？\n　　ガーデンにミサイル撃ち込むって、なんだよ。\n　　　　サイファー、もうもどらないのか？\n　　　　　こんど会ったら……仕返ししてやる……）",
-  "en": ""
+  "en": "(The witch... what was that?\n   Firing missiles at Garden, what the hell.\n       Seifer, you're not coming back?\n         Next time we meet... I'll pay you back...)"
  },
  {
   "id": 27,
   "ja": "（眠ってしまったのか……）",
-  "en": ""
+  "en": "(Did I fall asleep...)"
  },
  {
   "id": 28,
   "ja": "（そういえば……マスターってどんな人だよ。\n　俺は会ったことがない……\n　このままだと、またあの騒ぎが起きるのか？）",
-  "en": ""
+  "en": "(Come to think of it... what's the Master like?\n I've never met him...\n At this rate, will that uproar happen again?)"
  },
  {
   "id": 29,
   "ja": "（わからない……\n　取りあえず外の様子でも見てこようか……）",
-  "en": ""
+  "en": "(I don't know...\n For now, maybe I'll go see how it is outside...)"
  },
  {
   "id": 30,
   "ja": "{03:34}\n「おハロー」",
-  "en": ""
+  "en": "{03:34}\n\"Mornello\""
  },
  {
   "id": 31,
   "ja": "{03:34}\n「寝顔、かわいい」",
-  "en": ""
+  "en": "{03:34}\n\"Your sleeping face is cute\""
  },
  {
   "id": 32,
   "ja": "{03:34}\n「ね、行こう？」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, let's go?\""
  },
  {
   "id": 33,
   "ja": "{03:30}\n「行こう？」",
-  "en": ""
+  "en": "{03:30}\n\"Let's go?\""
  },
  {
   "id": 34,
   "ja": "{03:34}\n「いろいろ、案内して」",
-  "en": ""
+  "en": "{03:34}\n\"Show me around, all over\""
  },
  {
   "id": 35,
   "ja": "{03:30}\n「……命令、か？」",
-  "en": ""
+  "en": "{03:30}\n\"...An order, is it?\""
  },
  {
   "id": 36,
   "ja": "{03:34}\n「命令じゃないよ。\n　みんなが勉強したところ\n　見たいの」",
-  "en": ""
+  "en": "{03:34}\n\"It's not an order.\n I want to see the places\n where everyone studied\""
  },
  {
   "id": 37,
   "ja": "{03:30}\n「まあ、いいか……」",
-  "en": ""
+  "en": "{03:30}\n\"Well, fine...\""
  },
  {
   "id": 38,
   "ja": "（それは認めてもいい。\n　いろんな人がいたから、今の俺がいる）",
-  "en": ""
+  "en": "(I can admit that much.\n Because of all sorts of people, I'm who I am)"
  },
  {
   "id": 39,
   "ja": "（今は１人で大丈夫。\n　生きていく手段も身につけている。\n　もう子供じゃないから、なんでも知ってる……）",
-  "en": ""
+  "en": "(Now I'm fine on my own.\n I've learned the means to live.\n I'm not a kid anymore, I know everything...)"
  },
  {
   "id": 40,
   "ja": "（ウソだ。\n　俺はなにも知らなくて混乱してる）",
-  "en": ""
+  "en": "(That's a lie.\n I don't know anything, and I'm confused)"
  },
  {
   "id": 41,
   "ja": "（誰にも頼らず生きていきたい。\n　それにはどうしたらいいんだ？）",
-  "en": ""
+  "en": "(I want to live without relying on anyone.\n What do I have to do for that?)"
  },
  {
   "id": 42,
   "ja": "（教えてくれ……誰か教えてくれ）",
-  "en": ""
+  "en": "(Tell me... someone tell me)"
  },
  {
   "id": 43,
   "ja": "（誰か？\n　結局……俺も誰かに頼るのか？）",
-  "en": ""
+  "en": "(Someone?\n In the end... I rely on someone too?)"
  },
  {
   "id": 44,
@@ -227,352 +227,352 @@
  {
   "id": 45,
   "ja": "{03:34}\n「またまた、おハロー」",
-  "en": ""
+  "en": "{03:34}\n\"Once again, mornello\""
  },
  {
   "id": 46,
   "ja": "{03:30}\n「眠っていたわけじゃない」",
-  "en": ""
+  "en": "{03:30}\n\"I wasn't sleeping\""
  },
  {
   "id": 47,
   "ja": "{03:34}\n「そ～ですかねえ。\n　寝言、言ってたみたいだけど」",
-  "en": ""
+  "en": "{03:34}\n\"Is that sooo?\n Seemed like you were talking in your sleep\""
  },
  {
   "id": 48,
   "ja": "{03:34}\n「教えません」",
-  "en": ""
+  "en": "{03:34}\n\"Not telling\""
  },
  {
   "id": 49,
   "ja": "{03:34}\n「な、散歩しよっか」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, wanna take a walk?\""
  },
  {
   "id": 50,
   "ja": "{03:30}\n「またか？」",
-  "en": ""
+  "en": "{03:30}\n\"Again?\""
  },
  {
   "id": 51,
   "ja": "{03:34}\n「あれは、私がガーデンを案内してもらったの。\n　今度は、お散歩」",
-  "en": ""
+  "en": "{03:34}\n\"That was you showing me around Garden.\n This time, it's a stroll\""
  },
  {
   "id": 52,
   "ja": "{03:30}\n「１人で行けよ。\n　ここは安全だ」",
-  "en": ""
+  "en": "{03:30}\n\"Go by yourself.\n It's safe here\""
  },
  {
   "id": 53,
   "ja": "{03:34}\n「別に守ってほしいわけじゃないよ」",
-  "en": ""
+  "en": "{03:34}\n\"It's not like I want you to protect me\""
  },
  {
   "id": 54,
   "ja": "{03:34}\n「あのね」{01}「{03:30}、１人だと\n　いっつも眉間にシワよせてるよ」",
-  "en": ""
+  "en": "{03:34}\n\"You know what\"{01}\"{03:30}, when you're alone,\n you've always got your brow all furrowed\""
  },
  {
   "id": 55,
   "ja": "{03:34}\n「そんなんだから、そのキズ\n　治らないんだからね」{01}「せっかくカサブタになっても\n　すぐにぽろぽろ落ちちゃうでしょ？」",
-  "en": ""
+  "en": "{03:34}\n\"That's why that scar\n won't heal, y'know\"{01}\"Even when it finally scabs over,\n it flakes right off, doesn't it?\""
  },
  {
   "id": 56,
   "ja": "{03:34}\n「ええっと、ようするに」",
-  "en": ""
+  "en": "{03:34}\n\"Umm, in short\""
  },
  {
   "id": 57,
   "ja": "{03:34}\n「こんなわたしではございますが……」{01}「一緒にいれば、{03:30}様も\n　考え込まなくてすむかな、と\n　思ったわけでございます」",
-  "en": ""
+  "en": "{03:34}\n\"Humble though I may be...\"{01}\"I did think that, were I with you,\n perhaps Lord {03:30} would not\n need to brood so, you see\""
  },
  {
   "id": 58,
   "ja": "{03:34}\n「いかがでしょう、{03:30}様？」\n（調子、あわせてやるか）\n（ばかばかしい）",
-  "en": ""
+  "en": "{03:34}\n\"What say you, Lord {03:30}?\"\n(I'll play along)\n(How ridiculous)"
  },
  {
   "id": 59,
   "ja": "{03:30}\n「まあ、いいだろう」",
-  "en": ""
+  "en": "{03:30}\n\"Well, all right\""
  },
  {
   "id": 60,
   "ja": "{03:34}\n「はは～っ！\n　ありがたきしあわせ！」",
-  "en": ""
+  "en": "{03:34}\n\"Hahh~!\n Most gracious of you, my lord!\""
  },
  {
   "id": 61,
   "ja": "{03:34}\n「さ、いこいこ！」",
-  "en": ""
+  "en": "{03:34}\n\"C'mon, let's go, let's go!\""
  },
  {
   "id": 62,
   "ja": "{03:30}\n「ばかばかしい」",
-  "en": ""
+  "en": "{03:30}\n\"How ridiculous\""
  },
  {
   "id": 63,
   "ja": "{03:34}\n「これはこれは……{03:30}様は\n　ごきげんナナメでございますか」",
-  "en": ""
+  "en": "{03:34}\n\"Well, well... is Lord {03:30}\n in a foul mood, then?\""
  },
  {
   "id": 64,
   "ja": "{03:34}\n「じゃまして、ごめんな」",
-  "en": ""
+  "en": "{03:34}\n\"Sorry for buttin' in\""
  },
  {
   "id": 65,
   "ja": "{03:30}\n「なんだよ」",
-  "en": ""
+  "en": "{03:30}\n\"What is it\""
  },
  {
   "id": 66,
   "ja": "ゼル\n「いや、オレたち、チームなのに\n　最近話してねえだろ？」",
-  "en": ""
+  "en": "Zell\n\"Nah, we're a team and all,\n but we ain't talked lately, right?\""
  },
  {
   "id": 67,
   "ja": "ゼル\n「話すことなんてないって言うなよな」",
-  "en": ""
+  "en": "Zell\n\"Don't go sayin' there's nothin' to talk about\""
  },
  {
   "id": 68,
   "ja": "ゼル\n「ま、オレも別にねえんだけどよ\n　いや、ありすぎてわかんねえのか」",
-  "en": ""
+  "en": "Zell\n\"Well, I ain't really got anything either,\n nah, maybe there's too much, I dunno\""
  },
  {
   "id": 69,
   "ja": "ゼル\n「な、身体動かしに行かねえか？\n　訓練施設のモンスター相手にしてよ」\n（そんな気分じゃない）\n（それもいいかもな）",
-  "en": ""
+  "en": "Zell\n\"Hey, wanna go get movin'?\n Take on the Training Center monsters\"\n(Not in the mood)\n(That might be good)"
  },
  {
   "id": 70,
   "ja": "{03:30}\n「悪いな\n　そんな気分じゃないんだ」",
-  "en": ""
+  "en": "{03:30}\n\"Sorry,\n I'm not in the mood\""
  },
  {
   "id": 71,
   "ja": "ゼル\n「お、おう」",
-  "en": ""
+  "en": "Zell\n\"O-oh, OK\""
  },
  {
   "id": 72,
   "ja": "ゼル\n「なんかよ、身体動かせば\n　気分も晴れるかと思ってよ」",
-  "en": ""
+  "en": "Zell\n\"I just figured, y'know, movin' around\n might clear your head\""
  },
  {
   "id": 73,
   "ja": "ゼル\n「いつでもつきあうからな」",
-  "en": ""
+  "en": "Zell\n\"I'm up for it anytime\""
  },
  {
   "id": 74,
   "ja": "（俺、そんなに落ち込んでるように\n　見えるのか？）",
-  "en": ""
+  "en": "(Do I look\n that down?)"
  },
  {
   "id": 75,
   "ja": "{03:30}\n「それもいいかもな」",
-  "en": ""
+  "en": "{03:30}\n\"That might be good\""
  },
  {
   "id": 76,
   "ja": "ゼル\n「だろ？」",
-  "en": ""
+  "en": "Zell\n\"Right?\""
  },
  {
   "id": 77,
   "ja": "ゼル\n「やっぱよ、こんな生活じゃ\n　身体なまっちまうよな」{01}「いろいろ余計なこと\n　考えちまうしよ！」",
-  "en": ""
+  "en": "Zell\n\"Livin' like this, man,\n your body gets all rusty\"{01}\"And you start thinkin'\n about all kinda useless stuff!\""
  },
  {
   "id": 78,
   "ja": "（あいつ、俺を元気づけようと？）",
-  "en": ""
+  "en": "(Is he trying to cheer me up?)"
  },
  {
   "id": 79,
   "ja": "{03:30}\n「悪いな、ゼル」",
-  "en": ""
+  "en": "{03:30}\n\"Sorry, Zell\""
  },
  {
   "id": 80,
   "ja": "{03:30}\n「なんだ？」",
-  "en": ""
+  "en": "{03:30}\n\"What?\""
  },
  {
   "id": 81,
   "ja": "キスティス\n「悩んでるみたいだから」",
-  "en": ""
+  "en": "Quistis\n\"You look like something's troubling you\""
  },
  {
   "id": 82,
   "ja": "（……先生はお見通し、か？）",
-  "en": ""
+  "en": "(...The teacher sees right through me, huh?)"
  },
  {
   "id": 83,
   "ja": "キスティス\n「あ、ほっといてくれって顔をしたわね」\n（わかったら、ほっといてくれ）\n（そういうわけじゃない）",
-  "en": ""
+  "en": "Quistis\n\"Ah, that's your 'leave me alone' face\"\n(If you know, leave me alone)\n(It's not like that)"
  },
  {
   "id": 84,
   "ja": "{03:30}\n「わかったら、ほっといてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"If you know, leave me alone\""
  },
  {
   "id": 85,
   "ja": "キスティス\n「そうもいかないんだな～」",
-  "en": ""
+  "en": "Quistis\n\"Can't do that, I'm afraid~\""
  },
  {
   "id": 86,
   "ja": "{03:30}\n「そういうわけじゃない」",
-  "en": ""
+  "en": "{03:30}\n\"It's not like that\""
  },
  {
   "id": 87,
   "ja": "キスティス\n「それならＯＫだけど」",
-  "en": ""
+  "en": "Quistis\n\"Then that's OK\""
  },
  {
   "id": 88,
   "ja": "キスティス\n「ねえ、覚えてる？」{01}「あなたがＳｅｅＤになった夜に\n　２人で『秘密の場所』行ったこと」",
-  "en": ""
+  "en": "Quistis\n\"Hey, remember?\"{01}\"The night you became SeeD,\n the two of us went to the 'Secret Area'\""
  },
  {
   "id": 89,
   "ja": "キスティス\n「あの時、あなた冷たかった」",
-  "en": ""
+  "en": "Quistis\n\"You were cold to me that time\""
  },
  {
   "id": 90,
   "ja": "キスティス\n「でも、いまならわかるんじゃない？」{01}「誰かに話したい\n　話を聞いて欲しいって気持ち」",
-  "en": ""
+  "en": "Quistis\n\"But now you understand, don't you?\"{01}\"That feeling of wanting to talk to someone,\n of wanting someone to hear you out\""
  },
  {
   "id": 91,
   "ja": "（……わかるような気がする\n　でも……）",
-  "en": ""
+  "en": "(...I think I understand.\n But...)"
  },
  {
   "id": 92,
   "ja": "キスティス\n「私に話してみない？\n　少しは楽になるかもよ？」",
-  "en": ""
+  "en": "Quistis\n\"Why not try talking to me?\n You might feel a little better?\""
  },
  {
   "id": 93,
   "ja": "キスティス\n「それとも、壁に話す？」",
-  "en": ""
+  "en": "Quistis\n\"Or would you rather talk to the wall?\""
  },
  {
   "id": 94,
   "ja": "キスティス\n「どうする？」\n（話したいかもしれない）\n（１人がいい）",
-  "en": ""
+  "en": "Quistis\n\"What'll it be?\"\n(Maybe I want to talk)\n(I'd rather be alone)"
  },
  {
   "id": 95,
   "ja": "{03:30}\n「話し……たいかもしれない」",
-  "en": ""
+  "en": "{03:30}\n\"Maybe... I want to talk\""
  },
  {
   "id": 96,
   "ja": "キスティス\n「ＯＫ！　じゃ、行きましょう。\n　お茶でも飲みながらでいいわね」",
-  "en": ""
+  "en": "Quistis\n\"OK! Let's go, then.\n We can do it over some tea\""
  },
  {
   "id": 97,
   "ja": "{03:30}\n「ひとりにしといてくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Leave me alone\""
  },
  {
   "id": 98,
   "ja": "キスティス\n「はいはい\n　そう来ると思ったわ」",
-  "en": ""
+  "en": "Quistis\n\"Yes, yes,\n I figured you'd say that\""
  },
  {
   "id": 99,
   "ja": "{03:30}\n「……悪いな」",
-  "en": ""
+  "en": "{03:30}\n\"...Sorry\""
  },
  {
   "id": 100,
   "ja": "キスティス\n「いいのいいの\n　そのうちね」",
-  "en": ""
+  "en": "Quistis\n\"It's fine, it's fine.\n Some other time\""
  },
  {
   "id": 101,
   "ja": "（学園長の言う通りにするしかない。\n　ガーデンを指揮して……魔女を倒す）",
-  "en": ""
+  "en": "(All I can do is what the Headmaster says.\n Command Garden... and defeat the witch)"
  },
  {
   "id": 102,
   "ja": "（バトルはともかく\n　他人のめんどうを見るのがな……）",
-  "en": ""
+  "en": "(Battle's one thing,\n but looking after other people...)"
  },
  {
   "id": 103,
   "ja": "（さっさと魔女とのバトルに持ち込んで\n　終わらせるしかないよな）",
-  "en": ""
+  "en": "(I just have to bring it to a fight with the witch\n fast and finish it)"
  },
  {
   "id": 104,
   "ja": "（……！？　魔女ってシド学園長の奥さんだろ？\n　その人を倒せって命令なのか？）",
-  "en": ""
+  "en": "(...!? The witch is Headmaster Cid's wife, right?\n His order is to defeat her?)"
  },
  {
   "id": 105,
   "ja": "（……そんな命令出すのは\n　どんな気持ちなんだろう？）",
-  "en": ""
+  "en": "(...How does it feel\n to give an order like that?)"
  },
  {
   "id": 106,
   "ja": "（……いいかげん退屈だな）",
-  "en": ""
+  "en": "(...This is getting really boring)"
  },
  {
   "id": 107,
   "ja": "（みんな何してるんだ？）",
-  "en": ""
+  "en": "(What's everyone doing?)"
  },
  {
   "id": 108,
   "ja": "『{03:30}委員長、{03:30}委員長！\n　至急ブリッジまで来てください』",
-  "en": ""
+  "en": "\"Chairman {03:30}, Chairman {03:30}!\n Please come to the bridge at once\""
  },
  {
   "id": 109,
   "ja": "（……委員長？）",
-  "en": ""
+  "en": "(...Chairman?)"
  },
  {
   "id": 110,
   "ja": "（……終わったのか？）",
-  "en": ""
+  "en": "(...Did it end?)"
  },
  {
   "id": 111,
   "ja": "（……何が終わったんだ？）",
-  "en": ""
+  "en": "(...What ended?)"
  },
  {
   "id": 112,
   "ja": "（……終わったのは）",
-  "en": ""
+  "en": "(...What ended was)"
  },
  {
   "id": 113,
   "ja": "（……終わったのは{03:34}の）",
-  "en": ""
+  "en": "(...What ended was {03:34}'s)"
  },
  {
   "id": 114,
   "ja": "『月刊武器　４月号』を手にいれた！",
-  "en": ""
+  "en": "Received \"Weapons Monthly, April Issue\"!"
  },
  {
   "id": 115,

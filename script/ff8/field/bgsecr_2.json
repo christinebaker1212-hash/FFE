@@ -7,116 +7,116 @@
  {
   "id": 1,
   "ja": "キスティス\n「何時かな？」",
-  "en": ""
+  "en": "Quistis\n\"What time is it?\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「真夜中過ぎだ」",
-  "en": ""
+  "en": "{03:30}\n\"Past midnight\""
  },
  {
   "id": 3,
   "ja": "キスティス\n「あ～あ！」",
-  "en": ""
+  "en": "Quistis\n\"Aaah!\""
  },
  {
   "id": 4,
   "ja": "キスティス\n「私、キスティス・トゥリープは\n　ただ今をもって教官じゃなくなりました！」",
-  "en": ""
+  "en": "Quistis\n\"I, Quistis Trepe,\n as of this moment am no longer an instructor!\""
  },
  {
   "id": 5,
   "ja": "キスティス\n「これで、あなたと同じＳｅｅＤよ。\n　一緒に仕事することもあるかもね」",
-  "en": ""
+  "en": "Quistis\n\"Now I'm SeeD, same as you.\n Maybe we'll even work together\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「……そうか」",
-  "en": ""
+  "en": "{03:30}\n\"...I see\""
  },
  {
   "id": 7,
   "ja": "キスティス\n「それだけ？」",
-  "en": ""
+  "en": "Quistis\n\"That's it?\""
  },
  {
   "id": 8,
   "ja": "{03:30}\n「そう決まったんだろ？\n　だったら、従うしかない」",
-  "en": ""
+  "en": "{03:30}\n\"It's been decided, right?\n Then all you can do is obey\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「……私、教官失格なんだって。\n　指導力不足だって言われた」",
-  "en": ""
+  "en": "Quistis\n\"...They say I'm unfit to be an instructor.\n They told me I lack leadership\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「１５歳の時ＳｅｅＤになって\n　１７歳で教官の資格をとったの」{01}「それからまだ１年しか\n　たってないのに……」",
-  "en": ""
+  "en": "Quistis\n\"I became SeeD at 15,\n and got my instructor license at 17\"{01}\"And it's been only a year\n since then...\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「何が悪かったのかな……」",
-  "en": ""
+  "en": "Quistis\n\"What did I do wrong...\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「いろいろがんばってきたんだけどね」",
-  "en": ""
+  "en": "Quistis\n\"I worked hard at so many things, you know\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「ね、聞いてる？」",
-  "en": ""
+  "en": "Quistis\n\"Hey, are you listening?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「話は……まだ続くのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Is this... going to go on?\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「……？」",
-  "en": ""
+  "en": "Quistis\n\"...?\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「そういう話は嫌いなんだ」",
-  "en": ""
+  "en": "{03:30}\n\"I hate that kind of talk\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「他人の不満や不安……そんなこと\n　聞かされても俺には何も言えないだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"Other people's gripes and worries... if you\n tell me those, I can't say anything, right?\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「何か言ってもらおうなんて\n　思ってないわ」{01}「話を聞いてくれるだけで\n　いいのよ」",
-  "en": ""
+  "en": "Quistis\n\"I wasn't expecting you\n to say anything\"{01}\"Just listening to me\n is enough\""
  },
  {
   "id": 19,
   "ja": "{03:30}\n「だったら壁にでも話してろよ」",
-  "en": ""
+  "en": "{03:30}\n\"Then go talk to a wall\""
  },
  {
   "id": 20,
   "ja": "キスティス\n「あなたには、誰かに自分の気持ちを\n　聞いて欲しい時ってないの？」",
-  "en": ""
+  "en": "Quistis\n\"Aren't there ever times you want someone\n to hear how you feel?\""
  },
  {
   "id": 21,
   "ja": "{03:30}\n「自分のことは自分でどうにか\n　するしかないだろ？」",
-  "en": ""
+  "en": "{03:30}\n\"You have to deal with\n your own problems yourself, right?\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「俺は他人の荷物は持ちたくない」",
-  "en": ""
+  "en": "{03:30}\n\"I don't want to carry other people's baggage\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「……指導力不足……教官失格。\n　なるほど、納得かな」",
-  "en": ""
+  "en": "Quistis\n\"...Lacking leadership... unfit as an instructor.\n I see, that makes sense, I suppose\""
  }
 ]

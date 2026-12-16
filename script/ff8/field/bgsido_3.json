@@ -2,106 +2,106 @@
  {
   "id": 0,
   "ja": "{03:30}\n「うごいてる？！」",
-  "en": ""
+  "en": "{03:30}\n\"It's moving?!\""
  },
  {
   "id": 1,
   "ja": "シド学園長\n「そうですか……\n　こういうことですか……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I see...\n So that's how it is...\""
  },
  {
   "id": 2,
   "ja": "シド学園長\n「こういうことだったんですね……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"So that's what it was...\""
  },
  {
   "id": 3,
   "ja": "シド学園長\n「外が気になりますね……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I'm concerned about outside...\""
  },
  {
   "id": 4,
   "ja": "シド学園長\n「他の生徒たちも心配です……\n　見てきてもらえませんか？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I'm worried about the other students, too...\n Would you go and take a look?\""
  },
  {
   "id": 5,
   "ja": "シド学園長\n「たのみましたよ……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I'm counting on you...\""
  },
  {
   "id": 6,
   "ja": "キスティス\n「{03:30}、外を見て来ましょう！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, let's go look outside!\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「ね、{03:30}、見に行こうよ！」",
-  "en": ""
+  "en": "{03:34}\n\"Hey, {03:30}, let's go see!\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「{03:30}、ちょっとみてきますかぁ！」",
-  "en": ""
+  "en": "Irvine\n\"{03:30}, shall we go have a look!\""
  },
  {
   "id": 9,
   "ja": "ゼル\n「{03:30}、見に行こうぜ！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, let's go see!\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「そういうことだったのね」",
-  "en": ""
+  "en": "Quistis\n\"So that's what it was\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「ウソみたい。あははっ！」",
-  "en": ""
+  "en": "{03:34}\n\"This is unreal. Ahaha!\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「よくできてるねぇ～」",
-  "en": ""
+  "en": "Irvine\n\"Pretty well made, huh~\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「まじかよ！スゲ～！」",
-  "en": ""
+  "en": "Zell\n\"No way! Awesome~!\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「来るわ！！」",
-  "en": ""
+  "en": "Quistis\n\"Here it comes!!\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「だめっ！！」",
-  "en": ""
+  "en": "{03:34}\n\"No!!\""
  },
  {
   "id": 16,
   "ja": "アーヴァイン\n「ウソだろっ！！」",
-  "en": ""
+  "en": "Irvine\n\"You gotta be kiddin'!!\""
  },
  {
   "id": 17,
   "ja": "ゼル\n「や、やべっ！！」",
-  "en": ""
+  "en": "Zell\n\"Cr-crap!!\""
  },
  {
   "id": 18,
   "ja": "{03:30}\n「くっ、ミサイルか！」",
-  "en": ""
+  "en": "{03:30}\n\"Kh, a missile!\""
  },
  {
   "id": 19,
   "ja": "降りる\n降りない",
-  "en": ""
+  "en": "Get off\nStay on"
  },
  {
   "id": 20,
   "ja": "わかりました\nいやだ",
-  "en": ""
+  "en": "Understood\nNo way"
  }
 ]

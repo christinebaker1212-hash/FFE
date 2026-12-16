@@ -2,241 +2,241 @@
  {
   "id": 0,
   "ja": "　　　　　　　　　　準備中\n　\n　『このコーナーは　じゅんびちゅうです』\n　\n　",
-  "en": ""
+  "en": "              In Preparation\n  \n  \"This section is not ready yet\"\n  \n  "
  },
  {
   "id": 1,
   "ja": "■あなたは生徒\n　　　　{06:22}「{03:30}」{06:27}\n　　　　　　　　　　であると認識します。\n■「{03:30}」が\n　　　取得登録済みのＧ．Ｆ．は　　　　　　　　\n\n　　　　　……{09:50}検索中{09:50}……{01}\n■「{03:30}」が\n　　　　　　　取得登録済みのＧ．Ｆ．は　　　　\n\n　　　『Ｇ．Ｆ．ケツァクウァトル』\n　　　『Ｇ．Ｆ．シヴァ』\n　　　　　　　　　　　　　　以上です。",
-  "en": ""
+  "en": "■You are recognized as\n        {06:22}\"{03:30}\"{06:27},\n                    a registered student.\n■The G.F. that \"{03:30}\"\n      has acquired and registered are:        \n\n          ...{09:50}Searching{09:50}...{01}\n■The G.F. that \"{03:30}\"\n              has acquired and registered are:\n\n      \"G.F. Quetzacuatl\"\n      \"G.F. Shiva\"\n                            That is all."
  },
  {
   "id": 2,
   "ja": "■この項目『予習・復習』は\n　『チュートリアル』として活用できます。\n　『チュートリアル』は通常のメニューから\n　呼び出すことができますので\n　不明なことは『チュートリアル』で\n　確認してください。",
-  "en": ""
+  "en": "■This item, \"Study/Review,\" can be\n  used as a \"Tutorial.\"\n  The \"Tutorial\" can be called up\n  from the normal menu, so check\n  anything unclear in the\n  \"Tutorial.\""
  },
  {
   "id": 3,
   "ja": "◎魔法やＧ．Ｆ．の具体的な使い方は\n　「チュートリアル」で学習しましょう。\n－－－－－－－－－－－－－－－－－－－\n■魔法について\n■Ｇ．Ｆ．（ガーディアン・フォース）　\n■魔法と魔女について\n　◆もどる",
-  "en": ""
+  "en": "◎Learn how to actually use magic and G.F.\n  in the \"Tutorial.\"\n-------------------------\n■About Magic\n■G.F. (Guardian Force)  \n■About Magic and Witches\n  ◆Back"
  },
  {
   "id": 4,
   "ja": "【疑似魔法】\n一般人がバトルなどで用いる「魔法」は\n正確には「疑似魔法」と呼ぶ。\n魔女研究の第一人者オダイン博士が\n魔法のメカニズムを研究し、編み出した\nエネルギー・コントロールの技術である。{01}訓練次第で誰でも使えるようになるが\n一般人レベルでは訓練を積んだ者でも\n通常兵器の威力を上回ることは難しい。",
-  "en": ""
+  "en": "[Pseudo-Magic]\nThe \"magic\" ordinary people use in battle\nand such is properly called \"pseudo-magic.\"\nDr. Odine, the foremost witch researcher,\nstudied the mechanism of magic and devised\nit as an energy-control technique.{01}With training, anyone can use it, but at\nan ordinary level, even the well-trained\nfind it hard to surpass conventional arms."
  },
  {
   "id": 5,
   "ja": "【Ｇ．Ｆ．（ガーディアン・フォース）】\n自律エネルギー体。\n疑似魔法との組み合わせにより\n膨大なエネルギーをコントロール可能になる。\n記憶の欠落などの副作用が知られているが\n因果関係の証明は行われていない。",
-  "en": ""
+  "en": "[G.F. (Guardian Force)]\nAn autonomous energy body.\nCombined with pseudo-magic, it allows\ncontrol of enormous amounts of energy.\nSide effects such as memory loss are known,\nbut no causal link has been proven."
  },
  {
   "id": 6,
   "ja": "【魔法と魔女について】\n古来より伝わる魔女の力を継承した\n女性のこと。\n最初の存在ハインが魔女の祖と\n言われているが確証はない。",
-  "en": ""
+  "en": "[About Magic and Witches]\nWomen who have inherited the power\nof the witches, handed down from ancient times.\nThe first one, Hyne, is said to be\nthe progenitor of witches, but it is unproven."
  },
  {
   "id": 7,
   "ja": "■各施設利用規則\n■生活一般について\n■入学・卒業にかんして\n■ガーデンについて\n■ＳｅｅＤについて\n　◆もどる",
-  "en": ""
+  "en": "■Facility Rules\n■Daily Life in General\n■Admission and Graduation\n■About the Gardens\n■About SeeD\n  ◆Back"
  },
  {
   "id": 8,
   "ja": "■教室\n■訓練施設\n■保健室\n■図書館\n■学生寮\n■食堂\n　◆もどる",
-  "en": ""
+  "en": "■Classrooms\n■Training Center\n■Infirmary\n■Library\n■Dormitory\n■Cafeteria\n  ◆Back"
  },
  {
   "id": 9,
   "ja": "【教室】\n◎時間がきたら速やかに入室して\n　教官の到着を待つこと。\n◎授業が終わったら速やかに退出して\n　次の授業のための移動をすること。\n◎室内での飲食・抜刀・魔法は禁止。\n◎学習パネルは共有物・改造禁止。",
-  "en": ""
+  "en": "[Classrooms]\n◎When it is time, enter promptly and\n  await the instructor's arrival.\n◎When class ends, exit promptly and\n  move on to your next class.\n◎No eating, drawn blades or magic inside.\n◎Study panels are shared. No tampering."
  },
  {
   "id": 10,
   "ja": "【訓練施設】\n◎実戦訓練用モンスターがいるので\n　行動には充分注意すること。\n◎２４時間使用可能。\n　訓練以外の目的での入場は禁止。\n◎自分の能力を超えた\n　無理なバトルはしないこと。",
-  "en": ""
+  "en": "[Training Center]\n◎Monsters for live combat training are\n  present, so act with ample caution.\n◎Open 24 hours.\n  Entry for anything but training is banned.\n◎Do not fight reckless battles\n  beyond your own abilities."
  },
  {
   "id": 11,
   "ja": "【保健室】\n◎けが・病気・体調不良のときは\n　保健室を利用し回復を待つこと。\n◎薬品、備品の無断持ち出し禁止。\n◎担当医の指示には従うこと。\n◎専属担当医　カドワキ先生",
-  "en": ""
+  "en": "[Infirmary]\n◎When injured, ill or unwell, use the\n  infirmary and rest until you recover.\n◎Do not take medicine or supplies unasked.\n◎Follow the attending doctor's instructions.\n◎Resident Doctor  Dr. Kadowaki"
  },
  {
   "id": 12,
   "ja": "【図書館】\n◎利用時間\n　午前９：００～消灯まで。\n◎利用方法\n　室内観覧は自由。\n　貸し出しは受付にて。\n◎図書館の利用はさわがず静かに！",
-  "en": ""
+  "en": "[Library]\n◎Hours\n  9:00 AM until lights-out.\n◎Usage\n  Reading inside is open to all.\n  Borrow books at the front desk.\n◎Be quiet in the library, no noise!"
  },
  {
   "id": 13,
   "ja": "【学生寮】\n◎希望者は基本的に入寮可能。\n◎個室は正ＳｅｅＤ優先。\n◎消灯時間を過ぎての外出は\n　ひかえること。\n◎共有スペースに個人の所有物を\n　置かないこと",
-  "en": ""
+  "en": "[Dormitory]\n◎As a rule, any who wish may move in.\n◎Private rooms go to full SeeD first.\n◎Refrain from going out once\n  lights-out has passed.\n◎Do not leave personal belongings\n  in shared spaces"
  },
  {
   "id": 14,
   "ja": "【食堂】\n◎営業時間\n　午前９：００～午後９：００まで。\n◎売店の利用は秩序正しく。\n◎訓練や任務のために夜食や弁当が\n　必要なときは事前予約すること。",
-  "en": ""
+  "en": "[Cafeteria]\n◎Hours\n  9:00 AM to 9:00 PM.\n◎Use the counter in an orderly manner.\n◎Late-night meals or boxed lunches needed\n  for training or missions must be reserved."
  },
  {
   "id": 15,
   "ja": "■校訓\n■制服\n■賞罰\n■生活全般\n■緊急時の行動\n■夜間の外出\n　◆もどる",
-  "en": ""
+  "en": "■Garden Precepts\n■Uniforms\n■Rewards and Punishments\n■Daily Life\n■Emergency Procedures\n■Going Out at Night\n  ◆Back"
  },
  {
   "id": 16,
   "ja": "◎　実践\n◎　友愛\n◎　自由",
-  "en": ""
+  "en": "◎  Practice\n◎  Fraternity\n◎  Freedom"
  },
  {
   "id": 17,
   "ja": "◎バラムガーデン内での服装は自由。\n　しかし、指示があった時は指定の\n　服を着用すること。",
-  "en": ""
+  "en": "◎Attire within Balamb Garden is free.\n  However, when instructed, wear the\n  designated clothing."
  },
  {
   "id": 18,
   "ja": "◎学園長は他の生徒の規範となる\n　行為のあった生徒を表彰することがある。\n◎学園長は性行不良、学力劣等、ガーデンの\n　秩序を乱す者など、改善の見込みがないと\n　思われる者を退学処分にすることがある。",
-  "en": ""
+  "en": "◎The Headmaster may commend students\n  whose conduct sets an example for others.\n◎The Headmaster may expel students of poor\n  conduct or grades, who disturb Garden order,\n  or who are deemed beyond improvement."
  },
  {
   "id": 19,
   "ja": "◎ガーデンで習得したバトルなどの技術を\n　私用に使った場合は厳罰に処する。\n◎市街地などでバラムガーデンの名前を\n　汚すような行為は慎む。\n◎異性との交際のときは、自分の立場や\n　責任能力を考えて行動する。",
-  "en": ""
+  "en": "◎Using battle or other skills learned at\n  Garden for private ends is severely punished.\n◎Refrain from any act that would sully\n  Balamb Garden's name in town and such.\n◎When dating, act with your own position\n  and capacity for responsibility in mind."
  },
  {
   "id": 20,
   "ja": "◎緊急時の行動。\n　２Ｆは通路奥非常ハッチから外へ。\n　１Ｆは正門方面へ。\n　年長者は年少クラスの児童を誘導して\n　すみやかに脱出する。\n◎緊急時のエレベーター使用は禁止する。",
-  "en": ""
+  "en": "◎Emergency procedures.\n  2F: Out the emergency hatch at hall's end.\n  1F: Head toward the front gate.\n  Seniors must guide junior-class children\n  and evacuate promptly.\n◎Elevators may not be used in emergencies."
  },
  {
   "id": 21,
   "ja": "◎消灯以降、外出は禁止する。\n　消灯時間は各自指導教官に\n　確認のこと。",
-  "en": ""
+  "en": "◎Going out after lights-out is prohibited.\n  Confirm lights-out time with your\n  own instructor."
  },
  {
   "id": 22,
   "ja": "■入学\n■卒業\n■卒業後の進路\n　◆もどる",
-  "en": ""
+  "en": "■Admission\n■Graduation\n■Paths after Graduation\n  ◆Back"
  },
  {
   "id": 23,
   "ja": "１．５歳～１５歳までの青少年・少女。\n１．自分の才能を開花させることに\n　　努力を惜しまない者。\n１．世界で広く自分の力を\n　　役立てることを志す者。\n◎面接の後、合格者本人の宣誓をもって\n　当ガーデンへの入学とする。",
-  "en": ""
+  "en": "1. Boys and girls aged 5 to 15.\n1. Those who spare no effort to make\n    their talents blossom.\n1. Those who aspire to put their power\n    to wide use in the world.\n◎After an interview, admission is granted\n  upon the oath of the one who passed."
  },
  {
   "id": 24,
   "ja": "１．１５歳から１９歳の間であること。\n１．ガーデン出身者として求められる\n　　知識、技術を習得している者。\n◎以上の条件を満たし、かつ学園長が\n　認めた場合のみ卒業とする。\n◎学園長の卒業許可が下りずに２０歳の\n　誕生日を迎えた者は放校とする。",
-  "en": ""
+  "en": "1. Be between 15 and 19 years of age.\n1. Have mastered the knowledge and skills\n    required of one from Garden.\n◎Graduation is granted only when the above\n  are met and the Headmaster approves.\n◎Those turning 20 without the Headmaster's\n  leave to graduate shall be dismissed."
  },
  {
   "id": 25,
   "ja": "◎本ガーデンは、希望者には\n　各国軍隊への入隊をあっせんする。\n◎教員資格取得者、およびＳｅｅＤは\n　ガーデンに残ることを許可する。\n　ただし、ＳｅｅＤの資格は\n　２０歳までの期間とする。",
-  "en": ""
+  "en": "◎This Garden arranges enlistment in national\n  militaries for those who so wish.\n◎Those with teaching credentials, and SeeD,\n  are permitted to remain at Garden.\n  However, SeeD status lasts only\n  until the age of 20."
  },
  {
   "id": 26,
   "ja": "■バラムガーデンについて\n■トラビアガーデンについて\n■ガルバディアガーデンについて\n　◆もどる",
-  "en": ""
+  "en": "■About Balamb Garden\n■About Trabia Garden\n■About Galbadia Garden\n  ◆Back"
  },
  {
   "id": 27,
   "ja": "・バラムガーデン学園長\n　　　　　　　　　　『シド・クレイマー』\n・バラムガーデン経営責任者\n　　　　（マスター）『ノーグ』\n◎バラムガーデンは\n　シド学園長のガーデン理念の提唱により\n　最初に作られたガーデンである。",
-  "en": ""
+  "en": "- Balamb Garden Headmaster\n                    \"Cid Kramer\"\n- Balamb Garden Managing Director\n        (Master) \"Norg\"\n◎Balamb Garden was the first Garden,\n  built at the urging of Headmaster Cid,\n  who proposed the Garden ideals."
  },
  {
   "id": 28,
   "ja": "◎トラビア領内にあるガーデン。\n　本ガーデンとの間に交換留学生\n　制度がある。\n　また、ＳｅｅＤ認定試験のうち\n　筆記試験のみ受験可能。",
-  "en": ""
+  "en": "◎A Garden within Trabia territory.\n  It has an exchange student program\n  with this Garden.\n  Of the SeeD certification exams, only\n  the written exam can be taken there."
  },
  {
   "id": 29,
   "ja": "◎ガルバディア共和国領内にあるガーデン。\n　ガーデンの中では最大規模を誇る。\n　マスターと学園長兼任の『ドドンナ』の\n　方針に従い、ガルバディア軍に多くの\n　卒業生を送り込んでいる。",
-  "en": ""
+  "en": "◎A Garden within the Galbadia Republic.\n  It boasts the largest scale of any Garden.\n  Following the policy of \"Dodonna,\" both\n  Master and Headmaster, it sends many\n  graduates into the Galbadian Army."
  },
  {
   "id": 30,
   "ja": "■ＳｅｅＤとは？\n■ＳｅｅＤの派遣\n■ＳｅｅＤの資格\n　◆もどる",
-  "en": ""
+  "en": "■What is SeeD?\n■SeeD Dispatch\n■SeeD Qualifications\n  ◆Back"
  },
  {
   "id": 31,
   "ja": "◎バラムガーデンの私設傭兵部隊。\n　Ｇ．Ｆ．を駆使した特殊な戦闘能力を\n　身につけ、少数精鋭で各地の作戦に\n　参加することを業務とする。",
-  "en": ""
+  "en": "◎Balamb Garden's private mercenary force.\n  Mastering special combat skills that make\n  full use of G.F., its duty is to join\n  operations everywhere as a small elite."
  },
  {
   "id": 32,
   "ja": "◎ＳｅｅＤは各国政府や民間団体\n　時には個人の要請で世界各地に派遣される。\n　任務は戦闘支援や要人警護など。\n　少数精鋭による秘密行動を得意とする。",
-  "en": ""
+  "en": "◎SeeD are sent around the world at the behest\n  of nations, private groups, even individuals.\n  Missions: combat support, VIP escort, etc.\n  They excel at covert action by a small elite."
  },
  {
   "id": 33,
   "ja": "◎１５歳以上の生徒に試験参加資格が\n　与えられる。\n　筆記試験、実技試験に合格した者が\n　ＳｅｅＤになることができる。\n　ＳｅｅＤにはランクに応じて\n　ガーデンから給与が支払われる。",
-  "en": ""
+  "en": "◎Students 15 and older are eligible to take\n  the exam.\n  Those who pass the written and field\n  exams may become SeeD.\n  SeeD are paid a salary by Garden\n  according to their rank."
  },
  {
   "id": 34,
   "ja": "■年間行事予定\n■購買部・食堂からのお知らせ\n■風紀委員からのお知らせ\n■図書委員からのお知らせ",
-  "en": ""
+  "en": "■Annual Event Schedule\n■Notice from the Shop and Cafeteria\n■Notice from the Disciplinary Committee\n■Notice from the Library Committee"
  },
  {
   "id": 35,
   "ja": "春　慰霊祭\n　　入学式\n　　ＳｅｅＤ試験（筆記／実地）　　　\n夏　ガーデン祭\n　　夏期休暇\n秋　生徒主催行事・学園祭\n冬　進路相談",
-  "en": ""
+  "en": "Spring     Memorial Service\n              Entrance Ceremony\n              SeeD Exam (Written/Field)      \nSummer   Garden Festival\n              Summer Vacation\nFall         Student Events, School Festival\nWinter     Career Counseling"
  },
  {
   "id": 36,
   "ja": "＊数に限りのあるパンや料理をめぐって\n　毎日のように争いがおこっています。\n　十分な量が用意できるように努力して\n　いますので食料をめぐる争いは自制\n　してください。\n　当然ですが、屋内での魔法や攻撃系\n　アイテムの使用は禁止されています。",
-  "en": ""
+  "en": "*Nearly every day, there are fights over\n  the bread and dishes, which are limited.\n  We are striving to prepare enough, so\n  please restrain yourselves from fighting\n  over food.\n  Naturally, using magic or offensive\n  items indoors is prohibited."
  },
  {
   "id": 37,
   "ja": "＊風紀委員には従ってもらう。\n　（ねんしょうクラスでもあまやかさない）\n＊ガーデンに犬を連れ込むな。\n＊珍しい虫を見たら報告。\n＊紙屑捨禁止当然。",
-  "en": ""
+  "en": "*You will obey the Disciplinary Committee.\n  (no going easy on little kids either)\n*Don't bring dogs into Garden.\n*See a rare bug, report it.\n*PAPER LITTER FORBIDDEN. OBVIOUSLY."
  },
  {
   "id": 38,
   "ja": "＊以下の本の返却期限が過ぎています。\n　速やかに返却してください。\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n　「昆虫図鑑（カラー版）」\n　　　　　　　　　　　雷神くん\n　「さよならププルン」\n　　　　　　　　　　　雷神くん",
-  "en": ""
+  "en": "*The following books are overdue.\n  Please return them promptly.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Insect Encyclopedia (Color Edition)\"\n                                                  Raijin\n  \"Goodbye, Pupurun\"\n                                                  Raijin"
  },
  {
   "id": 39,
   "ja": "＊リクエストがあった以下の本が入荷\n　しました。\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n　「食べられる草花」\n　「図説タービンエンジン改訂版」\n　「また会えたねププルン」\n　「魔女の騎士（シナリオ版）」",
-  "en": ""
+  "en": "*The following requested books have\n  arrived.\n◆◆◆◆◆◆◆◆◆◆◆◆◆◆\n  \"Edible Plants and Flowers\"\n  \"Illustrated Turbine Engines, Revised\"\n  \"Nice to See You Again, Pupurun\"\n  \"The Witch's Knight (Script Edition)\""
  },
  {
   "id": 40,
   "ja": "◎みなさんの意見でより良いガーデンに！\n　意見箱新設しました。\n　建設的な意見をお待ちしています。\n＿＿＿＿＿＿＿＿＿＿＿＿＿\n＊一番のりだーーーーっ！\n　　　　トゥリープ様ＦＣ会員ＮＯ．１\n＊↑建設的意見じゃない！　頭悪い？",
-  "en": ""
+  "en": "◎Everyone's input makes a better Garden!\n  We've set up a new suggestion box.\n  We await your constructive opinions.\n__________________\n*I'm firrrrrrst!\n             Lady Trepe FC Member NO.1\n*↑That's not constructive! You stupid?"
  },
  {
   "id": 41,
   "ja": "＊なんだって？　名前くらい書け！\n　　　　トゥリープ様ＦＣ会員ＮＯ．１\n＊おまえだって名前書いてないだろ！\n＊↑そういうＹＯＵは誰だ？\n＊あんたたち、こんなことしか\n　書くことないの？\n　ケンカなら直接やりなさいよ。シュウ",
-  "en": ""
+  "en": "*Say what? At least write your name!\n             Lady Trepe FC Member NO.1\n*You didn't write your name either!\n*↑And who are YOU, then?\n*Is this really all you people\n  have to write?\n  If you wanna fight, do it in person. Xu"
  },
  {
   "id": 42,
   "ja": "＊う～ん、実名書くと恐いじゃない？\n　風紀委員ににらまれたり……「Ｊ・Ｉ」\n＊なんだと？　Ｊ・Ｉ、おまえ誰だ？\n　　　　　　　　　　　　「アルマシー」\n＊ほら、ね。　これじゃ何も書けない。\n　だからイニシャルでＯＫってことで\n　どうかな？　　　　　　「Ｊ・Ｉ」",
-  "en": ""
+  "en": "*Weeell, real names are scary, right?\n  The D.C. might glare at us... \"J.I.\"\n*What was that? J.I., who are you?\n                                             \"Almasy\"\n*See? Like this, no one can write a thing.\n  So how about we say initials\n  are OK?               \"J.I.\""
  },
  {
   "id": 43,
   "ja": "＊イニシャルでいいんだな。\n　ところであのパンってうまいのか？\n　オレ、一度も食べたことないんだけど。\n　　　　　　　　　　　　「Ｚ・Ｄ」\n＊あれはうまいぞ～！\n　と～ってもうまいぞ～！　「Ｍ・Ｓ」",
-  "en": ""
+  "en": "*So initials are fine.\n  By the way, is that bread any good?\n  I've never had it, not even once.\n                                                \"Z.D.\"\n*That stuff's great~!\n  It's suuuper great~!  \"M.S.\""
  },
  {
   "id": 44,
   "ja": "＊くーーーーーー！！　　　　　　　　\n　　　　　　　　「Ｚ・Ｄ」\n＊そういえば、おまえ今日\n　ＳｅｅＤ試験だろ？\n　がんばれよ！　「Ｍ・Ｓ」\n＊Ｚ・Ｄさん、がんばってね！\n　　　　　　　　「図書館より」",
-  "en": ""
+  "en": "*Grrrrrrrrr!!                                \n                \"Z.D.\"\n*Come to think of it, isn't your\n  SeeD exam today?\n  Good luck!  \"M.S.\"\n*Good luck, Z.D.!\n                \"From the Library\""
  },
  {
   "id": 45,
   "ja": "＊休止中です。\n　このコーナーを休止にしなければ\n　ならなくなった理由は利用者の皆さんが\n　よく知っていると思います。\n　マナー……むずかしいですね。\n　また再開できることを楽しみにしています。",
-  "en": ""
+  "en": "*Currently on hiatus.\n  I'm sure all of you users know well\n  the reason this section had to be\n  put on hiatus.\n  Manners... They're hard, aren't they.\n  We look forward to reopening someday."
  },
  {
   "id": 46,
   "ja": "＊{03:30}がんばれよな！　　　　　　\n＊あんたならだいじょうぶ！\n＊あんたに笑顔は期待しない。\n　でも俺たちを進むべき方向へ\n　連れて行ってくれ。\n＊たのんだぜ、指揮官{03:30}！",
-  "en": ""
+  "en": "*Hang in there, {03:30}!                                  \n*You'll be fine!\n*I don't expect a smile from you.\n  But lead us in the direction\n  we ought to go.\n*We're counting on you, Commander {03:30}!"
  },
  {
   "id": 47,
   "ja": "　{05:25}で続き／{05:26}で終了",
-  "en": ""
+  "en": "  {05:25} Continue / {05:26} Quit"
  }
 ]

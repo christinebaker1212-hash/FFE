@@ -12,22 +12,22 @@
  {
   "id": 2,
   "ja": "セルフィ\n「{03:30}、ＳｅｅＤ初仕事よ！」{01}「私たち、{06:25}【{0E:24}】{06:27}へ行くみたい。\n　私服で{06:25}【カードリーダー前】{06:27}に集合！」{01}「急げ～！」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, it's our first SeeD job!\"{01}\"Looks like we're going to {06:25}[{0E:24}]{06:27}.\n Gather in civvies {06:25}[By the Card Reader]{06:27}!\"{01}\"Hurry~!\""
  },
  {
   "id": 3,
   "ja": "{03:30}\n「………、もう寝よう…」",
-  "en": ""
+  "en": "{03:30}\n\"....., I should just sleep...\""
  },
  {
   "id": 4,
   "ja": "（……いいかげん退屈だな）",
-  "en": ""
+  "en": "(...This is getting really boring)"
  },
  {
   "id": 5,
   "ja": "（みんな何してるんだ？）",
-  "en": ""
+  "en": "(What's everyone doing?)"
  },
  {
   "id": 6,
@@ -37,112 +37,112 @@
  {
   "id": 7,
   "ja": "『月刊武器　４月号』を手にいれた！",
-  "en": ""
+  "en": "Received \"Weapons Monthly, April Issue\"!"
  },
  {
   "id": 8,
   "ja": "「よく、四天王を倒したわね」",
-  "en": ""
+  "en": "\"Well done, beating the Big Four\""
  },
  {
   "id": 9,
   "ja": "「久しぶりに、本気をだせそうね」",
-  "en": ""
+  "en": "\"Seems I can finally get serious again\""
  },
  {
   "id": 10,
   "ja": "キスティス\n「そう、ＣＣ団の首領\n　カードマスター『キング』」",
-  "en": ""
+  "en": "Quistis\n\"That's right, the leader of the CC Group,\n Card Master \"King\"\""
  },
  {
   "id": 11,
   "ja": "キスティス\n「その正体は私、キスティス・トゥリープ。\n　久しぶりに制服で登場よ」",
-  "en": ""
+  "en": "Quistis\n\"Who is in fact me, Quistis Trepe.\n Appearing in uniform, for a change\""
  },
  {
   "id": 12,
   "ja": "キスティス\n「やっぱり、{03:30}、アナタすごいわ\n　こんな、短い間にここまで\n　強くなるなんてね」",
-  "en": ""
+  "en": "Quistis\n\"I knew it, {03:30}, you're amazing.\n To get this strong\n in such a short time\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「こうなることを、期待してたわ。\n　さぁ、勝負！」",
-  "en": ""
+  "en": "Quistis\n\"I was hoping it would come to this.\n Now, let's play!\""
  },
  {
   "id": 14,
   "ja": "キスティス\n「信じられない……負けたわ……」{01}「でも、１度勝ったくらいじゃ\n　まだまだよ」{01}「これからは、ライバルとして\n　何度でも、戦いましょう」",
-  "en": ""
+  "en": "Quistis\n\"Unbelievable... I lost...\"{01}\"But winning once\n doesn't count for much yet\"{01}\"From now on, as rivals,\n let's play again and again\""
  },
  {
   "id": 15,
   "ja": "キスティス\n「へぇ、結構やるじゃない\n　思った通りだわ」{01}「これからも、面白い勝負が\n　できそうね」",
-  "en": ""
+  "en": "Quistis\n\"Hmm, not bad at all.\n Just as I thought\"{01}\"Looks like we'll have\n some interesting games ahead\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「ふふん、まだまだね\n　もうチョット、手応えあると\n　思ったんだけど」",
-  "en": ""
+  "en": "Quistis\n\"Hmph, not there yet.\n I thought you'd put up\n a bit more of a fight\""
  },
  {
   "id": 17,
   "ja": "キスティス\n「って、ここまで、盛り上げといて\n　それは、ないんじゃないかしら？」",
-  "en": ""
+  "en": "Quistis\n\"Wait, after all this buildup,\n isn't that a bit much?\""
  },
  {
   "id": 18,
   "ja": "キスティス\n「私は、いつでも勝負を受けるわよ\n　でも、ガーデンのコクピットでだけね」",
-  "en": ""
+  "en": "Quistis\n\"I'll accept a match anytime.\n But only in Garden's cockpit\""
  },
  {
   "id": 19,
   "ja": "キスティス\n「それじゃね、{03:30}」",
-  "en": ""
+  "en": "Quistis\n\"See you, {03:30}\""
  },
  {
   "id": 20,
   "ja": "キスティス\n「って、ここまで盛り上げといて\n　カードが足りないってのは\n　どういうこと？　ま、しょうがないか」",
-  "en": ""
+  "en": "Quistis\n\"Wait, after all this buildup,\n what do you mean you don't have\n enough cards? Oh well, can't be helped\""
  },
  {
   "id": 21,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:22}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:22} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 22,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:20}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:20} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 23,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:25}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:25} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 24,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:26}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:26} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:23}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:23} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 26,
   "ja": "キスティス\n「そういえば、{03:30}は\n　Ｆ．Ｈ．ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the F.H. rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 27,
   "ja": "キスティス\n「そういえば、{03:30}は\n　宇宙ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the Space rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 28,
   "ja": "キスティス\n「そういえば、{03:30}は\n　{0E:21}ルールも知ってるのよね\n　たまには、まぜてやりましょうか？」",
-  "en": ""
+  "en": "Quistis\n\"Come to think of it, {03:30},\n you know the {0E:21} rules too.\n Shall we mix them in for once?\""
  },
  {
   "id": 29,
@@ -227,32 +227,32 @@
  {
   "id": 45,
   "ja": "「このガーデンから手札オープンの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Open Hand\n rule died out\""
  },
  {
   "id": 46,
   "ja": "「このガーデンからセイムの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Same\n rule died out\""
  },
  {
   "id": 47,
   "ja": "「このガーデンからプラスの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Plus\n rule died out\""
  },
  {
   "id": 48,
   "ja": "「このガーデンからランダム手札の\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Random Hand\n rule died out\""
  },
  {
   "id": 49,
   "ja": "「このガーデンからくりかえすの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Repeat\n rule died out\""
  },
  {
   "id": 50,
   "ja": "「このガーデンからリトライの\n　ルールがすたれていった」",
-  "en": ""
+  "en": "\"In this Garden, the Retry\n rule died out\""
  },
  {
   "id": 51,

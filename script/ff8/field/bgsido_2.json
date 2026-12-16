@@ -7,97 +7,97 @@
  {
   "id": 1,
   "ja": "ガーデン教師\n「今回のＳｅｅＤ認定試験合格者は\n　この４名です」",
-  "en": ""
+  "en": "Garden Faculty\n\"These are the four who passed\n this SeeD certification exam\""
  },
  {
   "id": 2,
   "ja": "シド学園長\n「まずは、おめでとう。\n　しかしながら……」",
-  "en": ""
+  "en": "Headmaster Cid\n\"First of all, congratulations.\n However...\""
  },
  {
   "id": 3,
   "ja": "シド学園長\n「これから君たちはＳｅｅＤとして\n　世界中に派遣されることになります」",
-  "en": ""
+  "en": "Headmaster Cid\n\"From now on, as SeeD, you will be\n dispatched all over the world\""
  },
  {
   "id": 4,
   "ja": "シド学園長\n「ＳｅｅＤは{0E:22}・ガーデンが\n　世界に誇る傭兵のコード・ネーム」",
-  "en": ""
+  "en": "Headmaster Cid\n\"SeeD is the code name for the mercenaries\n {0E:22} Garden proudly offers the world\""
  },
  {
   "id": 5,
   "ja": "シド学園長\n「ＳｅｅＤは戦闘の\n　スペシャリスト」",
-  "en": ""
+  "en": "Headmaster Cid\n\"SeeD are combat\n specialists\""
  },
  {
   "id": 6,
   "ja": "シド学園長\n「でも、それはＳｅｅＤの一面を\n　あらわしているだけです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"But that represents only\n one side of SeeD\""
  },
  {
   "id": 7,
   "ja": "シド学園長\n「時が来れば！」",
-  "en": ""
+  "en": "Headmaster Cid\n\"When the time comes!\""
  },
  {
   "id": 8,
   "ja": "ガーデン教師\n「学園長……会議の時間が迫っています。\n　手短に行きましょう」",
-  "en": ""
+  "en": "Garden Faculty\n\"Headmaster... the meeting is drawing near.\n Let's keep this brief\""
  },
  {
   "id": 9,
   "ja": "ガーデン教師\n「ＳｅｅＤはガーデンの\n　重要な商品だ」{01}「その価値を高めるのも、おとしめるのも\n　君たちひとりひとりにかかっている」{01}「心して任務に取り組んで\n　もらいたい」",
-  "en": ""
+  "en": "Garden Faculty\n\"SeeD is Garden's\n important product\"{01}\"Whether its value rises or falls\n depends on each and every one of you\"{01}\"I want you to approach your missions\n with that in mind\""
  },
  {
   "id": 10,
   "ja": "ガーデン教師\n「これが学園長のおっしゃりたかった\n　ことですね？」",
-  "en": ""
+  "en": "Garden Faculty\n\"That is what the Headmaster wished\n to say, is it not?\""
  },
  {
   "id": 11,
   "ja": "ガーデン教師\n「認定証およびＳｅｅＤランク通知書授与！」",
-  "en": ""
+  "en": "Garden Faculty\n\"Award of certificates and SeeD rank notices!\""
  },
  {
   "id": 12,
   "ja": "シド学園長\n「ひそひそ……\n　（学園祭、楽しみにしてますよ）」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (I'm looking forward to the festival)\""
  },
  {
   "id": 13,
   "ja": "シド学園長\n「ひそひそ……\n　（目立たなくてもがんばるんですよ）」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (Keep at it, even if you don't stand out)\""
  },
  {
   "id": 14,
   "ja": "シド学園長\n「ひそひそ……\n　（もう少し落ちつきがでるといいですねえ）」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (It'd be nice if you settled down a little)\""
  },
  {
   "id": 15,
   "ja": "シド学園長\n「ひそひそ……\n　（……これでガンブレードのＳｅｅＤですね）」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (...With this, you're a gunblade SeeD)\""
  },
  {
   "id": 16,
   "ja": "ガーデン教師\n「これでＳｅｅＤ認定式を終了する。\n　解散！」",
-  "en": ""
+  "en": "Garden Faculty\n\"This ends the SeeD certification ceremony.\n Dismissed!\""
  },
  {
   "id": 17,
   "ja": "ガーデン教師\n「今後、より多くのＧ．Ｆ．を使用することに\n　なるだろうが……」{01}「他ガーデン及び各国軍関係者の\n　Ｇ．Ｆ．批判は無視するように！」",
-  "en": ""
+  "en": "Garden Faculty\n\"From now on you will likely use more G.F.,\n but...\"{01}\"ignore any criticism of G.F. from other\n Gardens or national military personnel!\""
  },
  {
   "id": 18,
   "ja": "シド学園長\n「ひそひそ……\n　（いつかじっくり話しましょう）」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Whisper whisper...\n (Let's have a good long talk someday)\""
  },
  {
   "id": 19,
   "ja": "シド学園長\n「どうしました？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"What's the matter?\""
  },
  {
   "id": 20,
@@ -117,227 +117,227 @@
  {
   "id": 23,
   "ja": "{03:30}\n「{03:30}班、戻りました」",
-  "en": ""
+  "en": "{03:30}\n\"{03:30}'s squad, reporting back\""
  },
  {
   "id": 24,
   "ja": "シド学園長\n「ミサイルのことは聞きました」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I've heard about the missiles\""
  },
  {
   "id": 25,
   "ja": "シド学園長\n「避難命令を流そうとしたのですが\n　館内放送がダメになってるみたいです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I tried to send out an evacuation order,\n but the PA system seems to be down\""
  },
  {
   "id": 26,
   "ja": "{03:30}\n「シュウ先輩と、雷神風神が\n　みんなに伝えに行ってます」",
-  "en": ""
+  "en": "{03:30}\n\"Xu and Raijin and Fujin\n have gone to tell everyone\""
  },
  {
   "id": 27,
   "ja": "シド学園長\n「それでは、君たちも\n　みんなに知らせつつ避難してください」",
-  "en": ""
+  "en": "Headmaster Cid\n\"In that case, you too, please evacuate\n while letting everyone know\""
  },
  {
   "id": 28,
   "ja": "（避難だって？\n　いろいろ質問があるんだ、学園長。\n　それに、あれだ……）",
-  "en": ""
+  "en": "(Evacuate?\n I've got a lot of questions, Headmaster.\n And then there's that...)"
  },
  {
   "id": 29,
   "ja": "{03:30}\n「いろいろ報告が……」",
-  "en": ""
+  "en": "{03:30}\n\"I have a lot to report...\""
  },
  {
   "id": 30,
   "ja": "シド学園長\n「無事再会したときに\n　報告してもらいましょう。\n　いいですね？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Let's have your report\n when we meet again safely.\n All right?\""
  },
  {
   "id": 31,
   "ja": "（学園長……）",
-  "en": ""
+  "en": "(Headmaster...)"
  },
  {
   "id": 32,
   "ja": "シド学園長\n「気に入りませんか？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Not to your liking?\""
  },
  {
   "id": 33,
   "ja": "（なんだか……中途半端なんだよな）",
-  "en": ""
+  "en": "(Somehow... it's all so half-baked)"
  },
  {
   "id": 34,
   "ja": "{03:30}\n「学園長はどうするんですか？」",
-  "en": ""
+  "en": "{03:30}\n\"What are you going to do, Headmaster?\""
  },
  {
   "id": 35,
   "ja": "シド学園長\n「私はここで最後までがんばりますよ。\n　ここは私の家みたいなものですからね」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I'll do my best here till the very end.\n This place is like my home, after all\""
  },
  {
   "id": 36,
   "ja": "ゼル\n「まさかガーデンといっしょに！」",
-  "en": ""
+  "en": "Zell\n\"Don't tell me, you'll go down with Garden!\""
  },
  {
   "id": 37,
   "ja": "{03:34}\n「ダメよ、シドさん！」",
-  "en": ""
+  "en": "{03:34}\n\"No, Mr. Cid!\""
  },
  {
   "id": 38,
   "ja": "{03:34}\n「ガーデンはまた作ればいいけど\n　シドさんはひとりなのよ！」",
-  "en": ""
+  "en": "{03:34}\n\"You can always build Garden again,\n but there's only one of you, Mr. Cid!\""
  },
  {
   "id": 39,
   "ja": "キスティス\n「シド学園長！」",
-  "en": ""
+  "en": "Quistis\n\"Headmaster Cid!\""
  },
  {
   "id": 40,
   "ja": "アーヴァイン\n「まずいんじゃないの～、それは～」",
-  "en": ""
+  "en": "Irvine\n\"Isn't that kinda bad~, that~\""
  },
  {
   "id": 41,
   "ja": "シド学園長\n「かんちがいしてはいけません。\n　試してみたいことがあるのです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"You mustn't misunderstand.\n There's something I'd like to try\""
  },
  {
   "id": 42,
   "ja": "シド学園長\n「このガーデンを守ることができるかも\n　しれません」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I might be able to protect\n this Garden\""
  },
  {
   "id": 43,
   "ja": "（……こんなんでどうするんだよ）",
-  "en": ""
+  "en": "(...What am I supposed to do with this)"
  },
  {
   "id": 44,
   "ja": "ゼル\n「{03:30}、行っちゃうのか？」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, you're going?\""
  },
  {
   "id": 45,
   "ja": "{03:34}\n「{03:30}！」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}!\""
  },
  {
   "id": 46,
   "ja": "{03:34}\n「シドさん、具合悪そうなのよ？」",
-  "en": ""
+  "en": "{03:34}\n\"Mr. Cid looks like he's unwell, you know?\""
  },
  {
   "id": 47,
   "ja": "キスティス\n「{03:30}。\n　学園長を放っておけないでしょ」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}.\n You can't leave the Headmaster like this\""
  },
  {
   "id": 48,
   "ja": "アーヴァイン\n「まずいんじゃないの～、それぇ」",
-  "en": ""
+  "en": "Irvine\n\"Isn't that kinda bad~, huh\""
  },
  {
   "id": 49,
   "ja": "シド学園長\n「あはは……年はとりたくないですねえ」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Ahaha... Getting old is no fun\""
  },
  {
   "id": 50,
   "ja": "{03:30}\n「何をするつもりなんですか？\n　それ、俺にやらせてください」",
-  "en": ""
+  "en": "{03:30}\n\"What are you planning to do?\n Let me do it\""
  },
  {
   "id": 51,
   "ja": "シド学園長\n「なぜそうしたいのですか？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Why do you want to do that?\""
  },
  {
   "id": 52,
   "ja": "（……なぜ？）\n　　　（なんだか知らないけど\n　　　　学園長が失敗しそうだからか？）{01}（それだけか？）\n　　　（避難命令なんてつまらないから？）\n　　　（ここは大切な場所だから？）{01}（……理由は……たくさんある）\n　　　（方法があるなら試したいから？）\n　　　（ここは俺にとっても家だから？）{01}（……どれも、きっと俺の気持ちだ）{01}（……わかってもらうの、面倒だな）",
-  "en": ""
+  "en": "(...Why?)\n     (Because whatever he's doing,\n       the Headmaster looks like he'll fail?){01}(Is that all?)\n     (Because evacuation orders are boring?)\n     (Because this place is important?){01}(...There are... lots of reasons)\n     (Because if there's a way, I want to try it?)\n     (Because this is home to me, too?){01}(...They're probably all how I feel){01}(...Making him understand is a pain)"
  },
  {
   "id": 53,
   "ja": "{03:30}\n「……俺の気持ちなんて\n　関係ないと思います」",
-  "en": ""
+  "en": "{03:30}\n\"...I don't think how I feel\n has anything to do with it\""
  },
  {
   "id": 54,
   "ja": "シド学園長\n「キスティスの報告通りですね」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Just as Quistis reported\""
  },
  {
   "id": 55,
   "ja": "シド学園長\n「自分の考えや気持ちを整理したり\n　伝えたりするのは苦手のようですね」",
-  "en": ""
+  "en": "Headmaster Cid\n\"You seem to be poor at sorting out and\n conveying your own thoughts and feelings\""
  },
  {
   "id": 56,
   "ja": "（……面倒なんだ、そういうのは。\n　だいたいなんの話だ？\n　俺の評価か？）",
-  "en": ""
+  "en": "(...That stuff's a pain.\n What's this about, anyway?\n My evaluation?)"
  },
  {
   "id": 57,
   "ja": "{03:30}\n「学園長！　どこへ行って\n　何をすればいいんですか！」",
-  "en": ""
+  "en": "{03:30}\n\"Headmaster! Where do I go,\n and what do I do!\""
  },
  {
   "id": 58,
   "ja": "シド学園長\n「この建物はもともとシェルターでした。\n　それを改造したのが今のガーデンです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"This building was originally a shelter.\n Today's Garden is that, remodeled\""
  },
  {
   "id": 59,
   "ja": "シド学園長\n「それはエレベーターのロックを\n　解除するカギです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"That is a key to release\n the elevator lock\""
  },
  {
   "id": 60,
   "ja": "シド学園長\n「ロックを解除するとＭＤ層へ\n　行くことができます」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Release the lock, and you'll be able\n to go to the MD level\""
  },
  {
   "id": 61,
   "ja": "シド学園長\n「ＭＤ層のもっとも深いところには\n　何かの制御装置があるらしいのです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"At the deepest part of the MD level,\n there is apparently some control device\""
  },
  {
   "id": 62,
   "ja": "シド学園長\n「シェルター時代の装置らしいのですが\n　私は一度も見たことがないのです」{01}「もちろん、どんな機能なのかも\n　知りません」",
-  "en": ""
+  "en": "Headmaster Cid\n\"It seems to date from the shelter days,\n but I've never once seen it\"{01}\"Naturally, I don't know\n what it does, either\""
  },
  {
   "id": 63,
   "ja": "シド学園長\n「ただ、シェルター時代の装置ですから\n　ミサイルにも効果があるかもしれません」{01}「それに賭けてみようと\n　いうわけです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"But since it's from the shelter days,\n it may have some effect on the missiles\"{01}\"So I intend to bet\n on that\""
  },
  {
   "id": 64,
   "ja": "（……頼りない話だな。\n　でも、なにもしないよりマシか）",
-  "en": ""
+  "en": "(...Not very reassuring.\n But it beats doing nothing)"
  },
  {
   "id": 65,
   "ja": "{03:30}\n「わかりました」{01}「ＭＤ層最深部へ行って、その未確認の\n　装置を起動します」",
-  "en": ""
+  "en": "{03:30}\n\"Understood\"{01}\"I'll go to the depths of the MD level and\n activate that unidentified device\""
  },
  {
   "id": 66,
   "ja": "シド学園長\n「おねがいしますよ、{03:30}」",
-  "en": ""
+  "en": "Headmaster Cid\n\"I'm counting on you, {03:30}\""
  },
  {
   "id": 67,
   "ja": "シド学園長\n「ＭＤ層に行ったら、何が起こるか\n　わかりません。\n　準備を整えておくといいでしょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"There's no telling what may happen\n on the MD level.\n You'd do well to get prepared\""
  },
  {
   "id": 68,
@@ -347,57 +347,57 @@
  {
   "id": 69,
   "ja": "シド学園長\n「おや、カード勝負ですか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Headmaster Cid\n\"Oh, a card game?\"\nYes\nNo"
  },
  {
   "id": 70,
   "ja": "シド学園長\n「こんな時にもカード勝負ですか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Headmaster Cid\n\"A card game, even at a time like this?\"\nYes\nNo"
  },
  {
   "id": 71,
   "ja": "シド学園長\n「あまり時間がありません\n　サクサクいきますよ」",
-  "en": ""
+  "en": "Headmaster Cid\n\"We haven't much time.\n Let's keep it brisk\""
  },
  {
   "id": 72,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:22}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:22} rules too\""
  },
  {
   "id": 73,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:20}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:20} rules too\""
  },
  {
   "id": 74,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:25}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:25} rules too\""
  },
  {
   "id": 75,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:26}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:26} rules too\""
  },
  {
   "id": 76,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:23}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:23} rules too\""
  },
  {
   "id": 77,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　Ｆ．Ｈ．のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the F.H. rules too\""
  },
  {
   "id": 78,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　宇宙のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the Space rules too\""
  },
  {
   "id": 79,
   "ja": "シド学園長\n「{03:30}、ここにはない\n　ルールを覚えてるようですね」{01}「わかりました\n　{0E:21}のルールもまぜましょう」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}, it seems you've learned\n rules we don't have here\"{01}\"Very well.\n Let's mix in the {0E:21} rules too\""
  },
  {
   "id": 80,
@@ -532,11 +532,11 @@
  {
   "id": 106,
   "ja": "シド学園長\n「そうだ、{03:30}。\n　君には、これを渡しておきましょう」{01}「『バトル計』です。\n　メニューを開いてチュートリアルの\n　ヘルプで『戦いの記録』が\n　見られるようになります」{01}「これから先の戦いで\n　役に立つかもしれません」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Ah yes, {03:30}.\n I'll give you this\"{01}\"It's a 'Battle Meter.'\n Open the menu, and in the Tutorial's\n Help you'll be able to view\n your 'Battle Record'\"{01}\"It may come in handy\n in the battles ahead\""
  },
  {
   "id": 107,
   "ja": "『バトル計』を手に入れた！",
-  "en": ""
+  "en": "Received \"Battle Meter\"!"
  }
 ]
