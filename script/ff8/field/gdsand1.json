@@ -17,56 +17,56 @@
  {
   "id": 3,
   "ja": "{03:34}\n「刑務所に戻って、\n　アーヴァイン・キニアス」",
-  "en": ""
+  "en": "{03:34}\n\"Go back to the prison,\n Irvine Kinneas\""
  },
  {
   "id": 4,
   "ja": "アーヴァイン\n「あんたの親父さんの命令なんだよ。\n　このままデリングシティへ戻るよ」",
-  "en": ""
+  "en": "Irvine\n\"It's your dad's orders, y'know.\n We're heading straight back to Deling City\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「イテッ！　何するんだよ！」",
-  "en": ""
+  "en": "Irvine\n\"Ow!  What're you doing!\""
  },
  {
   "id": 6,
   "ja": "{03:34}\n「戻ってみんなを助けるの！」",
-  "en": ""
+  "en": "{03:34}\n\"We're going back to save everyone!\""
  },
  {
   "id": 7,
   "ja": "アーヴァイン\n「大丈夫だよ」{01}「みんなその気になれば\n　自力で脱出するって」",
-  "en": ""
+  "en": "Irvine\n\"They'll be fine\"{01}\"If they put their minds to it,\n they'll break out on their own\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「そんなのわからないわ」",
-  "en": ""
+  "en": "{03:34}\n\"You don't know that\""
  },
  {
   "id": 9,
   "ja": "{03:34}\n「{03:30}なんて\n　『命令されてないから』とか言って\n　ずっとあそこにいるかもしれない」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30} might say\n 'I wasn't ordered to' or something\n and just stay in there forever\""
  },
  {
   "id": 10,
   "ja": "{03:34}\n「そんなのダメよ。\n　だから助けに戻るの！」",
-  "en": ""
+  "en": "{03:34}\n\"That's no good.\n So we're going back to save them!\""
  },
  {
   "id": 11,
   "ja": "{03:34}\n「力ずくでもいくからね」",
-  "en": ""
+  "en": "{03:34}\n\"I'll do it by force if I have to\""
  },
  {
   "id": 12,
   "ja": "アーヴァイン\n「イテテテテッ！」",
-  "en": ""
+  "en": "Irvine\n\"Ow-ow-ow-ow-ow!\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「わかった！　わかったってば！」",
-  "en": ""
+  "en": "Irvine\n\"Okay!  Okay, already!\""
  }
 ]

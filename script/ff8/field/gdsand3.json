@@ -2,12 +2,12 @@
  {
   "id": 0,
   "ja": "　一連のやりとりの後、\n　パーティ編成メニュー起動。",
-  "en": ""
+  "en": "  After a series of exchanges,\n  the Party Setup Menu launches."
  },
  {
   "id": 1,
   "ja": "『ＳＥ＊クラクション』",
-  "en": ""
+  "en": "'SE*Car horn'"
  },
  {
   "id": 2,
@@ -17,216 +17,216 @@
  {
   "id": 3,
   "ja": "キスティス\n「魔女がガーデンをミサイルで\n　攻撃するんですって！？」",
-  "en": ""
+  "en": "Quistis\n\"The Witch is attacking the Gardens\n with missiles!?\""
  },
  {
   "id": 4,
   "ja": "セルフィ\n「アーヴァインが言ってたって\n　{03:34}が言ってたよ！」",
-  "en": ""
+  "en": "Selphie\n\"{03:34} said\n Irvine said so!\""
  },
  {
   "id": 5,
   "ja": "{03:30}\n「俺たちにできることは\n　可能な限り早くガーデンに戻って\n　危険を知らせることだけだ」",
-  "en": ""
+  "en": "{03:30}\n\"All we can do\n is get back to Garden as fast as possible\n and warn them of the danger\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「さあ、車に戻れ」",
-  "en": ""
+  "en": "{03:30}\n\"Now, back to the car\""
  },
  {
   "id": 7,
   "ja": "セルフィ\n「攻撃目標はバラムと\n　トラビアのガーデンなんだよ～！」",
-  "en": ""
+  "en": "Selphie\n\"The targets are the Balamb\n and Trabia Gardens~!\""
  },
  {
   "id": 8,
   "ja": "アーヴァイン\n「僕たちに何ができるって～の？」",
-  "en": ""
+  "en": "Irvine\n\"And just what're we supposed to do~?\""
  },
  {
   "id": 9,
   "ja": "セルフィ\n「ミサイル発射妨害！\n　ミサイル発射阻止！」",
-  "en": ""
+  "en": "Selphie\n\"Interfere with the missile launch!\n Stop the missile launch!\""
  },
  {
   "id": 10,
   "ja": "セルフィ\n「あたし、トラビアから\n　転校してきたばっかりなんだよ！」",
-  "en": ""
+  "en": "Selphie\n\"I only just transferred\n here from Trabia!\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「だからトラビア・ガーデンが\n　ピンチだって聞いて黙ってるわけには\n　いかないのよ！」",
-  "en": ""
+  "en": "Selphie\n\"So when I hear Trabia Garden's\n in trouble, there's no way\n I can just keep quiet!\""
  },
  {
   "id": 12,
   "ja": "セルフィ\n「だから、はんちょ、お願い！」{01}「ガルバディア・ミサイル基地潜入作戦！\n　メンバー決めて～！」",
-  "en": ""
+  "en": "Selphie\n\"So, squad leader, please!\"{01}\"Galbadia Missile Base infiltration op!\n Pick the members~!\""
  },
  {
   "id": 13,
   "ja": "（簡単に言うなよ……。\n　メンバー選んで、もしものことがあったら俺は……）",
-  "en": ""
+  "en": "(Don't make it sound so easy....\n If I pick and something goes wrong, I'll...)"
  },
  {
   "id": 14,
   "ja": "{03:34}\n「決をとりま～す！」",
-  "en": ""
+  "en": "{03:34}\n\"Let's take a vo~te!\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「{03:30}がメンバーを決める。\n　{03:30}は班長だからバラムへ戻る」{01}「この考えに反対の人は\n　手をあげましょう！」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30} picks the members.\n {03:30}'s squad leader, so he goes to Balamb\"{01}\"Anyone against this idea,\n raise your hand!\""
  },
  {
   "id": 16,
   "ja": "{03:34}\n「わたしも、どっちチームでも\n　文句言わないからね」",
-  "en": ""
+  "en": "{03:34}\n\"I won't complain either,\n whichever team I'm on\""
  },
  {
   "id": 17,
   "ja": "（あんたは部外者だろ？）",
-  "en": ""
+  "en": "(You're an outsider, aren't you?)"
  },
  {
   "id": 18,
   "ja": "キスティス\n「{03:30}、班長なんだから\n　メンバーを決めて」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, you're the squad leader,\n so pick the members\""
  },
  {
   "id": 19,
   "ja": "（班長なんだから？\n　俺がたのんでなったわけじゃないぞ）",
-  "en": ""
+  "en": "(I'm the squad leader, so?\n It's not like I asked to be)"
  },
  {
   "id": 20,
   "ja": "アーヴァイン\n「あのさ……ターゲットは\n　最初がトラビアで次がバラムって聞いたよ」",
-  "en": ""
+  "en": "Irvine\n\"Y'know... I heard the target was\n Trabia first, then Balamb\""
  },
  {
   "id": 21,
   "ja": "セルフィ\n「ごめんな、トラビアのみんな。\n　あたし、なんもできへんかった……」{01}「せやけど、みんな無事におってや。\n　また会えるやんね」",
-  "en": ""
+  "en": "Selphie\n\"I'm sorry, everybody at Trabia.\n I couldn't do a darn thing...\"{01}\"But y'all stay safe, ya hear?\n We'll see each other again, won't we\""
  },
  {
   "id": 22,
   "ja": "セルフィ\n「今のミサイルは……ハズレだよね～？」",
-  "en": ""
+  "en": "Selphie\n\"That missile just now... it missed, right~?\""
  },
  {
   "id": 23,
   "ja": "セルフィ\n「{03:30}はんちょ、早くバラムに報告！\n　報告班、誰を連れてく？」",
-  "en": ""
+  "en": "Selphie\n\"{03:30}, squad leader! Report to Balamb, quick!\n Report team, who're you taking?\""
  },
  {
   "id": 24,
   "ja": "ゼル\n「{03:30}、たのむぜ！」",
-  "en": ""
+  "en": "Zell\n\"{03:30}, I'm countin' on ya!\""
  },
  {
   "id": 25,
   "ja": "キスティス\n「{03:30}、決断よ！」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, decide!\""
  },
  {
   "id": 26,
   "ja": "{03:34}\n「{03:30}、よく考えてね！」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, think it over carefully!\""
  },
  {
   "id": 27,
   "ja": "（班長なんて……こりごりだ。\n　わかったよ、選べばいいんだろ？）",
-  "en": ""
+  "en": "(Squad leader... I've had enough of it.\n Fine, I just have to choose, right?)"
  },
  {
   "id": 28,
   "ja": "セルフィ\n「あたしはミサイル基地侵入チーム！」{01}「ぜ～ったい行くんだから！\n　トラビアの仕返しなんだから！」",
-  "en": ""
+  "en": "Selphie\n\"I'm on the missile base infiltration team!\"{01}\"I'm goin' no matter whaaat!\n It's payback for Trabia!\""
  },
  {
   "id": 29,
   "ja": "（今のメンバーがバラム行きだ。\n　残りは……ミサイル基地潜入チーム。\n　この決定でいいのか……）\n（考え直す）\n（これでいい）",
-  "en": ""
+  "en": "(The current members go to Balamb.\n The rest... the missile base infiltration team.\n Is this decision okay...)\n(Reconsider)\n(This is fine)"
  },
  {
   "id": 30,
   "ja": "セルフィ\n「{03:30}はんちょ、いっそげ～！！」",
-  "en": ""
+  "en": "Selphie\n\"Squad leader {03:30}, hurry uuup!!\""
  },
  {
   "id": 31,
   "ja": "{03:30}\n「これは今までの任務とはちがう。\n　誰の命令でも依頼でもない……」",
-  "en": ""
+  "en": "{03:30}\n\"This is different from our missions so far.\n It's nobody's order or request...\""
  },
  {
   "id": 32,
   "ja": "{03:30}\n「セルフィ、何か作戦があるのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Selphie, do you have a plan?\""
  },
  {
   "id": 33,
   "ja": "セルフィ\n「このガルバディア軍の車で行けば\n　なんとか基地には入れると思うんだ」{01}「でも、その後はぜんぜんわかんないから\n　基地の中で考えるよ」",
-  "en": ""
+  "en": "Selphie\n\"If we go in this Galbadian Army car,\n I think we can get into the base somehow\"{01}\"But after that I have no clue at all,\n so we'll figure it out inside the base\""
  },
  {
   "id": 34,
   "ja": "セルフィ\n「それでいいかな？」",
-  "en": ""
+  "en": "Selphie\n\"Is that okay?\""
  },
  {
   "id": 35,
   "ja": "セルフィ\n「ごめんね……ううん、ありがとう」",
-  "en": ""
+  "en": "Selphie\n\"Sorry... no, I mean, thank you\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「きっと時間、あんまりないよ～！\n　早くバラム・ガーデンへ！」",
-  "en": ""
+  "en": "Selphie\n\"There's prob'ly not much time left~!\n Hurry to Balamb Garden!\""
  },
  {
   "id": 37,
   "ja": "{03:30}\n「バラム・ガーデンで会おう」",
-  "en": ""
+  "en": "{03:30}\n\"See you at Balamb Garden\""
  },
  {
   "id": 38,
   "ja": "ゼル\n「オレは{03:30}の決定に従うからな！」",
-  "en": ""
+  "en": "Zell\n\"I'm goin' with {03:30}'s decision!\""
  },
  {
   "id": 39,
   "ja": "キスティス\n「セルフィだけの問題じゃないわね」",
-  "en": ""
+  "en": "Quistis\n\"This isn't just Selphie's problem\""
  },
  {
   "id": 40,
   "ja": "アーヴァイン\n「セルフィの気持ちは\n　と～ってもよくわかるけど……」",
-  "en": ""
+  "en": "Irvine\n\"I understand how Selphie feels\n rea~lly well, but...\""
  },
  {
   "id": 41,
   "ja": "{03:34}\n「ミサイルをなんとかするぞ作戦実行？\n　セルフィと作戦会議？」",
-  "en": ""
+  "en": "{03:34}\n\"The do-something-about-the-missiles op?\n Strategy meeting with Selphie?\""
  },
  {
   "id": 42,
   "ja": "ゼル\n「本気かよ、魔女のガルバディアはよー！」",
-  "en": ""
+  "en": "Zell\n\"Are they serious, the Witch's Galbadia!\""
  },
  {
   "id": 43,
   "ja": "キスティス\n「{03:30}、あなた、決めなさい。\n　班長には決定権があるのよ」",
-  "en": ""
+  "en": "Quistis\n\"{03:30}, you decide.\n The squad leader has the authority\""
  },
  {
   "id": 44,
   "ja": "アーヴァイン\n「ああ……僕の優柔不断が\n　顔を出してきたよ～」",
-  "en": ""
+  "en": "Irvine\n\"Aah... my indecisiveness\n is starting to show~\""
  },
  {
   "id": 45,
   "ja": "{03:34}\n「セルフィと良く話してきた？\n　みんなの気持ち、決まってるわよ」",
-  "en": ""
+  "en": "{03:34}\n\"Did you have a good talk with Selphie?\n Everyone's minds are made up\""
  }
 ]
