@@ -7,76 +7,76 @@
  {
   "id": 1,
   "ja": "アーヴァイン\n「お～い、お～いってば～」",
-  "en": ""
+  "en": "Irvine\n\"Heeey, heeey, I said~\""
  },
  {
   "id": 2,
   "ja": "キスティス\n「考えがあるって、これのこと？」{01}「{03:30}たちが\n　もう先に行ってたらどうするのよ」",
-  "en": ""
+  "en": "Quistis\n\"This is your idea?\"{01}\"What if {03:30} and the others\n have already gone ahead?\""
  },
  {
   "id": 3,
   "ja": "ゼル\n「考えがあるってこれのことかよ」{01}「{03:30}たちが\n　先に行ってたらどうするつもりだよ」",
-  "en": ""
+  "en": "Zell\n\"This is your idea?\"{01}\"What're you gonna do if {03:30} and them\n already went ahead?\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「聞こえてるぞ」",
-  "en": ""
+  "en": "{03:30}\n\"I can hear you\""
  },
  {
   "id": 5,
   "ja": "アーヴァイン\n「やりぃ～\n　ほら大丈夫だったろ？」{01}「{03:30}、アームの上昇許可を\n　そこからだしてくれよ」",
-  "en": ""
+  "en": "Irvine\n\"Yesss~\n See, told you it'd be fine?\"{01}\"{03:30}, give clearance for the arm\n to go up from there\""
  },
  {
   "id": 6,
   "ja": "{03:30}\n「どうやって？」",
-  "en": ""
+  "en": "{03:30}\n\"How?\""
  },
  {
   "id": 7,
   "ja": "ゼル\n「おっ、オレに任せな」",
-  "en": ""
+  "en": "Zell\n\"Oh, leave it to me\""
  },
  {
   "id": 8,
   "ja": "ゼル\n「{03:30}、\n　右上に黄色いボタンあるだろ\n　それを押してくれ」",
-  "en": ""
+  "en": "Zell\n\"{03:30},\n there's a yellow button at the top right,\n push that\""
  },
  {
   "id": 9,
   "ja": "（これか？）",
-  "en": ""
+  "en": "(This?)"
  },
  {
   "id": 10,
   "ja": "起動音",
-  "en": ""
+  "en": "Startup sound"
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「おっけー」{01}「じゃあ、すぐ行くから\n　まっててねぇ」",
-  "en": ""
+  "en": "Irvine\n\"O-kay\"{01}\"Then we'll be right there,\n wait for us\""
  },
  {
   "id": 12,
   "ja": "ゼル\n「あれ？\n　ずいぶんゆっくりだな」",
-  "en": ""
+  "en": "Zell\n\"Huh?\n It's awful slow\""
  },
  {
   "id": 13,
   "ja": "キスティス\n「ん？\n　ずいぶんゆっくりね」",
-  "en": ""
+  "en": "Quistis\n\"Hm?\n It's awfully slow\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「ま、の～んびり行きましょ」",
-  "en": ""
+  "en": "Irvine\n\"Well, let's take it ea~sy\""
  },
  {
   "id": 15,
   "ja": "{03:34}\n「ふふっ、あの調子じゃ\n　大丈夫そうね」",
-  "en": ""
+  "en": "{03:34}\n\"Heh, sounds like\n they're doing fine\""
  }
 ]

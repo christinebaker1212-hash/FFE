@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "{03:34}\n「今のって結構\n　危なかったよね」",
-  "en": ""
+  "en": "{03:34}\n\"That was pretty\n dangerous just now, huh\""
  },
  {
   "id": 6,
@@ -37,27 +37,27 @@
  {
   "id": 7,
   "ja": "アーヴァイン\n「ずいぶん\n　アームがゆっくりだと思ったら」{01}「潜行警報が出てたんだ」",
-  "en": ""
+  "en": "Irvine\n\"I thought the arm was\n awfully slow\"{01}\"There was a submerge alert\""
  },
  {
   "id": 8,
   "ja": "{03:34}\n「{03:30}？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}?\""
  },
  {
   "id": 9,
   "ja": "{03:30}\n「わけがわからないな……」",
-  "en": ""
+  "en": "{03:30}\n\"This makes no sense...\""
  },
  {
   "id": 10,
   "ja": "{03:30}\n「この、地上にある時が\n　普段の状態なのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Is being up on the surface\n like this its normal state?\""
  },
  {
   "id": 11,
   "ja": "アーヴァイン\n「あぁ\n　大抵地上に顔を出したこの状態だね」{01}「こうすると、出入り口が\n　ここだけになるからねぇ」",
-  "en": ""
+  "en": "Irvine\n\"Yeah,\n it's mostly poking up above ground like this\"{01}\"This way, this is the only\n way in or out, y'see\""
  },
  {
   "id": 12,
@@ -67,36 +67,36 @@
  {
   "id": 13,
   "ja": "{03:34}\n「{03:30}、ホント大丈夫？」",
-  "en": ""
+  "en": "{03:34}\n\"{03:30}, are you really okay?\""
  },
  {
   "id": 14,
   "ja": "{03:30}\n「とにかく、ここを離れよう」",
-  "en": ""
+  "en": "{03:30}\n\"Anyway, let's get away from here\""
  },
  {
   "id": 15,
   "ja": "セルフィ\n「あたし\n　こっちの黄色いのに乗る！」",
-  "en": ""
+  "en": "Selphie\n\"I'm\n riding in this yellow one!\""
  },
  {
   "id": 16,
   "ja": "キスティス\n「じゃあ、私もこっちに乗るわ」",
-  "en": ""
+  "en": "Quistis\n\"Then I'll ride in this one too\""
  },
  {
   "id": 17,
   "ja": "{03:34}\n「う～ん、じゃあわたしも」",
-  "en": ""
+  "en": "{03:34}\n\"Hmm, then me too\""
  },
  {
   "id": 18,
   "ja": "アーヴァイン\n「あ、あれあれ？」",
-  "en": ""
+  "en": "Irvine\n\"Huh, wha, what?\""
  },
  {
   "id": 19,
   "ja": "ゼル\n「さ、行こうぜアーヴァイン」",
-  "en": ""
+  "en": "Zell\n\"C'mon, let's go, Irvine\""
  }
 ]
