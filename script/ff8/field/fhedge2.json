@@ -167,12 +167,12 @@
  {
   "id": 33,
   "ja": "クイーン\n「ここＦ．Ｈ．エリアに追加ルールは\n　ひとつもありません」",
-  "en": ""
+  "en": "Queen\n\"There are no additional rules\n here in the F.H. area\""
  },
  {
   "id": 34,
   "ja": "クイーン\n「ここＦ．Ｈ．で採用されている\n　ルールは以下のものです",
-  "en": ""
+  "en": "Queen\n\"The rules adopted\n here in F.H. are as follows"
  },
  {
   "id": 35,
@@ -222,7 +222,7 @@
  {
   "id": 44,
   "ja": "クイーン\n「このルールをＦ．Ｈ．エリアに\n　伝えますか？」\nはい\nいいえ",
-  "en": ""
+  "en": "Queen\n\"Shall I pass this rule on\n to the F.H. area?\"\nYes\nNo"
  },
  {
   "id": 45,

@@ -7,52 +7,52 @@
  {
   "id": 1,
   "ja": "（船！？\n　{0E:20}の船か！？）",
-  "en": ""
+  "en": "(A ship!?\n A {0E:20} ship!?)"
  },
  {
   "id": 2,
   "ja": "「我々には\n　戦意はありません」",
-  "en": ""
+  "en": "\"We have\n no hostile intent\""
  },
  {
   "id": 3,
   "ja": "「シド学園長にお話があります。\n　シド学園長は……」",
-  "en": ""
+  "en": "\"We have business with Headmaster Cid.\n Where is Headmaster Cid...\""
  },
  {
   "id": 4,
   "ja": "シド学園長\n「ここです」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Here\""
  },
  {
   "id": 5,
   "ja": "「シドさん\n　エルオーネを引き取りにきました。\n　ここはもう安全ではありませんよね？」",
-  "en": ""
+  "en": "\"Mr. Cid,\n we've come to take Ellone back.\n It's no longer safe here, is it?\""
  },
  {
   "id": 6,
   "ja": "シド学園長\n「……そうですね。\n　残念ですが、たしかにそうですね」",
-  "en": ""
+  "en": "Headmaster Cid\n\"...I suppose so.\n Sadly, that's certainly true\""
  },
  {
   "id": 7,
   "ja": "（エルオーネ？\n　あのウィンヒルのエルオーネか？）",
-  "en": ""
+  "en": "(Ellone?\n That Ellone from Winhill?)"
  },
  {
   "id": 8,
   "ja": "シド学園長\n「{03:30}。\n　君はエルオーネを知ってるはずです」{01}「ガーデンのどこかにいるはずだから\n　ここに連れて来てもらえますか？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}.\n You should know Ellone\"{01}\"She should be somewhere in Garden,\n so could you bring her here?\""
  },
  {
   "id": 9,
   "ja": "（っていうか、こいつらなんだ？\n　どういう関係なんだ？）",
-  "en": ""
+  "en": "(I mean, who are these people?\n What's their connection?)"
  },
  {
   "id": 10,
   "ja": "シド学園長\n「{03:30}？」",
-  "en": ""
+  "en": "Headmaster Cid\n\"{03:30}?\""
  },
  {
   "id": 11,
@@ -62,36 +62,36 @@
  {
   "id": 12,
   "ja": "シド学園長\n「エルオーネをここに\n　連れてきて下さい」",
-  "en": ""
+  "en": "Headmaster Cid\n\"Please bring Ellone\n here\""
  },
  {
   "id": 13,
   "ja": "シュウ\n「私も、あとで捜しに行くわ」",
-  "en": ""
+  "en": "Xu\n\"I'll go look for her later too\""
  },
  {
   "id": 14,
   "ja": "「……………」",
-  "en": ""
+  "en": "\"...............\""
  },
  {
   "id": 15,
   "ja": "「よろしく\n　お願いします」",
-  "en": ""
+  "en": "\"We're counting\n on you\""
  },
  {
   "id": 16,
   "ja": "（どうして人は人に頼るんだ？）",
-  "en": ""
+  "en": "(Why do people rely on others?)"
  },
  {
   "id": 17,
   "ja": "（自分のことは自分でなんとかすればいい）",
-  "en": ""
+  "en": "(You should just handle your own problems)"
  },
  {
   "id": 18,
   "ja": "（俺は今まで誰にも頼らずに生きてきた。\n　辛いことも苦しいことも飲み込んで\n　そうやって生きてきた）",
-  "en": ""
+  "en": "(I've lived until now without relying on anyone.\n Swallowing the hard and the painful things,\n that's how I've lived)"
  }
 ]

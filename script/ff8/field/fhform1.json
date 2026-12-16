@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "（線路を東へ進めば{0E:21}だ）",
-  "en": ""
+  "en": "(Follow the tracks east and it's {0E:21})"
  },
  {
   "id": 1,
@@ -12,21 +12,21 @@
  {
   "id": 2,
   "ja": "（大陸をつなぐ鉄道か……\n　もう、使われてないのか）",
-  "en": ""
+  "en": "(A railroad linking continents...\n No longer in use, huh)"
  },
  {
   "id": 3,
   "ja": "（歩いて{0E:21}へいくのか？）\n　そうしようか\n　いや、やめておこう",
-  "en": ""
+  "en": "(Walk to {0E:21}?)\n  Let's do that\n  No, better not"
  },
  {
   "id": 4,
   "ja": "（そうだな、そうしようか）",
-  "en": ""
+  "en": "(Right, let's do that)"
  },
  {
   "id": 5,
   "ja": "（いや、やめておこう、歩くにはやっぱり遠い）",
-  "en": ""
+  "en": "(No, better not, it's too far to walk after all)"
  }
 ]

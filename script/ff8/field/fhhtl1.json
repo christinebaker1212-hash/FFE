@@ -2,106 +2,106 @@
  {
   "id": 0,
   "ja": "「泊まるんなら、１００ギルだよ！\n　それとも何か必要かい？」\n休みたい\n買い物をしたい\nやめとく",
-  "en": ""
+  "en": "\"If you're stayin', it's 100 Gil!\n Or do you need somethin'?\"\nI want to rest\nI want to shop\nNever mind"
  },
  {
   "id": 1,
   "ja": "「あら～お金足りないみたね」",
-  "en": ""
+  "en": "\"Oh my~ looks like you're short on money\""
  },
  {
   "id": 2,
   "ja": "「ゆっくりお休み！」",
-  "en": ""
+  "en": "\"Rest well!\""
  },
  {
   "id": 3,
   "ja": "「また来ておくれ！」",
-  "en": ""
+  "en": "\"Come again!\""
  },
  {
   "id": 4,
   "ja": "「そうかい……」",
-  "en": ""
+  "en": "\"I see...\""
  },
  {
   "id": 5,
   "ja": "「先客が上で待ってるよ」",
-  "en": ""
+  "en": "\"Someone's waiting for you upstairs\""
  },
  {
   "id": 6,
   "ja": "「上に上がるんだろ？」\nああ、そうしよう\nいや、買い物が先だ",
-  "en": ""
+  "en": "\"You're goin' upstairs, right?\"\nYeah, I'll do that\nNo, shopping first"
  },
  {
   "id": 7,
   "ja": "「そうかい」",
-  "en": ""
+  "en": "\"I see\""
  },
  {
   "id": 8,
   "ja": "つい先ほど衝突いたしましたガーデンによる被害は……\n少ない模様です。では街の人の声をどうぞ……\n「どーんてな振動が凄くておどろいたあーいやほんと」",
-  "en": ""
+  "en": "Damage from the recent Garden collision...\nappears to be slight. Now, the townspeople...\n\"The 'kaboom' shakin' was huge, scared me\""
  },
  {
   "id": 9,
   "ja": "駅方面に現れた多数の兵隊により、緊張が高まっています。\nすでに駅長が向かった模様ですが戸締まりに御注意下さい\nでは街の人の声をどうぞ……\n「リーダー格の赤い兵隊は、まぬけな感じだったけどなあ……」",
-  "en": ""
+  "en": "Tension rises as soldiers mass near the station.\nThe Stationmaster went; please lock up.\nNow, the townspeople...\n\"The red one, the leader, seemed kinda dopey...\""
  },
  {
   "id": 10,
   "ja": "駅方面に現れた多数の兵隊は一掃された模様です。\nこれによりバトルについての議論が激化しそうです。\nではドープ駅長の声明が入りましたのでどうぞ\n「心中複雑です。しかし従来の指針を変えることなく……」",
-  "en": ""
+  "en": "The soldiers by the station seem wiped out.\nThis may heat up the debate over battle.\nHere's a statement from Stationmaster Dobe\n\"My feelings are mixed. Yet, unchanged...\""
  },
  {
   "id": 11,
   "ja": "駅方面に多数の兵隊が押しかけ大パニックです。\nでは街の人の声をどうぞ……\n「ういーくるなら来いってんだあ・へーたいどもお」",
-  "en": ""
+  "en": "Many soldiers swarm the station; mass panic.\nNow, the townspeople...\n\"Hic, c'mon, bring it on, ya sholdiers\""
  },
  {
   "id": 12,
   "ja": "銃を持った怪しいコートの男が街を徘徊しているとの噂に\n住民も警戒しています。それでは街の人の声です。\n「恐かったぁ……リフト近くに居た時は思わず引き返し……」",
-  "en": ""
+  "en": "Rumors of a shady coated man with a gun on the\nprowl have residents wary. The townspeople now.\n\"Scary... by the lift, I turned right back...\""
  },
  {
   "id": 13,
   "ja": "アーヴァイン\n「銃……そりゃあぶない」",
-  "en": ""
+  "en": "Irvine\n\"A gun... that's dangerous\""
  },
  {
   "id": 14,
   "ja": "アーヴァイン\n「コート……？」",
-  "en": ""
+  "en": "Irvine\n\"A coat...?\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「そりゃ、あやしい」",
-  "en": ""
+  "en": "Irvine\n\"That's suspicious\""
  },
  {
   "id": 16,
   "ja": "Ｆ．Ｈ．始まって以来の初の野外コンサートに盛況のようです\nでは作業場での声をどうぞ……\n「録音器が欲しいって注文で、忙しくなっちまったよ……」",
-  "en": ""
+  "en": "F.H.'s first-ever outdoor concert is a big hit\nNow, a voice from the workshop...\n\"Swamped with orders for recorders...\""
  },
  {
   "id": 17,
   "ja": "世界各地にて魔女の被害が広がっている模様です\nでは街の人の声をどうぞ……\n「魔女って……美人らしいね。いやこれってけっこー重要でない？」",
-  "en": ""
+  "en": "The Witch's damage seems to be spreading worldwide\nNow, the townspeople...\n\"The Witch... is a beauty, I hear. Isn't that key?\""
  },
  {
   "id": 18,
   "ja": "巨大な石柱が発見されたとの事です\nでは現地の特派員の声をどうぞ……\n「石柱ぢゃ。ああ石柱ぢゃ。石柱ぢゃ」",
-  "en": ""
+  "en": "A giant stone pillar has been discovered\nNow, our correspondent on the scene...\n\"A stone pillar. Aye, stone pillar. Stone pillar\""
  },
  {
   "id": 19,
   "ja": "信じられない情報ですが、エスタ方面から空が赤く変化し\n空から降ってくるモンスターの攻撃を受けている模様です\nでは街の人の声をどうぞ……\n「まーたく、あいつは生意気で……んで何にする？」",
-  "en": ""
+  "en": "Incredibly, the sky toward Esta has turned red,\nand it seems under attack by falling monsters\nNow, the townspeople...\n\"Honestly, that kid's cheeky... what'll it be?\""
  },
  {
   "id": 20,
   "ja": "つりじいさん\n「ほう、そうかえ」",
-  "en": ""
+  "en": "Old Fisherman\n\"Oh, is that so\""
  }
 ]

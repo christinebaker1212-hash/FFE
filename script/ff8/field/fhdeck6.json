@@ -2,22 +2,22 @@
  {
   "id": 0,
   "ja": "アーヴァイン\n「ちょ、ちょっと待って……」",
-  "en": ""
+  "en": "Irvine\n\"W-wait a sec...\""
  },
  {
   "id": 1,
   "ja": "アーヴァイン\n「なに、修理に入るって\n　こういう事を言うわけ～」",
-  "en": ""
+  "en": "Irvine\n\"What, so 'goin' in for repairs'\n means this kinda thing~\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「小さな工具で\n　コツコツやると思ったのか？」",
-  "en": ""
+  "en": "{03:30}\n\"Did you think they'd chip away\n at it with little tools?\""
  },
  {
   "id": 3,
   "ja": "アーヴァイン\n「いや……そうじゃないけど」",
-  "en": ""
+  "en": "Irvine\n\"Nah... not exactly\""
  },
  {
   "id": 4,
@@ -27,6 +27,6 @@
  {
   "id": 5,
   "ja": "アーヴァイン\n「こういう事には、たのもしーのね。\n　うちの班長……」",
-  "en": ""
+  "en": "Irvine\n\"With this kinda thing, he's real dependable.\n Our squad leader...\""
  }
 ]

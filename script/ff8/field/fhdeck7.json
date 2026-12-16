@@ -7,36 +7,36 @@
  {
   "id": 1,
   "ja": "「シド学園長\n　いらっしゃいますか！！」",
-  "en": ""
+  "en": "\"Is Headmaster Cid\n here!!\""
  },
  {
   "id": 2,
   "ja": "{03:30}\n「学園長はいない。\n　おまえたちは……\n　{0E:20}の船か？」",
-  "en": ""
+  "en": "{03:30}\n\"The Headmaster isn't here.\n Are you...\n a {0E:20} ship?\""
  },
  {
   "id": 3,
   "ja": "「我々はＳｅｅＤ！\n　これはイデアの船！\n　我々は魔女イデアのＳｅｅＤ！」",
-  "en": ""
+  "en": "\"We are SeeD!\n This is Edea's ship!\n We are the Witch Edea's SeeD!\""
  },
  {
   "id": 4,
   "ja": "（……ＳｅｅＤ！？）",
-  "en": ""
+  "en": "(...SeeD!?)"
  },
  {
   "id": 5,
   "ja": "「そちらへ行きます！\n　武器は持っていません！」",
-  "en": ""
+  "en": "\"We're coming over!\n We carry no weapons!\""
  },
  {
   "id": 6,
   "ja": "（……たしかに、子供のころは\n　自分１人でなんて無理だったさ）",
-  "en": ""
+  "en": "(...True, as a kid,\n doing it all on my own was impossible)"
  },
  {
   "id": 7,
   "ja": "（いろんな人に頼ってきたけど……）",
-  "en": ""
+  "en": "(I relied on all kinds of people, but...)"
  }
 ]
