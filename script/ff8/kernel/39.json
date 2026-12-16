@@ -2604,7 +2604,7 @@
   "off": 5012,
   "kind": "desc",
   "ja": "世界の謎を探る不思議マガジン　事件特集号",
-  "en": "Mystery mag on world riddles  Incidents Issue",
+  "en": "World mystery magazine: Incidents Issue",
   "max": 308
  },
  {
@@ -2620,7 +2620,7 @@
   "off": 5056,
   "kind": "desc",
   "ja": "世界の謎を探る不思議マガジン　写真特集号",
-  "en": "Mystery mag on world riddles  Photos Issue",
+  "en": "World mystery magazine: Photos Issue",
   "max": 308
  },
  {
@@ -2636,7 +2636,7 @@
   "off": 5101,
   "kind": "desc",
   "ja": "世界の謎を探る不思議マガジン　魔界特集号",
-  "en": "Mystery mag on world riddles  Demon World Issue",
+  "en": "World mystery magazine: Demon World Issue",
   "max": 308
  },
  {
@@ -2652,7 +2652,7 @@
   "off": 5145,
   "kind": "desc",
   "ja": "世界の謎を探る不思議マガジン　報道特集号",
-  "en": "Mystery mag on world riddles  News Issue",
+  "en": "World mystery magazine: News Issue",
   "max": 308
  }
 ]

@@ -204,7 +204,7 @@
   "off": 358,
   "kind": "desc",
   "ja": "敵単体のＨＰを　３／４にする魔法",
-  "en": "Magic that cuts one enemy's HP to  3/4",
+  "en": "Magic that cuts one enemy's HP to 3/4",
   "max": 288
  },
  {
@@ -460,7 +460,7 @@
   "off": 752,
   "kind": "desc",
   "ja": "一定時間　物理攻撃のダメージを減らします",
-  "en": "For a time  reduces physical damage",
+  "en": "Reduces physical damage for a time",
   "max": 288
  },
  {
@@ -476,7 +476,7 @@
   "off": 786,
   "kind": "desc",
   "ja": "一定時間　魔法攻撃のダメージを減らします",
-  "en": "For a time  reduces magic damage",
+  "en": "Reduces magic damage for a time",
   "max": 288
  },
  {
@@ -492,7 +492,7 @@
   "off": 821,
   "kind": "desc",
   "ja": "一定時間　魔法をはね返します",
-  "en": "For a time  bounces magic back",
+  "en": "Bounces magic back for a time",
   "max": 288
  },
  {
@@ -556,7 +556,7 @@
   "off": 930,
   "kind": "desc",
   "ja": "一定時間　スピードをはやくします",
-  "en": "For a time  raises speed",
+  "en": "Raises speed for a time",
   "max": 288
  },
  {
@@ -572,7 +572,7 @@
   "off": 955,
   "kind": "desc",
   "ja": "一定時間　スピードをおそくします",
-  "en": "For a time  lowers speed",
+  "en": "Lowers speed for a time",
   "max": 288
  },
  {
@@ -588,7 +588,7 @@
   "off": 981,
   "kind": "desc",
   "ja": "一定時間　動きを止めます",
-  "en": "For a time  stops movement",
+  "en": "Stops movement for a time",
   "max": 288
  },
  {
@@ -636,7 +636,7 @@
   "off": 1033,
   "kind": "desc",
   "ja": "眠らせます",
-  "en": "Puts to sleep",
+  "en": "Puts the target to sleep",
   "max": 288
  },
  {
@@ -668,7 +668,7 @@
   "off": 1059,
   "kind": "desc",
   "ja": "石化させます",
-  "en": "Turns to stone",
+  "en": "Turns the target to stone",
   "max": 288
  },
  {
@@ -748,7 +748,7 @@
   "off": 1140,
   "kind": "desc",
   "ja": "浮きます",
-  "en": "Makes float",
+  "en": "Makes the target float",
   "max": 288
  },
  {
