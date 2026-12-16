@@ -17,107 +17,107 @@
  {
   "id": 3,
   "ja": "サイファー\n「なんだよ、久しぶりに母校に\n　行こうと思ってたのによ」",
-  "en": ""
+  "en": "Seifer\n\"What's this?  And here I was thinkin'\n of visitin' my old school for once\""
  },
  {
   "id": 4,
   "ja": "{03:30}\n「だまれ」",
-  "en": ""
+  "en": "{03:30}\n\"Shut up\""
  },
  {
   "id": 5,
   "ja": "サイファー\n「おまえ、まませんせいを倒しに来たのか？\n　ガキの頃の恩は忘れたか？」",
-  "en": ""
+  "en": "Seifer\n\"You came to defeat Mama Teacher?\n Forgot what she did for you as a brat?\""
  },
  {
   "id": 6,
   "ja": "サイファー\n「{03:34}、おまえ、オレと戦えるのか？\n　１年前はよ……」",
-  "en": ""
+  "en": "Seifer\n\"{03:34}, can you fight me?\n A year ago...\""
  },
  {
   "id": 7,
   "ja": "{03:34}\n「やめて！」",
-  "en": ""
+  "en": "{03:34}\n\"Stop it!\""
  },
  {
   "id": 8,
   "ja": "サイファー\n「キスティス先生。\n　オレはかわいい教え子だろ？」",
-  "en": ""
+  "en": "Seifer\n\"Instructor Quistis.\n I'm your cute little student, right?\""
  },
  {
   "id": 9,
   "ja": "キスティス\n「そんなこと忘れたわ」",
-  "en": ""
+  "en": "Quistis\n\"I've forgotten all that\""
  },
  {
   "id": 10,
   "ja": "サイファー\n「セルフィ……だったよな。\n　あんまり話できなくて残念だよな」",
-  "en": ""
+  "en": "Seifer\n\"Selphie... wasn't it.\n Too bad we never got to talk much\""
  },
  {
   "id": 11,
   "ja": "セルフィ\n「べっつに～」",
-  "en": ""
+  "en": "Selphie\n\"Not reaa~lly\""
  },
  {
   "id": 12,
   "ja": "サイファー\n「よう、チキン野郎。\n　おまえとはいろいろあったよな？」",
-  "en": ""
+  "en": "Seifer\n\"Yo, chicken boy.\n You and me've been through a lot, huh?\""
  },
  {
   "id": 13,
   "ja": "ゼル\n「おう！　決着つけてやる！」",
-  "en": ""
+  "en": "Zell\n\"Yeah!  I'm gonna settle this!\""
  },
  {
   "id": 14,
   "ja": "サイファー\n「そこのおまえ、このガーデンの生徒だろ？\n　いる場所、間違ってるんじゃねえのか？」",
-  "en": ""
+  "en": "Seifer\n\"You there, you're a student here, right?\n Ain't you standin' on the wrong side?\""
  },
  {
   "id": 15,
   "ja": "アーヴァイン\n「こっち側が気に入ってるんだよ～」",
-  "en": ""
+  "en": "Irvine\n\"I like it on this side~\""
  },
  {
   "id": 16,
   "ja": "{03:30}\n「俺たちの気持ちを\n　ぐらつかせようとしても無駄だ」{01}「あんたは何者でもない。\n　あんたは、ただの『敵』だ。\n　あんたの言葉は届かない」",
-  "en": ""
+  "en": "{03:30}\n\"Trying to shake us\n is pointless\"{01}\"You're nobody.\n You're just an 'enemy'.\n Your words won't reach us\""
  },
  {
   "id": 17,
   "ja": "{03:30}\n「あんた、俺たちにとって\n　モンスターと同じだ」",
-  "en": ""
+  "en": "{03:30}\n\"To us, you're\n the same as a monster\""
  },
  {
   "id": 18,
   "ja": "サイファー\n「モンスターと同じだあ？」",
-  "en": ""
+  "en": "Seifer\n\"Same as a monster, huh?\""
  },
  {
   "id": 19,
   "ja": "サイファー\n「オレは魔女イデアの騎士だ」",
-  "en": ""
+  "en": "Seifer\n\"I'm Witch Edea's Knight\""
  },
  {
   "id": 20,
   "ja": "サイファー\n「群れて襲いかかるモンスター」",
-  "en": ""
+  "en": "Seifer\n\"Monsters that swarm and attack\""
  },
  {
   "id": 21,
   "ja": "サイファー\n「そりゃ、おまえたちだ」",
-  "en": ""
+  "en": "Seifer\n\"That's you guys\""
  },
  {
   "id": 22,
   "ja": "{03:30}\n「サイファーを見張ってくれ」",
-  "en": ""
+  "en": "{03:30}\n\"Keep an eye on Seifer\""
  },
  {
   "id": 23,
   "ja": "サイファー\n「おまえら……まませんせいには\n　勝てねえな……」",
-  "en": ""
+  "en": "Seifer\n\"You guys... can't beat\n Mama Teacher...\""
  },
  {
   "id": 24,
@@ -127,6 +127,6 @@
  {
   "id": 25,
   "ja": "（この下は……{06:25}【大講堂】{06:27}か……？）",
-  "en": ""
+  "en": "(Below here is... the {06:25}[Auditorium]{06:27}...?)"
  }
 ]

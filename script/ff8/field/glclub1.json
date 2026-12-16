@@ -7,267 +7,267 @@
  {
   "id": 1,
   "ja": "「いらっしゃいませ！\n　いつもの特等席、どうぞぉ」",
-  "en": ""
+  "en": "\"Welcome!\n Your usual special seat, right this way\""
  },
  {
   "id": 2,
   "ja": "（もちっと歩きまわっか）\n（ありがたい！）\n{06:21}（なんだこれは！）{06:27}",
-  "en": ""
+  "en": "(Gonna walk around a little more)\n(Much obliged!)\n{06:21}(What is this!){06:27}"
  },
  {
   "id": 3,
   "ja": "{06:21}（なんだこれは！）{06:27}",
-  "en": ""
+  "en": "{06:21}(What is this!){06:27}"
  },
  {
   "id": 4,
   "ja": "（もちっと歩きまわっか）\n（早く座ろ～ぜえ）\n{06:21}（どういうことなんだ？）{06:27}",
-  "en": ""
+  "en": "(Gonna walk around a little more)\n(Let's sit down already)\n{06:21}(What's going on?){06:27}"
  },
  {
   "id": 5,
   "ja": "{06:21}（どういうことなんだ？）{06:27}",
-  "en": ""
+  "en": "{06:21}(What's going on?){06:27}"
  },
  {
   "id": 6,
   "ja": "ラグナ\n「もすこし、うろつくわ」",
-  "en": ""
+  "en": "Laguna\n\"I'm gonna wander a bit more\""
  },
  {
   "id": 7,
   "ja": "ラグナ\n「ありがとね」",
-  "en": ""
+  "en": "Laguna\n\"Thanks a bunch\""
  },
  {
   "id": 8,
   "ja": "ラグナ\n「はぁ？」",
-  "en": ""
+  "en": "Laguna\n\"Huh?\""
  },
  {
   "id": 9,
   "ja": "ラグナ\n「なんだ？」",
-  "en": ""
+  "en": "Laguna\n\"What the?\""
  },
  {
   "id": 10,
   "ja": "キロス\n「どうかしたのか？」",
-  "en": ""
+  "en": "Kiros\n\"Is something wrong?\""
  },
  {
   "id": 11,
   "ja": "ラグナ\n「あ……んと、わかんねえ」",
-  "en": ""
+  "en": "Laguna\n\"Ah... um, I dunno\""
  },
  {
   "id": 12,
   "ja": "ラグナ\n「あ……んと、なんだろな？」",
-  "en": ""
+  "en": "Laguna\n\"Ah... um, what is it?\""
  },
  {
   "id": 13,
   "ja": "ウォード\n「もしかして……\n　頭ん中、ザワザワするんじゃないのか？」",
-  "en": ""
+  "en": "Ward\n\"Don't tell me...\n your head's all buzzin' inside?\""
  },
  {
   "id": 14,
   "ja": "ラグナ\n「お、おう……おまえもか？」",
-  "en": ""
+  "en": "Laguna\n\"Y-yeah... you too?\""
  },
  {
   "id": 15,
   "ja": "ウォード\n「ティンバーあたりからなんだよなあ」",
-  "en": ""
+  "en": "Ward\n\"Started around Timber, huh\""
  },
  {
   "id": 16,
   "ja": "キロス\n「私もだ……」",
-  "en": ""
+  "en": "Kiros\n\"Me too...\""
  },
  {
   "id": 17,
   "ja": "ウォード\n「俺ら、疲れてるな、うん。\n　飲めばなおる、飲めばなおるさ」",
-  "en": ""
+  "en": "Ward\n\"We're tired, yeah.\n A drink'll fix it, a drink'll fix it\""
  },
  {
   "id": 18,
   "ja": "ラグナ\n「だまれダマレ黙れ！」",
-  "en": ""
+  "en": "Laguna\n\"Shut up shuddup SHUT UP!\""
  },
  {
   "id": 19,
   "ja": "{06:21}（夢……？）{06:27}",
-  "en": ""
+  "en": "{06:21}(A dream...?){06:27}"
  },
  {
   "id": 20,
   "ja": "{06:21}（ラグナかっこいい～）{06:27}",
-  "en": ""
+  "en": "{06:21}(Laguna's so cool~){06:27}"
  },
  {
   "id": 21,
   "ja": "{06:21}（なんだよこれッ！\n　オレ、どうなってるんだよッ！）{06:27}",
-  "en": ""
+  "en": "{06:21}(What the hell is this!\n What's happening to me!){06:27}"
  },
  {
   "id": 22,
   "ja": "ラグナ\n「着席！」",
-  "en": ""
+  "en": "Laguna\n\"Be seated!\""
  },
  {
   "id": 23,
   "ja": "ラグナ\n「パーッと行くだろ？　パーッと！」",
-  "en": ""
+  "en": "Laguna\n\"We're gonna live it up, right?  Live it up!\""
  },
  {
   "id": 24,
   "ja": "「ご注文は？」",
-  "en": ""
+  "en": "\"Your order?\""
  },
  {
   "id": 25,
   "ja": "ラグナ\n「いつもの！」",
-  "en": ""
+  "en": "Laguna\n\"The usual!\""
  },
  {
   "id": 26,
   "ja": "キロス\n「私も」",
-  "en": ""
+  "en": "Kiros\n\"Same\""
  },
  {
   "id": 27,
   "ja": "ウォード\n「どんどんたのむぜ！」",
-  "en": ""
+  "en": "Ward\n\"Keep 'em comin'!\""
  },
  {
   "id": 28,
   "ja": "ウォード\n「さて、ラグナくん。\n　あこがれのジュリアの登場だな」",
-  "en": ""
+  "en": "Ward\n\"Well now, Laguna-kun.\n Here comes your dream girl, Julia\""
  },
  {
   "id": 29,
   "ja": "キロス\n「今夜こそ行ってみようか」",
-  "en": ""
+  "en": "Kiros\n\"Tonight's the night you go for it\""
  },
  {
   "id": 30,
   "ja": "ウォード\n「ほら、行けよ」",
-  "en": ""
+  "en": "Ward\n\"Go on, go\""
  },
  {
   "id": 31,
   "ja": "ラグナ\n「何言ってんだよ！\n　ジュリアは仕事中だぜ」",
-  "en": ""
+  "en": "Laguna\n\"Whaddya talkin' about!\n Julia's working\""
  },
  {
   "id": 32,
   "ja": "キロス\n「君は期待をうらぎれない男だ。\n　さあ、ステージへ行きアピールしてくるのだ」",
-  "en": ""
+  "en": "Kiros\n\"You're a man who won't betray expectations.\n Now, go to the stage and make your pitch\""
  },
  {
   "id": 33,
   "ja": "ラグナ\n「バカバカしい」",
-  "en": ""
+  "en": "Laguna\n\"Ridiculous\""
  },
  {
   "id": 34,
   "ja": "ウォード\n「などと言いつつ\n　立ち上がるラグナくんであった」",
-  "en": ""
+  "en": "Ward\n\"So said Laguna-kun,\n as he got to his feet\""
  },
  {
   "id": 35,
   "ja": "キロス\n「この程度の任務を\n　果たせない男の席は\n　ここにはないのだが」",
-  "en": ""
+  "en": "Kiros\n\"A man who can't carry out\n a mission of this level\n has no seat here\""
  },
  {
   "id": 36,
   "ja": "ウォード\n「な～にダンマリになってるんだ？\n　気持ち悪いぞ」",
-  "en": ""
+  "en": "Ward\n\"Wha~t're you clammin' up for?\n It's creepy\""
  },
  {
   "id": 37,
   "ja": "キロス\n「ビビってるなラグナくん」",
-  "en": ""
+  "en": "Kiros\n\"You're scared, Laguna-kun\""
  },
  {
   "id": 38,
   "ja": "ウォード\n「明日になればガルバディア全軍に\n　おまえの腰抜けぶりが伝わるぜ？」",
-  "en": ""
+  "en": "Ward\n\"By tomorrow, the whole Galbadian Army\n is gonna know what a wuss you are, y'know?\""
  },
  {
   "id": 39,
   "ja": "キロス\n「ラグナ、行って来い」{01}「私たち兵隊さんに\n　次のチャンスはないかもしれない」",
-  "en": ""
+  "en": "Kiros\n\"Laguna, go on\"{01}\"For us soldier boys,\n there may not be a next chance\""
  },
  {
   "id": 40,
   "ja": "ウォード\n「おいおい、別に口説いて来いって\n　言ってるわけじゃねえんだ」{01}「ちょ～っと目線もらえれば\n　それで上等だろ？」",
-  "en": ""
+  "en": "Ward\n\"Hey, hey, we ain't sayin'\n go and hit on her\"{01}\"If you can just get her to\n glance at you a li~ttle, that's plenty, right?\""
  },
  {
   "id": 41,
   "ja": "ウォード\n「すげえぞラグナ！\n　ほれほれ、席に戻れよ！」",
-  "en": ""
+  "en": "Ward\n\"That's somethin', Laguna!\n Go on, go on, back to your seat!\""
  },
  {
   "id": 42,
   "ja": "ウォード\n「おまえ、ジュリアと話なんかできるのか？\n　ハイセンスでオシャレな会話だぞ？」",
-  "en": ""
+  "en": "Ward\n\"Can you even talk to Julia?\n Classy, stylish conversation, y'know?\""
  },
  {
   "id": 43,
   "ja": "ラグナ\n「大丈夫だって！\n　シャレた会話はまかせとけ、だ」",
-  "en": ""
+  "en": "Laguna\n\"I'm tellin' ya I'm fine!\n Leave the stylish conversation to me\""
  },
  {
   "id": 44,
   "ja": "キロス\n「あんたのは……会話と呼ばないな、普通。\n　一方的にしゃべるだけだからな」",
-  "en": ""
+  "en": "Kiros\n\"Yours is... not usually called conversation.\n You just talk at people\""
  },
  {
   "id": 45,
   "ja": "キロス\n「足のマッサージは忘れずにな」",
-  "en": ""
+  "en": "Kiros\n\"Don't forget to massage your leg\""
  },
  {
   "id": 46,
   "ja": "ウォード\n「ジュリアの前で足つっちまって\n　のたうちまわるラグナ……情けねえ」",
-  "en": ""
+  "en": "Ward\n\"Laguna, gettin' a leg cramp in front of Julia,\n writhin' around... pathetic\""
  },
  {
   "id": 47,
   "ja": "ラグナ\n「そういうこと言うなって！\n　本当になったらどうすんだよ！」",
-  "en": ""
+  "en": "Laguna\n\"Don't say stuff like that!\n What if it really happens!\""
  },
  {
   "id": 48,
   "ja": "（なんだこれはいったいどういうこった？\n　{06:21}……なんだこれは？　いったい、どういうことだ？{06:27}）",
-  "en": ""
+  "en": "(What is this, what the heck's goin' on?\n {06:21}...What is this?  What the hell is going on?{06:27})"
  },
  {
   "id": 49,
   "ja": "（オレ、夢見てるのか？\n　{06:21}……これは夢だ……そう思うのが一番楽だ{06:27}）",
-  "en": ""
+  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so{06:27})"
  },
  {
   "id": 50,
   "ja": "（いや、これは夢じゃない！\n　{06:21}……夢にしてはなんか変だ{06:27}）",
-  "en": ""
+  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off{06:27})"
  },
  {
   "id": 51,
   "ja": "（……オレはいつも自分のことばかりしゃべって\n　失敗するんだ。ずっとそうだった。\n　よし、今日はジュリアの話をじっくり聞くぞ）",
-  "en": ""
+  "en": "(...I always end up talkin' about myself\n and blowin' it. It's always been like that.\n Okay, today I'm gonna really listen to Julia)"
  },
  {
   "id": 52,
   "ja": "（大人のみりき{06:21}みりき？{06:27}ってやつで\n　ジュリアの悩みにこたえてやるか）",
-  "en": ""
+  "en": "(With that grown-up charmisma{06:21}charmisma?{06:27}, I'll\n help Julia out with her troubles)"
  },
  {
   "id": 53,
   "ja": "（{06:21}……夢なら……さめてくれ{06:27}）",
-  "en": ""
+  "en": "({06:21}...If this is a dream... let me wake up{06:27})"
  },
  {
   "id": 54,
@@ -287,337 +287,337 @@
  {
   "id": 57,
   "ja": "キロス\n「よくやったラグナくん」",
-  "en": ""
+  "en": "Kiros\n\"Well done, Laguna-kun\""
  },
  {
   "id": 58,
   "ja": "ウォード\n「作戦成功だ！」",
-  "en": ""
+  "en": "Ward\n\"Mission accomplished!\""
  },
  {
   "id": 59,
   "ja": "キロス\n「まあ、座れよ」",
-  "en": ""
+  "en": "Kiros\n\"Well, have a seat\""
  },
  {
   "id": 60,
   "ja": "ウォード\n「本当にやるとは思わなかったぜ。\n　俺たち査定＋１だ」",
-  "en": ""
+  "en": "Ward\n\"Didn't think you'd actually do it.\n That's +1 on our evaluations\""
  },
  {
   "id": 61,
   "ja": "キロス\n「しかし、情けない姿をジュリアに見せた。\n　男気－３ってところか」",
-  "en": ""
+  "en": "Kiros\n\"But you showed Julia a pathetic sight.\n I'd say manliness -3\""
  },
  {
   "id": 62,
   "ja": "ラグナ\n「なんとでも言えよ」",
-  "en": ""
+  "en": "Laguna\n\"Say whatever you want\""
  },
  {
   "id": 63,
   "ja": "ラグナ\n「はぁ……」",
-  "en": ""
+  "en": "Laguna\n\"Sigh...\""
  },
  {
   "id": 64,
   "ja": "ラグナ\n「ジュリア、きれいだよなあ」",
-  "en": ""
+  "en": "Laguna\n\"Julia's so pretty, huh\""
  },
  {
   "id": 65,
   "ja": "キロス\n「あ」",
-  "en": ""
+  "en": "Kiros\n\"Ah\""
  },
  {
   "id": 66,
   "ja": "ウォード\n「うおっ……」",
-  "en": ""
+  "en": "Ward\n\"Whoa...\""
  },
  {
   "id": 67,
   "ja": "キロス\n「ラグナくん、私たちはこれで失礼する」",
-  "en": ""
+  "en": "Kiros\n\"Laguna-kun, we'll be taking our leave\""
  },
  {
   "id": 68,
   "ja": "ウォード\n「ここはボクたちのおごりだ。\n　ゆっくりしていきたまえ、ラグナくん」",
-  "en": ""
+  "en": "Ward\n\"This one's on us.\n Take your time, Laguna-kun\""
  },
  {
   "id": 69,
   "ja": "ラグナ\n「な、なんだよ！\n　もう少しいいだろ？」",
-  "en": ""
+  "en": "Laguna\n\"Wh-what!\n Stay a little longer, c'mon\""
  },
  {
   "id": 70,
   "ja": "ラグナ\n「あ」",
-  "en": ""
+  "en": "Laguna\n\"Ah\""
  },
  {
   "id": 71,
   "ja": "ジュリア\n「座っていい？」",
-  "en": ""
+  "en": "Julia\n\"Mind if I sit?\""
  },
  {
   "id": 72,
   "ja": "ジュリア\n「邪魔しちゃったかな？」",
-  "en": ""
+  "en": "Julia\n\"Am I interrupting?\""
  },
  {
   "id": 73,
   "ja": "ラグナ\n「ぜ、ぜぜん」",
-  "en": ""
+  "en": "Laguna\n\"N-nnot at all\""
  },
  {
   "id": 74,
   "ja": "ラグナ\n「ど、どぞう」",
-  "en": ""
+  "en": "Laguna\n\"P-pleash\""
  },
  {
   "id": 75,
   "ja": "（まいったぜジュリアだぜ本物だぜ\n　どうするよキロスウォード助けてくれよ\n　何話したらいいんだよでもきれいだいいにおい）\n　　　　{06:21}（こいつ……何も考えてないのか？）{06:27}",
-  "en": ""
+  "en": "(Oh man it's Julia it's the real deal\n what do I do Kiros Ward help me out here\n what to say but she's pretty she smells nice)\n      {06:21}(This guy... isn't he thinking at all?){06:27}"
  },
  {
   "id": 76,
   "ja": "{06:21}（……いごこち悪いな）{06:27}",
-  "en": ""
+  "en": "{06:21}(...This is uncomfortable){06:27}"
  },
  {
   "id": 77,
   "ja": "ジュリア\n「落着いた？」",
-  "en": ""
+  "en": "Julia\n\"Calmed down?\""
  },
  {
   "id": 78,
   "ja": "ラグナ\n「なんとか」",
-  "en": ""
+  "en": "Laguna\n\"Sorta\""
  },
  {
   "id": 79,
   "ja": "ジュリア\n「……足、大丈夫？」",
-  "en": ""
+  "en": "Julia\n\"...Is your leg okay?\""
  },
  {
   "id": 80,
   "ja": "ラグナ\n「あ、足？　ああ、これ？\n　いつものことだから大丈夫」{01}「なんか知らないけど\n　緊張すると足つっちゃうんだ」",
-  "en": ""
+  "en": "Laguna\n\"M-my leg?  Oh, this?\n It happens all the time, so it's fine\"{01}\"I dunno why, but\n when I get nervous my leg cramps up\""
  },
  {
   "id": 81,
   "ja": "ジュリア\n「緊張したの？」",
-  "en": ""
+  "en": "Julia\n\"You got nervous?\""
  },
  {
   "id": 82,
   "ja": "ラグナ\n「そりゃもう。\n　今だってさ……」",
-  "en": ""
+  "en": "Laguna\n\"You bet.\n Even right now...\""
  },
  {
   "id": 83,
   "ja": "ジュリア\n「リラックスしてよ」{01}「私のせいで人が緊張するのって\n　困っちゃうなあ」",
-  "en": ""
+  "en": "Julia\n\"Relax\"{01}\"It's a bit troubling when\n I make people nervous\""
  },
  {
   "id": 84,
   "ja": "ラグナ\n「あ、ごめん」",
-  "en": ""
+  "en": "Laguna\n\"Ah, sorry\""
  },
  {
   "id": 85,
   "ja": "ジュリア\n「あのね、提案なんだけど……\n　（私の部屋で話さない？\n　　ここに部屋を借りてるの）」",
-  "en": ""
+  "en": "Julia\n\"Say, I have a suggestion...\n (Why don't we talk in my room?\n   I'm renting a room here)\""
  },
  {
   "id": 86,
   "ja": "ラグナ\n「へ、部屋に！？」",
-  "en": ""
+  "en": "Laguna\n\"Y-your room!?\""
  },
  {
   "id": 87,
   "ja": "ジュリア\n「だって……」{01}「（ここ、話しにくい雰囲気でしょ？\n　　みんな聞き耳たててる）」",
-  "en": ""
+  "en": "Julia\n\"Well...\"{01}\"(It's hard to talk in here, isn't it?\n   Everyone's eavesdropping)\""
  },
  {
   "id": 88,
   "ja": "ジュリア\n「もし良ければ来てほしいの。\n　お話ししたいって思ってたんだ」",
-  "en": ""
+  "en": "Julia\n\"I'd like you to come, if you don't mind.\n I've been wanting to talk with you\""
  },
  {
   "id": 89,
   "ja": "ジュリア\n「いや？」",
-  "en": ""
+  "en": "Julia\n\"No?\""
  },
  {
   "id": 90,
   "ja": "ラグナ\n「そんなバカな！」",
-  "en": ""
+  "en": "Laguna\n\"No way!\""
  },
  {
   "id": 91,
   "ja": "ジュリア\n「じゃあ、先に行って待ってる。\n　部屋は……フロントで聞いてね」",
-  "en": ""
+  "en": "Julia\n\"Then I'll go ahead and wait.\n For the room... ask at the front desk\""
  },
  {
   "id": 92,
   "ja": "（なんだこれはいったいどういうこった？\n　{06:21}……なんだこれは？　いったい、どういうことだ？{06:27}）",
-  "en": ""
+  "en": "(What is this, what the heck's goin' on?\n {06:21}...What is this?  What the hell is going on?{06:27})"
  },
  {
   "id": 93,
   "ja": "（オレ、夢見てるのか？\n　{06:21}……これは夢だ……そう思うのが一番楽だ{06:27}）",
-  "en": ""
+  "en": "(Am I dreamin'?\n {06:21}...It's a dream... easiest to think so{06:27})"
  },
  {
   "id": 94,
   "ja": "（いや、これは夢じゃない！\n　{06:21}……夢にしてはなんか変だ{06:27}）",
-  "en": ""
+  "en": "(No, this ain't a dream!\n {06:21}...For a dream, something's off{06:27})"
  },
  {
   "id": 95,
   "ja": "（ジュリアがオレと話したいだと。\n　　　　{06:21}……こいつの頭の中……うるさいな{06:27}）",
-  "en": ""
+  "en": "(Julia says she wants to talk with me.\n      {06:21}...It's noisy... in this guy's head{06:27})"
  },
  {
   "id": 96,
   "ja": "（しかも２人きりでだってよ。\n　どうするどうするラグナさんよ{06:21}勝手にしてくれ{06:27}）",
-  "en": ""
+  "en": "(And just the two of us, she says.\n What now, what now, Laguna{06:21}Do what you want{06:27})"
  },
  {
   "id": 97,
   "ja": "（……オレはいつも自分のことばかりしゃべって\n　失敗するんだ。ずっとそうだった。\n　よし、今日はジュリアの話をじっくり聞くぞ）",
-  "en": ""
+  "en": "(...I always end up talkin' about myself\n and blowin' it. It's always been like that.\n Okay, today I'm gonna really listen to Julia)"
  },
  {
   "id": 98,
   "ja": "（大人のみりき{06:21}みりき？{06:27}ってやつで\n　ジュリアの悩みにこたえてやるか）",
-  "en": ""
+  "en": "(With that grown-up charmisma{06:21}charmisma?{06:27}, I'll\n help Julia out with her troubles)"
  },
  {
   "id": 99,
   "ja": "（{06:21}……夢なら……さめてくれ{06:27}）",
-  "en": ""
+  "en": "({06:21}...If this is a dream... let me wake up{06:27})"
  },
  {
   "id": 100,
   "ja": "「ちょ～っと待ってくださいねぇ」",
-  "en": ""
+  "en": "\"Ju~st a moment, please\""
  },
  {
   "id": 101,
   "ja": "「ラグナさ～ん。\n　ジュリアさんの邪魔しちゃ\n　ダメですよぉ」",
-  "en": ""
+  "en": "\"Mr. Lagu~na.\n You mustn't bother\n Miss Julia\""
  },
  {
   "id": 102,
   "ja": "「なんだかスゴイことに\n　なってきましたねぇ、ラグナさん」",
-  "en": ""
+  "en": "\"Things are getting\n pretty amazing, Mr. Laguna\""
  },
  {
   "id": 103,
   "ja": "「一般兵よ、知ってると思うが\n　私はジュリアの私設ボディーガードだ。\n　おとなしくしているんだぞ」",
-  "en": ""
+  "en": "\"Private, as I believe you know,\n I am Julia's personal bodyguard.\n You keep quiet now\""
  },
  {
   "id": 104,
   "ja": "「一般兵よ……\n　オレの至福の時……邪魔するな」",
-  "en": ""
+  "en": "\"Private...\n my moment of bliss... don't ruin it\""
  },
  {
   "id": 105,
   "ja": "「一般兵よ……\n　ジュリアに近づいたな……\n　どうしてくれようどうしてくれよう……」",
-  "en": ""
+  "en": "\"Private...\n you got close to Julia...\n what to do with you, what to do with you...\""
  },
  {
   "id": 106,
   "ja": "「一般兵のくせに……\n　ジュリアとジュリアとジュリアと……\n　イジワルしてやるイジワルしてやる……\n　遠くの戦場へ……世界の果ての戦場へ……」",
-  "en": ""
+  "en": "\"A mere private...\n with Julia, with Julia, with Julia...\n I'll get you for this, I'll get you for this...\n to a far-off front... the world's-end front...\""
  },
  {
   "id": 107,
   "ja": "「本日、工兵部隊に配属された……\n　えーあー……と、その……\n　ど、どうぞ、よろしくであります」{01}「この輝かしいスタートの日！\n　誰が止めようとも、私……ぜひ、ぜひ\n　自分自身にカンペー……いや、乾杯を！」",
-  "en": ""
+  "en": "\"Today I was assigned to the Engineer Corps...\n uh, er... um, well...\n p-pleased to make your acquaintance, sir\"{01}\"On this day of my glorious start!\n No matter who tries to stop me, I... must, must\n make a toasht... I mean, a toast to myself!\""
  },
  {
   "id": 108,
   "ja": "「ジュリアのピアノを聞きながら……\n　こんな日を迎えられるとは……」{01}「くぅ～～！！\n　サイッコ～～に素敵な夜であります！！」",
-  "en": ""
+  "en": "\"Listening to Julia's piano...\n to think I'd see a day like this...\"{01}\"Kuuuh!!\n What a mosht wonderful night, sir!!\""
  },
  {
   "id": 109,
   "ja": "「今日は私の特別な日であります。\n　それなのに……\n　ジュリアはあなたを選んだ」{01}「なぜでありますか！？\n　どうしてでありますか！？」{01}「なぜ……よりによって\n　私の特別な日でなきゃならんのですか！？」",
-  "en": ""
+  "en": "\"Today is my special day, sir.\n And yet...\n Julia chose you\"{01}\"Why, sir!?\n How come, sir!?\"{01}\"Why... of all days\n did it have to be my special day!?\""
  },
  {
   "id": 110,
   "ja": "（マズイって！\n　ジュリアの邪魔しちゃダメだ、オレ！）",
-  "en": ""
+  "en": "(Bad idea!\n I can't go botherin' Julia!)"
  },
  {
   "id": 111,
   "ja": "（ダメダメダメ！）",
-  "en": ""
+  "en": "(No no no!)"
  },
  {
   "id": 112,
   "ja": "（ここで逃げ出したら、あいつらから\n　一生腰抜け呼ばわりされちまう）",
-  "en": ""
+  "en": "(If I run off now, those guys'll\n call me a wuss for the rest of my life)"
  },
  {
   "id": 113,
   "ja": "（おれは任務遂行したんだからよ、\n　どうどうとあいつらに報告するんだ）",
-  "en": ""
+  "en": "(I carried out the mission, see,\n so I'll report to those guys, proud and tall)"
  },
  {
   "id": 114,
   "ja": "「熱い視線、感じてくれたのね！\n　私と勝負しようってのね！」",
-  "en": ""
+  "en": "\"You felt my burning gaze!\n You want a match with me!\""
  },
  {
   "id": 115,
   "ja": "「カードで勝負よ！」\nはい\nいいえ",
-  "en": ""
+  "en": "\"Let's have a card match!\"\nYes\nNo"
  },
  {
   "id": 116,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことバラムのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Balamb rules with ours\n and play a game\""
  },
  {
   "id": 117,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことガルバディアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Galbadia rules with ours\n and play a game\""
  },
  {
   "id": 118,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことトラビアのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Trabia rules with ours\n and play a game\""
  },
  {
   "id": 119,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことセントラのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Centra rules with ours\n and play a game\""
  },
  {
   "id": 120,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことドールのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Dollet rules with ours\n and play a game\""
  },
  {
   "id": 121,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことＦ．Ｈ．のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the F.H. rules with ours\n and play a game\""
  },
  {
   "id": 122,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「ここと宇宙のルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Space rules with ours\n and play a game\""
  },
  {
   "id": 123,
   "ja": "「君、このエリアにはないルールを\n　知っているみたいね」{01}「こことエスタのルールをまぜて\n　ゲームをやりましょう」",
-  "en": ""
+  "en": "\"You look like you know rules\n not found in this area\"{01}\"Let's mix in the Esta rules with ours\n and play a game\""
  },
  {
   "id": 124,
