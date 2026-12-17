@@ -157,13 +157,18 @@ def name_entry(x, area):
 
 R15 = 0x801E6000                       # junction menu overlay load address
 JGF_NAME_JAL = 0x801EC5B4              # junctioned-G.F. grid: jal 0x8002C538 (bold text)
-JGF_X = [  # (address, old, new): x = left + 22 + 74 * (index & 1)  ->  left + 5 + 84 * (index & 1)
+JGF_XY = [  # (address, old, new): x = left + 22 + 74 * (index & 1)  ->  left + 5 + 84 * (index & 1)
     (0x801EC550, 0x000510C0, 0x00051080),   # sll v0,a1,3  -> sll v0,a1,2   (4)
     #  0x801EC554  addu v0,v0,a1                                            (5)
     (0x801EC558, 0x00021080, 0x00021080),   # sll v0,v0,2                    (20)
     #  0x801EC55C  addu v0,v0,a1                                            (21)
     (0x801EC560, 0x00021040, 0x00021080),   # sll v0,v0,1  -> sll v0,v0,2   (84)
     (0x801EC564, 0x24420016, 0x24420005),   # addiu v0,v0,22 -> 5
+    # y = top + 6 + 11 * row  ->  top + 5 + 10 * row (v1 = 2 * row on entry)
+    (0x801EC56C, 0x00661821, 0x00031880),   # addu v1,v1,a2 -> sll v1,v1,2   (8)
+    (0x801EC570, 0x00031880, 0x00661821),   # sll v1,v1,2   -> addu v1,v1,a2 (9)
+    (0x801EC574, 0x00661823, 0x00661821),   # subu v1,v1,a2 -> addu v1,v1,a2 (10)
+    (0x801EC578, 0x24630006, 0x24630005),   # addiu v1,v1,6 -> 5
 ]
 
 def junction_gf(x):
@@ -172,7 +177,9 @@ def junction_gf(x):
     but not "Quetzacoatl" or "Pandemonium".  Draw them with the system font (same arguments as
     the bold routine), start the left column 5 pixels from the window's left edge instead of 22, and put
     the columns 84 apart: the widest names (Pandemonium 78, Sabotender 68) then clear each other
-    and the window's right edge."""
+    and the window's right edge.  The system font is taller (capitals 8 rows, descenders 3 more),
+    so with all 16 junctioned the 8th row ran into the window's bottom edge: rows 10 apart instead
+    of 11, one pixel higher, centre the 8 rows in the window (4 pixels above, 5 below)."""
     import asm
     x = bytearray(x)
     def word(a): return struct.unpack_from('<I', x, a - R15)[0]
@@ -180,7 +187,7 @@ def junction_gf(x):
     assert word(JGF_NAME_JAL) == asm.jal(BOLD_TEXT)
     put(JGF_NAME_JAL, asm.jal(SYS_TEXT))
     assert word(0x801EC554) == word(0x801EC55C) == 0x00451021   # addu v0,v0,a1
-    for a, old, new in JGF_X:
+    for a, old, new in JGF_XY:
         assert word(a) == old, hex(a)
         put(a, new)
     return bytes(x)
