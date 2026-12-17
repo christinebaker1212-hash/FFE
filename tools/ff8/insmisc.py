@@ -155,6 +155,36 @@ def name_entry(x, area):
         put(a, new)
     return bytes(x)
 
+R15 = 0x801E6000                       # junction menu overlay load address
+JGF_NAME_JAL = 0x801EC5B4              # junctioned-G.F. grid: jal 0x8002C538 (bold text)
+JGF_X = [  # (address, old, new): x = left + 22 + 74 * (index & 1)  ->  left + 5 + 84 * (index & 1)
+    (0x801EC550, 0x000510C0, 0x00051080),   # sll v0,a1,3  -> sll v0,a1,2   (4)
+    #  0x801EC554  addu v0,v0,a1                                            (5)
+    (0x801EC558, 0x00021080, 0x00021080),   # sll v0,v0,2                    (20)
+    #  0x801EC55C  addu v0,v0,a1                                            (21)
+    (0x801EC560, 0x00021040, 0x00021080),   # sll v0,v0,1  -> sll v0,v0,2   (84)
+    (0x801EC564, 0x24420016, 0x24420005),   # addiu v0,v0,22 -> 5
+]
+
+def junction_gf(x):
+    """Junction > G.F.: the left window lists the character's junctioned G.F. in two columns
+    (0x801EC4C0), drawn with the bold menu font at 8 pixels a letter, 74 apart, which held 8 kana
+    but not "Quetzacoatl" or "Pandemonium".  Draw them with the system font (same arguments as
+    the bold routine), start the left column 5 pixels from the window's left edge instead of 22, and put
+    the columns 84 apart: the widest names (Pandemonium 78, Sabotender 68) then clear each other
+    and the window's right edge."""
+    import asm
+    x = bytearray(x)
+    def word(a): return struct.unpack_from('<I', x, a - R15)[0]
+    def put(a, w): struct.pack_into('<I', x, a - R15, w)
+    assert word(JGF_NAME_JAL) == asm.jal(BOLD_TEXT)
+    put(JGF_NAME_JAL, asm.jal(SYS_TEXT))
+    assert word(0x801EC554) == word(0x801EC55C) == 0x00451021   # addu v0,v0,a1
+    for a, old, new in JGF_X:
+        assert word(a) == old, hex(a)
+        put(a, new)
+    return bytes(x)
+
 # ---------------------------------------------------------------- exe
 
 def cards_exe(exe, area):
@@ -333,6 +363,7 @@ def apply(b):
     b.new[('r', 7)] = root7(D.root_file(7))
     b.new[('r', 10)] = root10(D.root_file(10))
     b.new[('r', 132)] = root132(D.root_file(132))
+    b.new[('r', 15)] = junction_gf(b.new.get(('r', 15), D.root_file(15)))
     b.new[('r', 23)] = gf_names(D.root_file(23), 23)
     b.new[('r', 22)] = gf_names(b.new.get(('r', 22), D.root_file(22)), 22)
     b.new[('r', 25)] = debug_root25(D.root_file(25))
