@@ -369,6 +369,8 @@ def apply(b):
     msg = card_messages(r17, area)
     sysmsg_exe(exe, area)
     b.new[('r', 12)] = name_entry(D.root_file(12), area)
+    import features
+    features.apply(b, area)
     b.exe = bytes(exe)
     b.notes.append('exe free area: %d of %d bytes used' % (area.pos - FREE_LO, FREE_HI - FREE_LO))
     b.new[('r', 17)] = root17(r17, msg)

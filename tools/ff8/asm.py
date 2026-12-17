@@ -24,3 +24,46 @@ def assemble(base, lines):
         w = ins(base + 4 * k) if callable(ins) else ins
         out += struct.pack('<I', w)
     return bytes(out)
+
+def sll(rd, rt, sh): return _r('zero', rt, rd, sh, 0x00)
+def srl(rd, rt, sh): return _r('zero', rt, rd, sh, 0x02)
+def sllv(rd, rt, rs): return _r(rs, rt, rd, 0, 0x04)
+def or_(rd, rs, rt): return _r(rs, rt, rd, 0, 0x25)
+def and_(rd, rs, rt): return _r(rs, rt, rd, 0, 0x24)
+def xor(rd, rs, rt): return _r(rs, rt, rd, 0, 0x26)
+def nor(rd, rs, rt): return _r(rs, rt, rd, 0, 0x27)
+def slt(rd, rs, rt): return _r(rs, rt, rd, 0, 0x2A)
+def sltu(rd, rs, rt): return _r(rs, rt, rd, 0, 0x2B)
+def jr(rs): return _r(rs, 'zero', 'zero', 0, 0x08)
+def jalr(rs): return _r(rs, 'zero', 'ra', 0, 0x09)
+def lui(rt, imm): return _i(0x0F, 'zero', rt, imm)
+def ori(rt, rs, imm): return _i(0x0D, rs, rt, imm)
+def andi(rt, rs, imm): return _i(0x0C, rs, rt, imm)
+def slti(rt, rs, imm): return _i(0x0A, rs, rt, imm)
+def sltiu(rt, rs, imm): return _i(0x0B, rs, rt, imm)
+def lb(rt, off, rs): return _i(0x20, rs, rt, off)
+def lh(rt, off, rs): return _i(0x21, rs, rt, off)
+def lhu(rt, off, rs): return _i(0x25, rs, rt, off)
+def sb(rt, off, rs): return _i(0x28, rs, rt, off)
+def sh(rt, off, rs): return _i(0x29, rs, rt, off)
+def _b(op, rs, rt, here, target): return (op << 26) | (R[rs] << 21) | (R[rt] << 16) | (((target - here - 4) >> 2) & 0xFFFF)
+def beq(rs, rt, here, target): return _b(0x04, rs, rt, here, target)
+def bne(rs, rt, here, target): return _b(0x05, rs, rt, here, target)
+def blez(rs, here, target): return _b(0x06, rs, 'zero', here, target)
+def bgtz(rs, here, target): return _b(0x07, rs, 'zero', here, target)
+def bltz(rs, here, target): return (0x01 << 26) | (R[rs] << 21) | (((target - here - 4) >> 2) & 0xFFFF)
+
+def prog(base, items):
+    """Two-pass assembly with labels: a str item is a label at that point; a callable item gets
+    (pc, labels) and returns a word; an int is a literal word.  Returns (bytes, labels)."""
+    import struct
+    L = {}; pc = base
+    for it in items:
+        if isinstance(it, str): L[it] = pc
+        else: pc += 4
+    out = bytearray(); pc = base
+    for it in items:
+        if isinstance(it, str): continue
+        w = it(pc, L) if callable(it) else it
+        out += struct.pack('<I', w); pc += 4
+    return bytes(out), L

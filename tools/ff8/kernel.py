@@ -30,6 +30,14 @@ BANNER, BANNER_W = {33, 34, 40, 48, 53}, 200
 # sizes to its longest entry + 27 px; 100 px still clears the party status window
 WIDE = {(31, 83): 100}
 
+# data changes (section, byte offset, original, new).  Battle items (section 7, 24 bytes each):
+# +0x0D is the status hit chance, which the battle overlay (root 26) copies to 0x800F0532 and
+# 0x8009E104 tests per status: 255 applies the status outright; below that the chance is
+# rolled against the target's resistance and level, so the Invincible items (status_1 bit 11)
+# could fail: Hero Drug (19) and Crusade Drug (21) had 200, their Beta versions (18, 20) 150.  All four
+# now apply Invincible every time.
+DATA_PATCHES = [(7, 24 * i + 0x0D, old, 0xFF) for i, old in [(18, 150), (19, 200), (20, 150), (21, 200)]]
+
 # strings the engine indexes by character position (number glyphs): inserted unchanged
 KEEP = {(55, 76)}
 

@@ -39,6 +39,9 @@ def build_kernel(k):
             texts[(t, r['off'])] = enc.row_bytes(r)
     blob, where = pack_strings(list(texts.values()) + [b''])
     data = [bytearray(s) for s in secs[:31]]
+    for d, o, old, new in kernel.DATA_PATCHES:
+        assert data[d][o] == old, (d, o, data[d][o])
+        data[d][o] = new
     for d, e, f, kind, t in kernel.POINTERS:
         D = data[d]; old = secs[t]
         for i in range(len(D) // e):

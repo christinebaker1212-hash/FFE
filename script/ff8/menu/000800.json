@@ -2,7 +2,7 @@
  {
   "id": 1,
   "ja": "３人パーティを作ってください",
-  "en": "Form a party of three",
+  "en": "Form a party of three  {05:27} Junction Exchange",
   "max": 288
  },
  {
@@ -2303,7 +2303,7 @@
  {
   "id": 8005,
   "ja": "バトルでの魔法の配置を決めます",
-  "en": "Arrange magic for battle",
+  "en": "Arrange magic for battle  {05:24} sorts by type",
   "max": 288
  },
  {
@@ -3017,7 +3017,7 @@
  {
   "id": 12016,
   "ja": "知りたい項目を選択してください",
-  "en": "Please select a topic to learn about",
+  "en": "Choose a topic to learn about.",
   "max": 288
  },
  {
@@ -3101,7 +3101,7 @@
  {
   "id": 12046,
   "ja": "{05:2C}・{05:2E}・{05:2F}・{05:2D}でカーソル移動{05:25}で決定{05:26}でキャンセル",
-  "en": "{05:2C}/{05:2E}/{05:2F}/{05:2D} move cursor{05:25} confirm{05:26} cancel",
+  "en": "{05:2C}/{05:2E}/{05:2F}/{05:2D} move  {05:25} confirm  {05:26} cancel",
   "max": 288
  },
  {

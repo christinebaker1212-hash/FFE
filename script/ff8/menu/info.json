@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "どの項目を調べますか",
-  "en": "Which topic do you want to look up?",
+  "en": "Which topic to look up?",
   "max": 288
  },
  {
@@ -14,7 +14,7 @@
  {
   "id": 2,
   "ja": "どのコマンドを調べますか　　　　　　　　１／２",
-  "en": "Which command do you want to look up?  1/2",
+  "en": "Which command to look up?        1/2",
   "max": 288
  },
  {
@@ -26,7 +26,7 @@
  {
   "id": 4,
   "ja": "どのコマンドを調べますか　　　　　　　　２／２",
-  "en": "Which command do you want to look up?  2/2",
+  "en": "Which command to look up?        2/2",
   "max": 288
  },
  {
@@ -398,7 +398,7 @@
  {
   "id": 66,
   "ja": "どの項目を調べますか",
-  "en": "Which topic do you want to look up?",
+  "en": "Which topic to look up?",
   "max": 288
  },
  {
@@ -506,7 +506,7 @@
  {
   "id": 84,
   "ja": "どの特殊技を調べますか　　　　　　　　１／２",
-  "en": "Which special move do you want to look up? 1/2",
+  "en": "Which special move to look up?  1/2",
   "max": 288
  },
  {
@@ -518,7 +518,7 @@
  {
   "id": 86,
   "ja": "どの特殊技を調べますか　　　　　　　　２／２",
-  "en": "Which special move do you want to look up? 2/2",
+  "en": "Which special move to look up?  2/2",
   "max": 288
  },
  {
@@ -722,7 +722,7 @@
  {
   "id": 120,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　１／２",
-  "en": "Which G.F. do you want to look up?  1/2",
+  "en": "Which G.F. to look up?                1/2",
   "max": 288
  },
  {
@@ -734,7 +734,7 @@
  {
   "id": 122,
   "ja": "どのＧ．Ｆ．を調べますか　　　　　　　　　　２／２",
-  "en": "Which G.F. do you want to look up?  2/2",
+  "en": "Which G.F. to look up?                2/2",
   "max": 288
  },
  {
@@ -938,7 +938,7 @@
  {
   "id": 156,
   "ja": "どのアビリティを調べますか",
-  "en": "Which ability do you want to look up?",
+  "en": "Which ability to look up?",
   "max": 288
  },
  {
@@ -950,7 +950,7 @@
  {
   "id": 158,
   "ja": "どのＪアビリティを調べますか　　　　　　１／２",
-  "en": "Which J-ability do you want to look up?  1/2",
+  "en": "Which J-ability to look up?         1/2",
   "max": 288
  },
  {
@@ -962,7 +962,7 @@
  {
   "id": 160,
   "ja": "どのＪアビリティを調べますか　　　　　　２／２",
-  "en": "Which J-ability do you want to look up?  2/2",
+  "en": "Which J-ability to look up?         2/2",
   "max": 288
  },
  {
@@ -1202,7 +1202,7 @@
  {
   "id": 200,
   "ja": "どのコマンドアビリティを調べますか　　１／２",
-  "en": "Which command ability to look up?  1/2",
+  "en": "Which command ability?              1/2",
   "max": 288
  },
  {
@@ -1214,7 +1214,7 @@
  {
   "id": 202,
   "ja": "どのコマンドアビリティを調べますか　　２／２",
-  "en": "Which command ability to look up?  2/2",
+  "en": "Which command ability?              2/2",
   "max": 288
  },
  {
@@ -1442,7 +1442,7 @@
  {
   "id": 240,
   "ja": "どのキャラアビリティを調べますか　　　１／３",
-  "en": "Which character ability to look up?  1/3",
+  "en": "Which character ability?            1/3",
   "max": 288
  },
  {
@@ -1454,7 +1454,7 @@
  {
   "id": 242,
   "ja": "どのキャラアビリティを調べますか　　　２／３",
-  "en": "Which character ability to look up?  2/3",
+  "en": "Which character ability?            2/3",
   "max": 288
  },
  {
@@ -1466,7 +1466,7 @@
  {
   "id": 244,
   "ja": "どのキャラアビリティを調べますか　　　３／３",
-  "en": "Which character ability to look up?  3/3",
+  "en": "Which character ability?            3/3",
   "max": 288
  },
  {
@@ -1814,7 +1814,7 @@
  {
   "id": 302,
   "ja": "どのパーティアビリティを調べますか",
-  "en": "Which party ability do you want to look up?",
+  "en": "Which party ability to look up?",
   "max": 288
  },
  {
@@ -1886,7 +1886,7 @@
  {
   "id": 314,
   "ja": "どのＧ．Ｆ．アビリティを調べますか",
-  "en": "Which G.F. ability do you want to look up?",
+  "en": "Which G.F. ability to look up?",
   "max": 288
  },
  {
@@ -1934,7 +1934,7 @@
  {
   "id": 322,
   "ja": "どのメニューアビリティを調べますか　　１／３",
-  "en": "Which menu ability to look up?      1/3",
+  "en": "Which menu ability to look up?    1/3",
   "max": 288
  },
  {
@@ -1946,7 +1946,7 @@
  {
   "id": 324,
   "ja": "どのメニューアビリティを調べますか　　２／３",
-  "en": "Which menu ability to look up?      2/3",
+  "en": "Which menu ability to look up?    2/3",
   "max": 288
  },
  {
@@ -1958,7 +1958,7 @@
  {
   "id": 326,
   "ja": "どのメニューアビリティを調べますか　　３／３",
-  "en": "Which menu ability to look up?      3/3",
+  "en": "Which menu ability to look up?    3/3",
   "max": 288
  },
  {
@@ -2090,7 +2090,7 @@
  {
   "id": 348,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "Fire Refine                                    1/2",
+  "en": "Fire Refine                                  1/2",
   "max": 288
  },
  {
@@ -2102,7 +2102,7 @@
  {
   "id": 350,
   "ja": "炎魔法精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "Fire Refine                                   2/2",
+  "en": "Fire Refine                                  2/2",
   "max": 288
  },
  {
@@ -2126,7 +2126,7 @@
  {
   "id": 354,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　１／３",
-  "en": "Life Refine                                    1/3",
+  "en": "Life Refine                                  1/3",
   "max": 288
  },
  {
@@ -2138,7 +2138,7 @@
  {
   "id": 356,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　２／３",
-  "en": "Life Refine                                   2/3",
+  "en": "Life Refine                                  2/3",
   "max": 288
  },
  {
@@ -2150,7 +2150,7 @@
  {
   "id": 358,
   "ja": "生命魔法精製　　　　　　　　　　　　　　　３／３",
-  "en": "Life Refine                                   3/3",
+  "en": "Life Refine                                  3/3",
   "max": 288
  },
  {
@@ -2174,7 +2174,7 @@
  {
   "id": 362,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　１／２",
-  "en": "Time Refine                                  1/2",
+  "en": "Time Refine                                1/2",
   "max": 288
  },
  {
@@ -2186,7 +2186,7 @@
  {
   "id": 364,
   "ja": "時空魔法精製　　　　　　　　　　　　　　　２／２",
-  "en": "Time Refine                                  2/2",
+  "en": "Time Refine                                2/2",
   "max": 288
  },
  {
@@ -2210,7 +2210,7 @@
  {
   "id": 368,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　１／３",
-  "en": "ST Refine                                     1/3",
+  "en": "ST Refine                                   1/3",
   "max": 288
  },
  {
@@ -2222,7 +2222,7 @@
  {
   "id": 370,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　２／３",
-  "en": "ST Refine                                    2/3",
+  "en": "ST Refine                                   2/3",
   "max": 288
  },
  {
@@ -2234,7 +2234,7 @@
  {
   "id": 372,
   "ja": "ＳＴ魔法精製　　　　　　　　　　　　　　　　３／３",
-  "en": "ST Refine                                    3/3",
+  "en": "ST Refine                                   3/3",
   "max": 288
  },
  {
@@ -2258,7 +2258,7 @@
  {
   "id": 376,
   "ja": "サポート魔法精製　　　　　　　　　　　　　１／３",
-  "en": "Support Refine                              1/3",
+  "en": "Support Refine                            1/3",
   "max": 288
  },
  {
@@ -2270,7 +2270,7 @@
  {
   "id": 378,
   "ja": "サポート魔法精製　　　　　　　　　　　　　２／３",
-  "en": "Support Refine                             2/3",
+  "en": "Support Refine                            2/3",
   "max": 288
  },
  {
@@ -2282,7 +2282,7 @@
  {
   "id": 380,
   "ja": "サポート魔法精製　　　　　　　　　　　　　３／３",
-  "en": "Support Refine                             3/3",
+  "en": "Support Refine                            3/3",
   "max": 288
  },
  {
@@ -2330,7 +2330,7 @@
  {
   "id": 388,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "Med Refine                                    1/2",
+  "en": "Med Refine                                  1/2",
   "max": 288
  },
  {
@@ -2342,7 +2342,7 @@
  {
   "id": 390,
   "ja": "回復薬精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "Med Refine                                   2/2",
+  "en": "Med Refine                                  2/2",
   "max": 288
  },
  {
@@ -2366,7 +2366,7 @@
  {
   "id": 394,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　１／２",
-  "en": "ST Med Refine                             1/2",
+  "en": "ST Med Refine                           1/2",
   "max": 288
  },
  {
@@ -2378,7 +2378,7 @@
  {
   "id": 396,
   "ja": "ＳＴ薬精製　　　　　　　　　　　　　　　　　２／２",
-  "en": "ST Med Refine                             2/2",
+  "en": "ST Med Refine                           2/2",
   "max": 288
  },
  {
@@ -2402,7 +2402,7 @@
  {
   "id": 400,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　１／２",
-  "en": "Ammo Refine                                1/2",
+  "en": "Ammo Refine                              1/2",
   "max": 288
  },
  {
@@ -2414,7 +2414,7 @@
  {
   "id": 402,
   "ja": "弾薬精製　　　　　　　　　　　　　　　　　　２／２",
-  "en": "Ammo Refine                                2/2",
+  "en": "Ammo Refine                              2/2",
   "max": 288
  },
  {
@@ -2438,7 +2438,7 @@
  {
   "id": 406,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　１／４",
-  "en": "Tool Refine                                  1/4",
+  "en": "Tool Refine                                1/4",
   "max": 288
  },
  {
@@ -2450,7 +2450,7 @@
  {
   "id": 408,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　２／４",
-  "en": "Tool Refine                                  2/4",
+  "en": "Tool Refine                                2/4",
   "max": 288
  },
  {
@@ -2462,7 +2462,7 @@
  {
   "id": 410,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　３／４",
-  "en": "Tool Refine                                  3/4",
+  "en": "Tool Refine                                3/4",
   "max": 288
  },
  {
@@ -2474,7 +2474,7 @@
  {
   "id": 412,
   "ja": "道具精製　　　　　　　　　　　　　　　　　　４／４",
-  "en": "Tool Refine                                  4/4",
+  "en": "Tool Refine                                4/4",
   "max": 288
  },
  {
@@ -2498,7 +2498,7 @@
  {
   "id": 416,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　１／３",
-  "en": "Forbid Med RF                             1/3",
+  "en": "Forbid Med RF                           1/3",
   "max": 288
  },
  {
@@ -2510,7 +2510,7 @@
  {
   "id": 418,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　２／３",
-  "en": "Forbid Med RF                            2/3",
+  "en": "Forbid Med RF                           2/3",
   "max": 288
  },
  {
@@ -2522,7 +2522,7 @@
  {
   "id": 420,
   "ja": "禁断薬精製　　　　　　　　　　　　　　　　３／３",
-  "en": "Forbid Med RF                            3/3",
+  "en": "Forbid Med RF                           3/3",
   "max": 288
  },
  {
@@ -2546,7 +2546,7 @@
  {
   "id": 424,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　１／２",
-  "en": "GF Med Refine                            1/2",
+  "en": "GF Med Refine                          1/2",
   "max": 288
  },
  {
@@ -2558,7 +2558,7 @@
  {
   "id": 426,
   "ja": "ＧＦ回復薬精製　　　　　　　　　　　　　２／２",
-  "en": "GF Med Refine                           2/2",
+  "en": "GF Med Refine                          2/2",
   "max": 288
  },
  {
@@ -2582,7 +2582,7 @@
  {
   "id": 430,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　１／５",
-  "en": "GF Abl Refine                             1/5",
+  "en": "GF Abl Refine                           1/5",
   "max": 288
  },
  {
@@ -2594,7 +2594,7 @@
  {
   "id": 432,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　２／５",
-  "en": "GF Abl Refine                            2/5",
+  "en": "GF Abl Refine                           2/5",
   "max": 288
  },
  {
@@ -2606,7 +2606,7 @@
  {
   "id": 434,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　３／５",
-  "en": "GF Abl Refine                            3/5",
+  "en": "GF Abl Refine                           3/5",
   "max": 288
  },
  {
@@ -2618,7 +2618,7 @@
  {
   "id": 436,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　４／５",
-  "en": "GF Abl Refine                            4/5",
+  "en": "GF Abl Refine                           4/5",
   "max": 288
  },
  {
@@ -2630,7 +2630,7 @@
  {
   "id": 438,
   "ja": "ＧＦ能力薬精製　　　　　　　　　　　　　５／５",
-  "en": "GF Abl Refine                            5/5",
+  "en": "GF Abl Refine                           5/5",
   "max": 288
  },
  {
@@ -2702,7 +2702,7 @@
  {
   "id": 450,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　１／２",
-  "en": "Med Level Up                                1/2",
+  "en": "Med Level Up                              1/2",
   "max": 288
  },
  {
@@ -2714,7 +2714,7 @@
  {
   "id": 452,
   "ja": "薬レベルアップ　　　　　　　　　　　　　　　２／２",
-  "en": "Med Level Up                               2/2",
+  "en": "Med Level Up                              2/2",
   "max": 288
  },
  {
@@ -2738,7 +2738,7 @@
  {
   "id": 456,
   "ja": "どの項目を調べますか　　　　　　　　　　１／２",
-  "en": "Which topic do you want to look up?  1/2",
+  "en": "Which topic to look up?              1/2",
   "max": 288
  },
  {
@@ -2750,7 +2750,7 @@
  {
   "id": 458,
   "ja": "どの項目を調べますか　　　　　　　　　　２／２",
-  "en": "Which topic do you want to look up?  2/2",
+  "en": "Which topic to look up?              2/2",
   "max": 288
  },
  {
@@ -2894,7 +2894,7 @@
  {
   "id": 482,
   "ja": "どの能力値を調べますか",
-  "en": "Which stat do you want to look up?",
+  "en": "Which stat to look up?",
   "max": 288
  },
  {
@@ -3026,7 +3026,7 @@
  {
   "id": 504,
   "ja": "どのアビリティを調べますか",
-  "en": "Which ability do you want to look up?",
+  "en": "Which ability to look up?",
   "max": 288
  },
  {
@@ -3110,7 +3110,7 @@
  {
   "id": 518,
   "ja": "どの項目を調べますか",
-  "en": "Which topic do you want to look up?",
+  "en": "Which topic to look up?",
   "max": 288
  },
  {
@@ -3158,7 +3158,7 @@
  {
   "id": 526,
   "ja": "どの項目を調べますか",
-  "en": "Which topic do you want to look up?",
+  "en": "Which topic to look up?",
   "max": 288
  },
  {
@@ -3206,7 +3206,7 @@
  {
   "id": 534,
   "ja": "どのステータスを調べますか　　　　　　１／３",
-  "en": "Which status do you want to look up?  1/3",
+  "en": "Which status to look up?          1/3",
   "max": 288
  },
  {
@@ -3218,7 +3218,7 @@
  {
   "id": 536,
   "ja": "どのステータスを調べますか　　　　　　２／３",
-  "en": "Which status do you want to look up?  2/3",
+  "en": "Which status to look up?          2/3",
   "max": 288
  },
  {
@@ -3230,7 +3230,7 @@
  {
   "id": 538,
   "ja": "どのステータスを調べますか　　　　　　３／３",
-  "en": "Which status do you want to look up?  3/3",
+  "en": "Which status to look up?          3/3",
   "max": 288
  },
  {
@@ -3566,7 +3566,7 @@
  {
   "id": 594,
   "ja": "どの魔法を調べますか　　　　　　　　　　１／４",
-  "en": "Which magic do you want to look up?  1/4",
+  "en": "Which magic to look up?             1/4",
   "max": 288
  },
  {
@@ -3578,7 +3578,7 @@
  {
   "id": 596,
   "ja": "どの魔法を調べますか　　　　　　　　　　２／４",
-  "en": "Which magic do you want to look up?  2/4",
+  "en": "Which magic to look up?             2/4",
   "max": 288
  },
  {
@@ -3590,7 +3590,7 @@
  {
   "id": 598,
   "ja": "どの魔法を調べますか　　　　　　　　　　３／４",
-  "en": "Which magic do you want to look up?  3/4",
+  "en": "Which magic to look up?             3/4",
   "max": 288
  },
  {
@@ -3602,7 +3602,7 @@
  {
   "id": 600,
   "ja": "どの魔法を調べますか　　　　　　　　　　４／４",
-  "en": "Which magic do you want to look up?  4/4",
+  "en": "Which magic to look up?             4/4",
   "max": 288
  },
  {
@@ -4106,7 +4106,7 @@
  {
   "id": 684,
   "ja": "どの地名を調べますか　　　　　　　　　　１／３",
-  "en": "Which place do you want to look up?  1/3",
+  "en": "Which place to look up?              1/3",
   "max": 288
  },
  {
@@ -4118,7 +4118,7 @@
  {
   "id": 686,
   "ja": "どの地名を調べますか　　　　　　　　　　２／３",
-  "en": "Which place do you want to look up?  2/3",
+  "en": "Which place to look up?              2/3",
   "max": 288
  },
  {
@@ -4130,7 +4130,7 @@
  {
   "id": 688,
   "ja": "どの地名を調べますか　　　　　　　　　　３／３",
-  "en": "Which place do you want to look up?  3/3",
+  "en": "Which place to look up?              3/3",
   "max": 288
  },
  {
@@ -4394,7 +4394,7 @@
  {
   "id": 732,
   "ja": "どの用語を調べますか　　　　　　　　　　１／３",
-  "en": "Which term do you want to look up?  1/3",
+  "en": "Which term to look up?               1/3",
   "max": 288
  },
  {
@@ -4406,7 +4406,7 @@
  {
   "id": 734,
   "ja": "どの用語を調べますか　　　　　　　　　　２／３",
-  "en": "Which term do you want to look up?  2/3",
+  "en": "Which term to look up?               2/3",
   "max": 288
  },
  {
@@ -4418,7 +4418,7 @@
  {
   "id": 736,
   "ja": "どの用語を調べますか　　　　　　　　　　３／３",
-  "en": "Which term do you want to look up?  3/3",
+  "en": "Which term to look up?               3/3",
   "max": 288
  },
  {
@@ -4754,7 +4754,7 @@
  {
   "id": 792,
   "ja": "どの人物を調べますか",
-  "en": "Which person do you want to look up?",
+  "en": "Which person to look up?",
   "max": 288
  },
  {
@@ -4862,7 +4862,7 @@
  {
   "id": 810,
   "ja": "キャラレポート　　　　　　　　　　　　　　　１／３",
-  "en": "Character Report                       1/3",
+  "en": "Character Report                     1/3",
   "max": 288
  },
  {
@@ -4874,7 +4874,7 @@
  {
   "id": 812,
   "ja": "キャラレポート　　　　　　　　　　　　　　　２／３",
-  "en": "Character Report                       2/3",
+  "en": "Character Report                     2/3",
   "max": 288
  },
  {
@@ -4886,7 +4886,7 @@
  {
   "id": 814,
   "ja": "キャラレポート　　　　　　　　　　　　　　　３／３",
-  "en": "Character Report                       3/3",
+  "en": "Character Report                     3/3",
   "max": 288
  },
  {
@@ -4898,7 +4898,7 @@
  {
   "id": 816,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　１／６",
-  "en": "G.F. Report                                  1/6",
+  "en": "G.F. Report                                1/6",
   "max": 288
  },
  {
@@ -4910,7 +4910,7 @@
  {
   "id": 818,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　２／６",
-  "en": "G.F. Report                                  2/6",
+  "en": "G.F. Report                                2/6",
   "max": 288
  },
  {
@@ -4922,7 +4922,7 @@
  {
   "id": 820,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　３／６",
-  "en": "G.F. Report                                  3/6",
+  "en": "G.F. Report                                3/6",
   "max": 288
  },
  {
@@ -4934,7 +4934,7 @@
  {
   "id": 822,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　４／６",
-  "en": "G.F. Report                                  4/6",
+  "en": "G.F. Report                                4/6",
   "max": 288
  },
  {
@@ -4946,7 +4946,7 @@
  {
   "id": 824,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　５／６",
-  "en": "G.F. Report                                  5/6",
+  "en": "G.F. Report                                5/6",
   "max": 288
  },
  {
@@ -4958,7 +4958,7 @@
  {
   "id": 826,
   "ja": "Ｇ．Ｆ．レポート　　　　　　　　　　　　　　　　６／６",
-  "en": "G.F. Report                                  6/6",
+  "en": "G.F. Report                                6/6",
   "max": 288
  },
  {
