@@ -18,6 +18,12 @@ OUT = os.path.join(ROOT, 'script', 'ff8', 'battle')
 FIRST, LAST = 167, 310          # monster files in the battle table
 NAME_BYTES = 24
 NAME_MAX = 128                  # battle target-list width (px)
+# texts shown by AI opcode 0x18: a fixed-width box at the top of the screen, and a line wider than
+# 145 px is not drawn at all (the box stays empty).  Opcode lengths traced from the interpreter
+# (root 26, jump table 0x8009AF90); 0x18 is used only by these monsters.
+TOP_TEXT = {9208, 9209, 9210, 9211, 11302, 11701, 11702, 11703, 11704, 11705,
+            13201, 13202, 13203, 13204, 13205, 13406}
+TOP_TEXT_MAX = 145
 
 def table(d):
     r = d.root_file(26)
@@ -53,6 +59,7 @@ def extract(binp):
         a, b = sec[7]; t = texts(x[a:b])
         for k, s in enumerate(t[2] if t else []):
             rows.append({'id': (i - FIRST) * 100 + k + 1, 'file': i, 'kind': 'text', 'ja': text.decode(s), 'en': ''})
+            if rows[-1]['id'] in TOP_TEXT: rows[-1]['max'] = TOP_TEXT_MAX
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, 'monsters.json')
     if os.path.exists(p):

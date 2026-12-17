@@ -2402,28 +2402,32 @@
   "file": 259,
   "kind": "text",
   "ja": "修理中．．．２０％完了",
-  "en": "Repairing...20% complete"
+  "en": "Repairing...20% done",
+  "max": 145
  },
  {
   "id": 9209,
   "file": 259,
   "kind": "text",
   "ja": "修理中．．．４０％完了",
-  "en": "Repairing...40% complete"
+  "en": "Repairing...40% done",
+  "max": 145
  },
  {
   "id": 9210,
   "file": 259,
   "kind": "text",
   "ja": "修理中．．．６０％完了",
-  "en": "Repairing...60% complete"
+  "en": "Repairing...60% done",
+  "max": 145
  },
  {
   "id": 9211,
   "file": 259,
   "kind": "text",
   "ja": "修理中．．．８０％完了",
-  "en": "Repairing...80% complete"
+  "en": "Repairing...80% done",
+  "max": 145
  },
  {
   "id": 9212,
@@ -2983,7 +2987,8 @@
   "file": 280,
   "kind": "text",
   "ja": "{03:34}が……",
-  "en": "{03:34} is..."
+  "en": "{03:34} is...",
+  "max": 145
  },
  {
   "id": 11303,
@@ -3068,35 +3073,40 @@
   "file": 284,
   "kind": "text",
   "ja": "５",
-  "en": "5"
+  "en": "5",
+  "max": 145
  },
  {
   "id": 11702,
   "file": 284,
   "kind": "text",
   "ja": "４",
-  "en": "4"
+  "en": "4",
+  "max": 145
  },
  {
   "id": 11703,
   "file": 284,
   "kind": "text",
   "ja": "３",
-  "en": "3"
+  "en": "3",
+  "max": 145
  },
  {
   "id": 11704,
   "file": 284,
   "kind": "text",
   "ja": "２",
-  "en": "2"
+  "en": "2",
+  "max": 145
  },
  {
   "id": 11705,
   "file": 284,
   "kind": "text",
   "ja": "１",
-  "en": "1"
+  "en": "1",
+  "max": 145
  },
  {
   "id": 11706,
@@ -3754,35 +3764,40 @@
   "file": 299,
   "kind": "text",
   "ja": "ダ　　　　　",
-  "en": "D"
+  "en": "D",
+  "max": 145
  },
  {
   "id": 13202,
   "file": 299,
   "kind": "text",
   "ja": "ダー　　　　",
-  "en": "Da"
+  "en": "Da",
+  "max": 145
  },
  {
   "id": 13203,
   "file": 299,
   "kind": "text",
   "ja": "ダーク　　　",
-  "en": "Dar"
+  "en": "Dar",
+  "max": 145
  },
  {
   "id": 13204,
   "file": 299,
   "kind": "text",
   "ja": "ダークフ　　",
-  "en": "Dark"
+  "en": "Dark",
+  "max": 145
  },
  {
   "id": 13205,
   "file": 299,
   "kind": "text",
   "ja": "ダークフレ　",
-  "en": "Dark F"
+  "en": "Dark F",
+  "max": 145
  },
  {
   "id": 13206,
@@ -3877,7 +3892,8 @@
   "file": 301,
   "kind": "text",
   "ja": "ウェッジがキレた！",
-  "en": "Wedge snapped!"
+  "en": "Wedge snapped!",
+  "max": 145
  },
  {
   "id": 13407,
