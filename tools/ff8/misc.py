@@ -6,7 +6,7 @@ Blocks (offsets in the decompressed file; all four discs carry the same text):
   exe 0x4E240           card names: u16 count (110), u16 offsets (relative to 0x4E240), strings
   root 17               card game overlay: card names of levels 1-7, "X, Y" pairs, game messages
   root 24 0xEA362-      card game messages (a second copy of the root 17 messages)
-  root 10 0x5450-0x93B8 refine (RF) help: "item / N / makes M of X", one string per recipe
+  root 10 0x5450-0x93B8 refine (RF) help: "item <02> N <02> makes M of X", one string per recipe
   root 4  0x9608-0xA330 location names (Ragnarok / save screen), offsets relative to 0x9608
   root 7  0x3F48-0x4014 Rinoa's Combine / Angel Wing limit names and help
   root 23, root 22 0x1D2800  new-game G.F. records (0x44 bytes, name = 12-byte field)

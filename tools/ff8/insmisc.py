@@ -10,9 +10,12 @@ Space.  English is longer than Japanese, so the stores are laid out again:
   * root 4: the copy of menu sub-file 0 at 0x8894 and the location table (moved from 0x9410
     to just after that copy; its two users are repointed) share the space up to 0x9010 and
     0x9410-0xA730 (the 1 KB zero pads that end each block are not referenced).
-  * root 10: the five refine help blocks (read by counting strings from the block start) are
-    laid out again over 0x5450-0x97B8, which held them and their 1 KB pads; the ten lui/addiu
-    pairs that hold the block starts are updated.
+  * root 10: the five refine help blocks are laid out again over 0x5450-0x97B8, which held
+    them and their 1 KB pads; the ten lui/addiu pairs that hold the block starts are updated.
+    Each recipe record (8 bytes, tables at REFINE_RECORDS) starts with the u16 offset of its
+    string from the block start; those offsets are rewritten for the new string positions.
+    A string is "source<02>count<02>result": the popup title is source+count, a line break,
+    then result (0x801E8A88, centred in 198 px); the help line is count+result (0x801E635C).
   * root 17: the card names (table at 0x1944: u16 tag, u16 offset from 0x1944) use the old
     name area and the old message table area 0x1AFC-0x1F10.
   * root 7: Rinoa's names and help (offsets from 0x3F48) fill 0x3F48 to the end of the file.
@@ -289,6 +292,7 @@ def root7(r7):
     return bytes(x)
 
 REFINE_BLOCKS = [0x5450, 0x63E3, 0x79EC, 0x7EEF, 0x8490]
+REFINE_RECORDS = [(0x3488, 230), (0x3BB8, 271), (0x4430, 138), (0x4880, 140), (0x4CE0, 238)]
 REFINE_END = 0x97B8
 REFINE_PAD = 4
 
@@ -296,12 +300,16 @@ def root10(r10):
     x = bytearray(r10); base = 0x801E6000
     rs = {r['id']: r for r in rows('refine')}
     blocks = []
-    for s in REFINE_BLOCKS:
+    for s, (rt, rn) in zip(REFINE_BLOCKS, REFINE_RECORDS):
         e = r10.find(b'\0' * 16, s)
-        out = bytearray(); a = s
+        out = bytearray(); a = s; newoff = {}
         for part in bytes(r10[s:e]).split(b'\0'):
+            newoff[a - s] = len(out)
             out += tr(rs.get(a), part) + b'\0'; a += len(part) + 1
         blocks.append(bytes(out))
+        for k in range(rn):
+            old = struct.unpack_from('<H', r10, rt + 8 * k)[0]
+            struct.pack_into('<H', x, rt + 8 * k, newoff[old])
     x[REFINE_BLOCKS[0]:REFINE_END] = bytes(REFINE_END - REFINE_BLOCKS[0])
     pos = REFINE_BLOCKS[0]; moved = {}
     for s, blk in zip(REFINE_BLOCKS, blocks):
