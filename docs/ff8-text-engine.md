@@ -133,6 +133,11 @@ for 0-terminated strings that read as Japanese (bigram check against the field s
   offsets + strings; section 33 holds message templates (message numbers, 0x0A 0x20-0x23 =
   argument 1-4, 0x0A 0xFF = end) from which the draw point and fuel messages are built. The text
   uses `0D xx` (item name, xx - 0x20) besides the field codes. See `tools/ff8/wmset.py`.
+- Memory card title: root 16 (raw, the save overlay at 0x801E4000) writes the save block's
+  Shift-JIS title as "ＦＦ８［nn］／hh：mm／" + the place name, converted from game codes by a
+  table of one Shift-JIS character per code from 0x20 (0x801EF180), with no length limit. See
+  `tools/ff8/mcdtitle.py` (full-width letters for the English codes; the name is cut at 18
+  characters so the title stays inside its 64 bytes).
 
 ## Inserting the English text (`tools/ff8/build.py`, `inserts.py`, `insmisc.py`)
 Files that grow past the sectors they had are written after the end of the image (the PVD

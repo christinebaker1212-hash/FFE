@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cdsector, disc, enc, lzs, font_en
 import battle as battle_mod
-import inserts, wmset
+import inserts, mcdtitle, wmset
 
 ROOT = os.path.join(HERE, '..', '..')
 SCRIPT = os.path.join(ROOT, 'script', 'ff8')
@@ -109,6 +109,7 @@ class Builder:
         inserts.apply(self)
         self.wmset = None
         wmset.apply(self)
+        mcdtitle.apply(self)
         # --- placement: field and battle files first (their tables live in roots 2 and 26)
         avail = self.alloc()
         self.end = self.total
