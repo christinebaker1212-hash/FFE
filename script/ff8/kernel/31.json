@@ -68,15 +68,15 @@
   "off": 83,
   "kind": "name",
   "ja": "連続剣",
-  "en": "Flurry",
-  "max": 63
+  "en": "Renzokuken",
+  "max": 100
  },
  {
   "id": 9,
   "off": 90,
   "kind": "desc",
   "ja": "連続剣で攻撃します",
-  "en": "Attacks with a Flurry",
+  "en": "Attacks with Renzokuken",
   "max": 295
  },
  {

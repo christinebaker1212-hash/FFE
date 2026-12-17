@@ -44,7 +44,7 @@
  {
   "id": 6,
   "ja": "第７問\n\n{03:30}の連続剣の発動中に{05:26}を押す\nと連続剣を止めることができる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
-  "en": "Question 7\n\nPressing {05:26} while {03:30}'s Flurry is active\nstops the Flurry.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "en": "Question 7\n\nPressing {05:26} during {03:30}'s Renzokuken\ncan stop the Renzokuken.\n\n\n    {0B:20}YES          {0B:21}NO",
   "max": 254,
   "answer": 1
  },

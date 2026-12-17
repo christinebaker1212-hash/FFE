@@ -98,6 +98,13 @@ NAME_DESC = 0x801EE01C                 # 21 x {u8 max, u8 face, u16 default name
 NAME_MAX = [11] * 3 + [11] * 16 + [4] + [11]
 GLYPH_JAL = 0x801EBD08                 # name window: jal 0x801F16D8 (draw glyph; x,y at 16(sp))
 GRID_JAL = 0x801EC09C                  # character grid: the same call, one per letter
+GF_NAME_JAL = 0x801E99E4               # G.F. name grid: jal 0x8002C538 (bold text)
+BOLD_TEXT, SYS_TEXT = 0x8002C538, 0x8002E8F8   # exe: bold-font / system-font string draw
+GF_PITCH = [  # (address, old, new): the G.F. grid's column offset
+    (0x801E6230, 0x00063100, 0x00061100),   # cursor:  sll a2,a2,4 -> sll v0,a2,4 (+ addu a2,a2,v0)
+    (0x801E62CC, 0x00021100, 0x00021900),   # cursors: sll v0,v0,4 -> sll v1,v0,4 (+ addu v0,v0,v1)
+    (0x801E998C, 0x00021100, 0x00021900),   # names:   sll v0,v0,4 -> sll v1,v0,4 (+ addu v0,v0,v1)
+]
 LINE_JAL = 0x801EBD50                  # name window: jal 0x8002FFF8 (underline sprite; y at 16(sp))
 DRAW_GLYPH, DRAW_SPRITE, GLYPH_WIDTH = 0x801F16D8, 0x8002FFF8, 0x8002E3EC
 
@@ -132,6 +139,20 @@ def name_entry(x, area):
         asm.lw('t5', 16, 'sp'), asm.nop(), asm.addiu('t5', 't5', 2),
         asm.j(DRAW_SPRITE), asm.sw('t5', 16, 'sp')]), 4)
     put(GLYPH_JAL, asm.jal(ga)); put(GRID_JAL, asm.jal(ga)); put(LINE_JAL, asm.jal(line))
+    # G.F. name grid (0x801E9954: 2 columns 81 apart, rows 13 apart; the item menu's G.F. targets
+    # and the other G.F. pickers): the names were drawn with the bold menu font, 8 pixels a letter
+    # (8 kana fit; "Quetzacoatl" is 88 and ran into the next column).  Draw them with the system
+    # font instead, as the character names in the same windows are: 0x8002E8F8 takes the same
+    # arguments (OT, primitive pointer, x, y, string, colour -> CLUT 0x3812 + colour * 128).
+    assert word(GF_NAME_JAL) == asm.jal(BOLD_TEXT)
+    put(GF_NAME_JAL, asm.jal(SYS_TEXT))
+    # and 85 pixels between the columns instead of 81, so an 11-letter name in the left column
+    # does not read on into the right one (Sabotender, the widest right-column name, still ends
+    # inside the window).  Each site computes v * 81 (v = index & 1) as ((v * 5) << 4) + v; one
+    # shift now goes to the register the following addu adds, giving (v * 5) + ((v * 5) << 4).
+    for a, old, new in GF_PITCH:
+        assert word(a) == old, hex(a)
+        put(a, new)
     return bytes(x)
 
 # ---------------------------------------------------------------- exe

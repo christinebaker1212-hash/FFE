@@ -536,7 +536,7 @@
  {
   "id": 89,
   "ja": "{06:24}名前{06:27}\n　・連続剣　　　　　　　　連続して敵単体を切る。\n{06:24}説明{06:27}\n　・連続剣は、ガンブレードで連続して攻撃する技で、{06:25}たたかう{06:27}\n　　と同じく、タイミング良く{05:23}を押すことにより、与えるダメー\n　　ジを、大きくすることができます。\n　・連続剣の最後には、ときどきフィニッシュブローというキメ\n　　技を発動します。\n　・発動するフィニッシュブローの種類は、持っているガンブレー\n　　ドによって変化します。\n",
-  "en": "{06:24}Name{06:27}\n  · Flurry                     Slashes one enemy repeatedly.\n{06:24}Description{06:27}\n  · Flurry attacks repeatedly with the gunblade; as with\n    {06:25}Attack{06:27}, pressing {05:23} with good timing increases\n    the damage dealt.\n  · At the end of a Flurry, a finishing move, the Finisher,\n    is sometimes triggered.\n  · The kind of Finisher depends on the gunblade\n    he has.\n",
+  "en": "{06:24}Name{06:27}\n  · Renzokuken             Slashes one enemy repeatedly.\n{06:24}Description{06:27}\n  · Renzokuken attacks repeatedly with the gunblade;\n    as with {06:25}Attack{06:27}, pressing {05:23} with good timing\n    increases the damage dealt.\n  · At the end of a Renzokuken, a finishing move called\n    a Finisher is sometimes triggered.\n  · The kind of Finisher depends on the gunblade\n    he has.\n",
   "max": 340
  },
  {

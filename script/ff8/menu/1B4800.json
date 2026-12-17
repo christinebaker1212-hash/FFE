@@ -23,7 +23,7 @@
  {
   "id": 3,
   "ja": "第４問\n\n{03:30}の連続剣は、トリガータイミング\nが合うと、フィニッシュブローが出やすくなる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
-  "en": "Question 4\n\nWhen {03:30}'s Flurry trigger timing is\nright, Finishers come out more easily.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "en": "Question 4\n\nIf {03:30}'s Renzokuken trigger timing\nis right, Finishers come out more easily.\n\n\n    {0B:20}YES          {0B:21}NO",
   "max": 254,
   "answer": 1
  },

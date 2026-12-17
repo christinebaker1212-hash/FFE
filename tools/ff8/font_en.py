@@ -64,6 +64,9 @@ def sheet_glyphs():
         g[~bg & (lum < 100)] = 1
         g[~bg & (lum >= 100) & (lum < 230)] = 2
         g[~bg & (lum >= 230)] = 3
+        # row 0 is above every glyph's ink (capitals start at row 1), so anything there is the
+        # bottom shadow of the sheet cell above leaking in (stray dots over H, I, J and the dash)
+        g[0][g[0] == 1] = 0
         cols = np.nonzero(g.any(0))[0]
         width = int(cols.max()) if len(cols) else SPACE_WIDTH
         out[ch] = (g, max(1, min(15, width)))

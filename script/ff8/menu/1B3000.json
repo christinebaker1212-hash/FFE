@@ -9,7 +9,7 @@
  {
   "id": 1,
   "ja": "第２問\n\n{03:30}の連続剣は、ピンチになれば\nなるほど多くの回数で攻撃できる\n\n\n　　{0B:20}ＹＥＳ　　　　　{0B:21}ＮＯ",
-  "en": "Question 2\n\nThe more of a pinch {03:30} is in, the more\nhits his Flurry can make.\n\n\n    {0B:20}YES          {0B:21}NO",
+  "en": "Question 2\n\nThe more of a pinch {03:30} is in, the more\nhits his Renzokuken can make.\n\n\n    {0B:20}YES          {0B:21}NO",
   "max": 254,
   "answer": 0
  },

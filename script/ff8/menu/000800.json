@@ -1052,13 +1052,13 @@
  {
   "id": 3016,
   "ja": "連続剣オート処理",
-  "en": "Flurry Auto",
+  "en": "Renzokuken Auto",
   "max": 109
  },
  {
   "id": 3017,
   "ja": "連続剣のオート処理を設定します",
-  "en": "Set automatic handling of Flurry",
+  "en": "Set automatic handling of Renzokuken",
   "max": 288
  },
  {
@@ -1106,13 +1106,13 @@
  {
   "id": 3030,
   "ja": "連続剣バー表示",
-  "en": "Flurry Bar",
+  "en": "Renzokuken Bar",
   "max": 109
  },
  {
   "id": 3031,
   "ja": "連続剣のバー表示を設定します",
-  "en": "Set the Flurry bar display",
+  "en": "Set the Renzokuken bar display",
   "max": 288
  },
  {
@@ -2285,13 +2285,13 @@
  {
   "id": 8002,
   "ja": "こうかん",
-  "en": "Trade",
+  "en": "Swap",
   "max": 70
  },
  {
   "id": 8003,
   "ja": "他のキャラクターと魔法を交換します",
-  "en": "Trade magic with another character",
+  "en": "Swap magic with another character",
   "max": 288
  },
  {
@@ -2351,19 +2351,19 @@
  {
   "id": 8020,
   "ja": "ぜんぶもらう",
-  "en": "Take all",
+  "en": "Get all",
   "max": 70
  },
  {
   "id": 8022,
   "ja": "すべてもらう",
-  "en": "Take all",
+  "en": "Get all",
   "max": 70
  },
  {
   "id": 8023,
   "ja": "他のキャラクターから魔法をすべてもらいます",
-  "en": "Take all magic from the other characters",
+  "en": "Get all magic from the other characters",
   "max": 288
  },
  {

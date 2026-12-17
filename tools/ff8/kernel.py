@@ -26,6 +26,10 @@ POINTERS.append((30, 2, 0, 'msg', 55))
 # attack names shown in the battle banner, a window sized to its text (not a menu column)
 BANNER, BANNER_W = {33, 34, 40, 48, 53}, 200
 
+# Squall's limit command, shown only in the battle command window, which root 26 (0x800D5F6C)
+# sizes to its longest entry + 27 px; 100 px still clears the party status window
+WIDE = {(31, 83): 100}
+
 # strings the engine indexes by character position (number glyphs): inserted unchanged
 KEEP = {(55, 76)}
 
@@ -70,7 +74,7 @@ def extract(bin_path):
             mx = max(ws) if kind == 'name' else max(ws + [tr.MAXW])
             if kind == 'name' and t in BANNER: mx = max(ws + [BANNER_W])
             for r in rows:
-                if r['kind'] == kind: r['max'] = mx
+                if r['kind'] == kind: r['max'] = WIDE.get((t, r['off']), mx)
         path = os.path.join(OUT, '%02d.json' % t)
         if os.path.exists(path):
             old = {r['off']: r['en'] for r in json.load(open(path, encoding='utf-8'))}
