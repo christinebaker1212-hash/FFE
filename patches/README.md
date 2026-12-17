@@ -18,7 +18,7 @@ games, and FF III is moved to MMC5 for the room the English needs (1 MB). Use an
 with MMC5 support (Mesen, FCEUX, Nestopia, puNES...).
 
 The FF VIII patches apply to the raw MODE2/2352 `.bin` of each Japanese disc (the image
-grows by about 1,150 sectors). Copy the disc's `.cue` and point its `FILE` line at the patched
+grows by about 1,640 sectors). Copy the disc's `.cue` and point its `FILE` line at the patched
 `.bin`. Large images: `python3 tools/bps.py apply-files SOURCE.bin PATCH.bps OUT.bin`.
 Rebuild them from the script with
 `python3 tools/ff8/build.py DISC.bin OUT.bin --patch patches/ff8_discN_en.bps`.
