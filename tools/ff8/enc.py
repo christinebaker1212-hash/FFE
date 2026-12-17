@@ -36,20 +36,34 @@ def ja_bytes(s, bank=None):
         i += 1
     return bytes(out)
 
+# Straight quotes become curly ones by what stands before them.  A token is transparent for this
+# when it only changes colour or timing; a page break starts afresh; a token that inserts text
+# (name, number, icon, item, magic, place) counts as a word, so `{03:30}'s` and `{0E:22}"` close
+# -- except `"` directly followed by a letter or digit (`{03:30}"Maybe."`: speaker then speech).
+OPEN_AFTER = ' \n([“‘-—'
+INSERTS = {0x03, 0x04, 0x05, 0x0A, 0x0C, 0x0D, 0x0E}
+
 def encode(en, field=None):
     bank = field_bank(field) if field else {}
-    out = bytearray(); prev = ' '; i = 0
+    out = bytearray(); prev = ' '; i = 0; after_insert = False
     while i < len(en):
         m = TOK.match(en, i)
         if m:
-            out.append(int(m.group(1), 16)); out += bytes(int(x, 16) for x in m.group(2).split(':')[1:])
-            i = m.end(); prev = ' '; continue
+            code = int(m.group(1), 16)
+            out.append(code); out += bytes(int(x, 16) for x in m.group(2).split(':')[1:])
+            i = m.end()
+            if code == 0x01: prev = ' '; after_insert = False
+            elif code in INSERTS: prev = 'a'; after_insert = True
+            continue
         ch = en[i]
-        if ch == '\n': out.append(2); prev = ' '
+        if ch == '\n': out.append(2); prev = ' '; after_insert = False
         else:
             c = ch
-            if c == '"': c = '“' if prev in ' \n([“‘-—' else '”'
-            elif c == "'": c = '‘' if prev in ' \n([“‘-—' else '’'
+            if c == '"':
+                nxt = en[i + 1:i + 2]
+                c = '“' if prev in OPEN_AFTER or (after_insert and nxt.isalnum()) else '”'
+            elif c == "'": c = '‘' if prev in OPEN_AFTER else '’'
+            after_insert = False
             if c in font_en.CODE: out.append(font_en.CODE[c])
             elif ch in bank: out += bank[ch]
             elif ch in INV and len(INV[ch]) == 2: out += INV[ch]
