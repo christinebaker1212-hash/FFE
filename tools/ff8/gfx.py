@@ -80,6 +80,7 @@ def root131(data):
     for x, y, w, h, s, centre, top in UI_LABELS:
         t.clear(x, y, w, h)
         a = outlined(render(s))
+        a = a[np.nonzero(a.any(1))[0][0]:]     # first inked row lands on `top`
         # sit where the Japanese label sat (top-aligned in its slot), not centred vertically
         assert a.shape[1] <= w and top + a.shape[0] <= y + h, s
         ox = x + ((w - a.shape[1]) // 2 if centre else 0)
