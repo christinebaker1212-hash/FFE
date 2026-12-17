@@ -71,18 +71,19 @@ class Tim4:
 
 # root 131 label colours: 3 bright stroke, 6 mid grey, 13 dark outline (CLUTs 2, 7, 9, 10)
 UI_PAL = {1: 13, 2: 6, 3: 3, 4: 13}
-UI_LABELS = [  # (x, y, w, h, text, centre)
-    (0, 96, 96, 16, 'Squall', False), (0, 112, 96, 16, 'Zell', False),
-    (0, 128, 96, 16, 'Rinoa', False), (0, 144, 88, 16, 'Vibration', True)]
+UI_LABELS = [  # (x, y, w, h, text, centre, top): top = first ink row of the Japanese label
+    (0, 96, 96, 16, 'Squall', False, 97), (0, 112, 96, 16, 'Zell', False, 112),
+    (0, 128, 96, 16, 'Rinoa', False, 129), (0, 144, 88, 16, 'Vibration', True, 144)]
 
 def root131(data):
     t = Tim4(data)
-    for x, y, w, h, s, centre in UI_LABELS:
+    for x, y, w, h, s, centre, top in UI_LABELS:
         t.clear(x, y, w, h)
         a = outlined(render(s))
-        assert a.shape[1] <= w and a.shape[0] <= h, s
+        # sit where the Japanese label sat (top-aligned in its slot), not centred vertically
+        assert a.shape[1] <= w and top + a.shape[0] <= y + h, s
         ox = x + ((w - a.shape[1]) // 2 if centre else 0)
-        t.blit(a, ox, y + (h - a.shape[0]) // 2, UI_PAL)
+        t.blit(a, ox, top, UI_PAL)
     return bytes(t.d)
 
 MENU_TAB = 0x800543F8 - 0x8000F800       # menu archive (root 22) sub-file table in the exe
