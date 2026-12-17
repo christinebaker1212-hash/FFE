@@ -1,10 +1,11 @@
-"""English glyphs for the battle party-name font (battle file 165).
+"""English glyphs for the battle party-name font (battle files 165 and 166).
 
 At the start of every battle the exe routine 0x800371CC draws the three party members' names into
 the UI sheet (root 131 in VRAM at (896,256); slots at sheet y 96 / 112 / 128, 96 x 12 pixels,
 right-aligned) and the status window shows those slots.  It does not use the system font
-(root 130): it draws from a private font that root 26 loads from battle file 165 (LZS) into
-0x801A0900, section 1 (the file at +0x18374 once loaded):
+(root 130): it draws from a private font, section 1 of battle file 166 (LZS, three sections),
+which root 26 loads to 0x801A0900 (the font at +0x18374).  Battle file 165 is the same font as
+a file of its own.  The font:
 
     u32 8, u32 120 | 112 bytes of width nibbles (224 glyphs, even glyph = low nibble) | 4bpp TIM
 
@@ -24,7 +25,9 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import font_en, lzs
 
-BFILE = 165                       # battle file table index (identical on all four discs)
+# battle file table indices (identical on all four discs): 165 is the font on its own, 166 the
+# file root 26 actually loads for the status window (its section 1 is the same font)
+BFILES = (165, 166)
 OUTLINE = 13
 RAMP = [3, 3, 3, 3, 4, 4, 5, 5, 6, 7, 7, 7]          # stroke shade by row (cell rows 0-11)
 
@@ -114,13 +117,29 @@ def patch_exe(exe):
         struct.pack_into('<I', e, o, new)
     return bytes(e)
 
+def sections(x):
+    n = struct.unpack_from('<I', x, 0)[0]
+    if not 1 <= n <= 16: return []
+    offs = list(struct.unpack_from('<%dI' % n, x, 4)) + [len(x)]
+    if offs != sorted(offs) or offs[0] < 4 + 4 * n: return []
+    return [(offs[k], offs[k + 1]) for k in range(n)]
+
+def patch_file(x):
+    """The font as a whole file, or as a section of a multi-section file."""
+    if is_font(x): return build(x)
+    for a, e in sections(x):
+        if is_font(x[a:e]): return x[:a] + build(x[a:e]) + x[e:]
+    return None
+
 def apply(b):
     b.exe = patch_exe(b.exe)
-    raw = b.D.get(*b.btab[BFILE])
-    x = lzs.decompress(raw)
-    assert is_font(x), 'battle file %d is not the name font' % BFILE
-    b.new[('b', BFILE)] = lzs.compress_best(build(x))
-    b.notes.append('battle name font (battle file %d)' % BFILE)
+    for i in BFILES:
+        assert ('b', i) not in b.new, i
+        x = lzs.decompress(b.D.get(*b.btab[i]))
+        nx = patch_file(x)
+        assert nx is not None, 'battle file %d holds no name font' % i
+        b.new[('b', i)] = lzs.compress_best(nx)
+    b.notes.append('battle name font (battle files %s)' % ', '.join(map(str, BFILES)))
 
 def preview(x, names, path):
     from PIL import Image
@@ -147,7 +166,7 @@ if __name__ == '__main__':
     import disc, battle
     D = disc.FF8Disc(sys.argv[1])
     t = battle.table(D)
-    x = lzs.decompress(D.get(*t[BFILE]))
+    x = lzs.decompress(D.get(*t[165]))
     assert is_font(x)
     preview(build(x), sys.argv[3:] or ['Squall', 'Zell', 'Selphie', 'Quistis', 'Irvine', 'Rinoa',
                                        'Seifer', 'Laguna', 'Kiros', 'Ward', 'Edea', 'WWWWWWWWWWW',
