@@ -45,6 +45,7 @@ each ending in 0x00.
 | `06 xx` | text colour | `{06:xx}` |
 | `09 xx` | timed pause | `{09:xx}` |
 | `0E xx` | inserted term/place name | `{0E:xx}` |
+| `0D xx` | item name (world map text only; item xx - 0x20) | `{0D:xx}` |
 | `20`–`FF` | kana, digits, full-width A–Z, punctuation, a few kanji (収容所駅) | text |
 | `19`–`1B xx` | kanji pages (224 each, xx = 20–FF) | text |
 | `1C xx` | **per-field kanji** (xx from 20 up, numbered separately in every field) | resolved kanji, else `〓` |
@@ -122,12 +123,21 @@ for 0-terminated strings that read as Japanese (bigram check against the field s
   - root 23 and root 22 0x1D2800: new-game G.F. records (0x44 bytes, 12-byte name field);
   - root 132: station / place names (u16 count, u16 offsets);
   - root 1 (LZS): Shift-JIS anti-modification message; root 25: ASCII debug menu labels.
-- The world map overlay (root 27) has no text of its own.
+- World map: the overlay (root 27, LZS) has no text of its own, but it reads its data files by
+  LBA from a table of 12 (lba, size) pairs at 0x2CE20 of the decompressed overlay (TEXL, WMY,
+  WMX, RAIL, WMSET, MUSIC5..0; these are not in the root table). WMSET.OBJ (LBA 32178, the same
+  on all discs) is read whole to 0x800EA000 (the music buffer at 0x801E8000 is the limit) and
+  starts with 49 u32 section offsets; the code reaches each section through that table. Section
+  13 holds the messages (Air Station, train, blockade, draw point, the car / Garden / Chocobo /
+  airship control guides, the Obel Lake quest) and section 31 the place labels, both as u32
+  offsets + strings; section 33 holds message templates (message numbers, 0x0A 0x20-0x23 =
+  argument 1-4, 0x0A 0xFF = end) from which the draw point and fuel messages are built. The text
+  uses `0D xx` (item name, xx - 0x20) besides the field codes. See `tools/ff8/wmset.py`.
 
 ## Inserting the English text (`tools/ff8/build.py`, `inserts.py`, `insmisc.py`)
 Files that grow past the sectors they had are written after the end of the image (the PVD
 volume size and the IMG directory record are updated) and their table entry (root table, field
-table in root 2, battle table in root 26) is repointed. The exe (SLPS_018.80, identical on all
+table in root 2, battle table in root 26, world map table in root 27) is repointed. The exe (SLPS_018.80, identical on all
 discs, loaded at 0x8000F800) is written back in place, same size. Findings the inserters rely on:
 
 - **Kernel** (root 129) is copied by root 0 to 0x80077B20; the limit is 0x9E08 bytes (the next

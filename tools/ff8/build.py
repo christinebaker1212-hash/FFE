@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cdsector, disc, enc, lzs, font_en
 import battle as battle_mod
-import inserts
+import inserts, wmset
 
 ROOT = os.path.join(HERE, '..', '..')
 SCRIPT = os.path.join(ROOT, 'script', 'ff8')
@@ -76,10 +76,14 @@ class Builder:
         o, n = disc.longest_table(r26, D.img_lba, D.img_lba + D.img_size // 2048)
         self.btab_off, self.btab = o, [list(struct.unpack_from('<II', r26, o + 8 * i)) for i in range(n)]
         self.root26 = bytearray(r26)
+        # world map data files (root 27's table): TEXL, WMY, WMX, RAIL, WMSET, MUSIC5..0
+        r27 = lzs.decompress(D.root_file(27))
+        o = wmset.file_table(r27)
+        self.wtab = [list(struct.unpack_from('<II', r27, o + 8 * i)) for i in range(12)]
 
     def alloc(self):
         """Sectors available to each LBA: up to the next file start (any table)."""
-        starts = sorted({l for l, s in self.root + self.ftab + self.btab if s})
+        starts = sorted({l for l, s in self.root + self.ftab + self.btab + self.wtab if s})
         avail = {}
         for a, b in zip(starts, starts[1:]): avail[a] = b - a
         avail[starts[-1]] = 0
@@ -103,6 +107,8 @@ class Builder:
             if nx is not None: self.new[('f', i)] = lzs.compress_best(nx)
         self.new[('r', 130)] = font_en.build(D.root_file(130))
         inserts.apply(self)
+        self.wmset = None
+        wmset.apply(self)
         # --- placement: field and battle files first (their tables live in roots 2 and 26)
         avail = self.alloc()
         self.end = self.total
@@ -133,6 +139,12 @@ class Builder:
         if bytes(ov) != self.root2: self.new[('r', 2)] = lzs.compress_best(bytes(ov))
         for j, (l, s) in enumerate(self.btab): struct.pack_into('<II', self.root26, self.btab_off + 8 * j, l, s)
         if bytes(self.root26) != D.root_file(26): self.new[('r', 26)] = bytes(self.root26)
+        if self.wmset:
+            r27, o, data = self.wmset
+            e = list(self.wtab[4]); place(e, data)
+            r27 = bytearray(r27); struct.pack_into('<II', r27, o + 32, e[0], e[1])
+            self.new[('r', 27)] = lzs.compress_best(bytes(r27))
+            self.notes.append('WMSET: %d bytes at LBA %d' % (e[1], e[0]))
         root = [list(e) for e in self.root]
         for (k, i), data in sorted(self.new.items()):
             if k == 'r': place(root[i], data)

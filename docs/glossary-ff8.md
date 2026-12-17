@@ -105,7 +105,7 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
 - Watts's ッス: ", sir". Zone: "thankyu~". Galbadian soldiers' であります: ", I report!" / "sir!".
 - Old folks with じゃ: "ye". Toothless だお: th-lisp. Small children: w for r/l.
 - Sleep talk ムニャ: "mumble". Robots written in katakana: misspelled caps ("WELCUM").
-- チキン野郎 = chicken boy.
+- チキン野郎 = chicken bastard (野郎 as in この野郎); Selphie's ブタ野郎 pun = pig bastard.
 
 ## Items and quotes
 - 「『X』を手にいれた！」 → Received 'X'! ; bare 『X』を手にいれた！ → Received "X"!

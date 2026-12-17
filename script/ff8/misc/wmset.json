@@ -1,0 +1,1119 @@
+[
+ {
+  "id": "13:0",
+  "ja": "{0E:2F}",
+  "en": ""
+ },
+ {
+  "id": "13:1",
+  "ja": "{0E:30}",
+  "en": ""
+ },
+ {
+  "id": "13:2",
+  "ja": "{0E:31}",
+  "en": ""
+ },
+ {
+  "id": "13:3",
+  "ja": "{0E:21}・エアステーション",
+  "en": "{0E:21} Air Station"
+ },
+ {
+  "id": "13:4",
+  "ja": "{06:25}{0E:2F}{06:27}です。降りますか？\nはい\nいいえ",
+  "en": "This is {06:25}{0E:2F}{06:27}. Get off here?\nYes\nNo"
+ },
+ {
+  "id": "13:5",
+  "ja": "{06:25}{0E:30}{06:27}です。降りますか？\nはい\nいいえ",
+  "en": "This is {06:25}{0E:30}{06:27}. Get off here?\nYes\nNo"
+ },
+ {
+  "id": "13:6",
+  "ja": "{06:25}{0E:31}{06:27}です。降りますか？\nはい\nいいえ",
+  "en": "This is {06:25}{0E:31}{06:27}. Get off here?\nYes\nNo"
+ },
+ {
+  "id": "13:7",
+  "ja": "「{06:25}{0E:24}{06:27}行きです」\n３０００ギルで乗る\n乗らない",
+  "en": "\"This train is bound for {06:25}{0E:24}{06:27}.\"\nRide for 3000 Gil\nDon't ride"
+ },
+ {
+  "id": "13:8",
+  "ja": "「{06:25}{0E:23}{06:27}行きです」\n３０００ギルで乗る\n乗らない",
+  "en": "\"This train is bound for {06:25}{0E:23}{06:27}.\"\nRide for 3000 Gil\nDon't ride"
+ },
+ {
+  "id": "13:9",
+  "ja": "「{06:25}{0E:2D}{06:27}行きです」\n３０００ギルで乗る\n乗らない",
+  "en": "\"This train is bound for {06:25}{0E:2D}{06:27}.\"\nRide for 3000 Gil\nDon't ride"
+ },
+ {
+  "id": "13:10",
+  "ja": "{06:27}「お金の足りない方は、ご乗車できません」",
+  "en": "{06:27}\"Passengers short on money can't board.\""
+ },
+ {
+  "id": "13:11",
+  "ja": "セルフィ\n「さあ～っ！\n　{06:25}ミサイル基地{06:27}へ、いっくよ～！」",
+  "en": "Selphie\n\"Alriiight~!\n Off to the {06:25}Missile Base{06:27}, here we go~!\""
+ },
+ {
+  "id": "13:12",
+  "ja": "{0E:20}軍封鎖部隊\n「…あきらめろ」",
+  "en": "{0E:20} Army Blockade Unit\n\"...Give it up.\""
+ },
+ {
+  "id": "13:13",
+  "ja": "{0E:20}軍封鎖部隊\n「ジャマするな」",
+  "en": "{0E:20} Army Blockade Unit\n\"Don't get in our way.\""
+ },
+ {
+  "id": "13:14",
+  "ja": "{0E:20}軍封鎖部隊\n「ここはとおさん！！」",
+  "en": "{0E:20} Army Blockade Unit\n\"You're not getting through here!!\""
+ },
+ {
+  "id": "13:15",
+  "ja": "{0E:20}軍封鎖部隊\n「これが俺たちのシゴトさ…」",
+  "en": "{0E:20} Army Blockade Unit\n\"This is our job...\""
+ },
+ {
+  "id": "13:16",
+  "ja": "{0E:20}軍封鎖部隊\n「いつものことさ…」",
+  "en": "{0E:20} Army Blockade Unit\n\"Same as always...\""
+ },
+ {
+  "id": "13:17",
+  "ja": "{0E:20}軍封鎖部隊\n「おじょうちゃんヒマかい？…」",
+  "en": "{0E:20} Army Blockade Unit\n\"Got some free time, little lady?...\""
+ },
+ {
+  "id": "13:18",
+  "ja": "ドローポイントを発見！\nしかし、誰もドロー出来ない…",
+  "en": "Discovered a draw point!\nBut no one can draw..."
+ },
+ {
+  "id": "13:19",
+  "ja": "ドローポイントを発見！\nしかし、何も無かった…",
+  "en": "Discovered a draw point!\nBut there was nothing..."
+ },
+ {
+  "id": "13:20",
+  "ja": "ドローポイントを発見！\n",
+  "en": "Discovered a draw point!\nFound "
+ },
+ {
+  "id": "13:21",
+  "ja": "をみつけた",
+  "en": "."
+ },
+ {
+  "id": "13:22",
+  "ja": "これ以上持てない",
+  "en": "Can't hold any more."
+ },
+ {
+  "id": "13:23",
+  "ja": "ドローを持っていない",
+  "en": "Doesn't have Draw."
+ },
+ {
+  "id": "13:24",
+  "ja": "誰がドローしますか？\n",
+  "en": "Who will draw?      \n"
+ },
+ {
+  "id": "13:25",
+  "ja": "ドローしない",
+  "en": "Don't draw"
+ },
+ {
+  "id": "13:26",
+  "ja": "は",
+  "en": " stocked "
+ },
+ {
+  "id": "13:27",
+  "ja": "個をストックした",
+  "en": "."
+ },
+ {
+  "id": "13:28",
+  "ja": "\n",
+  "en": ""
+ },
+ {
+  "id": "13:29",
+  "ja": "０",
+  "en": ""
+ },
+ {
+  "id": "13:30",
+  "ja": "{03:30}",
+  "en": ""
+ },
+ {
+  "id": "13:31",
+  "ja": "{03:31}",
+  "en": ""
+ },
+ {
+  "id": "13:32",
+  "ja": "{03:32}",
+  "en": ""
+ },
+ {
+  "id": "13:33",
+  "ja": "{03:33}",
+  "en": ""
+ },
+ {
+  "id": "13:34",
+  "ja": "{03:34}",
+  "en": ""
+ },
+ {
+  "id": "13:35",
+  "ja": "{03:35}",
+  "en": ""
+ },
+ {
+  "id": "13:36",
+  "ja": "{03:36}",
+  "en": ""
+ },
+ {
+  "id": "13:37",
+  "ja": "{03:37}",
+  "en": ""
+ },
+ {
+  "id": "13:38",
+  "ja": "{03:38}",
+  "en": ""
+ },
+ {
+  "id": "13:39",
+  "ja": "{03:39}",
+  "en": ""
+ },
+ {
+  "id": "13:40",
+  "ja": "{03:3A}",
+  "en": ""
+ },
+ {
+  "id": "13:41",
+  "ja": "{06:27}",
+  "en": ""
+ },
+ {
+  "id": "13:42",
+  "ja": "{06:21}",
+  "en": ""
+ },
+ {
+  "id": "13:43",
+  "ja": "{06:2B}{0D:C2}{06:2F}切れ！",
+  "en": "Out of {06:2B}{0D:C2}{06:2F}!"
+ },
+ {
+  "id": "13:44",
+  "ja": "{06:23}{0D:C2}{06:27}のこり",
+  "en": "{06:23}{0D:C2}{06:27} left: "
+ },
+ {
+  "id": "13:45",
+  "ja": "個",
+  "en": " "
+ },
+ {
+  "id": "13:46",
+  "ja": "へ行きますか？\nはい\nいいえ",
+  "en": "?\nYes\nNo"
+ },
+ {
+  "id": "13:47",
+  "ja": "{05:41}",
+  "en": ""
+ },
+ {
+  "id": "13:48",
+  "ja": "{05:40}",
+  "en": ""
+ },
+ {
+  "id": "13:49",
+  "ja": "{06:22}車の運転のしかた{06:27}\n　　{05:27}：前進　　{05:25}：乗り降り\n　　　　　　{05:26}：後退\n　方向キーで向きを変える\n　左スティックで向きを変える　\n　右スティックで前進／後退　\n　{05:21}：視点切りかえ",
+  "en": "{06:22}How to Drive a Car{06:27}\n    {05:27}: Forward    {05:25}: Get in/out\n               {05:26}: Reverse\n  Directional buttons: Turn\n  Left stick: Turn \n  Right stick: Forward/Reverse \n  {05:21}: Switch view"
+ },
+ {
+  "id": "13:50",
+  "ja": "{06:22}ガーデンの動かしかた{06:27}\n　　　　{05:24}：コックピットへ\n　　{05:27}：前進　　{05:25}：乗り降り\n　　　　　　{05:26}：後退\n　方向キーで向きを変える\n　左スティックで向きを変える　\n　右スティックで前進／後退　\n　{05:21}：視点切りかえ",
+  "en": "{06:22}How to Move the Garden{06:27}\n              {05:24}: To the cockpit\n    {05:27}: Forward    {05:25}: Board/Exit\n               {05:26}: Reverse\n  Directional buttons: Turn\n  Left stick: Turn \n  Right stick: Forward/Reverse \n  {05:21}: Switch view"
+ },
+ {
+  "id": "13:51",
+  "ja": "{06:22}チョコボの乗りかた{06:27}\n　{05:25}：降りる\n　方向キーでかけまわる\n　左スティックでかけまわる　\n　{05:21}：視点切りかえ",
+  "en": "{06:22}How to Ride a Chocobo{06:27}\n  {05:25}: Dismount\n  Directional buttons: Run around\n  Left stick: Run around \n  {05:21}: Switch view"
+ },
+ {
+  "id": "13:52",
+  "ja": "{06:22}飛空艇の操作法{06:27}\n　　　　　　　{05:24}：コックピットへ\n　　　　　{05:27}：前進　　{05:25}：乗り降り\n　　　　　　　　　{05:26}：後退\n　方向キーで上昇／下降／向きを変える\n　左スティックで上昇／下降／向きを変える　\n　右スティックで前進／後退　\n　{05:21}：視点切りかえ",
+  "en": "{06:22}Airship Controls{06:27}\n                    {05:24}: To the cockpit\n          {05:27}: Forward    {05:25}: Board/Exit\n                     {05:26}: Reverse\n  Directional buttons: Climb/Descend/Turn\n  Left stick: Climb/Descend/Turn \n  Right stick: Forward/Reverse \n  {05:21}: Switch view"
+ },
+ {
+  "id": "13:53",
+  "ja": "（ここは……なんとなく見おぼえがあるな）",
+  "en": "(This place... it looks kind of familiar.)"
+ },
+ {
+  "id": "13:54",
+  "ja": "人のすんでいる気配はなく、\nひどく荒れ果てている…",
+  "en": "There's no sign of anyone living here,\nand it's terribly run-down..."
+ },
+ {
+  "id": "13:55",
+  "ja": "「うわっ！？」",
+  "en": "\"Whoa!?\""
+ },
+ {
+  "id": "13:56",
+  "ja": "ニーダ\n「計器が乱れる！？」",
+  "en": "Nida\n\"The instruments are going haywire!?\""
+ },
+ {
+  "id": "13:57",
+  "ja": "（降りちゃマズイだろ…）",
+  "en": "(Getting off here would be bad...)"
+ },
+ {
+  "id": "13:58",
+  "ja": "湖だ。オーベール湖というらしい。\n石をなげてみる\nハミングしてみる",
+  "en": "A lake. It seems to be called Lake Obel.\nThrow a stone\nHum a tune"
+ },
+ {
+  "id": "13:59",
+  "ja": "オーベール湖だ。\n石をなげてみる\nハミングしてみる",
+  "en": "It's Lake Obel.\nThrow a stone\nHum a tune"
+ },
+ {
+  "id": "13:60",
+  "ja": "湖面に黒い影がゆらりと浮かび上がる。\n石をなげてみる\nまたハミングしてみる",
+  "en": "A dark shadow drifts up to the surface.\nThrow a stone\nHum again"
+ },
+ {
+  "id": "13:61",
+  "ja": "黒い影は逃げていった",
+  "en": "The dark shadow fled."
+ },
+ {
+  "id": "13:62",
+  "ja": "…石はボチャンと沈んだ",
+  "en": "...The stone sank with a plop."
+ },
+ {
+  "id": "13:63",
+  "ja": "　・\n石は１回はねた",
+  "en": "  ·\nThe stone skipped once."
+ },
+ {
+  "id": "13:64",
+  "ja": "　・\n　・\n石は２回はねた",
+  "en": "  ·\n  ·\nThe stone skipped twice."
+ },
+ {
+  "id": "13:65",
+  "ja": "　・\n　・\n　・\n石は３回はねた",
+  "en": "  ·\n  ·\n  ·\nThe stone skipped 3 times."
+ },
+ {
+  "id": "13:66",
+  "ja": "　・\n　・\n　・\n　・\n石は４回はねた",
+  "en": "  ·\n  ·\n  ·\n  ·\nThe stone skipped 4 times."
+ },
+ {
+  "id": "13:67",
+  "ja": "　・\n　・\n　・\n　・\n　・\n石は５回はねた",
+  "en": "  ·\n  ·\n  ·\n  ·\n  ·\nThe stone skipped 5 times."
+ },
+ {
+  "id": "13:68",
+  "ja": "　・\n　・\n　・\n　・\n　・\n　・\n石は６回はねた",
+  "en": "  ·\n  ·\n  ·\n  ·\n  ·\n  ·\nThe stone skipped 6 times."
+ },
+ {
+  "id": "13:69",
+  "ja": "　・\n　・\n　・\n　・\n　・\n　・\n石はかぞえきれないほど、\nなんべんもなんべんもはねた",
+  "en": "  ·\n  ·\n  ·\n  ·\n  ·\n  ·\nThe stone skipped countless times,\nover and over and over again."
+ },
+ {
+  "id": "13:70",
+  "ja": "黒い影\n「……こんにちは、ヒトさん。\n　　すてきなうたね」",
+  "en": "Dark Shadow\n\"......Hello there, Mr. Human.\n  What a lovely song.\""
+ },
+ {
+  "id": "13:71",
+  "ja": "湖面に黒い影がゆらりと浮かび上がる。\n「こんにちは！」",
+  "en": "A dark shadow drifts up to the surface.\n\"Hello!\""
+ },
+ {
+  "id": "13:72",
+  "ja": "（…そこには大きな何かがいる…）",
+  "en": "(...There's something big in there...)"
+ },
+ {
+  "id": "13:73",
+  "ja": "「また話しかけてくれてありがとう！」",
+  "en": "\"Thank you for talking to me again!\""
+ },
+ {
+  "id": "13:74",
+  "ja": "「………ねえ、」",
+  "en": "\".........Hey,\""
+ },
+ {
+  "id": "13:75",
+  "ja": "「…わたしのオネガイ、きいてくれるかな？」\n（聞いてもいいかな）\n（かかわりあいたくないな…）",
+  "en": "\"...Will you do me a little favor?\"\n(I guess I could listen.)\n(I'd rather not get involved...)"
+ },
+ {
+  "id": "13:76",
+  "ja": "「わたしのオトモダチのおサルさんを\n　さがしてきてほしいの」",
+  "en": "\"I'd like you to go and find\n my little friend, Mr. Monkey.\""
+ },
+ {
+  "id": "13:77",
+  "ja": "「どうかよろしくね……」",
+  "en": "\"Please, I'm counting on you......\""
+ },
+ {
+  "id": "13:78",
+  "ja": "「……」",
+  "en": "\"......\""
+ },
+ {
+  "id": "13:79",
+  "ja": "「おサルさんはきっとどこかの森にいるわ。\n　歩き回っていればじきに会えるはずよ」",
+  "en": "\"Mr. Monkey must be in a forest somewhere.\n If you walk around, you should meet him soon.\""
+ },
+ {
+  "id": "13:80",
+  "ja": "「そうそう、こんな話知ってる？」",
+  "en": "\"Oh, that's right, have you heard this one?\""
+ },
+ {
+  "id": "13:81",
+  "ja": "「そうそう・・・」",
+  "en": "\"Oh, that's right...\""
+ },
+ {
+  "id": "13:82",
+  "ja": "「…いいお天気ね」",
+  "en": "\"...Lovely weather, isn't it?\""
+ },
+ {
+  "id": "13:83",
+  "ja": "「…どういうことかしら？」",
+  "en": "\"...I wonder what it means?\""
+ },
+ {
+  "id": "13:84",
+  "ja": "「……石にナゾのもじ・・・」",
+  "en": "\"......Mysterious writing on a stone...\""
+ },
+ {
+  "id": "13:85",
+  "ja": "「……おサルさんもこんな石を\n　もっていたような気がするの…」",
+  "en": "\"......I think Mr. Monkey had\n a stone like this, too...\""
+ },
+ {
+  "id": "13:86",
+  "ja": "『テッキョウの真ん中でほっと一息』",
+  "en": "\"Rest easy in the middle of the rail bridge.\""
+ },
+ {
+  "id": "13:87",
+  "ja": "『エルドビークで息ぬき』",
+  "en": "\"Take a breather at Eldbeak.\""
+ },
+ {
+  "id": "13:88",
+  "ja": "「きっとすてきなところなんでしょうね」",
+  "en": "\"It must be a wonderful place.\""
+ },
+ {
+  "id": "13:89",
+  "ja": "サルのいどころを教えてあげた",
+  "en": "You told it where the monkey was."
+ },
+ {
+  "id": "13:90",
+  "ja": "「ありがとう！」",
+  "en": "\"Thank you!\""
+ },
+ {
+  "id": "13:91",
+  "ja": "サルがいた！\n石をなげてみる\nうたってみる",
+  "en": "There's the monkey!\nThrow a stone\nTry singing"
+ },
+ {
+  "id": "13:92",
+  "ja": "「ヘタクソ～」",
+  "en": "\"You stink~\""
+ },
+ {
+  "id": "13:93",
+  "ja": "…サルはあっという間に森に消えていった…",
+  "en": "...In a flash, it vanished into the forest..."
+ },
+ {
+  "id": "13:94",
+  "ja": "…サルは言いたいだけ言うと森に消えていった…",
+  "en": "...Done taunting, it vanished into the forest..."
+ },
+ {
+  "id": "13:95",
+  "ja": "「わっ！………チキショー！\nオ…オマエなんかぜーんぜんたいしたこと\nないもんね！オイラなんか石をかぞえきれない\nほどなんべんもなんべんもはねさせる\nことができるんだもんね！\nバーカ！アーホ！トンマ！マヌケ！\nオマエのかーさんデーベーソー・・・・」",
+  "en": "\"Whoa! .........Dammit!\nY...You're not sooo great at all,\nso there! I can make a stone skip more\ntimes than anybody can count, over and\nover and over, so there!\nStupid! Dummy! Dope! Moron!\nYour mama's got an ouuutieee....\""
+ },
+ {
+  "id": "13:96",
+  "ja": "「・・・イテッ！\n………ぢっ…ぢぎじょ～\n……オマエなんかごーじでやるっ！！！」",
+  "en": "\"...Ow!\n.........D...Dabbid~\n......I'b gonna ged you!!!\""
+ },
+ {
+  "id": "13:97",
+  "ja": "サルは石をぶつけて逃げた！",
+  "en": "The monkey hit you with a stone and ran!"
+ },
+ {
+  "id": "13:98",
+  "ja": "……ふとぶつけられたその石を見てみると、\n人工的なものらしく、なにかがきざまれている…",
+  "en": "......Taking a look at the stone it threw,\nit seems man-made; something is carved on it..."
+ },
+ {
+  "id": "13:99",
+  "ja": "サルがいた。\n「アッカンベー、だッ！！」",
+  "en": "There's the monkey.\n\"Nyah-nyah-nyaaah!!\""
+ },
+ {
+  "id": "13:100",
+  "ja": "・・・・・おしい！\nサルはあわてて逃げた",
+  "en": ".....So close!\nThe monkey fled in a panic."
+ },
+ {
+  "id": "13:101",
+  "ja": "……………これは！",
+  "en": ".......What's this!"
+ },
+ {
+  "id": "13:102",
+  "ja": "……あしもとに石のかけらを見つけた",
+  "en": "......Found a stone fragment at your feet."
+ },
+ {
+  "id": "13:103",
+  "ja": "それは人工的なものらしく、\nなにかがきざまれている…",
+  "en": "It seems to be man-made,\nand something is carved on it..."
+ },
+ {
+  "id": "13:104",
+  "ja": "…………しかしただの石だった…",
+  "en": "......But it was just an ordinary stone..."
+ },
+ {
+  "id": "13:105",
+  "ja": "鳥がタマゴをだいている\nしらべさせてもらう\nそっとしておく",
+  "en": "A bird is sitting on its eggs.\nTake a look\nLeave it be"
+ },
+ {
+  "id": "13:106",
+  "ja": "鳥はエサでも探しに\n出かけているらしい…",
+  "en": "The bird seems to have gone out,\nmaybe to look for food..."
+ },
+ {
+  "id": "13:107",
+  "ja": "……そこに石のかけらを見つけた",
+  "en": "......Found a stone fragment there."
+ },
+ {
+  "id": "13:108",
+  "ja": "……なにもない",
+  "en": "......Nothing."
+ },
+ {
+  "id": "13:109",
+  "ja": "{06:21}　カ　ゲ　ッ　モ　",
+  "en": "{06:21}  M  R  L  S  T  S  "
+ },
+ {
+  "id": "13:110",
+  "ja": "{06:21}　ラ　ン　ト　ル　",
+  "en": "{06:21}  O  E  A  H  R  U  "
+ },
+ {
+  "id": "13:111",
+  "ja": "{06:21}　ア　ニ　ヘ　ド　",
+  "en": "{06:21}  R  D  I  A  E  R  "
+ },
+ {
+  "id": "13:112",
+  "ja": "{06:21}　リ　タ　イ　レ　",
+  "en": "{06:21}  D  P  N  S  A  E  "
+ },
+ {
+  "id": "13:113",
+  "ja": "『{06:21}　カ　ゲ　ッ　モ　{06:27}』\n『{06:21}　ラ　ン　ト　ル　{06:27}』\n『{06:21}　ア　ニ　ヘ　ド　{06:27}』\n『{06:21}　リ　タ　イ　レ　{06:27}』",
+  "en": "\"{06:21}  M  R  L  S  T  S  {06:27}\"\n\"{06:21}  O  E  A  H  R  U  {06:27}\"\n\"{06:21}  R  D  I  A  E  R  {06:27}\"\n\"{06:21}  D  P  N  S  A  E  {06:27}\""
+ },
+ {
+  "id": "13:114",
+  "ja": "「{0E:22}の海岸には\n　ときどきいいものが流れつくらしいわ」",
+  "en": "\"They say good things sometimes wash up\n on the shores of {0E:22}.\""
+ },
+ {
+  "id": "13:115",
+  "ja": "「{0E:24}東の小島にも\n　なにかあるらしいわよ」",
+  "en": "\"They say there's something on the\n little island east of {0E:24}, too.\""
+ },
+ {
+  "id": "13:116",
+  "ja": "「洞窟の湖の上にも\n　なにかあるらしいわよ」",
+  "en": "\"They say there's something over\n the lake in the cave, too.\""
+ },
+ {
+  "id": "13:117",
+  "ja": "「……むかしね、ここから南にずーっと\n　いったところに、森にかこまれた、\n　小さいけれどとてもうつくしい村があったのよ。\n　みんなとてもしあわせにくらしていたわ…」",
+  "en": "\"......Long ago, way, way to the south,\n there was a village surrounded by forest.\n It was small, but very beautiful.\n Everyone there lived very happily...\""
+ },
+ {
+  "id": "13:118",
+  "ja": "石の柱がある。\nよく見るとかすかに何か書かれている",
+  "en": "There's a stone pillar.\nUp close, something is faintly written on it."
+ },
+ {
+  "id": "13:119",
+  "ja": "『イスカライマキンガ\n　トウキニキタカライイ』",
+  "en": "\"ISUKARAIMAKINGA\n TOUKINIKITAKARAII\""
+ },
+ {
+  "id": "13:120",
+  "ja": "（・・・？）",
+  "en": "(...?)"
+ },
+ {
+  "id": "13:121",
+  "ja": "{0D:29}を見つけた！",
+  "en": "Found {0D:29}!"
+ },
+ {
+  "id": "13:122",
+  "ja": "{0D:50}を見つけた！",
+  "en": "Found {0D:50}!"
+ },
+ {
+  "id": "13:123",
+  "ja": "{0D:83}を見つけた！",
+  "en": "Found {0D:83}!"
+ },
+ {
+  "id": "13:124",
+  "ja": "{0D:21}を見つけた！",
+  "en": "Found {0D:21}!"
+ },
+ {
+  "id": "13:125",
+  "ja": "・・・その音は湖へと吸い込まれていった・・・",
+  "en": "...The sound was swallowed up by the lake..."
+ },
+ {
+  "id": "13:126",
+  "ja": "あたりいちめんに、いろとりどりの\n小さな人面石が無数にちらばっている…",
+  "en": "Countless small, colorful face stones\nare scattered all around..."
+ },
+ {
+  "id": "13:127",
+  "ja": "黒い人面石がおごそかに語る・・・\n『・・・宝は北極星の方角にあるだろう・・・』",
+  "en": "The black face stone speaks solemnly...\n\"...The treasure lies toward the North Star...\""
+ },
+ {
+  "id": "13:128",
+  "ja": "白い人面石がそっけなく言う。\n「ひがし、です」",
+  "en": "The white face stone says curtly.\n\"East, it is.\""
+ },
+ {
+  "id": "13:129",
+  "ja": "白い人面石がそっけなく言う。\n「にし、です」",
+  "en": "The white face stone says curtly.\n\"West, it is.\""
+ },
+ {
+  "id": "13:130",
+  "ja": "白い人面石がそっけなく言う。\n「みなみ、です」",
+  "en": "The white face stone says curtly.\n\"South, it is.\""
+ },
+ {
+  "id": "13:131",
+  "ja": "白い人面石がそっけなく言う。\n「きた、です」",
+  "en": "The white face stone says curtly.\n\"North, it is.\""
+ },
+ {
+  "id": "13:132",
+  "ja": "赤い人面石が早口でしゃべる。\n「あおいヤツはウソツキさ！」",
+  "en": "The red face stone babbles quickly.\n\"The blue ones are liars!\""
+ },
+ {
+  "id": "13:133",
+  "ja": "赤い人面石が早口でしゃべる。\n「タカラはヒガシだって！」",
+  "en": "The red face stone babbles quickly.\n\"The treasure's east, I'm tellin' ya!\""
+ },
+ {
+  "id": "13:134",
+  "ja": "赤い人面石が早口でしゃべる。\n「タカラはニシだって！」",
+  "en": "The red face stone babbles quickly.\n\"The treasure's west, I'm tellin' ya!\""
+ },
+ {
+  "id": "13:135",
+  "ja": "赤い人面石が早口でしゃべる。\n「タカラはミナミだって！」",
+  "en": "The red face stone babbles quickly.\n\"The treasure's south, I'm tellin' ya!\""
+ },
+ {
+  "id": "13:136",
+  "ja": "赤い人面石が早口でしゃべる。\n「タカラはキタだって！」",
+  "en": "The red face stone babbles quickly.\n\"The treasure's north, I'm tellin' ya!\""
+ },
+ {
+  "id": "13:137",
+  "ja": "赤い人面石が早口でしゃべる。\n「タカラはココにはないって！」",
+  "en": "The red face stone babbles quickly.\n\"The treasure's not here, I'm tellin' ya!\""
+ },
+ {
+  "id": "13:138",
+  "ja": "青い人面石がそっとつぶやく。\n「…ボクは宝の場所なんて知らないよ」",
+  "en": "The blue face stone murmurs softly.\n\"...I don't know where the treasure is.\""
+ },
+ {
+  "id": "13:139",
+  "ja": "青い人面石がそっとつぶやく。\n「…ボクたち、『ウソツキ石』って\n　よばれちゃってるんだ」",
+  "en": "The blue face stone murmurs softly.\n\"...They've gone and named us\n the 'Liar Stones.'\""
+ },
+ {
+  "id": "13:140",
+  "ja": "青い人面石がそっとつぶやく。\n「…いつも同じことしか\n　言わないやつもいる」",
+  "en": "The blue face stone murmurs softly.\n\"...Some of us only ever\n say the same thing.\""
+ },
+ {
+  "id": "13:141",
+  "ja": "青い人面石がそっとつぶやく。\n「…でたらめ言ってるやつもいる」",
+  "en": "The blue face stone murmurs softly.\n\"...Some of us just say random stuff.\""
+ },
+ {
+  "id": "13:142",
+  "ja": "青い人面石がそっとつぶやく。\n「…いつも反対のことを\n　いってるやつもいる」",
+  "en": "The blue face stone murmurs softly.\n\"...Some of us always\n say the opposite.\""
+ },
+ {
+  "id": "13:143",
+  "ja": "…ここにはただ、\n　がれきが草のあいまに眠っているだけだ…",
+  "en": "...There's nothing here but\n rubble sleeping among the grass..."
+ },
+ {
+  "id": "13:144",
+  "ja": "…なにもありはしない",
+  "en": "...There's nothing at all."
+ },
+ {
+  "id": "13:145",
+  "ja": "（…これは………何かの一部か？）",
+  "en": "(...Is this.........part of something?)"
+ },
+ {
+  "id": "13:146",
+  "ja": "（…以前ひろった石と同じような感じだ…）",
+  "en": "(...It feels like the stone I picked up before...)"
+ },
+ {
+  "id": "13:147",
+  "ja": "（………これで全部らしい…）",
+  "en": "(.........Looks like that's all of them...)"
+ },
+ {
+  "id": "13:148",
+  "ja": "「…石はこれでぜんぶみたい」",
+  "en": "\"...Looks like that's all the stones.\""
+ },
+ {
+  "id": "13:149",
+  "ja": "「近くにいないとしたら、\n………列車でも使ったのかしら？」",
+  "en": "\"If he's not nearby,\n.........maybe he took a train or something?\""
+ },
+ {
+  "id": "13:150",
+  "ja": "（……思い出した……ここが『イデアの家』だ。\n　でも、この気配はなんだ？\n　なにか巨大なものが近くに……）",
+  "en": "(......Now I remember...... It's \"Edea's House.\"\n But what is this presence?\n Something huge is nearby......)"
+ },
+ {
+  "id": "13:151",
+  "ja": "",
+  "en": "Go to ",
+  "new": true,
+  "note": "new: prefix of \"<place>?\" (template 5, see tools/ff8/wmset.py)"
+ },
+ {
+  "id": "31:0",
+  "ja": "{0E:2E}",
+  "en": ""
+ },
+ {
+  "id": "31:1",
+  "ja": "{0E:22}",
+  "en": ""
+ },
+ {
+  "id": "31:2",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:3",
+  "ja": "{0E:23}",
+  "en": ""
+ },
+ {
+  "id": "31:4",
+  "ja": "{0E:24}",
+  "en": ""
+ },
+ {
+  "id": "31:5",
+  "ja": "{0E:24}の森",
+  "en": "{0E:24} Forest"
+ },
+ {
+  "id": "31:6",
+  "ja": "{0E:20}ガーデン",
+  "en": "{0E:20} Garden"
+ },
+ {
+  "id": "31:7",
+  "ja": "{0E:20}ガーデン・駅",
+  "en": "{0E:20} Garden Station"
+ },
+ {
+  "id": "31:8",
+  "ja": "{0E:2D}",
+  "en": ""
+ },
+ {
+  "id": "31:9",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:10",
+  "ja": "{0E:29}",
+  "en": ""
+ },
+ {
+  "id": "31:11",
+  "ja": "ミサイル基地",
+  "en": "Missile Base"
+ },
+ {
+  "id": "31:12",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:13",
+  "ja": "{0E:27}",
+  "en": ""
+ },
+ {
+  "id": "31:14",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:15",
+  "ja": "ウィンヒル",
+  "en": "Winhill"
+ },
+ {
+  "id": "31:16",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:17",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:18",
+  "ja": "イデアの家",
+  "en": "Edea's House"
+ },
+ {
+  "id": "31:19",
+  "ja": "{0E:2A}",
+  "en": ""
+ },
+ {
+  "id": "31:20",
+  "ja": "{0E:2C}",
+  "en": ""
+ },
+ {
+  "id": "31:21",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:22",
+  "ja": "{0E:25}",
+  "en": ""
+ },
+ {
+  "id": "31:23",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:24",
+  "ja": "{0E:21}海岸駅",
+  "en": "{0E:21} Seaside Station"
+ },
+ {
+  "id": "31:25",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:26",
+  "ja": "{0E:21}市街",
+  "en": "{0E:21} City"
+ },
+ {
+  "id": "31:27",
+  "ja": "{0E:21}・エアステーション",
+  "en": "{0E:21} Air Station"
+ },
+ {
+  "id": "31:28",
+  "ja": "ルナティックパンドラ研究所",
+  "en": "Lunatic Pandora Laboratory"
+ },
+ {
+  "id": "31:29",
+  "ja": "{0E:32}",
+  "en": ""
+ },
+ {
+  "id": "31:30",
+  "ja": "{0E:21}国立魔女記念館",
+  "en": "{0E:21} National Witch Memorial"
+ },
+ {
+  "id": "31:31",
+  "ja": "ティアーズポイント",
+  "en": "Tears' Point"
+ },
+ {
+  "id": "31:32",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:33",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:34",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:35",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:36",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:37",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:38",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:39",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:40",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:41",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:42",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:43",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:44",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:45",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:46",
+  "ja": "{0E:21}海岸駅",
+  "en": "{0E:21} Seaside Station"
+ },
+ {
+  "id": "31:47",
+  "ja": "{0E:32}",
+  "en": ""
+ },
+ {
+  "id": "31:48",
+  "ja": "ティアーズポイント",
+  "en": "Tears' Point"
+ },
+ {
+  "id": "31:49",
+  "ja": "ティアーズポイント",
+  "en": "Tears' Point"
+ },
+ {
+  "id": "31:50",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:51",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:52",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:53",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:54",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:55",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:56",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:57",
+  "ja": "ルナティックパンドラ研究所",
+  "en": "Lunatic Pandora Laboratory"
+ },
+ {
+  "id": "31:58",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:59",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:60",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:61",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:62",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:63",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:64",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:65",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:66",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:67",
+  "ja": "",
+  "en": ""
+ },
+ {
+  "id": "31:68",
+  "ja": "{0E:21}・エアステーション",
+  "en": "{0E:21} Air Station"
+ },
+ {
+  "id": "31:69",
+  "ja": "{0E:21}国立魔女記念館",
+  "en": "{0E:21} National Witch Memorial"
+ },
+ {
+  "id": "31:70",
+  "ja": "",
+  "en": ""
+ }
+]
