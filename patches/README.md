@@ -8,10 +8,10 @@ Work-in-progress builds; see the commit log for what each contains.
 | `ff1_en.bps` | `Final Fantasy I, II (Japan).nes` `4b22c2c88fc71eacf270ea51ef218944bb4c536a` | Final Fantasy (English, MMC5) `76aa4d30f87dea57a9ccdeadeb0d9b93160d8f61` |
 | `ff2_en.bps` | `Final Fantasy I, II (Japan).nes` `4b22c2c88fc71eacf270ea51ef218944bb4c536a` | Final Fantasy II (English, MMC5) `0e76a60d64c8cdd76f9b68e2f01ec8723a9a94da` |
 | `ff3_en.bps` | `Final Fantasy III (Japan).nes` `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` | Final Fantasy III (English, MMC5) `4a7f1ae4c89305cf161aa3d78fd4416548663f99` |
-| `ff8_disc1_en.bps` | `Final Fantasy VIII (Japan) (Disc 1).bin` `4b34ca6e2c62c157d60ab7bf74caf32d19790087` | Final Fantasy VIII Disc 1 (English) `d616fe73bee902e38e73c63d222e4cb18b91c6e5` |
-| `ff8_disc2_en.bps` | `Final Fantasy VIII (Japan) (Disc 2).bin` `1bef175c6d8ac369a7aefdfca1d1e1889907b6ea` | Final Fantasy VIII Disc 2 (English) `60a8e6a26dd10aac875be228875049779ae29b2b` |
-| `ff8_disc3_en.bps` | `Final Fantasy VIII (Japan) (Disc 3).bin` `f91ca8ed852d8d095f3c3c0783262e1645a71773` | Final Fantasy VIII Disc 3 (English) `9ac484e4a4a1359591cd218debae5f8e94de6351` |
-| `ff8_disc4_en.bps` | `Final Fantasy VIII (Japan) (Disc 4).bin` `85d20f75c0b06942e67e92a00450d538b66f7d55` | Final Fantasy VIII Disc 4 (English) `a9378e77f48a52b06557757317d47420a265254a` |
+| `ff8_disc1_en.bps` | `Final Fantasy VIII (Japan) (Disc 1).bin` `4b34ca6e2c62c157d60ab7bf74caf32d19790087` | Final Fantasy VIII Disc 1 (English) `0d61930a2e3fead90d96c3f139852a9aada2d91f` |
+| `ff8_disc2_en.bps` | `Final Fantasy VIII (Japan) (Disc 2).bin` `1bef175c6d8ac369a7aefdfca1d1e1889907b6ea` | Final Fantasy VIII Disc 2 (English) `4bf4b309fc69feb59d260f44a71c7d54a4b184ad` |
+| `ff8_disc3_en.bps` | `Final Fantasy VIII (Japan) (Disc 3).bin` `f91ca8ed852d8d095f3c3c0783262e1645a71773` | Final Fantasy VIII Disc 3 (English) `ec66a05de74383fdfcb0293e918a510c243e3db4` |
+| `ff8_disc4_en.bps` | `Final Fantasy VIII (Japan) (Disc 4).bin` `85d20f75c0b06942e67e92a00450d538b66f7d55` | Final Fantasy VIII Disc 4 (English) `7a0aa21fe37fae3fd0d259951e4ceefa7bc32bae` |
 
 The results are MMC5 (mapper 5) ROMs: the FF I・II cartridge is split into two standalone
 games, and FF III is moved to MMC5 for the room the English needs (1 MB). Use an emulator

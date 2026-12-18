@@ -110,7 +110,10 @@ def magic_sort(x, area):
         asm.jal(ARRANGE_FN), asm.nop(),                      # the call this replaces
         asm.andi('v0', 's5', TRIANGLE),
         lambda pc, L: asm.beq('v0', 'zero', pc, L['done']), asm.nop(),
-        asm.jal(sort_at), asm.lbu('a0', 92, 's3'),           # the character on screen
+        # [92] = the character on screen.  Not loaded in the jal's delay slot: a load lands one
+        # instruction late, so the routine's first instruction would read the old a0.
+        asm.lbu('a0', 92, 's3'),
+        asm.jal(sort_at), asm.nop(),
         asm.jal(PLAY_SE), asm.addiu('a0', 'zero', 2),
         'done',
         asm.lw('ra', 16, 'sp'), asm.nop(),

@@ -66,4 +66,29 @@ def prog(base, items):
         if isinstance(it, str): continue
         w = it(pc, L) if callable(it) else it
         out += struct.pack('<I', w); pc += 4
+    check_load_delay(out, base)
     return bytes(out), L
+
+LOADS = {0x20, 0x21, 0x23, 0x24, 0x25}          # lb lh lw lbu lhu
+
+def reads(w):
+    """Registers an instruction reads (enough of the R3000 set for the code built here)."""
+    op, rs, rt = w >> 26, (w >> 21) & 31, (w >> 16) & 31
+    if w == 0 or op in (0x02, 0x03, 0x0F): return set()          # nop, j, jal, lui
+    if op == 0: return {rt} if (w & 0x3F) in (0, 2, 3) else {rs, rt}   # shifts by sa read rt
+    if op in (0x04, 0x05) or op >= 0x28: return {rs, rt}           # beq/bne, stores
+    return {rs}                                                    # immediates, loads, regimm
+
+def check_load_delay(code, base):
+    """The R3000 loads with a delay: the instruction right after a load still sees the old
+    register.  Refuse code that reads a loaded register there, and loads into a jump's delay
+    slot (the target's first instruction would be the one to see the old value)."""
+    import struct
+    ws = [struct.unpack_from('<I', code, i)[0] for i in range(0, len(code), 4)]
+    for i, w in enumerate(ws):
+        if w >> 26 not in LOADS: continue
+        rt = (w >> 16) & 31
+        if i and (ws[i - 1] >> 26 in (0x02, 0x03) or (ws[i - 1] >> 26 == 0 and ws[i - 1] & 0x3F in (8, 9))):
+            raise ValueError('load in a jump delay slot at %08X' % (base + 4 * i))
+        if i + 1 < len(ws) and rt and rt in reads(ws[i + 1]):
+            raise ValueError('load-use hazard at %08X' % (base + 4 * i))
