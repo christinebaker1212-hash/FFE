@@ -24,7 +24,7 @@ Space.  English is longer than Japanese, so the stores are laid out again:
 import json, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import enc, lzs, menu, mipsref
+import asm, enc, lzs, menu, mipsref
 
 SCRIPT = os.path.join(HERE, '..', '..', 'script', 'ff8', 'misc')
 EXE_BASE = 0x8000F800                  # RAM address of exe file offset 0
@@ -360,6 +360,47 @@ def debug_root1(z):
         x[o:o + r['bytes']] = b + bytes(r['bytes'] - len(b))
     return lzs.compress_best(bytes(x))
 
+# ---------------------------------------------------------------- menu text: glyph pool
+# The menu text routine 0x8002EB1C writes a 24-byte sprite packet per character into the frame's
+# primitive pool ({cur, end} at *(0x800821E0); the menu's two pools start at 0x80069218 and
+# 0x8006C218, 0x3000 apart, with end = start + 0x2570) and 0x8002A878 only reports an overflow,
+# so nothing stops a frame from writing on.  Past `end` there are 0xA00 free bytes, then the
+# frame's drawing-environment packets (offset, clip; at end + 0xA00) and, after the second
+# block, game data.  Japanese pages fit; English needs a glyph per letter and per space, and a
+# Weapons Monthly page turn (two pages, titles padded with spaces to put "n/4" at the right)
+# reached ~513 per frame: it overwrote the drawing environment and game data (a crawling page
+# turn on hardware-timed emulators, a shifted camera and no control in the field afterwards).
+#   * The space (code 0x5F, glyph 0x3F) is a blank cell: it only advances the pen now.
+#   * A glyph that would start past end + TEXT_ROOM is dropped (pen still advances), keeping
+#     0x300 bytes before the drawing environment for the frame's other primitives.
+TEXT_GLYPH = 0x8002EC38                # addu a2,s0,zero: first instruction of the packet
+TEXT_WIDTH = 0x8002ED40                # width lookup for a single-byte glyph (t0 = glyph)
+PRIM_POOL = 0x800821E0                 # -> {u32 cur, u32 end}
+SPACE_GLYPH = 0x5F - 0x20
+TEXT_ROOM = 0xA00 - 0x300 - 24
+
+def text_skip_spaces(exe, area):
+    o = TEXT_GLYPH - EXE_BASE
+    old = struct.unpack_from('<2I', exe, o)
+    assert old == (asm.addu('a2', 's0', 'zero'), asm.addiu('v0', 'zero', 5)), [hex(w) for w in old]
+    assert struct.unpack_from('<3I', exe, TEXT_WIDTH - EXE_BASE) == \
+        (asm.lui('v0', 0x8008), asm.addiu('v1', 'v0', 8696), asm.sra('v0', 't0', 1))
+    base = area.pos + (-area.pos % 4)
+    code, _ = asm.prog(base, [
+        asm.addiu('v0', 'zero', SPACE_GLYPH),
+        lambda pc, L: asm.beq('s0', 'v0', pc, L['skip']),
+        asm.lui('v0', (PRIM_POOL + 0x8000) >> 16),
+        asm.lw('v0', PRIM_POOL & 0xFFFF, 'v0'), asm.nop(),
+        asm.lw('v0', 4, 'v0'), asm.nop(),                       # end
+        asm.addiu('v0', 'v0', TEXT_ROOM),
+        asm.sltu('v0', 'v0', 's2'),                              # packet would start too far
+        lambda pc, L: asm.bne('v0', 'zero', pc, L['skip']), asm.nop(),
+        asm.j(TEXT_GLYPH + 4), asm.addu('a2', 's0', 'zero'),    # draw: back (v0 = 5 again)
+        'skip',
+        asm.j(TEXT_WIDTH), asm.addu('t0', 's0', 'zero')])
+    at = area.alloc(code, 4); assert at == base
+    struct.pack_into('<I', exe, o, asm.j(at))                    # delay slot: addiu v0,zero,5
+
 def apply(b):
     D = b.D
     exe = bytearray(b.exe)
@@ -371,6 +412,7 @@ def apply(b):
     b.new[('r', 12)] = name_entry(D.root_file(12), area)
     import features
     features.apply(b, area)
+    text_skip_spaces(exe, area)
     b.exe = bytes(exe)
     b.notes.append('exe free area: %d of %d bytes used' % (area.pos - FREE_LO, FREE_HI - FREE_LO))
     b.new[('r', 17)] = root17(r17, msg)
