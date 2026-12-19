@@ -102,21 +102,21 @@
   "bytes": 30,
   "refs": "ptr",
   "ja": "ａｈｉを押すと、技セットモード",
-  "en": "Press ○ Button to enter Move Set Mode."
+  "en": ""
  },
  {
   "addr": "8012ffdc",
   "bytes": 16,
   "refs": "ptr",
   "ja": "毒混乱マヒ液晶化",
-  "en": "Poison|Confusion|Paralysis|LCD"
+  "en": ""
  },
  {
   "addr": "8012fff0",
   "bytes": 28,
   "refs": "ptr",
   "ja": "技セットモードの解除はｂｈｉ",
-  "en": "To leave Move Set Mode, press × Button."
+  "en": ""
  },
  {
   "addr": "80130010",
@@ -130,56 +130,56 @@
   "bytes": 36,
   "refs": "ptr",
   "ja": "まだ３つの技をつけてない時はを選んで",
-  "en": "If three moves are not set yet, pick"
+  "en": ""
  },
  {
   "addr": "80130054",
   "bytes": 38,
   "refs": "ptr",
   "ja": "つけかえの時はを　ｈｉでキャンセルして",
-  "en": "When swapping, cancel with   Button and"
+  "en": ""
  },
  {
   "addr": "8013007c",
   "bytes": 36,
   "refs": "ptr",
   "ja": "技セットヘルプを選んで　ｈｉで決定ａ",
-  "en": "Choose Move Set Help and confirm with   Button. ○"
+  "en": ""
  },
  {
   "addr": "801300a4",
   "bytes": 34,
   "refs": "ptr",
   "ja": "は、つけかえ技として選ばれている技",
-  "en": " is a move chosen as a swappable move."
+  "en": ""
  },
  {
   "addr": "801300c8",
   "bytes": 30,
   "refs": "ptr",
   "ja": "は、つけかえられる技（技あり）",
-  "en": " is a move that can be swapped in (learned)."
+  "en": ""
  },
  {
   "addr": "801300e8",
   "bytes": 32,
   "refs": "ptr",
   "ja": "は、まだ覚えていない技（技なし）",
-  "en": " is a move not yet learned (not learned)."
+  "en": ""
  },
  {
   "addr": "8013010c",
   "bytes": 28,
   "refs": "ptr",
   "ja": "は、性質でつけかえできない技",
-  "en": " is a move it can't swap in due to its nature."
+  "en": ""
  },
  {
   "addr": "8013012c",
   "bytes": 36,
   "refs": "ptr",
   "ja": "は、つけかえようとして今選んでいる技",
-  "en": " is the move you are choosing to swap now."
+  "en": ""
  },
  {
   "addr": "80130154",
@@ -354,7 +354,7 @@
   "bytes": 8,
   "refs": "ptr",
   "ja": "｛｝最大",
-  "en": "{} Maximum"
+  "en": "Maximum Bits"
  },
  {
   "addr": "801303b8",
@@ -487,7 +487,7 @@
   "bytes": 24,
   "refs": "ptr",
   "ja": "｛｝を９９９９９９にする",
-  "en": "Make your {} 999999."
+  "en": "Have 999999 Bits."
  },
  {
   "addr": "80130610",
@@ -508,7 +508,7 @@
   "bytes": 8,
   "refs": "ptr",
   "ja": "かけだし",
-  "en": "Beginner"
+  "en": "Novice"
  },
  {
   "addr": "80130678",
@@ -6723,14 +6723,14 @@
   "bytes": 6,
   "refs": "ptr",
   "ja": "半人前",
-  "en": "Fledgling"
+  "en": "Apprentice"
  },
  {
   "addr": "8013df8c",
   "bytes": 4,
   "refs": "ptr",
   "ja": "初級",
-  "en": "Beginner"
+  "en": "Elementary"
  },
  {
   "addr": "8013df94",
@@ -7143,7 +7143,7 @@
   "bytes": 4,
   "refs": "gp",
   "ja": "｛｝",
-  "en": ""
+  "en": "{X:3}Bits"
  },
  {
   "addr": "8013e318",

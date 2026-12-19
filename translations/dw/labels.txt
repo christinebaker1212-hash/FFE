@@ -18,12 +18,117 @@
 120+36< Curse
 156+24< HP
 180+24< MP
-204+48> ~Early to Bed
+204+48> Early Bird
 
 # --- sleep type (ねおき) values, row 24 ---
 @8012ff5c
 0+48> Morning
 48+48> Daytime
-96+48> ~Late Riser
+96+48> Night Owl
 144+48> Evening
 192+48> Night
+
+# ---- Move Set page (engine.patch_moveset moves the slices) ----
+@8012ff88
+0+88< Swappable Moves
+88+72< Finishing Move
+160+76< ~Learned Moves
+# help box: "Move Set" (tab row) / Help / arrow / [square] Button
+@8012ffa4
+0+36^ Help
+36+12< □
+48+34< Button
+# condition names for the WAZA DATA SPEC field (row drawn at x 84)
+@8012ffdc x84
+84+40> ~Poison
+124+40> ~Confusion
+164+40> ~Paralysis
+204+40> ~LCD
+# range names: WAZA DATA panel (u 0..160) and the RANG column (u 160..)
+@80130010
+0+40> Near
+40+40> Far
+80+40> All
+120+40> Support
+160+20^ ~Near
+184+20^ ~Far
+208+20^ ~All
+232+20^ ~Self
+# help lines under the move list; the button icon is drawn over the 12px gap
+@8012ffbc
+0+12< ○
+12+178< Press 　 Button for Move Set Mode.
+@8012fff0
+0+146< To exit Move Set Mode, press
+148+12< ×
+160+36< Button.
+
+# ---- Move Set Help (table 0x80130ab4) ----
+@8013002c
+0+158< If 3 moves aren't set yet, select
+160+12< 　
+@80130054
+0+80< To swap, cancel
+84+110< with 　 Button, select
+@8013007c
+0+84< Move Set Help
+84+136< and confirm with 　 Button.
+224+12< ○
+@801300a4
+0+188< is a move chosen as a swappable move.
+@801300c8
+0+164< is a move that can be swapped in.
+168+46< (learned)
+@801300e8
+0+126< is a move not learned yet.
+128+66< (not learned)
+@8013010c
+0+162< is a move its nature can't swap in
+@8013012c
+0+208< is the move you are choosing to swap now.
+
+# ---- Player screens ----
+@80130174
+0+60^ Status
+60+66^ Digimon Chart
+126+36^ Medals
+162+36^ Cards
+198+36^ Fishing
+# Player status labels (table 0x80130d6c); the units after counts are left blank
+@801301c8
+0+24< Name
+36+84< Tamer Level
+120+84< Digimon Raised
+204+24< 　　
+@801301f0
+0+72< Money Held
+72+24^ Bits
+96+72< Time Played
+168+12^ :
+180+48< Tamer
+@80130218
+0+84< Special Items
+84+72< Medals Earned
+156+12< 　
+# help lines: [circle] Select  [cross] Cancel (the slices are moved by engine.patch_player)
+@80130260
+0+12< ○
+12+30< Select
+72+12< ×
+84+31< Cancel
+144+84< Details
+@8013019c
+0+108^ Medal Collection
+108+12< ○
+120+12< ×
+132+12< 　
+156+30< Select
+192+31< Cancel
+228+12^ ?
+@80130238
+0+72^ Card List
+72+12< ○
+84+30< Select
+144+12< ×
+156+31< Cancel
+216+12< 　

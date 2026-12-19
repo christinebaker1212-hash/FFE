@@ -99,7 +99,11 @@ pglyph:
     lbu $s1, %lo({STATE} + {TIGHT})($t0)
     sltiu $t0, $a0, 0x20
     bnez $t0, pg_zero
+    xori $t0, $a0, 0x20
+    bnez $t0, pg_nsp
     nop
+    move $s1, $zero                 # tight mode keeps the full space
+pg_nsp:
     addiu $t0, $a0, -0x20
     sll $t1, $t0, 3
     sll $t0, $t0, 4
@@ -1191,10 +1195,113 @@ def slice_set(exe, call, **kw):
                 x = struct.unpack_from('<I', exe, off(b))[0]
                 if x >> 26 == 0x2b and x >> 16 & 31 == rt:
                     uses += 1
+                elif x >> 26 == 0x09 and x >> 16 & 31 == rt:
+                    break                            # rt rewritten: later stores use the new value
             assert uses == 1, ('shared constant', hex(call), k)
         assert a is not None, (hex(call), k)
         old = struct.unpack_from('<I', exe, off(a))[0]
         struct.pack_into('<I', exe, off(a), old & 0xffff0000 | v & 0xffff)
+
+
+def _rw(exe, addr, old, new):
+    w = struct.unpack_from('<I', exe, off(addr))[0]
+    assert w == old, (hex(addr), hex(w), hex(old))
+    struct.pack_into('<I', exe, off(addr), new)
+
+
+def patch_moveset(exe):
+    """Move Set page, its WAZA DATA panel and the Move Set Help page (labels.txt rows
+    8012ff88..8013012c). English words need wider cells than the 12px kanji codes."""
+    # RANG column: u = 72 + 12(r-1) in row 108 -> u = 160 + 24(r-1) in row 120, x 97 w 20
+    for a in (0x800c38e0, 0x800c3c50):
+        _rw(exe, a, 0x00021080, 0x000210c0)          # sll v0, v0, 3
+        _rw(exe, a + 4, 0x20420048, 0x204200a0)      # addi v0, v0, 160
+        _rw(exe, a + 12, 0x2402006c, 0x24020078)     # v = 120
+    for a in (0x800c3914, 0x800c3c78):
+        _rw(exe, a, 0x24050065, 0x24050061)          # x = 97
+    for a in (0x800c3918, 0x800c3c80):
+        _rw(exe, a, 0x2407000c, 0x24070014)          # w = 20
+    # WAZA DATA RANG: u = 36(r-1) -> 40(r-1), x 103 -> 100, w 36 -> 40
+    _rw(exe, 0x800c79ec, 0x000310c0, 0x00031080)
+    _rw(exe, 0x800c79f4, 0x00021080, 0x000210c0)
+    _rw(exe, 0x800c7a20, 0x2045ff9c, 0x2045ff99)
+    _rw(exe, 0x800c7a2c, 0x24070024, 0x24070028)
+    # WAZA DATA SPEC: condition row drawn at x 84; cells u 84 + 40(s-1), x 100, w 40
+    _rw(exe, 0x800c7094, 0x24050084, 0x24050054)
+    _rw(exe, 0x800c7a5c, 0x24020084, 0x24020054)     # poison u 84
+    _rw(exe, 0x800c7ac0, 0x240200c0, 0x240200cc)     # LCD u 204
+    _rw(exe, 0x800c7b30, 0x00031040, 0x00031080)     # (s-2)*40 ...
+    _rw(exe, 0x800c7b3c, 0x20420090, 0x2042007c)     # ... + 124
+    for a in (0x800c7a88, 0x800c7aec, 0x800c7b68):
+        _rw(exe, a, 0x2045ff9c, 0x2045ff99)
+    for a, old in ((0x800c7a94, 0x2407000c), (0x800c7af8, 0x24070024), (0x800c7b74, 0x24070018)):
+        _rw(exe, a, old, 0x24070028)
+    # headers (row 72)
+    slice_set(exe, 0x800c3784, w=88)
+    slice_set(exe, 0x800c3a68, u=88, w=72)
+    slice_set(exe, 0x800c3b94, u=88, w=72)
+    slice_set(exe, 0x800c3f5c, u=160, w=76)
+    # help box: [square] Button centred under "Help"
+    slice_set(exe, 0x800c40ac, x=-136)
+    slice_set(exe, 0x800c40ec, x=-121, w=34)
+    # help lines: icon drawn over the 12px gap after "Press "
+    slice_set(exe, 0x800c3d5c, x=-130 + 30)
+    slice_set(exe, 0x800c3d9c, x=-130, w=178)
+    slice_set(exe, 0x800c3dd8, w=146)
+    slice_set(exe, 0x800c3e18, x=-130 + 148, u=148)
+    slice_set(exe, 0x800c3e58, x=-130 + 163, u=160, w=36)
+    # Move Set Help text table: (x, y-1, w, u, v) x 12
+    tab = [(-114, -65, 158, 0, 24), (66, -65, 12, 160, 24), (-114, -51, 134, 84, 48),
+           (-114, -34, 80, 0, 36), (-6, -34, 110, 84, 36), (-90, -20, 136, 84, 48),
+           (-102, 2, 188, 0, 60), (-102, 18, 164, 0, 72), (-102, 34, 126, 0, 84),
+           (-102, 50, 162, 0, 96), (-102, 66, 162, 0, 96), (-102, 82, 208, 0, 108)]
+    old = bytes.fromhex('8effbfff9c000018' '4200bfff3000a818' '8effcdff48008430' '8effdeff54000024'
+                        'faffdeff84005424' 'a6ffecff78005430' '9aff0200cc00003c' '9aff120078000048'
+                        '9aff220084000054' '9aff3200a8000060' '9aff4200a8000060' '9aff5200d800006c')
+    assert exe[off(0x80130ab4):off(0x80130ab4) + 96] == old
+    exe[off(0x80130ab4):off(0x80130ab4) + 96] = b''.join(struct.pack('<hhhBB', *t) for t in tab)
+    # [circle] icons over the gaps: "and confirm with _ Button." (L2, L4), "with _ Button" (L3)
+    for call, x in ((0x800c4518, -114 + 83), (0x800c4558, -6 + 24), (0x800c4598, -90 + 83)):
+        slice_set(exe, call, x=x, u=224)
+    # suffixes after "is a move its nature can't swap in"
+    slice_set(exe, 0x800c4680, x=-102 + 165, u=168, w=46)
+    slice_set(exe, 0x800c46c0, x=-102 + 165, u=128, w=66)
+
+
+def patch_player(exe):
+    """Player status page: the rank ("Intermediate") slice is wider, and "Tamer" follows it
+    at the rank's pixel width + 3 instead of 12 px per 2 bytes."""
+    _rw(exe, 0x800c4d44, 0x24070030, 0x24070040)                     # rank slice w 64
+    _rw(exe, 0x800c4d70, 0x0c024508, 0x0c000000 | entry('strwidth') >> 2 & 0x3ffffff)
+    _rw(exe, 0x800c4d74, 0, 0x2405ffff)                           # a1 = -1 (to NUL)
+    _rw(exe, 0x800c4d78, 0x0002c843, 0x24590003)                     # t9 = width + 3
+    _rw(exe, 0x800c4d7c, 0x04410003, 0)
+    _rw(exe, 0x800c4d84, 0x24420001, 0)
+    _rw(exe, 0x800c4d88, 0x0002c843, 0)
+    _rw(exe, 0x800c4dc0, 0x00031040, 0x00601021)                     # x = 40 + t9
+    _rw(exe, 0x800c4dc4, 0x00431020, 0)
+    _rw(exe, 0x800c4dc8, 0x00021080, 0)
+    # tabs: "Digimon Chart" is wider than its 60 px slot; the tab frame is 76 px
+    # (frames drawn by 0x800c49c0(x, width, state)): widen the second frame by 12 and move
+    # the third and fourth tabs right by 12
+    _rw(exe, 0x800c0d3c, 0x2405004c, 0x24050058)
+    _rw(exe, 0x800c0d4c, 0x24040005, 0x24040011)
+    _rw(exe, 0x800c0d60, 0x24040038, 0x24040044)
+    slice_set(exe, 0x800c0ca4, x=-59, w=66)
+    slice_set(exe, 0x800c0ce0, x=25, u=126)
+    slice_set(exe, 0x800c0d1c, x=76, u=162)
+    # "[circle] Select  [cross] Cancel" on the chart, medal and card pages
+    for o, s1, x1, s2, x2, sc in ((0x800c569c, 0x800c56dc, 0x800c571c, 0x800c575c, None, 52),
+                                  (0x800c5bf4, 0x800c5c74, 0x800c5cb4, 0x800c5d34, None, 40),
+                                  (0x800c6098, 0x800c60d8, 0x800c6118, 0x800c6158, None, 40)):
+        x = sc - 101 // 2
+        slice_set(exe, o, x=x)
+        slice_set(exe, s1, x=x + 15, w=30)
+        slice_set(exe, x1, x=x + 55)
+        slice_set(exe, s2, x=x + 70, w=31)
+    # medal page: the shared "Button" slices show a blank cell
+    slice_set(exe, 0x800c5c34, w=12)
+    slice_set(exe, 0x800c5cf4, w=12)
 
 
 def patch_menus(exe):
@@ -1206,3 +1313,5 @@ def patch_menus(exe):
     STRLEN = 0x80091420
     # status page: Digimon name in the Type box
     jal_to(0x800c293c, STRLEN, 'pxlen')
+    patch_moveset(exe)
+    patch_player(exe)

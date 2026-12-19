@@ -8,3 +8,19 @@ Year{X:32}Day
 "But my bag is full, so I can't carry it."
 @8012f3c4
 "Tch! It's empty."
+# Tamer ranks (Player status: rank + "Tamer", engine.patch_player places "Tamer" after the rank)
+@8013df84
+Apprentice
+@8013df8c
+Elementary
+@8013df94
+Intermediate
+@8013df9c
+First-Class
+@8013dfa4
+Genius
+@8013dfac
+Legendary
+# money unit, drawn at x 156 of the digit row 240 and sliced 24 px wide
+@8013e310
+{X:3}Bits

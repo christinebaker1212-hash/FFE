@@ -10,28 +10,7 @@ Congratulations!
 In recognition of your splendid achievements,
 @12f458
 you have been awarded a medal!
-@12ffbc
-Press ○ Button to enter Move Set Mode.
-@12ffdc
-Poison|Confusion|Paralysis|LCD
-@12fff0
-To leave Move Set Mode, press × Button.
-@13002c
-If three moves are not set yet, pick
-@130054
-When swapping, cancel with   Button and
-@13007c
-Choose Move Set Help and confirm with   Button. ○
-@1300a4
- is a move chosen as a swappable move.
-@1300c8
- is a move that can be swapped in (learned).
-@1300e8
- is a move not yet learned (not learned).
-@13010c
- is a move it can't swap in due to its nature.
-@13012c
- is the move you are choosing to swap now.
+# 12ffbc..13012c (Move Set page and Move Set Help rows): see labels.txt
 @1302e0
 Grade Battles Won
 @1302f0
@@ -59,7 +38,7 @@ Town Fully Developed
 @130398
 Card Collection Complete
 @1303ac
-{} Maximum
+Maximum Bits
 @1303b8
 10th Anniversary
 @1303c8
@@ -97,13 +76,13 @@ Get Jijimon's comment on reaching full development.
 @1305d8
 Collect every kind of Digimon card.
 @1305f4
-Make your {} 999999.
+Have 999999 Bits.
 @130610
 300 days have passed since the game began.
 @130660
 Amateur
 @13066c
-Beginner
+Novice
 @130678
 Veteran
 @130684

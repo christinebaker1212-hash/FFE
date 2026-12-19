@@ -119,7 +119,7 @@ def encode_line(line):
         if u[0] == 'k' and u[1] in (0x02, 0x1E):
             tight = u[1] == 0x02          # drawstr: ASCII advance - 1 while on
         if tight and u[0] == 't':
-            x -= sum(1 for c in u[1] if c not in ICONS)
+            x -= sum(1 for c in u[1] if c not in ICONS and c != ' ')
         if u[0] == 't':
             for c in u[1]:
                 if c in ICONS:

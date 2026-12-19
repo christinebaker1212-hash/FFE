@@ -7,7 +7,7 @@ translations/dw/labels.txt:
     U+W^  text          centred
     U+W>  text          right-aligned
     # comment
-A text starting with '~' is drawn tight (1 px less per letter: control 02 ... 1E), for
+A text starting with '~' is drawn tight (1 px less per letter, spaces kept: control 02 ... 1E), for
 the few labels a few pixels wider than a fixed slot.
 Segments may be empty (text omitted) to blank a Japanese label. Each English text must fit
 its W (the slice width, after any slice patches in engine.py). The loader emits the row as
@@ -23,7 +23,7 @@ SEG = re.compile(r'^(\d+)\+(\d+)([<^>])\s?(.*)$')
 def width(t):
     if t.startswith('~'):
         body = t[1:]
-        return width(body) - sum(len(u[1]) for u in textenc.split_units(body) if u[0] == 't')
+        return width(body) - sum(len(u[1].replace(' ', '')) for u in textenc.split_units(body) if u[0] == 't')
     return sum(textenc.unit_w(u) for u in textenc.split_units(t)) if t else 0
 
 
