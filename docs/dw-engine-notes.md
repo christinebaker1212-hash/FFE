@@ -91,3 +91,48 @@ gp string read by BTL; `patch_btl` repoints it (lui/addiu) to BTL_DROP.
 SHOP_REL's kana keyboard is replaced by Letters / Numbers / Symbols pages (8 cells; the
 original allowed 6). Names are stored as SJIS full-width codes and converted with
 name_s2a / name_a2s.
+
+## Graphics (tools/dw/gfx.py, cards.py, logos.py, stdnames.py)
+- VRAM textures uploaded at boot (ETCDAT/*.TIM, SYSTEM_W, FI_INFO, BI_IN) and the EXE are
+  only read at power-on: a savestate keeps the old ones, so test them from a fresh boot.
+  Files loaded later (STDDAT/GRADE/*.TIM, STDTIM.BIN, CARD.ALL) are read from the disc
+  each time.
+- gfx.py: menu captions (FI_INFO), status / move labels (SYSTEM_W; their EXE slice tables
+  are rewritten), event boxes, the finisher label (BI_IN, "QUICK KILL"; the BTL/STD/VS quad
+  constants are patched by `patch_finisher`). GFX_DATA (BTL_DROP − 0x40) holds small tables.
+- cards.py: the 66 card name bars in CARD/CARD.ALL.
+- logos.py: the tournament logos STDDAT/GRADE/*.TIM (256 × 128). The kana is erased (mask
+  from the colour difference against the background / other GRADE badges), the background
+  is inpainted and the English word is drawn with Inter Black, its fill and glow copied
+  from the original lettering by depth-and-edge-direction matching. CAPV1–4 and CAPVO are
+  already Latin.
+
+## Tournaments (STD_REL / VS_REL) — stdnames.py
+- Logo per cup id: STD pointer table 0x8008412c (0–5 GRADED..GRADER, 6–10 CAPV1..CAPVO,
+  11 FR, 12 GP, 13 TW, 14 CO, 15 NT, 16 MT, 17 DT, 18 DY, 19 WI, 20 AN, 21 HU, 22 BT).
+- Participant list (8 Digimon IDs): gp − 0x6a38 (0x8013edf4); participant records via the
+  pointer table 0x8013d7d4 (first word = Digimon ID).
+- Names were katakana cell codes (STD 0x800841c4 / VS 0x80083864, 14 bytes per ID) drawn
+  with two kana fonts in STDDAT/STDTIM.BIN: big 32 × 32 cells (TIM 0x14120, VRAM 768,0;
+  indices 9 fill, 0 ring, 14 outline, 15 transparent; cells 55 and 61–63 hold the white
+  block and the 1P / Com bubbles) and small 8 × 8 cells (TIM 0x1c180; 0 white,
+  1 transparent). Count was strlen(EXE name)/2, IDs 0x4e and 0x3c forced to 10.
+- English: letters come straight from the EXE name (0x8013b344 + 52·ID), cell = c & 0x1f
+  (A–Z either case → 1–26; anything else → 0, blank). Both fonts carry Latin capitals in
+  cells 1–26.
+- Big typed-out name: start STD 0x80058cdc / VS 0x8005d8b4 (x = −n·8), update 0x80059dec /
+  0x8005e998, draw 0x80059f1c / 0x8005eac8 (pitch 16; the name pointer is kept in the a1
+  home slot 0x2c(sp) across the loop). 19 letters (HerculesKabuterimon) = 304 px.
+- Bracket: STD 0x8005e2a8 and its identical copy 0x80087430; the slot loop is replaced. The
+  old STD name table is now a split table (3 bytes per ID: first column count, second column
+  start, second column count). ≤ 10 letters: one column at slot x + 4; longer: columns at
+  x and x + 8 (left first), split at a word / camel-case boundary when both fit in 10 rows.
+  Rows are 7 px from y = table(0x80084994) + 0x12; 10 rows end at screen y 234.
+
+## Test addresses
+| What | Where |
+|---|---|
+| Map index (u16) | 0x8013eb8a; map table 0x80135d08 (16 bytes): 204 TWNA01, 180 TWNB01, 105–108 Coliseum |
+| Battle HP / MP (ours) | 0x8016c904 / 0x8016c906; opponent HP 0x8016ca54 |
+| Script variables | *(0x8013eb44) = 0x80164fb8, flags from +0x159 |
+| Force a tournament | cup id → 0x80164fb8+0x15c; u16 6, 2 → 0x8013eb84; 0x64 → 0x8013eb74; 0 → 0x8013eb80; then walk |

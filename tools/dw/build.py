@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn, insert_exe, overlays, json, struct, labels, gfx
+import disc, engine, build_scn, insert_exe, overlays, json, struct, labels, gfx, stdnames
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -51,6 +51,13 @@ def main():
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
     before = dict(img.files)
     print('graphics edited:', ', '.join(gfx.apply(img, exe, engine.off)))
+    # tournament bracket / big opponent name: read the English EXE names
+    nm = stdnames.names(exe, engine.off)
+    std = ovl['STD_REL.BIN'].data
+    o = stdnames.SPLIT - stdnames.STD_BASE
+    assert std[o:o + 0x7d0] == img.read('/STD_REL.BIN')[o:o + 0x7d0]
+    stdnames.patch_std(std, nm)
+    stdnames.patch_vs(ovl['VS_REL.BIN'].data)
     for name, o in ovl.items():
         if bytes(o.data) != img.read('/' + name):
             assert len(o.data) == len(img.read('/' + name))
