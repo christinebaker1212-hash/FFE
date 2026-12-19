@@ -25,6 +25,7 @@ FONT = 0x8012a900
 # BTL through gp) has no room, so patch_btl points BTL at this copy below FONT
 BTL_DROP = FONT - 0x20
 BTL_DROP_TEXT = b'\x01\x31 dropped\x0d\x01\x37\x00'
+GFX_DATA = BTL_DROP - 0x40     # small tables for redrawn graphics (gfx.py), below BTL_DROP
 STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
 ZEROROWS = 0x8012b240
 SCRATCH = STATE + 40           # 22 bytes: centred full-width glyph rows
@@ -841,7 +842,7 @@ def patch_exe(exe):
     import hazards
     assert not hazards.check(code, CODE), 'load-delay hazard at ' + ' '.join(hex(a) for a in hazards.check(code, CODE))
     code += b''.join(struct.pack('<HBB', c, ord(a), 0) for c, a in FW_SYMS) + bytes(4)
-    assert CODE + len(code) <= BTL_DROP, hex(CODE + len(code))
+    assert CODE + len(code) <= GFX_DATA, hex(CODE + len(code))
     put(BTL_DROP, BTL_DROP_TEXT + bytes(FONT - BTL_DROP - len(BTL_DROP_TEXT)))
     # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
     # triangle) by moving them into kept slots the English never uses (々 『 』 and

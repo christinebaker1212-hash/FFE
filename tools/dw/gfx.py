@@ -6,7 +6,7 @@ See docs/dw-engine-notes.md (Graphics).
 """
 import struct, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import tim, pixfont
+import tim, pixfont, engine
 
 BUNDLES = {'/ETCDAT/ETCTIM.BIN': ('/ETCDAT/BI_IN.TIM', '/ETCDAT/FI_INFO.TIM', '/ETCDAT/SYSTEM_W.TIM')}
 
@@ -112,6 +112,75 @@ def status_labels(idx):
     return out
 
 
+# ---- move set page (SYSTEM_W.TIM): specialty row labels of the learned-moves grid ----
+# The loop at 0x800c4144 draws, for each specialty i (0..6), the slice u = 20 * i, v = 152
+# (TIM row 24), 20 x 10, at x = -67 (beside the grid) and at x = 100 (only the first row
+# shows; the move-data window covers the rest). The English labels have their own widths,
+# so u, w and the left column's x come from byte tables at engine.GFX_DATA.
+SPECIALTIES = ('FIRE', 'FIGHTER', 'AIR', 'NATURE', 'ICE', 'MACHINE', 'FILTH')  # 火炎 格闘 大気 自然 氷水 機械 汚物
+GRID_RIGHT = -48                 # rightmost pixel (shadow) of the left column labels
+GRID_LOOP = 0x800c4144
+
+
+def move_labels(idx):
+    clear(idx, 0, 24, 140, 34, 15)              # 7 kanji pairs, white (10) / dark (13) shadow
+    x = 0; out = []
+    for text in SPECIALTIES:
+        w, _ = label(idx, x, 26, text, 10, 13)
+        out.append((x, w))
+        x += w + 1
+    assert x <= 141, x
+    # "WAZA DATA" (romanized 技) -> "MOVE DATA": same 5+3+3+3 px letters, in the sheet's
+    # outlined 3x5 font (1 = fill, 12 = antialias, 13 = outline, 15 = clear)
+    G = {'M': ['#...#', '##+##', '#.#.#', '#...#', '#...#'],
+         'O': ['+#+', '#.#', '#.#', '#.#', '+#+'],
+         'V': ['#.#', '#.#', '#.#', '#.#', '.#.'],
+         'E': ['###', '#..', '###', '#..', '###']}
+    x0 = 18
+    for ch in 'MOVE':
+        g = G[ch]
+        for dy, r in enumerate(g):
+            for dx, c in enumerate(r):
+                idx[49 + dy][x0 + dx] = {'#': 1, '+': 12, '.': 0}[c]
+        x0 += len(g[0]) + 1
+    ink = lambda x, y: idx[y][x] in (1, 12)
+    for y in range(48, 55):
+        for x in range(17, 36):
+            if not ink(x, y):
+                near = any(ink(x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)
+                           if 48 <= y + b <= 54)
+                idx[y][x] = 13 if near else 15
+    return out
+
+
+def patch_move_grid(exe, slices, off, table):
+    w32 = lambda a: struct.unpack_from('<I', exe, off(a))[0]
+    def put(a, old, new):
+        assert w32(a) == old, (hex(a), hex(w32(a)))
+        struct.pack_into('<I', exe, off(a), new)
+    us = bytes(u for u, w in slices); ws = bytes(w for u, w in slices)
+    xs = bytes((GRID_RIGHT - w + 1) & 0xff for u, w in slices)
+    exe[off(table):off(table) + 21] = us + ws + xs
+    hi = (table + 0x8000) >> 16
+    lo = lambda a: (a - (hi << 16)) & 0xffff
+    for base, has_x in ((GRID_LOOP, True), (GRID_LOOP + 0x60, False)):
+        # u: sll/add/sll/andi -> lui at / addu at, at, s1 / lbu v0, U(at) / nop
+        put(base + 0, 0x00111080, 0x3c010000 | hi)
+        put(base + 4, 0x00511020, 0x00310821)
+        put(base + 8, 0x00021080, 0x90220000 | lo(table))
+        put(base + 12, 0x304200ff, 0)
+        # x (left column) and w: 'addiu a0, zero, -67' / 'addiu a2, zero, 20' (at is untouched
+        # in between: only v0/a1 and sp stores)
+        if has_x:
+            put(base + 0x4c, 0x2404ffbd, 0x80240000 | lo(table + 14))     # lb a0, X(at)
+        else:
+            assert w32(base + 0x4c) == 0x24040064
+        put(base + 0x50, 0x24060014, 0x90260000 | lo(table + 7))         # lbu a2, W(at)
+        for a in range(base + 16, base + 0x4c, 4):     # nothing in between touches $at
+            w = w32(a)
+            assert (w >> 21) & 31 != 1 and (w >> 16) & 31 != 1 and (w >> 11) & 31 != 1, hex(a)
+
+
 def patch_status_table(exe, res, off):
     for n, (x, w, h, u, v) in res.items():
         o = off(STATUS_TABLE + 8 * n)
@@ -148,6 +217,8 @@ def apply(img, exe, off):
     patch_menu_table(exe, res['/ETCDAT/FI_INFO.TIM'], off)
     edit('/ETCDAT/SYSTEM_W.TIM', status_labels)
     patch_status_table(exe, res['/ETCDAT/SYSTEM_W.TIM'], off)
+    edit('/ETCDAT/SYSTEM_W.TIM', move_labels)
+    patch_move_grid(exe, res['/ETCDAT/SYSTEM_W.TIM'], off, engine.GFX_DATA)
     # bundles: copy the edited pixel data over the matching TIM inside the bundle
     for bpath, members in BUNDLES.items():
         b = bytearray(img.read(bpath))
