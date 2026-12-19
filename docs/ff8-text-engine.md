@@ -110,7 +110,13 @@ Found by scanning every root file, the executable and every file of the field an
 for 0-terminated strings that read as Japanese (bigram check against the field script):
 - **Kernel** (root 129, `tools/ff8/kernel.py`) and **menu archive** (root 22, `tools/ff8/menu.py`).
 - **Monster files** in the battle table (indices 167-310, `tools/ff8/battle.py`): name in section 7,
-  AI texts in section 8. No other battle file, and not the battle overlay (root 26), holds text.
+  AI texts in section 8. The battle overlay (root 26) holds no text.
+- **Libra (Scan) descriptions** (`tools/ff8/libra.py`, script/ff8/battle/libra.json): not in the
+  monster files but at the end of the Libra spell-effect overlays, battle files 807 and 835
+  (LZS; two copies of the same effect code, text identical on all discs). 160 entries: a u16
+  offset table followed by the base the offsets are relative to; the index comes from the
+  target's battle entry +203. These files were missed by the first scan because they are
+  compressed.
 - `tools/ff8/misc.py` (script/ff8/misc):
   - exe 0x45968-0x45A4D: disc cover / disc change / draw point / disc error messages;
   - exe 0x4E240: card names (u16 count 110, u16 offsets relative to 0x4E240);
@@ -157,6 +163,13 @@ discs, loaded at 0x8000F800) is written back in place, same size. Findings the i
   0x801D2000 (ref = chunk<<16 | offset, chunk max 0x3800); sub-files 134-159 are free.
   A piece that outgrows its slot is appended to root 22 and its table entry repointed.
 - **Monster files** are loaded whole to 0x801A0000; limit 0x801E8000.
+- **Libra overlays** (807/835) are streamed through the CD buffer at 0x80087210 and decompressed
+  to 0x801A0000; their variables follow the file (0x801DA50C-0x801DDD50 in 807) and RAM up to
+  0x801FE000 is zero while the effect runs. The English spills from the old string area to
+  0x801E0000 (still within u16 reach of the base). The description is drawn in an engine text
+  window (170, 52, 136 x 128: 7 lines, 120 px; longer text scrolls); the window code at
+  0x801A887C is patched to 150 x 144 (8 lines, 134 px; the 9th line would meet the info window
+  at (16, 180, 296 x 28)), and the name window to width 150. The text is pre-wrapped.
 - **Exe free area**: the function at 0x8001F5A4 is 1024 `nop`s then `jr ra` and is only called at
   its start; it is replaced by `jr ra; nop`, which frees 0x8001F5AC-0x800205A4 (4088 bytes of
   always-resident RAM). Card names (table user 0x80023A30, lui 0x80023A38 / addiu 0x80023A44),

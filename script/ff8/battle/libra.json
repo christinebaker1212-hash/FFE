@@ -1,0 +1,802 @@
+[
+ {
+  "id": 0,
+  "ja": "　ガンブレードという\n特殊な剣を使う戦士\n　必殺技としてガンブ\nレードを使っての連続\n剣を使う\n　ちょっと無口で、冷\nめた性格である",
+  "en": " A warrior wielding a\nspecial sword called a\ngunblade.\n His special move uses\nthe gunblade to\nperform Renzokuken.\n A bit taciturn, with a\ncool, aloof nature."
+ },
+ {
+  "id": 1,
+  "ja": "　ガーデンの学食で売\nられているパンをこよ\nなく愛する男\n　だが、ピンチになると\n格闘技を使って、一気\nに敵を倒すだけの実力\nを持つ",
+  "en": " A guy who dearly\nloves the bread sold\nin the Garden\ncafeteria.\n But in a pinch, his\nmartial arts can take\nenemies down in one\ngo."
+ },
+ {
+  "id": 2,
+  "ja": "　射撃の腕は超一流\nで、特製の弾薬を使っ\nたショットという攻撃\nも行なうことができる\n　だが、プレッシャーに\n対しては、けっこう弱\nいという一面がある",
+  "en": " A first-rate\nmarksman who can\nalso make an attack\ncalled Shot, using\nspecial ammo.\n But he has a side\nthat's rather weak\nunder pressure."
+ },
+ {
+  "id": 3,
+  "ja": "　ふだんはムチを使うが、\nイザとなると、覚えてい\nるモンスターの技を使う\nことができる戦士\n　ちょっと恐いイメージ\nがあるが、学園内には\nファンクラブもある",
+  "en": " Normally she uses a\nwhip, but in a crunch\nthis warrior can use\nmonster skills she has\nlearned.\n She seems a bit\nscary, but even has a\nfan club at school."
+ },
+ {
+  "id": 4,
+  "ja": "　ティンバーのレジスタ\nンス「森のフクロウ」の\nメンバー\n　飛び道具で攻撃する\nだけでなく、愛犬を使う\nことで、いろいろな技を\n出すことができる",
+  "en": " A member of the\nTimber resistance,\nthe \"Forest Owls.\"\n Besides attacking\nwith a projectile\nweapon, she can pull\noff various moves with\nher beloved dog."
+ },
+ {
+  "id": 5,
+  "ja": "転校生としてバラム・\nガーデンにあらわれた\n少女\n　巨大なヌンチャクを\n使いこなすだけでなく、\nストックしてない魔法\nを使う技も会得してる",
+  "en": "A girl who came to\nBalamb Garden as a\ntransfer student.\n She has mastered\ngiant nunchaku, and a\nskill to use magic she\nhasn't stocked."
+ },
+ {
+  "id": 6,
+  "ja": "　ガーデン内でも、１，２\nの強さの戦士であるが、\nその性格がわざわいし\nてＳｅｅＤには、まだなっ\nていない\n　ガンブレードが使える\nもう一人の男でもある",
+  "en": " One of Garden's top\ntwo fighters, but his\nnature has held him\nback from making\nSeeD.\n He's also the other\nman who can use a\ngunblade."
+ },
+ {
+  "id": 7,
+  "ja": "　魔女\n　とうぜんのことながら、\n魔力に優れており、魔\n法攻撃が得意\n　魔法の一種である、\n魔導という技を使うこ\nとができる",
+  "en": " A Witch.\n Naturally, her magic\npower is superb, and\nshe excels at magic\nattacks.\n She can use a skill\ncalled Sorcery, a kind\nof magic."
+ },
+ {
+  "id": 8,
+  "ja": "　義理人情にあつく、\n元気いっぱいの男\n　愛用の武器はマシン\nガンで、パーティがピン\nチになると味方を助け\nるために、乱射して敵\nを攻撃する",
+  "en": " A loyal, big-hearted\nguy full of energy.\n He favors a machine\ngun. When the party's\nin a pinch, he sprays\nfire at foes to help\nhis allies."
+ },
+ {
+  "id": 9,
+  "ja": "　両手に、カタールと呼\nばれる、するどい刃先の\nの剣をつけている男\n　このような特殊な武器\nを使いこなすだけに、戦\n闘も、自分なりのスタイル\nで押し通している",
+  "en": " A man with sharp\nblades called katars\non both hands.\n As befits one who\nmasters such unusual\nweapons, he fights in\nhis own style."
+ },
+ {
+  "id": 10,
+  "ja": "　パワーあふれる巨体の\n男で、手に持っているハ\nープンは、なみの人間な\nら持ち上げることさえで\nきない重さであるが、そ\nれをかるがると振り回し\nて敵を攻撃する",
+  "en": " A huge man brimming\nwith power. The\nharpoon in his hands\nis too heavy for an\nordinary person even\nto lift, yet he swings\nit around with ease to\nattack."
+ },
+ {
+  "id": 11,
+  "ja": "１２",
+  "en": "12"
+ },
+ {
+  "id": 12,
+  "ja": "１３",
+  "en": "13"
+ },
+ {
+  "id": 13,
+  "ja": "１４",
+  "en": "14"
+ },
+ {
+  "id": 14,
+  "ja": "１５",
+  "en": "15"
+ },
+ {
+  "id": 15,
+  "ja": "１６\nいません",
+  "en": "16\nNot here"
+ },
+ {
+  "id": 16,
+  "ja": "あいうえおかきくけこ\nさしすせそたちつてと\nなにぬねのはひふへほ\nまみむめもらりるれろ\nあいうえおかきくけこ\nさしすせそたちつてと\nなにぬねのはひふへほ",
+  "en": "ABCDEFGHIJ\nKLMNOPQRST\nUVWXYZabcd\nefghijklmn\nABCDEFGHIJ\nKLMNOPQRST\nUVWXYZabcd"
+ },
+ {
+  "id": 17,
+  "ja": "　兵士を支援する目的\nで開発されたガルバデ\nィア軍の戦闘マシーン\n　魔法やミサイルで攻\n撃してくるが、後期型\nになると大出力のビー\nム兵器も使ってくる",
+  "en": " A Galbadian Army\ncombat machine built\nto support soldiers.\n It attacks with magic\nand missiles. Later\nmodels use high-\noutput beams, too."
+ },
+ {
+  "id": 18,
+  "ja": "　半液体状の身体を持\nち、物理攻撃に対して\nは非常に強い\n　しかも、現れる個体ご\nとに弱点となる属性が\n違うという、やっかいな\nモンスターである",
+  "en": " Its semi-liquid body\nis highly resistant to\nphysical attacks.\n And each one has a\ndifferent elemental\nweakness. A\ntroublesome monster."
+ },
+ {
+  "id": 19,
+  "ja": "　主にガルバディア大陸\nに住む飛行モンスター\n　通常は上空から急降\n下攻撃をするが、ダメー\nジがたまると、相手の頭\nをかじったり、突風をお\nこしたりする",
+  "en": " A flying monster\nfound mainly on the\nGalbadian continent.\n It usually dive-\nbombs, but once hurt,\nit gnaws on heads and\nwhips up gusts."
+ },
+ {
+  "id": 20,
+  "ja": "　じめじめとした場所が\n好きで、そこを通りがか\nった人間に、ひそかに近\nづいて攻撃をしてくるモ\nンスター\n　成長するとステータス\n攻撃も使ってくる",
+  "en": " A monster that loves\ndamp places and\nsneaks up on people\npassing by to attack\nthem.\n As it grows, it uses\nstatus attacks too."
+ },
+ {
+  "id": 21,
+  "ja": "　顔の回りに回転ノコ\nギリのような刃を持つ\nモンスター\n　戦闘中に顔が変化\nしてゆき、笑い顔のと\nきと、怒り顔のときで\nは違う行動をとる",
+  "en": " A monster with\nblades like a circular\nsaw around its face.\n Its face changes\nduring battle, and it\nacts differently when\nsmiling than when\nangry."
+ },
+ {
+  "id": 22,
+  "ja": "　ゆらゆらと空中をただ\nよっているモンスターで、\n冷気の魔法を使う\n　また、自分のＨＰが少\nなくなると、ＨＰを吸い\n取る「吸血」という技を\n使ったりもする",
+  "en": " A monster that drifts\nlazily through the air\nand uses cold magic.\n When its own HP runs\nlow, it may also use\n\"Bloodsuck,\" a skill\nthat drains HP."
+ },
+ {
+  "id": 23,
+  "ja": "　ガルバディア軍の生体\n兵器\n　両肩には１５５ミリキャ\nノン砲、口には６０ミリバ\nルカンを装備しており、\nまさに全身が武器だと\n言える",
+  "en": " A Galbadian Army\nbio-weapon.\n It has 155mm\ncannons on both\nshoulders and a 60mm\nVulcan in its mouth.\nIts whole body is truly\na weapon."
+ },
+ {
+  "id": 24,
+  "ja": "　やや、古いタイプのガ\nルバディア軍歩兵支援\n兵器\n　レーザー砲を装備して\nいるが、もっぱら両手の\n鉄球を使ったパンチ攻\n撃をしてくる",
+  "en": " A somewhat old\nGalbadian Army\ninfantry support\nweapon.\n It has a laser\ncannon, but mostly\npunches with the iron\nballs on its hands."
+ },
+ {
+  "id": 25,
+  "ja": "　頭に大きなブレード型\nの角を持つモンスター\n　このブレードは回復の\n効果を持っているので、\n手に入れれば、アイテム\nや魔法の精製元として\nちょうほうする",
+  "en": " A monster with a big\nblade-shaped horn on\nits head.\n The blade has\nhealing properties, so\nif you get one, it's\nhandy for refining\nitems and magic."
+ },
+ {
+  "id": 26,
+  "ja": "　魔法に極めて強いモン\nスターで、魔法で攻撃し\nても、ほとんどダメージ\nを与えることができない\n　その代わり、剣などの\n物理攻撃に対しては非\n常に弱い",
+  "en": " A monster extremely\nresistant to magic.\nMagic attacks barely\ndamage it at all.\n In exchange, it is\nvery weak to swords\nand other physical\nattacks."
+ },
+ {
+  "id": 27,
+  "ja": "　アルティミシア城の広\n間を守るモンスター\n　城の防御システムに\nより、魔法などの能力\nが使えなくなった敵を\n今までに、数多く倒し\nてきている",
+  "en": " A monster guarding a\nhall in Ultimecia\nCastle.\n It has slain many\nfoes left unable to\nuse magic and other\nabilities by the\ncastle's defenses."
+ },
+ {
+  "id": 28,
+  "ja": "　スフィンクスの正体\n　攻撃パターンは、これ\nまでとは、がらりと変わ\nり、別なモンスターを召\n喚したり、ときおり死の\n宣告も使ってくるよう\nになる",
+  "en": " The Sphinx's true\nform.\n Its attack pattern\nchanges completely:\nit summons other\nmonsters, and at\ntimes even uses\nDoom."
+ },
+ {
+  "id": 29,
+  "ja": "　北の雪原に住む巨大\nなモンスター\n　ＨＰが非常に多いの\nで倒すのには時間がか\nかる上、怒りだすと冷\n気属性のアイスブレス\nで攻撃してくる",
+  "en": " A giant monster of\nthe northern\nsnowfields.\n Its huge HP makes it\nslow to defeat, and\nwhen angered, it uses\ncold Ice Breath."
+ },
+ {
+  "id": 30,
+  "ja": "　巨大な毒ヘビで、まき\nつき攻撃で大きなダメ\nージを与えてくる\n　ＨＰが減ってくると毒\n液をあびせてくるので、\n攻撃のときには気をつ\nける必要がある",
+  "en": " A giant venomous\nsnake whose coiling\nattack deals heavy\ndamage.\n As its HP drops, it\nsprays venom, so\ntake care when\nattacking."
+ },
+ {
+  "id": 31,
+  "ja": "　体の大部分は消化袋\nになっていて、つるでつ\nかまえた敵を消化して\nしまうモンスター\n　睡眠のステータス異常\nをおこすガスでも攻撃し\nてくる",
+  "en": " A monster whose\nbody is mostly a\ndigestive sac. It\ndigests foes caught in\nits vines.\n It also attacks with\ngas that causes\nSleep."
+ },
+ {
+  "id": 32,
+  "ja": "　相手をにらむことで\n石化させることができ\nるモンスター\n　雷の属性も持ってお\nり、翼をゆすると放電\nができ、成長すると電\n撃で攻撃してくる",
+  "en": " A monster whose\nglare turns foes to\nstone.\n It is also thunder-\nelemental: shaking its\nwings throws sparks,\nand grown ones use\nelectric shocks."
+ },
+ {
+  "id": 33,
+  "ja": "　一見したところ、動き\nはにぶそうであるが、実\nは、すばやい動きで攻撃\nしてくるモンスター\n　また、敵全体を攻撃す\nる、超振動という技も使\nってくる",
+  "en": " At first glance it\nlooks sluggish, but it\nactually attacks with\nswift movements.\n It also uses Hyper\nVibration, a skill that\nhits all foes."
+ },
+ {
+  "id": 34,
+  "ja": "　ダンジョンなど暗い所\nにいるコウモリの仲間で、\nからだの大部分は口で\nある\n　空中から高速で急降\n下してきて、かみつき攻\n撃をしてくる",
+  "en": " A kin of the bat\nfound in dungeons and\nother dark places.\nMost of its body is\nmouth.\n It swoops down from\nthe air at high speed\nto bite."
+ },
+ {
+  "id": 35,
+  "ja": "　雷系の攻撃をしてく\nるモンスターで、雷属性\nの攻撃を受けると帯電\n状態になる\n　このとき近づいて攻撃\nすると、雷属性のダメー\nジを受けてしまう",
+  "en": " A monster that uses\nthunder attacks.\nWhen hit by thunder,\nit becomes charged.\n Get close and attack\nit then, and you'll\ntake thunder damage."
+ },
+ {
+  "id": 36,
+  "ja": "　地面の中をおよぐサカ\nナで、地上にはヒレしか\nでないので、そのすがた\nは不明である\n　一説には、サメである\nということだが、本当か\nどうかは分からない",
+  "en": " A fish that swims\nthrough the ground.\nOnly its fin shows, so\nits true form is\nunknown.\n One theory says it's\na shark, but no one\nknows."
+ },
+ {
+  "id": 37,
+  "ja": "　地面の中をおよぐサカ\nナで、地上にはヒレしか\nでないので、そのすがた\nは不明である\n　一説には、サメである\nということだが、本当か\nどうかは分からない",
+  "en": " A fish that swims\nthrough the ground.\nOnly its fin shows, so\nits true form is\nunknown.\n One theory says it's\na shark, but no one\nknows."
+ },
+ {
+  "id": 38,
+  "ja": "　エスタ軍の対人兵器\nだが、兵器としては失\n敗作で、敵味方関係な\nく攻撃してしまう\n　最大の技は、相手を\n消しさるデジョネーター\nである",
+  "en": " An Esta Army anti-\npersonnel weapon, but\na failure: it attacks\nfriend and foe alike.\n Its best skill is\nDegenerator, which\nerases foes."
+ },
+ {
+  "id": 39,
+  "ja": "　影のようにうすっぺら\nで黒い身体をしている\n　一応生きているらしい\nが、くわしいことは不明\n　死にゆくときに相手を\n道連れにすると言われて\nいる",
+  "en": " It has a body as thin\nand black as a\nshadow.\n It seems to be alive,\nmore or less, but little\nelse is known.\n It is said to take its\nfoe along when it dies."
+ },
+ {
+  "id": 40,
+  "ja": "　何らかの変異によって\n生まれた６つの目を持つ\nドラゴンの１種\n　炎系の魔法攻撃が得\n意であるが、魔法だけで\nなくブレスなどの特殊\n攻撃も行ってくる",
+  "en": " A kind of dragon with\n6 eyes, born of some\nmutation.\n It excels at fire\nmagic, but also uses\nbreath and other\nspecial attacks."
+ },
+ {
+  "id": 41,
+  "ja": "　身体の中にガスがつま\nっていて、プカプカ浮い\nている\n　見た目は弱そうである\nが、ステータス変化技を\n使ってくるので、苦戦を\nしいられることもある",
+  "en": " Its body is full of\ngas, so it bobs about\nin the air.\n It looks weak, but its\nstatus-changing\nskills can make for a\nhard fight."
+ },
+ {
+  "id": 42,
+  "ja": "　反重力エンジンの力\nで空中に浮いている、\nエスタ軍の対人用無\n人兵器\n　金属製の４本の足を\nくねくねと動かしながら\n攻撃してくる",
+  "en": " An unmanned Esta\nArmy anti-personnel\nweapon, floating on an\nanti-gravity engine.\n It attacks while\nwrithing its 4 metal\nlegs."
+ },
+ {
+  "id": 43,
+  "ja": "　カタいこうらを持つモ\nンスターで、物理攻撃\nではダメージを与えに\nくい\n　大きさの割に足が小\nさいので、強い打撃を\n受けると転んでしまう",
+  "en": " A monster with a\nhard shell that\nphysical attacks can\nbarely damage.\n Its legs are small for\nits size, so a strong\nblow knocks it over."
+ },
+ {
+  "id": 44,
+  "ja": "　虫モンスターで、空中\nをビュンビュン飛びまわ\nっている\n　取りたてて、恐い相手\nではないので、落ち着い\nて攻撃すれば、すぐに\n倒せる",
+  "en": " An insect monster\nthat zips around\nthrough the air.\n It's not a\nparticularly scary\nfoe. Stay calm and\nattack, and it'll go\ndown quickly."
+ },
+ {
+  "id": 45,
+  "ja": "　バトル中、どんどん行\n動が変化するモンスター\n　行動が変化するにし\nたがって、使ってくる魔\n法も炎系・冷気系・雷\n系と変化してゆく",
+  "en": " A monster whose\nbehavior keeps\nchanging in battle.\n As its behavior\nchanges, so does its\nmagic: fire, then cold,\nthen thunder."
+ },
+ {
+  "id": 46,
+  "ja": "　アルティミシアが、ド\nラゴンから作り出した生\n物兵器\n　炎または冷気が弱点\nだが、弱点を攻撃される\nと防御機構により、弱\n点が変化してしまう",
+  "en": " A bio-weapon\nUltimecia made from a\ndragon.\n Fire or cold is its\nweakness, but hit it\nthere and a defense\nmechanism changes\nit."
+ },
+ {
+  "id": 47,
+  "ja": "　魔法や、するどい爪\nで攻撃してくるモン\nスター\n　攻撃を受けると、防\n御形態に変化してダ\nメージを減らそうとす\nることもある",
+  "en": " A monster that\nattacks with magic\nand sharp claws.\n When attacked, it\nmay shift into a\ndefensive form to\nreduce damage."
+ },
+ {
+  "id": 48,
+  "ja": "　力の強いモンスター\n　そのかわり魔法は苦\n手で、使うことができ\nない\n　そのパワーにものを\n言わせて、いろいろな\n攻撃を行ってくる",
+  "en": " A monster of great\nstrength.\n In exchange, it is\npoor at magic and\ncan't use it.\n It relies on its raw\npower for all sorts of\nattacks."
+ },
+ {
+  "id": 49,
+  "ja": "　敵を眠らせるのが得\n意で、敵が眠ってから\n攻撃してくる\n　このとき、口から体力\nを失わせる効果のある\n消化液を使ってくるこ\nとがある",
+  "en": " It is good at putting\nfoes to sleep, and\nattacks once they're\nasleep.\n Then it may spit\ndigestive fluid that\nsaps their vitality."
+ },
+ {
+  "id": 50,
+  "ja": "　デリング大統領に化け\nていたモンスターの正体\n　ぐにゃぐにゃした腕を\nのばして殴ってくるだけ\nでなく、ステータス異常\n系の攻撃も使ってくる\nという強敵である",
+  "en": " The true form of the\nmonster disguised as\nPresident Deling.\n It not only stretches\nout its rubbery arms\nto punch, but also\nuses status ailment\nattacks. A tough foe."
+ },
+ {
+  "id": 51,
+  "ja": "　するどい４本の爪を持\nったモンスター\n　力まかせの攻撃をして\nくるような感じを受ける\nが、口からガスを吐いた\nりするといった小手先\nの技も多用してくる",
+  "en": " A monster with 4\nsharp claws.\n It seems like a\nbrute-force\nattacker, but it often\nuses tricks too, like\nspewing gas from its\nmouth."
+ },
+ {
+  "id": 52,
+  "ja": "　３つの頭を持つと言\nわれるモンスター\n　左右の頭は本物では\nないのだが、攻撃する\nときには、まるで本物\nのようにかみついたり\n毒を吐いたりする",
+  "en": " A monster said to\nhave 3 heads.\n The left and right\nheads aren't real, but\nwhen attacking, they\nbite and spit poison\nas if they were."
+ },
+ {
+  "id": 53,
+  "ja": "　もともとは水にすんで\nいたが、いつしか地上に\nあがってきたらしい\n　成長すると、大きな\nツメで相手をクシざし\nにして、一撃で多大な\nダメージを与える",
+  "en": " It once lived in water,\nbut seems to have\ncome onto land at\nsome point.\n Grown ones skewer\nfoes on their big claws\nfor massive damage in\none blow."
+ },
+ {
+  "id": 54,
+  "ja": "　アルティミシア城にあ\nった宝石から生まれた\nモンスター\n　敵からの攻撃には、す\nばやく反応し、攻撃を受\nけるとすかさず反撃をし\nてくる",
+  "en": " A monster born from\na jewel in Ultimecia\nCastle.\n It reacts quickly to\nattacks and counters\nthe instant it's hit."
+ },
+ {
+  "id": 55,
+  "ja": "　地面から突き出た巨\n大な左手\n　レベルが高くなると\nステータス異常にかか\nっているパーティの仲\n間を魔法を使って治す\nことがある",
+  "en": " A giant left hand\njutting out of the\nground.\n At higher levels, it\nmay use magic to\ncure its party's\nstatus ailments."
+ },
+ {
+  "id": 56,
+  "ja": "　地面から突きでた巨\n大な右手\n　魔法は使えないが、\nそのぶん力は強いので、\nひたすらパワーで押し\nまくる攻撃をしてくる",
+  "en": " A giant right hand\njutting out of the\nground.\n It can't use magic,\nbut it's all the\nstronger for it, and\njust keeps pushing\nwith raw power."
+ },
+ {
+  "id": 57,
+  "ja": "　２足歩行するドラゴン\n　ステータス異常をお\nこすブレスで攻撃して\nくるが、倒せば、闘気\nのかけらという、レアア\nイテムを落とすことも\nある",
+  "en": " A dragon that walks\non 2 legs.\n It attacks with\nbreath that causes\nstatus ailments, but\nwhen beaten it may\ndrop a rare item, a\nSpirit Shard."
+ },
+ {
+  "id": 58,
+  "ja": "　アンデッドの戦士\n　すでに死んでいるので\n死を恐れることもなく\n攻撃してくる\n　必殺の居合いぬきは\n一撃で敵を死にいたら\nしめる",
+  "en": " An undead warrior.\n Already dead, it\nattacks with no fear\nof death.\n Its deadly Quick\nDraw kills a foe in one\nstrike."
+ },
+ {
+  "id": 59,
+  "ja": "　炎の力で動いている\nモンスター\n　ふだんは、おとなしい\nが、攻撃を受けると巨\n大化したり、爆発した\nりするアブないモンスタ\nーである",
+  "en": " A monster powered\nby fire.\n Normally docile, but\nwhen attacked, it\nswells up or explodes.\nA dangerous monster."
+ },
+ {
+  "id": 60,
+  "ja": "　地面から頭だけ出して\n攻撃してくるモンスター\n　地面から現れているの\nはごく一部だけなのだ\nが、それでも巨大である\n　攻撃されると地震攻\n撃をしてくるときがある",
+  "en": " A monster that\nattacks with just its\nhead out of the\nground.\n Only a tiny part\nshows, yet it's huge.\n Attack it, and it may\ncause an earthquake."
+ },
+ {
+  "id": 61,
+  "ja": "　森の中が好きなモン\nスター\n　触手で攻撃してくる\nだけならまだしも、ステ\nータス異常の攻撃も\n同時に行なってくると\nいう強敵である",
+  "en": " A monster that loves\nforests.\n Tentacle attacks\nalone would be bad\nenough, but it uses\nstatus ailment\nattacks at the same\ntime. A tough foe."
+ },
+ {
+  "id": 62,
+  "ja": "　防御力が高く、物理・\n魔法のどちらの攻撃で\nもダメージを与えにくい\n　そのかわり、極めてレア\nなアイテムを持っている\nという倒しがいのある\nモンスターである",
+  "en": " Its high defense\nmakes both physical\nand magic attacks\nbarely hurt it.\n But it carries an\nextremely rare item,\nso it's well worth\nbeating."
+ },
+ {
+  "id": 63,
+  "ja": "　４つの頭を持つモン\nスターで、それぞれが魔\n法、物理、ステータス、\nそして、キマイラブレイン\nのオリジナル技である\nアクアブレスの攻撃をし\nてくる",
+  "en": " A monster with 4\nheads, each\nattacking with magic,\nphysical, status, and\nAqua Breath, the\nChimera Brain's own\noriginal skill."
+ },
+ {
+  "id": 64,
+  "ja": "　ほぼ全てのステータス\n異常をおこす臭い息で\n攻撃してくるモンスター\n　戦うためには、ステー\nタス防御を万全にして\nからでないと、あっとい\nう間に負けてしまう",
+  "en": " A monster whose foul\nbreath causes almost\nevery status ailment.\n Unless your status\ndefense is airtight,\nyou'll lose in an\ninstant."
+ },
+ {
+  "id": 65,
+  "ja": "　全身が鉄のヨロイに\nおおわれているだけあ\nってダメージを与えに\nくい\n　魔法は、使ってこな\nいが、持っている剣の\n威力は非常に高い",
+  "en": " Covered head to toe\nin iron armor, it's\nhard to damage, as\nyou'd expect.\n It doesn't use magic,\nbut the sword it\ncarries is extremely\npowerful."
+ },
+ {
+  "id": 66,
+  "ja": "　この巨体からも判る\nように、パワーにものを\n言わせた攻撃をしてく\nるが、それだけではな\nく、メテオなどの強力\nな魔法も使ってくる\n強敵である",
+  "en": " As its huge body\nsuggests, it attacks\nwith brute power, but\nthat's not all: it also\nuses powerful magic\nlike Meteor. A tough\nfoe."
+ },
+ {
+  "id": 67,
+  "ja": "　いにしえの時代から生\nきている生物で、そのパ\nワーとＨＰは非常に高い\n　もしも、出会ってしまっ\nたならば、さっさと逃げ\nてしまったほうがよい相\n手である",
+  "en": " A creature living\nsince ancient times.\nIts power and HP are\nextremely high.\n If you ever run into\none, you'd do best to\nrun away fast."
+ },
+ {
+  "id": 68,
+  "ja": "　強いだけでなく、頭も\n良い、最強のドラゴン\n　敵がリフレクをかけて\nいると、自分にリフレク\nをかけてから、自分に\n魔法を使い、反射させ\nて攻撃してくる",
+  "en": " The strongest\ndragon: not only\npowerful, but smart.\n If its foes have\nReflect up, it casts\nReflect on itself, then\ncasts magic on itself\nto bounce it at them."
+ },
+ {
+  "id": 69,
+  "ja": "　ドラゴン系のモンスタ\nーとしては、小型である\nが、同時に２体現れるこ\nとがあるので、敵として\nの恐ろしさは、他のドラ\nゴン以上である",
+  "en": " Small, as dragon-\ntype monsters go, but\nsince 2 may appear\nat once, it's more\nfearsome as a foe\nthan other dragons."
+ },
+ {
+  "id": 70,
+  "ja": "　地面から浮き出た顔\nの形をしたモンスター\n　支援系の魔法が得\n意であるが、ゴーマニ・\nドロマニと同時に現れ\nると、３体で特殊な攻\n撃をしてくる",
+  "en": " A monster shaped\nlike a face rising out\nof the ground.\n It excels at support\nmagic, but with\nGomani and Doromani,\nthe 3 make a special\nattack together."
+ },
+ {
+  "id": 71,
+  "ja": "　砂漠をすごいスピード\nで走る謎のサボテン\n　とてもすばやい動き\nで、攻撃を避ける\n　また、必殺技の針千\n本は必ずダメージが、\n１０００になる技である",
+  "en": " A mysterious cactus\nthat runs the desert\nat amazing speed.\n Its quick moves\ndodge attacks.\n Thousand Needles,\nits special, always\ndoes 1000 damage."
+ },
+ {
+  "id": 72,
+  "ja": "　ダンジョンに住んでい\nる謎の生物\n　歩数ダメージという\n技を使いながら、敵の\n方向へ、ゆっくりと近\nづいて、手に持つほう\nちょうで、敵を倒す",
+  "en": " A mysterious\ncreature living in\ndungeons.\n Using a skill called\nStep Damage, it\nslowly closes in, then\nkills with the kitchen\nknife in its hand."
+ },
+ {
+  "id": 73,
+  "ja": "　すわった状態のまま、\n魔法を連発してくるや\nっかいな相手であるが、\n立ち上がると、必殺の\nブラスター攻撃をして\nくるのでもっとやっかい\nである",
+  "en": " A troublesome foe\nthat fires off magic\nover and over while\nsitting, but once it\nstands, its deadly\nBlaster attack makes\nit even worse."
+ },
+ {
+  "id": 74,
+  "ja": "　歩き回れるようになっ\nた巨大なキノコの一種\n　ダメージ系の攻撃だ\nけでなく、ステータス変\n化系の攻撃もしてくる\nので、気をぬいて戦っ\nてはいけない",
+  "en": " A giant mushroom of\na kind that learned to\nwalk.\n It uses damaging and\nstatus-changing\nattacks, so don't let\nyour guard down."
+ },
+ {
+  "id": 75,
+  "ja": "　羽の生えた悪魔のよ\nうなモンスター\n　見かけの小ささに、だ\nまされて、たかをくくっ\nてると、いきなり強力な\n魔法を使われて、ひどい\n目にあう",
+  "en": " A monster like a\nwinged demon.\n Be fooled by its small\nsize and take it\nlightly, and it'll\nsuddenly hit you with\npowerful magic and\nmake you pay."
+ },
+ {
+  "id": 76,
+  "ja": "　はるか星の海をこえ\nて、この星にやって来\nた異星人\n　乗ってきたＵＦＯを\n何者かに破壊されて\nしまい、非常にこまっ\nている",
+  "en": " An alien who crossed\nthe distant sea of\nstars to come to this\nplanet.\n Someone destroyed\nthe UFO it came in,\nand it is in real\ntrouble."
+ },
+ {
+  "id": 77,
+  "ja": "　炎のＧ．Ｆ．であり、炎\nの魔法を使ってくる\n　それなりに強敵ではあ\nるが、ガーデンの試験に\nなっていることからも判\nるように、倒せない相手\nではない",
+  "en": " The fire G.F., who\nuses fire magic.\n A fairly tough foe,\nbut as its use as a\nGarden exam shows,\nnot one you can't\nbeat."
+ },
+ {
+  "id": 78,
+  "ja": "　セクレトの兄\n　体は小さいが、弟より\nも優れた能力を持つ\n　地の属性を持つＧ．Ｆ．\nで、地に足がついてい\nる限り、無限の回復力\nを得る事が出来る",
+  "en": " Sacred's big brother.\n Small, but more able\nthan his little\nbrother.\n An earth G.F.: while\nhis feet touch the\nground, his healing is\nendless."
+ },
+ {
+  "id": 79,
+  "ja": "　「名も無き王の墓」に\nすむ、地属性のＧ．Ｆ．\n　大地の力で、回復す\nることができる\n　その巨体にふさわしい\n巨大な鉄球を振り回し\nて攻撃してくる",
+  "en": " An earth G.F. living in\nthe \"Tomb of the\nNameless King.\"\n He heals with the\npower of the earth.\n He swings a giant\niron ball fit for his\nhuge body."
+ },
+ {
+  "id": 80,
+  "ja": "　ガルバディア軍ミサイ\nル基地を警備する部隊\nの隊長\n　重要な基地の警備を\nまかされているだけあっ\nてふつうのガルバディア\nエリート兵よりも強い",
+  "en": " Head of the guard\nunit at the Galbadian\nmissile base.\n Trusted with a key\nbase, he's stronger\nthan a typical\nGalbadian elite."
+ },
+ {
+  "id": 81,
+  "ja": "　３つの頭を持つ、地\n獄の魔犬\n　トリプル状態になる\nと、３つの頭が、別々\nに魔法を使ってくる\n　また、しっぽの一撃も\n強力である",
+  "en": " A 3-headed hound\nfrom hell.\n In Triple status,\neach of the 3 heads\ncasts magic on its\nown.\n A blow from its tail is\npowerful too."
+ },
+ {
+  "id": 82,
+  "ja": "　別な空間に住んでい\nる正体不明のＧ．Ｆ．\n　重力系の技が得意\nで、一撃で敵全体のＨＰ\nの大半を失わせるよう\nな攻撃をしてくる",
+  "en": " A mysterious G.F.\nliving in another\ndimension.\n It excels at gravity\nskills, with attacks\nthat wipe out most of\nthe party's HP in one\nblow."
+ },
+ {
+  "id": 83,
+  "ja": "　Ｇ．Ｆ．の王と呼ばれ、\n攻撃技のメガフレアは、\nいかなる防御をも無視\nする一撃を敵に与える\n　だが、力のあることを\n示した者には、力をかす\nことをおしまない",
+  "en": " Called the King of\nG.F.s. His attack,\nMegaflare, strikes\nignoring any defense.\n Yet to those who\nprove their strength,\nhe gladly lends his\npower."
+ },
+ {
+  "id": 84,
+  "ja": "　マスターノーグを守る\n防御シェルター\n　ノーグはこの中に隠れ\nているので、このシェル\nターを破壊しない限り、\nノーグを攻撃することは\nできない",
+  "en": " The defensive\nshelter protecting\nMaster Norg.\n Norg hides inside it,\nso you can't attack\nNorg unless you\ndestroy this shelter."
+ },
+ {
+  "id": 85,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 86,
+  "ja": "　ダンジョンの中で眠っ\nていた伝説のＧ．Ｆ．\n　必殺技の斬鉄剣は、\nいかなる物でも斬ると\nいう恐ろしい技であり、\n技の発動を見た者は死\nにゆくさだめとなる",
+  "en": " A legendary G.F.\nthat slept in a\ndungeon.\n His special move\nZantetsuken is said\nto cut anything. Any\nwho see it are fated\nto die."
+ },
+ {
+  "id": 87,
+  "ja": "　剣だけでなく、魔法も\n使えるガルバディア軍の\n兵士\n　軍人としては精強で\nあるが、ガーデンの戦士\nを相手にするだけの能\n力はない",
+  "en": " A Galbadian Army\nsoldier who can use\nmagic as well as a\nsword.\n Tough as soldiers go,\nbut not able enough\nto take on Garden\nfighters."
+ },
+ {
+  "id": 88,
+  "ja": "　ガルバディア兵と行動\nを共にしている将校\n　回復魔法を使うこと\nができるので、先に倒し\nておかないと、味方のガ\nルバディア兵を回復され\nてしまう",
+  "en": " An officer who\noperates alongside\nGalbadian soldiers.\n He can use healing\nmagic, so unless you\ntake him down first,\nhe'll heal his fellow\nsoldiers."
+ },
+ {
+  "id": 89,
+  "ja": "　ドールの電波塔始動\n部隊に属しているガル\nバディア軍兵士\n　隊長であるビッグス少\n佐に、いつもひどい目に\nあわされている、かわい\nそうな人",
+  "en": " A Galbadian soldier in\nthe unit sent to start\nup Dollet's radio\ntower.\n A poor guy always\ngiven a hard time by\nhis commander, Major\nBiggs."
+ },
+ {
+  "id": 90,
+  "ja": "　ガルバディア軍少佐\n　戦闘もするが、技術将\n校なので、強くはない\n　ドールの電波塔を始動\nさせる部隊の隊長で、\n物わすれが激しく、怒り\nっぽい性格である",
+  "en": " A Galbadian major.\n He fights, but as a\ntech officer, he isn't\nstrong.\n He heads the Dollet\nradio tower unit. Very\nforgetful and short-\ntempered."
+ },
+ {
+  "id": 91,
+  "ja": "　デリング大統領のふり\nをしていた偽者\n　あやしい動きで攻撃\nしてくるが、格別強い\nわけではない\n　だが…",
+  "en": " An impostor who was\nposing as President\nDeling.\n It attacks with\nstrange movements,\nbut isn't especially\nstrong.\n But..."
+ },
+ {
+  "id": 92,
+  "ja": "　その名の通り、収容\n所で警備を行なって\nいる兵士\n　ただのガルバディア兵\nだが、逃げ出した者を\nつかまえるため、睡眠\nの魔法を会得している",
+  "en": " As the name says, a\nsoldier who stands\nguard at the prison.\n Just a Galbadian\nsoldier, but he has\nlearned Sleep magic\nto catch escapees."
+ },
+ {
+  "id": 93,
+  "ja": "　バラム・ガーデンのマ\nスター\n　マスター・ルームからの\n指示のもと、バラム・ガ\nーデンを完全な支配下\nに置こうとして、シド学\n園長と対立している",
+  "en": " The Master of\nBalamb Garden.\n Giving orders from\nthe Master Room, he\nseeks total control of\nBalamb Garden,\nputting him at odds\nwith Headmaster Cid."
+ },
+ {
+  "id": 94,
+  "ja": "　ガンと剣を使い分けて\n攻撃してくるエスタ軍の\n兵士\n　ときおり、ショットガン\nによる攻撃が大ダメー\nジを与えるが、それほど\n手強い相手ではない",
+  "en": " An Esta Army soldier\nwho switches between\ngun and sword to\nattack.\n His shotgun can\nsometimes do heavy\ndamage, but he's not\nthat tough a foe."
+ },
+ {
+  "id": 95,
+  "ja": "　見た目は、ただのエス\nタ兵だが実際は、サイ\nボークでエスタ兵より\nも、はるかに強い\n　ただし、行動は単調\nで、ひたすら攻撃して\nくるだけである",
+  "en": " It looks like a regular\nEsta soldier, but it's\na cyborg, far\nstronger.\n Its behavior is\nsimple, though: it just\nattacks, over and\nover."
+ },
+ {
+  "id": 96,
+  "ja": "　いかなるダメージを受\nけても、ただちに修復し\nてしまう自己修復機能\nを装備している、ノーグ\nの支援システム\n　ステータス系の魔法を\n使ってくる",
+  "en": " Norg's support\nsystem, equipped with\na self-repair function\nthat instantly fixes\nany damage.\n It uses status magic."
+ },
+ {
+  "id": 97,
+  "ja": "　いかなるダメージを受\nけても、ただちに修復し\nてしまう自己修復機能\nを装備している、ノーグ\nの支援システム\n　ダメージ系の魔法を使\nってくる",
+  "en": " Norg's support\nsystem, equipped with\na self-repair function\nthat instantly fixes\nany damage.\n It uses damage\nmagic."
+ },
+ {
+  "id": 98,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 99,
+  "ja": "　ダンジョンに住むトン\nベリ一族の王\n　倒されたトンベリたち\nのうらみをはらすために\n現れた\n　とうぜん、ふつうのト\nンベリよりはるかに強い",
+  "en": " King of the dungeon-\ndwelling Tonberry\nclan.\n He came to avenge\nthe slain Tonberries.\n Naturally, he far\noutclasses a normal\nTonberry."
+ },
+ {
+  "id": 100,
+  "ja": "　サボテンダーの中に\nは、まれにだが、長生\nきをしてドンドン大き\nくなっていってしまう\nものがいる\n　それが、このジャボテ\nンダーである",
+  "en": " Among Sabotenders,\na rare few live long\nand keep getting\nbigger and bigger.\n This Jabotender is\none of them."
+ },
+ {
+  "id": 101,
+  "ja": "　ガーデンを離れてから\nイデアの元で魔女の騎\n士を目指すようになっ\nた戦士\n　炎系の魔法が得意で\n剣と魔法のコンビネーシ\nョン攻撃をしかけてくる",
+  "en": " A warrior who left\nGarden and now aims\nto be the Witch's\nKnight under Edea.\n He excels at fire\nmagic and launches\nsword-and-magic\ncombination attacks."
+ },
+ {
+  "id": 102,
+  "ja": "　イデアと共に、ＳｅｅＤ\nを倒すために攻撃して\nきた\n　剣技である始末剣は、\n以前よりもみがきがか\nかり、技の種類を増や\nしている",
+  "en": " He has attacked\nalongside Edea to\ndestroy SeeD.\n His sword art,\nDispatch, is more\npolished than before,\nand he has added\nmore techniques."
+ },
+ {
+  "id": 103,
+  "ja": "　いったんは敗北したが、\n魔女の騎士のプライド\nにかけて、もう一度、戦\nおうとしている\n　敗北のダメージでＨＰ\nなどは低下しているが、\n技のキレは上がっている",
+  "en": " Beaten once, he\nmeans to fight again,\nstaking his pride as\nthe Witch's Knight.\n His defeat has\nlowered his HP and\nmore, but his\ntechnique is sharper."
+ },
+ {
+  "id": 104,
+  "ja": "　強大な力を秘めてい\nる魔女\n　ガルバディアを事実上\nの支配下に治めている\n　その魔力は、世界に\nおよぶ者はなく、強力な\n魔法を次々と使ってくる",
+  "en": " A Witch with immense\nhidden power.\n She rules Galbadia in\nall but name.\n No one alive rivals\nher magic; she casts\nmighty spells in\nsuccession."
+ },
+ {
+  "id": 105,
+  "ja": "　いつの間にか飛空艇\nラグナロクの中に住み\nついていたモンスター\n　好戦的で、飛空艇の\n中に動くものがあると、\nすかさず襲いかかって\nくる",
+  "en": " A monster that at\nsome point took up\nresidence inside the\nairship Ragnarok.\n It is aggressive, and\npounces on anything\nthat moves inside the\nairship."
+ },
+ {
+  "id": 106,
+  "ja": "　最強の名を欲しいま\nまにしている、まぼろ\nしのモンスター\n　その大いなる力の前\nには、いかなる者も勝\nつことは不可能と言わ\nれている",
+  "en": " A phantom monster\nthat freely claims the\ntitle of the strongest.\n It is said that no one\ncan win against its\ngreat power."
+ },
+ {
+  "id": 107,
+  "ja": "　使われなくなっていた\nドールの電波塔に取り\nついていたモンスター\n　どこから来たかは、謎\nで、恐らくはドールの人\nも、いることに気づいて\nなかったことであろう",
+  "en": " A monster that\nlatched onto Dollet's\ndisused radio tower.\n Where it came from is\na mystery. The\npeople of Dollet\nprobably never knew\nit was there."
+ },
+ {
+  "id": 108,
+  "ja": "　ガルバディア軍無人\n機動攻撃兵器、通称\n「ブラック・ウィドウ」\n　対人戦闘用の兵器で\nあり、いったん発見した\n敵は、倒すまで追いか\nけてくる",
+  "en": " A Galbadian Army\nunmanned mobile\nattack weapon called\nthe \"Black Widow.\"\n Built to fight people,\nit chases any foe it\nspots until the foe is\ndead."
+ },
+ {
+  "id": 109,
+  "ja": "　凱旋門のかざりが変\n化して生まれたモンス\nターで、石化攻撃をし\nてくる\n　また、何か別な者の\n力により、リフレク状態\nになっている",
+  "en": " A monster born when\nan ornament on the\narch transformed. It\nuses petrifying\nattacks.\n Also, some other\nbeing's power keeps it\nin Reflect."
+ },
+ {
+  "id": 110,
+  "ja": "　パワーあふれる巨体を\n持つモンスターであるが、\n意外なことに、魔法主\n体の攻撃してくる\n　物理攻撃を受けると、\n怒って反撃してくるので\n注意が必要である",
+  "en": " A hulking monster\nbrimming with power,\nyet surprisingly, it\nmainly uses magic.\n Hit it physically and\nit gets angry and\nstrikes back, so be\ncareful."
+ },
+ {
+  "id": 111,
+  "ja": "　巨大な虫型モンスター\n　すでに死にたえてしま\nったと思われていた、古\n代生物の生き残り\n　その巨大な爪としっぽ\nを使って、いろいろな攻\n撃をしてくる",
+  "en": " A giant insect-type\nmonster.\n A survivor of an\nancient species\nthought long extinct.\n It uses its huge\nclaws and tail for all\nsorts of attacks."
+ },
+ {
+  "id": 112,
+  "ja": "　石のような身体をして\nいるので、動きのにぶい\nモンスターに見えるが、\nかなりすばやい\n　また、数に頼って攻撃\nしてくることもあるので\n意外に強敵である",
+  "en": " Its stony body\nmakes it look\nsluggish, but it's quite\nfast.\n It may also attack in\nnumbers, making it a\nsurprisingly tough\nfoe."
+ },
+ {
+  "id": 113,
+  "ja": "　いつの間にか飛空艇\nラグナロクの中に住み\nついていたモンスター\n　好戦的で、飛空艇の\n中に動くものがあると、\nすかさず襲いかかって\nくる",
+  "en": " A monster that at\nsome point took up\nresidence inside the\nairship Ragnarok.\n It is aggressive, and\npounces on anything\nthat moves inside the\nairship."
+ },
+ {
+  "id": 114,
+  "ja": "　いつの間にか飛空艇\nラグナロクの中に住み\nついていたモンスター\n　好戦的で、飛空艇の\n中に動くものがあると、\nすかさず襲いかかって\nくる",
+  "en": " A monster that at\nsome point took up\nresidence inside the\nairship Ragnarok.\n It is aggressive, and\npounces on anything\nthat moves inside the\nairship."
+ },
+ {
+  "id": 115,
+  "ja": "　地下に住みついてい\nるモンスター\n　ぬめぬめとした身体\nの中にはオイルが、い\nっぱいつまっており、そ\nれを吐きつけて攻撃し\nてくる",
+  "en": " A monster that has\nsettled underground.\n Its slimy body is\npacked full of oil,\nwhich it spits at foes\nto attack."
+ },
+ {
+  "id": 116,
+  "ja": "　世界を支配しつつある\n魔女\n　何かとジャマな、Ｓｅｅ\nＤを倒すためにガルバデ\nィア・ガーデンの戦力を\n率いて襲撃してきた",
+  "en": " A Witch who is taking\nover the world.\n She has led Galbadia\nGarden's forces in an\nattack to wipe out\nSeeD, ever a thorn in\nher side."
+ },
+ {
+  "id": 117,
+  "ja": "　ガルバディア軍の機動\n兵器で、防御力の高さ\nから「アイアン・クラッド」\nの異名を持つ\n　主砲の一撃は、Ｘ－Ａ\nＴＭ０９２のレイ・ボムを\n上回る威力である",
+  "en": " A Galbadian Army\nmobile weapon, called\n\"Iron Clad\" for its\nhigh defense.\n A blast from its main\ngun outdoes X-\nATM092's Ray-Bomb."
+ },
+ {
+  "id": 118,
+  "ja": "　ミサイル基地戦で大破\nしたために、コントロール\nを失い、暴走している\n　エンジンも暴走してい\nるために、パワーはアップ\nしているが、戦闘可能な\n時間は残り少ない",
+  "en": " Wrecked in the\nmissile base battle, it\nhas lost control and\nrun amok.\n Its engine runs wild\ntoo, boosting its\npower, but its fighting\ntime is short."
+ },
+ {
+  "id": 119,
+  "ja": "　大塩湖に沈んでいた\n古代の生物の骨から生\nまれたモンスター\n　なぜ動き出したのかは\n不明だが、大塩湖の水\nがなくなったことと関係\nがあるといわれている",
+  "en": " A monster born from\nthe bones of an\nancient creature\nsunk in the Great Salt\nLake.\n Why it began to move\nis unknown; some tie it\nto the lake drying up."
+ },
+ {
+  "id": 120,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 121,
+  "ja": "　ルナティック・パンドラ\nの内部に放置されてい\nたエスタ軍の機動兵器\n　非常に古い時代の兵\n器だが、ビームやレーザ\nーを使った攻撃力は現\n代の兵器を上回る",
+  "en": " An Esta Army mobile\nweapon left inside\nLunatic Pandora.\n Very old, but its\nbeam and laser\nfirepower beats\nmodern weapons."
+ },
+ {
+  "id": 122,
+  "ja": "　機動兵器８型ＢＩＳの\n左肩パーツ\n　これ自体も、１体のマ\nシーンとして行動する\n　攻撃するだけでなく、\n完全自己回復機能も備\nえている",
+  "en": " The left shoulder\npart of Mobile Weapon\n8 BIS.\n It acts as a machine\non its own, too.\n Besides attacking, it\ncan fully repair itself."
+ },
+ {
+  "id": 123,
+  "ja": "　機動兵器８型ＢＩＳの\n右肩パーツ\n　これ自体も、１体のマ\nシーンとして行動する\n　攻撃するだけでなく、\n完全自己回復機能も備\nえている",
+  "en": " The right shoulder\npart of Mobile Weapon\n8 BIS.\n It acts as a machine\non its own, too.\n Besides attacking, it\ncan fully repair itself."
+ },
+ {
+  "id": 124,
+  "ja": "　ガルバディアガーデン\nに配属されている、強襲\n用の兵で、他の兵にさ\nきがけて、敵地に突入\nしてくる\n　能力的にはガルバディ\nア兵より、かなり高い",
+  "en": " An assault trooper\nassigned to Galbadia\nGarden, who charges\ninto enemy ground\nahead of other\ntroops.\n Far more able than a\nGalbadian soldier."
+ },
+ {
+  "id": 125,
+  "ja": "　アルティミシアが未来\n世界の兵器に偽りの生\n命を与えて生み出した\n戦闘兵器\n　体全体を使って発射\nされる「波動砲」は、いか\nなる敵でも粉砕する",
+  "en": " A war machine\nUltimecia made by\ngiving false life to a\nfuture weapon.\n Its \"Pulse Cannon,\"\nfired with its whole\nbody, pulverizes any\nfoe."
+ },
+ {
+  "id": 126,
+  "ja": "　ドルメンから続々と生\nみ出される支援メカ\n　サイズは小さいが、ド\nルメンと同じく「波動砲」\nを装備しており、その攻\n撃力は、あなどれない",
+  "en": " Support mechs that\nDolmen produces one\nafter another.\n They're small, but\nhave a \"Pulse\nCannon\" like\nDolmen's. Don't\nunderestimate them."
+ },
+ {
+  "id": 127,
+  "ja": "　いつの間にか飛空艇\nラグナロクの中に住み\nついていたモンスター\n　好戦的で、飛空艇の\n中に動くものがあると、\nすかさず襲いかかって\nくる",
+  "en": " A monster that at\nsome point took up\nresidence inside the\nairship Ragnarok.\n It is aggressive, and\npounces on anything\nthat moves inside the\nairship."
+ },
+ {
+  "id": 128,
+  "ja": "　かつて、エスタの支配\n者であったが、ラグナ\nたちによって封じこめ\nられていた\n　しかし、アルティミシア\nにより解放され、力を取\nりもどしつつある",
+  "en": " Once the ruler of\nEsta, until sealed\naway by Laguna and\nthe others.\n But freed by\nUltimecia, Adel is now\nregaining strength."
+ },
+ {
+  "id": 129,
+  "ja": "　アデルに取り込まれつ\nつある{03:34}\n　力の大半をアデルに\n取られてしまっているの\nで、動くことはできない\n　アデルを倒せば解放\nすることができる",
+  "en": " {03:34}, being\nabsorbed into Adel.\n Adel has taken most\nof her strength, so\nshe cannot move.\n Defeat Adel, and she\ncan be freed."
+ },
+ {
+  "id": 130,
+  "ja": "　アルテマウェポンを上\n回る強さを持つ、最強\n最後のモンスター\n　なぜ、このような場所\nにいるのか判らないが、\n出会ったこと自体、運が\n悪いと言うしかない",
+  "en": " The last and\nstrongest monster,\nmore powerful even\nthan Ultima Weapon.\n No one knows why it's\nin such a place, but\njust meeting it is plain\nbad luck."
+ },
+ {
+  "id": 131,
+  "ja": "　時間圧縮の効果で、\n時空のかなたから現れ\nた代々の魔女\n　魔法を中心とした攻\n撃をしかけてくるが、\n個々の能力は、そう高\nいものではない",
+  "en": " Witches of past\nages, appearing from\nbeyond time and\nspace via time\ncompression.\n They mainly use\nmagic, but alone they\naren't that strong."
+ },
+ {
+  "id": 132,
+  "ja": "　時間圧縮の効果で、\n時空のかなたから現れ\nた代々の魔女\n　魔法を中心とした攻\n撃をしかけてくるが、\n個々の能力は、そう高\nいものではない",
+  "en": " Witches of past\nages, appearing from\nbeyond time and\nspace via time\ncompression.\n They mainly use\nmagic, but alone they\naren't that strong."
+ },
+ {
+  "id": 133,
+  "ja": "　時間圧縮の効果で、\n時空のかなたから現れ\nた代々の魔女\n　魔法を中心とした攻\n撃をしかけてくるが、\n個々の能力は、そう高\nいものではない",
+  "en": " Witches of past\nages, appearing from\nbeyond time and\nspace via time\ncompression.\n They mainly use\nmagic, but alone they\naren't that strong."
+ },
+ {
+  "id": 134,
+  "ja": "　宇宙から飛来した謎\nの飛行物体\n　その正体は一切不明",
+  "en": " A mysterious flying\nobject that came\nfrom outer space.\n What it truly is\nremains wholly\nunknown."
+ },
+ {
+  "id": 135,
+  "ja": "　サイファーのためにエ\nルオーネを探してた\n　風の力を持つ、何者\nかの力をかりて、風系\nの魔法を使ってくる\n　円月輪を使った物理\n攻撃もあなどれない",
+  "en": " She was searching\nfor Ellone for Seifer.\n Borrowing some\nbeing's wind power,\nshe uses wind magic.\n Her Full Moon Ring\nphysical attacks are\nformidable too."
+ },
+ {
+  "id": 136,
+  "ja": "　風神といっしょに、エル\nオーネを探してた\n　ひたすら殴りつける攻\n撃しかしないが、他人\nがいると、いい所を見せ\nようとカッコをつける\nことがある",
+  "en": " He was searching for\nEllone with Fujin.\n All he does is punch\nand punch, but with\nothers around, he\nsometimes shows off\nto look cool."
+ },
+ {
+  "id": 137,
+  "ja": "　時間を圧縮すること\nにより、全ての時代に\n生きる魔女の力を取り\n込んで、世界を己の思\nうがままに作り直そう\nとしている魔女",
+  "en": " A Witch who means to\ncompress time,\nabsorb the power of\nWitches living in every\nage, and remake the\nworld as she sees fit."
+ },
+ {
+  "id": 138,
+  "ja": "　{03:30}が思う、\n「最も強い存在」をＧ．Ｆ．\nとして召喚したもの\n　アルティミシアの強大\nな魔力により、Ｇ．Ｆ．で\nありながら消えることな\nく戦いつづける",
+  "en": " What {03:30} imagines\nas \"the strongest\nbeing,\" summoned as\na G.F.\n Ultimecia's immense\nmagic lets it fight on\nwithout vanishing,\nthough it's a G.F."
+ },
+ {
+  "id": 139,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 140,
+  "ja": "アルティミシアが、\n{03:50}に\nジャンクションした形態\n　アルティミシアの魔力\nと{03:50}\nの攻撃力をあわせ持つ\n恐るべきモンスター",
+  "en": "Ultimecia's form,\njunctioned to {03:50}.\n A fearsome monster\nwith both Ultimecia's\nmagic and {03:50}'s\nattack power."
+ },
+ {
+  "id": 141,
+  "ja": "　アルティミシアの魔力\n増大装置\n　２基の力をあわせるこ\nとにより、アルティミシ\nアの魔力を何倍にも増\n大させることができる",
+  "en": " A device that\namplifies Ultimecia's\nmagic.\n By joining the power\nof the 2 units, it can\nmultiply Ultimecia's\nmagic many times\nover."
+ },
+ {
+  "id": 142,
+  "ja": "　全ての時間と空間を\n圧縮し、体内に取り込\nむために体を変化させ\nたアルティミシア\n　現在も、少しずつで\nはあるが、全ての存在\nを取り込みつつある",
+  "en": " Ultimecia, her body\ntransformed to\ncompress all time and\nspace into herself.\n Even now she is\ntaking in all\nexistence, little by\nlittle."
+ },
+ {
+  "id": 143,
+  "ja": "　異形のものと変化した\nアルティミシアの魔力が\n発生するポイント\n　ここよりエネルギーを\n吸収して究極の魔法\nが放たれる",
+  "en": " The point where the\nmagic of Ultimecia,\nnow changed into a\nmonstrous form,\narises.\n Energy drawn from\nhere unleashes the\nultimate magic."
+ },
+ {
+  "id": 144,
+  "ja": "　「魔女の騎士」として\n敗れたことで、失ったプ\nライドを取りもどすため\nには、勝利しかないと決\n意している\n　そのせいか、技のキレ\nは格段に向上している",
+  "en": " Beaten as the\n\"Witch's Knight,\" he\nis set on winning as\nthe only way to\nregain his lost pride.\n Perhaps for this\nreason, his technique\nis far sharper."
+ },
+ {
+  "id": 145,
+  "ja": "　ガルバディアガーデン\nのデミヒューマンにより\n構成されたアイスホッ\nケー部の部員\n　すばやい動きとチーム\nワークを生かした攻撃\nをしてくる",
+  "en": " A member of Galbadia\nGarden's ice hockey\nclub, made up of demi-\nhumans.\n They attack using\nquick moves and\nteamwork."
+ },
+ {
+  "id": 146,
+  "ja": "　魔法の力で動く、巨大\nな戦闘マシーン\n　非常に高い防御力を\n持っており、ある特定の\n魔法やＧ．Ｆ．以外では、\n効果的なダメージをあた\nえることができない",
+  "en": " A giant combat\nmachine powered by\nmagic.\n Its defense is\nextremely high. Only\ncertain magic or G.F.s\ncan do it any real\ndamage."
+ },
+ {
+  "id": 147,
+  "ja": "　全ての能力値の高い\nモンスター\n　主に魔法を中心とした\n攻撃をしてくるが、とき\nどきテイルニードルとい\nう、一撃で大ダメージを\n与える技も使ってくる",
+  "en": " A monster with high\nstats all around.\n It mostly uses magic,\nbut at times uses Tail\nNeedle, which does\nheavy damage in one\nblow."
+ },
+ {
+  "id": 148,
+  "ja": "　もともとはＧ．Ｆ．であっ\nたが、アルティミシアの\n力に取り込まれ、モンス\nターとなった\n　そのダークフレアは、\nいかなる敵も粉砕する\n威力を有している",
+  "en": " Once a G.F., it was\ntaken in by\nUltimecia's power and\nbecame a monster.\n Its Dark Flare has\nthe power to pulverize\nany foe."
+ },
+ {
+  "id": 149,
+  "ja": "　巨体を活かした力技\nだけでなく、魔法攻撃\nもしてくるモンスター\n　特に雷属性の魔法を\n得意とするが、一定の\nタイミングで、より強力\nな魔法も使ってくる",
+  "en": " A monster that uses\nmagic as well as brute\nforce from its huge\nbody.\n It favors thunder\nmagic, but at set\ntimes it uses even\nstronger magic."
+ },
+ {
+  "id": 150,
+  "ja": "　上官のビッグスと同\nじく電波塔作戦の失\n敗により降格させられ\nている\n　降格されても、上官は\nビッグスのままという、\n運の悪い兵士である",
+  "en": " Like his superior\nBiggs, he was demoted\nfor failing the radio\ntower operation.\n Even demoted, his\nsuperior is still Biggs.\nAn unlucky soldier."
+ },
+ {
+  "id": 151,
+  "ja": "　かつてのドール電波\n塔作戦のときには、少\n佐であったが、作戦が\n失敗したことにより降\n格させられた\n　とうぜんのことながら\nＳｅｅＤをうらんでいる",
+  "en": " He was a major back\nduring the Dollet radio\ntower operation, but\nwas demoted when it\nfailed.\n Naturally, he holds a\ngrudge against SeeD."
+ },
+ {
+  "id": 152,
+  "ja": "　ルナティック・パンドラ\n内部で、サイファーを助\nけて行動している\n　魔法を多用するよう\nになり、始めは支援魔\n法を使い、後には攻撃\n魔法を連発してくる",
+  "en": " Working with Seifer\ninside Lunatic\nPandora.\n She now relies on\nmagic: support magic\nat first, then a\nbarrage of attack\nmagic later."
+ },
+ {
+  "id": 153,
+  "ja": "　風神やサイファーと\n行動をともにしている\n　相変わらずパワーで\n押すタイプだが、たま\nに支援魔法も使うよ\nうになった所に、進歩\nが見られる",
+  "en": " He sticks with Fujin\nand Seifer.\n Still the type to push\nwith raw power, but he\nnow sometimes uses\nsupport magic too.\nProgress."
+ },
+ {
+  "id": 154,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 155,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 156,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 157,
+  "ja": "ＮＯＴ　ＴＡＲＧＥＴ",
+  "en": "NOT TARGET"
+ },
+ {
+  "id": 158,
+  "ja": "　デリング大統領に化け\nていたモンスターの正体\n　ぐにゃぐにゃした腕を\nのばして殴ってくるだけ\nでなく、ステータス異常\n系の攻撃も使ってくる\nという強敵である",
+  "en": " The true form of the\nmonster disguised as\nPresident Deling.\n It not only stretches\nout its rubbery arms\nto punch, but also\nuses status ailment\nattacks. A tough foe."
+ },
+ {
+  "id": 159,
+  "ja": "　ガルバディア軍ミサイ\nル基地の警備にあたっ\nている兵士\n　戦力としては、ガルバ\nディア兵と同じような\nものだが、もらってい\nる給料はチョット多い",
+  "en": " A soldier guarding\nthe Galbadian Army\nmissile base.\n As a fighter, he's\nabout the same as a\nGalbadian soldier, but\nhis pay is a little\nhigher."
+ }
+]

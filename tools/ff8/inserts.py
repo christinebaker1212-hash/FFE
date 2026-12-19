@@ -236,6 +236,8 @@ def apply(b):
     b.new[('r', kernel.KERNEL_ROOT)] = nk
     b.notes.append('kernel %d -> %d bytes (limit %d)' % (len(k), len(nk), KERNEL_LIMIT))
     apply_battle(b)
+    import libra
+    libra.apply(b)
     import insmisc
     insmisc.apply(b)
     import gfx

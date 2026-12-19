@@ -141,3 +141,12 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
 | ジュリア・ハーティリー / フューリー・カーウェイ | Julia Heartilly / Fury Caraway | |
 | オメガのあかし | Proof of Omega | |
 | {03:40} / {03:60} | Angelo (dog) / Boko (chocobo) | default names |
+| ブラック・ウィドウ / アイアン・クラッド | Black Widow / Iron Clad | Libra: nicknames of BGH251F2 and the Galbadian mobile weapon |
+| 歩数ダメージ | Step Damage | Libra (Tonberry); no ability of that name elsewhere |
+| 波動砲 | Pulse Cannon | as in Mega / Petit Pulse Cannon |
+
+## Libra descriptions (script/ff8/battle/libra.json)
+- The window does not wrap: the English is pre-wrapped at word boundaries (a break may follow a
+  hyphen) to at most 134 px and 8 lines (`tools/ff8/libra.py` checks both). Paragraphs that
+  open with a full-width space in the Japanese open with one space.
+- The Japanese line breaks are only box wraps (often mid-word), so the English rewraps.
