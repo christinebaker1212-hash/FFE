@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn, insert_exe, overlays, json, struct, labels
+import disc, engine, build_scn, insert_exe, overlays, json, struct, labels, gfx
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -48,6 +48,7 @@ def main():
     print('pool left:', sum(b - a for a, b in pool.free))
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
     before = dict(img.files)
+    print('graphics edited:', ', '.join(gfx.apply(img, exe, engine.off)))
     for name, o in ovl.items():
         if bytes(o.data) != img.read('/' + name):
             assert len(o.data) == len(img.read('/' + name))
