@@ -24,3 +24,57 @@ Legendary
 # money unit, drawn at x 156 of the digit row 240 and sliced 24 px wide
 @8013e310
 {X:3}Bits
+# memory card save title (64 bytes, SJIS for the BIOS manager): label, then the game writes
+# slot number, place and Digimon name over the full-width blanks
+@8013ae10
+Digimon 　　　　　　　　　　　　　　　　　　　　　　　　　　　　
+# Memory card screens. The game draws the slot number "２" (and "Player ２") over a fixed
+# x of these rows, so the digit is a 12 px cell at x 22 (engine.patch_memcard moves the
+# overwrite x from 48), and the Japanese particles drawn at fixed x are made empty.
+@8013a3a0
+Slot{X:23}1: Start an Adventure
+@8013a3bc
+Slot{X:23}1: Continue
+@8013a3d8
+Slot{X:23}1: Delete Adventure
+@8013a7b4
+Slot{X:23}1: the Memory Card
+@8013a80c
+Slot{X:23}1: on this Memory Card,
+@8013a84c
+the data file will be overwritten.
+@8013a86c
+Save the data file?
+@8013a890
+Slot{X:23}1: please insert Player{X:134}1's
+@8013a8ac
+Memory Card containing Digimon
+@8013a8cc
+data for battling.
+@8013aa6c
+Slot{X:23}1: please insert a
+@8013e220
+{1E}
+@8013e224
+{1E}
+@8013e228
+{1E}
+# slot digit drawn over the "1:" above (proportional, same advance; the colon is redrawn
+# because a drawn string clears the rest of its last 16 px column)
+@8013e21c
+2:
+# "Player ２" digit (engine.patch_memcard points it at the freed BTL "dropped" string);
+# "'s" is part of the overwrite for the same column-clear reason as above
+@8013e388
+2's
+# Register screen: "<No.>番に<name>を登録します" and "<name>（<species>）は" + 8013aa2c/aa54
+@8013e274
+: 
+@8013e27c
+ (
+@8013e280
+) is
+@8013aa2c
+an Infant-stage Digimon, so it can't
+@8013aa54
+be registered for Memory Card battles.

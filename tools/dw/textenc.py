@@ -4,6 +4,7 @@ Text conventions in script/dw/*.json "en" fields:
   \\n          line break (0d 00)
   {CC:XX}     control code CC with argument byte XX, copied exactly from "ja"
   ○ × □ △     controller button icons (original font glyphs, kept by the engine)
+  　 ０-９     12 px cells (blank / centred digit) for fixed-position layouts
   {PAGE}      start a new message page (script text only: the builder chains pages)
 Everything else must be printable ASCII. Lines are measured in pixels with the
 proportional font; continuation lines inside a quotation are indented by the
@@ -15,6 +16,9 @@ import font
 
 ICONS = {'○': b'\x82\x81', '×': b'\x82\x82', '□': b'\x82\x83', '△': b'\x82\x84',
          '　': b'\x81\x40'}          # full-width space: 12 px blank (fixed-slot layouts)
+# full-width digits: drawn as the English digit centred in a 12 px cell; only for cells the
+# game overwrites at a fixed x (the memory card slot number "１" -> "２")
+ICONS.update({chr(0xff10 + i): bytes([0x82, 0x4f + i]) for i in range(10)})
 INDENT = '`'                      # drawn blank, advance = width of '"'
 TOKEN = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]{2,6}))?\}|\{PAGE\}|\{X:(\d+)\}')
 

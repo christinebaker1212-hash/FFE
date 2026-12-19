@@ -4507,21 +4507,21 @@
   "bytes": 24,
   "refs": "ptr",
   "ja": "スロット１で冒険を始める",
-  "en": "Start Adventure in Slot 1"
+  "en": "Slot{X:23}1: Start an Adventure"
  },
  {
   "addr": "8013a3bc",
   "bytes": 24,
   "refs": "ptr",
   "ja": "スロット１から続きをする",
-  "en": "Continue from Slot 1"
+  "en": "Slot{X:23}1: Continue"
  },
  {
   "addr": "8013a3d8",
   "bytes": 24,
   "refs": "ptr",
   "ja": "スロット１の冒険を消す　",
-  "en": "Delete Adventure in Slot 1"
+  "en": "Slot{X:23}1: Delete Adventure"
  },
  {
   "addr": "8013a3f4",
@@ -4773,7 +4773,7 @@
   "bytes": 28,
   "refs": "hilo",
   "ja": "スロット１のメモリーカードが",
-  "en": "The Memory Card in Slot 1"
+  "en": "Slot{X:23}1: the Memory Card"
  },
  {
   "addr": "8013a7d4",
@@ -4794,7 +4794,7 @@
   "bytes": 28,
   "refs": "hilo",
   "ja": "スロット１のメモリーカードに",
-  "en": "To the Memory Card in Slot 1,"
+  "en": "Slot{X:23}1: on this Memory Card,"
  },
  {
   "addr": "8013a82c",
@@ -4822,28 +4822,28 @@
   "bytes": 32,
   "refs": "hilo",
   "ja": "データファイルをセーブしますか？",
-  "en": "save the data file?"
+  "en": "Save the data file?"
  },
  {
   "addr": "8013a890",
   "bytes": 26,
   "refs": "hilo",
   "ja": "スロット１にプレイヤー１の",
-  "en": "In Slot 1, please insert the"
+  "en": "Slot{X:23}1: please insert Player{X:134}1's"
  },
  {
   "addr": "8013a8ac",
   "bytes": 28,
   "refs": "hilo",
   "ja": "対戦用デジモンデータの入った",
-  "en": "Memory Card holding Player 1's"
+  "en": "Memory Card containing Digimon"
  },
  {
   "addr": "8013a8cc",
   "bytes": 30,
   "refs": "hilo",
   "ja": "メモリーカードをさしてください",
-  "en": "Digimon data for battling."
+  "en": "data for battling."
  },
  {
   "addr": "8013a8ec",
@@ -4920,21 +4920,21 @@
   "bytes": 38,
   "refs": "hilo",
   "ja": "幼年期のデジモンなので、メモリーカード",
-  "en": "This Digimon is in the Infant stage, so"
+  "en": "an Infant-stage Digimon, so it can't"
  },
  {
   "addr": "8013aa54",
   "bytes": 22,
   "refs": "hilo",
   "ja": "対戦用に登録できません",
-  "en": "it can't be registered for battles."
+  "en": "be registered for Memory Card battles."
  },
  {
   "addr": "8013aa6c",
   "bytes": 26,
   "refs": "hilo",
   "ja": "スロット１にゲームデータの",
-  "en": "In Slot 1, please insert a"
+  "en": "Slot{X:23}1: please insert a"
  },
  {
   "addr": "8013aa88",
@@ -5088,7 +5088,7 @@
   "bytes": 64,
   "refs": "hilo",
   "ja": "デジモン　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
-  "en": ""
+  "en": "Digimon 　　　　　　　　　　　　　　　　　　　　　　　　　　　　"
  },
  {
   "addr": "8013b344",
@@ -7024,28 +7024,28 @@
   "bytes": 2,
   "refs": "gp",
   "ja": "２",
-  "en": ""
+  "en": "2:"
  },
  {
   "addr": "8013e220",
   "bytes": 2,
   "refs": "gp",
   "ja": "に",
-  "en": ""
+  "en": "{1E}"
  },
  {
   "addr": "8013e224",
   "bytes": 2,
   "refs": "gp",
   "ja": "が",
-  "en": ""
+  "en": "{1E}"
  },
  {
   "addr": "8013e228",
   "bytes": 2,
   "refs": "gp",
   "ja": "を",
-  "en": ""
+  "en": "{1E}"
  },
  {
   "addr": "8013e22c",
@@ -7115,21 +7115,21 @@
   "bytes": 4,
   "refs": "gp",
   "ja": "番に",
-  "en": ""
+  "en": ": "
  },
  {
   "addr": "8013e27c",
   "bytes": 2,
   "refs": "gp",
   "ja": "（",
-  "en": ""
+  "en": " ("
  },
  {
   "addr": "8013e280",
   "bytes": 4,
   "refs": "gp",
   "ja": "）は",
-  "en": ""
+  "en": ") is"
  },
  {
   "addr": "8013e308",
@@ -7186,9 +7186,9 @@
   "bytes": 7,
   "refs": "none",
   "ja": "C1はRC7",
-  "en": "",
+  "en": "2's",
   "note": "battle box: C7 name + this + C7 item + BTL 7b7d8",
-  "handled": "engine.BTL_DROP (BTL reads a copy below FONT)"
+  "handled": "BTL reads engine.BTL_DROP; this slot now holds the Player 2 digit (engine.patch_memcard)"
  },
  {
   "addr": "8013e390",

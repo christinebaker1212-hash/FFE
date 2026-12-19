@@ -1330,6 +1330,87 @@ def patch_chart(exe):
     _rw(exe, 0x800c24b0, 0x2402ffa4, 0x2402ffbc)                     # x = -68 - width / 2
 
 
+# ---- strlen used as a width (12 px per 2 bytes) ----
+STRLEN = 0x80091420
+JAL_STRLEN = 0x0c000000 | STRLEN >> 2 & 0x3ffffff
+# sites whose result only feeds 12 px cell arithmetic (slice widths, centring): pxlen
+# returns 2 * ceil(pixel width / 12), so the cell maths keeps working for English
+PXLEN_SITES = {
+    'EXE': (0x800e482c,),
+    'BTL_REL.BIN': (0x80063c0c, 0x80063c60),
+    'STD_REL.BIN': (0x80058cdc, 0x80059dec, 0x80059f7c, 0x8005e2f8, 0x80087480),
+    'VS_REL.BIN': (0x80058c0c, 0x80058f6c, 0x8005b3f4, 0x8005d8b4, 0x8005e998, 0x8005eb28),
+    'TRN_REL.BIN': (0x8008af24,),
+}
+# x = (120 - 6 * strlen) / 2: centred in 120 px -> (120 - pixel width) / 2
+CENTRE_SITES = {'STD_REL.BIN': (0x800636c4, 0x8006375c), 'VS_REL.BIN': (0x80064574, 0x800645bc)}
+
+
+def _jal(name):
+    return 0x0c000000 | entry(name) >> 2 & 0x3ffffff
+
+
+def _strlen_sites(get, put, name):
+    for a in PXLEN_SITES.get(name, ()):
+        assert get(a) == JAL_STRLEN, (name, hex(a))
+        put(a, _jal('pxlen'))
+    for a in CENTRE_SITES.get(name, ()):
+        for k, w in enumerate((JAL_STRLEN, 0, 0x00021840, 0x00621020, 0x00021840)):
+            assert get(a + 4 * k) == w, (name, hex(a + 4 * k))
+        for k, w in enumerate((_jal('strwidth'), 0x2405ffff, 0x00401821, 0, 0)):
+            put(a + 4 * k, w)                  # strwidth(a0, -1); v1 = width
+
+
+def patch_strlen_ovl(name, d, base):
+    get = lambda a: struct.unpack_from('<I', d, a - base)[0]
+    put = lambda a, w: struct.pack_into('<I', d, a - base, w)
+    _strlen_sites(get, put, name)
+
+
+def _name_then_text(exe, jal, sra, xcalc, reg):
+    """'<name><text>' on one text-page row: the text was drawn at 12 * ceil(strlen / 2);
+    now at the name's pixel width. jal: strlen call; sra: the 'sra t9, v0, 1' that starts
+    the rounding (4 words: sra, bgez, nop, addiu, sra); xcalc: the 3-word '* 12' giving a1
+    from reg."""
+    _rw(exe, jal, JAL_STRLEN, _jal('strwidth'))
+    _rw(exe, jal + 4, 0, 0x2405ffff)
+    _rw(exe, sra, 0x0002c843, 0x0040c821)                          # t9 = width
+    _rw(exe, sra + 4, struct.unpack_from('<I', exe, off(sra + 4))[0], 0)
+    _rw(exe, sra + 12, 0x24420001, 0)
+    _rw(exe, sra + 16, 0x0002c843, 0)
+    _rw(exe, xcalc, 0x00001040 | reg << 16, 0x00002821 | reg << 21)  # move a1, reg
+    _rw(exe, xcalc + 4, 0x00401020 | reg << 16, 0)
+    _rw(exe, xcalc + 8, 0x00022880, 0)
+
+
+def patch_strlen_exe(exe):
+    get = lambda a: struct.unpack_from('<I', exe, off(a))[0]
+    put = lambda a, w: struct.pack_into('<I', exe, off(a), w)
+    _strlen_sites(get, put, 'EXE')
+    _name_then_text(exe, 0x800ab4a8, 0x800ab4b0, 0x800ab4dc, 3)    # "<partner> has fallen ill!"
+    _name_then_text(exe, 0x800cf3fc, 0x800cf404, 0x800cf428, 18)   # same message, second site
+
+
+def patch_memcard(exe):
+    """Memory card screens: the slot number "２" was drawn at x 48 over "スロット１"; the
+    English rows start "Slot" with the digit at x 23 and the overwrite string "2:" redraws the colon. "Player ２" moves to 134."""
+    n = 0
+    for a in range(0x8010b880, 0x8010c340, 4):
+        w = struct.unpack_from('<I', exe, off(a))[0]
+        if w != 0x278489f0:                                          # addiu a0, gp, "２"
+            continue
+        x = struct.unpack_from('<I', exe, off(a + 4))[0]
+        if x == 0x24050030:
+            _rw(exe, a + 4, x, 0x24050017); n += 1
+        else:
+            # "Player ２": the shared "２" now reads "2:" (it redraws the colon after the slot
+            # digit), so this site points at the old BTL "dropped" string, freed by
+            # patch_btl, which now holds a plain "2"
+            _rw(exe, a, w, 0x27848b5c)                                # addiu a0, gp, 8013e388
+            _rw(exe, a + 4, 0x24050084, 0x24050086); n += 1           # "Player 2" at 134
+    assert n == 10, n
+
+
 def patch_menus(exe):
     """Menu screens: slice arguments and strlen-sized slices (see translations/dw/labels.txt)."""
     def jal_to(addr, old_target, name):
@@ -1342,3 +1423,5 @@ def patch_menus(exe):
     patch_moveset(exe)
     patch_player(exe)
     patch_chart(exe)
+    patch_strlen_exe(exe)
+    patch_memcard(exe)
