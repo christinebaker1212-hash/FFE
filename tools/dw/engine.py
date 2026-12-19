@@ -24,6 +24,7 @@ FONT = 0x8012a900
 STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
 ZEROROWS = 0x8012b240
 SCRATCH = STATE + 40           # 22 bytes: centred full-width glyph rows
+TIGHT = 62                     # STATE offset: drawstr tight spacing flag (u8)
 LOWER = 0x86a1                 # private codes for full-width a-z (0x8281.. are the button icons)
 NAMELEN = 8                    # name entry cells (Japanese: 6)
 RING = 0x8012b260
@@ -37,7 +38,7 @@ TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
 
 # entry points (jump table)
 ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
-           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s']
+           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s', 'pxlen']
 def entry(name):
     return CODE + 8 * ENTRIES.index(name)
 
@@ -69,6 +70,8 @@ SRC = r'''
     nop
     j name_a2s
     nop
+    j pxlen
+    nop
 
 # ------------------------------------------------------------------
 # pglyph(a0 = code, a1 = x, a2 = y) -> v0 = advance in pixels
@@ -88,9 +91,12 @@ pglyph:
     sw $s5, 36($sp)
     move $s4, $a1
     move $s5, $a2
+    move $s1, $zero
     sltiu $t0, $a0, 0x80
     beqz $t0, pg_sjis
     nop
+    lui $t0, %hi({STATE})
+    lbu $s1, %lo({STATE} + {TIGHT})($t0)
     sltiu $t0, $a0, 0x20
     bnez $t0, pg_zero
     nop
@@ -106,6 +112,7 @@ pglyph:
     b pg_draw
     move $s3, $zero
 pg_zero:
+    move $s1, $zero
     b pg_done
     move $s0, $zero
 pg_sjis:
@@ -322,7 +329,7 @@ pg_st:
     jal {LOADIMAGE}
     nop
 pg_done:
-    move $v0, $s0
+    subu $v0, $s0, $s1
     lw $ra, 60($sp)
     lw $s0, 56($sp)
     lw $s1, 52($sp)
@@ -349,10 +356,15 @@ drawstr:
     addiu $t0, $t0, %lo({STATE})
     addiu $t1, $zero, -1
     sh $t1, 0($t0)
+    sb $zero, {TIGHT}($t0)
 ds_loop:
     lbu $t0, 0($s0)
     nop
     beqz $t0, ds_end
+    addiu $t1, $t0, -2
+    beqz $t1, ds_tight
+    addiu $t1, $t0, -0x1e
+    beqz $t1, ds_tight
     sltiu $t1, $t0, 0x80
     bnez $t1, ds_single
     nop
@@ -371,7 +383,18 @@ ds_draw:
     addu $s1, $s1, $v0
     b ds_loop
     nop
+ds_tight:
+    # 02: tight spacing on (ASCII advance - 1), 1e: off
+    sltiu $t1, $t0, 3
+    lui $t2, %hi({STATE})
+    addiu $t2, $t2, %lo({STATE})
+    sb $t1, {TIGHT}($t2)
+    b ds_loop
+    addiu $s0, $s0, 1
 ds_end:
+    lui $t0, %hi({STATE})
+    addiu $t0, $t0, %lo({STATE})
+    sb $zero, {TIGHT}($t0)
     lw $ra, 28($sp)
     lw $s0, 24($sp)
     lw $s1, 20($sp)
@@ -568,6 +591,23 @@ s2a_end:
     jr $ra
     sb $zero, 0($a0)
 
+# pxlen(a0 = string) -> v0 = 2 * ceil(pixel width / 12): a stand-in for strlen where the
+# game sizes a slice as (strlen / 2) * 12 px (one 12 px cell per 2-byte character)
+pxlen:
+    addiu $sp, $sp, -8
+    sw $ra, 4($sp)
+    bal strwidth
+    addiu $a1, $zero, -1
+    addiu $v0, $v0, 11
+    ori $t0, $zero, 0xaaab
+    multu $v0, $t0
+    mflo $t1
+    srl $t1, $t1, 19
+    lw $ra, 4($sp)
+    sll $v0, $t1, 1
+    jr $ra
+    addiu $sp, $sp, 8
+
 name_a2s:
     addiu $t9, $zero, {NAMELEN}
 a2s_loop:
@@ -763,7 +803,7 @@ nw_end:
     nop
 '''
 
-SYMS = dict(FONT=FONT, STATE=STATE, SCRATCH=SCRATCH, LOWER_HI=LOWER & 0xff00, LOWER_LO=LOWER & 0xff, NAMELEN=NAMELEN, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
+SYMS = dict(FONT=FONT, STATE=STATE, SCRATCH=SCRATCH, TIGHT=TIGHT, LOWER_HI=LOWER & 0xff00, LOWER_LO=LOWER & 0xff, NAMELEN=NAMELEN, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
             CODETAB=CODETAB, GLYPHS=GLYPHS, KEEP_GLYPHS=KEEP_GLYPHS, LOADIMAGE=LOADIMAGE,
             TEXTCOLOR=TEXTCOLOR)
 
@@ -790,6 +830,8 @@ def patch_exe(exe):
     code = assemble(SRC, CODE, dict(SYMS, FWSYMS=CODE))
     fwsyms = CODE + len(code)
     code = assemble(SRC, CODE, dict(SYMS, FWSYMS=fwsyms))
+    import hazards
+    assert not hazards.check(code, CODE), 'load-delay hazard at ' + ' '.join(hex(a) for a in hazards.check(code, CODE))
     code += b''.join(struct.pack('<HBB', c, ord(a), 0) for c, a in FW_SYMS) + bytes(4)
     assert CODE + len(code) <= FONT, hex(CODE + len(code))
     # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
@@ -831,6 +873,8 @@ def patch_exe(exe):
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
     patch_script_buffers(exe)
     patch_ne_cursor(exe)
+    patch_itemmsg(exe)
+    patch_menus(exe)
     patch_yesno(exe)
     patch_yearday(exe)
     return exe
@@ -1065,3 +1109,100 @@ def ne_modes_text():
 if __name__ == '__main__':
     code = assemble(SRC, CODE, dict(SYMS, FWSYMS=CODE))
     print('code bytes', len(code), 'ends', hex(CODE + len(code)), 'pool', hex(STR_POOL), '-', hex(FREE_END))
+
+
+# ---- item pickup box (0x800aed34 window callback) ----
+ITEM_PRE = '"Oh! It\'s '     # first half of the row-0x24 fragment (exe_d.txt @8012f388)
+ITEM_W = 112                  # item name slice (Japanese 96); widest English item name is 105
+
+
+def patch_itemmsg(exe):
+    """The Japanese box shows  [row 0x24, 48 px][item name, 96 px][row 0x24 from u 48, 36 px]
+    and places the second half at 12 * strlen(name)/2. English: the first half is
+    ITEM_PRE wide, the second half is placed at the item name's pixel width."""
+    def chk_put(addr, old, new):
+        assert struct.unpack_from('<I', exe, off(addr))[0] == old, hex(addr)
+        struct.pack_into('<I', exe, off(addr), new)
+    pre = sum(font.ADV[c] for c in ITEM_PRE)
+    x0 = -0x7d
+    addiu = lambda rt, imm: 0x24000000 | rt << 16 | imm & 0xffff
+    NOPW = 0
+    chk_put(0x800aedb4, addiu(7, 0x30), addiu(7, pre))              # first half width
+    chk_put(0x800aede4, addiu(5, -0x4d), addiu(5, x0 + pre))        # item name x
+    chk_put(0x800aedec, addiu(7, 0x60), addiu(7, ITEM_W))           # item name width
+    chk_put(0x800aee10, 0x0c024508, 0x0c000000 | entry('strwidth') >> 2 & 0x3ffffff)
+    chk_put(0x800aee14, NOPW, addiu(5, -1))                         # end = none (stops at NUL)
+    chk_put(0x800aee18, 0x0002c843, 0x00408021)                     # move s0, v0 (pixels)
+    for a, w in ((0x800aee1c, 0x04410003), (0x800aee24, 0x24420001), (0x800aee28, 0x0002c843),
+                 (0x800aee2c, 0x03208021)):
+        chk_put(a, w, NOPW)
+    chk_put(0x800aee38, addiu(2, 0x30), addiu(2, pre))              # second half u
+    chk_put(0x800aee54, 0x00101040, 0x02001021)                     # move v0, s0
+    chk_put(0x800aee58, 0x00501020, NOPW)
+    chk_put(0x800aee5c, 0x00021080, NOPW)
+    chk_put(0x800aee60, 0x2045ffb3, 0x20450000 | (x0 + pre) & 0xffff)  # addi a1, v0, x0+pre
+
+
+# ---- sprite slice arguments ----
+SLICE_FUNCS = (0x8010423c, 0x80109924)
+SLICE_ARGS = {'x': ('r', 5), 'y': ('r', 6), 'w': ('r', 7), 'h': ('s', 0x10), 'u': ('s', 0x14),
+              'v': ('s', 0x18), 'pal': ('s', 0x1c)}
+
+
+def _imm_writer(exe, start, end, reg):
+    """Address of the last 'addiu reg, zero, imm' in [start, end) that is the last write of
+    reg there (None if the last write is something else)."""
+    last = None
+    for a in range(start, end, 4):
+        w = struct.unpack_from('<I', exe, off(a))[0]
+        op = w >> 26
+        if op == 0 and w & 63 in (0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x2a, 0x2b,
+                                  0x00, 0x02, 0x03, 0x04, 0x06, 0x07, 0x10, 0x12):
+            if w >> 11 & 31 == reg: last = None
+        elif op in (0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x20, 0x21, 0x23, 0x24, 0x25):
+            if w >> 16 & 31 == reg:
+                last = a if op == 0x09 and w >> 21 & 31 == 0 else None
+    return last
+
+
+def slice_set(exe, call, **kw):
+    """Change constant arguments of the slice call at `call` (jal to a SLICE_FUNCS entry).
+    Each argument must be set by an 'addiu reg, zero, imm' before the call (for stack
+    arguments: stored by 'sw reg, off(sp)' and used only for that one store)."""
+    w = struct.unpack_from('<I', exe, off(call))[0]
+    assert w >> 26 == 3 and ((w & 0x3ffffff) << 2 | 0x80000000) in SLICE_FUNCS, hex(call)
+    lo = call - 4 * 48
+    for k, v in kw.items():
+        kind, n = SLICE_ARGS[k]
+        if kind == 'r':
+            a = _imm_writer(exe, lo, call + 8, n)
+        else:
+            st = None
+            for b in range(lo, call + 8, 4):
+                x = struct.unpack_from('<I', exe, off(b))[0]
+                if x >> 26 == 0x2b and x >> 21 & 31 == 29 and x & 0xffff == n:
+                    st = b
+            assert st is not None, (hex(call), k)
+            rt = struct.unpack_from('<I', exe, off(st))[0] >> 16 & 31
+            a = _imm_writer(exe, lo, st, rt)
+            assert a is not None, (hex(call), k)
+            uses = 0
+            for b in range(a + 4, call + 8, 4):
+                x = struct.unpack_from('<I', exe, off(b))[0]
+                if x >> 26 == 0x2b and x >> 16 & 31 == rt:
+                    uses += 1
+            assert uses == 1, ('shared constant', hex(call), k)
+        assert a is not None, (hex(call), k)
+        old = struct.unpack_from('<I', exe, off(a))[0]
+        struct.pack_into('<I', exe, off(a), old & 0xffff0000 | v & 0xffff)
+
+
+def patch_menus(exe):
+    """Menu screens: slice arguments and strlen-sized slices (see translations/dw/labels.txt)."""
+    def jal_to(addr, old_target, name):
+        w = struct.unpack_from('<I', exe, off(addr))[0]
+        assert w == 0x0c000000 | old_target >> 2 & 0x3ffffff, hex(addr)
+        struct.pack_into('<I', exe, off(addr), 0x0c000000 | entry(name) >> 2 & 0x3ffffff)
+    STRLEN = 0x80091420
+    # status page: Digimon name in the Type box
+    jal_to(0x800c293c, STRLEN, 'pxlen')

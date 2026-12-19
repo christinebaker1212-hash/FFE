@@ -108,7 +108,7 @@ def wrap(text, limit):
 
 
 def encode_line(line):
-    b = bytearray(); x = 0
+    b = bytearray(); x = 0; tight = False
     for u in split_units(line):
         if u[0] == 'x':
             if u[1] < x:
@@ -116,6 +116,10 @@ def encode_line(line):
             b += pad(u[1] - x); x = u[1]
             continue
         x += unit_w(u)
+        if u[0] == 'k' and u[1] in (0x02, 0x1E):
+            tight = u[1] == 0x02          # drawstr: ASCII advance - 1 while on
+        if tight and u[0] == 't':
+            x -= sum(1 for c in u[1] if c not in ICONS)
         if u[0] == 't':
             for c in u[1]:
                 if c in ICONS:

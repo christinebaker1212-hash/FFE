@@ -6,8 +6,8 @@ tr = {}; cur = None; buf = []
 def flush():
     if cur: tr[cur] = '\n'.join(buf).strip('\n')
 for ln in open(sys.argv[1], encoding='utf-8').read().split('\n'):
-    if ln.startswith('#') and cur is None:
-        continue
+    if ln.startswith('#'):
+        continue                      # comment line
     if ln.startswith('@'):
         flush(); f, a = ln[1:].split(); cur = (f, a.lower().rjust(8, '8').replace('88', '80', 1) if len(a) == 6 else a.lower()); buf = []
     elif cur:

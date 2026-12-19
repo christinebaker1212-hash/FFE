@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn, insert_exe, overlays, json, struct
+import disc, engine, build_scn, insert_exe, overlays, json, struct, labels
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -25,6 +25,11 @@ def main():
         ovl[name] = insert_exe.Image(name, d, overlays.base_of(d), gp=insert_exe.GP)
     pool = insert_exe.Pool(); pool.add(engine.STR_POOL, engine.FREE_END)
     rows = json.load(open(os.path.join(SCRIPT, 'exe.json')))
+    lab, errs = labels.load(os.path.join(ROOT, 'translations', 'dw', 'labels.txt'))
+    for e in errs: report.append(e)
+    byaddr = {r['addr']: r for r in rows}
+    for addr, text in lab.items():
+        byaddr[addr]['en'] = text
     n = insert_exe.insert(E, rows, [o for k, o in ovl.items() if k != 'MOV_REL.BIN'], [(pool, E)], report)
     print('EXE strings relocated:', n, 'pool left:', sum(b - a for a, b in pool.free))
     engine.patch_btl(ovl['BTL_REL.BIN'].data)

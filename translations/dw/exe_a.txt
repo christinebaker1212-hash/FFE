@@ -115,9 +115,9 @@ Max HP
 @131498
 Max MP
 @1314a4
-Offense
+Attack
 @1314b0
-Defense
+{02}Defense{1E}
 @1314bc
 Speed
 @1314c8

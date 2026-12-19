@@ -11,21 +11,21 @@
   "bytes": 14,
   "refs": "hilo",
   "ja": "「あっ！だ！」",
-  "en": ""
+  "en": "\"Oh! It's !\""
  },
  {
   "addr": "8012f398",
   "bytes": 40,
   "refs": "hilo",
   "ja": "「でも、持ち物がいっぱいで持てないや。」",
-  "en": ""
+  "en": "\"But my bag is full, so I can't carry it.\""
  },
  {
   "addr": "8012f3c4",
   "bytes": 24,
   "refs": "hilo",
   "ja": "「ちぇっ！　カラッポだ」",
-  "en": ""
+  "en": "\"Tch! It's empty.\""
  },
  {
   "addr": "8012f3e0",
@@ -556,7 +556,7 @@
   "what": "stat label",
   "refs": "hilo",
   "ja": "攻撃力",
-  "en": "Offense"
+  "en": "Attack"
  },
  {
   "addr": "801314b0",
@@ -565,7 +565,7 @@
   "what": "stat label",
   "refs": "hilo",
   "ja": "防御力",
-  "en": "Defense"
+  "en": "{02}Defense{1E}"
  },
  {
   "addr": "801314bc",
