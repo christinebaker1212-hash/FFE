@@ -132,3 +132,28 @@
 144+12< ×
 156+31< Cancel
 216+12< 　
+# Digimon chart, evolution tree view: title, then stage names (engine.patch_chart: u = 72 + 36(stage-1))
+@80130288
+0+72^ Evolution Tree
+72+36^ Infant
+108+36^ Infant
+144+36^ Growth
+180+36^ Mature
+216+36^ ~Perfect
+# rows with no reader in the game code (the unused third "Record" tab of the Digimon
+# status page, a chart detail page and a fishing record): translated, layout unverified
+@80130154
+0+62< Total Record
+64+30< Wins
+96+38< Losses
+136+42< Win Rate
+180+12< %
+@801302b0
+0+62< Basic Weight
+62+10< g
+72+46< Attribute
+120+54< Active Time
+176+70< Finishing Move
+@801302d0
+0+70< Fishing Record
+72+36< Length

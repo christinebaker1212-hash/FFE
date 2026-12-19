@@ -21,6 +21,10 @@ FREE_END = 0x8012eb90
 
 CODE = 0x80129ba0              # code block (jump table first)
 FONT = 0x8012a900
+# battle box "<name> dropped <item>!" middle piece; the JP piece (EXE 0x8013e388, read by
+# BTL through gp) has no room, so patch_btl points BTL at this copy below FONT
+BTL_DROP = FONT - 0x20
+BTL_DROP_TEXT = b'\x01\x31 dropped\x0d\x01\x37\x00'
 STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
 ZEROROWS = 0x8012b240
 SCRATCH = STATE + 40           # 22 bytes: centred full-width glyph rows
@@ -837,7 +841,8 @@ def patch_exe(exe):
     import hazards
     assert not hazards.check(code, CODE), 'load-delay hazard at ' + ' '.join(hex(a) for a in hazards.check(code, CODE))
     code += b''.join(struct.pack('<HBB', c, ord(a), 0) for c, a in FW_SYMS) + bytes(4)
-    assert CODE + len(code) <= FONT, hex(CODE + len(code))
+    assert CODE + len(code) <= BTL_DROP, hex(CODE + len(code))
+    put(BTL_DROP, BTL_DROP_TEXT + bytes(FONT - BTL_DROP - len(BTL_DROP_TEXT)))
     # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
     # triangle) by moving them into kept slots the English never uses (々 『 』 and
     # the unused 0xffff entry)
@@ -897,6 +902,9 @@ def patch_btl(d):
     chk_put(0x80066350, 0x24010052, 0x2401000d)
     chk_put(0x8006635c, 0x24010057, 0x24010017)
     chk_put(0x80066368, 0x24010043, 0x24010001)
+    # "<name> dropped <item>!": middle piece from BTL_DROP (a0 reload, a1 in the delay slot)
+    chk_put(0x80065de0, 0x27858b5c, 0x3c050000 | (BTL_DROP + 0x8000) >> 16)
+    chk_put(0x80065de8, 0, 0x24a50000 | BTL_DROP & 0xffff)
     assert struct.unpack_from('<I', d, 0x80066408 - base)[0] == 0x8f829524
     code = assemble('''
         lw $a0, -27356($gp)
@@ -1304,6 +1312,24 @@ def patch_player(exe):
     slice_set(exe, 0x800c5cf4, w=12)
 
 
+def patch_chart(exe):
+    """Digimon chart, evolution tree view: wider title, 36 px stage cells after it, and the
+    Digimon name centred by pixel width (the JP centred by 12 px per 2 bytes)."""
+    slice_set(exe, 0x800c23b4, x=-37, w=72)
+    _rw(exe, 0x800c2404, 0x20420030, 0x20420048)                     # stage u = 72 + 36(s-1)
+    _rw(exe, 0x800c245c, 0x0c024508, 0x0c000000 | entry('strwidth') >> 2 & 0x3ffffff)
+    _rw(exe, 0x800c2460, 0, 0x2405ffff)                              # a1 = -1
+    _rw(exe, 0x800c2464, 0x0002c843, 0x0002c843)                     # t9 = width / 2
+    _rw(exe, 0x800c2468, 0x04410003, 0)
+    _rw(exe, 0x800c2470, 0x24420001, 0)
+    _rw(exe, 0x800c2474, 0x0002c843, 0)
+    _rw(exe, 0x800c24a0, 0x2043fffc, 0x00401821)                     # v1 = width / 2
+    _rw(exe, 0x800c24a4, 0x00031040, 0)
+    _rw(exe, 0x800c24a8, 0x00431020, 0)
+    _rw(exe, 0x800c24ac, 0x00021840, 0)
+    _rw(exe, 0x800c24b0, 0x2402ffa4, 0x2402ffbc)                     # x = -68 - width / 2
+
+
 def patch_menus(exe):
     """Menu screens: slice arguments and strlen-sized slices (see translations/dw/labels.txt)."""
     def jal_to(addr, old_target, name):
@@ -1315,3 +1341,4 @@ def patch_menus(exe):
     jal_to(0x800c293c, STRLEN, 'pxlen')
     patch_moveset(exe)
     patch_player(exe)
+    patch_chart(exe)

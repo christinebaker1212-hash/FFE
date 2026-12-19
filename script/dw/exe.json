@@ -7186,8 +7186,9 @@
   "bytes": 7,
   "refs": "none",
   "ja": "C1はRC7",
-  "en": "{01:31} dropped{0D}{01:37}",
-  "note": "battle box: C7 name + this + C7 item + BTL 7b7d8"
+  "en": "",
+  "note": "battle box: C7 name + this + C7 item + BTL 7b7d8",
+  "handled": "engine.BTL_DROP (BTL reads a copy below FONT)"
  },
  {
   "addr": "8013e390",
