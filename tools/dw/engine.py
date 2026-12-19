@@ -906,6 +906,18 @@ def patch_btl(d):
     # "<name> dropped <item>!": middle piece from BTL_DROP (a0 reload, a1 in the delay slot)
     chk_put(0x80065de0, 0x27858b5c, 0x3c050000 | (BTL_DROP + 0x8000) >> 16)
     chk_put(0x80065de8, 0, 0x24a50000 | BTL_DROP & 0xffff)
+    # overhead command shout "<command>!": the "!" (gp string, now ASCII) was drawn at
+    # 12 * (strlen / 2) and the label was 12 * ((strlen + 2) / 2) wide; now at the pixel
+    # width, and the label is width + 4 (the "!" and its gap)
+    for jal in (0x80063c0c, 0x80063c60):
+        chk_put(jal, JAL_STRLEN, _jal('strwidth'))
+        chk_put(jal + 4, 0, 0x2405ffff)                              # a1 = -1: whole string
+    for k, w in enumerate((0x0010c843, 0x06010003, 0, 0x26020001, 0x0002c843, 0x00191040,
+                           0x00591020, 0x00022880)):
+        chk_put(0x80063c6c + 4 * k, w, 0x02002821 if k == 0 else 0)  # move a1, s0
+    for k, w in enumerate((0x22100002, 0x0010c843, 0x06010003, 0, 0x26020001, 0x0002c843,
+                           0x00191040, 0x00591020, 0x00021080)):
+        chk_put(0x80063c9c + 4 * k, w, 0x26020004 if k == 0 else 0)  # addiu v0, s0, 4
     assert struct.unpack_from('<I', d, 0x80066408 - base)[0] == 0x8f829524
     code = assemble('''
         lw $a0, -27356($gp)
@@ -1338,7 +1350,6 @@ JAL_STRLEN = 0x0c000000 | STRLEN >> 2 & 0x3ffffff
 # returns 2 * ceil(pixel width / 12), so the cell maths keeps working for English
 PXLEN_SITES = {
     'EXE': (0x800e482c,),
-    'BTL_REL.BIN': (0x80063c0c, 0x80063c60),
     'STD_REL.BIN': (0x80058cdc, 0x80059dec, 0x80059f7c, 0x8005e2f8, 0x80087480),
     'VS_REL.BIN': (0x80058c0c, 0x80058f6c, 0x8005b3f4, 0x8005d8b4, 0x8005e998, 0x8005eb28),
     'TRN_REL.BIN': (0x8008af24,),

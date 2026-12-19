@@ -50,6 +50,13 @@
   "en": "Change Target"
  },
  {
+  "addr": "8007b6bc",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "おまかせ",
+  "en": "Leave It to You"
+ },
+ {
   "addr": "8007b6c8",
   "bytes": 8,
   "refs": "ptr",

@@ -78,3 +78,6 @@ Slot{X:23}1: please insert a
 an Infant-stage Digimon, so it can't
 @8013aa54
 be registered for Memory Card battles.
+# battle command shout "<command>!" (engine.patch_btl): ASCII "!" drawn at the command's pixel width
+@8013e368
+!

@@ -14,6 +14,21 @@
   "en": "to confirm."
  },
  {
+  "addr": "80083214",
+  "bytes": 10,
+  "refs": "hilo",
+  "ja": "ソウビナシ",
+  "en": "Unequipped"
+ },
+ {
+  "addr": "80083360",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "ＬＯＳＥ",
+  "en": "",
+  "handled": "full-width Latin: pglyph draws it as centred ASCII in 12 px cells"
+ },
+ {
   "addr": "80084090",
   "bytes": 8,
   "refs": "hilo",

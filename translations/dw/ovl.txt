@@ -12,6 +12,8 @@ Back Off
 Hold Out
 @BTL 07b68c
 Change Target
+@BTL 07b6bc
+Leave It to You
 @BTL 07b6c8
 Back Off
 @BTL 07b6d4
@@ -252,3 +254,5 @@ Digimon's Name{X:84}
 Name Entry
 @SHOP 0882bc
 {X:1}Letters{X:40}Numbers{X:81}Symbols{X:129}Back{X:168}Done
+@VS 083214
+Unequipped

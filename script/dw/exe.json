@@ -3372,6 +3372,13 @@
   "en": "Metal Banana"
  },
  {
+  "addr": "8013575c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "迷わずの森",
+  "en": "Never-Lost Forest"
+ },
+ {
   "addr": "80135768",
   "bytes": 8,
   "refs": "ptr",
@@ -6851,6 +6858,13 @@
   "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
+  "addr": "8013e074",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "地底湖",
+  "en": "Underground Lake"
+ },
+ {
   "addr": "8013e07c",
   "bytes": 6,
   "refs": "ptr",
@@ -7244,8 +7258,7 @@
   "bytes": 2,
   "refs": "none",
   "ja": "！",
-  "en": "",
-  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
+  "en": "!"
  },
  {
   "addr": "8013e384",

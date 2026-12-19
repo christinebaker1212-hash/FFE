@@ -181,6 +181,59 @@ def patch_move_grid(exe, slices, off, table):
             assert (w >> 21) & 31 != 1 and (w >> 16) & 31 != 1 and (w >> 11) & 31 != 1, hex(a)
 
 
+# ---- FI_INFO event boxes 進化 / ウンコ / 死亡 (32 x 16). No code or data reference to these
+# slices was found (likely unused); redrawn in place at the same size.
+EVENT_BOXES = ((160, 32, 'EVOLVE', 11, 5), (128, 48, 'POOP', 11, 8), (160, 48, 'DEATH', 12, 14))
+
+
+def event_boxes(idx):
+    for x0, y0, text, fill, ink in EVENT_BOXES:
+        ok = lambda x, y: idx[y][x] in (fill, ink)
+        xs = [x for x in range(x0, x0 + 32) if all(ok(x, y) for y in range(y0 + 5, y0 + 11))]
+        ys = [y for y in range(y0, y0 + 16) if all(ok(x, y) for x in range(x0 + 6, x0 + 26))]
+        ax, bx, ay, by = xs[0], xs[-1] + 1, ys[0], ys[-1] + 1
+        assert bx - ax >= 24 and by - ay >= 8, (text, ax, bx, ay, by)
+        clear(idx, ax, ay, bx, by, fill)
+        w = pixfont.width(text); h = 6
+        assert w <= bx - ax - 2, (text, bx - ax)
+        label(idx, ax + (bx - ax - w) // 2, ay + (by - ay - h) // 2, text, ink, ink, around=())
+
+
+# ---- battle HUD (BI_IN.TIM): "□で秒殺" pulses at the top right when the finisher gauge is full.
+# The BTL/STD/VS overlays build the quad with constants: u 128..165, v 136..145 at x 110..147,
+# y -75..-66. The English needs u 128..183; the quad grows to the left on screen.
+FIN_U1, FIN_X0 = 184, 110 - (184 - 165)
+
+
+def finisher_label(idx):
+    clear(idx, 137, 8, 184, 17)                 # keep the square icon (128..136)
+    assert all(idx[y][x] == 0 for y in range(8, 17) for x in range(165, 184))
+    label(idx, 139, 10, 'INSTANT KILL', 10, 1, around=OUTLINE)
+    assert max(x for y in range(8, 17) for x in range(128, 184) if idx[y][x]) < FIN_U1
+
+
+def patch_finisher(data):
+    """Patch the finisher label quad in an overlay. BTL: constant corners (x 110..147).
+    STD/VS: x0 is -86 (left fighter) or 110 (right fighter) and x1 = x0 + 0x25. The label
+    becomes 56 px wide; the right-side x0 moves left so it still ends at 147."""
+    li = lambda v: struct.pack('<I', 0x24020000 | (v & 0xffff))
+    uv = [0x80, 0x88, 0xa5, 0x88, 0x80, 0x91, 0xa5, 0x91]
+    hits = [o for o in range(0, len(data) - 128, 4)
+            if all(data[o + 8 * k:o + 8 * k + 4] == li(v) for k, v in enumerate(uv))]
+    assert len(hits) == 1, hits
+    o = hits[0]
+    for k in (2, 6):
+        data[o + 8 * k:o + 8 * k + 4] = li(FIN_U1)
+    n6e = nadd = 0
+    for a in range(o + 64, o + 0x180, 4):
+        w = struct.unpack_from('<I', data, a)[0]
+        if w >> 26 == 9 and (w >> 21) & 31 == 0 and w & 0xffff == 0x6e:       # addiu r, zero, 110
+            struct.pack_into('<I', data, a, (w & 0xffff0000) | FIN_X0); n6e += 1
+        elif w == 0x20420025:                                                # addi v0, v0, 37
+            struct.pack_into('<I', data, a, 0x20420000 | (FIN_U1 - 0x80)); nadd += 1
+    assert (n6e, nadd) in ((2, 0), (4, 2)), (n6e, nadd)
+
+
 def patch_status_table(exe, res, off):
     for n, (x, w, h, u, v) in res.items():
         o = off(STATUS_TABLE + 8 * n)
@@ -215,6 +268,8 @@ def apply(img, exe, off):
         files[path], res[path] = edit_tim(data, fn)
     edit('/ETCDAT/FI_INFO.TIM', menu_captions)
     patch_menu_table(exe, res['/ETCDAT/FI_INFO.TIM'], off)
+    edit('/ETCDAT/FI_INFO.TIM', event_boxes)
+    edit('/ETCDAT/BI_IN.TIM', finisher_label)
     edit('/ETCDAT/SYSTEM_W.TIM', status_labels)
     patch_status_table(exe, res['/ETCDAT/SYSTEM_W.TIM'], off)
     edit('/ETCDAT/SYSTEM_W.TIM', move_labels)

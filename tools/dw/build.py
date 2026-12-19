@@ -36,6 +36,8 @@ def main():
     engine.patch_shop(ovl['SHOP_REL.BIN'].data)
     for name in ('BTL_REL.BIN', 'STD_REL.BIN', 'VS_REL.BIN', 'TRN_REL.BIN'):
         engine.patch_strlen_ovl(name, ovl[name].data, ovl[name].base)
+    for name in ('BTL_REL.BIN', 'STD_REL.BIN', 'VS_REL.BIN'):
+        gfx.patch_finisher(ovl[name].data)
     shop = {r['addr']: r for r in json.load(open(os.path.join(SCRIPT, 'ovl', 'SHOP.json')))}
     assert shop['800882bc']['en'] == engine.ne_modes_text(), engine.ne_modes_text()
     for name, o in ovl.items():
