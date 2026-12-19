@@ -641,6 +641,7 @@ def patch_exe(exe):
     put(0x800f5180, j(entry('fmt_ret')) + NOP)           # return width in cells
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
     patch_script_buffers(exe)
+    patch_yesno(exe)
     return exe
 
 
@@ -674,6 +675,41 @@ def patch_btl(d):
     assert len(code) <= 0x8006646c - 0x80066408
     d[0x80066408 - base:0x80066408 - base + len(code)] = code
     return d
+
+
+SPRITE = 0x80109924            # sprite(prim, x, y, u, [sp+0x10] v, w, h): slice of the text page
+
+
+def sprite_calls(exe):
+    """[(call addr, {reg: (instr addr, imm)}, {stack off: value})] for SPRITE calls."""
+    out = []
+    n = (0x80118000 - EXE_BASE) // 4
+    w = struct.unpack_from('<%dI' % n, exe, 0x800)
+    for i, x in enumerate(w):
+        if x != 0x0c000000 | (SPRITE >> 2) & 0x3ffffff:
+            continue
+        regs = {}; st = {}
+        for k in range(i - 14, i + 2):
+            y = w[k]
+            if y >> 26 == 9 and (y >> 21) & 31 == 0:
+                regs[(y >> 16) & 31] = (EXE_BASE + 4 * k, y & 0xffff)
+            if y >> 26 == 0x2b and (y >> 21) & 31 == 29 and (y >> 16) & 31 in regs:
+                st[y & 0xffff] = regs[(y >> 16) & 31][1]
+        out.append((EXE_BASE + 4 * i, regs, st))
+    return out
+
+
+def patch_yesno(exe):
+    """Packed "Yes/No" labels (はいいえ: はい = cells 0-1, いいえ = cells 1-3 overlap).
+    English draws "Yes{X:24}No", so every "No" slice moves 12 px right."""
+    n = 0
+    for at, regs, st in sprite_calls(exe):
+        if 7 in regs and st.get(0x14) == 0x24:
+            ia, u = regs[7]
+            if u in (0x0c, 180, 204):
+                struct.pack_into('<I', exe, off(ia), 0x24070000 | (u + 12)); n += 1
+    assert n == 7, n
+    return exe
 
 
 def patch_script_buffers(exe):

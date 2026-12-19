@@ -10,6 +10,7 @@ Codes:
   0x7F       zero-width filler (pads odd-length text to halfword alignment)
   0x5F '_'   figure space (same advance as a digit), used for number padding
   0x60 '`'   blank indent as wide as '"' (continuation lines inside quotations)
+  0x7B '{'   1 px blank, 0x7D '}' 2 px blank (pixel positioning fillers)
 """
 
 G = {}
@@ -125,6 +126,10 @@ ADV = {c: len(r[0]) + 1 for c, r in G.items()}
 ADV[' '] = 3
 ADV['_'] = 6           # figure space = digit width
 ADV['\x7f'] = 0        # zero-width filler
+ADV['{'] = 1           # 1 px blank   } fillers for {X:n} pixel positioning
+ADV['}'] = 2           # 2 px blank   }
+G['{'] = [''] * 11
+G['}'] = [''] * 11
 G['_'] = [''] * 11
 ADV['`'] = ADV['"']    # quote-width indent for continuation lines
 G['`'] = [''] * 11

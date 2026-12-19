@@ -16,7 +16,7 @@ import font
 ICONS = {'○': b'\x82\x81', '×': b'\x82\x82', '□': b'\x82\x83', '△': b'\x82\x84',
          '　': b'\x81\x40'}          # full-width space: 12 px blank (fixed-slot layouts)
 INDENT = '`'                      # drawn blank, advance = width of '"'
-TOKEN = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]{2,6}))?\}|\{PAGE\}')
+TOKEN = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]{2,6}))?\}|\{PAGE\}|\{X:(\d+)\}')
 
 # widest expansion of each inserted value, in pixels (checked against the tables)
 NAME_MAX = {0x05: 70, 0x06: 70, 0x07: 110, 0x08: 120, 0x09: 120, 0x11: 120, 0x12: 120}   # 05 player name, 06 partner name
@@ -40,6 +40,8 @@ def split_units(line):
             out.append(('t', line[p:m.start()]))
         if m.group(0) == '{PAGE}':
             out.append(('page',))
+        elif m.group(3):
+            out.append(('x', int(m.group(3))))
         else:
             out.append(('k', int(m.group(1), 16), bytes.fromhex(m.group(2) or '')))
         p = m.end()
@@ -63,7 +65,19 @@ def unit_w(u):
 
 
 def line_w(line):
-    return sum(unit_w(u) for u in split_units(line))
+    x = 0
+    for u in split_units(line):
+        x = max(x, u[1]) if u[0] == 'x' else x + unit_w(u)
+    return x
+
+
+def pad(n):
+    """Filler bytes for exactly n blank pixels."""
+    out = ''
+    for ch, w in (('_', 6), (' ', 3), ('}', 2), ('{', 1)):
+        k, n = divmod(n, w)
+        out += ch * k
+    return out.encode()
 
 
 def add_indents(lines):
@@ -94,8 +108,14 @@ def wrap(text, limit):
 
 
 def encode_line(line):
-    b = bytearray()
+    b = bytearray(); x = 0
     for u in split_units(line):
+        if u[0] == 'x':
+            if u[1] < x:
+                raise ValueError('text before {X:%d} is %dpx wide: %r' % (u[1], x, line))
+            b += pad(u[1] - x); x = u[1]
+            continue
+        x += unit_w(u)
         if u[0] == 't':
             for c in u[1]:
                 if c in ICONS:

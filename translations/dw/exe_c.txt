@@ -1,0 +1,18 @@
+@13a794
+Yes{X:24}No
+@13a8ec
+Yes{X:24}No
+@13a8f8
+Register this Digimon?{X:168}Yes{X:192}No
+@13a94c
+Is that all right?{X:192}Yes{X:216}No
+@13a5d4
+: Record a new adventure here?
+@13a5f4
+: Continue this adventure?
+@13a614
+: Delete this adventure?
+@13a634
+: Load this record?
+@13a650
+: Add items to this data?

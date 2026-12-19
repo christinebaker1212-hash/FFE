@@ -4661,35 +4661,35 @@
   "bytes": 30,
   "refs": "ptr",
   "ja": "番に新しい冒険を記録しますか？",
-  "en": ""
+  "en": ": Record a new adventure here?"
  },
  {
   "addr": "8013a5f4",
   "bytes": 30,
   "refs": "ptr",
   "ja": "番の冒険の続きをしますか？　　",
-  "en": ""
+  "en": ": Continue this adventure?"
  },
  {
   "addr": "8013a614",
   "bytes": 30,
   "refs": "ptr",
   "ja": "番の冒険を消しますか？　　　　",
-  "en": ""
+  "en": ": Delete this adventure?"
  },
  {
   "addr": "8013a634",
   "bytes": 26,
   "refs": "ptr",
   "ja": "番の記録を読みこみますか？",
-  "en": ""
+  "en": ": Load this record?"
  },
  {
   "addr": "8013a650",
   "bytes": 28,
   "refs": "ptr",
   "ja": "番のデータにアイテムを追加？",
-  "en": ""
+  "en": ": Add items to this data?"
  },
  {
   "addr": "8013a670",
@@ -4759,7 +4759,7 @@
   "bytes": 8,
   "refs": "hilo",
   "ja": "はいいえ",
-  "en": ""
+  "en": "Yes{X:24}No"
  },
  {
   "addr": "8013a7a0",
@@ -4850,14 +4850,14 @@
   "bytes": 10,
   "refs": "hilo",
   "ja": "はいいいえ",
-  "en": ""
+  "en": "Yes{X:24}No"
  },
  {
   "addr": "8013a8f8",
   "bytes": 36,
   "refs": "hilo",
   "ja": "このデジモンを登録しますか？はいいえ",
-  "en": ""
+  "en": "Register this Digimon?{X:168}Yes{X:192}No"
  },
  {
   "addr": "8013a920",
@@ -4878,7 +4878,7 @@
   "bytes": 40,
   "refs": "hilo",
   "ja": "よろしいですか？　　　　　　　　はいいえ",
-  "en": ""
+  "en": "Is that all right?{X:192}Yes{X:216}No"
  },
  {
   "addr": "8013a978",
