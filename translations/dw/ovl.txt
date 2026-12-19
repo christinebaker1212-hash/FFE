@@ -242,3 +242,13 @@ MetalMamemon
 "Ha ha ha! I win!"
 @KAR 05d8a0
 "Ngh... I was so close..."
+# Name entry (SHOP_REL). Box titles are padded to the Japanese title slice width (72 / 84 px). The keyboard rows themselves are written by engine.patch_shop;
+# the modes string must equal engine.ne_modes_text() (label slice boundaries).
+@SHOP 088290
+Your Name{X:72}
+@SHOP 0882a0
+Digimon's Name{X:84}
+@SHOP 0882b0
+Name Entry
+@SHOP 0882bc
+{X:1}Letters{X:40}Numbers{X:81}Symbols{X:129}Back{X:168}Done

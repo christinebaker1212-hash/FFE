@@ -23,6 +23,9 @@ CODE = 0x80129ba0              # code block (jump table first)
 FONT = 0x8012a900
 STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
 ZEROROWS = 0x8012b240
+SCRATCH = STATE + 40           # 22 bytes: centred full-width glyph rows
+LOWER = 0x86a1                 # private codes for full-width a-z (0x8281.. are the button icons)
+NAMELEN = 8                    # name entry cells (Japanese: 6)
 RING = 0x8012b260
 NSLOT = 64              # LoadImage reads the slot later: one slot per glyph of a line (<= 62)
 SLOTSZ = 88
@@ -34,7 +37,7 @@ TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
 
 # entry points (jump table)
 ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
-           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char']
+           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s']
 def entry(name):
     return CODE + 8 * ENTRIES.index(name)
 
@@ -61,6 +64,10 @@ SRC = r'''
     j fmt_endmsg
     nop
     j bt_char
+    nop
+    j name_s2a
+    nop
+    j name_a2s
     nop
 
 # ------------------------------------------------------------------
@@ -102,6 +109,63 @@ pg_zero:
     b pg_done
     move $s0, $zero
 pg_sjis:
+    # full-width Latin letters, digits and a few symbols: draw the proportional
+    # ASCII glyph centred in a 12 px cell (name entry grid and fixed-slot labels)
+    xori $t0, $a0, 0x8200
+    addiu $t0, $t0, -0x4f
+    sltiu $t1, $t0, 10
+    bnez $t1, pg_fw
+    addiu $t2, $t0, 0x30
+    addiu $t0, $t0, -0x11
+    sltiu $t1, $t0, 26
+    bnez $t1, pg_fw
+    addiu $t2, $t0, 0x41
+    xori $t0, $a0, {LOWER_HI}
+    addiu $t0, $t0, -{LOWER_LO}
+    sltiu $t1, $t0, 26
+    bnez $t1, pg_fw
+    addiu $t2, $t0, 0x61
+    lui $t1, %hi({FWSYMS})
+    addiu $t1, $t1, %lo({FWSYMS})
+pg_fwsym:
+    lhu $t0, 0($t1)
+    lbu $t2, 2($t1)
+    beqz $t0, pg_fwno
+    addiu $t1, $t1, 4
+    bne $t0, $a0, pg_fwsym
+    nop
+pg_fw:
+    addiu $t0, $t2, -0x20
+    sll $t1, $t0, 3
+    sll $t0, $t0, 4
+    addu $t0, $t0, $t1
+    lui $t1, %hi({FONT})
+    addiu $t1, $t1, %lo({FONT})
+    addu $t0, $t0, $t1
+    lbu $t3, 0($t0)
+    addiu $t4, $zero, 12
+    subu $t3, $t4, $t3
+    bgez $t3, pg_fwpos
+    srl $t3, $t3, 1
+    move $t3, $zero
+pg_fwpos:
+    lui $s2, %hi({SCRATCH})
+    addiu $s2, $s2, %lo({SCRATCH})
+    move $t4, $zero
+pg_fwrow:
+    addu $t5, $t0, $t4
+    lhu $t6, 2($t5)
+    addu $t5, $s2, $t4
+    srlv $t6, $t6, $t3
+    sh $t6, 0($t5)
+    addiu $t4, $t4, 2
+    sltiu $t5, $t4, 22
+    bnez $t5, pg_fwrow
+    nop
+    addiu $s0, $zero, 12
+    b pg_draw
+    move $s3, $zero
+pg_fwno:
     ori $t0, $zero, 0x8140
     bne $a0, $t0, pg_look
     nop
@@ -450,6 +514,123 @@ fe_plain:
     sw $v0, -0x6cc4($gp)
 
 # ------------------------------------------------------------------
+# name_s2a(a0 = dst, a1 = src): name-entry buffer (full-width codes) -> ASCII name
+# name_a2s(a0 = dst, a1 = src): ASCII name -> full-width codes, at most {NAMELEN} cells
+# Used in place of strcpy by the name entry screen (SHOP_REL).
+# ------------------------------------------------------------------
+name_s2a:
+    lbu $t0, 0($a1)
+    nop
+    beqz $t0, s2a_end
+    sltiu $t1, $t0, 0x80
+    beqz $t1, s2a_dbl
+    nop
+    sb $t0, 0($a0)
+    addiu $a0, $a0, 1
+    b name_s2a
+    addiu $a1, $a1, 1
+s2a_dbl:
+    lbu $t1, 1($a1)
+    sll $t0, $t0, 8
+    or $t0, $t0, $t1
+    addiu $a1, $a1, 2
+    ori $t1, $zero, 0x8140
+    beq $t0, $t1, s2a_put
+    addiu $t2, $zero, 0x20
+    xori $t1, $t0, 0x8200
+    addiu $t1, $t1, -0x4f
+    sltiu $t3, $t1, 10
+    bnez $t3, s2a_put
+    addiu $t2, $t1, 0x30
+    addiu $t1, $t1, -0x11
+    sltiu $t3, $t1, 26
+    bnez $t3, s2a_put
+    addiu $t2, $t1, 0x41
+    xori $t1, $t0, {LOWER_HI}
+    addiu $t1, $t1, -{LOWER_LO}
+    sltiu $t3, $t1, 26
+    bnez $t3, s2a_put
+    addiu $t2, $t1, 0x61
+    lui $t1, %hi({FWSYMS})
+    addiu $t1, $t1, %lo({FWSYMS})
+s2a_sym:
+    lhu $t3, 0($t1)
+    lbu $t2, 2($t1)
+    beqz $t3, name_s2a
+    addiu $t1, $t1, 4
+    bne $t3, $t0, s2a_sym
+    nop
+s2a_put:
+    sb $t2, 0($a0)
+    b name_s2a
+    addiu $a0, $a0, 1
+s2a_end:
+    jr $ra
+    sb $zero, 0($a0)
+
+name_a2s:
+    addiu $t9, $zero, {NAMELEN}
+a2s_loop:
+    lbu $t0, 0($a1)
+    nop
+    beqz $t0, a2s_end
+    nop
+    beqz $t9, a2s_end
+    sltiu $t1, $t0, 0x80
+    bnez $t1, a2s_ascii
+    addiu $a1, $a1, 1
+    lbu $t1, 0($a1)
+    addiu $a1, $a1, 1
+    sb $t0, 0($a0)
+    sb $t1, 1($a0)
+    addiu $a0, $a0, 2
+    b a2s_loop
+    addiu $t9, $t9, -1
+a2s_ascii:
+    addiu $t1, $t0, -0x20
+    beqz $t1, a2s_store
+    ori $t2, $zero, 0x8140
+    addiu $t1, $t0, -0x30
+    sltiu $t3, $t1, 10
+    bnez $t3, a2s_put
+    addiu $t2, $t1, 0x4f
+    addiu $t1, $t0, -0x41
+    sltiu $t3, $t1, 26
+    bnez $t3, a2s_put
+    addiu $t2, $t1, 0x60
+    addiu $t1, $t0, -0x61
+    sltiu $t3, $t1, 26
+    bnez $t3, a2s_low
+    nop
+    lui $t1, %hi({FWSYMS})
+    addiu $t1, $t1, %lo({FWSYMS})
+a2s_sym:
+    lhu $t2, 0($t1)
+    lbu $t3, 2($t1)
+    beqz $t2, a2s_loop
+    addiu $t1, $t1, 4
+    bne $t3, $t0, a2s_sym
+    nop
+    b a2s_store
+    nop
+a2s_low:
+    addiu $t2, $t1, {LOWER_LO}
+    b a2s_store
+    ori $t2, $t2, {LOWER_HI}
+a2s_put:
+    ori $t2, $t2, 0x8200
+a2s_store:
+    srl $t3, $t2, 8
+    sb $t3, 0($a0)
+    sb $t2, 1($a0)
+    addiu $a0, $a0, 2
+    b a2s_loop
+    addiu $t9, $t9, -1
+a2s_end:
+    jr $ra
+    sb $zero, 0($a0)
+
+# ------------------------------------------------------------------
 # strwidth(a0 = start, a1 = end) -> v0 pixel width of line-buffer bytes [start, end)
 # ------------------------------------------------------------------
 strwidth:
@@ -582,9 +763,14 @@ nw_end:
     nop
 '''
 
-SYMS = dict(FONT=FONT, STATE=STATE, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
+SYMS = dict(FONT=FONT, STATE=STATE, SCRATCH=SCRATCH, LOWER_HI=LOWER & 0xff00, LOWER_LO=LOWER & 0xff, NAMELEN=NAMELEN, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
             CODETAB=CODETAB, GLYPHS=GLYPHS, KEEP_GLYPHS=KEEP_GLYPHS, LOADIMAGE=LOADIMAGE,
             TEXTCOLOR=TEXTCOLOR)
+
+# full-width symbols drawn as centred ASCII (see pg_sjis)
+FW_SYMS = [(0x8149, '!'), (0x8148, '?'), (0x8144, '.'), (0x8143, ','), (0x817c, '-'), (0x8195, '&'),
+           (0x8166, "'"), (0x817b, '+'), (0x8146, ':'), (0x8147, ';'), (0x8169, '('), (0x816a, ')'),
+           (0x815e, '/'), (0x8193, '%'), (0x8168, '"')]
 
 
 def j(target):
@@ -601,7 +787,10 @@ def patch_exe(exe):
     def put(addr, data):
         o = off(addr)
         exe[o:o + len(data)] = data
-    code = assemble(SRC, CODE, SYMS)
+    code = assemble(SRC, CODE, dict(SYMS, FWSYMS=CODE))
+    fwsyms = CODE + len(code)
+    code = assemble(SRC, CODE, dict(SYMS, FWSYMS=fwsyms))
+    code += b''.join(struct.pack('<HBB', c, ord(a), 0) for c, a in FW_SYMS) + bytes(4)
     assert CODE + len(code) <= FONT, hex(CODE + len(code))
     # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
     # triangle) by moving them into kept slots the English never uses (々 『 』 and
@@ -641,6 +830,7 @@ def patch_exe(exe):
     put(0x800f5180, j(entry('fmt_ret')) + NOP)           # return width in cells
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
     patch_script_buffers(exe)
+    patch_ne_cursor(exe)
     patch_yesno(exe)
     patch_yearday(exe)
     return exe
@@ -760,6 +950,118 @@ def patch_script_buffers(exe):
     chk(0x800f0630, 0x24072000); put(0x800f0630, struct.pack('<I', 0x24070800))
 
 
+# ---- name entry (SHOP_REL, loaded at 0x80080800) ----
+SHOP_BASE = 0x80080800
+NE_UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+NE_LOWER = 'abcdefghijklmnopqrstuvwxyz'
+NE_DIGITS = '0123456789'
+NE_SYMBOLS = '!?.,\'"-&+/:;()%'
+# mode label slices (x, y, w) of the label row: title, then Letters / Numbers / Symbols /
+# Back / Done. Mode labels are centred on the Japanese column centre (x 38).
+NE_TITLE = 'Name Entry'
+NE_MODES = ['Letters', 'Numbers', 'Symbols', 'Back', 'Done']
+NE_MODE_Y = [34, 48, 62, 90, 118]
+
+
+def fw(c):
+    """ASCII character -> 2-byte full-width code drawn by pglyph."""
+    if c == ' ':
+        return 0x8140
+    if c.isdigit():
+        return 0x824f + ord(c) - 0x30
+    if 'A' <= c <= 'Z':
+        return 0x8260 + ord(c) - 0x41
+    if 'a' <= c <= 'z':
+        return LOWER + ord(c) - 0x61
+    return {a: k for k, a in FW_SYMS}[c]
+
+
+def ne_label_widths():
+    w = lambda s: sum(font.ADV[c] for c in s)
+    return w(NE_TITLE), [w(m) for m in NE_MODES]
+
+
+def patch_shop(d):
+    """English keyboard for the name entry screen. The grid keeps 2-byte cells
+    (full-width codes, drawn as centred ASCII by pglyph); names are converted to and
+    from ASCII when the screen copies them, and the limit is NAMELEN cells."""
+    base = SHOP_BASE
+    def chk_put(addr, old, new):
+        o = addr - base
+        assert struct.unpack_from('<I', d, o)[0] == old, hex(addr)
+        struct.pack_into('<I', d, o, new)
+    # rows: 12-byte slots of the Japanese rows (kana rows are no longer referenced)
+    slots = [0x800882d4 + 12 * i for i in range(9)] + [0x80088364 + 12 * i for i in range(8)]
+    blank = 0x800883c4
+    def rows_of(chars):
+        return [chars[i:i + 5].ljust(5) for i in range(0, len(chars), 5)]
+    layout = [rows_of(NE_UPPER), rows_of(NE_LOWER), rows_of(NE_DIGITS), [], rows_of(NE_SYMBOLS), []]
+    tables = [struct.unpack_from('<I', d, 0x800885b0 - base + 4 * t)[0] for t in range(6)]
+    k = 0
+    for t, rows in enumerate(layout):
+        ptrs = []
+        for r in rows:
+            a = slots[k]; k += 1
+            assert a != blank
+            d[a - base:a - base + 12] = b''.join(struct.pack('>H', fw(c)) for c in r) + b'\0\0'
+            ptrs.append(a)
+        ptrs += [blank] * (9 - len(ptrs))
+        struct.pack_into('<9I', d, tables[t] - base, *ptrs)
+    # length limit 6 -> NAMELEN cells
+    chk_put(0x80084c8c, 0x24010005, 0x24010000 | (NAMELEN - 1))
+    chk_put(0x80084cc8, 0x24010005, 0x24010000 | (NAMELEN - 1))
+    chk_put(0x80084cb4, 0x8022940a, 0x80220000 | (0x9400 + 2 * (NAMELEN - 1)))
+    chk_put(0x80085780, 0x24050006, 0x24050000 | NAMELEN)          # pad name box to NAMELEN cells
+    chk_put(0x800858a0, 0x2a01000c, 0x2a010000 | (2 * NAMELEN))     # trailing-space trim scan
+    # name box: title slice, then one 12 px slice per cell (Japanese: 6 cells 14 px apart
+    # from x 0x3a); NAMELEN cells 12 px apart, centred in the 147 px box, and the
+    # underline cursor on the same grid
+    x0 = (147 - 12 * NAMELEN) // 2
+    chk_put(0x80086414, 0x2042003a, 0x20420000 | x0)
+    chk_put(0x80086490, 0x2202000e, 0x2202000c)
+    chk_put(0x800864a8, 0x2a410006, 0x2a410000 | NAMELEN)
+    chk_put(0x800864bc, 0x000310c0, 0x00031040)     # sll v0,v1,1
+    chk_put(0x800864c0, 0x00431022, 0x00431020)     # add v0,v0,v1
+    chk_put(0x800864c4, 0x00021040, 0x00021080)     # sll v0,v0,2  (12 * count)
+    chk_put(0x800864c8, 0x2042003b, 0x20420000 | (x0 + 1))
+    # copies between the stored (ASCII) names and the entry buffer
+    for a in (0x80087bb8, 0x80087bd8):
+        chk_put(a, 0x0c024500, 0x0c000000 | entry('name_a2s') >> 2 & 0x3ffffff)
+    for a in (0x80087e30, 0x80087e50):
+        chk_put(a, 0x0c024500, 0x0c000000 | entry('name_s2a') >> 2 & 0x3ffffff)
+    # label slices: the title and modes strings are drawn back to back on one row
+    tw, mw = ne_label_widths()
+    slot = max(mw)
+    ents = [(14, 6, tw)] + [(38 - slot // 2, y, slot) for y in NE_MODE_Y]
+    struct.pack_into('<18h', d, 0x800885c8 - base, *[v for e in ents for v in e])
+    return d
+
+
+def patch_ne_cursor(exe):
+    """Cursor box of the name entry mode keys (EXE data used only by SHOP_REL):
+    8 pieces (4 corners, top/bottom/left/right edges), x offsets at gp-0x6f74 and
+    widths at gp-0x6f6c. Japanese box: 31 px for 24 px labels; English: slot + 7."""
+    b = max(ne_label_widths()[1]) + 7
+    ox, ow = 0x8013e8b8, 0x8013e8c0
+    assert struct.unpack_from('<8b', exe, off(ox)) == (0, 27, 0, 27, 4, 4, 0, 28)
+    assert struct.unpack_from('<8b', exe, off(ow)) == (4, 4, 4, 4, 27, 27, 4, 4)
+    struct.pack_into('<8b', exe, off(ox), 0, b - 4, 0, b - 4, 4, 4, 0, b - 3)
+    struct.pack_into('<8b', exe, off(ow), 4, 4, 4, 4, b - 4, b - 4, 4, 4)
+
+
+def ne_modes_text():
+    """English modes string: one slice per label, all as wide as the widest label,
+    each label centred in its slice."""
+    _, mw = ne_label_widths()
+    slot = max(mw); s = ''
+    for i, m in enumerate(NE_MODES):
+        x = slot * i + (slot - mw[i]) // 2
+        if x:
+            s += '{X:%d}' % x
+        s += m
+    return s
+
+
 if __name__ == '__main__':
-    code = assemble(SRC, CODE, SYMS)
+    code = assemble(SRC, CODE, dict(SYMS, FWSYMS=CODE))
     print('code bytes', len(code), 'ends', hex(CODE + len(code)), 'pool', hex(STR_POOL), '-', hex(FREE_END))

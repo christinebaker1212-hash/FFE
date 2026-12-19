@@ -403,6 +403,6 @@
   "bytes": 38,
   "refs": "ptr",
   "ja": "「くっ・・・あと少しのところを・・・」",
-  "en": "\"Ngh... I was so close...\""
+  "en": "\"Ngh... I was so close...\"\n# Name entry (SHOP_REL). Box titles are padded to the Japanese title slice width (72 / 84 px). The keyboard rows themselves are written by engine.patch_shop;\n# the modes string must equal engine.ne_modes_text() (label slice boundaries)."
  }
 ]

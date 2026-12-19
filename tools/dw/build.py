@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn, insert_exe, overlays, json
+import disc, engine, build_scn, insert_exe, overlays, json, struct
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -28,6 +28,9 @@ def main():
     n = insert_exe.insert(E, rows, [o for k, o in ovl.items() if k != 'MOV_REL.BIN'], [(pool, E)], report)
     print('EXE strings relocated:', n, 'pool left:', sum(b - a for a, b in pool.free))
     engine.patch_btl(ovl['BTL_REL.BIN'].data)
+    engine.patch_shop(ovl['SHOP_REL.BIN'].data)
+    shop = {r['addr']: r for r in json.load(open(os.path.join(SCRIPT, 'ovl', 'SHOP.json')))}
+    assert shop['800882bc']['en'] == engine.ne_modes_text(), engine.ne_modes_text()
     for name, o in ovl.items():
         p = os.path.join(SCRIPT, 'ovl', name.split('_')[0] + '.json')
         if not os.path.exists(p):
@@ -37,13 +40,27 @@ def main():
         if n: print(name, 'strings relocated:', n)
     print('pool left:', sum(b - a for a, b in pool.free))
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
-    img.replace('/SLPS_017.97', bytes(exe))
+    before = dict(img.files)
     for name, o in ovl.items():
         if bytes(o.data) != img.read('/' + name):
             assert len(o.data) == len(img.read('/' + name))
             img.replace('/' + name, bytes(o.data))
     img.replace('/SCN/MAPHEAD.SCN', mh)
     img.replace('/SCN/DG.SCN', dg)
+    # the game opens files through a hard-coded (lba, size, name) table, not the
+    # ISO directory: point it at the moved/resized files
+    n = 0
+    for path, (_, _, lba, size) in before.items():
+        nl, ns = img.files[path][2], img.files[path][3]
+        if (nl, ns) == (lba, size):
+            continue
+        hits = [o for o in range(0x800, len(exe) - 8, 4)
+                if struct.unpack_from('<II', exe, o) == (lba, size)]
+        assert len(hits) == 1, (path, hits)
+        struct.pack_into('<II', exe, hits[0], nl, ns)
+        n += 1
+    print('file table entries updated:', n)
+    img.replace('/SLPS_017.97', bytes(exe))
     img.save(a.out)
     cue = os.path.splitext(a.out)[0] + '.cue'
     open(cue, 'w').write('FILE "%s" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n' % os.path.basename(a.out))

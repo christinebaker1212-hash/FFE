@@ -4,286 +4,323 @@
   "bytes": 12,
   "refs": "hilo",
   "ja": "おぬしの名前",
-  "en": ""
+  "en": "Your Name{X:72}"
  },
  {
   "addr": "800882a0",
   "bytes": 14,
   "refs": "hilo",
   "ja": "デジモンの名前",
-  "en": ""
+  "en": "Digimon's Name{X:84}"
  },
  {
   "addr": "800882b0",
   "bytes": 8,
   "refs": "hilo",
   "ja": "名前入力",
-  "en": ""
+  "en": "Name Entry"
  },
  {
   "addr": "800882bc",
   "bytes": 20,
   "refs": "hilo",
   "ja": "かなカナ英数戻る終了",
-  "en": ""
+  "en": "{X:1}Letters{X:40}Numbers{X:81}Symbols{X:129}Back{X:168}Done"
  },
  {
   "addr": "800882d4",
   "bytes": 10,
   "refs": "ptr",
   "ja": "あいうえお",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800882e0",
   "bytes": 10,
   "refs": "ptr",
   "ja": "かきくけこ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800882ec",
   "bytes": 10,
   "refs": "ptr",
   "ja": "さしすせそ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800882f8",
   "bytes": 10,
   "refs": "ptr",
   "ja": "たちつてと",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088304",
   "bytes": 10,
   "refs": "ptr",
   "ja": "なにぬねの",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088310",
   "bytes": 10,
   "refs": "ptr",
   "ja": "はひふへほ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008831c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "まみむめも",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088328",
   "bytes": 10,
   "refs": "ptr",
   "ja": "や　ゆ　よ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088334",
   "bytes": 10,
   "refs": "ptr",
   "ja": "らりるれろ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088370",
   "bytes": 10,
   "refs": "ptr",
   "ja": "がぎぐげご",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008837c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ざじずぜぞ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088388",
   "bytes": 10,
   "refs": "ptr",
   "ja": "だぢづでど",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088394",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ばびぶべぼ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800883a0",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ぱぴぷぺぽ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800883b8",
   "bytes": 10,
   "refs": "ptr",
   "ja": "っゃゅょー",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800883c4",
   "bytes": 10,
   "refs": "ptr",
   "ja": "　　　　　",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088400",
   "bytes": 10,
   "refs": "ptr",
   "ja": "カキクケコ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008840c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "サシスセソ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088418",
   "bytes": 10,
   "refs": "ptr",
   "ja": "タチツテト",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088424",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ナニヌネノ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088430",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ハヒフヘホ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008843c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "マミムメモ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088448",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ヤ　ユ　ヨ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088454",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ラリルレロ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088490",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ガギグゲゴ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008849c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ザジズゼゾ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800884a8",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ダヂヅデド",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800884b4",
   "bytes": 10,
   "refs": "ptr",
   "ja": "バビブベボ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800884c0",
   "bytes": 10,
   "refs": "ptr",
   "ja": "パピプペポ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800884cc",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ァィゥェォ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "800884d8",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ッャュョー",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088514",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ＦＧＨＩＪ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088520",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ＫＬＭＮＯ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "8008852c",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ＰＱＲＳＴ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088538",
   "bytes": 10,
   "refs": "ptr",
   "ja": "ＵＶＷＸＹ",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088544",
   "bytes": 10,
   "refs": "ptr",
   "ja": "Ｚ　　　　",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  },
  {
   "addr": "80088580",
   "bytes": 10,
   "refs": "ptr",
   "ja": "５６７８９",
-  "en": ""
+  "en": "",
+  "handled": "engine.patch_shop (keyboard rows)"
  }
 ]
