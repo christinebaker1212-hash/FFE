@@ -34,7 +34,7 @@ TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
 
 # entry points (jump table)
 ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
-           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg']
+           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char']
 def entry(name):
     return CODE + 8 * ENTRIES.index(name)
 
@@ -59,6 +59,8 @@ SRC = r'''
     j strwidth
     nop
     j fmt_endmsg
+    nop
+    j bt_char
     nop
 
 # ------------------------------------------------------------------
@@ -312,6 +314,34 @@ ds_end:
     lw $s2, 16($sp)
     jr $ra
     addiu $sp, $sp, 32
+
+# ------------------------------------------------------------------
+# bt_char(a0 = ptr, a1 = x, a2 = y) -> v0 = advance, v1 = bytes used
+# Default character path of the battle message box (BTL_REL 0x80066408).
+# ------------------------------------------------------------------
+bt_char:
+    addiu $sp, $sp, -24
+    sw $ra, 20($sp)
+    sw $s0, 16($sp)
+    lbu $t0, 0($a0)
+    addiu $s0, $zero, 1
+    sltiu $t1, $t0, 0x80
+    bnez $t1, bc_draw
+    nop
+    lbu $t1, 1($a0)
+    sll $t0, $t0, 8
+    or $t0, $t0, $t1
+    addiu $s0, $zero, 2
+bc_draw:
+    andi $a1, $a1, 0xffff
+    andi $a2, $a2, 0xffff
+    bal pglyph
+    move $a0, $t0
+    move $v1, $s0
+    lw $ra, 20($sp)
+    lw $s0, 16($sp)
+    jr $ra
+    addiu $sp, $sp, 24
 
 # glyph_le(a0 = SJIS as read by lhu (byte-swapped), a1 = x, a2 = y): replaces 0x800a575c
 glyph_le:
@@ -612,6 +642,38 @@ def patch_exe(exe):
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
     patch_script_buffers(exe)
     return exe
+
+
+def patch_btl(d):
+    """BTL_REL.BIN (loaded at 0x80052ae0): battle message box. Markup letters become
+    control bytes (C -> 01, R -> 0d, W -> 17, '0' stop -> 1f) so English text can use
+    every letter, and the default path draws proportional ASCII via bt_char."""
+    base = 0x80052ae0
+    def chk_put(addr, old, new):
+        o = addr - base
+        assert struct.unpack_from('<I', d, o)[0] == old, hex(addr)
+        struct.pack_into('<I', d, o, new)
+    chk_put(0x80066344, 0x24010030, 0x2401001f)
+    chk_put(0x80066350, 0x24010052, 0x2401000d)
+    chk_put(0x8006635c, 0x24010057, 0x24010017)
+    chk_put(0x80066368, 0x24010043, 0x24010001)
+    assert struct.unpack_from('<I', d, 0x80066408 - base)[0] == 0x8f829524
+    code = assemble('''
+        lw $a0, -27356($gp)
+        lhu $a1, -27364($gp)
+        jal {BT}
+        lhu $a2, -27362($gp)
+        lhu $t0, -27364($gp)
+        lw $t1, -27356($gp)
+        addu $t0, $t0, $v0
+        sh $t0, -27364($gp)
+        addu $t1, $t1, $v1
+        sw $t1, -27356($gp)
+        j 0x8006646c
+        nop''', 0x80066408, {'BT': entry('bt_char')})
+    assert len(code) <= 0x8006646c - 0x80066408
+    d[0x80066408 - base:0x80066408 - base + len(code)] = code
+    return d
 
 
 def patch_script_buffers(exe):

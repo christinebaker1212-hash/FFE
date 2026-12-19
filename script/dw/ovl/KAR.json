@@ -1,0 +1,408 @@
+[
+ {
+  "addr": "8005d0c4",
+  "bytes": 16,
+  "refs": "none",
+  "ja": "ゲームをはじめる",
+  "en": "Start the Game"
+ },
+ {
+  "addr": "8005d0d8",
+  "bytes": 12,
+  "refs": "none",
+  "ja": "説明を聞く？",
+  "en": "Hear the Rules?"
+ },
+ {
+  "addr": "8005d0e8",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ペンモン",
+  "en": "Penmon"
+ },
+ {
+  "addr": "8005d0f4",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「まず、カーリングダマのタイプを",
+  "en": "\"First, choose the type of"
+ },
+ {
+  "addr": "8005d118",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "　選んでね。」",
+  "en": "`curling stone.\""
+ },
+ {
+  "addr": "8005d128",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "「重いタマ、かるいタマ、色々なタマが",
+  "en": "\"There are heavy stones, light stones,"
+ },
+ {
+  "addr": "8005d150",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "　あるから使うタイミングを",
+  "en": "`all kinds, so think hard about"
+ },
+ {
+  "addr": "8005d16c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "　良く考えてね！」",
+  "en": "`when to use them!\""
+ },
+ {
+  "addr": "8005d180",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "「まれに、タマに４つ足がついているのが",
+  "en": "\"Once in a while, a stone will have"
+ },
+ {
+  "addr": "8005d1a8",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "　あるんだけど、それは止まったところに",
+  "en": "`four legs on it. It sticks right where"
+ },
+ {
+  "addr": "8005d1d0",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "　くっつくから、大事に使おう。」",
+  "en": "`it stops, so use it wisely.\""
+ },
+ {
+  "addr": "8005d1f4",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "「今度は、投げる方向（点線）を",
+  "en": "\"Next, choose the throwing direction"
+ },
+ {
+  "addr": "8005d214",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "　方向キーの左右で選んでね。」",
+  "en": "`(dotted line) with Left and Right.\""
+ },
+ {
+  "addr": "8005d234",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "「この時、方向キーの上下で",
+  "en": "\"You can also scroll with Up and"
+ },
+ {
+  "addr": "8005d250",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "　スクロールできるよ！",
+  "en": "`Down on the directional buttons!"
+ },
+ {
+  "addr": "8005d268",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "　投げる方向をきめたらａｈｉで決定。」",
+  "en": "`Once you pick a direction, press ○ Button.\""
+ },
+ {
+  "addr": "8005d290",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「最後に、投げる強さを決めてね。",
+  "en": "\"Last, decide how hard to throw."
+ },
+ {
+  "addr": "8005d2b4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "　パワーゲージに合わせて",
+  "en": "`Time it with the power gauge"
+ },
+ {
+  "addr": "8005d2d0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "　ａｈｉで決定。」",
+  "en": "`and press ○ Button.\""
+ },
+ {
+  "addr": "8005d2e4",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "「得点は、ＧＯＯＤマークに",
+  "en": "\"For points, a stone on the GOOD mark"
+ },
+ {
+  "addr": "8005d300",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "　カーリングダマをのせると２点。」",
+  "en": "`is worth 2 points.\""
+ },
+ {
+  "addr": "8005d324",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "「中心のＧＯＯＤマークの外、",
+  "en": "\"Outside the center GOOD mark but"
+ },
+ {
+  "addr": "8005d344",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "　青いラインの中だと１点。」",
+  "en": "`inside the blue line is 1 point.\""
+ },
+ {
+  "addr": "8005d364",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「右下にあるＢＡＤにのせちゃうと",
+  "en": "\"If it lands on the BAD at bottom right,"
+ },
+ {
+  "addr": "8005d388",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "　－２点になるから気をつけて！！」",
+  "en": "`that's -2 points, so watch out!!\""
+ },
+ {
+  "addr": "8005d3ac",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "「あと、引き分けの場合は",
+  "en": "\"Oh, and if it's a tie,"
+ },
+ {
+  "addr": "8005d3c8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "　おいらの勝ちにしてね！",
+  "en": "`I win, okay!"
+ },
+ {
+  "addr": "8005d3e4",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "　それじゃ、ゲームスタートだよ！！」",
+  "en": "`Okay then, let's start the game!!\""
+ },
+ {
+  "addr": "8005d40c",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "「あんちゃん、ぜんぜんたいしたこと",
+  "en": "\"Big bro, you're not"
+ },
+ {
+  "addr": "8005d430",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "　ないなぁ！」",
+  "en": "`any good at all!\""
+ },
+ {
+  "addr": "8005d440",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「まだまだ勝負はこれからだい！」",
+  "en": "\"The match is only just getting started!\""
+ },
+ {
+  "addr": "8005d464",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「あんちゃん、なかなかやるね！」",
+  "en": "\"Big bro, you're pretty good!\""
+ },
+ {
+  "addr": "8005d488",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "「へへへ、おいらの勝ちだぁ！」",
+  "en": "\"Heh heh heh, I win!\""
+ },
+ {
+  "addr": "8005d4a8",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「うう、おいらのまけだよ・・・」",
+  "en": "\"Ugh, I lose...\""
+ },
+ {
+  "addr": "8005d5e8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "メタルマメモン",
+  "en": "MetalMamemon"
+ },
+ {
+  "addr": "8005d5f8",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "「そうだな。まずはカーリングダマの",
+  "en": "\"Let's see. First, you choose the"
+ },
+ {
+  "addr": "8005d61c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "　タイプを選ぶ。」",
+  "en": "`type of curling stone.\""
+ },
+ {
+  "addr": "8005d630",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「おれは天才だから、色々なタマを",
+  "en": "\"Since I'm a genius, I can use all kinds"
+ },
+ {
+  "addr": "8005d654",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "　タイミングを良く使うことができる。",
+  "en": "`of stones with perfect timing."
+ },
+ {
+  "addr": "8005d67c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "　それが勝つヒケツさっ！」",
+  "en": "`That's the secret to winning!\""
+ },
+ {
+  "addr": "8005d698",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "「４つ足がついているタマは",
+  "en": "\"Stones with four legs on them"
+ },
+ {
+  "addr": "8005d6b4",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "　止まったところにくっつくから、",
+  "en": "`stick right where they stop,"
+ },
+ {
+  "addr": "8005d6d8",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "　すっげー大事だぜ。」",
+  "en": "`so they're super important.\""
+ },
+ {
+  "addr": "8005d6f0",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "　方向キーの左右で選べ。」",
+  "en": "`(dotted line) with Left and Right.\""
+ },
+ {
+  "addr": "8005d70c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "　スクロールできるぜ！",
+  "en": "`Down on the directional buttons!"
+ },
+ {
+  "addr": "8005d724",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "　投げる方向をきめたらａｈｉで決定だ。」",
+  "en": "`Once you pick a direction, press ○ Button.\""
+ },
+ {
+  "addr": "8005d750",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "「最後に、投げる強さを決めろ。",
+  "en": "\"Last, decide how hard to throw."
+ },
+ {
+  "addr": "8005d770",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "　これも、ａｈｉで決定だ。」",
+  "en": "`That's also with ○ Button.\""
+ },
+ {
+  "addr": "8005d790",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "「右下にあるＢＡＤにのせると",
+  "en": "\"If it lands on the BAD at bottom right,"
+ },
+ {
+  "addr": "8005d7b0",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "　－２点になるからせいぜい",
+  "en": "`that's -2 points, so you'd better"
+ },
+ {
+  "addr": "8005d7cc",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "　気をつけるんだな！」",
+  "en": "`be careful!\""
+ },
+ {
+  "addr": "8005d7e4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "「同点は、おれの勝ち！！",
+  "en": "\"A tie means I win!!"
+ },
+ {
+  "addr": "8005d800",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "　それじゃ、ゲームスタートだ」",
+  "en": "`Now then, game start.\""
+ },
+ {
+  "addr": "8005d820",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "「フッ、このまま勝つ！」",
+  "en": "\"Heh, I'll win just like this!\""
+ },
+ {
+  "addr": "8005d83c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "「まだ負けたわけではない！！」",
+  "en": "\"I haven't lost yet!!\""
+ },
+ {
+  "addr": "8005d85c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "「この勝負、負けるわけには！」",
+  "en": "\"I can't afford to lose this match!\""
+ },
+ {
+  "addr": "8005d87c",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "「はっはっはっ！俺の勝ちだな！」",
+  "en": "\"Ha ha ha! I win!\""
+ },
+ {
+  "addr": "8005d8a0",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "「くっ・・・あと少しのところを・・・」",
+  "en": "\"Ngh... I was so close...\""
+ }
+]

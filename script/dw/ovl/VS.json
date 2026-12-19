@@ -1,0 +1,65 @@
+[
+ {
+  "addr": "80083190",
+  "bytes": 16,
+  "refs": "hilo",
+  "ja": "スタートボタンで",
+  "en": "Press the START Button"
+ },
+ {
+  "addr": "800831a4",
+  "bytes": 16,
+  "refs": "hilo",
+  "ja": "決定して下さい。",
+  "en": "to confirm."
+ },
+ {
+  "addr": "80084090",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "ダメージ",
+  "en": "Damage"
+ },
+ {
+  "addr": "8008409c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "おもいっきり",
+  "en": "All Out"
+ },
+ {
+  "addr": "800840ac",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "おまかせ",
+  "en": "Leave It to You"
+ },
+ {
+  "addr": "800840b8",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ほどほど",
+  "en": "Take It Easy"
+ },
+ {
+  "addr": "800840c4",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "はなれる",
+  "en": "Back Off"
+ },
+ {
+  "addr": "800840d0",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ガマンする",
+  "en": "Hold Out"
+ },
+ {
+  "addr": "800840dc",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ターゲットをかえる",
+  "en": "Change Target"
+ }
+]

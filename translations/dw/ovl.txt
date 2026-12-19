@@ -1,0 +1,244 @@
+# Overlay strings. "@FILE ADDR" then the English. Battle-box markup: {01:31}/{01:37} colour
+# (white/yellow), {0D} new line, {17} wait for button.
+@BTL 07b64c
+All Out
+@BTL 07b65c
+Leave It to You
+@BTL 07b668
+Take It Easy
+@BTL 07b674
+Back Off
+@BTL 07b680
+Hold Out
+@BTL 07b68c
+Change Target
+@BTL 07b6c8
+Back Off
+@BTL 07b6d4
+Hold Out
+@BTL 07b6e0
+Change Target
+@BTL 07b7b8
+{01:31}This order will now be obeyed!{17}
+@BTL 07b7d8
+{01:31}!{17}
+@BTL 07b7e8
+{01:31} has been{0D}injured!{17}
+@BTL 07b804
+{01:37}"Equipped Moves"{0D}
+@BTL 07b818
+{01:37}"Hold Out!"{0D}
+@BTL 07b82c
+{01:37}"Back Off!"{0D}"Change Target!"{0D}
+@BTL 07b854
+{01:37}"Take It Easy!"{0D}
+@BTL 07b868
+{01:37}"All Out!"{0D}
+@BTL 07b87c
+{01:31}Learned the Brains bonus{0D}"Reduced MP Cost"!{17}Moves will now cost{0D}
+@BTL 07b8c4
+% less MP!{17}
+@BTL 07b8d4
+{0D}{01:31}was learned!{17}
+@STD 084b60
+Damage
+@STD 084b6c
+All Out
+@STD 084b7c
+Leave It to You
+@STD 084b88
+Take It Easy
+@STD 084b94
+Back Off
+@STD 084ba0
+Hold Out
+@STD 084bac
+Change Target
+@VS 083190
+Press the START Button
+@VS 0831a4
+to confirm.
+@VS 084090
+Damage
+@VS 08409c
+All Out
+@VS 0840ac
+Leave It to You
+@VS 0840b8
+Take It Easy
+@VS 0840c4
+Back Off
+@VS 0840d0
+Hold Out
+@VS 0840dc
+Change Target
+@TRN 090328
+"All Out!"
+@TRN 09033c
+"Take It Easy!"
+@TRN 09034c
+"Back Off!"
+@TRN 09035c
+"Change Target!"
+@TRN 090374
+"Hold Out!"
+@TRN 090384
+"Equipped Moves"
+@TRN 090398
+ will now be obeyed!
+@TRN 090404
+ was learned.
+@FISH 07e4c8
+The bait got taken...
+@FISH 07e4e4
+Too bad, too slow...
+@FISH 07e4f8
+The bait got taken.
+@FISH 07e514
+Too bad, too fast...
+@FISH 07e528
+But there is still bait left.
+@FISH 07e548
+A bite!
+@FISH 07e554
+Wow! Length:　m　　cm!
+@FISH 07e578
+Length:　m　　cm
+@FISH 07e594
+Length:　　　centimeters
+@FISH 07e5b0
+ was reeled in!
+@FISH 07e5c0
+But it's a shame, so let's let it go.
+@FISH 07e5e8
+The line snapped!
+@FISH 07e600
+...Next time, watch the tension gauge
+@FISH 07e624
+and take it more calmly.
+@FISH 07e640
+The hook came loose!
+@FISH 07e658
+Hm!?
+@FISH 07e664
+Did something get caught?
+@FISH 07e67c
+ got hooked!
+@FISH 07e690
+...But the bag is full, so you couldn't keep it.
+@KAR 05d0c4
+Start the Game
+@KAR 05d0d8
+Hear the Rules?
+@KAR 05d0e8
+Penmon
+@KAR 05d0f4
+"First, choose the type of
+@KAR 05d118
+`curling stone."
+@KAR 05d128
+"There are heavy stones, light stones,
+@KAR 05d150
+`all kinds, so think hard about
+@KAR 05d16c
+`when to use them!"
+@KAR 05d180
+"Once in a while, a stone will have
+@KAR 05d1a8
+`four legs on it. It sticks right where
+@KAR 05d1d0
+`it stops, so use it wisely."
+@KAR 05d1f4
+"Next, choose the throwing direction
+@KAR 05d214
+`(dotted line) with Left and Right."
+@KAR 05d234
+"You can also scroll with Up and
+@KAR 05d250
+`Down on the directional buttons!
+@KAR 05d268
+`Once you pick a direction, press ○ Button."
+@KAR 05d290
+"Last, decide how hard to throw.
+@KAR 05d2b4
+`Time it with the power gauge
+@KAR 05d2d0
+`and press ○ Button."
+@KAR 05d2e4
+"For points, a stone on the GOOD mark
+@KAR 05d300
+`is worth 2 points."
+@KAR 05d324
+"Outside the center GOOD mark but
+@KAR 05d344
+`inside the blue line is 1 point."
+@KAR 05d364
+"If it lands on the BAD at bottom right,
+@KAR 05d388
+`that's -2 points, so watch out!!"
+@KAR 05d3ac
+"Oh, and if it's a tie,
+@KAR 05d3c8
+`I win, okay!
+@KAR 05d3e4
+`Okay then, let's start the game!!"
+@KAR 05d40c
+"Big bro, you're not
+@KAR 05d430
+`any good at all!"
+@KAR 05d440
+"The match is only just getting started!"
+@KAR 05d464
+"Big bro, you're pretty good!"
+@KAR 05d488
+"Heh heh heh, I win!"
+@KAR 05d4a8
+"Ugh, I lose..."
+@KAR 05d5e8
+MetalMamemon
+@KAR 05d5f8
+"Let's see. First, you choose the
+@KAR 05d61c
+`type of curling stone."
+@KAR 05d630
+"Since I'm a genius, I can use all kinds
+@KAR 05d654
+`of stones with perfect timing.
+@KAR 05d67c
+`That's the secret to winning!"
+@KAR 05d698
+"Stones with four legs on them
+@KAR 05d6b4
+`stick right where they stop,
+@KAR 05d6d8
+`so they're super important."
+@KAR 05d6f0
+`(dotted line) with Left and Right."
+@KAR 05d70c
+`Down on the directional buttons!
+@KAR 05d724
+`Once you pick a direction, press ○ Button."
+@KAR 05d750
+"Last, decide how hard to throw.
+@KAR 05d770
+`That's also with ○ Button."
+@KAR 05d790
+"If it lands on the BAD at bottom right,
+@KAR 05d7b0
+`that's -2 points, so you'd better
+@KAR 05d7cc
+`be careful!"
+@KAR 05d7e4
+"A tie means I win!!
+@KAR 05d800
+`Now then, game start."
+@KAR 05d820
+"Heh, I'll win just like this!"
+@KAR 05d83c
+"I haven't lost yet!!"
+@KAR 05d85c
+"I can't afford to lose this match!"
+@KAR 05d87c
+"Ha ha ha! I win!"
+@KAR 05d8a0
+"Ngh... I was so close..."

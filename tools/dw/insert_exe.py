@@ -54,8 +54,14 @@ class Pool:
         self.free = []                      # [start, end)
 
     def add(self, a, b):
-        if b > a:
-            self.free.append([a, b])
+        if b <= a:
+            return
+        for fr in self.free:                 # merge with touching ranges
+            if fr[1] == a:
+                self.free.remove(fr); return self.add(fr[0], b)
+            if fr[0] == b:
+                self.free.remove(fr); return self.add(a, fr[1])
+        self.free.append([a, b])
 
     def alloc(self, n, align, ok=lambda a: True):
         best = None
@@ -91,10 +97,11 @@ class Image:
         return struct.unpack_from('<I', self.data, self.off(a))[0]
 
 
-def insert(home, rows, others, pool, report, lo_hi=None):
+def insert(home, rows, others, pools, report):
     """home: Image holding the strings. others: other Images whose code/data may point
-    at home's strings (overlays -> EXE). pool: Pool in home's address space (or a
-    resident one). Returns number of relocated strings."""
+    at home's strings (overlays -> EXE). pools: [(Pool, Image)] tried in order; the
+    first must be in home's address space (freed slots are returned to it).
+    Returns number of relocated strings."""
     refs = collections.defaultdict(list)          # target -> [(img, kind, where...)]
     targets = set()
     for img in [home] + others:
@@ -169,10 +176,13 @@ def insert(home, rows, others, pool, report, lo_hi=None):
                 return False
             return True
         align = 4 if a % 4 == 0 else 2 if a % 2 == 0 else 1
-        n = pool.alloc(len(b) + 1, align, ok)
+        n = None
+        for pool, pimg in pools:
+            n = pool.alloc(len(b) + 1, align, ok)
+            if n is not None:
+                break
         if n is None:
             report.append('%s %s: no space for %r (%d bytes, refs %s)' % (home.name, r['addr'], r['en'], len(b) + 1, ' '.join(sorted(k)))); continue
-        pimg = pool.img if hasattr(pool, 'img') else home
         po = pimg.off(n)
         pimg.data[po:po + len(b) + 1] = b + b'\0'
         for x in lst:
@@ -195,6 +205,6 @@ def insert(home, rows, others, pool, report, lo_hi=None):
         # free the old slot (zeroed) for later strings
         o = home.off(a)
         data[o:o + slot] = bytes(slot)
-        pool.add(a, a + slot)
+        pools[0][0].add(a, a + slot)
         moved += 1
     return moved

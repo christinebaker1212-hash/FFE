@@ -1,0 +1,51 @@
+[
+ {
+  "addr": "80084b60",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "ダメージ",
+  "en": "Damage"
+ },
+ {
+  "addr": "80084b6c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "おもいっきり",
+  "en": "All Out"
+ },
+ {
+  "addr": "80084b7c",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "おまかせ",
+  "en": "Leave It to You"
+ },
+ {
+  "addr": "80084b88",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ほどほど",
+  "en": "Take It Easy"
+ },
+ {
+  "addr": "80084b94",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "はなれる",
+  "en": "Back Off"
+ },
+ {
+  "addr": "80084ba0",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ガマンする",
+  "en": "Hold Out"
+ },
+ {
+  "addr": "80084bac",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ターゲットをかえる",
+  "en": "Change Target"
+ }
+]

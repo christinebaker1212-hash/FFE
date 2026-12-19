@@ -1,0 +1,135 @@
+[
+ {
+  "addr": "8007e4c8",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "エサを取られてしまった…",
+  "en": "The bait got taken..."
+ },
+ {
+  "addr": "8007e4e4",
+  "bytes": 18,
+  "refs": "hilo",
+  "ja": "残念、おそすぎた…",
+  "en": "Too bad, too slow..."
+ },
+ {
+  "addr": "8007e4f8",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "エサを取られてしまった。",
+  "en": "The bait got taken."
+ },
+ {
+  "addr": "8007e514",
+  "bytes": 18,
+  "refs": "hilo",
+  "ja": "残念、はやすぎた…",
+  "en": "Too bad, too fast..."
+ },
+ {
+  "addr": "8007e528",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "でもまだエサは残っているぞ。",
+  "en": "But there is still bait left."
+ },
+ {
+  "addr": "8007e548",
+  "bytes": 10,
+  "refs": "hilo",
+  "ja": "かかった！",
+  "en": "A bite!"
+ },
+ {
+  "addr": "8007e554",
+  "bytes": 34,
+  "refs": "hilo",
+  "ja": "すごい！全長　メートル　　センチ！",
+  "en": "Wow! Length:　m　　cm!"
+ },
+ {
+  "addr": "8007e578",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "全長　メートル　　センチ",
+  "en": "Length:　m　　cm"
+ },
+ {
+  "addr": "8007e594",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "全長　　　センチメートル",
+  "en": "Length:　　　centimeters"
+ },
+ {
+  "addr": "8007e5b0",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "をつりあげた！",
+  "en": " was reeled in!"
+ },
+ {
+  "addr": "8007e5c0",
+  "bytes": 38,
+  "refs": "hilo",
+  "ja": "でもかわいそうだから逃がしてあげよう。",
+  "en": "But it's a shame, so let's let it go."
+ },
+ {
+  "addr": "8007e5e8",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "イトが切れてしまった！",
+  "en": "The line snapped!"
+ },
+ {
+  "addr": "8007e600",
+  "bytes": 34,
+  "refs": "hilo",
+  "ja": "…次はテンションゲージをよく見て、",
+  "en": "...Next time, watch the tension gauge"
+ },
+ {
+  "addr": "8007e624",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "もっと落ち着いて行こう。",
+  "en": "and take it more calmly."
+ },
+ {
+  "addr": "8007e640",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "ハリが外れてしまった！",
+  "en": "The hook came loose!"
+ },
+ {
+  "addr": "8007e658",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "んっ！？",
+  "en": "Hm!?"
+ },
+ {
+  "addr": "8007e664",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "何かひっかかったかな？",
+  "en": "Did something get caught?"
+ },
+ {
+  "addr": "8007e67c",
+  "bytes": 16,
+  "refs": "hilo",
+  "ja": "が引っかかった！",
+  "en": " got hooked!"
+ },
+ {
+  "addr": "8007e690",
+  "bytes": 42,
+  "refs": "hilo",
+  "ja": "…しかし、かばんがいっぱいで持てなかった。",
+  "en": "...But the bag is full, so you couldn't keep it."
+ }
+]

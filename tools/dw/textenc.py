@@ -13,9 +13,10 @@ import re, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import font
 
-ICONS = {'○': b'\x82\x81', '×': b'\x82\x82', '□': b'\x82\x83', '△': b'\x82\x84'}
+ICONS = {'○': b'\x82\x81', '×': b'\x82\x82', '□': b'\x82\x83', '△': b'\x82\x84',
+         '　': b'\x81\x40'}          # full-width space: 12 px blank (fixed-slot layouts)
 INDENT = '`'                      # drawn blank, advance = width of '"'
-TOKEN = re.compile(r'\{([0-9A-F]{2}):([0-9A-F]{2,6})\}|\{PAGE\}')
+TOKEN = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]{2,6}))?\}|\{PAGE\}')
 
 # widest expansion of each inserted value, in pixels (checked against the tables)
 NAME_MAX = {0x05: 70, 0x06: 70, 0x07: 110, 0x08: 120, 0x09: 120, 0x11: 120, 0x12: 120}   # 05 player name, 06 partner name
@@ -40,7 +41,7 @@ def split_units(line):
         if m.group(0) == '{PAGE}':
             out.append(('page',))
         else:
-            out.append(('k', int(m.group(1), 16), bytes.fromhex(m.group(2))))
+            out.append(('k', int(m.group(1), 16), bytes.fromhex(m.group(2) or '')))
         p = m.end()
     if p < len(line):
         out.append(('t', line[p:]))

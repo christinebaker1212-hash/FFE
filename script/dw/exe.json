@@ -7174,39 +7174,48 @@
   "en": ""
  },
  {
+  "addr": "8013e384",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "C7",
+  "en": "{01:37}",
+  "note": "battle box markup (BTL)"
+ },
+ {
   "addr": "8013e388",
   "bytes": 7,
   "refs": "none",
   "ja": "C1はRC7",
-  "en": ""
+  "en": "{01:31} dropped{0D}{01:37}",
+  "note": "battle box: C7 name + this + C7 item + BTL 7b7d8"
  },
  {
   "addr": "8013e390",
   "bytes": 4,
   "refs": "none",
   "ja": "２０",
-  "en": ""
+  "en": "20"
  },
  {
   "addr": "8013e398",
   "bytes": 4,
   "refs": "none",
   "ja": "１５",
-  "en": ""
+  "en": "15"
  },
  {
   "addr": "8013e3a0",
   "bytes": 4,
   "refs": "none",
   "ja": "１０",
-  "en": ""
+  "en": "10"
  },
  {
   "addr": "8013e3a8",
   "bytes": 2,
   "refs": "none",
   "ja": "５",
-  "en": ""
+  "en": "5"
  },
  {
   "addr": "8013e450",

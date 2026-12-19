@@ -1,0 +1,58 @@
+[
+ {
+  "addr": "80090328",
+  "bytes": 16,
+  "refs": "hilo",
+  "ja": "「思いっきり！」",
+  "en": "\"All Out!\""
+ },
+ {
+  "addr": "8009033c",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "「ほどほど！」",
+  "en": "\"Take It Easy!\""
+ },
+ {
+  "addr": "8009034c",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "「はなれろ！」",
+  "en": "\"Back Off!\""
+ },
+ {
+  "addr": "8009035c",
+  "bytes": 20,
+  "refs": "hilo",
+  "ja": "「ターゲット変更！」",
+  "en": "\"Change Target!\""
+ },
+ {
+  "addr": "80090374",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "「ガマンだ！」",
+  "en": "\"Hold Out!\""
+ },
+ {
+  "addr": "80090384",
+  "bytes": 16,
+  "refs": "hilo",
+  "ja": "「そうびした技」",
+  "en": "\"Equipped Moves\""
+ },
+ {
+  "addr": "80090398",
+  "bytes": 26,
+  "refs": "hilo",
+  "ja": "の命令を聞くようになった！",
+  "en": " will now be obeyed!"
+ },
+ {
+  "addr": "80090404",
+  "bytes": 12,
+  "refs": "hilo",
+  "ja": "をおぼえた。",
+  "en": " was learned."
+ }
+]

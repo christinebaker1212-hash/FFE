@@ -1,0 +1,149 @@
+[
+ {
+  "addr": "800681e8",
+  "bytes": 9,
+  "refs": "hilo",
+  "ja": "{0C:95}ｃ{01:00}{01:24} ",
+  "en": ""
+ },
+ {
+  "addr": "8007b64c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "おもいっきり",
+  "en": "All Out"
+ },
+ {
+  "addr": "8007b65c",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "まかせた",
+  "en": "Leave It to You"
+ },
+ {
+  "addr": "8007b668",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ほどほど",
+  "en": "Take It Easy"
+ },
+ {
+  "addr": "8007b674",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "はなれろ",
+  "en": "Back Off"
+ },
+ {
+  "addr": "8007b680",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "がまんだ",
+  "en": "Hold Out"
+ },
+ {
+  "addr": "8007b68c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ターゲットチェンジ",
+  "en": "Change Target"
+ },
+ {
+  "addr": "8007b6c8",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "はなれる",
+  "en": "Back Off"
+ },
+ {
+  "addr": "8007b6d4",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ガマンする",
+  "en": "Hold Out"
+ },
+ {
+  "addr": "8007b6e0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ターゲットをかえる",
+  "en": "Change Target"
+ },
+ {
+  "addr": "8007b7b8",
+  "bytes": 29,
+  "refs": "hilo",
+  "ja": "C1の命令を聞くようになった！W",
+  "en": "{01:31}This order will now be obeyed!{17}"
+ },
+ {
+  "addr": "8007b7d8",
+  "bytes": 13,
+  "refs": "hilo",
+  "ja": "C1を落としたW",
+  "en": "{01:31}!{17}"
+ },
+ {
+  "addr": "8007b7e8",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "C1はRケガをしてしまったW",
+  "en": "{01:31} has been{0D}injured!{17}"
+ },
+ {
+  "addr": "8007b804",
+  "bytes": 19,
+  "refs": "hilo",
+  "ja": "C7「そうびした技」R",
+  "en": "{01:37}\"Equipped Moves\"{0D}"
+ },
+ {
+  "addr": "8007b818",
+  "bytes": 17,
+  "refs": "hilo",
+  "ja": "C7「ガマンだ！」R",
+  "en": "{01:37}\"Hold Out!\"{0D}"
+ },
+ {
+  "addr": "8007b82c",
+  "bytes": 38,
+  "refs": "hilo",
+  "ja": "C7「はなれろ！」R「ターゲット変更！」R",
+  "en": "{01:37}\"Back Off!\"{0D}\"Change Target!\"{0D}"
+ },
+ {
+  "addr": "8007b854",
+  "bytes": 17,
+  "refs": "hilo",
+  "ja": "C7「ほどほど！」R",
+  "en": "{01:37}\"Take It Easy!\"{0D}"
+ },
+ {
+  "addr": "8007b868",
+  "bytes": 19,
+  "refs": "hilo",
+  "ja": "C7「思いっきり！」R",
+  "en": "{01:37}\"All Out!\"{0D}"
+ },
+ {
+  "addr": "8007b87c",
+  "bytes": 69,
+  "refs": "hilo",
+  "ja": "C1かしこさによる「ＭＰ消費減R少ボーナス」を習得した！W技の消費ＭＰがR",
+  "en": "{01:31}Learned the Brains bonus{0D}\"Reduced MP Cost\"!{17}Moves will now cost{0D}"
+ },
+ {
+  "addr": "8007b8c4",
+  "bytes": 15,
+  "refs": "hilo",
+  "ja": "％だけ減るぞ！W",
+  "en": "% less MP!{17}"
+ },
+ {
+  "addr": "8007b8d4",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "RC1を覚えた！W",
+  "en": "{0D}{01:31}was learned!{17}"
+ }
+]

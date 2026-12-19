@@ -25,8 +25,17 @@ def main():
         ovl[name] = insert_exe.Image(name, d, overlays.base_of(d), gp=insert_exe.GP)
     pool = insert_exe.Pool(); pool.add(engine.STR_POOL, engine.FREE_END)
     rows = json.load(open(os.path.join(SCRIPT, 'exe.json')))
-    n = insert_exe.insert(E, rows, [o for k, o in ovl.items() if k != 'MOV_REL.BIN'], pool, report)
+    n = insert_exe.insert(E, rows, [o for k, o in ovl.items() if k != 'MOV_REL.BIN'], [(pool, E)], report)
     print('EXE strings relocated:', n, 'pool left:', sum(b - a for a, b in pool.free))
+    engine.patch_btl(ovl['BTL_REL.BIN'].data)
+    for name, o in ovl.items():
+        p = os.path.join(SCRIPT, 'ovl', name.split('_')[0] + '.json')
+        if not os.path.exists(p):
+            continue
+        orows = json.load(open(p))
+        n = insert_exe.insert(o, orows, [], [(insert_exe.Pool(), o), (pool, E)], report)
+        if n: print(name, 'strings relocated:', n)
+    print('pool left:', sum(b - a for a, b in pool.free))
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
     img.replace('/SLPS_017.97', bytes(exe))
     for name, o in ovl.items():
