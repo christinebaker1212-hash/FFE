@@ -5,7 +5,7 @@
    "D177:1130"
   ],
   "ja": "「ン？まだ明日じゃねえぞ！\n　それともヤサイ買うってか？」",
-  "en": ""
+  "en": "\"Hm? It ain't tomorrow yet!\nOr ya buyin' vegetables?\""
  },
  {
   "id": 2701,
@@ -13,7 +13,7 @@
    "D177:11a8"
   ],
   "ja": "　挑戦ニンジン　　　　　　　　５００｛｝\n　サクラ鳥大根　　　　　　　　５００｛｝\n　やっぱり買わない",
-  "en": ""
+  "en": "　Challenge Carrot{X:180}500 Bits\n　Sakura Bird Radish{X:180}500 Bits\n　Never mind"
  },
  {
   "id": 2702,
@@ -22,7 +22,7 @@
    "D177:129c"
   ],
   "ja": "「金がたんねえな、ケケ！」",
-  "en": ""
+  "en": "\"Ya don't have enough money, keke!\""
  },
  {
   "id": 2703,
@@ -31,7 +31,7 @@
    "D177:12ce"
   ],
   "ja": "「アイテムのもちすぎだっての！」",
-  "en": ""
+  "en": "\"I said you're carryin' too many items!\""
  },
  {
   "id": 2704,
@@ -39,7 +39,7 @@
    "D177:130a"
   ],
   "ja": "「ケケ、まだ買うのか？」",
-  "en": ""
+  "en": "\"Keke, ya still buyin'?\""
  },
  {
   "id": 2705,
@@ -47,7 +47,7 @@
    "D177:1358"
   ],
   "ja": "「ケケッ、あばよ！」",
-  "en": ""
+  "en": "\"Kekek, see ya!\""
  },
  {
   "id": 2706,
@@ -56,7 +56,7 @@
    "D178:1366"
   ],
   "ja": "「む…気がついたか？\n　どうやら成功のようじゃぞ！」",
-  "en": ""
+  "en": "\"Mm... has he come to?\nIt looks like it worked!\""
  },
  {
   "id": 2707,
@@ -65,7 +65,7 @@
    "D178:13b2"
   ],
   "ja": "「にんげん…\n　じっちゃんの言ってたとおりだー。」",
-  "en": ""
+  "en": "\"A human...\nJust like Grandpa said.\""
  },
  {
   "id": 2708,
@@ -74,7 +74,7 @@
    "D178:13f4"
   ],
   "ja": "「うーーん…」",
-  "en": ""
+  "en": "\"Uuunnn...\""
  },
  {
   "id": 2709,
@@ -83,7 +83,7 @@
    "D178:1412"
   ],
   "ja": "「しっ、起きるぞ！」",
-  "en": ""
+  "en": "\"Shh, he's waking up!\""
  },
  {
   "id": 2710,
@@ -92,7 +92,7 @@
    "D178:1438"
   ],
   "ja": "「うん…？ここ…どこ？」",
-  "en": ""
+  "en": "\"Hm...? Where... am I?\""
  },
  {
   "id": 2711,
@@ -101,7 +101,7 @@
    "D178:1460"
   ],
   "ja": "「ようこそ、デジモンワールドへ！」",
-  "en": ""
+  "en": "\"Welcome to the Digimon World!\""
  },
  {
   "id": 2712,
@@ -110,7 +110,7 @@
    "D178:148e"
   ],
   "ja": "「へ？」",
-  "en": ""
+  "en": "\"Huh?\""
  },
  {
   "id": 2713,
@@ -119,7 +119,7 @@
    "D178:14ae"
   ],
   "ja": "「わぁーー！！！」",
-  "en": ""
+  "en": "\"Waaah!!!\""
  },
  {
   "id": 2714,
@@ -128,7 +128,7 @@
    "D178:14d0"
   ],
   "ja": "「えっ？何？何？」",
-  "en": ""
+  "en": "\"Huh? What? What?\""
  },
  {
   "id": 2715,
@@ -137,7 +137,7 @@
    "D178:14f2"
   ],
   "ja": "「な、な、なんだよお前らは！？」",
-  "en": ""
+  "en": "\"Wh-wh-what are you guys!?\""
  },
  {
   "id": 2716,
@@ -146,7 +146,7 @@
    "D178:1536"
   ],
   "ja": "「デジモンじゃ。」",
-  "en": ""
+  "en": "\"We're Digimon.\""
  },
  {
   "id": 2717,
@@ -155,7 +155,7 @@
    "D178:1554"
   ],
   "ja": "「デジモン！？って…」",
-  "en": ""
+  "en": "\"Digimon!? You mean...\""
  },
  {
   "id": 2718,
@@ -164,7 +164,7 @@
    "D178:157a"
   ],
   "ja": "「ん？おぬしはデジモンを知っておる\n　はずじゃが…？」",
-  "en": ""
+  "en": "\"Hm? You should know\nabout Digimon...?\""
  },
  {
   "id": 2719,
@@ -173,7 +173,7 @@
    "D178:15c4"
   ],
   "ja": "「ん？ははーん、そっか、これって\n　夢だろ？そーかそーか。」",
-  "en": ""
+  "en": "\"Hm? Ahh, I get it, this is\na dream, right? I see, I see.\""
  },
  {
   "id": 2720,
@@ -182,7 +182,7 @@
    "D178:1610"
   ],
   "ja": "「夢じゃないやい！ホンモノだい！」",
-  "en": ""
+  "en": "\"It's not a dream! It's real!\""
  },
  {
   "id": 2721,
@@ -191,7 +191,7 @@
    "D178:1646"
   ],
   "ja": "「おっ。お前はトコモンじゃん。\n　なるほど確かにデジモンだ。\n　リアルな夢だな～。」",
-  "en": ""
+  "en": "\"Oh. You're a Tokomon.\nSure enough, a Digimon.\nWhat a realistic dream.\""
  },
  {
   "id": 2722,
@@ -200,7 +200,7 @@
    "D178:16aa"
   ],
   "ja": "「あ～オホン。いいか{01:06}{05:00}{01:01}。これは\n　夢ではない。まぁ現実ともちがうが…」",
-  "en": ""
+  "en": "\"Ahem, ahem. Listen, {01:06}{05:00}{01:01}. This is\nnot a dream. Though it's not reality either...\""
  },
  {
   "id": 2723,
@@ -209,7 +209,7 @@
    "D178:1708"
   ],
   "ja": "「何言ってんだよ。じゃなきゃ何で\n　お前は俺の名前を知ってるんだよ。\n　だいたいお前は誰だよ？」",
-  "en": ""
+  "en": "\"What are you talking about? If not, how\ndo you know my name?\nAnd who are you, anyway?\""
  },
  {
   "id": 2724,
@@ -218,7 +218,7 @@
    "D178:1778"
   ],
   "ja": "「わしはジジモン。」",
-  "en": ""
+  "en": "\"I am Jijimon.\""
  },
  {
   "id": 2725,
@@ -227,7 +227,7 @@
    "D178:179c"
   ],
   "ja": "「えー、そんなデジモンいたっけか？」",
-  "en": ""
+  "en": "\"Huh, was there a Digimon like that?\""
  },
  {
   "id": 2726,
@@ -235,7 +235,7 @@
    "D178:04ba"
   ],
   "ja": "「ふふん、おぬしの知っているデジモン\n　だけが全てではないんじゃよ。\n　何せここはデジモンワールドじゃから。」",
-  "en": ""
+  "en": "\"Heh heh, the Digimon you know aren't\nall there is.\nAfter all, this is the Digimon World.\""
  },
  {
   "id": 2727,
@@ -243,7 +243,7 @@
    "D178:0534"
   ],
   "ja": "「デジモン…ワールド…」",
-  "en": ""
+  "en": "\"Digimon... World...\""
  },
  {
   "id": 2728,
@@ -251,7 +251,7 @@
    "D178:0564"
   ],
   "ja": "「ここは夢でも現実でもない世界。\n　デジモンの世界なのじゃ！」",
-  "en": ""
+  "en": "\"This is a world that is neither dream nor\nreality. It is the world of Digimon!\""
  },
  {
   "id": 2729,
@@ -259,7 +259,7 @@
    "D178:05b2"
   ],
   "ja": "「うー、何か、そう言われると…\n　夢にしてはリアルすぎるもんな…」",
-  "en": ""
+  "en": "\"Uhh, well, when you put it like that...\nIt's way too real for a dream...\""
  },
  {
   "id": 2730,
@@ -267,7 +267,7 @@
    "D178:060c"
   ],
   "ja": "「うしろを見ろ。これで、はっきり\n　するじゃろ。」",
-  "en": ""
+  "en": "\"Look behind you. That should make\nit clear.\""
  },
  {
   "id": 2731,
@@ -275,7 +275,7 @@
    "D178:0686"
   ],
   "ja": "「もしかして…\n　俺が育ててた{01:0A}{06:00}{01:01}か？」",
-  "en": ""
+  "en": "\"Could it be...\nthe {01:0A}{06:00}{01:01} I was raising?\""
  },
  {
   "id": 2732,
@@ -283,7 +283,7 @@
    "D178:06c4"
   ],
   "ja": "「そうだ…！俺、キーホルダーの\n　中にすいこまれて…」",
-  "en": ""
+  "en": "\"That's right...! I got sucked\ninto my keychain...\""
  },
  {
   "id": 2733,
@@ -291,7 +291,7 @@
    "D178:070a"
   ],
   "ja": "「そうじゃ。わかったか。」",
-  "en": ""
+  "en": "\"That's right. Do you understand now?\""
  },
  {
   "id": 2734,
@@ -299,7 +299,7 @@
    "D178:0738"
   ],
   "ja": "「わかったけど…なんで俺…ここに？」",
-  "en": ""
+  "en": "\"I get it, but... why am I... here?\""
  },
  {
   "id": 2735,
@@ -307,7 +307,7 @@
    "D178:076c"
   ],
   "ja": "「ふむ…わかってくれたところで、\n　わし達の家に来てくれ。\n　つづきはそこで話そう。」",
-  "en": ""
+  "en": "\"Hm... Now that you understand,\ncome to our house.\nWe'll talk more there.\""
  },
  {
   "id": 2736,
@@ -315,7 +315,7 @@
    "D178:0928"
   ],
   "ja": "「さて続けよう。\n　おぬしを呼んだのはこのわしじゃ。\n　わし達を救ってもらうためにの。」",
-  "en": ""
+  "en": "\"Now, let us continue.\nIt was I who summoned you.\nSo that you could save us.\""
  },
  {
   "id": 2737,
@@ -323,7 +323,7 @@
    "D178:098c"
   ],
   "ja": "「救う？？？\n　どうしてさ。なんかまずいの？」",
-  "en": ""
+  "en": "\"Save you???\nWhy? Is something wrong?\""
  },
  {
   "id": 2738,
@@ -331,7 +331,7 @@
    "D178:09ca"
   ],
   "ja": "「今わしたちのいるところは、ファイル島\n　とよばれている島の真ん中にある\n　『はじまりの街』という場所じゃ。」",
-  "en": ""
+  "en": "\"Where we are now is a place called\nthe 'Town of Beginnings,' in the middle\nof an island called File Island.\""
  },
  {
   "id": 2739,
@@ -339,7 +339,7 @@
    "D178:0a48"
   ],
   "ja": "「街？ここが？ずいぶん小さくて\n　ボロいけど。」",
-  "en": ""
+  "en": "\"A town? This? It's pretty small\nand run-down.\""
  },
  {
   "id": 2740,
@@ -347,7 +347,7 @@
    "D178:0a8c"
   ],
   "ja": "「ふふ…まあ元は街だったというべきか。\n　だが昔は全ての種類のデジモンが\n　ここでくらしていたんじゃよ。」",
-  "en": ""
+  "en": "\"Heh... Well, perhaps I should say it was\nonce a town. But long ago, every kind\nof Digimon lived here.\""
  },
  {
   "id": 2741,
@@ -355,7 +355,7 @@
    "D178:0b0a"
   ],
   "ja": "「しかしな…いつからかデジモンたちは\n　『心』を失い始めてな…。みんな、街の\n　外へちりぢりになっていったのじゃ。」",
-  "en": ""
+  "en": "\"But... at some point, the Digimon began\nto lose their 'hearts'... Everyone\nscattered outside the town.\""
  },
  {
   "id": 2742,
@@ -363,7 +363,7 @@
    "D178:0b86"
   ],
   "ja": "「どういうことさ？」",
-  "en": ""
+  "en": "\"What do you mean?\""
  },
  {
   "id": 2743,
@@ -371,7 +371,7 @@
    "D178:0bae"
   ],
   "ja": "「原因はわからん…\n　デジモンたちが…言葉を話せなく\n　なってきておるのでな…」",
-  "en": ""
+  "en": "\"The cause is unknown...\nThe Digimon... are becoming unable\nto speak...\""
  },
  {
   "id": 2744,
@@ -379,7 +379,7 @@
    "D178:0c12"
   ],
   "ja": "「まだ少しは話せるものもおるが…\n　街でくらしていた記憶を失っておる。」",
-  "en": ""
+  "en": "\"There are some who can still speak a little...\nbut they've lost their memories of living\nin the town.\""
  },
  {
   "id": 2745,
@@ -387,7 +387,7 @@
    "D178:0c66"
   ],
   "ja": "「そうか、それが『心』を失っているって\n　ことか。」",
-  "en": ""
+  "en": "\"I see, so that's what you mean by\nlosing their 'hearts.'\""
  },
  {
   "id": 2746,
@@ -395,7 +395,7 @@
    "D178:0caa"
   ],
   "ja": "「うむ。このままでは危険なのじゃ。\n　言い伝えでは『はじまりの街』の危機は\n　デジモンの危機じゃといわれておるし…」",
-  "en": ""
+  "en": "\"Mm. If this goes on, it's dangerous.\nLegend says a crisis for the 'Town of\nBeginnings' is a crisis for all Digimon...\""
  },
  {
   "id": 2747,
@@ -403,7 +403,7 @@
    "D178:0d2a"
   ],
   "ja": "「でもさ、何で俺なのよ。べつに\n　誰でもいいんじゃないの？」",
-  "en": ""
+  "en": "\"But why me? Anyone\nwould do, wouldn't they?\""
  },
  {
   "id": 2748,
@@ -411,7 +411,7 @@
    "D178:0d76"
   ],
   "ja": "「おぬしはデジモンを育てるのが\n　得意じゃろう？」",
-  "en": ""
+  "en": "\"You're good at raising\nDigimon, aren't you?\""
  },
  {
   "id": 2749,
@@ -419,7 +419,7 @@
    "D178:0db4"
   ],
   "ja": "「へっ？…ああ。大得意さ！てへへ。」",
-  "en": ""
+  "en": "\"Huh? ...Yeah. I'm great at it! Tehehe.\""
  },
  {
   "id": 2750,
@@ -427,7 +427,7 @@
    "D178:0de8"
   ],
   "ja": "「気づかぬか？おぬしはデジモンの言葉を\n　しゃべっておるのじゃぞ。」",
-  "en": ""
+  "en": "\"Don't you notice? You're speaking\nthe Digimon language.\""
  },
  {
   "id": 2751,
@@ -435,7 +435,7 @@
    "D178:0e38"
   ],
   "ja": "「ええっ、俺ふつうに日本語しゃべってる\n　と思うけど？」",
-  "en": ""
+  "en": "\"Whaat, I think I'm just speaking\nnormal Japanese?\""
  },
  {
   "id": 2752,
@@ -443,7 +443,7 @@
    "D178:0e80"
   ],
   "ja": "「わしらにはちゃんとデジモンの言葉に\n　聞こえておるぞ。」",
-  "en": ""
+  "en": "\"To us, it sounds just like the\nDigimon language.\""
  },
  {
   "id": 2753,
@@ -451,7 +451,7 @@
    "D178:0ed2"
   ],
   "ja": "「うんうん。」",
-  "en": ""
+  "en": "\"Uh-huh, uh-huh.\""
  },
  {
   "id": 2754,
@@ -459,7 +459,7 @@
    "D178:0ef8"
   ],
   "ja": "「つまりな、現実でのデジモンへの\n　愛情が、そのままこの世界での能力に\n　なって現われているのじゃよ。」",
-  "en": ""
+  "en": "\"In other words, your love for Digimon\nin the real world has appeared as\nan ability in this world.\""
  },
  {
   "id": 2755,
@@ -467,7 +467,7 @@
    "D178:0f6c"
   ],
   "ja": "「へ、へぇーー。てれるぜ。」",
-  "en": ""
+  "en": "\"R-reeeally. I'm flattered.\""
  },
  {
   "id": 2756,
@@ -475,7 +475,7 @@
    "D178:0f98"
   ],
   "ja": "「これがわしがおぬしを選んだ理由じゃ。\n　おぬしなら、ファイル島中のデジモンを\n　ここに集めることができるはず！」",
-  "en": ""
+  "en": "\"That's why I chose you.\nYou should be able to gather all the\nDigimon of File Island here!\""
  },
  {
   "id": 2757,
@@ -483,7 +483,7 @@
    "D178:1016"
   ],
   "ja": "「お」",
-  "en": ""
+  "en": "\"Oh\""
  },
  {
   "id": 2758,
@@ -491,7 +491,7 @@
    "D178:1024"
   ],
   "ja": "「おお」",
-  "en": ""
+  "en": "\"Ohh\""
  },
  {
   "id": 2759,
@@ -499,7 +499,7 @@
    "D178:1034"
   ],
   "ja": "「おおー！そ、そうか、なるほどー！\n　やーっと全部わかったよ！あはは！\n　この俺にまかしておきなって！」",
-  "en": ""
+  "en": "\"Ohhh! I-I see, that makes sense!\nNow I finally get it all! Ahaha!\nJust leave it to me!\""
  },
  {
   "id": 2760,
@@ -507,7 +507,7 @@
    "D178:10b4"
   ],
   "ja": "「わーい、やったやったー！」",
-  "en": ""
+  "en": "\"Yaaay, hooray, hooray!\""
  },
  {
   "id": 2761,
@@ -515,7 +515,7 @@
    "D178:10e8"
   ],
   "ja": "「うむうむ、ありがとう。\n　勝手なたのみなのはわかっておるが、\n　わしらにはもう、おぬししかおらん。」",
-  "en": ""
+  "en": "\"Mm, mm, thank you.\nI know it's a selfish request,\nbut you're all we have now.\""
  },
  {
   "id": 2762,
@@ -523,7 +523,7 @@
    "D178:115a"
   ],
   "ja": "「へへへ。まずはどうすればいい？」",
-  "en": ""
+  "en": "\"Hehehe. What should I do first?\""
  },
  {
   "id": 2763,
@@ -531,7 +531,7 @@
    "D178:118c"
   ],
   "ja": "「おぬしはこれから、{01:0A}{06:00}{01:01}を\n　『パートナー』として、２人で\n　ファイル島をめぐってくれ。」",
-  "en": ""
+  "en": "\"From now on, I'd like you to take\n{01:0A}{06:00}{01:01} as your 'partner,' and\ntravel around File Island together.\""
  },
  {
   "id": 2764,
@@ -539,7 +539,7 @@
    "D178:11fc"
   ],
   "ja": "「そして、異変の原因をさぐりつつ、\n　デジモンを説得して、この街に\n　呼びよせてほしいのじゃ。」",
-  "en": ""
+  "en": "\"And while you search for the cause of\nthe troubles, I'd like you to persuade the\nDigimon and bring them to this town.\""
  },
  {
   "id": 2765,
@@ -547,7 +547,7 @@
    "D178:127c"
   ],
   "ja": "「うん、わかったぜ。\n　よーーーし、いくぞぉ、{01:0A}{06:00}{01:01}！」",
-  "en": ""
+  "en": "\"Okay, got it.\nAll riiight, let's go, {01:0A}{06:00}{01:01}!\""
  },
  {
   "id": 2766,
@@ -555,7 +555,7 @@
    "D178:12e8"
   ],
   "ja": "「お、おーい、まだ続きが…」",
-  "en": ""
+  "en": "\"H-hey, there's more...\""
  },
  {
   "id": 2767,
@@ -564,7 +564,7 @@
    "D179:1aac"
   ],
   "ja": "「おみせ１」\n「おみせ２」\n「そのた」\n「名前入力」",
-  "en": ""
+  "en": "\"Shop 1\"\n\"Shop 2\"\n\"Other\"\n\"Name Entry\""
  },
  {
   "id": 2768,
@@ -573,7 +573,7 @@
    "D179:1af4"
   ],
   "ja": "「{01:06}{05:00}{01:01}」\n「{01:0A}{06:00}{01:01}」",
-  "en": ""
+  "en": "\"{01:06}{05:00}{01:01}\"\n\"{01:0A}{06:00}{01:01}\""
  },
  {
   "id": 2769,
@@ -582,7 +582,7 @@
    "D179:1b30"
   ],
   "ja": "「ショップ」\n「マーケット」\n「ポイント」",
-  "en": ""
+  "en": "\"Shop\"\n\"Market\"\n\"Points\""
  },
  {
   "id": 2770,
@@ -591,7 +591,7 @@
    "D179:1c8e"
   ],
   "ja": "「カード」\n「預かり所」\n「その他の店」",
-  "en": ""
+  "en": "\"Cards\"\n\"Storage\"\n\"Other Shops\""
  },
  {
   "id": 2771,
@@ -600,7 +600,7 @@
    "D179:1eea"
   ],
   "ja": "「サウンドテスト」\n「ワープ屋」\n「交換」",
-  "en": ""
+  "en": "\"Sound Test\"\n\"Warp Shop\"\n\"Trade\""
  },
  {
   "id": 2772,
@@ -609,7 +609,7 @@
    "D179:1f48"
   ],
   "ja": "「エントリー」\n「闘技場」\n「いろいろ」\n「ねだん」",
-  "en": ""
+  "en": "\"Entry\"\n\"Arena\"\n\"Various\"\n\"Prices\""
  },
  {
   "id": 2773,
@@ -618,7 +618,7 @@
    "D179:1f94"
   ],
   "ja": "「オープニング」\n「エンディング」\n「へんしん」\n「死ぬ（なくなりました）」",
-  "en": ""
+  "en": "\"Opening\"\n\"Ending\"\n\"Transform\"\n\"Die (Removed)\""
  },
  {
   "id": 2774,
@@ -626,7 +626,7 @@
    "D179:057a"
   ],
   "ja": "「なにももってなかった。」",
-  "en": ""
+  "en": "\"I didn't have anything.\""
  },
  {
   "id": 2775,
@@ -634,7 +634,7 @@
    "D179:05ac"
   ],
   "ja": "「なにもくれないの？」",
-  "en": ""
+  "en": "\"You won't give me anything?\""
  },
  {
   "id": 2776,
@@ -642,7 +642,7 @@
    "D179:05d0"
   ],
   "ja": "「ありがと。」",
-  "en": ""
+  "en": "\"Thanks.\""
  },
  {
   "id": 2777,
@@ -650,7 +650,7 @@
    "D179:0606"
   ],
   "ja": "「２１番を手に入れた。」",
-  "en": ""
+  "en": "\"Got number 21.\""
  },
  {
   "id": 2778,
@@ -658,7 +658,7 @@
    "D179:0638"
   ],
   "ja": "「もとにへんしん。」",
-  "en": ""
+  "en": "\"Transform back.\""
  },
  {
   "id": 2779,
@@ -666,7 +666,7 @@
    "D179:065c"
   ],
   "ja": "「スカモンにへんしん。」",
-  "en": ""
+  "en": "\"Transform into Sukamon.\""
  },
  {
   "id": 2780,
@@ -674,7 +674,7 @@
    "D179:0688"
   ],
   "ja": "「かんりょう。」",
-  "en": ""
+  "en": "\"Done.\""
  },
  {
   "id": 2781,
@@ -682,7 +682,7 @@
    "D179:06be"
   ],
   "ja": "『－{12:03}－』にエントリー中",
-  "en": ""
+  "en": "Entered in \"-{12:03}-\""
  },
  {
   "id": 2782,
@@ -690,7 +690,7 @@
    "D179:06ec"
   ],
   "ja": "「エントリーしてません。」",
-  "en": ""
+  "en": "\"Not entered.\""
  },
  {
   "id": 2783,
@@ -698,7 +698,7 @@
    "D179:0722"
   ],
   "ja": "「現在{10:00}｛｝」",
-  "en": ""
+  "en": "\"Current: {10:00} Bits\""
  },
  {
   "id": 2784,
@@ -706,7 +706,7 @@
    "D179:073e"
   ],
   "ja": "「クリア」\n「足す」\n「おわり」",
-  "en": ""
+  "en": "\"Clear\"\n\"Add\"\n\"End\""
  },
  {
   "id": 2785,
@@ -715,7 +715,7 @@
    "D180:06c2"
   ],
   "ja": "「待っておったぞ{01:06}{05:00}{01:01}。\n　ついに、この日が来たのじゃ。」",
-  "en": ""
+  "en": "\"I've been waiting for you, {01:06}{05:00}{01:01}.\nAt last, this day has come.\""
  },
  {
   "id": 2786,
@@ -724,7 +724,7 @@
    "D180:071e"
   ],
   "ja": "「ムゲンマウンテンへの入り口が\n　現われたのじゃ。」",
-  "en": ""
+  "en": "\"The entrance to Infinity Mountain\nhas appeared.\""
  },
  {
   "id": 2787,
@@ -733,7 +733,7 @@
    "D180:075a"
   ],
   "ja": "「え？そうなの。どこに？」",
-  "en": ""
+  "en": "\"Huh? Really? Where?\""
  },
  {
   "id": 2788,
@@ -742,7 +742,7 @@
    "D180:077c"
   ],
   "ja": "「この街の…滝のむこうじゃ。」",
-  "en": ""
+  "en": "\"In this town... beyond the waterfall.\""
  },
  {
   "id": 2789,
@@ -751,7 +751,7 @@
    "D180:07a2"
   ],
   "ja": "「げっ、めちゃ近いじゃん！」",
-  "en": ""
+  "en": "\"Whoa, that's super close!\""
  },
  {
   "id": 2790,
@@ -760,7 +760,7 @@
    "D180:0322"
   ],
   "ja": "「わしの見たところ、どうやら\n　ムゲンマウンテンに最後の敵が\n　いるようじゃ。」",
-  "en": ""
+  "en": "\"From what I can see, the final\nenemy seems to be on Infinity\nMountain.\""
  },
  {
   "id": 2791,
@@ -768,7 +768,7 @@
    "D180:0218"
   ],
   "ja": "「ラスト・ダンジョンってことか。\n　やってやるぜ！」",
-  "en": ""
+  "en": "\"So it's the last dungeon.\nBring it on!\""
  },
  {
   "id": 2792,
@@ -776,7 +776,7 @@
    "D180:0254"
   ],
   "ja": "「うむ、がんばってくれ！\n　しかし、あせってはいかんぞ。準備が\n　ととのうまではムチャをするでない。」",
-  "en": ""
+  "en": "\"Mm, do your best!\nBut you mustn't rush. Don't do anything\nreckless until you're ready.\""
  },
  {
   "id": 2793,
@@ -784,7 +784,7 @@
    "D180:02d8"
   ],
   "ja": "「街の滝のむこうにムゲンマウンテンへの\n　入り口が現われておる。」",
-  "en": ""
+  "en": "\"The entrance to Infinity Mountain has\nappeared beyond the town's waterfall.\""
  },
  {
   "id": 2794,
@@ -792,7 +792,7 @@
    "D180:0378"
   ],
   "ja": "「準備を万全にして行くのじゃぞ！」",
-  "en": ""
+  "en": "\"Be fully prepared before you go!\""
  },
  {
   "id": 2795,
@@ -800,7 +800,7 @@
    "D180:03a0"
   ],
   "ja": "「それはともかく…」",
-  "en": ""
+  "en": "\"Be that as it may...\""
  },
  {
   "id": 2796,
@@ -808,7 +808,7 @@
    "D180:03c2"
   ],
   "ja": "「今の街のはんえい度は{04:01}じゃ。」",
-  "en": ""
+  "en": "\"The town's Prosperity is now {04:01}.\""
  },
  {
   "id": 2797,
@@ -816,7 +816,7 @@
    "D180:03f6"
   ],
   "ja": "「まだまだ昔のすがたにはほど遠いのう。」",
-  "en": ""
+  "en": "\"It's still a long way from how it was.\""
  },
  {
   "id": 2798,
@@ -824,7 +824,7 @@
    "D180:0434"
   ],
   "ja": "「ようやく形になってきた感じかの。」",
-  "en": ""
+  "en": "\"It feels like it's finally taking shape.\""
  },
  {
   "id": 2799,
@@ -832,6 +832,6 @@
    "D180:046e"
   ],
   "ja": "「なかなか発展してきたのう。」",
-  "en": ""
+  "en": "\"It's really grown quite a bit.\""
  }
 ]

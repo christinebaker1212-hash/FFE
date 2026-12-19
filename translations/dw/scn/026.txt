@@ -1,0 +1,284 @@
+@2600
+"Hm...?"
+@2601
+"Nwah!?"
+@2602
+"Which shop will it be?"
+@2603
+"Clinic."
+"Treasure Hunter."
+"Fortune Teller."
+@2604
+"Changed to the hospital."
+@2605
+"Oh, you seem to be unwell. You have to
+look after your health, you know."
+@2606
+"Mm, then let's treat you right away.
+I'll knock the fee down to 300 Bits."
+@2607
+"What, you don't have enough Bits! Oh well,
+just pay what you can for now. Don't waste
+money, so you have it in an emergency."
+@2608
+"All right, you're all better now.
+Be careful from now on."
+@2609
+"Hello, you don't seem to be sick or hurt.
+So what can I do for you?"
+@2610
+"Please check our condition."
+"Please sell us medicine."
+"Nothing, thanks."
+@2611
+"Then I'll check {01:0A}{06:00}{01:01}'s condition."
+@2612
+"Oh, this is bad. {01:0A}{06:00}{01:01}'s fatigue
+is nearly at its limit. If you don't do
+something, it's dangerous!"
+@2613
+"Oh, hmm... {01:0A}{06:00}{01:01} has built up
+quite a lot of fatigue. Better rest
+before it's too late."
+@2614
+"Hmm, {01:0A}{06:00}{01:01} seems a little
+tired. Don't overdo it."
+@2615
+"Uh-huh, {01:0A}{06:00}{01:01} is healthy.
+Being tired causes all sorts of harm,
+so be careful."
+@2616
+"Now, as for mood..."
+@2617
+"{01:0A}{06:00}{01:01} is in the most relaxed
+mental state possible. It'll live a long life."
+@2618
+"{01:0A}{06:00}{01:01} is keeping a very good
+mental state. The fruit of a proper life."
+@2619
+"{01:0A}{06:00}{01:01} seems quite relaxed.
+Did something good happen?"
+@2620
+"{01:0A}{06:00}{01:01} doesn't seem to feel any
+particular stress. Normal, I'd say."
+@2621
+"{01:0A}{06:00}{01:01} seems to feel a little
+stress. Keep training in moderation."
+@2622
+"{01:0A}{06:00}{01:01} is starting to build up
+stress. Something to take its mind off
+things would be good."
+@2623
+"{01:0A}{06:00}{01:01} is grumpy from a lot of
+stress. Don't push it."
+@2624
+"{01:0A}{06:00}{01:01} is at the limit of its stress...!
+At this rate its life will be shortened!"
+@2625
+"Mm...... That's about it
+for {01:0A}{06:00}{01:01}."
+@2626
+"Anything else I can do for you?"
+@2627
+"Please check our condition again."
+"Please sell us medicine."
+"Nothing else, thanks."
+@2628
+"Hm, very well."
+@2629
+　Bandage{X:180}400 Bits
+　Medicine{X:180}1200 Bits
+　Never mind
+@2630
+"Mm, come right away if you feel
+unwell."
+@2631
+"Your belongings are full."
+@2632
+"Not enough Bits?
+Then I can't sell it to you."
+@2633
+"Please check our condition."
+"Please sell us more medicine."
+"Nothing else, thanks."
+@2634
+"Changed to the treasure hunter."
+@2635
+"Please explain again."
+"Please go treasure hunting."
+"No, I don't need anything else."
+@2636
+{01:07}Signboard{01:01}
+"Out treasure hunting. Wait a little.
+{X:156}Drimogemon"
+@2637
+"Hey bro, wanna have a match with me?
+If ya beat me, I'll do whatever ya say."
+@2638
+"Hm, what kind of match?"
+@2639
+"It's called Digimon Curling!
+I'll explain the details inside."
+@2640
+"Hmm, what happens if I lose?"
+@2641
+"The first time, nothin'.
+But next time ya challenge me, I get
+a fish up front."
+@2642
+"Got it. Then if we win, you come
+to the town. If that's fine, let's do it."
+@2643
+"Yeah. That's OK. Then, inside."
+@2644
+"Hey bro, gonna have a match with me?
+The challenge fee is 1 fish."
+@2645
+"Bring it on!"
+"I'll pass."
+@2646
+"Yo, bro! I made a skating
+rink here too."
+@2647
+"Same as before, 1 fish for 1 game.
+But if ya beat me, I'll give ya
+a nice prize."
+@2648
+"Now, bro, gonna have a match with me?
+The challenge fee is 1 fish."
+@2649
+"Aww, what a bore."
+@2650
+"Gimme a fish!"
+@2651
+"Whoa, there's no point giving me this."
+@2652
+"Wow, looks tasty. Whoops, the match comes
+first. Then, inside."
+@2653
+"Aw, come on, bro.
+Go catch a fish at Dragon Eye Lake."
+@2654
+"Sorry, bro.
+Bring another fish and come
+challenge me again."
+@2655
+"Whoa, a perfect score!
+Bro... are you a pro or somethin'?"
+@2656
+"Amazing, bro.
+That's the first time I ever lost."
+@2657
+"All right, as promised, you're coming
+to the town."
+@2658
+"Can't be helped. But I already decided what
+I'm gonna do in town. Look forward to it."
+@2659
+Penmon joined the town!!!
+@2660
+"Whoa, you're amazing, bro.
+I lost again."
+@2661
+"Can't be helped. Here, the prize."
+@2662
+"Your belongings are full!"
+@2663
+"Yo, {01:06}{05:00}{01:01}. Penmon asked me
+to watch the shop right now."
+@2664
+"I know, why not have a match with me
+this time? If you beat me, I'll give you
+a special prize. How about it?"
+@2665
+"You're on."
+"No thanks."
+@2666
+"I'll take the fish before the match."
+@2667
+"Heh, I'll be winning today.
+Now, inside."
+@2668
+"As Penmon's shopkeeper, I can't play
+a match without a fish.
+Too bad, but come back later."
+@2669
+"Wh... You refuse...!"
+@2670
+"Fuhaha, you'll have to use your head a bit
+more to beat me! See you again sometime."
+@2671
+"A perfect score against me!
+Are you a curling genius!?"
+@2672
+"Ngh, you really are good, {01:06}{05:00}{01:01}!
+Here's the promised prize."
+@2673
+"Your belongings are full!"
+@2674
+"Oh, {01:06}{05:00}{01:01}! I doubled the size of
+the Meat Farm. From now on I can share
+3 Giant Meat a day with you."
+@2675
+"If you want extra, I'll sell it
+for 500 Bits each."
+@2676
+"Also, from now on I'll watch the farm
+instead of Tanemon. Tanemon seems
+to be resting somewhere."
+@2677
+"We got lots of meat today!"
+@2678
+"Hm, you've got too much Giant Meat.
+It's fine to skip today's share, right?"
+@2679
+"Hm, you've got too much Giant Meat.
+I'll take the part you can't carry."
+@2680
+Got {01:06}Giant Meat{01:01}!
+@2681
+Got 5 {01:06}Giant Meat{01:01}!
+@2682
+"Here, today's share, 3 Giant Meat."
+@2683
+Got 3 {01:06}Giant Meat{01:01}!
+@2684
+"Tomorrow I'll give you the next share.
+Or will you buy some now for 500 Bits each?"
+@2685
+"You don't have enough money."
+@2686
+"Buy more?"
+@2687
+"Then, see you tomorrow."
+@2688
+"Kekeke! {01:06}{05:00}{01:01}, look, look!"
+@2689
+"Kekeke! Prime meat is growin' like crazy!
+I'll give {01:06}{05:00}{01:01} 3 Prime Meat
+a day for free."
+@2690
+"Keke, and I started growin' rare
+vegetables! Buy as many as ya like!"
+@2691
+"Yo! I'm in a good mood today,
+so I'll give ya 5 Prime Meat. Keke."
+@2692
+"You've got too much Prime Meat!
+Guess ya don't need today's share."
+@2693
+"You've got too much Prime Meat!
+I ain't givin' ya what you can't carry!"
+@2694
+Got {01:06}Prime Meat{01:01}!
+@2695
+"What the heck, hey,
+you're carryin' too many items."
+@2696
+Got 5 {01:06}Prime Meat{01:01}!
+@2697
+"Then see ya tomorrow. Kekeke!"
+@2698
+"Kekeke, today's share, Prime Meat x3!"
+@2699
+Got 3 {01:06}Prime Meat{01:01}!

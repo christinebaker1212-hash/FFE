@@ -6,7 +6,7 @@
    "D174:0088"
   ],
   "ja": "「ん…？」",
-  "en": ""
+  "en": "\"Hm...?\""
  },
  {
   "id": 2601,
@@ -15,7 +15,7 @@
    "D174:00c4"
   ],
   "ja": "「ぬわっ！？」",
-  "en": ""
+  "en": "\"Nwah!?\""
  },
  {
   "id": 2602,
@@ -24,7 +24,7 @@
    "D175:12fc"
   ],
   "ja": "「どの店にする？」",
-  "en": ""
+  "en": "\"Which shop will it be?\""
  },
  {
   "id": 2603,
@@ -33,7 +33,7 @@
    "D175:131e"
   ],
   "ja": "「医院。」\n「宝探し屋。」\n「占い屋。」",
-  "en": ""
+  "en": "\"Clinic.\"\n\"Treasure Hunter.\"\n\"Fortune Teller.\""
  },
  {
   "id": 2604,
@@ -42,7 +42,7 @@
    "D175:1352"
   ],
   "ja": "「病院にチェンジしたぞ。」",
-  "en": ""
+  "en": "\"Changed to the hospital.\""
  },
  {
   "id": 2605,
@@ -53,7 +53,7 @@
    "D183:0bf2"
   ],
   "ja": "「おや、具合が悪いようだね。健康に\n　気をつかってくれないと困るよ。」",
-  "en": ""
+  "en": "\"Oh, you seem to be unwell. You have to\nlook after your health, you know.\""
  },
  {
   "id": 2606,
@@ -64,7 +64,7 @@
    "D183:0c3e"
   ],
   "ja": "「うむ、ではすぐ治療しよう。\n　代金は３００｛｝にまけておこう。」",
-  "en": ""
+  "en": "\"Mm, then let's treat you right away.\nI'll knock the fee down to 300 Bits.\""
  },
  {
   "id": 2607,
@@ -75,7 +75,7 @@
    "D183:0ca2"
   ],
   "ja": "「何、｛｝が足りないのか！仕方ない、\n　今はらえるだけでいいよ。いざと言う時の\n　ために、ムダづかいはひかえるんだぞ。」",
-  "en": ""
+  "en": "\"What, you don't have enough Bits! Oh well,\njust pay what you can for now. Don't waste\nmoney, so you have it in an emergency.\""
  },
  {
   "id": 2608,
@@ -86,7 +86,7 @@
    "D183:0d60"
   ],
   "ja": "「よーし、これで治った。これからは\n　気をつけなさい。」",
-  "en": ""
+  "en": "\"All right, you're all better now.\nBe careful from now on.\""
  },
  {
   "id": 2609,
@@ -97,7 +97,7 @@
    "D183:0dba"
   ],
   "ja": "「やあ、病気やケガはしてないようだね。\n　それで私に何の用かな？」",
-  "en": ""
+  "en": "\"Hello, you don't seem to be sick or hurt.\nSo what can I do for you?\""
  },
  {
   "id": 2610,
@@ -106,7 +106,7 @@
    "D175:1554"
   ],
   "ja": "「状態をみてほしい。」\n「薬を売ってほしい。」\n「用は無いよ。」",
-  "en": ""
+  "en": "\"Please check our condition.\"\n\"Please sell us medicine.\"\n\"Nothing, thanks.\""
  },
  {
   "id": 2611,
@@ -115,7 +115,7 @@
    "D175:159c"
   ],
   "ja": "「では、{01:0A}{06:00}{01:01}の状態をみてあげよう。」",
-  "en": ""
+  "en": "\"Then I'll check {01:0A}{06:00}{01:01}'s condition.\""
  },
  {
   "id": 2612,
@@ -124,7 +124,7 @@
    "D175:15d8"
   ],
   "ja": "「おや、いかんぞ。{01:0A}{06:00}{01:01}の疲労は\n　ほぼ極限状態だ。何か手をうたないと\n　危険だよ！」",
-  "en": ""
+  "en": "\"Oh, this is bad. {01:0A}{06:00}{01:01}'s fatigue\nis nearly at its limit. If you don't do\nsomething, it's dangerous!\""
  },
  {
   "id": 2613,
@@ -133,7 +133,7 @@
    "D175:1648"
   ],
   "ja": "「おや、うーむ…。{01:0A}{06:00}{01:01}はかなり\n　疲れをためているな。手おくれになる前に\n　休んだほうがいい。」",
-  "en": ""
+  "en": "\"Oh, hmm... {01:0A}{06:00}{01:01} has built up\nquite a lot of fatigue. Better rest\nbefore it's too late.\""
  },
  {
   "id": 2614,
@@ -144,7 +144,7 @@
    "D183:0f3c"
   ],
   "ja": "「うーん、{01:0A}{06:00}{01:01}は少し疲れている\n　みたいだ。無理はいかんよ。」",
-  "en": ""
+  "en": "\"Hmm, {01:0A}{06:00}{01:01} seems a little\ntired. Don't overdo it.\""
  },
  {
   "id": 2615,
@@ -155,7 +155,7 @@
    "D183:0f88"
   ],
   "ja": "「ふむふむ、{01:0A}{06:00}{01:01}は元気だね。\n　疲れているといろいろ害があるから気を\n　つけるんだよ。」",
-  "en": ""
+  "en": "\"Uh-huh, {01:0A}{06:00}{01:01} is healthy.\nBeing tired causes all sorts of harm,\nso be careful.\""
  },
  {
   "id": 2616,
@@ -164,7 +164,7 @@
    "D175:1772"
   ],
   "ja": "「さて、ごきげんのほうは…と。」",
-  "en": ""
+  "en": "\"Now, as for mood...\""
  },
  {
   "id": 2617,
@@ -173,7 +173,7 @@
    "D175:17a8"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は精神的に最高のリラックス\n　状態だな。長生きするだろう。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} is in the most relaxed\nmental state possible. It'll live a long life.\""
  },
  {
   "id": 2618,
@@ -181,7 +181,7 @@
    "D175:051a"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はとても良い精神状態を\n　保っている。正しい生活のたまものだな。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} is keeping a very good\nmental state. The fruit of a proper life.\""
  },
  {
   "id": 2619,
@@ -189,7 +189,7 @@
    "D175:057e"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はなかなかリラックスしている\n　みたいだ。何かいいことがあったのかな？」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} seems quite relaxed.\nDid something good happen?\""
  },
  {
   "id": 2620,
@@ -197,7 +197,7 @@
    "D175:05e8"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は特にストレスを感じてない\n　ようだ。まあ普通だね。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} doesn't seem to feel any\nparticular stress. Normal, I'd say.\""
  },
  {
   "id": 2621,
@@ -205,7 +205,7 @@
    "D175:0640"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は少しストレスを感じている\n　ようだね。トレーニングはほどほどにね。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} seems to feel a little\nstress. Keep training in moderation.\""
  },
  {
   "id": 2622,
@@ -213,7 +213,7 @@
    "D175:06a8"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はそろそろストレスが\n　たまってきているな。何か気をまぎらすと\n　いい。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} is starting to build up\nstress. Something to take its mind off\nthings would be good.\""
  },
  {
   "id": 2623,
@@ -221,7 +221,7 @@
    "D175:0714"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はかなりのストレスで\n　不機嫌だ。無理は禁物だな。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} is grumpy from a lot of\nstress. Don't push it.\""
  },
  {
   "id": 2624,
@@ -229,7 +229,7 @@
    "D175:075c"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はストレスの限界だ…！\n　このままでは寿命が縮むよ！」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} is at the limit of its stress...!\nAt this rate its life will be shortened!\""
  },
  {
   "id": 2625,
@@ -237,7 +237,7 @@
    "D175:07a6"
   ],
   "ja": "「うむ……{01:0A}{06:00}{01:01}については\n　こんなところだな。」",
-  "en": ""
+  "en": "\"Mm...... That's about it\nfor {01:0A}{06:00}{01:01}.\""
  },
  {
   "id": 2626,
@@ -248,7 +248,7 @@
    "D183:0a92"
   ],
   "ja": "「まだ何か用があるかな？」",
-  "en": ""
+  "en": "\"Anything else I can do for you?\""
  },
  {
   "id": 2627,
@@ -256,7 +256,7 @@
    "D175:0808"
   ],
   "ja": "「もう一度状態をみてほしい。」\n「薬を売ってほしい。」\n「もう用は無いよ。」",
-  "en": ""
+  "en": "\"Please check our condition again.\"\n\"Please sell us medicine.\"\n\"Nothing else, thanks.\""
  },
  {
   "id": 2628,
@@ -265,7 +265,7 @@
    "D183:058e"
   ],
   "ja": "「ふむ、いいだろう。」",
-  "en": ""
+  "en": "\"Hm, very well.\""
  },
  {
   "id": 2629,
@@ -274,7 +274,7 @@
    "D183:05b4"
   ],
   "ja": "　ばんそうこう　　　　　　　　４００｛｝\n　薬　　　　　　　　　　　　１２００｛｝\n　やっぱり買わない",
-  "en": ""
+  "en": "　Bandage{X:180}400 Bits\n　Medicine{X:180}1200 Bits\n　Never mind"
  },
  {
   "id": 2630,
@@ -283,7 +283,7 @@
    "D183:0628"
   ],
   "ja": "「うむ、調子が悪いと感じたらすぐに\n　来なさい。」",
-  "en": ""
+  "en": "\"Mm, come right away if you feel\nunwell.\""
  },
  {
   "id": 2631,
@@ -294,7 +294,7 @@
    "D183:0a64"
   ],
   "ja": "「持ち物がいっぱいだよ。」",
-  "en": ""
+  "en": "\"Your belongings are full.\""
  },
  {
   "id": 2632,
@@ -305,7 +305,7 @@
    "D183:0a0c"
   ],
   "ja": "「｛｝が足りないのか。\n　それでは売ることができないな。」",
-  "en": ""
+  "en": "\"Not enough Bits?\nThen I can't sell it to you.\""
  },
  {
   "id": 2633,
@@ -313,7 +313,7 @@
    "D175:0a8e"
   ],
   "ja": "「状態をみてほしい。」\n「もっと薬を売ってほしい。」\n「もう用は無いよ。」",
-  "en": ""
+  "en": "\"Please check our condition.\"\n\"Please sell us more medicine.\"\n\"Nothing else, thanks.\""
  },
  {
   "id": 2634,
@@ -321,7 +321,7 @@
    "D175:0ae4"
   ],
   "ja": "「宝探し屋にチェンジしたぞ。」",
-  "en": ""
+  "en": "\"Changed to the treasure hunter.\""
  },
  {
   "id": 2635,
@@ -329,7 +329,7 @@
    "D175:0d18"
   ],
   "ja": "「もう一度説明してほしい。」\n「宝探しをたのむ。」\n「いや、もう用はない。」",
-  "en": ""
+  "en": "\"Please explain again.\"\n\"Please go treasure hunting.\"\n\"No, I don't need anything else.\""
  },
  {
   "id": 2636,
@@ -337,7 +337,7 @@
    "D175:0f80"
   ],
   "ja": "{01:07}立て札{01:01}\n「宝探し中につき不在。少し待ってくれ。\n　　　　　　　　　　　　ドリモゲモン」",
-  "en": ""
+  "en": "{01:07}Signboard{01:01}\n\"Out treasure hunting. Wait a little.\n{X:156}Drimogemon\""
  },
  {
   "id": 2637,
@@ -345,7 +345,7 @@
    "D176:0034"
   ],
   "ja": "「あんちゃん、オイラと勝負しねーか？\n　オイラに勝ったら何でもいうこときくぜ。」",
-  "en": ""
+  "en": "\"Hey bro, wanna have a match with me?\nIf ya beat me, I'll do whatever ya say.\""
  },
  {
   "id": 2638,
@@ -353,7 +353,7 @@
    "D176:008c"
   ],
   "ja": "「ん、何の勝負だ？」",
-  "en": ""
+  "en": "\"Hm, what kind of match?\""
  },
  {
   "id": 2639,
@@ -361,7 +361,7 @@
    "D176:00a8"
   ],
   "ja": "「名づけて、デジモンカーリング！\n　くわしくは中で説明するよ。」",
-  "en": ""
+  "en": "\"It's called Digimon Curling!\nI'll explain the details inside.\""
  },
  {
   "id": 2640,
@@ -369,7 +369,7 @@
    "D176:00f0"
   ],
   "ja": "「ふーん、俺が負けたらどうなる？」",
-  "en": ""
+  "en": "\"Hmm, what happens if I lose?\""
  },
  {
   "id": 2641,
@@ -377,7 +377,7 @@
    "D176:011a"
   ],
   "ja": "「最初の一回は何もなしでいーよ。\n　でも次に挑戦する時はサカナを１ぴき\n　先にもらうよ。」",
-  "en": ""
+  "en": "\"The first time, nothin'.\nBut next time ya challenge me, I get\na fish up front.\""
  },
  {
   "id": 2642,
@@ -385,7 +385,7 @@
    "D176:017c"
   ],
   "ja": "「わかった。じゃあ俺達が勝ったら、街に\n　来てもらう。それでいいならやろう。」",
-  "en": ""
+  "en": "\"Got it. Then if we win, you come\nto the town. If that's fine, let's do it.\""
  },
  {
   "id": 2643,
@@ -393,7 +393,7 @@
    "D176:01d2"
   ],
   "ja": "「うん。オッケーだよ。じゃ、中へ。」",
-  "en": ""
+  "en": "\"Yeah. That's OK. Then, inside.\""
  },
  {
   "id": 2644,
@@ -401,7 +401,7 @@
    "D176:0238"
   ],
   "ja": "「やあ、あんちゃん、おいらと勝負すんの\n　かい？挑戦料はサカナ１ぴきだよ。」",
-  "en": ""
+  "en": "\"Hey bro, gonna have a match with me?\nThe challenge fee is 1 fish.\""
  },
  {
   "id": 2645,
@@ -410,7 +410,7 @@
    "D176:03d6"
   ],
   "ja": "「やってやる！」\n「やめとく。」",
-  "en": ""
+  "en": "\"Bring it on!\"\n\"I'll pass.\""
  },
  {
   "id": 2646,
@@ -418,7 +418,7 @@
    "D176:02ce"
   ],
   "ja": "「おっす、あんちゃん！ここにも\n　スケートリンク作ったよ。」",
-  "en": ""
+  "en": "\"Yo, bro! I made a skating\nrink here too.\""
  },
  {
   "id": 2647,
@@ -426,7 +426,7 @@
    "D176:0310"
   ],
   "ja": "「前と同じくサカナ１ぴきで１ゲームだよ。\n　ただしおいらに勝つとステキな賞品を\n　プレゼントさ。」",
-  "en": ""
+  "en": "\"Same as before, 1 fish for 1 game.\nBut if ya beat me, I'll give ya\na nice prize.\""
  },
  {
   "id": 2648,
@@ -434,7 +434,7 @@
    "D176:037e"
   ],
   "ja": "「さあ、あんちゃん、おいらと勝負すんの\n　かい？挑戦料はサカナ１ぴきだ。」",
-  "en": ""
+  "en": "\"Now, bro, gonna have a match with me?\nThe challenge fee is 1 fish.\""
  },
  {
   "id": 2649,
@@ -442,7 +442,7 @@
    "D176:0406"
   ],
   "ja": "「何だい、つまんないの。」",
-  "en": ""
+  "en": "\"Aww, what a bore.\""
  },
  {
   "id": 2650,
@@ -450,7 +450,7 @@
    "D176:042a"
   ],
   "ja": "「サカナちょうだい！」",
-  "en": ""
+  "en": "\"Gimme a fish!\""
  },
  {
   "id": 2651,
@@ -459,7 +459,7 @@
    "D176:0c00"
   ],
   "ja": "「おっと、これをあげても仕方ない。」",
-  "en": ""
+  "en": "\"Whoa, there's no point giving me this.\""
  },
  {
   "id": 2652,
@@ -467,7 +467,7 @@
    "D176:04f8"
   ],
   "ja": "「わあ、うまそう。おっと、勝負が先だね。\n　じゃ、中へ。」",
-  "en": ""
+  "en": "\"Wow, looks tasty. Whoops, the match comes\nfirst. Then, inside.\""
  },
  {
   "id": 2653,
@@ -475,7 +475,7 @@
    "D176:0544"
   ],
   "ja": "「そりゃないよあんちゃん。\n　竜の目の湖でサカナ釣って来なよー。」",
-  "en": ""
+  "en": "\"Aw, come on, bro.\nGo catch a fish at Dragon Eye Lake.\""
  },
  {
   "id": 2654,
@@ -484,7 +484,7 @@
    "D176:07f8"
   ],
   "ja": "「悪いねぇ、あんちゃん。\n　またサカナを持ってチャレンジしに\n　来てよね。」",
-  "en": ""
+  "en": "\"Sorry, bro.\nBring another fish and come\nchallenge me again.\""
  },
  {
   "id": 2655,
@@ -493,7 +493,7 @@
    "D176:085a"
   ],
   "ja": "「何と、満点じゃないか！\n　あんちゃん…もしかしてプロかい？」",
-  "en": ""
+  "en": "\"Whoa, a perfect score!\nBro... are you a pro or somethin'?\""
  },
  {
   "id": 2656,
@@ -501,7 +501,7 @@
    "D176:06bc"
   ],
   "ja": "「すげえや、あんちゃん。\n　オイラ初めて負けたよ。」",
-  "en": ""
+  "en": "\"Amazing, bro.\nThat's the first time I ever lost.\""
  },
  {
   "id": 2657,
@@ -509,7 +509,7 @@
    "D176:06f8"
   ],
   "ja": "「よーし、約そく通り街に来てもらうぜ。」",
-  "en": ""
+  "en": "\"All right, as promised, you're coming\nto the town.\""
  },
  {
   "id": 2658,
@@ -517,7 +517,7 @@
    "D176:0728"
   ],
   "ja": "「しかたない。でもおいら街でやることもう\n　決めてあるんだ。楽しみにしててよ。」",
-  "en": ""
+  "en": "\"Can't be helped. But I already decided what\nI'm gonna do in town. Look forward to it.\""
  },
  {
   "id": 2659,
@@ -525,7 +525,7 @@
    "D176:07b8"
   ],
   "ja": "ペンモンが街に参加した！！！",
-  "en": ""
+  "en": "Penmon joined the town!!!"
  },
  {
   "id": 2660,
@@ -533,7 +533,7 @@
    "D176:0916"
   ],
   "ja": "「うわぉ、すごいよあんちゃん。\n　おいらまた負けた。」",
-  "en": ""
+  "en": "\"Whoa, you're amazing, bro.\nI lost again.\""
  },
  {
   "id": 2661,
@@ -541,7 +541,7 @@
    "D176:0954"
   ],
   "ja": "「仕方ない、はい、賞品。」",
-  "en": ""
+  "en": "\"Can't be helped. Here, the prize.\""
  },
  {
   "id": 2662,
@@ -549,7 +549,7 @@
    "D176:0a16"
   ],
   "ja": "「持ち物がいっぱいだよ！」",
-  "en": ""
+  "en": "\"Your belongings are full!\""
  },
  {
   "id": 2663,
@@ -557,7 +557,7 @@
    "D176:0a6e"
   ],
   "ja": "「よう、{01:06}{05:00}{01:01}。俺は今ペンモンに\n　たのまれて店番をしているのだ。」",
-  "en": ""
+  "en": "\"Yo, {01:06}{05:00}{01:01}. Penmon asked me\nto watch the shop right now.\""
  },
  {
   "id": 2664,
@@ -565,7 +565,7 @@
    "D176:0ab8"
   ],
   "ja": "「そうだ、今回は俺と勝負してみないか？\n　俺に勝てばとっておきの賞品をやるが、\n　どうだ？」",
-  "en": ""
+  "en": "\"I know, why not have a match with me\nthis time? If you beat me, I'll give you\na special prize. How about it?\""
  },
  {
   "id": 2665,
@@ -573,7 +573,7 @@
    "D176:0b22"
   ],
   "ja": "「やったろうじゃん。」\n「ことわる。」",
-  "en": ""
+  "en": "\"You're on.\"\n\"No thanks.\""
  },
  {
   "id": 2666,
@@ -581,7 +581,7 @@
    "D176:0b54"
   ],
   "ja": "「勝負前にサカナをもらっておくぞ。」",
-  "en": ""
+  "en": "\"I'll take the fish before the match.\""
  },
  {
   "id": 2667,
@@ -589,7 +589,7 @@
    "D176:0c30"
   ],
   "ja": "「フッ、今日は勝たせてもらうぞ。\n　さあ、中へ。」",
-  "en": ""
+  "en": "\"Heh, I'll be winning today.\nNow, inside.\""
  },
  {
   "id": 2668,
@@ -597,7 +597,7 @@
    "D176:0c74"
   ],
   "ja": "「ペンモンの店番としてはサカナなしに\n　勝負するわけにはいかん。\n　残念だが出直してくるんだな。」",
-  "en": ""
+  "en": "\"As Penmon's shopkeeper, I can't play\na match without a fish.\nToo bad, but come back later.\""
  },
  {
   "id": 2669,
@@ -605,7 +605,7 @@
    "D176:0ce0"
   ],
   "ja": "「な…断るというのか…！」",
-  "en": ""
+  "en": "\"Wh... You refuse...!\""
  },
  {
   "id": 2670,
@@ -613,7 +613,7 @@
    "D176:0d10"
   ],
   "ja": "「ふはは、もうすこし頭をつかわないと\n　俺には勝てんぞ！またそのうち会おう。」",
-  "en": ""
+  "en": "\"Fuhaha, you'll have to use your head a bit\nmore to beat me! See you again sometime.\""
  },
  {
   "id": 2671,
@@ -621,7 +621,7 @@
    "D176:0d74"
   ],
   "ja": "「俺を相手に満点とは！\n　おまえはカーリングの天才か！？」",
-  "en": ""
+  "en": "\"A perfect score against me!\nAre you a curling genius!?\""
  },
  {
   "id": 2672,
@@ -629,7 +629,7 @@
    "D176:0e2c"
   ],
   "ja": "「くっ、さすがにやるな、{01:06}{05:00}{01:01}！\n　約そくの賞品だ。」",
-  "en": ""
+  "en": "\"Ngh, you really are good, {01:06}{05:00}{01:01}!\nHere's the promised prize.\""
  },
  {
   "id": 2673,
@@ -688,7 +688,7 @@
    "D214:07d8"
   ],
   "ja": "「持ち物がいっぱいだぞ！」",
-  "en": ""
+  "en": "\"Your belongings are full!\""
  },
  {
   "id": 2674,
@@ -696,7 +696,7 @@
    "D177:071e"
   ],
   "ja": "「あ、{01:06}{05:00}{01:01}！ボク、肉畑を倍に拡張\n　したよ。これからは１日に３つの巨大肉を\n　わけてあげられるよ。」",
-  "en": ""
+  "en": "\"Oh, {01:06}{05:00}{01:01}! I doubled the size of\nthe Meat Farm. From now on I can share\n3 Giant Meat a day with you.\""
  },
  {
   "id": 2675,
@@ -704,7 +704,7 @@
    "D177:078a"
   ],
   "ja": "「さらに余分にほしいなら、１つ５００｛｝\n　で売ってあげる。」",
-  "en": ""
+  "en": "\"If you want extra, I'll sell it\nfor 500 Bits each.\""
  },
  {
   "id": 2676,
@@ -712,7 +712,7 @@
    "D177:07ce"
   ],
   "ja": "「あと、これからはボクがタネモンに\n　かわって畑の番をすることにしたよ。\n　タネモンはどこかで休んでるみたい。」",
-  "en": ""
+  "en": "\"Also, from now on I'll watch the farm\ninstead of Tanemon. Tanemon seems\nto be resting somewhere.\""
  },
  {
   "id": 2677,
@@ -720,7 +720,7 @@
    "D177:085a"
   ],
   "ja": "「今日はいっぱい肉がとれましたよ！」",
-  "en": ""
+  "en": "\"We got lots of meat today!\""
  },
  {
   "id": 2678,
@@ -729,7 +729,7 @@
    "D177:0a4c"
   ],
   "ja": "「ん、巨大肉の持ちすぎだね。\n　今日のぶんはパスでいいよね。」",
-  "en": ""
+  "en": "\"Hm, you've got too much Giant Meat.\nIt's fine to skip today's share, right?\""
  },
  {
   "id": 2679,
@@ -738,7 +738,7 @@
    "D177:0aa2"
   ],
   "ja": "「ん、巨大肉の持ちすぎだね。\n　持てないぶんはぼくがもらうね。」",
-  "en": ""
+  "en": "\"Hm, you've got too much Giant Meat.\nI'll take the part you can't carry.\""
  },
  {
   "id": 2680,
@@ -747,7 +747,7 @@
    "D177:0aee"
   ],
   "ja": "{01:06}巨大肉{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}Giant Meat{01:01}!"
  },
  {
   "id": 2681,
@@ -755,7 +755,7 @@
    "D177:09b2"
   ],
   "ja": "{01:06}巨大肉{01:01}を５つ手に入れた！",
-  "en": ""
+  "en": "Got 5 {01:06}Giant Meat{01:01}!"
  },
  {
   "id": 2682,
@@ -763,7 +763,7 @@
    "D177:0a0a"
   ],
   "ja": "「ハイ、今日の分の巨大肉３つだよ。」",
-  "en": ""
+  "en": "\"Here, today's share, 3 Giant Meat.\""
  },
  {
   "id": 2683,
@@ -771,7 +771,7 @@
    "D177:0b62"
   ],
   "ja": "{01:06}巨大肉{01:01}を３つ手に入れた！",
-  "en": ""
+  "en": "Got 3 {01:06}Giant Meat{01:01}!"
  },
  {
   "id": 2684,
@@ -779,7 +779,7 @@
    "D177:0b8c"
   ],
   "ja": "「あしたになったら、次の分をあげるよ。\n　それとも今、１つ５００｛｝で買う？」",
-  "en": ""
+  "en": "\"Tomorrow I'll give you the next share.\nOr will you buy some now for 500 Bits each?\""
  },
  {
   "id": 2685,
@@ -787,7 +787,7 @@
    "D177:0c20"
   ],
   "ja": "「お金がたりないよ。」",
-  "en": ""
+  "en": "\"You don't have enough money.\""
  },
  {
   "id": 2686,
@@ -795,7 +795,7 @@
    "D177:0c82"
   ],
   "ja": "「まだ買う？」",
-  "en": ""
+  "en": "\"Buy more?\""
  },
  {
   "id": 2687,
@@ -803,7 +803,7 @@
    "D177:0cc6"
   ],
   "ja": "「じゃ、またあしたね。」",
-  "en": ""
+  "en": "\"Then, see you tomorrow.\""
  },
  {
   "id": 2688,
@@ -811,7 +811,7 @@
    "D177:0cf8"
   ],
   "ja": "「ケケケ！{01:06}{05:00}{01:01}、見ろ見ろ！」",
-  "en": ""
+  "en": "\"Kekeke! {01:06}{05:00}{01:01}, look, look!\""
  },
  {
   "id": 2689,
@@ -819,7 +819,7 @@
    "D177:0d30"
   ],
   "ja": "「ケケケ！極上の肉がモリモリ育つぜ！\n　{01:06}{05:00}{01:01}には１日３つ、極上肉を\n　タダでやる。」",
-  "en": ""
+  "en": "\"Kekeke! Prime meat is growin' like crazy!\nI'll give {01:06}{05:00}{01:01} 3 Prime Meat\na day for free.\""
  },
  {
   "id": 2690,
@@ -827,7 +827,7 @@
    "D177:0d8c"
   ],
   "ja": "「ケケ、さらに珍しいヤサイを育て始めたぞ！\n　好きなだけ買っていけ！」",
-  "en": ""
+  "en": "\"Keke, and I started growin' rare\nvegetables! Buy as many as ya like!\""
  },
  {
   "id": 2691,
@@ -835,7 +835,7 @@
    "D177:0dee"
   ],
   "ja": "「オス！今日は気分がいいからな、\n　極上肉を５つやるぜ。ケケ。」",
-  "en": ""
+  "en": "\"Yo! I'm in a good mood today,\nso I'll give ya 5 Prime Meat. Keke.\""
  },
  {
   "id": 2692,
@@ -844,7 +844,7 @@
    "D177:0ff8"
   ],
   "ja": "「極上肉の持ちすぎだぞ！\n　今日のぶんはいらねえな。」",
-  "en": ""
+  "en": "\"You've got too much Prime Meat!\nGuess ya don't need today's share.\""
  },
  {
   "id": 2693,
@@ -853,7 +853,7 @@
    "D177:1046"
   ],
   "ja": "「極上肉の持ちすぎだぞ！\n　持てないぶんはやらねえからな！」",
-  "en": ""
+  "en": "\"You've got too much Prime Meat!\nI ain't givin' ya what you can't carry!\""
  },
  {
   "id": 2694,
@@ -862,7 +862,7 @@
    "D177:108e"
   ],
   "ja": "{01:06}極上肉{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}Prime Meat{01:01}!"
  },
  {
   "id": 2695,
@@ -871,7 +871,7 @@
    "D177:10c8"
   ],
   "ja": "「なんだよオイ、\n　アイテムのもちすぎじゃねーか。」",
-  "en": ""
+  "en": "\"What the heck, hey,\nyou're carryin' too many items.\""
  },
  {
   "id": 2696,
@@ -879,7 +879,7 @@
    "D177:0f58"
   ],
   "ja": "{01:06}極上肉{01:01}を５つ手に入れた！",
-  "en": ""
+  "en": "Got 5 {01:06}Prime Meat{01:01}!"
  },
  {
   "id": 2697,
@@ -887,7 +887,7 @@
    "D177:0f7c"
   ],
   "ja": "「じゃまた明日だな。ケケケ！」",
-  "en": ""
+  "en": "\"Then see ya tomorrow. Kekeke!\""
  },
  {
   "id": 2698,
@@ -895,7 +895,7 @@
    "D177:0fb4"
   ],
   "ja": "「ケケケ、今日の分の極上肉×３だぜ！」",
-  "en": ""
+  "en": "\"Kekeke, today's share, Prime Meat x3!\""
  },
  {
   "id": 2699,
@@ -903,6 +903,6 @@
    "D177:1106"
   ],
   "ja": "{01:06}極上肉{01:01}を３つ手に入れた！",
-  "en": ""
+  "en": "Got 3 {01:06}Prime Meat{01:01}!"
  }
 ]

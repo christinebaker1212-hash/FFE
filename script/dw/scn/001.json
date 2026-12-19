@@ -245,7 +245,7 @@
    "M000:4dfe"
   ],
   "ja": "「方向キーでカーソルを動かして、{01:0A}ａ{01:01}ｈｉで\n　選んだ物が反対がわへ移動する。{01:05}ｄ{01:01}ｈｉで\n　１０個、{01:04}ｃ{01:01}ｈｉで全部移動するよ。」",
-  "en": "\"Move the cursor with the directional buttons. {01:0A}○{01:01} Button\nmoves the chosen item to the other side. {01:05}△{01:01} Button\nmoves 10 of them, {01:04}□{01:01} Button moves them all.\""
+  "en": "\"Use the directional buttons to move the cursor.\n{01:0A}○{01:01} Button moves the chosen item across,\n{01:05}△{01:01} Button moves 10, {01:04}□{01:01} Button moves all.\""
  },
  {
   "id": 131,

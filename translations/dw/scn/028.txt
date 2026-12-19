@@ -1,0 +1,292 @@
+@2800
+"It's become a fine town."
+@2801
+"To have made it this splendid... Amazing!"
+@2802
+"There's nothing left for me to say.
+Wonderful!"
+@2803
+"Welcome back, {01:06}{05:00}{01:01}."
+@2804
+"My job is Lord Jijimon's record keeper."
+@2805
+"My role is to record the information Lord
+Jijimon recalls day to day, rumors, and
+what I know, and pass it on to you."
+@2806
+"If you don't know what to do, come
+to me. You're sure to see the
+way forward."
+@2807
+"Every Digimon has gathered in this town.
+Thank you so much for all your work."
+@2808
+"Let me tell you the information I've
+gathered. Let's see..."
+@2809
+"And then..."
+@2810
+"Also..."
+@2811
+"Plant Digimon should be in forests.
+The closer a place is, the easier it is
+to overlook."
+@2812
+"Insect-type Digimon like greenery.
+Yes, like around this town..."
+@2813
+"Deep in Tropica Jungle, they say there's
+a strange maze-like forest. Its guardian
+is said to be a highly skilled Digimon."
+@2814
+"In the river, there is an old one waiting
+for someone."
+@2815
+"They say there's a Digimon that likes
+hot waterside places."
+@2816
+"Where there are graveyards, there are
+ghosts. Ghosts like to talk with people."
+@2817
+"They say the town's flower bed has some
+secret. When it comes to plants,
+it's best to ask a plant."
+@2818
+"The depths of the Ancient Dino Region are
+dangerous, but you'd still better
+investigate them."
+@2819
+"They say lava flows inside Overlook
+Mountain. It seems some Digimon like
+places like that."
+@2820
+"Taking a Digimon that likes hot places
+to a cold place... That is something
+you mustn't do, but..."
+@2821
+"There seem to be a surprising number of
+Digimon in Freezeland who'd come to town.
+Look especially to the west."
+@2822
+"There may or may not be a bird-type
+Digimon living at the highest point
+of the Great Canyon..."
+@2823
+"The Great Canyon is a tangled maze. Outsiders
+who wander in can't get out... It seems
+Digimon are no exception."
+@2824
+"Gear Savanna has nothing to block
+electricity, so it seems Digimon that
+use electricity as a weapon live there."
+@2825
+"They say a Digimon that's a very early
+riser appears in Misty Trees."
+@2826
+"They say an out-of-place shop stands in
+the Great Canyon, and an unexpected Digimon
+is running it."
+@2827
+"They say there's a Digimon with wings that
+can cross Overlook Mountain in one flight.
+You might meet it on the mountain."
+@2828
+"Gear Savanna is suited to Digimon that
+can't fly high. It's a wide land, but
+why not search it?"
+@2829
+"There may well be Digimon who hear rumors
+about you and come to challenge you."
+@2830
+"They say there's a Digimon who has a cave
+in Freezeland, and lures you into a
+strange game."
+@2831
+"A Digimon who keeps working away steadily...
+Once its role is done, you should invite
+it to this town."
+@2832
+"Misty Trees is a good area for hiding.
+Guiding Digimon who are in hiding
+is also your role."
+@2833
+"As the town grows, rumors about you will
+spread too. When that happens, go around
+the island once more."
+@2834
+"A big shadow that sometimes appears at
+Freezeland's Ice Floe Coast. Might
+that be a Digimon?"
+@2835
+"If there's a Digimon who likes collecting
+things, let's work together. Try going
+to Freezeland."
+@2836
+"They say a very rare Digimon very rarely
+appears atop Overlook Mountain and challenges
+you. Go 100 times and you'll meet it 3 times."
+@2837
+"There are Digimon in damp places like the
+Sewer too. If you solve their problems,
+they might move to the town..."
+@2838
+"They say there's an insect Digimon area
+beyond Dragon Eye Lake. How to cross the
+lake... Why not think it over while fishing?"
+@2839
+"They say machine Digimon, even once broken,
+repair themselves and are sometimes
+completely fixed before you know it."
+@2840
+"Don't lose sight of your goal out of fear
+of danger. You need the courage to ride even
+a dangerous cliff once to see for yourself."
+@2841
+"Listen to the words of the town.
+Don't miss what those in trouble
+have to say."
+@2842
+"It seems some villain has set up camp
+in a place with lots of traffic. He moved
+there recently, it seems, but could it be..."
+@2843
+"They say there's a buried shrine
+somewhere... Someone would have to
+dig it up."
+@2844
+"They say a very rare Digimon very rarely
+appears in the jungle and challenges you.
+Go 100 times and you'll meet it 3 times."
+@2845
+"Even monkeys fall from trees... There are
+Digimon in this world that live in trees too,
+but I wonder about them."
+@2846
+"They say a very rare Digimon very rarely
+appears in the iron town to the west and
+challenges you. Go 100 times, you'll meet it 3."
+@2847
+"There are rumors of an alien-type Digimon.
+It seems to appear regularly, so you
+might really meet it someday."
+@2848
+"They say there's a mysterious Digimon that
+appears where no one should be.
+In houses that lost their masters..."
+@2849
+"You should keep looking for Nanimon
+until you get the real treasure."
+@2850
+"It seems Vamdemon really is missing.
+If you solve the mysteries left in
+his mansion..."
+@2851
+"There should still be unknown Digimon...
+but there's something you need
+to do first!"
+@2852
+"The last Digimon is born in the last place...
+Do you understand what this means?"
+@2853
+"{01:06}{05:00}{01:01}, my wounds have healed, so I
+have decided to work too. You have truly
+done so much for me."
+@2854
+"I have the power to see the strength of
+a living thing's luck. I intend to make
+a business of it."
+@2855
+"If you're curious, please visit
+this shop. I won't charge
+you anything."
+@2856
+"Oh, curious about your luck?
+Then I'll tell your fortune."
+@2857
+"Hmm, hmm, mmm... Yah, hah!"
+@2858
+"................ Um, first......"
+@2859
+"Your overall luck is excellent."
+@2860
+"Your overall luck is good."
+@2861
+"Your overall luck is so-so."
+@2862
+"Your overall luck is lacking."
+@2863
+"Your overall luck is not good."
+@2864
+"Whatever you do will go well."
+@2865
+"A wonderful chance will come."
+@2866
+"Something memorable may happen."
+@2867
+"You may find something unexpected."
+@2868
+"Your questions will be answered."
+@2869
+"Your wallet will get fuller."
+@2870
+"You may get good news from a friend."
+@2871
+"It would be good to change your mood."
+@2872
+"Try going somewhere you don't usually go"
+@2873
+"You may have an interesting dream."
+@2874
+"Avoid wasting money."
+@2875
+"Your secret may get out."
+@2876
+"You'd better go to bed early."
+@2877
+"Watch out for forgetting things."
+@2878
+"A friend may take things out on you."
+@2879
+"Misfortunes may pile up..."
+@2880
+"You may meet someone you dislike."
+@2881
+"You may suffer a big loss..."
+@2882
+"Your lucky color is red."
+@2883
+"Your lucky color is white."
+@2884
+"Your lucky color is blue."
+@2885
+"Your lucky color is black."
+@2886
+"Your lucky color is green."
+@2887
+"Your lucky color is gray."
+@2888
+"Your lucky color is brown."
+@2889
+"Your lucky color is yellow."
+@2890
+"Your lucky color is purple."
+@2891
+"Your lucky color is gold."
+@2892
+"Lastly, your compatibility with {01:0A}{06:00}{01:01}..."
+@2893
+"Your compatibility is outstanding."
+@2894
+"It seems quite good."
+@2895
+"It's on the good side, if anything."
+@2896
+"It's so-so."
+@2897
+"It's not bad."
+@2898
+"Hello, {01:06}{05:00}{01:01}. Surprised?
+I bet you didn't think I'd open a clinic."
+@2899
+"Leave the treatment of illness and injury
+to me. It's not free, but I'll make it cheap!"

@@ -18,7 +18,7 @@ Gabumon joined the town!!!
 @1608
 "Hey, hey, are you for real?"
 @1609
-"Shut up, shut uuup~!"
+"Shut up, shut uuup!"
 @1610
 "Even I can do it when I have to!"
 @1611
@@ -102,7 +102,7 @@ No loss in collecting them, aru."
 "Huh."
 @1645
 "For now, I'll give you this for free, aru.
-Pleasure doing business, aru~"
+Pleasure doing business, aru"
 @1646
 "Oh! This is my card!"
 @1647

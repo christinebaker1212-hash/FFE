@@ -5,7 +5,7 @@
    "D180:04a2"
   ],
   "ja": "「りっぱな街になったのう。」",
-  "en": ""
+  "en": "\"It's become a fine town.\""
  },
  {
   "id": 2801,
@@ -13,7 +13,7 @@
    "D180:04d4"
   ],
   "ja": "「よくぞここまでりっぱに…すごいのう！」",
-  "en": ""
+  "en": "\"To have made it this splendid... Amazing!\""
  },
  {
   "id": 2802,
@@ -21,7 +21,7 @@
    "D180:0512"
   ],
   "ja": "「もうワシが言うことは何もない。\n　すばらしいぞい！」",
-  "en": ""
+  "en": "\"There's nothing left for me to say.\nWonderful!\""
  },
  {
   "id": 2803,
@@ -30,7 +30,7 @@
    "D181:1c50"
   ],
   "ja": "「おかえりなさい。{01:06}{05:00}{01:01}。」",
-  "en": ""
+  "en": "\"Welcome back, {01:06}{05:00}{01:01}.\""
  },
  {
   "id": 2804,
@@ -39,7 +39,7 @@
    "D181:1c74"
   ],
   "ja": "「私の仕事はジジモン様の記録係。」",
-  "en": ""
+  "en": "\"My job is Lord Jijimon's record keeper.\""
  },
  {
   "id": 2805,
@@ -48,7 +48,7 @@
    "D181:1c9e"
   ],
   "ja": "「日ごろよりジジモン様が思い出す情報や、\n　うわさ、そして私の知っていることを\n　記録し、あなたに伝える役割です。」",
-  "en": ""
+  "en": "\"My role is to record the information Lord\nJijimon recalls day to day, rumors, and\nwhat I know, and pass it on to you.\""
  },
  {
   "id": 2806,
@@ -57,7 +57,7 @@
    "D181:1d1a"
   ],
   "ja": "「何をするべきか分からなくなったら、\n　私のところへ来てください。きっと\n　道しるべが見えてくるはずです。」",
-  "en": ""
+  "en": "\"If you don't know what to do, come\nto me. You're sure to see the\nway forward.\""
  },
  {
   "id": 2807,
@@ -66,7 +66,7 @@
    "D181:1d9c"
   ],
   "ja": "「全てのデジモンがこの街に集まりました。\n　本当におつかれ様でした。」",
-  "en": ""
+  "en": "\"Every Digimon has gathered in this town.\nThank you so much for all your work.\""
  },
  {
   "id": 2808,
@@ -75,7 +75,7 @@
    "D181:1dec"
   ],
   "ja": "「私が集めた情報について話しましょう。\n　そうですね…」",
-  "en": ""
+  "en": "\"Let me tell you the information I've\ngathered. Let's see...\""
  },
  {
   "id": 2809,
@@ -84,7 +84,7 @@
    "D181:1e30"
   ],
   "ja": "「それから…」",
-  "en": ""
+  "en": "\"And then...\""
  },
  {
   "id": 2810,
@@ -93,7 +93,7 @@
    "D181:1e4a"
   ],
   "ja": "「それと…」",
-  "en": ""
+  "en": "\"Also...\""
  },
  {
   "id": 2811,
@@ -102,7 +102,7 @@
    "D181:1eb8"
   ],
   "ja": "「植物型のデジモンは森にいるはずです。\n　近いところほど見落としがちなものです。」",
-  "en": ""
+  "en": "\"Plant Digimon should be in forests.\nThe closer a place is, the easier it is\nto overlook.\""
  },
  {
   "id": 2812,
@@ -111,7 +111,7 @@
    "D181:1f46"
   ],
   "ja": "「虫タイプのデジモンは緑を好みます。\n　そう、この街のまわりのような…」",
-  "en": ""
+  "en": "\"Insect-type Digimon like greenery.\nYes, like around this town...\""
  },
  {
   "id": 2813,
@@ -119,7 +119,7 @@
    "D181:039a"
   ],
   "ja": "「トロピカジャングルの奥に、めいろ状の\n　変わった森があるそうです。その森の\n　番人はすご腕のデジモンだとか。」",
-  "en": ""
+  "en": "\"Deep in Tropica Jungle, they say there's\na strange maze-like forest. Its guardian\nis said to be a highly skilled Digimon.\""
  },
  {
   "id": 2814,
@@ -127,7 +127,7 @@
    "D181:0446"
   ],
   "ja": "「川には誰かを待っている古き者がいます。」",
-  "en": ""
+  "en": "\"In the river, there is an old one waiting\nfor someone.\""
  },
  {
   "id": 2815,
@@ -135,7 +135,7 @@
    "D181:04ac"
   ],
   "ja": "「暑い水辺を好むデジモンがいるそうです。」",
-  "en": ""
+  "en": "\"They say there's a Digimon that likes\nhot waterside places.\""
  },
  {
   "id": 2816,
@@ -143,7 +143,7 @@
    "D181:0512"
   ],
   "ja": "「墓場にはゴーストがつきもの。ゴーストは\n　人と話したがるものです。」",
-  "en": ""
+  "en": "\"Where there are graveyards, there are\nghosts. Ghosts like to talk with people.\""
  },
  {
   "id": 2817,
@@ -151,7 +151,7 @@
    "D181:0594"
   ],
   "ja": "「この街の花だんには何か秘密があるとか。\n　やはり植物のことは植物に聞くのがよい\n　でしょう。」",
-  "en": ""
+  "en": "\"They say the town's flower bed has some\nsecret. When it comes to plants,\nit's best to ask a plant.\""
  },
  {
   "id": 2818,
@@ -159,7 +159,7 @@
    "D181:0630"
   ],
   "ja": "「ダイノ古代境の奥は危険な場所ですが、\n　やはり調べてみたほうがよいでしょう。」",
-  "en": ""
+  "en": "\"The depths of the Ancient Dino Region are\ndangerous, but you'd still better\ninvestigate them.\""
  },
  {
   "id": 2819,
@@ -167,7 +167,7 @@
    "D181:06bc"
   ],
   "ja": "「ミハラシ山内部には溶岩が流れている\n　そうです。そんな場所を好むデジモンも\n　いるようです。」",
-  "en": ""
+  "en": "\"They say lava flows inside Overlook\nMountain. It seems some Digimon like\nplaces like that.\""
  },
  {
   "id": 2820,
@@ -175,7 +175,7 @@
    "D181:0758"
   ],
   "ja": "「寒いところに、暑いところが好きな\n　デジモンをつれていく…やっては\n　いけないことですが…」",
-  "en": ""
+  "en": "\"Taking a Digimon that likes hot places\nto a cold place... That is something\nyou mustn't do, but...\""
  },
  {
   "id": 2821,
@@ -183,7 +183,7 @@
    "D181:07f2"
   ],
   "ja": "「フリーズランドには街に来てくれそうな\n　デジモンが意外に多くいるようです。\n　西のほうを特に探してみてください。」",
-  "en": ""
+  "en": "\"There seem to be a surprising number of\nDigimon in Freezeland who'd come to town.\nLook especially to the west.\""
  },
  {
   "id": 2822,
@@ -191,7 +191,7 @@
    "D181:08a2"
   ],
   "ja": "「グレートキャニオンの最も高い所に\n　住んでいる鳥形のデジモンがいるとか、\n　いないとか…」",
-  "en": ""
+  "en": "\"There may or may not be a bird-type\nDigimon living at the highest point\nof the Great Canyon...\""
  },
  {
   "id": 2823,
@@ -199,7 +199,7 @@
    "D181:093a"
   ],
   "ja": "「グレートキャニオンはいりくんだ地形です。\n　よそ者が入りこむと出られなくなってしまう\n　…デジモンも例外ではないようです。」",
-  "en": ""
+  "en": "\"The Great Canyon is a tangled maze. Outsiders\nwho wander in can't get out... It seems\nDigimon are no exception.\""
  },
  {
   "id": 2824,
@@ -207,7 +207,7 @@
    "D181:09f4"
   ],
   "ja": "「ギアサバンナでは電気をさえぎるものが\n　ないので、電気を武器にするデジモンが\n　住んでいるようです。」",
-  "en": ""
+  "en": "\"Gear Savanna has nothing to block\nelectricity, so it seems Digimon that\nuse electricity as a weapon live there.\""
  },
  {
   "id": 2825,
@@ -215,7 +215,7 @@
    "D181:0a98"
   ],
   "ja": "「ミスティツリーズには、とても\n　朝早起きのデジモンが現われる\n　という話です。」",
-  "en": ""
+  "en": "\"They say a Digimon that's a very early\nriser appears in Misty Trees.\""
  },
  {
   "id": 2826,
@@ -223,7 +223,7 @@
    "D181:0b26"
   ],
   "ja": "「グレートキャニオンに場違いな店が\n　立っていて、意外なデジモンが店主をして\n　いるそうです。」",
-  "en": ""
+  "en": "\"They say an out-of-place shop stands in\nthe Great Canyon, and an unexpected Digimon\nis running it.\""
  },
  {
   "id": 2827,
@@ -231,7 +231,7 @@
    "D181:0bc2"
   ],
   "ja": "「ミハラシ山をひと飛びでこえる羽をもった\n　デジモンがいるそうです。山で会えるかも\n　しれないですよ。」",
-  "en": ""
+  "en": "\"They say there's a Digimon with wings that\ncan cross Overlook Mountain in one flight.\nYou might meet it on the mountain.\""
  },
  {
   "id": 2828,
@@ -239,7 +239,7 @@
    "D181:0c6a"
   ],
   "ja": "「ギアサバンナは高く空を飛べないデジモンが\n　くらすのにてきしています。広い土地ですが\n　探してみてはどうでしょう。」",
-  "en": ""
+  "en": "\"Gear Savanna is suited to Digimon that\ncan't fly high. It's a wide land, but\nwhy not search it?\""
  },
  {
   "id": 2829,
@@ -247,7 +247,7 @@
    "D181:0d1c"
   ],
   "ja": "「あなたのうわさを聞いて挑戦しにやって来る\n　ようなデジモンがいないとも限りません。」",
-  "en": ""
+  "en": "\"There may well be Digimon who hear rumors\nabout you and come to challenge you.\""
  },
  {
   "id": 2830,
@@ -255,7 +255,7 @@
    "D181:0dae"
   ],
   "ja": "「フリーズランドに洞くつをかまえ、奇妙な\n　遊びにさそいこむというデジモンがいる\n　そうです。」",
-  "en": ""
+  "en": "\"They say there's a Digimon who has a cave\nin Freezeland, and lures you into a\nstrange game.\""
  },
  {
   "id": 2831,
@@ -263,7 +263,7 @@
    "D181:0e4a"
   ],
   "ja": "「地道に仕事を続けている…そんなデジモン\n　は、役目を終えたらこの街にさそうべき\n　でしょう。」",
-  "en": ""
+  "en": "\"A Digimon who keeps working away steadily...\nOnce its role is done, you should invite\nit to this town.\""
  },
  {
   "id": 2832,
@@ -271,7 +271,7 @@
    "D181:0ee6"
   ],
   "ja": "「ミスティツリーズは、隠れるのによい\n　地域です。隠れたデジモンを導いてあげる\n　のも、あなたの役目ですよ。」",
-  "en": ""
+  "en": "\"Misty Trees is a good area for hiding.\nGuiding Digimon who are in hiding\nis also your role.\""
  },
  {
   "id": 2833,
@@ -279,7 +279,7 @@
    "D181:0f90"
   ],
   "ja": "「街が発展すれば、あなたのうわさも広まり\n　ます。その時はもう一度島をめぐってみて\n　ください。」",
-  "en": ""
+  "en": "\"As the town grows, rumors about you will\nspread too. When that happens, go around\nthe island once more.\""
  },
  {
   "id": 2834,
@@ -287,7 +287,7 @@
    "D181:102e"
   ],
   "ja": "「フリーズランドの流氷海岸に時々現われる\n　大きな影。あれはデジモンなのではないで\n　しょうか。」",
-  "en": ""
+  "en": "\"A big shadow that sometimes appears at\nFreezeland's Ice Floe Coast. Might\nthat be a Digimon?\""
  },
  {
   "id": 2835,
@@ -295,7 +295,7 @@
    "D181:10cc"
   ],
   "ja": "「物を集めるのが好きなデジモンがいたら\n　協力しあいましょう。フリーズランドに\n　行ってみてください。」",
-  "en": ""
+  "en": "\"If there's a Digimon who likes collecting\nthings, let's work together. Try going\nto Freezeland.\""
  },
  {
   "id": 2836,
@@ -303,7 +303,7 @@
    "D181:1170"
   ],
   "ja": "「ミハラシ山の上に、とても珍しいデジモンが\n　ごくまれに現われ、戦いを挑んでくるとか。\n　１００回行けば３回は会えるでしょう。」",
-  "en": ""
+  "en": "\"They say a very rare Digimon very rarely\nappears atop Overlook Mountain and challenges\nyou. Go 100 times and you'll meet it 3 times.\""
  },
  {
   "id": 2837,
@@ -311,7 +311,7 @@
    "D181:122c"
   ],
   "ja": "「下水道などジメジメした場所にもデジモンは\n　います。悩みを解決してあげれば、街へ\n　引っこしてくれるかも…」",
-  "en": ""
+  "en": "\"There are Digimon in damp places like the\nSewer too. If you solve their problems,\nthey might move to the town...\""
  },
  {
   "id": 2838,
@@ -319,7 +319,7 @@
    "D181:12d6"
   ],
   "ja": "「竜の目の湖の向こうに、虫デジモンエリアが\n　あるそうです。どうやって湖をこえるか…\n　釣りでもして考えてみてはどうです？」",
-  "en": ""
+  "en": "\"They say there's an insect Digimon area\nbeyond Dragon Eye Lake. How to cross the\nlake... Why not think it over while fishing?\""
  },
  {
   "id": 2839,
@@ -327,7 +327,7 @@
    "D181:138e"
   ],
   "ja": "「機械のデジモンは一度壊れても自己修復して\n　いつのまにか完全に直っていることがある\n　そうです。」",
-  "en": ""
+  "en": "\"They say machine Digimon, even once broken,\nrepair themselves and are sometimes\ncompletely fixed before you know it.\""
  },
  {
   "id": 2840,
@@ -335,7 +335,7 @@
    "D181:142e"
   ],
   "ja": "「危険を恐れるあまり、目的を見失っては\n　いけません。危険なガケも、一度乗って\n　確かめるぐらいの勇気が必要です。」",
-  "en": ""
+  "en": "\"Don't lose sight of your goal out of fear\nof danger. You need the courage to ride even\na dangerous cliff once to see for yourself.\""
  },
  {
   "id": 2841,
@@ -343,7 +343,7 @@
    "D181:14de"
   ],
   "ja": "「街の言葉に耳をかたむけてください。\n　困っている人の話を聞き逃しては\n　いけません。」",
-  "en": ""
+  "en": "\"Listen to the words of the town.\nDon't miss what those in trouble\nhave to say.\""
  },
  {
   "id": 2842,
@@ -351,7 +351,7 @@
    "D181:1572"
   ],
   "ja": "「行き来がさかんな場所に陣取っている\n　悪者がいるようです。最近引っこしてきた\n　ようですが、もしや…」",
-  "en": ""
+  "en": "\"It seems some villain has set up camp\nin a place with lots of traffic. He moved\nthere recently, it seems, but could it be...\""
  },
  {
   "id": 2843,
@@ -359,7 +359,7 @@
    "D181:1616"
   ],
   "ja": "「うもれたほこらがどこかにあるそうですが…\n　誰かに掘ってもらわないことには。」",
-  "en": ""
+  "en": "\"They say there's a buried shrine\nsomewhere... Someone would have to\ndig it up.\""
  },
  {
   "id": 2844,
@@ -367,7 +367,7 @@
    "D181:16a2"
   ],
   "ja": "「ジャングルには、とても珍しいデジモンが\n　ごくまれに現われ、戦いを挑んでくるとか。\n　１００回行けば３回は会えるでしょう。」",
-  "en": ""
+  "en": "\"They say a very rare Digimon very rarely\nappears in the jungle and challenges you.\nGo 100 times and you'll meet it 3 times.\""
  },
  {
   "id": 2845,
@@ -375,7 +375,7 @@
    "D181:175c"
   ],
   "ja": "「猿も木から…。この世界にも木に住んでいる\n　デジモンがいますが、はたしてどうでしょう\n　ね。」",
-  "en": ""
+  "en": "\"Even monkeys fall from trees... There are\nDigimon in this world that live in trees too,\nbut I wonder about them.\""
  },
  {
   "id": 2846,
@@ -383,7 +383,7 @@
    "D181:17f8"
   ],
   "ja": "「西の鉄の町には、とても珍しいデジモンが\n　ごくまれに現われ、戦いを挑んでくるとか。\n　１００回行けば３回は会えるでしょう。」",
-  "en": ""
+  "en": "\"They say a very rare Digimon very rarely\nappears in the iron town to the west and\nchallenges you. Go 100 times, you'll meet it 3.\""
  },
  {
   "id": 2847,
@@ -391,7 +391,7 @@
    "D181:18b2"
   ],
   "ja": "「宇宙人型デジモンのうわさがあります。\n　定期的に現われているようですから、いつか\n　本当に会えるかもしれません。」",
-  "en": ""
+  "en": "\"There are rumors of an alien-type Digimon.\nIt seems to appear regularly, so you\nmight really meet it someday.\""
  },
  {
   "id": 2848,
@@ -399,7 +399,7 @@
    "D181:1962"
   ],
   "ja": "「誰もいないはずの場所に現われる、不思議な\n　デジモンがいるそうです。\n　あるじを失った家などにいるとか…」",
-  "en": ""
+  "en": "\"They say there's a mysterious Digimon that\nappears where no one should be.\nIn houses that lost their masters...\""
  },
  {
   "id": 2849,
@@ -407,7 +407,7 @@
    "D181:1a0a"
   ],
   "ja": "「本当の宝をもらうまでは、ナニモンを\n　探しつづけるべきでしょう。」",
-  "en": ""
+  "en": "\"You should keep looking for Nanimon\nuntil you get the real treasure.\""
  },
  {
   "id": 2850,
@@ -415,7 +415,7 @@
    "D181:1a8a"
   ],
   "ja": "「どうやらヴァンデモンは本当に行方不明の\n　ようです。彼の館に残された謎をといて\n　ゆけば…」",
-  "en": ""
+  "en": "\"It seems Vamdemon really is missing.\nIf you solve the mysteries left in\nhis mansion...\""
  },
  {
   "id": 2851,
@@ -423,7 +423,7 @@
    "D181:1b24"
   ],
   "ja": "「まだ未知のデジモンがいるはずですが…\n　あなたには先にやらなくてはならないことが\n　あります！」",
-  "en": ""
+  "en": "\"There should still be unknown Digimon...\nbut there's something you need\nto do first!\""
  },
  {
   "id": 2852,
@@ -431,7 +431,7 @@
    "D181:1bc6"
   ],
   "ja": "「最後のデジモンは最後の場所に生まれる…\n　あなたにはこの意味がわかりますか？」",
-  "en": ""
+  "en": "\"The last Digimon is born in the last place...\nDo you understand what this means?\""
  },
  {
   "id": 2853,
@@ -440,7 +440,7 @@
    "D182:0a88"
   ],
   "ja": "「{01:06}{05:00}{01:01}、傷がいえたので、私も\n　働くことにしました。あなた方には本当に\n　お世話になりました。」",
-  "en": ""
+  "en": "\"{01:06}{05:00}{01:01}, my wounds have healed, so I\nhave decided to work too. You have truly\ndone so much for me.\""
  },
  {
   "id": 2854,
@@ -449,7 +449,7 @@
    "D182:0af0"
   ],
   "ja": "「私は生物の運の力を見通す力を持って\n　います。これを商売にするつもりです。」",
-  "en": ""
+  "en": "\"I have the power to see the strength of\na living thing's luck. I intend to make\na business of it.\""
  },
  {
   "id": 2855,
@@ -458,7 +458,7 @@
    "D182:0b44"
   ],
   "ja": "「あなたも気になったならこの店を\n　訪ねてみてください。あなたからお代は\n　いただきませんから。」",
-  "en": ""
+  "en": "\"If you're curious, please visit\nthis shop. I won't charge\nyou anything.\""
  },
  {
   "id": 2856,
@@ -467,7 +467,7 @@
    "D182:0bb0"
   ],
   "ja": "「おや、自分の運が気になりますか。\n　それでは占いましょう。」",
-  "en": ""
+  "en": "\"Oh, curious about your luck?\nThen I'll tell your fortune.\""
  },
  {
   "id": 2857,
@@ -476,7 +476,7 @@
    "D182:0bf4"
   ],
   "ja": "「ふむふむ、うーむ…やっ、はっ！」",
-  "en": ""
+  "en": "\"Hmm, hmm, mmm... Yah, hah!\""
  },
  {
   "id": 2858,
@@ -485,7 +485,7 @@
    "D182:0c20"
   ],
   "ja": "「……………。えー、まず……」",
-  "en": ""
+  "en": "\"................ Um, first......\""
  },
  {
   "id": 2859,
@@ -494,7 +494,7 @@
    "D182:0c9a"
   ],
   "ja": "「全体運は絶好調です。」",
-  "en": ""
+  "en": "\"Your overall luck is excellent.\""
  },
  {
   "id": 2860,
@@ -503,7 +503,7 @@
    "D182:0cee"
   ],
   "ja": "「全体運は良好です。」",
-  "en": ""
+  "en": "\"Your overall luck is good.\""
  },
  {
   "id": 2861,
@@ -512,7 +512,7 @@
    "D182:0d50"
   ],
   "ja": "「全体運はまあまあです。」",
-  "en": ""
+  "en": "\"Your overall luck is so-so.\""
  },
  {
   "id": 2862,
@@ -521,7 +521,7 @@
    "D182:0db6"
   ],
   "ja": "「全体運はもうひとつです。」",
-  "en": ""
+  "en": "\"Your overall luck is lacking.\""
  },
  {
   "id": 2863,
@@ -530,7 +530,7 @@
    "D182:0e1e"
   ],
   "ja": "「全体運は良くありません。」",
-  "en": ""
+  "en": "\"Your overall luck is not good.\""
  },
  {
   "id": 2864,
@@ -539,7 +539,7 @@
    "D182:0e76"
   ],
   "ja": "「何をやってもうまくいくでしょう。」",
-  "en": ""
+  "en": "\"Whatever you do will go well.\""
  },
  {
   "id": 2865,
@@ -548,7 +548,7 @@
    "D182:0ea6"
   ],
   "ja": "「素晴らしいチャンスが訪れます。」",
-  "en": ""
+  "en": "\"A wonderful chance will come.\""
  },
  {
   "id": 2866,
@@ -557,7 +557,7 @@
    "D182:0ed4"
   ],
   "ja": "「記念になる出来事があるかも。」",
-  "en": ""
+  "en": "\"Something memorable may happen.\""
  },
  {
   "id": 2867,
@@ -566,7 +566,7 @@
    "D182:0f00"
   ],
   "ja": "「意外な見つかり物があるかも。」",
-  "en": ""
+  "en": "\"You may find something unexpected.\""
  },
  {
   "id": 2868,
@@ -575,7 +575,7 @@
    "D182:0f2c"
   ],
   "ja": "「疑問が解決するでしょう。」",
-  "en": ""
+  "en": "\"Your questions will be answered.\""
  },
  {
   "id": 2869,
@@ -584,7 +584,7 @@
    "D182:0f54"
   ],
   "ja": "「サイフの中身が増えるでしょう。」",
-  "en": ""
+  "en": "\"Your wallet will get fuller.\""
  },
  {
   "id": 2870,
@@ -593,7 +593,7 @@
    "D182:0f82"
   ],
   "ja": "「友達から良いしらせがあるかも。」",
-  "en": ""
+  "en": "\"You may get good news from a friend.\""
  },
  {
   "id": 2871,
@@ -602,7 +602,7 @@
    "D182:0fb0"
   ],
   "ja": "「気分を変えてみると良いでしょう。」",
-  "en": ""
+  "en": "\"It would be good to change your mood.\""
  },
  {
   "id": 2872,
@@ -610,7 +610,7 @@
    "D182:0578"
   ],
   "ja": "「いつもとちがう所へ行ってみましょう」",
-  "en": ""
+  "en": "\"Try going somewhere you don't usually go\""
  },
  {
   "id": 2873,
@@ -618,7 +618,7 @@
    "D182:05aa"
   ],
   "ja": "「面白い夢を見るかもしれません。」",
-  "en": ""
+  "en": "\"You may have an interesting dream.\""
  },
  {
   "id": 2874,
@@ -626,7 +626,7 @@
    "D182:05d8"
   ],
   "ja": "「ムダづかいはひかえましょう。」",
-  "en": ""
+  "en": "\"Avoid wasting money.\""
  },
  {
   "id": 2875,
@@ -634,7 +634,7 @@
    "D182:0604"
   ],
   "ja": "「秘密がばれてしまうかもしれません。」",
-  "en": ""
+  "en": "\"Your secret may get out.\""
  },
  {
   "id": 2876,
@@ -642,7 +642,7 @@
    "D182:0636"
   ],
   "ja": "「早寝したほうがよいでしょう。」",
-  "en": ""
+  "en": "\"You'd better go to bed early.\""
  },
  {
   "id": 2877,
@@ -650,7 +650,7 @@
    "D182:0662"
   ],
   "ja": "「忘れ物に注意しましょう。」",
-  "en": ""
+  "en": "\"Watch out for forgetting things.\""
  },
  {
   "id": 2878,
@@ -658,7 +658,7 @@
    "D182:068a"
   ],
   "ja": "「友達にやつあたりされるかも。」",
-  "en": ""
+  "en": "\"A friend may take things out on you.\""
  },
  {
   "id": 2879,
@@ -666,7 +666,7 @@
    "D182:06b6"
   ],
   "ja": "「災難が重なるかも…」",
-  "en": ""
+  "en": "\"Misfortunes may pile up...\""
  },
  {
   "id": 2880,
@@ -674,7 +674,7 @@
    "D182:06d8"
   ],
   "ja": "「嫌いな人に出会うかも。」",
-  "en": ""
+  "en": "\"You may meet someone you dislike.\""
  },
  {
   "id": 2881,
@@ -682,7 +682,7 @@
    "D182:06fe"
   ],
   "ja": "「大きなそんをするかも…」",
-  "en": ""
+  "en": "\"You may suffer a big loss...\""
  },
  {
   "id": 2882,
@@ -690,7 +690,7 @@
    "D182:0734"
   ],
   "ja": "「ラッキーカラーは赤です。」",
-  "en": ""
+  "en": "\"Your lucky color is red.\""
  },
  {
   "id": 2883,
@@ -698,7 +698,7 @@
    "D182:0768"
   ],
   "ja": "「ラッキーカラーは白です。」",
-  "en": ""
+  "en": "\"Your lucky color is white.\""
  },
  {
   "id": 2884,
@@ -706,7 +706,7 @@
    "D182:079c"
   ],
   "ja": "「ラッキーカラーは青です。」",
-  "en": ""
+  "en": "\"Your lucky color is blue.\""
  },
  {
   "id": 2885,
@@ -714,7 +714,7 @@
    "D182:07d0"
   ],
   "ja": "「ラッキーカラーは黒です。」",
-  "en": ""
+  "en": "\"Your lucky color is black.\""
  },
  {
   "id": 2886,
@@ -722,7 +722,7 @@
    "D182:0804"
   ],
   "ja": "「ラッキーカラーは緑です。」",
-  "en": ""
+  "en": "\"Your lucky color is green.\""
  },
  {
   "id": 2887,
@@ -730,7 +730,7 @@
    "D182:0838"
   ],
   "ja": "「ラッキーカラーはグレーです。」",
-  "en": ""
+  "en": "\"Your lucky color is gray.\""
  },
  {
   "id": 2888,
@@ -738,7 +738,7 @@
    "D182:0870"
   ],
   "ja": "「ラッキーカラーは茶色です。」",
-  "en": ""
+  "en": "\"Your lucky color is brown.\""
  },
  {
   "id": 2889,
@@ -746,7 +746,7 @@
    "D182:08a6"
   ],
   "ja": "「ラッキーカラーは黄色です。」",
-  "en": ""
+  "en": "\"Your lucky color is yellow.\""
  },
  {
   "id": 2890,
@@ -754,7 +754,7 @@
    "D182:08dc"
   ],
   "ja": "「ラッキーカラーはむらさきです。」",
-  "en": ""
+  "en": "\"Your lucky color is purple.\""
  },
  {
   "id": 2891,
@@ -762,7 +762,7 @@
    "D182:0916"
   ],
   "ja": "「ラッキーカラーは金色です。」",
-  "en": ""
+  "en": "\"Your lucky color is gold.\""
  },
  {
   "id": 2892,
@@ -770,7 +770,7 @@
    "D182:0940"
   ],
   "ja": "「最後に、{01:0A}{06:00}{01:01}との相性ですが…」",
-  "en": ""
+  "en": "\"Lastly, your compatibility with {01:0A}{06:00}{01:01}...\""
  },
  {
   "id": 2893,
@@ -778,7 +778,7 @@
    "D182:097a"
   ],
   "ja": "「ばつぐんに良い相性です。」",
-  "en": ""
+  "en": "\"Your compatibility is outstanding.\""
  },
  {
   "id": 2894,
@@ -786,7 +786,7 @@
    "D182:09ae"
   ],
   "ja": "「なかなか良いようです。」",
-  "en": ""
+  "en": "\"It seems quite good.\""
  },
  {
   "id": 2895,
@@ -794,7 +794,7 @@
    "D182:09e0"
   ],
   "ja": "「どちらかといえば良いほうです。」",
-  "en": ""
+  "en": "\"It's on the good side, if anything.\""
  },
  {
   "id": 2896,
@@ -802,7 +802,7 @@
    "D182:0a1a"
   ],
   "ja": "「まあまあです。」",
-  "en": ""
+  "en": "\"It's so-so.\""
  },
  {
   "id": 2897,
@@ -810,7 +810,7 @@
    "D182:0a44"
   ],
   "ja": "「悪くはありません。」",
-  "en": ""
+  "en": "\"It's not bad.\""
  },
  {
   "id": 2898,
@@ -819,7 +819,7 @@
    "D183:0b38"
   ],
   "ja": "「やあ、{01:06}{05:00}{01:01}。おどろいたかね？\n　私が医院を開くとは思わなかったろう。」",
-  "en": ""
+  "en": "\"Hello, {01:06}{05:00}{01:01}. Surprised?\nI bet you didn't think I'd open a clinic.\""
  },
  {
   "id": 2899,
@@ -828,6 +828,6 @@
    "D183:0b88"
   ],
   "ja": "「病気やケガの治療は私に任せてくれ。\n　タダとは言わないが格安にしておくよ！」",
-  "en": ""
+  "en": "\"Leave the treatment of illness and injury\nto me. It's not free, but I'll make it cheap!\""
  }
 ]

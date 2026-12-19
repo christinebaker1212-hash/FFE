@@ -1,0 +1,285 @@
+@3100
+"Hyo? Ya want me to save ya? Sure, fine."
+@3101
+"Gah, way off base!
+Well, it works out in the end anyway."
+@3102
+"A helper, huh. Or should I say, a helpermon.
+Hekohekohekoheko. Hekoheko. Heko!"
+@3103
+"............ Well, anyway, come to our town.
+Hey, do you know where it is?"
+@3104
+"I know, I'm tellin' ya! Pretty much."
+@3105
+Numemon joined the town!!!
+@3106
+"Munch, munch."
+@3107
+"Fohahee."
+@3108
+"DO YOU HAVE BUSINESS WITH ME?"
+@3109
+"DO NOT MOVE!"
+@3110
+"WAIT! WHEN I SAY WAIT, WAIT!"
+@3111
+"I SHALL ATTEND TO YOU LATER."
+@3112
+"......ARE YOU... {01:06}{05:00}{01:01}?"
+@3113
+"A skeleton Digimon!"
+@3114
+"......ARE YOU... {01:0A}{06:00}{01:01}?"
+@3115
+"I can't feel any life from this guy...
+But I can feel bloodlust...!
+Did he get Vamdemon?!"
+@3116
+"NO... ANSWER... ATTACKING."
+@3117
+"...ATTACK... TTACKING... ATTACK... ING..."
+@3118
+"We have to hurry and save Vamdemon."
+@3119
+"So... you've finally come this far."
+@3120
+"Are you the mastermind!?"
+@3121
+"Sorry, but no.
+I am MetalGreymon!"
+@3122
+"I'll deal with you later! Out of the way!"
+@3123
+"I can't do that. My job is to keep you
+from going any further."
+@3124
+"(Ngh... I'd like to save our strength here,
+but he's not someone who'll let me...)"
+@3125
+"Now, here I come!"
+@3126
+"Ugh... mm... where...?"
+@3127
+"You're back to your senses!"
+@3128
+"So it seems..."
+@3129
+"Heh... If you defeat him, we may
+meet again. Until then,
+I'll disappear."
+@3130
+"Hi, hi.
+Do you know about Digimon cards?"
+@3131
+"I'm collecting Meramon cards.
+If you bring me one, I'll buy it
+for 1500 Bits."
+@3132
+"Hand it over."
+"Don't hand it over."
+@3133
+"Wow, I'm so happy. Thanks."
+@3134
+"Still hot, you say?
+That's right, a Digimon that doesn't like
+heat might get sick."
+@3135
+"The lava's gone and hardened!
+Hmph, hmph."
+@3136
+"Oh, {01:06}{05:00}{01:01}. Well done."
+@3137
+"Agumon came to town a moment ago.
+Look, he's started a business right there."
+@3138
+"Keep it up and bring more and
+more Digimon!"
+@3139
+"Palmon came here, and said something
+about making the Meat Farm bigger
+or somethin' like that."
+@3140
+"Mm, mm, we'll get lots of meat!"
+@3141
+"Kunemon came here, and said something
+about wanting to eat grass
+or somethin' like that."
+@3142
+"Mm, mm, I'd like him to eat the weeds
+that are in the way!"
+@3143
+"Centarumon came here, and said something
+about opening a clinic
+or somethin' like that."
+@3144
+"Mm, mm, now illness and injury are no worry!"
+@3145
+"Coelamon came here, and said something
+like 'Maybe I'll run a shop...'
+or somethin' like that."
+@3146
+"Mm, mm, the town is growing!"
+@3147
+"Betamon came here, and said something
+like 'Maybe I'll run a shop...'
+or somethin' like that."
+@3148
+"Bakemon came here, and said something
+I couldn't make heads or tails of."
+@3149
+"Mm, mm, well, that's fine too."
+@3150
+"Vegiemon came here, and said something
+about making the Meat Farm even bigger
+or somethin' like that."
+@3151
+"Mm, mm, now food is no worry!"
+@3152
+"Tyrannomon came here, and said something
+like 'My cooking is the best'
+or somethin' like that."
+@3153
+"Mm, mm, quite the sales pitch."
+@3154
+"Meramon came here, and said something
+like 'I am the chef of flames'
+or somethin' like that."
+@3155
+"Mm, mm, he's burning with enthusiasm!"
+@3156
+"Yukidarumon came here, and said this and
+that about snacks."
+@3157
+"Mm, mm, I like snacks too."
+@3158
+"Garurumon came here, and said something
+like 'Cooking, I could do'
+or somethin' like that."
+@3159
+"Mm, mm, he's surprisingly handy."
+@3160
+"Birdramon came here, and said something
+about taking on the role of linking the
+town and the outside or somethin' like that."
+@3161
+"Mm, mm, it sounds rather impressive."
+@3162
+"Shellmon came here, and said something
+about putting up a town bulletin board
+or somethin' like that."
+@3163
+"Mm, mm, the first step to an
+information society!"
+@3164
+"Elecmon came here, and said something
+about putting in lights
+or somethin' like that."
+@3165
+"Mm, mm, I hope it'll be a bright town."
+@3166
+"Cockatrimon came here, and said something
+about making some kind of statue
+or somethin' like that."
+@3167
+"Mm, mm, building a town with room to relax."
+@3168
+"Monochromon came here, and said something
+about joining as an item shop
+or somethin' like that."
+@3169
+"Mm, mm, a real professional, as expected!"
+@3170
+"Unimon came here, and said something
+about wanting to help with buying and
+selling or somethin' like that."
+@3171
+"Mm, mm, a fine attitude!"
+@3172
+"Patamon came here, and said something
+like 'Isn't there some fun job?'
+or somethin' like that."
+@3173
+"Mm, mm, I suggested an item shop
+or the like!"
+@3174
+"Piyomon came here, and said something
+like 'Any job you'd recommend?'
+or somethin' like that."
+@3175
+"Mm, mm, I recommended
+the item shop!"
+@3176
+"Greymon came here, and said something
+about building an Arena
+or somethin' like that."
+@3177
+"Mm, mm, I'd love to see it."
+@3178
+"Penmon came here, and said something
+about wanting to build a curling rink
+or somethin' like that."
+@3179
+"Mm, mm, things are getting quite varied."
+@3180
+"Angemon came here, and said something
+about recording stories
+or somethin' like that."
+@3181
+"Mm, mm, come to think of it, he's right next door!"
+@3182
+"Drimogemon came here, and said something
+about making treasure hunting his job
+or somethin' like that."
+@3183
+"Mm, mm, a job on a grand scale!"
+@3184
+"Gabumon came here, and said something
+about being stuck on what to do
+or somethin' like that."
+@3185
+"Mm, mm, I told him that if he's going to,
+he should do something on a grand scale."
+@3186
+"Igamon came here, and said something
+about training
+or somethin' like that."
+@3187
+"Mm, mm, it's good he's so hardworking."
+@3188
+"Whamon came here, and said something
+about standing in for the ferry
+or somethin' like that."
+@3189
+"Mm, mm, you'll be able to go there too!"
+@3190
+"Mojyamon came here, and said something
+about opening a general store
+or somethin' like that."
+@3191
+"Mm, mm, it seems a cut above the rest!"
+@3192
+"Mamemon came here, and said something
+about selling special items
+or somethin' like that."
+@3193
+"Mm, mm, I wonder what 'special' means?"
+@3194
+"Numemon came here, and said something
+like 'I wanna run a shop, but it's a
+secret' or somethin' like that."
+@3195
+"Mm, mm, it's already not a secret."
+@3196
+"Kabuterimon came here, and said something
+about training or modifying
+or somethin' like that."
+@3197
+"Mm, mm, did he go over to
+the Green Gym?"
+@3198
+"Kuwagamon came here, and said something
+like 'Where's Kabuterimon?'
+or somethin' like that."
+@3199
+"Mm, mm, so, where did he go?"

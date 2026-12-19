@@ -66,7 +66,7 @@ No loans, mukiki."
 @323
 "Oops, my items are full."
 @324
-"Muki, thanks for your business~"
+"Muki, thanks for your business"
 @325
 "People gotta spend money while it's alive."
 @326
@@ -107,7 +107,7 @@ MP was restored!
 @342
 "I'm gonna tell on you!"
 @343
-"Ahh~ youse, are youse perhapsh the
+"Ahh youse, are youse perhapsh the
 pershon makin' the town?"
 @344
 "Yeah, so?"
@@ -115,7 +115,7 @@ pershon makin' the town?"
 "Hmm, youse're lucky to meet meshelf, youse."
 @346
 "Meshelf may not look it, but I'm Perfect.
-So~ if youse win a match againsht meshelf,
+So if youse win a match againsht meshelf,
 I'll help with the town?"
 @347
 "All right, you're on."
@@ -129,7 +129,7 @@ Piccolomon joined the town!!!
 "Hmm, what a coward.
 Let'sh meet again shome time."
 @351
-"Come on, señorita!"
+"Come on, senorita!"
 @352
 "What's up? Amigo!"
 @353
@@ -183,7 +183,7 @@ Use an item?
 @375
 "Yo! I'm Vegiemon!"
 @376
-"That startled me~ A plant Digimon..."
+"That startled me A plant Digimon..."
 @377
 "Keke, by the way, do you like veggies?"
 @378

@@ -1,0 +1,224 @@
+@3400
+"Whoa, a Hououmon card!"
+@3401
+"Whoa, a HerculesKabuterimon card!"
+@3402
+"Whoa, a MegaSeadramon card!"
+@3403
+"Whoa, a TonosamaGekomon card!"
+@3404
+"Whoa, a Vamdemon card!"
+@3405
+"A MetalGreymon card!"
+@3406
+"A Mamemon card!"
+@3407
+"A Monzaemon card!"
+@3408
+"A SkullGreymon card!"
+@3409
+"A MetalMamemon card!"
+@3410
+"A Vademon card!"
+@3411
+"An Andromon card!"
+@3412
+"A Giromon card!"
+@3413
+"An Etemon card!"
+@3414
+"A Megadramon card!"
+@3415
+"A Piccolomon card!"
+@3416
+"A Digitamamon card!"
+@3417
+"A Gekomon card!"
+@3418
+"A WaruMonzaemon card!"
+@3419
+"A Jijimon card!"
+@3420
+"A Great King Sukamon card!"
+@3421
+"A Jureimon card!"
+@3422
+"A Guardromon card!"
+@3423
+"A Hagurumon card!"
+@3424
+"A Brachimon card!"
+@3425
+"A Greymon card."
+@3426
+"A Devimon card."
+@3427
+"An Airdramon card."
+@3428
+"A Tyrannomon card."
+@3429
+"A Meramon card."
+@3430
+"A Seadramon card."
+@3431
+"A Kabuterimon card."
+@3432
+"An Angemon card."
+@3433
+"A Birdramon card."
+@3434
+"A Garurumon card."
+@3435
+"A Yukidarumon card."
+@3436
+"A Whamon card."
+@3437
+"An Unimon card."
+@3438
+"An Ogremon card."
+@3439
+"A Shellmon card."
+@3440
+"A Centarumon card."
+@3441
+"A Bakemon card."
+@3442
+"A Drimogemon card."
+@3443
+"A Monochromon card."
+@3444
+"A Leomon card."
+@3445
+"A Coelamon card."
+@3446
+"A Cockatrimon card."
+@3447
+"A Kuwagamon card."
+@3448
+"A Mojyamon card."
+@3449
+"An Igamon card."
+@3450
+"A Penmon card, huh..."
+@3451
+"An Otamamon card, huh..."
+@3452
+"A Tentomon card, huh..."
+@3453
+"A Yanmamon card, huh..."
+@3454
+"A Gotsumon card, huh..."
+@3455
+"A Flarerizamon card, huh..."
+@3456
+"A ToyAgumon card, huh..."
+@3457
+"A PetitMeramon card, huh..."
+@3458
+"A Tankmon card, huh..."
+@3459
+"A Goburimon card, huh..."
+@3460
+"It's a Numemon card..."
+@3461
+"It's a Vegiemon card..."
+@3462
+"It's a Sukamon card..."
+@3463
+"It's a Nanimon card..."
+@3464
+"Once more."
+"That's enough."
+@3465
+"{01:0A}{06:00}{01:01} seems to have run out of
+strength from old age..."
+@3466
+"But just before dying, it laid the Digi-Egg
+you wished for, so it could inherit its
+abilities and be reborn."
+@3467
+"Now, which egg was it
+that you wished for?"
+@3468
+"You can rename {01:0A}{06:00}{01:01}.
+What will you do?"
+@3469
+"Change the name."
+"It's fine as it is."
+@3470
+"{01:0A}{06:00}{01:01}, is that right?"
+@3471
+"Rename."
+"OK."
+@3472
+"Come on, pull yourself together.
+To think it collapsed from illness."
+@3473
+"It still had Lives left, so
+{01:0A}{06:00}{01:01} survived, but..."
+@3474
+"You must be careful from now on."
+@3475
+"Ohhh, how terrible.
+You lost a battle and came back?"
+@3476
+"Your belongings may have been
+taken."
+@3477
+"As a law of this world,
+those who lose battles may have
+their belongings taken."
+@3478
+"There's a rumor that taken things are
+put up for sale somewhere.
+Don't give up."
+@3479
+"Ohhh, how terrible.
+{01:0A}{06:00}{01:01} has lost all
+its Lives?"
+@3480
+"It seems it summoned the last of its strength
+to lay a Digi-Egg just before dying..."
+@3481
+"Because it was in a dangerous state,
+its abilities were not passed on
+to the Digi-Egg..."
+@3482
+"Oh!? {01:0A}{06:00}{01:01} seems to have
+evolved in a special way."
+@3483
+　Tournaments Won
+`
+`
+@3484
+{X:12}D{X:36}C{X:60}B{X:84}A{X:108}S
+@3485
+{X:12}D{X:36}C{X:60}B{X:108}S
+@3486
+{X:12}D{X:36}C{X:84}A{X:108}S
+@3487
+{X:12}D{X:60}B{X:84}A{X:108}S
+@3488
+{X:36}C{X:60}B{X:84}A{X:108}S
+@3489
+{X:12}D{X:36}C{X:60}B{X:84}A
+@3490
+{X:12}D{X:36}C{X:108}S
+@3491
+{X:12}D{X:60}B{X:108}S
+@3492
+{X:12}D{X:84}A{X:108}S
+@3493
+{X:60}B{X:84}A{X:108}S
+@3494
+{X:36}C{X:84}A{X:108}S
+@3495
+{X:12}D{X:36}C{X:60}B
+@3496
+{X:12}D{X:36}C{X:84}A
+@3497
+{X:12}D{X:60}B{X:84}A
+@3498
+{X:36}C{X:60}B{X:84}A
+@3499
+{X:84}A{X:108}S

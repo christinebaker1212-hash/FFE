@@ -263,6 +263,6 @@ now is this note. Hmmm."
 "Ugh, it's locked.
 Who has a refrigerator like that?"
 @898
-"Grr~ He got me!"
+"Grr He got me!"
 @899
 "Master...? No!"

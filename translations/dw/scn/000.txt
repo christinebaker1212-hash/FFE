@@ -31,7 +31,7 @@ Merit Points{X:96}{0B:00}
 @13
 "I gave you a discount of {10:00}."
 @14
-"Wow, you came, you came~
+"Wow, you came, you came
 What are you gonna do?"
 @15
 "I have nothing to sell right now, aru."
@@ -43,7 +43,7 @@ What are you gonna do?"
 "I want to buy."
 "Maybe next time."
 @18
-"Yay, come again~"
+"Yay, come again"
 @19
 "Aww, what? Phooey."
 @20
@@ -62,7 +62,7 @@ Merit Points{X:96}{0B:00}x
 "I have nothing left to sell, aru."
 @27
 "{01:0A}{06:00}{01:01} is still teeny, huh?
-I'll knock {10:00} Bits off for you~"
+I'll knock {10:00} Bits off for you"
 @28
 "Welcome."
 @29

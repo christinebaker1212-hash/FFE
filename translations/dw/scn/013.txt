@@ -176,7 +176,7 @@ Entry requirement - None in particular
 Entry requirement - None in particular
 @1357
 -Grade S-
-`A tournament where the strongest Digimon gather.
+`A tournament of the strongest Digimon.
 `
 `
 `

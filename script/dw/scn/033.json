@@ -6,7 +6,7 @@
    "D212:1dcc"
   ],
   "ja": "「残念だったな。\n　また挑戦してくれよ。」",
-  "en": ""
+  "en": "\"Too bad.\nTry again sometime.\""
  },
  {
   "id": 3301,
@@ -15,7 +15,7 @@
    "D212:1e7a"
   ],
   "ja": "　\n優勝賞金２０００｛｝！\n　\n優勝賞品{01:06}ダブルフロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 2000 Bits!\n`\nGot the victory prize {01:06}Double Floppy{01:01}!"
  },
  {
   "id": 3302,
@@ -24,7 +24,7 @@
    "D212:1f1e"
   ],
   "ja": "　\n優勝賞金４０００｛｝！\n　\n優勝賞品{01:06}極上肉×３{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 4000 Bits!\n`\nGot the victory prize {01:06}Prime Meat x3{01:01}!"
  },
  {
   "id": 3303,
@@ -32,7 +32,7 @@
    "D212:0224"
   ],
   "ja": "　\n優勝賞金６０００｛｝！\n　\n優勝賞品{01:06}再生フロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 6000 Bits!\n`\nGot the victory prize {01:06}Revive Floppy{01:01}!"
  },
  {
   "id": 3304,
@@ -40,7 +40,7 @@
    "D212:032a"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}輝くたてがみ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Shining Mane{01:01}!"
  },
  {
   "id": 3305,
@@ -48,7 +48,7 @@
    "D212:0436"
   ],
   "ja": "　\n優勝賞金１００００｛｝！\n　\n優勝賞品{01:06}メタルパーツ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 10000 Bits!\n`\nGot the victory prize {01:06}Metal Parts{01:01}!"
  },
  {
   "id": 3306,
@@ -56,7 +56,7 @@
    "D212:04dc"
   ],
   "ja": "　\n優勝賞金１００００｛｝！\n　\n優勝賞品{01:06}死を呼ぶ骨{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 10000 Bits!\n`\nGot the victory prize {01:06}Death-Calling Bone{01:01}!"
  },
  {
   "id": 3307,
@@ -64,7 +64,7 @@
    "D212:057e"
   ],
   "ja": "　\n優勝賞金１００００｛｝！\n　\n優勝賞品{01:06}メガハンド{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 10000 Bits!\n`\nGot the victory prize {01:06}Mega Hand{01:01}!"
  },
  {
   "id": 3308,
@@ -73,7 +73,7 @@
    "D214:06e6"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}牙の化石{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Fang Fossil{01:01}!"
  },
  {
   "id": 3309,
@@ -82,7 +82,7 @@
    "D214:0782"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}ミスリル{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Mithril{01:01}!"
  },
  {
   "id": 3310,
@@ -90,7 +90,7 @@
    "D212:07be"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}鉄のヒヅメ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Iron Hoof{01:01}!"
  },
  {
   "id": 3311,
@@ -98,7 +98,7 @@
    "D212:085c"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}モノクロストーン{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Monochrome Stone{01:01}!"
  },
  {
   "id": 3312,
@@ -106,7 +106,7 @@
    "D212:0900"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}奇跡のルビー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Miracle Ruby{01:01}!"
  },
  {
   "id": 3313,
@@ -114,7 +114,7 @@
    "D212:09a0"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}炎のかけら{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Flame Shard{01:01}!"
  },
  {
   "id": 3314,
@@ -122,7 +122,7 @@
    "D212:0a3e"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}トゲこん棒{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Spiked Club{01:01}!"
  },
  {
   "id": 3315,
@@ -130,7 +130,7 @@
    "D212:0adc"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}聖なる角{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Holy Horn{01:01}!"
  },
  {
   "id": 3316,
@@ -138,7 +138,7 @@
    "D212:0b78"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}北極星の印{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}North Star Sign{01:01}!"
  },
  {
   "id": 3317,
@@ -146,7 +146,7 @@
    "D212:0c16"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}有機肥料{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Organic Fertilizer{01:01}!"
  },
  {
   "id": 3318,
@@ -154,7 +154,7 @@
    "D212:0cb2"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}サイバーパーツ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Cyber Parts{01:01}!"
  },
  {
   "id": 3319,
@@ -162,7 +162,7 @@
    "D212:0d54"
   ],
   "ja": "　\n優勝賞金８０００｛｝！\n　\n優勝賞品{01:06}サングラス{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 8000 Bits!\n`\nGot the victory prize {01:06}Sunglasses{01:01}!"
  },
  {
   "id": 3320,
@@ -170,7 +170,7 @@
    "D212:0df2"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}灰色の爪{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Gray Claw{01:01}!"
  },
  {
   "id": 3321,
@@ -178,7 +178,7 @@
    "D212:0e8e"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}白い羽{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}White Feather{01:01}!"
  },
  {
   "id": 3322,
@@ -186,7 +186,7 @@
    "D212:0f28"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}鋼のドリル{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Steel Drill{01:01}!"
  },
  {
   "id": 3323,
@@ -194,7 +194,7 @@
    "D212:0fc6"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}黒い羽{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Black Feather{01:01}!"
  },
  {
   "id": 3324,
@@ -202,7 +202,7 @@
    "D212:1060"
   ],
   "ja": "　\n準優勝賞金５００｛｝！\n　\n準優勝賞品{01:06}巨大肉×２{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 500 Bits!\n`\nGot the runner-up prize {01:06}Giant Meat x2{01:01}!"
  },
  {
   "id": 3325,
@@ -210,7 +210,7 @@
    "D212:10fc"
   ],
   "ja": "　\n準優勝賞金１０００｛｝！\n　\n準優勝賞品{01:06}極上肉{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 1000 Bits!\n`\nGot the runner-up prize {01:06}Prime Meat{01:01}!"
  },
  {
   "id": 3326,
@@ -218,7 +218,7 @@
    "D212:1196"
   ],
   "ja": "　\n準優勝賞金２０００｛｝！\n　\n準優勝賞品{01:06}大ＭＰフロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 2000 Bits!\n`\nGot the runner-up prize {01:06}Large MP Floppy{01:01}!"
  },
  {
   "id": 3327,
@@ -226,7 +226,7 @@
    "D212:123a"
   ],
   "ja": "　\n準優勝賞金３０００｛｝！\n　\n準優勝賞品{01:06}再生フロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 3000 Bits!\n`\nGot the runner-up prize {01:06}Revive Floppy{01:01}!"
  },
  {
   "id": 3328,
@@ -234,7 +234,7 @@
    "D212:12dc"
   ],
   "ja": "　\n準優勝賞金４０００｛｝！\n　\n準優勝賞品{01:06}超再生フロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 4000 Bits!\n`\nGot the runner-up prize {01:06}Super Revive Floppy{01:01}!"
  },
  {
   "id": 3329,
@@ -246,7 +246,7 @@
    "D212:1610"
   ],
   "ja": "　\n準優勝賞金２０００｛｝！\n　\n準優勝賞品{01:06}超回復フロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 2000 Bits!\n`\nGot the runner-up prize {01:06}Super Heal Floppy{01:01}!"
  },
  {
   "id": 3330,
@@ -260,7 +260,7 @@
    "D212:1a80"
   ],
   "ja": "　\n準優勝賞金３０００｛｝！\n　\n準優勝賞品{01:06}万能フロッピー{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 3000 Bits!\n`\nGot the runner-up prize {01:06}All-Purpose Floppy{01:01}!"
  },
  {
   "id": 3331,
@@ -271,7 +271,7 @@
    "D212:1d08"
   ],
   "ja": "　\n準優勝賞金２０００｛｝！\n　\n準優勝賞品{01:06}万能プラグイン{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 2000 Bits!\n`\nGot the runner-up prize {01:06}All-Purpose Plugin{01:01}!"
  },
  {
   "id": 3332,
@@ -281,7 +281,7 @@
    "D214:00da"
   ],
   "ja": "「げぇ、高いはん売機だなー。」",
-  "en": ""
+  "en": "\"Yikes, what a pricey vending machine.\""
  },
  {
   "id": 3333,
@@ -291,7 +291,7 @@
    "D214:0106"
   ],
   "ja": "肉　　　　　　　　　　　　　　３００｛｝\nデジタケ　　　　　　　　　　　６００｛｝\n買わない",
-  "en": ""
+  "en": "Meat{X:180}300 Bits\nDigi-Mushroom{X:180}600 Bits\nDon't buy"
  },
  {
   "id": 3334,
@@ -301,7 +301,7 @@
    "D214:0260"
   ],
   "ja": "{01:06}デジタケ{01:01}が出てきた！",
-  "en": ""
+  "en": "A {01:06}Digi-Mushroom{01:01} came out!"
  },
  {
   "id": 3335,
@@ -310,7 +310,7 @@
    "D214:02e0"
   ],
   "ja": "　　　　　　　釣りの説明\n　\n　まず、『さお』を用意します。\n　するとサブメニュー（{01:05}ｄ{01:01}ｈｉ）に釣りの\n　アイコンが出ます。押してください。\n　{01:0A}ａ{01:01}ｈｉでエサつけになります。\n　持っている食べ物からひとつ選びます。",
-  "en": ""
+  "en": "{X:72}How to Fish\n`\n　First, get a \"Rod.\" Then a fishing icon\n　appears in the submenu ({01:05}△{01:01} Button).\n　Press it. The {01:0A}○{01:01} Button lets you bait\n　the hook. Pick one of the foods you have."
  },
  {
   "id": 3336,
@@ -319,7 +319,7 @@
    "D214:03c0"
   ],
   "ja": "　\n　次に方向キー左右で向きを変えます。\n　決めたら{01:0A}ａ{01:01}ｈｉでさおをふりかぶり、\n　もう一度{01:0A}ａ{01:01}ｈｉで投げます。\n　あとはウキがしずむのをまちます。\n　ウキがしずむと魚がエサに食いついて\n　います。{01:0A}ａ{01:01}ｈｉでひっぱりましょう。",
-  "en": ""
+  "en": "`\n　Next, turn with Left/Right on the\n　directional buttons. Then press {01:0A}○{01:01} Button\n　to swing the rod back, and {01:0A}○{01:01} Button again\n　to cast. Then wait for the float to sink.\n　When it sinks, a fish has bitten the bait.\n　Pull with the {01:0A}○{01:01} Button."
  },
  {
   "id": 3337,
@@ -328,7 +328,7 @@
    "D214:04ae"
   ],
   "ja": "　\n　このとき左上に出るゲージを見て、\n　ゲージがいっぱいになる前に{01:0A}ａ{01:01}ｈｉを\n　放さないと、いとが切れてしまうので\n　気をつけましょう。近くまで\n　ウキをひきよせきれば、魚を\n　釣りあげたことになります。",
-  "en": ""
+  "en": "`\n　Now watch the gauge in the upper left.\n　If you don't let go of the {01:0A}○{01:01} Button\n　before the gauge fills up, the line will\n　break, so be careful. Once you reel the\n　float in close, you've caught\n　the fish."
  },
  {
   "id": 3338,
@@ -337,7 +337,7 @@
    "D214:0584"
   ],
   "ja": "　\n　もし魚影にバツが表示されたら、\n　今のエサではその魚は釣れないことを\n　意味します。\n　\n　\n　",
-  "en": ""
+  "en": "`\n　If an X appears on the fish's shadow,\n　it means you can't catch that fish\n　with your current bait.\n`\n`\n`"
  },
  {
   "id": 3339,
@@ -346,7 +346,7 @@
    "D215:078a"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「ポヨヨン。ぼくはポヨモンだよー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"Poyoyon. I'm Poyomon.\""
  },
  {
   "id": 3340,
@@ -354,7 +354,7 @@
    "D215:0068"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「進化の話のまたつづきだよー。\n　えーと、成熟期の次の世代の\n　ことなんだけどー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"More about evolution again.\nUmm, it's about the generation after\nMature.\""
  },
  {
   "id": 3341,
@@ -362,7 +362,7 @@
    "D215:00d0"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「完全体っていうんだってー。\n　成熟期から必ずなれるわけじゃない\n　みたいー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"They call it Perfect. Looks like you can't\nalways become it from Mature.\""
  },
  {
   "id": 3342,
@@ -370,7 +370,7 @@
    "D215:0134"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「進化のじょうけんはすごくきびしいってー。\n　でも、もし完全体なれたら、寿命が\n　のびるんだってー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"They say the conditions to evolve are really\nstrict. But if you become Perfect, your\nlifespan gets longer.\""
  },
  {
   "id": 3343,
@@ -381,7 +381,7 @@
    "D218:02f4"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「アイテムで進化した時は寿命は\n　そのままみたいだけどねー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"Though when you evolve with an item,\nit seems your lifespan stays the same.\""
  },
  {
   "id": 3344,
@@ -392,7 +392,7 @@
    "D218:035a"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「進化の話のつづきだよー。\n　えっとね、進化のじょうけんについて\n　なんだけどー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"More about evolution.\nUmm, it's about the conditions for\nevolving.\""
  },
  {
   "id": 3345,
@@ -403,7 +403,7 @@
    "D218:03c2"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「まず体重は、進化先の体重に\n　近くないとだめみたいだよー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"First, it seems your weight has to be close\nto the weight of what you evolve into.\""
  },
  {
   "id": 3346,
@@ -414,7 +414,7 @@
    "D218:0414"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「それからパラメータは、やっぱり\n　高いほどいいんだけど、何が高いと\n　いいのかはそれぞれ違うみたいー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"And then stats, well, higher is better,\nbut which ones need to be high seems\ndifferent for each one.\""
  },
  {
   "id": 3347,
@@ -426,7 +426,7 @@
    "D219:0664"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「あと育成ミスについてだけど、\n　わざと多く失敗させたほうがいい\n　場合もあるみたいだねー",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"And about care mistakes, it seems\nsometimes it's better to make a lot\nof them on purpose.\""
  },
  {
   "id": 3348,
@@ -438,7 +438,7 @@
    "D219:06d2"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「そうそう、ほかにも進化先ごとに\n　特別に進化のじょうけんになるものが\n　あるみたいー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"Oh right, it seems there are also special\nevolution conditions for each thing you\nevolve into.\""
  },
  {
   "id": 3349,
@@ -450,7 +450,7 @@
    "D219:0740"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「たとえばしつけがすごく高いとかー。\n　バトルの回数が多いとかねー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"Like having really high discipline.\nOr having fought lots of battles.\""
  },
  {
   "id": 3350,
@@ -461,7 +461,7 @@
    "D218:05c8"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「そういうのを満たしてれば、３つの\n　基本じょうけんが完全じゃなくても\n　進化できちゃうんだってさー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"If you meet those, you can evolve\neven if the 3 basic conditions\naren't perfect.\""
  },
  {
   "id": 3351,
@@ -472,7 +472,7 @@
    "D218:064c"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「じーちゃんに聞いたんだけど、{01:0A}{06:00}{01:01}\n　さんって『進化』するんだってー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"I heard from Grandpa that {01:0A}{06:00}{01:01}\n'evolves'.\""
  },
  {
   "id": 3352,
@@ -483,7 +483,7 @@
    "D218:06aa"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「幼年期１から幼年期２へは\n　たったの６時間で進化するってー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"They say from Infant 1 to Infant 2\nit evolves in just 6 hours.\""
  },
  {
   "id": 3353,
@@ -494,7 +494,7 @@
    "D218:06fe"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「次の成長期へは\n　だいたい１日で進化するってー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"To the next stage, Growth,\nit evolves in about 1 day.\""
  },
  {
   "id": 3354,
@@ -505,7 +505,7 @@
    "D218:0746"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「その次の成熟期へは\n　３日ぐらいで進化するってー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"To the one after that, Mature,\nit evolves in about 3 days.\""
  },
  {
   "id": 3355,
@@ -515,7 +515,7 @@
    "D218:0790"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「そのまた次の世代は…なんだっけー？\n　忘れちゃったけど、まだあるんだよー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"And the generation after that... what was it?\nI forgot, but there's more.\""
  },
  {
   "id": 3356,
@@ -523,7 +523,7 @@
    "D215:06ac"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「進化には、体重とパラメータと育成ミスが\n　関係してるんだってさー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"They say evolution has to do with weight,\nstats and care mistakes.\""
  },
  {
   "id": 3357,
@@ -531,7 +531,7 @@
    "D215:0706"
   ],
   "ja": "{01:07}ポヨモン{01:01}\n「そのへん、まだよくわかんないから\n　今度じーちゃんに聞いとくねー。」",
-  "en": ""
+  "en": "{01:07}Poyomon{01:01}\n\"I still don't really get that part,\nso I'll ask Grandpa next time.\""
  },
  {
   "id": 3358,
@@ -540,7 +540,7 @@
    "D216:0212"
   ],
   "ja": "「ここは…！」",
-  "en": ""
+  "en": "\"This place...!\""
  },
  {
   "id": 3359,
@@ -549,7 +549,7 @@
    "D216:0232"
   ],
   "ja": "「そうか、この奥に…」",
-  "en": ""
+  "en": "\"I see, beyond here...\""
  },
  {
   "id": 3360,
@@ -558,7 +558,7 @@
    "D216:0252"
   ],
   "ja": "「私の本当の力を見せましょう。」",
-  "en": ""
+  "en": "\"I will show you my true power.\""
  },
  {
   "id": 3361,
@@ -567,7 +567,7 @@
    "D216:0288"
   ],
   "ja": "「全力で戦える時が来るとは…」",
-  "en": ""
+  "en": "\"To think the time would come when I could fight all out...\""
  },
  {
   "id": 3362,
@@ -577,7 +577,7 @@
    "D217:025c"
   ],
   "ja": "「…おまえ…死ぬな。」",
-  "en": ""
+  "en": "\"...You... don't die.\""
  },
  {
   "id": 3363,
@@ -588,7 +588,7 @@
    "D218:02a0"
   ],
   "ja": "「ここからが本当のジゴクさ…」",
-  "en": ""
+  "en": "\"This is where the real hell begins...\""
  },
  {
   "id": 3364,
@@ -597,7 +597,7 @@
    "D217:019e"
   ],
   "ja": "「……ヤ…ツ…ザ…キ…」",
-  "en": ""
+  "en": "\"......TEAR... YOU... TO... PIECES...\""
  },
  {
   "id": 3365,
@@ -606,7 +606,7 @@
    "D217:01cc"
   ],
   "ja": "「キル！」",
-  "en": ""
+  "en": "\"Kill!\""
  },
  {
   "id": 3366,
@@ -615,7 +615,7 @@
    "D217:01ec"
   ],
   "ja": "「もだえ、苦しむ。君のさだめさ。」",
-  "en": ""
+  "en": "\"Writhe and suffer. That is your fate.\""
  },
  {
   "id": 3367,
@@ -624,7 +624,7 @@
    "D217:0224"
   ],
   "ja": "「命をすてて、何をもとめるのか？」",
-  "en": ""
+  "en": "\"Throwing your life away, what do you seek?\""
  },
  {
   "id": 3368,
@@ -633,7 +633,7 @@
    "D218:01d0"
   ],
   "ja": "「戦闘開始ーーーーッ！」",
-  "en": ""
+  "en": "\"Commence battle!\""
  },
  {
   "id": 3369,
@@ -642,7 +642,7 @@
    "D218:01fe"
   ],
   "ja": "「ねらいをさだめて…うてぇーー！」",
-  "en": ""
+  "en": "\"Take aim... Fiiire!\""
  },
  {
   "id": 3370,
@@ -651,7 +651,7 @@
    "D218:0236"
   ],
   "ja": "「…おれの…しごと。」",
-  "en": ""
+  "en": "\"...My... job.\""
  },
  {
   "id": 3371,
@@ -660,7 +660,7 @@
    "D218:0262"
   ],
   "ja": "「めいれいだから。」",
-  "en": ""
+  "en": "\"Because those are orders.\""
  },
  {
   "id": 3372,
@@ -668,7 +668,7 @@
    "D220:0040"
   ],
   "ja": "「来たな、{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}！\n　見ろ、これこそがはじまりの街の\n　闘技場だ！」",
-  "en": ""
+  "en": "\"You've come, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}!\nLook, this is the Town of Beginnings'\nArena!\""
  },
  {
   "id": 3373,
@@ -676,7 +676,7 @@
    "D220:0092"
   ],
   "ja": "「じきに参加者や客もいっぱい来る。\n　おまえ達もみんなを喜ばせてやるのだな！」",
-  "en": ""
+  "en": "\"Soon lots of entrants and spectators will\ncome. You two make everyone happy, too!\""
  },
  {
   "id": 3374,
@@ -684,7 +684,7 @@
    "D220:00e6"
   ],
   "ja": "「大会の優勝者には賞品や賞金を用意する。\n　参加してそんはないはずだ。」",
-  "en": ""
+  "en": "\"Tournament winners will get prizes and\nprize money. It's worth entering.\""
  },
  {
   "id": 3375,
@@ -692,7 +692,7 @@
    "D220:0134"
   ],
   "ja": "「大会の内容などについては、そこにある\n　マシンでチェックしておくといい。」",
-  "en": ""
+  "en": "\"For details on the tournaments, check\nthe machine over there.\""
  },
  {
   "id": 3376,
@@ -701,7 +701,7 @@
    "D220:0228"
   ],
   "ja": "「ん、幼年期のデジモンではエントリーは\n　できないぞ。スケジュールの確認だけ\n　するか？」",
-  "en": ""
+  "en": "\"Hm, an Infant Digimon can't\nenter. Just check the\nschedule?\""
  },
  {
   "id": 3377,
@@ -709,7 +709,7 @@
    "D220:029a"
   ],
   "ja": "「よく来たな、大会参加エントリーを\n　するか？」",
-  "en": ""
+  "en": "\"Welcome. Will you enter\na tournament?\""
  },
  {
   "id": 3378,
@@ -717,7 +717,7 @@
    "D220:02e2"
   ],
   "ja": "「する。」\n「しない。」\n「エントリーって？」",
-  "en": ""
+  "en": "\"Yes.\"\n\"No.\"\n\"What's entering?\""
  },
  {
   "id": 3379,
@@ -726,7 +726,7 @@
    "D221:062c"
   ],
   "ja": "「明日の『－{12:03}－』に\n　エントリー中だな。」",
-  "en": ""
+  "en": "\"You're entered in tomorrow's\n'-{12:03}-'.\""
  },
  {
   "id": 3380,
@@ -735,7 +735,7 @@
    "D221:065e"
   ],
   "ja": "「エントリーを中止するのか？」",
-  "en": ""
+  "en": "\"Cancel your entry?\""
  },
  {
   "id": 3381,
@@ -744,7 +744,7 @@
    "D221:06ca"
   ],
   "ja": "「今日の『－{12:03}－』に\n　エントリーしているな。朝の１０時から\n　入場できるぞ。」",
-  "en": ""
+  "en": "\"You're entered in today's\n'-{12:03}-.' You can go in from\n10:00 in the morning.\""
  },
  {
   "id": 3382,
@@ -754,7 +754,7 @@
    "D221:0720"
   ],
   "ja": "「まさかエントリーを中止する気か？」",
-  "en": ""
+  "en": "\"Don't tell me you mean to cancel your entry?\""
  },
  {
   "id": 3383,
@@ -763,7 +763,7 @@
    "D221:0782"
   ],
   "ja": "「今日の『－{12:03}－』に\n　エントリーしているな。\n　夜１１時までには入場してくれよ。」",
-  "en": ""
+  "en": "\"You're entered in today's\n'-{12:03}-.'\nGo in by 11:00 at night.\""
  },
  {
   "id": 3384,
@@ -771,7 +771,7 @@
    "D220:0556"
   ],
   "ja": "「では取り消しておくぞ。」",
-  "en": ""
+  "en": "\"Then I'll cancel it.\""
  },
  {
   "id": 3385,
@@ -779,7 +779,7 @@
    "D220:057a"
   ],
   "ja": "「エントリーして開始時間に左の階段を\n　下りることではじめて闘技大会に\n　出場できるのだ。」",
-  "en": ""
+  "en": "\"Only by entering and going down the stairs\non the left at the start time can you take\npart in an Arena tournament.\""
  },
  {
   "id": 3386,
@@ -787,7 +787,7 @@
    "D220:05dc"
   ],
   "ja": "「エントリーは無料だ。当日と１日後の\n　大会にのみエントリーできる。」",
-  "en": ""
+  "en": "\"Entry is free. You can only enter\ntournaments for today and tomorrow.\""
  },
  {
   "id": 3387,
@@ -795,7 +795,7 @@
    "D220:0628"
   ],
   "ja": "「ただし当日の大会は朝１０時までに\n　エントリーしなくてはならないぞ。」",
-  "en": ""
+  "en": "\"But for today's tournament, you must\nenter by 10:00 in the morning.\""
  },
  {
   "id": 3388,
@@ -803,7 +803,7 @@
    "D220:0676"
   ],
   "ja": "「５日後のスケジュールまでは\n　確認できるから、少し前から予定を\n　たてておくといいな。」",
-  "en": ""
+  "en": "\"You can check the schedule up to\n5 days ahead, so it's a good idea\nto plan a little in advance.\""
  },
  {
   "id": 3389,
@@ -811,7 +811,7 @@
    "D220:06d6"
   ],
   "ja": "「赤で表示されている大会は、参加できない\n　ことを示している。だがスタートボタンで\n　内容だけは確認可能だ。」",
-  "en": ""
+  "en": "\"Tournaments shown in red mean you can't\nenter. But you can still check the details\nwith the Start button.\""
  },
  {
   "id": 3390,
@@ -819,7 +819,7 @@
    "D220:074a"
   ],
   "ja": "「あと、『参加資格－とくになし』の大会\n　であっても、幼年期のデジモンは\n　参加することはできないからな。」",
-  "en": ""
+  "en": "\"Also, even in tournaments with 'Entry\nRequirements - None,' Infant Digimon\ncan't enter.\""
  },
  {
   "id": 3391,
@@ -827,7 +827,7 @@
    "D220:07bc"
   ],
   "ja": "「まあ、エントリーについてはこんな感じだ。\n　どうする？エントリーしてみるか？」",
-  "en": ""
+  "en": "\"Well, that's how entry works.\nSo? Want to try entering?\""
  },
  {
   "id": 3392,
@@ -835,7 +835,7 @@
    "D220:081c"
   ],
   "ja": "「する。」\n「しない。」\n「ごめん、もう一回説明して。」",
-  "en": ""
+  "en": "\"Yes.\"\n\"No.\"\n\"Sorry, explain once more.\""
  },
  {
   "id": 3393,
@@ -843,7 +843,7 @@
    "D220:087e"
   ],
   "ja": "「おい、大会にエントリーしてないぞ。」",
-  "en": ""
+  "en": "\"Hey, you're not entered in a tournament.\""
  },
  {
   "id": 3394,
@@ -851,7 +851,7 @@
    "D220:08d6"
   ],
   "ja": "「おい、大会は明日だぞ。」",
-  "en": ""
+  "en": "\"Hey, the tournament's tomorrow.\""
  },
  {
   "id": 3395,
@@ -859,7 +859,7 @@
    "D220:0924"
   ],
   "ja": "「まだ入場時間前だ。１０時まで\n　待ってくれ。」",
-  "en": ""
+  "en": "\"It's before admission time. Wait\nuntil 10:00.\""
  },
  {
   "id": 3396,
@@ -869,7 +869,7 @@
    "D223:0d72"
   ],
   "ja": "　\n　{01:04}テイマーレベルが下がった！！！{01:01}",
-  "en": ""
+  "en": "`\n　{01:04}Your Tamer Level went down!!!{01:01}"
  },
  {
   "id": 3397,
@@ -878,7 +878,7 @@
    "D222:0e62"
   ],
   "ja": "「デジモンカードの『カードダス』だ。\n　１００｛｝で１枚でてくるようだ。」",
-  "en": ""
+  "en": "\"It's a Digimon card 'Carddass.'\nSeems 1 card comes out for 100 Bits.\""
  },
  {
   "id": 3398,
@@ -887,7 +887,7 @@
    "D222:0eb8"
   ],
   "ja": "「やってみるか。」\n「今はいいや。」",
-  "en": ""
+  "en": "\"Let's try it.\"\n\"Not now.\""
  },
  {
   "id": 3399,
@@ -896,6 +896,6 @@
    "D222:0ef8"
   ],
   "ja": "「｛｝がたりない…」",
-  "en": ""
+  "en": "\"Not enough Bits...\""
  }
 ]

@@ -1,0 +1,346 @@
+@3200
+"Giromon came here, and said something
+like 'Make a request! Gigi!'
+or somethin' like that."
+@3201
+"Mm, mm, go make a request for him."
+@3202
+"Ogremon came here, and said something
+like 'Hire my skills'
+or somethin' like that."
+@3203
+"Mm, mm, his eyes were shining!"
+@3204
+"Leomon came here, and asked all
+sorts of things about how the town is."
+@3205
+"Mm, mm, it seems he's still patrolling
+the savanna too!"
+@3206
+"Piccolomon came here, and said something
+like 'Senor, want a secret item?'
+or somethin' like that."
+@3207
+"Mm, mm, I don't want one, but I'm curious!"
+@3208
+"Etemon came here, and said something
+about opening a totally wonderful shop
+or somethin' like that."
+@3209
+"Mm, mm, it's a bit fishy."
+@3210
+"MetalMamemon came here, and said something
+like 'Any job where I can fight {01:06}{05:00}{01:01}?'
+or somethin' like that."
+@3211
+"Mm, mm, he hates to lose."
+@3212
+"Vademon came here.........
+Hm? Did he come?"
+@3213
+"Mm, mm, I can't seem to remember."
+@3214
+"MetalGreymon came here, and said something
+about remodeling the Arena
+or somethin' like that."
+@3215
+"Mm, mm, truly the air of a big shot!"
+@3216
+"Nanimon came here, and went off
+somewhere right away."
+@3217
+"Mm, mm, what was that about?"
+@3218
+"Monzaemon came here, or rather,
+the empty costume suddenly appeared."
+@3219
+"Mm, mm, I've decided to keep it in the house."
+@3220
+"Devimon came here, and said something
+like 'I'll tell you about truly amazing
+items' or somethin' like that."
+@3221
+"Mm, mm, I wonder if they're really amazing."
+@3222
+"Airdramon's injuries healed, and he said
+something about working from now on
+or somethin' like that."
+@3223
+"Mm, mm, I'm glad he's back to normal."
+@3224
+"Digitamamon came here, and left at
+a speed too fast for the eye to see."
+@3225
+"Mm, mm, he seems to be somewhere in town."
+@3226
+"SkullGreymon came here, and said
+something about joining the Arena
+or somethin' like that."
+@3227
+"Mm, mm, actually Vamdemon interpreted
+for me."
+@3228
+"Andromon came here, and said something
+like 'I look forward to working with you'
+or somethin' like that."
+@3229
+"Mm, mm, it seems he can't stay over here
+all the time, though."
+@3230
+{X:90}Shell News 8
+{X:50}"Alien-Type Digimon Appears!"
+"The mystery flying object found the other day
+was seen again. Reports say a creature leaned
+out of it and spoke an unknown language.
+The leading view is that this creature is an
+alien-type Digimon, and everyone is talking
+about whether it will appear again."
+@3231
+"Go back"
+"Stop reading"
+@3232
+{X:90}Shell News 7
+{X:22}"Vamdemon Meets Press, Denies Retiring"
+"At Vamdemon's press conference the other day,
+it became clear the rumored retirement was
+a false rumor.
+Vamdemon spoke firmly that he would not
+retire, for his fans' sake, with fresh
+resolve. He also announced the debut of his
+pupil SkullGreymon, which greatly excited
+the reporters at the conference."
+@3233
+"Go back"
+"Go forward"
+"Stop reading"
+@3234
+{X:90}Shell News 6
+{X:68}"Vamdemon Retiring?"
+"Vamdemon, widely hailed as first-class in
+both popularity and skill, is thought to
+be retiring from the Arena.
+Vamdemon has rarely been seen at the Arena
+lately, and insiders say he may have reached
+the limit of his stamina."
+@3235
+{X:90}Shell News 5
+{X:36}"Hidden Gem of a Shop Discovered!"
+"It has come to light that there is a shop
+in Gear Savanna where connoisseurs gather.
+This shop is only open from the 1st to the
+15th each year, and the manager says, 'We
+put the weight on our stock, aru.'
+We recommend going once to look for
+rare items."
+@3236
+{X:90}Shell News 4
+{X:44}"Phantom Digimon in the Snow?"
+"Recently, Mr. M reported a mysterious
+event in the Freezeland region.
+'I'm terrible with the cold, but once I got
+stranded in the snow and collapsed from the
+cold. But I was saved by a miracle.
+Yes, back then, I was saved by something
+like... a lump of snow.'
+Digimon weak to the cold, please be careful."
+@3237
+{X:90}Shell News 3
+{X:62}"A Master in the Lake?"
+"Word is the lake master was caught at the
+fishing spot of Dragon Eye Lake. Though we say
+'caught,' the master is thought to be a big
+Digimon, so it likely came in answer to a call.
+There's a rumor that meeting the master grants
+your wish, so a fishing craze seems near."
+@3238
+{X:90}Shell News 2
+{X:34}"Mysterious Flying Object Appears!"
+"The other day, a mystery flying object was
+reportedly seen near Overlook Mountain.
+It was a silver dish with a glowing underside,
+flying about 30 M above the ground. Rumor says
+it may be an alien (Digimon), and a detailed
+investigation is eagerly awaited."
+@3239
+{X:90}Shell News 1
+{X:62}"Bandit Gang Defeated!"
+"The hideout of the bandit gang led by Ogremon
+was tracked down by {01:06}{05:00}{01:01}, and after a
+battle, the Ogre Bandit Gang that troubled the
+public was effectively destroyed.
+But Ogremon himself is still missing,
+so the seeds of worry are not yet gone."
+@3240
+"Go forward"
+"Stop reading"
+@3241
+"Lately my subordinates have stopped
+listening to what I say."
+@3242
+"They aren't rebellious, but they seem
+to completely forget their orders."
+@3243
+"An egg!"
+@3244
+"Could it be Mugendramon's..."
+@3245
+"Whoa! Is this bad?!"
+@3246
+Digitamamon joined the town!!!
+@3247
+"Th-there he is! Found him!"
+@3248
+"Are you the mastermind!?"
+@3249
+"Heh heh heh... A pleasure to meet you.
+I am Analogman."
+@3250
+"I know all about you...
+Hmm, up close, you really are a brat."
+@3251
+"To think a brat like this has been getting
+in the way of my ambitions... I was so close
+to making the net world mine..."
+@3252
+"H-hey, you're... a grown-up human!
+What ambition? That's stupid.
+You're making trouble for everyone!"
+@3253
+"Trouble? For the Digimon?
+Kukukuku..."
+@3254
+"Digimon need only obey humans.
+As I see fit,
+like tools!"
+@3255
+"You're wrong! Digimon have hearts too!
+They're all our friends!"
+@3256
+"Hmph, then let us see which is
+superior: your friend, or
+my tool!"
+@3257
+"Your turn, ultimate and strongest Digimon,
+Mugendramon!"
+@3258
+"We did it, we did it, {01:0A}{06:00}{01:01}!"
+@3259
+"Im... impossible! My strongest weapon!"
+@3260
+"See! You were the one who was wrong."
+@3261
+"Oh... ohhh..."
+@3262
+"...Hey, if you put the island back and
+apologize to everyone in town, I'll forgive
+you. I'm sure everyone will too..."
+@3263
+"Heh... heh heh... That's right, Digimon
+can't be counted on... The only thing you
+can rely on is your own power..."
+@3264
+"Ah, what are you doing!?"
+@3265
+{01:07}Analogman{01:01}
+"I'll blow this place up and escape
+to another world...
+Too bad, brat!"
+@3266
+"Oh no, it can't be!"
+@3267
+{01:07}Analogman{01:01}
+"Heh, fuhahahahaha! Farewell!"
+@3268
+"Dammit! I'm sorry, everyone..."
+@3269
+{01:07}???{01:01}
+"It's all right."
+@3270
+{01:07}Analogman{01:01}
+"What...? The transfer won't start...
+S-something's wrong... There's an error...
+in the program...!? What is this!?"
+@3271
+"I can hear... everyone's voices...!"
+@3272
+{01:07}Jijimon{01:01}
+"Right now, we're sending our power to you."
+@3273
+{01:07}Tokomon{01:01}
+"Can you hear our voices?"
+@3274
+{01:07}Agumon{01:01}
+"Looks like we made it in time!"
+@3275
+"Everyone..."
+@3276
+{01:07}Analogman{01:01}
+"Impossible... At this rate...
+No... H-help me... Uwoh...
+Uwoooooaaaaaaaah!!!"
+@3277
+"He vanished!? What happened?"
+@3278
+{01:07}Jijimon{01:01}
+"I don't know. But still..."
+@3279
+"Oh, shoot. Jijimon, can you hear me?
+This place is going to blow up!
+Do something!!!"
+@3280
+{01:07}Jijimon{01:01}
+"Mm, hasn't he arrived by now?"
+@3281
+"Airdramon!!!"
+@3282
+"Now, hurry!"
+@3283
+`
+　Analogman vanished...
+`
+@3284
+`
+　Peace returned to File Island...
+`
+@3285
+`
+　And then...
+`
+@3286
+"Did you bring me something to
+heal my wounds...?"
+@3287
+"Wait a sec. Umm..."
+@3288
+"Something to heal your wounds...
+I'll bring something, so wait."
+@3289
+"Whoa!?"
+@3290
+"There's more, way more!"
+@3291
+"Oh, there's no point in just us going in."
+@3292
+"At last, the time has come."
+@3293
+"Yeah... Truthfully, I want to stay here forever.
+But my mom is worried, so..."
+@3294
+"All I can say... to {01:06}{05:00}{01:01} is
+thank you. I wanted to welcome you more
+and repay your kindness..."
+@3295
+{01:07}Tokomon{01:01}
+"Sniff, don't forget about us..."
+@3296
+"The day we meet again...
+will surely come, won't it..."
+@3297
+"...Everyone, it was really fun.
+Thank you."
+@3298
+"Now, now, before the parting gets harder...
+we'll begin the ceremony..."
+@3299
+"{01:0A}{06:00}{01:01}, my best friend...
+Our adventure was the best!!"

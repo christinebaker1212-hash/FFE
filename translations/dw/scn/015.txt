@@ -60,9 +60,9 @@ or somethin'. Sheesh... What a mess..."
 @1519
 "What a fool......"
 @1520
-"I'm gonna make a total mess of ya~!"
+"I'm gonna make a total mess of ya!"
 @1521
-"Mmm~ the forest really is nice."
+"Mmm the forest really is nice."
 @1522
 "No one has ever escaped me alive."
 @1523
@@ -223,7 +223,7 @@ And one more thing."
 of the past.
 Go on deeper. Ho ho ho..."
 @1583
-"Ho ho~ Do you wish to hear this
+"Ho ho Do you wish to hear this
 old fogey's story again?"
 @1584
 "About the island's trouble."
@@ -246,21 +246,21 @@ Brains goes up a lot.
 @1591
 "Hiyah hiyah."
 @1592
-"Hmm~ why don't we stop?"
+"Hmm why don't we stop?"
 @1593
 "It's too early to relax..."
 @1594
 "..............!"
 @1595
-"Waaaah~! No~!
-I don't wanna fight~!"
+"Waaaah! No!
+I don't wanna fight!"
 @1596
 "...If you don't wanna fight, then run."
 @1597
 "But that'd be frustrating."
 @1598
-"You're a weird one~
+"You're a weird one
 Anyway, won't you come to our town?
 Instead of hiding in a place like this."
 @1599
-"Eek, eee~ T-t-town?"
+"Eek, eee T-t-town?"

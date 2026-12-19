@@ -112,7 +112,7 @@ A {01:06}Double Floppy{01:01} came out!
 @1050
 "Huh? What's that?"
 @1051
-"H-h-help meee~"
+"H-h-help meee"
 @1052
 "Uh-oh, I've got to help!"
 @1053
@@ -123,7 +123,7 @@ A {01:06}Double Floppy{01:01} came out!
 @1055
 "Are you all right!?"
 @1056
-"Hyoeee~ Th-thanks."
+"Hyoeee Th-thanks."
 @1057
 "No need for thanks. Whenever you're in
 trouble, call for me. I, Leomon,
@@ -131,7 +131,7 @@ will come running at once!"
 @1058
 "Until we meet again!"
 @1059
-"Ah, waaait~"
+"Ah, waaait"
 @1060
 "......Amazing...... Like a hero.
 Kinda feels like he stole the spotlight."

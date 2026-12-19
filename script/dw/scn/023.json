@@ -48,7 +48,7 @@
    "D156:00f0"
   ],
   "ja": "「進化の話のまたつづきだよー。\n　えーと、成熟期の次の世代の\n　ことなんだけどー。」",
-  "en": "\"More about evolution again~.\nUmm, it's about the generation after\nMature~.\""
+  "en": "\"More about evolution again.\nUmm, it's about the generation after\nMature.\""
  },
  {
   "id": 2306,
@@ -57,7 +57,7 @@
    "D157:0294"
   ],
   "ja": "「完全体っていうんだってー。\n　成熟期から必ずなれるわけじゃない\n　みたいー。」",
-  "en": "\"They call it Perfect~. Looks like you can't\nalways become it from Mature~.\""
+  "en": "\"They call it Perfect. Looks like you can't\nalways become it from Mature.\""
  },
  {
   "id": 2307,
@@ -66,7 +66,7 @@
    "D157:02ea"
   ],
   "ja": "「進化のじょうけんはすごくきびしいってー。\n　でも、もし完全体なれたら、寿命が\n　のびるんだってー。」",
-  "en": "\"They say the conditions to evolve are really\nstrict~. But if you become Perfect, your\nlifespan gets longer~.\""
+  "en": "\"They say the conditions to evolve are really\nstrict. But if you become Perfect, your\nlifespan gets longer.\""
  },
  {
   "id": 2308,
@@ -75,7 +75,7 @@
    "D157:0356"
   ],
   "ja": "「アイテムで進化した時は寿命は\n　そのままみたいだけどねー。」",
-  "en": "\"Though when you evolve with an item,\nit seems your lifespan stays the same~.\""
+  "en": "\"Though when you evolve with an item,\nit seems your lifespan stays the same.\""
  },
  {
   "id": 2309,
@@ -84,7 +84,7 @@
    "D157:03aa"
   ],
   "ja": "「進化の話のつづきだよー。\n　えっとね、進化のじょうけんについて\n　なんだけどー。」",
-  "en": "\"More about evolution~.\nUmm, it's about the conditions for\nevolving~.\""
+  "en": "\"More about evolution.\nUmm, it's about the conditions for\nevolving.\""
  },
  {
   "id": 2310,
@@ -93,7 +93,7 @@
    "D157:0404"
   ],
   "ja": "「まず体重は、進化先の体重に\n　近くないとだめみたいだよー。」",
-  "en": "\"First, it seems your weight has to be close\nto the weight of what you evolve into~.\""
+  "en": "\"First, it seems your weight has to be close\nto the weight of what you evolve into.\""
  },
  {
   "id": 2311,
@@ -102,7 +102,7 @@
    "D157:0448"
   ],
   "ja": "「それからパラメータは、やっぱり\n　高いほどいいんだけど、何が高いと\n　いいのかはそれぞれ違うみたいー。」",
-  "en": "\"And then stats, well, higher is better,\nbut which ones need to be high seems\ndifferent for each one~.\""
+  "en": "\"And then stats, well, higher is better,\nbut which ones need to be high seems\ndifferent for each one.\""
  },
  {
   "id": 2312,
@@ -111,7 +111,7 @@
    "D157:04b8"
   ],
   "ja": "「あと育成ミスについてだけど、\n　わざと多く失敗させたほうがいい\n　場合もあるみたいだねー。」",
-  "en": "\"And about care mistakes, it seems\nsometimes it's better to make a lot\nof them on purpose~.\""
+  "en": "\"And about care mistakes, it seems\nsometimes it's better to make a lot\nof them on purpose.\""
  },
  {
   "id": 2313,
@@ -120,7 +120,7 @@
    "D157:051c"
   ],
   "ja": "「そうそう、ほかにも進化先ごとに\n　特別に進化のじょうけんになるものが\n　あるみたいー。」",
-  "en": "\"Oh right, it seems there are also special\nevolution conditions for each thing you\nevolve into~.\""
+  "en": "\"Oh right, it seems there are also special\nevolution conditions for each thing you\nevolve into.\""
  },
  {
   "id": 2314,
@@ -129,7 +129,7 @@
    "D157:057c"
   ],
   "ja": "「たとえばしつけがすごく高いとかー。\n　バトルの回数が多いとかねー。」",
-  "en": "\"Like having really high discipline~.\nOr having fought lots of battles~.\""
+  "en": "\"Like having really high discipline.\nOr having fought lots of battles.\""
  },
  {
   "id": 2315,
@@ -138,7 +138,7 @@
    "D157:05c8"
   ],
   "ja": "「そういうのを満たしてれば、３つの\n　基本じょうけんが完全じゃなくても\n　進化できちゃうんだってさー。」",
-  "en": "\"If you meet those, you can evolve\neven if the 3 basic conditions\naren't perfect~.\""
+  "en": "\"If you meet those, you can evolve\neven if the 3 basic conditions\naren't perfect.\""
  },
  {
   "id": 2316,
@@ -147,7 +147,7 @@
    "D157:063a"
   ],
   "ja": "「じーちゃんに聞いたんだけど、{01:0A}{06:00}{01:01}\n　さんって『進化』するんだってー。」",
-  "en": "\"I heard from Grandpa that {01:0A}{06:00}{01:01}\n'evolves'~.\""
+  "en": "\"I heard from Grandpa that {01:0A}{06:00}{01:01}\n'evolves'.\""
  },
  {
   "id": 2317,
@@ -156,7 +156,7 @@
    "D157:068a"
   ],
   "ja": "「幼年期１から幼年期２へは\n　たったの６時間で進化するってー。」",
-  "en": "\"They say from Infant 1 to Infant 2\nit evolves in just 6 hours~.\""
+  "en": "\"They say from Infant 1 to Infant 2\nit evolves in just 6 hours.\""
  },
  {
   "id": 2318,
@@ -165,7 +165,7 @@
    "D157:06d0"
   ],
   "ja": "「次の成長期へは\n　だいたい１日で進化するってー。」",
-  "en": "\"To the next stage, Growth,\nit evolves in about 1 day~.\""
+  "en": "\"To the next stage, Growth,\nit evolves in about 1 day.\""
  },
  {
   "id": 2319,
@@ -174,7 +174,7 @@
    "D157:070a"
   ],
   "ja": "「その次の成熟期へは\n　３日ぐらいで進化するってー。」",
-  "en": "\"To the one after that, Mature,\nit evolves in about 3 days~.\""
+  "en": "\"To the one after that, Mature,\nit evolves in about 3 days.\""
  },
  {
   "id": 2320,
@@ -183,7 +183,7 @@
    "D157:0746"
   ],
   "ja": "「そのまた次の世代は…なんだっけー？\n　忘れちゃったけど、まだあるんだよー。」",
-  "en": "\"And the generation after that... what was it~?\nI forgot, but there's more~.\""
+  "en": "\"And the generation after that... what was it?\nI forgot, but there's more.\""
  },
  {
   "id": 2321,
@@ -192,7 +192,7 @@
    "D157:079a"
   ],
   "ja": "「進化には、体重とパラメータと育成ミスが\n　関係してるんだってさー。」",
-  "en": "\"They say evolution has to do with weight,\nstats and care mistakes~.\""
+  "en": "\"They say evolution has to do with weight,\nstats and care mistakes.\""
  },
  {
   "id": 2322,
@@ -200,7 +200,7 @@
    "D156:069c"
   ],
   "ja": "「そのへん、まだよくわかんないから\n　今度じーちゃんに聞いとくねー。」",
-  "en": "\"I still don't really get that part,\nso I'll ask Grandpa next time~.\""
+  "en": "\"I still don't really get that part,\nso I'll ask Grandpa next time.\""
  },
  {
   "id": 2323,
@@ -209,7 +209,7 @@
    "D157:019a"
   ],
   "ja": "「このオレにまっかせとき～っ！」",
-  "en": "\"Leave it all to meee~!\""
+  "en": "\"Leave it all to meee!\""
  },
  {
   "id": 2324,
@@ -453,7 +453,7 @@
    "D160:0dd6"
   ],
   "ja": "「ぼく特製の冷たいデサート、おいしいから\n　ぜひ食べてってよね～！」",
-  "en": "\"My special cold desserts are delicious,\nso be sure to eat some~!\""
+  "en": "\"My special cold desserts are delicious,\nso be sure to eat some!\""
  },
  {
   "id": 2351,
@@ -602,7 +602,7 @@
    "D161:15e8"
   ],
   "ja": "「やぁー、{01:06}{05:00}{01:01}さん。\n　見てよ、ぼくのお店。\n　アイテムがんがん売っちゃうよー。」",
-  "en": "\"Heyyy, {01:06}{05:00}{01:01}.\nLook at my shop.\nI'm gonna sell tons of items~.\""
+  "en": "\"Heyyy, {01:06}{05:00}{01:01}.\nLook at my shop.\nI'm gonna sell tons of items.\""
  },
  {
   "id": 2367,
@@ -611,7 +611,7 @@
    "D161:1642"
   ],
   "ja": "「品ぞろえは、まあそのうち何とか\n　するよ。手伝ってくれるデジモンを\n　呼んできてほしいなー。」",
-  "en": "\"The selection, well, I'll do something\nabout it eventually. I'd like you to bring\nDigimon who can help out~.\""
+  "en": "\"The selection, well, I'll do something\nabout it eventually. I'd like you to bring\nDigimon who can help out.\""
  },
  {
   "id": 2368,
@@ -701,7 +701,7 @@
    "D161:0c4e"
   ],
   "ja": "「お～セニョール、元気してたカナ？\n　ボキはアイテム売りでいそがしい毎日ヨ。\n　なーんてネ！」",
-  "en": "\"Ohh, señor, been doin' well?\nMe, I'm busy sellin' items every day.\nJust kiddin'!\""
+  "en": "\"Ohh, senor, been doin' well?\nMe, I'm busy sellin' items every day.\nJust kiddin'!\""
  },
  {
   "id": 2379,
@@ -745,7 +745,7 @@
    "D161:0e28"
   ],
   "ja": "「｛｝がぜんぜん足りないヨ～。」",
-  "en": "\"Ya don't have nearly enough Bits~.\""
+  "en": "\"Ya don't have nearly enough Bits.\""
  },
  {
   "id": 2384,
@@ -753,7 +753,7 @@
    "D161:0e62"
   ],
   "ja": "「ん、もちものがいっぱいネ～。」",
-  "en": "\"Hm, your belongings are full~.\""
+  "en": "\"Hm, your belongings are full.\""
  },
  {
   "id": 2385,

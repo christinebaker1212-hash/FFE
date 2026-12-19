@@ -18,7 +18,7 @@ back to Drimogemon!"
 @508
 "Heave... ho!"
 @509
-"Okay, I give up~"
+"Okay, I give up"
 @510
 "The boss up and left, huh."
 @511
@@ -86,11 +86,11 @@ Ogremon joined the town!!!
 "Whoa! I have to give the dirt box
 back to Drimogemon!"
 @534
-"Today~ we're diggin'~"
+"Today we're diggin'"
 @535
-"Tomorrow~ we're diggin'~"
+"Tomorrow we're diggin'"
 @536
-"Ain't it fuuun~"
+"Ain't it fuuun"
 @537
 "Hm? What is it? This here's gonna take
 a while yet. Go somewhere else."
@@ -99,7 +99,7 @@ a while yet. Go somewhere else."
 back the way it was. Sheesh..."
 @539
 "It's hot! So hot!! Burnin' hooot!!!
-Somebody do somethin'~!"
+Somebody do somethin'!"
 @540
 "What on earth..."
 @541

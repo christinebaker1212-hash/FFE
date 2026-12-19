@@ -1,0 +1,395 @@
+@3300
+"Too bad.
+Try again sometime."
+@3301
+`
+Victory prize money: 2000 Bits!
+`
+Got the victory prize {01:06}Double Floppy{01:01}!
+@3302
+`
+Victory prize money: 4000 Bits!
+`
+Got the victory prize {01:06}Prime Meat x3{01:01}!
+@3303
+`
+Victory prize money: 6000 Bits!
+`
+Got the victory prize {01:06}Revive Floppy{01:01}!
+@3304
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Shining Mane{01:01}!
+@3305
+`
+Victory prize money: 10000 Bits!
+`
+Got the victory prize {01:06}Metal Parts{01:01}!
+@3306
+`
+Victory prize money: 10000 Bits!
+`
+Got the victory prize {01:06}Death-Calling Bone{01:01}!
+@3307
+`
+Victory prize money: 10000 Bits!
+`
+Got the victory prize {01:06}Mega Hand{01:01}!
+@3308
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Fang Fossil{01:01}!
+@3309
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Mithril{01:01}!
+@3310
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Iron Hoof{01:01}!
+@3311
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Monochrome Stone{01:01}!
+@3312
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Miracle Ruby{01:01}!
+@3313
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Flame Shard{01:01}!
+@3314
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Spiked Club{01:01}!
+@3315
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Holy Horn{01:01}!
+@3316
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}North Star Sign{01:01}!
+@3317
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Organic Fertilizer{01:01}!
+@3318
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Cyber Parts{01:01}!
+@3319
+`
+Victory prize money: 8000 Bits!
+`
+Got the victory prize {01:06}Sunglasses{01:01}!
+@3320
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Gray Claw{01:01}!
+@3321
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}White Feather{01:01}!
+@3322
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Steel Drill{01:01}!
+@3323
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Black Feather{01:01}!
+@3324
+`
+Runner-up prize money: 500 Bits!
+`
+Got the runner-up prize {01:06}Giant Meat x2{01:01}!
+@3325
+`
+Runner-up prize money: 1000 Bits!
+`
+Got the runner-up prize {01:06}Prime Meat{01:01}!
+@3326
+`
+Runner-up prize money: 2000 Bits!
+`
+Got the runner-up prize {01:06}Large MP Floppy{01:01}!
+@3327
+`
+Runner-up prize money: 3000 Bits!
+`
+Got the runner-up prize {01:06}Revive Floppy{01:01}!
+@3328
+`
+Runner-up prize money: 4000 Bits!
+`
+Got the runner-up prize {01:06}Super Revive Floppy{01:01}!
+@3329
+`
+Runner-up prize money: 2000 Bits!
+`
+Got the runner-up prize {01:06}Super Heal Floppy{01:01}!
+@3330
+`
+Runner-up prize money: 3000 Bits!
+`
+Got the runner-up prize {01:06}All-Purpose Floppy{01:01}!
+@3331
+`
+Runner-up prize money: 2000 Bits!
+`
+Got the runner-up prize {01:06}All-Purpose Plugin{01:01}!
+@3332
+"Yikes, what a pricey vending machine."
+@3333
+Meat{X:180}300 Bits
+Digi-Mushroom{X:180}600 Bits
+Don't buy
+@3334
+A {01:06}Digi-Mushroom{01:01} came out!
+@3335
+{X:72}How to Fish
+`
+　First, get a "Rod." Then a fishing icon
+　appears in the submenu ({01:05}△{01:01} Button).
+　Press it. The {01:0A}○{01:01} Button lets you bait
+　the hook. Pick one of the foods you have.
+@3336
+`
+　Next, turn with Left/Right on the
+　directional buttons. Then press {01:0A}○{01:01} Button
+　to swing the rod back, and {01:0A}○{01:01} Button again
+　to cast. Then wait for the float to sink.
+　When it sinks, a fish has bitten the bait.
+　Pull with the {01:0A}○{01:01} Button.
+@3337
+`
+　Now watch the gauge in the upper left.
+　If you don't let go of the {01:0A}○{01:01} Button
+　before the gauge fills up, the line will
+　break, so be careful. Once you reel the
+　float in close, you've caught
+　the fish.
+@3338
+`
+　If an X appears on the fish's shadow,
+　it means you can't catch that fish
+　with your current bait.
+`
+`
+`
+@3339
+{01:07}Poyomon{01:01}
+"Poyoyon. I'm Poyomon."
+@3340
+{01:07}Poyomon{01:01}
+"More about evolution again.
+Umm, it's about the generation after
+Mature."
+@3341
+{01:07}Poyomon{01:01}
+"They call it Perfect. Looks like you can't
+always become it from Mature."
+@3342
+{01:07}Poyomon{01:01}
+"They say the conditions to evolve are really
+strict. But if you become Perfect, your
+lifespan gets longer."
+@3343
+{01:07}Poyomon{01:01}
+"Though when you evolve with an item,
+it seems your lifespan stays the same."
+@3344
+{01:07}Poyomon{01:01}
+"More about evolution.
+Umm, it's about the conditions for
+evolving."
+@3345
+{01:07}Poyomon{01:01}
+"First, it seems your weight has to be close
+to the weight of what you evolve into."
+@3346
+{01:07}Poyomon{01:01}
+"And then stats, well, higher is better,
+but which ones need to be high seems
+different for each one."
+@3347
+{01:07}Poyomon{01:01}
+"And about care mistakes, it seems
+sometimes it's better to make a lot
+of them on purpose."
+@3348
+{01:07}Poyomon{01:01}
+"Oh right, it seems there are also special
+evolution conditions for each thing you
+evolve into."
+@3349
+{01:07}Poyomon{01:01}
+"Like having really high discipline.
+Or having fought lots of battles."
+@3350
+{01:07}Poyomon{01:01}
+"If you meet those, you can evolve
+even if the 3 basic conditions
+aren't perfect."
+@3351
+{01:07}Poyomon{01:01}
+"I heard from Grandpa that {01:0A}{06:00}{01:01}
+'evolves'."
+@3352
+{01:07}Poyomon{01:01}
+"They say from Infant 1 to Infant 2
+it evolves in just 6 hours."
+@3353
+{01:07}Poyomon{01:01}
+"To the next stage, Growth,
+it evolves in about 1 day."
+@3354
+{01:07}Poyomon{01:01}
+"To the one after that, Mature,
+it evolves in about 3 days."
+@3355
+{01:07}Poyomon{01:01}
+"And the generation after that... what was it?
+I forgot, but there's more."
+@3356
+{01:07}Poyomon{01:01}
+"They say evolution has to do with weight,
+stats and care mistakes."
+@3357
+{01:07}Poyomon{01:01}
+"I still don't really get that part,
+so I'll ask Grandpa next time."
+@3358
+"This place...!"
+@3359
+"I see, beyond here..."
+@3360
+"I will show you my true power."
+@3361
+"To think the time would come when I could fight all out..."
+@3362
+"...You... don't die."
+@3363
+"This is where the real hell begins..."
+@3364
+"......TEAR... YOU... TO... PIECES..."
+@3365
+"Kill!"
+@3366
+"Writhe and suffer. That is your fate."
+@3367
+"Throwing your life away, what do you seek?"
+@3368
+"Commence battle!"
+@3369
+"Take aim... Fiiire!"
+@3370
+"...My... job."
+@3371
+"Because those are orders."
+@3372
+"You've come, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}!
+Look, this is the Town of Beginnings'
+Arena!"
+@3373
+"Soon lots of entrants and spectators will
+come. You two make everyone happy, too!"
+@3374
+"Tournament winners will get prizes and
+prize money. It's worth entering."
+@3375
+"For details on the tournaments, check
+the machine over there."
+@3376
+"Hm, an Infant Digimon can't
+enter. Just check the
+schedule?"
+@3377
+"Welcome. Will you enter
+a tournament?"
+@3378
+"Yes."
+"No."
+"What's entering?"
+@3379
+"You're entered in tomorrow's
+'-{12:03}-'."
+@3380
+"Cancel your entry?"
+@3381
+"You're entered in today's
+'-{12:03}-.' You can go in from
+10:00 in the morning."
+@3382
+"Don't tell me you mean to cancel your entry?"
+@3383
+"You're entered in today's
+'-{12:03}-.'
+Go in by 11:00 at night."
+@3384
+"Then I'll cancel it."
+@3385
+"Only by entering and going down the stairs
+on the left at the start time can you take
+part in an Arena tournament."
+@3386
+"Entry is free. You can only enter
+tournaments for today and tomorrow."
+@3387
+"But for today's tournament, you must
+enter by 10:00 in the morning."
+@3388
+"You can check the schedule up to
+5 days ahead, so it's a good idea
+to plan a little in advance."
+@3389
+"Tournaments shown in red mean you can't
+enter. But you can still check the details
+with the Start button."
+@3390
+"Also, even in tournaments with 'Entry
+Requirements - None,' Infant Digimon
+can't enter."
+@3391
+"Well, that's how entry works.
+So? Want to try entering?"
+@3392
+"Yes."
+"No."
+"Sorry, explain once more."
+@3393
+"Hey, you're not entered in a tournament."
+@3394
+"Hey, the tournament's tomorrow."
+@3395
+"It's before admission time. Wait
+until 10:00."
+@3396
+`
+　{01:04}Your Tamer Level went down!!!{01:01}
+@3397
+"It's a Digimon card 'Carddass.'
+Seems 1 card comes out for 100 Bits."
+@3398
+"Let's try it."
+"Not now."
+@3399
+"Not enough Bits..."

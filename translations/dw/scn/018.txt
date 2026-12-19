@@ -71,7 +71,7 @@ It's all over for you!"
 @1827
 "Dammit!"
 @1828
-"Eeek~~~"
+"Eeek"
 @1829
 "You won't get awaaay!"
 @1830
@@ -166,7 +166,7 @@ body might fit, though..."
 　{01:07}Toys{01:01}
 "This is a story from long, long ago"
 @1859
-"Whew~ I feel kind of happy...
+"Whew I feel kind of happy...
 Whoops, no!"
 @1860
 "That song's story is this island's old
@@ -241,9 +241,9 @@ the seal on the door, so go see."
 @1885
 "ENEMY INTRUSION CONFIRMED!"
 @1886
-"WhaT iS iT~?"
+"WhaT iS iT?"
 @1887
-"GeT oUt Of HeRe~!"
+"GeT oUt Of HeRe!"
 @1888
 "DoN't MeSs WiTh Me!"
 @1889
@@ -254,7 +254,7 @@ the seal on the door, so go see."
 "Hm, this looks like the last room."
 @1892
 {01:07}???{01:01}
-"Whiiich one~~~?"
+"Whiiich one?"
 @1893
 "That voice... WaruMonzaemon!"
 @1894
@@ -267,9 +267,9 @@ Heh heh, I can see right through you!"
 "Hm? Waaaaah!"
 @1897
 "Dwahahaha, stupid, stupid!
-Wrooooong~~~!"
+Wrooooong!"
 @1898
 "Stuuu-piiid! Guhihihi.
 Was your heart pounding?"
 @1899
-"Dammit~~ Messing with me!"
+"Dammit Messing with me!"

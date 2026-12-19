@@ -13,7 +13,7 @@
    "D200:067a"
   ],
   "ja": "「ひょ？助けてほしーの？別にえーど。」",
-  "en": ""
+  "en": "\"Hyo? Ya want me to save ya? Sure, fine.\""
  },
  {
   "id": 3101,
@@ -28,7 +28,7 @@
    "D200:06a8"
   ],
   "ja": "「げげっ、何かかんちがいしすぎ！\n　まあ最終的には問題ないんだけどさ。」",
-  "en": ""
+  "en": "\"Gah, way off base!\nWell, it works out in the end anyway.\""
  },
  {
   "id": 3102,
@@ -42,7 +42,7 @@
    "D200:06f8"
   ],
   "ja": "「助っ人だね。いや、助っモンかな。\n　へこへこへこへこ。へこへこ。へこ！」",
-  "en": ""
+  "en": "\"A helper, huh. Or should I say, a helpermon.\nHekohekohekoheko. Hekoheko. Heko!\""
  },
  {
   "id": 3103,
@@ -56,7 +56,7 @@
    "D200:0752"
   ],
   "ja": "「…………。まあ、とにかく俺達の街に\n　きてくれ。あれ、場所知ってる？」",
-  "en": ""
+  "en": "\"............ Well, anyway, come to our town.\nHey, do you know where it is?\""
  },
  {
   "id": 3104,
@@ -68,7 +68,7 @@
    "D200:07a6"
   ],
   "ja": "「知ってるっちゅうの！わりかし。」",
-  "en": ""
+  "en": "\"I know, I'm tellin' ya! Pretty much.\""
  },
  {
   "id": 3105,
@@ -79,7 +79,7 @@
    "D199:0784"
   ],
   "ja": "ヌメモンが街に参加した！！！",
-  "en": ""
+  "en": "Numemon joined the town!!!"
  },
  {
   "id": 3106,
@@ -88,7 +88,7 @@
    "D194:01c8"
   ],
   "ja": "「むっちゃ、むっちゃ。」",
-  "en": ""
+  "en": "\"Munch, munch.\""
  },
  {
   "id": 3107,
@@ -97,7 +97,7 @@
    "D194:01f6"
   ],
   "ja": "「ふぉはぁへぇ～。」",
-  "en": ""
+  "en": "\"Fohahee.\""
  },
  {
   "id": 3108,
@@ -106,7 +106,7 @@
    "D194:0220"
   ],
   "ja": "「ワタシニ、ナニカヨウカ？」",
-  "en": ""
+  "en": "\"DO YOU HAVE BUSINESS WITH ME?\""
  },
  {
   "id": 3109,
@@ -115,7 +115,7 @@
    "D194:0252"
   ],
   "ja": "「ウゴクナ！」",
-  "en": ""
+  "en": "\"DO NOT MOVE!\""
  },
  {
   "id": 3110,
@@ -124,7 +124,7 @@
    "D194:0276"
   ],
   "ja": "「マテ！トイッタラ、マテ！」",
-  "en": ""
+  "en": "\"WAIT! WHEN I SAY WAIT, WAIT!\""
  },
  {
   "id": 3111,
@@ -133,7 +133,7 @@
    "D194:02a8"
   ],
   "ja": "「アトデ　ウカガイマショウ。」",
-  "en": ""
+  "en": "\"I SHALL ATTEND TO YOU LATER.\""
  },
  {
   "id": 3112,
@@ -142,7 +142,7 @@
    "D195:025c"
   ],
   "ja": "「……オマエハ…{01:06}{05:00}{01:01}カ？」",
-  "en": ""
+  "en": "\"......ARE YOU... {01:06}{05:00}{01:01}?\""
  },
  {
   "id": 3113,
@@ -151,7 +151,7 @@
    "D195:0280"
   ],
   "ja": "「がい骨のデジモンなのか！」",
-  "en": ""
+  "en": "\"A skeleton Digimon!\""
  },
  {
   "id": 3114,
@@ -160,7 +160,7 @@
    "D195:02a4"
   ],
   "ja": "「……オマエハ…{01:0A}{06:00}{01:01}カ？」",
-  "en": ""
+  "en": "\"......ARE YOU... {01:0A}{06:00}{01:01}?\""
  },
  {
   "id": 3115,
@@ -169,7 +169,7 @@
    "D195:02c8"
   ],
   "ja": "「こいつからは生気を感じない…\n　だけど殺気は感じるぞ…！\n　こいつがヴァンデモンを？！」",
-  "en": ""
+  "en": "\"I can't feel any life from this guy...\nBut I can feel bloodlust...!\nDid he get Vamdemon?!\""
  },
  {
   "id": 3116,
@@ -178,7 +178,7 @@
    "D195:032e"
   ],
   "ja": "「コタエ…ナイ…コウゲキスル。」",
-  "en": ""
+  "en": "\"NO... ANSWER... ATTACKING.\""
  },
  {
   "id": 3117,
@@ -187,7 +187,7 @@
    "D195:037e"
   ],
   "ja": "「…コウゲキ…ウゲキスル…コウゲキ…ス…」",
-  "en": ""
+  "en": "\"...ATTACK... TTACKING... ATTACK... ING...\""
  },
  {
   "id": 3118,
@@ -196,7 +196,7 @@
    "D195:03c2"
   ],
   "ja": "「早くヴァンデモンを助けないと。」",
-  "en": ""
+  "en": "\"We have to hurry and save Vamdemon.\""
  },
  {
   "id": 3119,
@@ -206,7 +206,7 @@
    "D197:0080"
   ],
   "ja": "「ついに…ここまで来てしまったのか。」",
-  "en": ""
+  "en": "\"So... you've finally come this far.\""
  },
  {
   "id": 3120,
@@ -216,7 +216,7 @@
    "D197:00b6"
   ],
   "ja": "「お前が親玉かっ！？」",
-  "en": ""
+  "en": "\"Are you the mastermind!?\""
  },
  {
   "id": 3121,
@@ -226,7 +226,7 @@
    "D197:00d8"
   ],
   "ja": "「残念だが、ちがうな。\n　俺はメタルグレイモン！」",
-  "en": ""
+  "en": "\"Sorry, but no.\nI am MetalGreymon!\""
  },
  {
   "id": 3122,
@@ -236,7 +236,7 @@
    "D197:011a"
   ],
   "ja": "「お前の相手は後でする！どいてくれ！」",
-  "en": ""
+  "en": "\"I'll deal with you later! Out of the way!\""
  },
  {
   "id": 3123,
@@ -249,7 +249,7 @@
    "D200:01e8"
   ],
   "ja": "「そうはいかん。おまえ達をここから先へ\n　行かせないのが俺の仕事だ。」",
-  "en": ""
+  "en": "\"I can't do that. My job is to keep you\nfrom going any further.\""
  },
  {
   "id": 3124,
@@ -262,7 +262,7 @@
    "D200:0236"
   ],
   "ja": "「（く…ここはなるべく戦力を温存したいが、\n　そうもいきそうにない相手だな…。）」",
-  "en": ""
+  "en": "\"(Ngh... I'd like to save our strength here,\nbut he's not someone who'll let me...)\""
  },
  {
   "id": 3125,
@@ -275,7 +275,7 @@
    "D200:0290"
   ],
   "ja": "「いざ、行くぞ！」",
-  "en": ""
+  "en": "\"Now, here I come!\""
  },
  {
   "id": 3126,
@@ -288,7 +288,7 @@
    "D200:02da"
   ],
   "ja": "「う…む…ここは…？」",
-  "en": ""
+  "en": "\"Ugh... mm... where...?\""
  },
  {
   "id": 3127,
@@ -301,7 +301,7 @@
    "D200:02f8"
   ],
   "ja": "「正気に戻ったのか！」",
-  "en": ""
+  "en": "\"You're back to your senses!\""
  },
  {
   "id": 3128,
@@ -314,7 +314,7 @@
    "D200:0316"
   ],
   "ja": "「そういうことらしい…」",
-  "en": ""
+  "en": "\"So it seems...\""
  },
  {
   "id": 3129,
@@ -327,7 +327,7 @@
    "D200:0334"
   ],
   "ja": "「フ…おまえ達がやつを倒したなら\n　また会うこともあるだろう。それまで俺は\n　消えるとするぜ。」",
-  "en": ""
+  "en": "\"Heh... If you defeat him, we may\nmeet again. Until then,\nI'll disappear.\""
  },
  {
   "id": 3130,
@@ -336,7 +336,7 @@
    "D198:013c"
   ],
   "ja": "「どもども。\n　デジモンカードって知ってます？」",
-  "en": ""
+  "en": "\"Hi, hi.\nDo you know about Digimon cards?\""
  },
  {
   "id": 3131,
@@ -346,7 +346,7 @@
    "D199:0094"
   ],
   "ja": "「ぼくはメラモンカードを集めてるんだ。\n　持ってきてくれたら、１５００｛｝で\n　買うよー。」",
-  "en": ""
+  "en": "\"I'm collecting Meramon cards.\nIf you bring me one, I'll buy it\nfor 1500 Bits.\""
  },
  {
   "id": 3132,
@@ -357,7 +357,7 @@
    "D200:0190"
   ],
   "ja": "「渡す。」\n「渡さない。」",
-  "en": ""
+  "en": "\"Hand it over.\"\n\"Don't hand it over.\""
  },
  {
   "id": 3133,
@@ -368,7 +368,7 @@
    "D200:01b8"
   ],
   "ja": "「わ、うれしいな。ども。」",
-  "en": ""
+  "en": "\"Wow, I'm so happy. Thanks.\""
  },
  {
   "id": 3134,
@@ -377,7 +377,7 @@
    "D200:00f2"
   ],
   "ja": "「まだ熱いって？\n　そうだね、熱いのが苦手な\n　デジモンなら病気しちゃうかもね。」",
-  "en": ""
+  "en": "\"Still hot, you say?\nThat's right, a Digimon that doesn't like\nheat might get sick.\""
  },
  {
   "id": 3135,
@@ -386,7 +386,7 @@
    "D200:014e"
   ],
   "ja": "「溶岩がかたまっちゃったじゃないか。\n　プンプン。」",
-  "en": ""
+  "en": "\"The lava's gone and hardened!\nHmph, hmph.\""
  },
  {
   "id": 3136,
@@ -395,7 +395,7 @@
    "D201:1d4a"
   ],
   "ja": "「おお、{01:06}{05:00}{01:01}。やったのう。」",
-  "en": ""
+  "en": "\"Oh, {01:06}{05:00}{01:01}. Well done.\""
  },
  {
   "id": 3137,
@@ -404,7 +404,7 @@
    "D201:1d6e"
   ],
   "ja": "「さっきアグモンが街に来てのう。\n　ほれ、すぐそこで商売を始めたぞい。」",
-  "en": ""
+  "en": "\"Agumon came to town a moment ago.\nLook, he's started a business right there.\""
  },
  {
   "id": 3138,
@@ -413,7 +413,7 @@
    "D201:1dbc"
   ],
   "ja": "「この調子でどんどんデジモンを\n　連れてきてほしいものじゃ！」",
-  "en": ""
+  "en": "\"Keep it up and bring more and\nmore Digimon!\""
  },
  {
   "id": 3139,
@@ -422,7 +422,7 @@
    "D201:1e18"
   ],
   "ja": "「パルモンがここに来てな、肉畑を広くする\n　とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Palmon came here, and said something\nabout making the Meat Farm bigger\nor somethin' like that.\""
  },
  {
   "id": 3140,
@@ -431,7 +431,7 @@
    "D201:1e66"
   ],
   "ja": "「うむうむ、肉がいっぱいとれるじゃろう！」",
-  "en": ""
+  "en": "\"Mm, mm, we'll get lots of meat!\""
  },
  {
   "id": 3141,
@@ -440,7 +440,7 @@
    "D201:1eae"
   ],
   "ja": "「クネモンがここに来てな、草を食べたいとか\n　何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Kunemon came here, and said something\nabout wanting to eat grass\nor somethin' like that.\""
  },
  {
   "id": 3142,
@@ -449,7 +449,7 @@
    "D201:1efa"
   ],
   "ja": "「うむうむ、じゃまな草を食べてほしい\n　のう！」",
-  "en": ""
+  "en": "\"Mm, mm, I'd like him to eat the weeds\nthat are in the way!\""
  },
  {
   "id": 3143,
@@ -458,7 +458,7 @@
    "D201:1f48"
   ],
   "ja": "「ケンタルモンがここに来てな、医院を開く\n　とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Centarumon came here, and said something\nabout opening a clinic\nor somethin' like that.\""
  },
  {
   "id": 3144,
@@ -467,7 +467,7 @@
    "D201:1f96"
   ],
   "ja": "「うむうむ、病気やケガも安心じゃの！」",
-  "en": ""
+  "en": "\"Mm, mm, now illness and injury are no worry!\""
  },
  {
   "id": 3145,
@@ -475,7 +475,7 @@
    "D201:02ae"
   ],
   "ja": "「シーラモンがここに来てな、なにか店でも\n　やるか…とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Coelamon came here, and said something\nlike 'Maybe I'll run a shop...'\nor somethin' like that.\""
  },
  {
   "id": 3146,
@@ -484,7 +484,7 @@
    "D201:0396"
   ],
   "ja": "「うむうむ、街が発展するのう！」",
-  "en": ""
+  "en": "\"Mm, mm, the town is growing!\""
  },
  {
   "id": 3147,
@@ -492,7 +492,7 @@
    "D201:0342"
   ],
   "ja": "「ベタモンがここに来てな、なにか店でも\n　やるか…とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Betamon came here, and said something\nlike 'Maybe I'll run a shop...'\nor somethin' like that.\""
  },
  {
   "id": 3148,
@@ -500,7 +500,7 @@
    "D201:03d4"
   ],
   "ja": "「バケモンがここに来てな、何かわけの\n　わからんことを言っとったのー。」",
-  "en": ""
+  "en": "\"Bakemon came here, and said something\nI couldn't make heads or tails of.\""
  },
  {
   "id": 3149,
@@ -508,7 +508,7 @@
    "D201:0422"
   ],
   "ja": "「うむうむ、まあそれもよしじゃ。」",
-  "en": ""
+  "en": "\"Mm, mm, well, that's fine too.\""
  },
  {
   "id": 3150,
@@ -516,7 +516,7 @@
    "D201:0462"
   ],
   "ja": "「ベジーモンがここに来てな、肉畑をさらに\n　広くするとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Vegiemon came here, and said something\nabout making the Meat Farm even bigger\nor somethin' like that.\""
  },
  {
   "id": 3151,
@@ -524,7 +524,7 @@
    "D201:04b8"
   ],
   "ja": "「うむうむ、これで食べ物は心配無しじゃ！」",
-  "en": ""
+  "en": "\"Mm, mm, now food is no worry!\""
  },
  {
   "id": 3152,
@@ -532,7 +532,7 @@
    "D201:0500"
   ],
   "ja": "「ティラノモンがここに来てな、俺の料理は\n　最高だとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Tyrannomon came here, and said something\nlike 'My cooking is the best'\nor somethin' like that.\""
  },
  {
   "id": 3153,
@@ -540,7 +540,7 @@
    "D201:0554"
   ],
   "ja": "「うむうむ、なかなかのアピールぶりじゃ。」",
-  "en": ""
+  "en": "\"Mm, mm, quite the sales pitch.\""
  },
  {
   "id": 3154,
@@ -548,7 +548,7 @@
    "D201:059c"
   ],
   "ja": "「メラモンがここに来てな、私は炎のシェフ\n　とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Meramon came here, and said something\nlike 'I am the chef of flames'\nor somethin' like that.\""
  },
  {
   "id": 3155,
@@ -556,7 +556,7 @@
    "D201:05ea"
   ],
   "ja": "「うむうむ、やる気メラメラじゃのう！」",
-  "en": ""
+  "en": "\"Mm, mm, he's burning with enthusiasm!\""
  },
  {
   "id": 3156,
@@ -564,7 +564,7 @@
    "D201:062e"
   ],
   "ja": "「ユキダルモンがここに来てな、おやつが\n　どうのこうの言っとったのー。」",
-  "en": ""
+  "en": "\"Yukidarumon came here, and said this and\nthat about snacks.\""
  },
  {
   "id": 3157,
@@ -572,7 +572,7 @@
    "D201:067c"
   ],
   "ja": "「うむうむ、わしもおやつは好きじゃ。」",
-  "en": ""
+  "en": "\"Mm, mm, I like snacks too.\""
  },
  {
   "id": 3158,
@@ -580,7 +580,7 @@
    "D201:06c0"
   ],
   "ja": "「ガルルモンがここに来てな、料理ぐらいなら\n　とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Garurumon came here, and said something\nlike 'Cooking, I could do'\nor somethin' like that.\""
  },
  {
   "id": 3159,
@@ -588,7 +588,7 @@
    "D201:0710"
   ],
   "ja": "「うむうむ、あんがい器用なんじゃのー。」",
-  "en": ""
+  "en": "\"Mm, mm, he's surprisingly handy.\""
  },
  {
   "id": 3160,
@@ -596,7 +596,7 @@
    "D201:0756"
   ],
   "ja": "「バードラモンがここに来てな、街と外を\n　つなぐ役割を引き受けるとか何とか\n　言っとったのー。」",
-  "en": ""
+  "en": "\"Birdramon came here, and said something\nabout taking on the role of linking the\ntown and the outside or somethin' like that.\""
  },
  {
   "id": 3161,
@@ -604,7 +604,7 @@
    "D201:07bc"
   ],
   "ja": "「うむうむ、なにやらすごそうじゃのう。」",
-  "en": ""
+  "en": "\"Mm, mm, it sounds rather impressive.\""
  },
  {
   "id": 3162,
@@ -612,7 +612,7 @@
    "D201:0802"
   ],
   "ja": "「シェルモンがここに来てな、街の掲示板を\n　立てるとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Shellmon came here, and said something\nabout putting up a town bulletin board\nor somethin' like that.\""
  },
  {
   "id": 3163,
@@ -620,7 +620,7 @@
    "D201:0856"
   ],
   "ja": "「うむうむ、情報社会への第一歩じゃな！」",
-  "en": ""
+  "en": "\"Mm, mm, the first step to an\ninformation society!\""
  },
  {
   "id": 3164,
@@ -628,7 +628,7 @@
    "D201:089c"
   ],
   "ja": "「エレキモンがここに来てな、電気をつける\n　とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Elecmon came here, and said something\nabout putting in lights\nor somethin' like that.\""
  },
  {
   "id": 3165,
@@ -636,7 +636,7 @@
    "D201:08ea"
   ],
   "ja": "「うむうむ、明るい街になるといいのう。」",
-  "en": ""
+  "en": "\"Mm, mm, I hope it'll be a bright town.\""
  },
  {
   "id": 3166,
@@ -644,7 +644,7 @@
    "D201:0930"
   ],
   "ja": "「コカトリモンがここに来てな、何かの像を\n　つくるとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Cockatrimon came here, and said something\nabout making some kind of statue\nor somethin' like that.\""
  },
  {
   "id": 3167,
@@ -652,7 +652,7 @@
    "D201:0984"
   ],
   "ja": "「うむうむ、ゆとりのある街づくりじゃな。」",
-  "en": ""
+  "en": "\"Mm, mm, building a town with room to relax.\""
  },
  {
   "id": 3168,
@@ -660,7 +660,7 @@
    "D201:09cc"
   ],
   "ja": "「モノクロモンがここに来てな、アイテム屋と\n　して参加するとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Monochromon came here, and said something\nabout joining as an item shop\nor somethin' like that.\""
  },
  {
   "id": 3169,
@@ -668,7 +668,7 @@
    "D201:0a28"
   ],
   "ja": "「うむうむ、さすが本格的じゃのー！」",
-  "en": ""
+  "en": "\"Mm, mm, a real professional, as expected!\""
  },
  {
   "id": 3170,
@@ -676,7 +676,7 @@
    "D201:0a6a"
   ],
   "ja": "「ユニモンがここに来てな、物の売り買いで\n　役に立ちたいとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Unimon came here, and said something\nabout wanting to help with buying and\nselling or somethin' like that.\""
  },
  {
   "id": 3171,
@@ -684,7 +684,7 @@
    "D201:0ac4"
   ],
   "ja": "「うむうむ、良いこころがけじゃな！」",
-  "en": ""
+  "en": "\"Mm, mm, a fine attitude!\""
  },
  {
   "id": 3172,
@@ -692,7 +692,7 @@
    "D201:0b06"
   ],
   "ja": "「パタモンがここに来てな、何か楽しい\n　仕事は無いかとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Patamon came here, and said something\nlike 'Isn't there some fun job?'\nor somethin' like that.\""
  },
  {
   "id": 3173,
@@ -700,7 +700,7 @@
    "D201:0b5c"
   ],
   "ja": "「うむうむ、わしはアイテム屋などすすめて\n　おいたぞ！」",
-  "en": ""
+  "en": "\"Mm, mm, I suggested an item shop\nor the like!\""
  },
  {
   "id": 3174,
@@ -708,7 +708,7 @@
    "D201:0bb2"
   ],
   "ja": "「ピヨモンがここに来てな、何かおすすめの\n　仕事は？とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Piyomon came here, and said something\nlike 'Any job you'd recommend?'\nor somethin' like that.\""
  },
  {
   "id": 3175,
@@ -716,7 +716,7 @@
    "D201:0c08"
   ],
   "ja": "「うむうむ、わしはアイテム屋をすいせんして\n　おいたがの！」",
-  "en": ""
+  "en": "\"Mm, mm, I recommended\nthe item shop!\""
  },
  {
   "id": 3176,
@@ -724,7 +724,7 @@
    "D201:0c62"
   ],
   "ja": "「グレイモンがここに来てな、闘技場を\n　つくるとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Greymon came here, and said something\nabout building an Arena\nor somethin' like that.\""
  },
  {
   "id": 3177,
@@ -732,7 +732,7 @@
    "D201:0cb2"
   ],
   "ja": "「うむうむ、ぜひ見てみたいもんじゃ。」",
-  "en": ""
+  "en": "\"Mm, mm, I'd love to see it.\""
  },
  {
   "id": 3178,
@@ -740,7 +740,7 @@
    "D201:0cf6"
   ],
   "ja": "「ペンモンがここに来てな、カーリング場を\n　つくりたいとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Penmon came here, and said something\nabout wanting to build a curling rink\nor somethin' like that.\""
  },
  {
   "id": 3179,
@@ -748,7 +748,7 @@
    "D201:0d4e"
   ],
   "ja": "「うむうむ、バラエティにとんできたわい。」」",
-  "en": ""
+  "en": "\"Mm, mm, things are getting quite varied.\""
  },
  {
   "id": 3180,
@@ -756,7 +756,7 @@
    "D201:0d98"
   ],
   "ja": "「エンジェモンがここに来てな、話を記録\n　するとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Angemon came here, and said something\nabout recording stories\nor somethin' like that.\""
  },
  {
   "id": 3181,
@@ -764,7 +764,7 @@
    "D201:0de8"
   ],
   "ja": "「うむうむ、そういえばとなりにおるのう！」",
-  "en": ""
+  "en": "\"Mm, mm, come to think of it, he's right next door!\""
  },
  {
   "id": 3182,
@@ -772,7 +772,7 @@
    "D201:0e30"
   ],
   "ja": "「ドリモゲモンがここに来てな、宝探しを\n　仕事にするとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Drimogemon came here, and said something\nabout making treasure hunting his job\nor somethin' like that.\""
  },
  {
   "id": 3183,
@@ -780,7 +780,7 @@
    "D201:0e86"
   ],
   "ja": "「うむうむ、スケールのでかい仕事じゃな！」",
-  "en": ""
+  "en": "\"Mm, mm, a job on a grand scale!\""
  },
  {
   "id": 3184,
@@ -788,7 +788,7 @@
    "D201:0ece"
   ],
   "ja": "「ガブモンがここに来てな、何をやるか\n　悩んでいるとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Gabumon came here, and said something\nabout being stuck on what to do\nor somethin' like that.\""
  },
  {
   "id": 3185,
@@ -796,7 +796,7 @@
    "D201:0f22"
   ],
   "ja": "「うむうむ、どうせならスケールのでかい\n　ことをやれと言ってやったわい。」",
-  "en": ""
+  "en": "\"Mm, mm, I told him that if he's going to,\nhe should do something on a grand scale.\""
  },
  {
   "id": 3186,
@@ -804,7 +804,7 @@
    "D201:0f8a"
   ],
   "ja": "「イガモンがここに来てな、修行するとか\n　何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Igamon came here, and said something\nabout training\nor somethin' like that.\""
  },
  {
   "id": 3187,
@@ -812,7 +812,7 @@
    "D201:0fd2"
   ],
   "ja": "「うむうむ、努力家でなによりじゃ。」",
-  "en": ""
+  "en": "\"Mm, mm, it's good he's so hardworking.\""
  },
  {
   "id": 3188,
@@ -820,7 +820,7 @@
    "D201:1014"
   ],
   "ja": "「ホエーモンがここに来てな、連らく船の\n　かわりをやるとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Whamon came here, and said something\nabout standing in for the ferry\nor somethin' like that.\""
  },
  {
   "id": 3189,
@@ -828,7 +828,7 @@
    "D201:106c"
   ],
   "ja": "「うむうむ、あそこにも行けるじゃろう！」",
-  "en": ""
+  "en": "\"Mm, mm, you'll be able to go there too!\""
  },
  {
   "id": 3190,
@@ -836,7 +836,7 @@
    "D201:10b2"
   ],
   "ja": "「モジャモンがここに来てな、よろず屋を\n　開くとか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Mojyamon came here, and said something\nabout opening a general store\nor somethin' like that.\""
  },
  {
   "id": 3191,
@@ -844,7 +844,7 @@
    "D201:1102"
   ],
   "ja": "「うむうむ、何か一味ちがうようじゃ！」",
-  "en": ""
+  "en": "\"Mm, mm, it seems a cut above the rest!\""
  },
  {
   "id": 3192,
@@ -852,7 +852,7 @@
    "D201:1146"
   ],
   "ja": "「マメモンがここに来てな、\n　とっておきのアイテムを売るとか何とか\n　言っとったのー。」",
-  "en": ""
+  "en": "\"Mamemon came here, and said something\nabout selling special items\nor somethin' like that.\""
  },
  {
   "id": 3193,
@@ -860,7 +860,7 @@
    "D201:11a4"
   ],
   "ja": "「うむうむ、とっておきとはなんじゃろう？」",
-  "en": ""
+  "en": "\"Mm, mm, I wonder what 'special' means?\""
  },
  {
   "id": 3194,
@@ -868,7 +868,7 @@
    "D201:11ec"
   ],
   "ja": "「ヌメモンがここに来てな、店をやりたい\n　けどヒミツ～とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Numemon came here, and said something\nlike 'I wanna run a shop, but it's a\nsecret' or somethin' like that.\""
  },
  {
   "id": 3195,
@@ -876,7 +876,7 @@
    "D201:1244"
   ],
   "ja": "「うむうむ、すでにヒミツではないのう。」",
-  "en": ""
+  "en": "\"Mm, mm, it's already not a secret.\""
  },
  {
   "id": 3196,
@@ -884,7 +884,7 @@
    "D201:128a"
   ],
   "ja": "「カブテリモンがここに来てな、訓練とか\n　改造とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Kabuterimon came here, and said something\nabout training or modifying\nor somethin' like that.\""
  },
  {
   "id": 3197,
@@ -892,7 +892,7 @@
    "D201:12da"
   ],
   "ja": "「うむうむ、グリーンジムのほうに行ったの\n　かのー？」",
-  "en": ""
+  "en": "\"Mm, mm, did he go over to\nthe Green Gym?\""
  },
  {
   "id": 3198,
@@ -900,7 +900,7 @@
    "D201:132e"
   ],
   "ja": "「クワガーモンがここに来てな、カブテリモン\n　はどこだ？とか何とか言っとったのー。」",
-  "en": ""
+  "en": "\"Kuwagamon came here, and said something\nlike 'Where's Kabuterimon?'\nor somethin' like that.\""
  },
  {
   "id": 3199,
@@ -908,6 +908,6 @@
    "D201:1388"
   ],
   "ja": "「うむうむ、で、どこに行ったのかな？」",
-  "en": ""
+  "en": "\"Mm, mm, so, where did he go?\""
  }
 ]

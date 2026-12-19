@@ -35,7 +35,7 @@ he can change him back!?)"
 @2011
 "Ah... hmm, it's a scary story. Horrible."
 @2012
-"(That's good to hear ♪)"
+"(That's good to hear!)"
 @2013
 "Oh, Sukamon?!"
 @2014
@@ -136,7 +136,7 @@ Max MP goes up a lot.
 @2052
 "I won't let you pass, even if it costs my life!"
 @2053
-"Phew~~, I'm baaack!"
+"Phew, I'm baaack!"
 @2054
 "I'm glad you called me again!
 Nice to work with you again, {01:0A}{06:00}{01:01}!"
@@ -239,7 +239,7 @@ normally. There is no problem."
 Just what you'd expect from me, eh..."
 @2086
 "Hm? What is this? What did you say?
-Whaaaaat~~. Making fun of me!"
+Whaaaaat. Making fun of me!"
 @2087
 "Now............ what was it? Hmm.
 Well, whatever."

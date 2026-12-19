@@ -182,7 +182,7 @@
    "D107:0260"
   ],
   "ja": "「ムッチャクッチャにしたるで～！」",
-  "en": "\"I'm gonna make a total mess of ya~!\""
+  "en": "\"I'm gonna make a total mess of ya!\""
  },
  {
   "id": 1521,
@@ -191,7 +191,7 @@
    "D107:0298"
   ],
   "ja": "「う～ん、やっぱり森はいいねぇ。」",
-  "en": "\"Mmm~ the forest really is nice.\""
+  "en": "\"Mmm the forest really is nice.\""
  },
  {
   "id": 1522,
@@ -763,7 +763,7 @@
    "D111:092c"
   ],
   "ja": "「ほっほ～。また、この老いぼれの話を\n　聞きたいのか？」",
-  "en": "\"Ho ho~ Do you wish to hear this\nold fogey's story again?\""
+  "en": "\"Ho ho Do you wish to hear this\nold fogey's story again?\""
  },
  {
   "id": 1584,
@@ -838,7 +838,7 @@
    "D112:042c"
   ],
   "ja": "「う～ん、やめとかない？」",
-  "en": "\"Hmm~ why don't we stop?\""
+  "en": "\"Hmm why don't we stop?\""
  },
  {
   "id": 1593,
@@ -865,7 +865,7 @@
    "D112:04d8"
   ],
   "ja": "「うわぁ～～ん！やだよ～！\n　戦うのやだよ～！」",
-  "en": "\"Waaaah~! No~!\nI don't wanna fight~!\""
+  "en": "\"Waaaah! No!\nI don't wanna fight!\""
  },
  {
   "id": 1596,
@@ -892,7 +892,7 @@
    "D112:056a"
   ],
   "ja": "「よくわからんやつだな～。\n　まあともかく、俺達の街に来ないか？\n　こんな所にかくれてないでさ。」",
-  "en": "\"You're a weird one~\nAnyway, won't you come to our town?\nInstead of hiding in a place like this.\""
+  "en": "\"You're a weird one\nAnyway, won't you come to our town?\nInstead of hiding in a place like this.\""
  },
  {
   "id": 1599,
@@ -901,6 +901,6 @@
    "D112:05d4"
   ],
   "ja": "「ひ、ひぃ～、ま、ま、街？」",
-  "en": "\"Eek, eee~ T-t-town?\""
+  "en": "\"Eek, eee T-t-town?\""
  }
 ]

@@ -1,0 +1,300 @@
+@2400
+"For example, in the Never-Lost Forest
+you can find 'Blue Apples,' chi."
+@2401
+"Foods like that have some kind of special
+effect, chi. So think carefully about
+when to eat them, chi."
+@2402
+"This time I'll talk about evolution
+items, chi."
+@2403
+"Evolution items, just as the name says,
+evolve Digimon, chi. There seem to be all
+kinds, depending on what you evolve into, chi."
+@2404
+"For example, using a 'Gray Claw' turns
+you into a Greymon, chi."
+@2405
+"Evolution items are legendary items, chi.
+It seems some of them are the only one
+in the world, chi."
+@2406
+"But compared to normal evolution, you get
+no stat bonus and your mood goes down,
+so it's not much of a deal, chi."
+@2407
+"But being able to evolve right away into the
+Digimon you want is still appealing, chi."
+@2408
+"You can only evolve from the generation
+right before, so be careful about that, chi."
+@2409
+"Hekoheko. Mmm, everybody, yo."
+@2410
+"Well, well, what's this shop?
+Huh? Me? Opened it? Hmm. Heko.
+Kinda buy something, would ya."
+@2411
+"Ohh if it ain't {01:06}{05:00}{01:01}-don.
+I done opened a shop sellin' kinda
+unusual things. Pleased to meetcha."
+@2412
+"Ohhh glad you caaame. The stuff
+sold here ain't exactly normal!
+So buy lots!"
+@2413
+"Kukuku...
+So you came after all, {01:06}{05:00}{01:01}.
+Don't look so surprised."
+@2414
+"Whether you can master my items...
+That's a test of your strength
+as a Tamer. Kukuku..."
+@2415
+"Hekoheko. Where am I?
+Like, I really love dark places.
+That kind of shop, huh!"
+@2416
+"Ohh, {01:06}{05:00}{01:01}-don, ya came.
+How 'bout buyin' somethin'
+by way of a greetin'."
+@2417
+"Ohh, {01:06}{05:00}{01:01}. You came.
+Buy my super useful
+items."
+@2418
+"Ahem, ahem. I intend to work with the
+Digimon who've returned to town to rebuild
+the 'Town of Beginnings.'"
+@2419
+"I plan to build shops that you and
+{01:0A}{06:00}{01:01} can make good use of."
+@2420
+"First, let's see, why not explore the
+'Never-Lost Forest' just outside
+town?"
+@2421
+"I'll give you these. Good luck."
+@2422
+Received various items!
+@2423
+"To see items, press the {01:05}△{01:01} Button,
+pick 'Items' and press the {01:0A}○{01:01} Button."
+@2424
+"I'll teach you what they call
+this world's common sense."
+@2425
+"A day has 24 hours, with morning, noon
+and night. But you might think the pace
+is a little fast."
+@2426
+"A year is 30 days. Months? What are
+those? Seasons...? Are those tasty?"
+@2427
+"There's money, of course. It's called
+Bits. You can never have too
+much of it."
+@2428
+"On this island, when you say 'the town,'
+you mean here. There seem to be some
+small towns and villages, though."
+@2429
+"Oh, and also, how to read the clock.
+The yellow dot is the hour, the hand is the
+minutes. The top is 0:00, the bottom 12:00."
+@2430
+"The red part on the left is evening, from
+16:00 to 20:00. The purple part on the right
+is morning, from 4:00 to 8:00."
+@2431
+"Digimon have active hours. Normally they
+wake in the morning and sleep at night, but
+some wake at night and sleep in the day."
+@2432
+"If you can't meet a Digimon you want to
+meet, try changing the time."
+@2433
+"Check Tsunomon's and Yuramon's
+stories often, shu."
+@2434
+"I'll teach you about your Tamer
+Level, shu."
+@2435
+"If your Tamer Level is high, more stats
+are passed on when a Digimon dies
+of old age, shu."
+@2436
+"It won't go up easily at first, shu,
+but if you raise Digimon steadily it'll
+go up eventually, shu."
+@2437
+"When you use a finishing move, are you
+mashing the L1 and R1 Buttons
+properly, shu?"
+@2438
+"With an empty gauge and a full gauge,
+the damage differs by as much as
+double, shu."
+@2439
+"I'll teach you about Digimon
+life, shu."
+@2440
+"First, obviously, Digimon eat, shu.
+When they're hungry, they'll
+let you know, shu."
+@2441
+"Then they poop, shu. It's better
+to poop in a toilet whenever
+possible, shu."
+@2442
+"When sleepy, they sleep, shu. They won't
+sleep until you, {01:06}{05:00}{01:01}, say so,
+but it's better to put them to bed early, shu."
+@2443
+"Also, they get tired, get sick, and
+sometimes get in a bad mood, shu.
+They're pretty delicate, shu."
+@2444
+"Digimon are wild creatures by nature, shu,
+so it's good to praise them sometimes,
+and scold them too, shu."
+@2445
+"In any case, watch your Digimon closely
+and live carefully, shu."
+@2446
+"Hm, what's this machine?"
+@2447
+"Punimon's not here, but I guess
+I'll rest anyway."
+@2448
+{01:07}Punimon{01:01}
+"I'm Punimon!
+Why not rest for a bit?"
+@2449
+{01:07}Punimon{01:01}
+"Resting 1 hour recovers a little HP
+and MP, and also takes away a little
+'Fatigue.'"
+@2450
+"Bring it ooon!"
+@2451
+"I'll get scolded if I let you through."
+@2452
+"Today's last job."
+@2453
+"Dooorryaaah!"
+@2454
+"Let us repent."
+@2455
+"The gods do not lie."
+@2456
+"Blast! Are you some kind of monster!?"
+@2457
+"Follow me. Then..."
+@2458
+"Fuhahahahahaha!"
+@2459
+"You're!"
+@2460
+"Just shut up and go to the next world!"
+@2461
+"Ngh... To think I, of all people, was
+controlled by that guy... I'm losing
+my touch!"
+@2462
+"But... he's strong. You say you can
+defeat him? Why go that far?"
+@2463
+"To settle things... That should set the
+island right. For all Digimon, for
+File Island, I'll fight."
+@2464
+"Hmph, being ruled by someone is certainly
+out of the question. I'll wait for you
+without expecting much. Kukuku..."
+@2465
+"Please go home."
+@2466
+"No choice, so I'll fight."
+@2467
+"ORDERS. IMPORTANT."
+@2468
+"Heh, it'll get lonely..."
+@2469
+"Gaaah, you won't get away!"
+@2470
+"Think you can survive?"
+@2471
+"CHAAARGE!"
+@2472
+"Heart...? I don't really understand."
+@2473
+"Ohh, troubled little lamb..."
+@2474
+"Now, this is the last one."
+@2475
+"So you've finally come..."
+@2476
+"The way will open."
+@2477
+"I'll put you out of your misery here!"
+@2478
+"This is your last chance."
+@2479
+"Are you really going...?"
+@2480
+"(Whoa, terrifying bloodlust! I can feel
+it stinging all over my body!)"
+@2481
+"Hm... He's not coming at us!?"
+@2482
+"We don't have to fight...?"
+@2483
+"Better hurry on ahead."
+"Let's test our skills here."
+@2484
+"Let's go, {01:0A}{06:00}{01:01}!"
+@2485
+"...Did we... win?"
+@2486
+"Give me some {01:06}Meat{01:01}."
+@2487
+"Welcome,
+{01:06}Meat{01:01}, was it... umm..."
+@2488
+　Raise price
+　Keep it (50 Bits)
+　Lower price
+@2489
+"{01:06}Meat{01:01}, was it... umm..."
+@2490
+I'll sell {01:06}Meat{01:01}, normally 50 Bits,
+for 75 Bits
+@2491
+50 to 75 is OK
+Reconsider
+@2492
+I'll sell {01:06}Meat{01:01}, normally 50 Bits,
+for 70 Bits
+@2493
+50 to 70 is OK
+Reconsider
+@2494
+I'll sell {01:06}Meat{01:01}, normally 50 Bits,
+for 65 Bits
+@2495
+50 to 65 is OK
+Reconsider
+@2496
+I'll sell {01:06}Meat{01:01}, normally 50 Bits,
+for 60 Bits
+@2497
+50 to 60 is OK
+Reconsider
+@2498
+I'll sell {01:06}Meat{01:01}, normally 50 Bits,
+for 55 Bits
+@2499
+50 to 55 is OK
+Reconsider

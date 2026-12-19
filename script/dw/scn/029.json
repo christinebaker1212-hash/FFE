@@ -6,7 +6,7 @@
    "D183:0e0c"
   ],
   "ja": "「疲れをとりたい。」\n「薬を売ってほしい。」\n「用は無いよ。」",
-  "en": ""
+  "en": "\"I want to recover from fatigue.\"\n\"Please sell us medicine.\"\n\"Nothing, thanks.\""
  },
  {
   "id": 2901,
@@ -15,7 +15,7 @@
    "D183:0e66"
   ],
   "ja": "「おや、いかんぞ。{01:0A}{06:00}{01:01}の疲労は\n　ほぼ極限状態だ。早く休まないと！」",
-  "en": ""
+  "en": "\"Oh, this is bad. {01:0A}{06:00}{01:01}'s fatigue\nis nearly at its limit. Rest right away!\""
  },
  {
   "id": 2902,
@@ -24,7 +24,7 @@
    "D183:0ec6"
   ],
   "ja": "「おや、うーむ…。{01:0A}{06:00}{01:01}はかなり\n　疲れをためているな。手おくれになる前に\n　休みなさい。」",
-  "en": ""
+  "en": "\"Oh, hmm... {01:0A}{06:00}{01:01} has built up\nquite a lot of fatigue. Rest before\nit's too late.\""
  },
  {
   "id": 2903,
@@ -32,7 +32,7 @@
    "D183:04f2"
   ],
   "ja": "「うむ……\n　疲れはとれたかな。」",
-  "en": ""
+  "en": "\"Mm......\nHas the fatigue gone away?\""
  },
  {
   "id": 2904,
@@ -40,7 +40,7 @@
    "D183:0544"
   ],
   "ja": "「まだ休む。」\n「薬を売ってほしい。」\n「もう用は無いよ。」",
-  "en": ""
+  "en": "\"Rest more.\"\n\"Please sell us medicine.\"\n\"Nothing else, thanks.\""
  },
  {
   "id": 2905,
@@ -48,7 +48,7 @@
    "D183:0672"
   ],
   "ja": "「ところで…疲労がなかなか回復しない時は\n　トレーニングをひかえて、食事やねむりを\n　ちゃんととったほうがいいよ。」",
-  "en": ""
+  "en": "\"By the way... when fatigue is slow to go\naway, cut back on training and get proper\nmeals and sleep.\""
  },
  {
   "id": 2906,
@@ -56,7 +56,7 @@
    "D183:06fc"
   ],
   "ja": "「ところで…寒い場所や、あつい場所には\n　長時間いないほうがいいよ。\n　デジモンによっては病気のもとだ。」",
-  "en": ""
+  "en": "\"By the way... you shouldn't stay long in cold\nor hot places. For some Digimon\nit's a cause of illness.\""
  },
  {
   "id": 2907,
@@ -64,7 +64,7 @@
    "D183:077c"
   ],
   "ja": "「ところで…ばんそうこうはあんまりアテに\n　しないほうがいいよ。ケガはいいけど、\n　病気にはほとんど効かないんだ。」",
-  "en": ""
+  "en": "\"By the way... don't count on Bandages too\nmuch. They're fine for injuries, but\nthey hardly work on illness.\""
  },
  {
   "id": 2908,
@@ -72,7 +72,7 @@
    "D183:0806"
   ],
   "ja": "「ところで…薬で病気をなおすのはいいが、\n　薬では病気のもとになるつかれが全く\n　とれないんだ。しょせん薬だからね。」",
-  "en": ""
+  "en": "\"By the way... curing illness with medicine is\nfine, but medicine doesn't remove the fatigue\nthat causes illness. It's only medicine.\""
  },
  {
   "id": 2909,
@@ -80,7 +80,7 @@
    "D183:0892"
   ],
   "ja": "「ところで…バトルが終わる時に\n　ＨＰが少ないとケガしやすいから\n　注意するといいよ。」",
-  "en": ""
+  "en": "\"By the way... if your HP is low when a\nbattle ends, you get injured easily,\nso be careful.\""
  },
  {
   "id": 2910,
@@ -88,7 +88,7 @@
    "D183:0900"
   ],
   "ja": "「ところで…ごきげんや疲労を\n　良い状態にたもつことは、長生きに\n　つながるんだよ。」",
-  "en": ""
+  "en": "\"By the way... keeping mood and fatigue\nin good shape leads to\na long life.\""
  },
  {
   "id": 2911,
@@ -96,7 +96,7 @@
    "D183:0abc"
   ],
   "ja": "「疲れをとりたい。」\n「もっと薬を売ってほしい。」\n「もう用は無いよ。」",
-  "en": ""
+  "en": "\"I want to recover from fatigue.\"\n\"Please sell us more medicine.\"\n\"Nothing else, thanks.\""
  },
  {
   "id": 2912,
@@ -105,7 +105,7 @@
    "D184:0f70"
   ],
   "ja": "「ふ…何かオーダーするか？」",
-  "en": ""
+  "en": "\"Heh... Will you order something?\""
  },
  {
   "id": 2913,
@@ -114,7 +114,7 @@
    "D184:0fa8"
   ],
   "ja": "「何が食べたいんだ？」",
-  "en": ""
+  "en": "\"What do you want to eat?\""
  },
  {
   "id": 2914,
@@ -123,7 +123,7 @@
    "D184:0fda"
   ],
   "ja": "「さあ、何を食うんだ？」",
-  "en": ""
+  "en": "\"Now, what'll you eat?\""
  },
  {
   "id": 2915,
@@ -131,7 +131,7 @@
    "D184:00b6"
   ],
   "ja": "　『赤熱ラーメン』　　　　　　４００｛｝　\n　『バーニングカレー』　　　１２００｛｝　\n　『溶岩風なべ』　　　　　　３５００｛｝　",
-  "en": ""
+  "en": "　\"Red-Hot Ramen\"{X:192}400 Bits\n　\"Burning Curry\"{X:192}1200 Bits\n　\"Lava-Style Hot Pot\"{X:192}3500 Bits"
  },
  {
   "id": 2916,
@@ -141,7 +141,7 @@
    "D184:040e"
   ],
   "ja": "「｛｝が足りないようだ。」",
-  "en": ""
+  "en": "\"It seems you don't have enough Bits.\""
  },
  {
   "id": 2917,
@@ -149,7 +149,7 @@
    "D184:018e"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『赤熱ラーメン』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Red-Hot Ramen\"!"
  },
  {
   "id": 2918,
@@ -157,7 +157,7 @@
    "D184:01fa"
   ],
   "ja": "攻撃力　が１上がった！\nかしこさが　１上がった！",
-  "en": ""
+  "en": "Offense went up by 1!\nBrains went up by 1!"
  },
  {
   "id": 2919,
@@ -173,7 +173,7 @@
    "D185:1136"
   ],
   "ja": "ごきげん　が上がった！\nつかれがとれた！",
-  "en": ""
+  "en": "Happiness went up!\nFatigue went away!"
  },
  {
   "id": 2920,
@@ -183,7 +183,7 @@
    "D184:0538"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は腹が減っていないようだ。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} doesn't seem to be hungry.\""
  },
  {
   "id": 2921,
@@ -191,7 +191,7 @@
    "D184:02e6"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『バーニングカレー』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Burning Curry\"!"
  },
  {
   "id": 2922,
@@ -199,7 +199,7 @@
    "D184:0356"
   ],
   "ja": "攻撃力　が３上がった！\nかしこさが　２上がった！",
-  "en": ""
+  "en": "Offense went up by 3!\nBrains went up by 2!"
  },
  {
   "id": 2923,
@@ -207,7 +207,7 @@
    "D184:0442"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『溶岩風なべ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Lava-Style Hot Pot\"!"
  },
  {
   "id": 2924,
@@ -215,7 +215,7 @@
    "D184:04ac"
   ],
   "ja": "攻撃力　が５上がった！\nかしこさが　３上がった！",
-  "en": ""
+  "en": "Offense went up by 5!\nBrains went up by 3!"
  },
  {
   "id": 2925,
@@ -236,7 +236,7 @@
    "D185:15ba"
   ],
   "ja": "ごきげん　が上がった！\nしつけ　が上がった！\nつかれがとれた！",
-  "en": ""
+  "en": "Happiness went up!\nDiscipline went up!\nFatigue went away!"
  },
  {
   "id": 2926,
@@ -244,7 +244,7 @@
    "D184:0566"
   ],
   "ja": "「またいつでも利用するがいい。」",
-  "en": ""
+  "en": "\"Come again anytime.\""
  },
  {
   "id": 2927,
@@ -252,7 +252,7 @@
    "D184:0598"
   ],
   "ja": "　『暴君竜そば』　　　　　　　４００｛｝　\n　『ザウルスピザ』　　　　　１０００｛｝　\n　『ジュラシックバーガー』　２５００｛｝　",
-  "en": ""
+  "en": "　\"Tyrant Dragon Soba\"{X:192}400 Bits\n　\"Saurus Pizza\"{X:192}1000 Bits\n　\"Jurassic Burger\"{X:192}2500 Bits"
  },
  {
   "id": 2928,
@@ -262,7 +262,7 @@
    "D184:08e2"
   ],
   "ja": "「｛｝が足りないな。」",
-  "en": ""
+  "en": "\"You don't have enough Bits.\""
  },
  {
   "id": 2929,
@@ -270,7 +270,7 @@
    "D184:066c"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『暴君竜そば』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Tyrant Dragon Soba\"!"
  },
  {
   "id": 2930,
@@ -278,7 +278,7 @@
    "D184:06d6"
   ],
   "ja": "防御力　が１上がった！\nすばやさが　１上がった！",
-  "en": ""
+  "en": "Defense went up by 1!\nSpeed went up by 1!"
  },
  {
   "id": 2931,
@@ -288,7 +288,7 @@
    "D184:0a12"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は腹が減ってないようだな。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} doesn't seem to be hungry.\""
  },
  {
   "id": 2932,
@@ -296,7 +296,7 @@
    "D184:07be"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『ザウルスピザ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Saurus Pizza\"!"
  },
  {
   "id": 2933,
@@ -304,7 +304,7 @@
    "D184:082a"
   ],
   "ja": "防御力　が３上がった！\nすばやさ　が２上がった！",
-  "en": ""
+  "en": "Defense went up by 3!\nSpeed went up by 2!"
  },
  {
   "id": 2934,
@@ -312,7 +312,7 @@
    "D184:0912"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『ジュラシックバーガー』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Jurassic Burger\"!"
  },
  {
   "id": 2935,
@@ -320,7 +320,7 @@
    "D184:0986"
   ],
   "ja": "防御力　が５上がった！\nすばやさ　が３上がった！",
-  "en": ""
+  "en": "Defense went up by 5!\nSpeed went up by 3!"
  },
  {
   "id": 2936,
@@ -328,7 +328,7 @@
    "D184:0a40"
   ],
   "ja": "「何だ、もう終わりか。」",
-  "en": ""
+  "en": "\"What, done already?\""
  },
  {
   "id": 2937,
@@ -336,7 +336,7 @@
    "D184:0a6a"
   ],
   "ja": "　『骨つきステーキ』　　　　１０００｛｝　\n　『ＤＸ骨つきステーキ』　　２５００｛｝　\n　『幻の骨つきステーキ』　　５０００｛｝　",
-  "en": ""
+  "en": "　\"Bone-In Steak\"{X:192}1000 Bits\n　\"DX Bone-In Steak\"{X:192}2500 Bits\n　\"Phantom Bone-In Steak\"{X:192}5000 Bits"
  },
  {
   "id": 2938,
@@ -346,7 +346,7 @@
    "D184:0dd2"
   ],
   "ja": "「｛｝が足りねえな。」",
-  "en": ""
+  "en": "\"Ya don't have enough Bits.\""
  },
  {
   "id": 2939,
@@ -354,7 +354,7 @@
    "D184:0b3e"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『骨つきステーキ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Bone-In Steak\"!"
  },
  {
   "id": 2940,
@@ -362,7 +362,7 @@
    "D184:0bac"
   ],
   "ja": "ＨＰ　が１０上がった！\nかしこさ　が１上がった！",
-  "en": ""
+  "en": "HP went up by 10!\nBrains went up by 1!"
  },
  {
   "id": 2941,
@@ -370,7 +370,7 @@
    "D184:0be2"
   ],
   "ja": "しつけ　が上がった！\nつかれがとれた！",
-  "en": ""
+  "en": "Discipline went up!\nFatigue went away!"
  },
  {
   "id": 2942,
@@ -380,7 +380,7 @@
    "D184:0f00"
   ],
   "ja": "「{01:0A}{06:00}{01:01}は腹が減ってないようだぜ。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} don't seem to be hungry.\""
  },
  {
   "id": 2943,
@@ -388,7 +388,7 @@
    "D184:0c92"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『ＤＸ骨つきステーキ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"DX Bone-In Steak\"!"
  },
  {
   "id": 2944,
@@ -396,7 +396,7 @@
    "D184:0d04"
   ],
   "ja": "ＨＰ　が３０上がった！\nかしこさ　が２上がった！",
-  "en": ""
+  "en": "HP went up by 30!\nBrains went up by 2!"
  },
  {
   "id": 2945,
@@ -404,7 +404,7 @@
    "D184:0e02"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『幻の骨つきステーキ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Phantom Bone-In Steak\"!"
  },
  {
   "id": 2946,
@@ -412,7 +412,7 @@
    "D184:0e74"
   ],
   "ja": "ＨＰ　が５０上がった！\nかしこさ　が３上がった！",
-  "en": ""
+  "en": "HP went up by 50!\nBrains went up by 3!"
  },
  {
   "id": 2947,
@@ -420,7 +420,7 @@
    "D184:0f2e"
   ],
   "ja": "「また食べに来いよな！」",
-  "en": ""
+  "en": "\"Come eat again!\""
  },
  {
   "id": 2948,
@@ -429,7 +429,7 @@
    "D185:165e"
   ],
   "ja": "「ん？何を食べるの？」",
-  "en": ""
+  "en": "\"Hm? What'll you eat?\""
  },
  {
   "id": 2949,
@@ -438,7 +438,7 @@
    "D185:1690"
   ],
   "ja": "「………ナニクウカ？」",
-  "en": ""
+  "en": "\"......... WHAT WILL YOU EAT?\""
  },
  {
   "id": 2950,
@@ -447,7 +447,7 @@
    "D185:16c2"
   ],
   "ja": "「………？」",
-  "en": ""
+  "en": "\".........?\""
  },
  {
   "id": 2951,
@@ -456,7 +456,7 @@
    "D185:16e2"
   ],
   "ja": "　『雪解けシェイク』　　　　　３００｛｝　\n　『アイスクリーム』　　　　　７００｛｝　\n　『絶対零度カキ氷』　　　　１６００｛｝　",
-  "en": ""
+  "en": "　\"Snowmelt Shake\"{X:192}300 Bits\n　\"Ice Cream\"{X:192}700 Bits\n　\"Absolute Zero Shaved Ice\"{X:192}1600 Bits"
  },
  {
   "id": 2952,
@@ -467,7 +467,7 @@
    "D185:1786"
   ],
   "ja": "「｛｝が足りないよ。」",
-  "en": ""
+  "en": "\"You don't have enough Bits.\""
  },
  {
   "id": 2953,
@@ -476,7 +476,7 @@
    "D185:17b6"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『雪解けシェイク』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Snowmelt Shake\"!"
  },
  {
   "id": 2954,
@@ -484,7 +484,7 @@
    "D185:01e6"
   ],
   "ja": "ＭＰ　が１０上がった！\nすばやさ　が１上がった！",
-  "en": ""
+  "en": "MP went up by 10!\nSpeed went up by 1!"
  },
  {
   "id": 2955,
@@ -494,7 +494,7 @@
    "D185:0516"
   ],
   "ja": "「{01:0A}{06:00}{01:01}はおなかすいてないね。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01} isn't hungry, huh.\""
  },
  {
   "id": 2956,
@@ -502,7 +502,7 @@
    "D185:02ca"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『アイスクリーム』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Ice Cream\"!"
  },
  {
   "id": 2957,
@@ -510,7 +510,7 @@
    "D185:0338"
   ],
   "ja": "ＭＰ　が３０上がった！\nすばやさ　が２上がった！",
-  "en": ""
+  "en": "MP went up by 30!\nSpeed went up by 2!"
  },
  {
   "id": 2958,
@@ -518,7 +518,7 @@
    "D185:041c"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『絶対零度カキ氷』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Absolute Zero Shaved Ice\"!"
  },
  {
   "id": 2959,
@@ -526,7 +526,7 @@
    "D185:048a"
   ],
   "ja": "ＭＰ　が５０上がった！\nすばやさ　が２上がった！",
-  "en": ""
+  "en": "MP went up by 50!\nSpeed went up by 2!"
  },
  {
   "id": 2960,
@@ -534,7 +534,7 @@
    "D185:0540"
   ],
   "ja": "「じゃ、まったね～～～。」",
-  "en": ""
+  "en": "\"Well, see you laaater.\""
  },
  {
   "id": 2961,
@@ -542,7 +542,7 @@
    "D185:056c"
   ],
   "ja": "　『宇宙サラダ』　　　　　　１５００｛｝　\n　『未確認飛行スープ』　　　４０００｛｝　\n　『ギャラクシーフルコース』９０００｛｝　",
-  "en": ""
+  "en": "　\"Space Salad\"{X:192}1500 Bits\n　\"Unidentified Flying Soup\"{X:192}4000 Bits\n　\"Galaxy Full Course\"{X:192}9000 Bits"
  },
  {
   "id": 2962,
@@ -552,7 +552,7 @@
    "D185:0996"
   ],
   "ja": "「｛｝……フソク。」",
-  "en": ""
+  "en": "\"Bits...... INSUFFICIENT.\""
  },
  {
   "id": 2963,
@@ -560,7 +560,7 @@
    "D185:063e"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『宇宙サラダ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Space Salad\"!"
  },
  {
   "id": 2964,
@@ -568,7 +568,7 @@
    "D185:06a8"
   ],
   "ja": "ＨＰ　が１０上がった！\nＭＰ　が１０上がった！\n攻撃力　が１上がった！",
-  "en": ""
+  "en": "HP went up by 10!\nMP went up by 10!\nOffense went up by 1!"
  },
  {
   "id": 2965,
@@ -576,7 +576,7 @@
    "D185:06f4"
   ],
   "ja": "防御力　が１上がった！\nすばやさ　が１上がった！\nかしこさ　が１上がった！",
-  "en": ""
+  "en": "Defense went up by 1!\nSpeed went up by 1!\nBrains went up by 1!"
  },
  {
   "id": 2966,
@@ -586,7 +586,7 @@
    "D185:0b2c"
   ],
   "ja": "「{01:0A}{06:00}{01:01}……マンプク。」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01}...... FULL.\""
  },
  {
   "id": 2967,
@@ -594,7 +594,7 @@
    "D185:07fe"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『未確認飛行スープ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Unidentified Flying Soup\"!"
  },
  {
   "id": 2968,
@@ -603,7 +603,7 @@
    "D185:0e4a"
   ],
   "ja": "ＨＰ　が２０上がった！\nＭＰ　が２０上がった！\n攻撃力　が２上がった！",
-  "en": ""
+  "en": "HP went up by 20!\nMP went up by 20!\nOffense went up by 2!"
  },
  {
   "id": 2969,
@@ -612,7 +612,7 @@
    "D185:0e96"
   ],
   "ja": "防御力　が２上がった！\nすばやさ　が２上がった！\nかしこさ　が２上がった！",
-  "en": ""
+  "en": "Defense went up by 2!\nSpeed went up by 2!\nBrains went up by 2!"
  },
  {
   "id": 2970,
@@ -620,7 +620,7 @@
    "D185:09c4"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『ギャラクシーフルコース』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Galaxy Full Course\"!"
  },
  {
   "id": 2971,
@@ -629,7 +629,7 @@
    "D185:11a8"
   ],
   "ja": "ＨＰ　が３０上がった！\nＭＰ　が３０上がった！\n攻撃力　が３上がった！",
-  "en": ""
+  "en": "HP went up by 30!\nMP went up by 30!\nOffense went up by 3!"
  },
  {
   "id": 2972,
@@ -638,7 +638,7 @@
    "D185:11f4"
   ],
   "ja": "防御力　が３上がった！\nすばやさ　が３上がった！\nかしこさ　が３上がった！",
-  "en": ""
+  "en": "Defense went up by 3!\nSpeed went up by 3!\nBrains went up by 3!"
  },
  {
   "id": 2973,
@@ -646,7 +646,7 @@
    "D185:0b4e"
   ],
   "ja": "「………マタアオウ、ショクン。」",
-  "en": ""
+  "en": "\"......... UNTIL WE MEET AGAIN, ALL.\""
  },
  {
   "id": 2974,
@@ -654,7 +654,7 @@
    "D185:0b80"
   ],
   "ja": "　『謎のゆでタマゴ』　　　　１０００｛｝　\n　『謎のタマゴやき』　　　　２５００｛｝　\n　『謎のタマゴどん』　　　　６０００｛｝　",
-  "en": ""
+  "en": "　\"Mystery Boiled Egg\"{X:192}1000 Bits\n　\"Mystery Omelet\"{X:192}2500 Bits\n　\"Mystery Egg Rice Bowl\"{X:192}6000 Bits"
  },
  {
   "id": 2975,
@@ -662,7 +662,7 @@
    "D185:0c48"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『謎のゆでタマゴ』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Mystery Boiled Egg\"!"
  },
  {
   "id": 2976,
@@ -670,7 +670,7 @@
    "D185:0cc6"
   ],
   "ja": "ＨＰ　が１０上がった！\n攻撃力　が１上がった！\nすばやさ　が１上がった！",
-  "en": ""
+  "en": "HP went up by 10!\nOffense went up by 1!\nSpeed went up by 1!"
  },
  {
   "id": 2977,
@@ -678,7 +678,7 @@
    "D185:0d88"
   ],
   "ja": "ＭＰ　が１０上がった！\n防御力　が１上がった！\nかしこさ　が１上がった！",
-  "en": ""
+  "en": "MP went up by 10!\nDefense went up by 1!\nBrains went up by 1!"
  },
  {
   "id": 2978,
@@ -688,7 +688,7 @@
    "D185:1614"
   ],
   "ja": "「………！」",
-  "en": ""
+  "en": "\".........!\""
  },
  {
   "id": 2979,
@@ -696,7 +696,7 @@
    "D185:0f90"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『謎のタマゴやき』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Mystery Omelet\"!"
  },
  {
   "id": 2980,
@@ -704,7 +704,7 @@
    "D185:100e"
   ],
   "ja": "ＨＰ　が２０上がった！\n攻撃力　が２上がった！\nすばやさ　が２上がった！",
-  "en": ""
+  "en": "HP went up by 20!\nOffense went up by 2!\nSpeed went up by 2!"
  },
  {
   "id": 2981,
@@ -712,7 +712,7 @@
    "D185:10e6"
   ],
   "ja": "ＭＰ　が２０上がった！\n防御力　が２上がった！\nかしこさ　が２上がった！",
-  "en": ""
+  "en": "MP went up by 20!\nDefense went up by 2!\nBrains went up by 2!"
  },
  {
   "id": 2982,
@@ -720,7 +720,7 @@
    "D185:12ee"
   ],
   "ja": "{01:0A}{06:00}{01:01}は『謎のタマゴどん』を\n　おいしくいただいた！",
-  "en": ""
+  "en": "{01:0A}{06:00}{01:01} enjoyed the\n\"Mystery Egg Rice Bowl\"!"
  },
  {
   "id": 2983,
@@ -728,7 +728,7 @@
    "D185:136c"
   ],
   "ja": "ＨＰ　が３０上がった！\n攻撃力　が３上がった！\nすばやさ　が３上がった！",
-  "en": ""
+  "en": "HP went up by 30!\nOffense went up by 3!\nSpeed went up by 3!"
  },
  {
   "id": 2984,
@@ -736,7 +736,7 @@
    "D185:1444"
   ],
   "ja": "ＭＰ　が３０上がった！\n防御力　が３上がった！\nかしこさ　が３上がった！",
-  "en": ""
+  "en": "MP went up by 30!\nDefense went up by 3!\nBrains went up by 3!"
  },
  {
   "id": 2985,
@@ -744,7 +744,7 @@
    "D185:151c"
   ],
   "ja": "ＨＰ　が４０上がった！\nＭＰ　が４０上がった！\n攻撃力　が４上がった！",
-  "en": ""
+  "en": "HP went up by 40!\nMP went up by 40!\nOffense went up by 4!"
  },
  {
   "id": 2986,
@@ -752,7 +752,7 @@
    "D185:1568"
   ],
   "ja": "防御力　が４上がった！\nすばやさ　が４上がった！\nかしこさ　が４上がった！",
-  "en": ""
+  "en": "Defense went up by 4!\nSpeed went up by 4!\nBrains went up by 4!"
  },
  {
   "id": 2987,
@@ -761,7 +761,7 @@
    "D186:107a"
   ],
   "ja": "「こちらは異常ありません。\n　がんばってください。」",
-  "en": ""
+  "en": "\"There is nothing wrong here.\nPlease do your best.\""
  },
  {
   "id": 2988,
@@ -770,7 +770,7 @@
    "D186:10c4"
   ],
   "ja": "「私も協力しなくてはなりません。\n　時間を見て街とここを行き来する\n　ことにします。」",
-  "en": ""
+  "en": "\"I must help too.\nWhen I find the time, I will go back\nand forth between the town and here.\""
  },
  {
   "id": 2989,
@@ -779,7 +779,7 @@
    "D186:1126"
   ],
   "ja": "アンドロモンが街に参加した！！！",
-  "en": ""
+  "en": "Andromon joined the town!!!"
  },
  {
   "id": 2990,
@@ -788,7 +788,7 @@
    "D186:1164"
   ],
   "ja": "「データの修復が完了しています。\n　ではデータを読みましょう。」",
-  "en": ""
+  "en": "\"Data restoration is complete.\nNow, let us read the data.\""
  },
  {
   "id": 2991,
@@ -797,7 +797,7 @@
    "D186:11b8"
   ],
   "ja": "「たのむ。」",
-  "en": ""
+  "en": "\"Please do.\""
  },
  {
   "id": 2992,
@@ -806,7 +806,7 @@
    "D186:11d0"
   ],
   "ja": "１００年前　デジモンの島にアナログの人間\n現わる。アナログの人間、現住のデジモンと\n激しく争う。",
-  "en": ""
+  "en": "100 years ago: An analog human appeared\non the island of Digimon. The analog human\nfought fiercely with the native Digimon."
  },
  {
   "id": 2993,
@@ -815,7 +815,7 @@
    "D186:1236"
   ],
   "ja": "１０年に渡る争いの後、アナログの人間は\n敗北し、いずこかへ姿を消す。",
-  "en": ""
+  "en": "After 10 years of fighting, the analog\nhuman was defeated, and vanished\nto parts unknown."
  },
  {
   "id": 2994,
@@ -825,7 +825,7 @@
    "D187:041a"
   ],
   "ja": "その後１０年の間に、島の面積、地域、拡大。\n原因は不明。ほぼ２倍となる。",
-  "en": ""
+  "en": "Over the next 10 years, the island's area\nand regions expanded. Cause unknown.\nNearly doubled."
  },
  {
   "id": 2995,
@@ -835,7 +835,7 @@
    "D187:0472"
   ],
   "ja": "「人間が…デジモンと争ったのか…」",
-  "en": ""
+  "en": "\"A human... fought with Digimon...\""
  },
  {
   "id": 2996,
@@ -845,7 +845,7 @@
    "D187:04a0"
   ],
   "ja": "「修復することのできたデータは\n　ここまでです。すみません。」",
-  "en": ""
+  "en": "\"That is as far as the data I could\nrestore goes. I am sorry.\""
  },
  {
   "id": 2997,
@@ -855,7 +855,7 @@
    "D187:04ee"
   ],
   "ja": "「いや、これは貴重な情報だよ。\n　これでかなりのことが分かった。」",
-  "en": ""
+  "en": "\"No, this is valuable information.\nThis tells us a lot.\""
  },
  {
   "id": 2998,
@@ -865,7 +865,7 @@
    "D187:0538"
   ],
   "ja": "「そうですか。」",
-  "en": ""
+  "en": "\"I see.\""
  },
  {
   "id": 2999,
@@ -875,6 +875,6 @@
    "D187:0558"
   ],
   "ja": "「島を混乱させ、異変をひきおこしたのは\n　たぶん、この行方不明の人間だろうな。」",
-  "en": ""
+  "en": "\"The one who threw the island into chaos\nand caused the troubles is probably\nthis missing human.\""
  }
 ]

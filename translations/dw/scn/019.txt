@@ -10,7 +10,7 @@ Do I look like I'd do something like that?"
 @1903
 "...You do."
 @1904
-"Dahaha~. I do? Ding-dong!
+"Dahaha. I do? Ding-dong!
 Thaaat's riiight, it was meee! But I won't
 give 'em back. 'Cause I'm WaruMonzaemon, ya know?"
 @1905
@@ -23,7 +23,7 @@ That's no good, ya gotta face reality!"
 "Now, give back the friends you kidnapped."
 @1908
 "Gwaaah, so strooong, no waaay...
-There's no way I could looose~~~..."
+There's no way I could looose..."
 @1909
 "Now!"
 @1910
@@ -57,7 +57,7 @@ Got a {01:06}Gear{01:01}!
 @1923
 "We shall take a little rest."
 @1924
-"Ai~n?"
+"Ain?"
 @1925
 "Going back to the town?"
 @1926
@@ -65,7 +65,7 @@ Got a {01:06}Gear{01:01}!
 @1927
 "HALT!"
 @1928
-"Gupiii~!"
+"Gupiii!"
 @1929
 "Doihyefi."
 @1930
@@ -168,7 +168,7 @@ It won't switch shifts like this, of course.)"
 "(Let's come back later... Seems I should
 wait where these guys can't see me.)"
 @1969
-"Bopibopipuu~u."
+"Bopibopipuuu."
 @1970
 "Gebaa gebaa!"
 @1971
@@ -184,7 +184,7 @@ wait where these guys can't see me.)"
 @1976
 "Byepiii!"
 @1977
-"Basuppi, bosuppi~!"
+"Basuppi, bosuppi!"
 @1978
 "Bopiiii!"
 @1979

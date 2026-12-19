@@ -64,11 +64,11 @@ Drimogemon joined the town!!!
 @626
 "Once you go in, you'll never come out..."
 @627
-"Heeheeheeheeheehee~!"
+"Heeheeheeheeheehee!"
 @628
-"Waaaaait~"
+"Waaaaait"
 @629
-"I'm gonna haunt youuu~"
+"I'm gonna haunt youuu"
 @630
 "Bake-bake?"
 @631
@@ -138,7 +138,7 @@ Don't get on
 @660
 "C-can't we not?"
 @661
-"Shuhaa~ shuhaa~!"
+"Shuhaa shuhaa!"
 @662
 "Shh, shh!"
 @663

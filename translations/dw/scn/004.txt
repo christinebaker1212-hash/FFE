@@ -23,7 +23,7 @@ Betamon joined the town!!!
 @410
 "Hoh! Hohhohhohho!"
 @411
-"Jungle Mojya~"
+"Jungle Mojya"
 @412
 {X:24}{01:03}Warning{01:01}: Reckless intruders will be shelled
 `
@@ -91,19 +91,19 @@ Miss!
 @436
 "Want me to finish ya off?"
 @437
-"You battle me~? Aaall right!"
+"You battle me? Aaall right!"
 @438
 "I'll win!"
 "Whoa, wait a sec."
 @439
-"Nwaaah~ I lost~ That stinks~!"
+"Nwaaah I lost That stinks!"
 @440
 "That was pretty tough..."
 @441
 "You, good guy.
 Mamemon follow you."
 @442
-"Hmm~ following me is kind of...
+"Hmm following me is kind of...
 Won't you come to the town?"
 @443
 "Okay. Mamemon go to town."
@@ -112,11 +112,11 @@ Mamemon joined the town!!!
 @445
 "Hmm, come back when you get stroooong."
 @446
-"Daaah~"
+"Daaah"
 @447
 "Wahahaha."
 @448
-"Nwoooh~"
+"Nwoooh"
 @449
 East: Never-Lost Forest
 West: Gear Savanna

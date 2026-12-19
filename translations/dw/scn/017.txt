@@ -21,12 +21,12 @@ Simply put, I want you to come to the town."
 "Um... You can open any shop you like."
 @1709
 "Whaaat! A shop? I've always dreamed of that.
-Sounds great, sounds great, I'll go, I'll go~."
+Sounds great, sounds great, I'll go, I'll go."
 @1710
 "Oh, I see, I see. Then right away."
 @1711
-"A shop, a shop~ ♪ Shaved ice ♪ Ice cream ♪
-I can't wait~."
+"A shop, a shop! Shaved ice! Ice cream!
+I can't wait."
 @1712
 Yukidarumon joined the town!!!
 @1713
@@ -141,7 +141,7 @@ even in the fog."
 @1757
 "Then let us do it at once."
 @1758
-"Kerokero gerokke~!!"
+"Kerokero gerokke!!"
 @1759
 "That will do.
 Thou shouldst go to Misty Trees

@@ -20,13 +20,13 @@ meteorite than I thought..."
 "You don't know anything... Seriously...
 Aren't you hiding something?"
 @1208
-"Mmm~ how rude of you, dasu!
+"Mmm how rude of you, dasu!
 Fine, dasu, have a match with me, dasu!
 I'll prove which one of us is right, dasu!"
 @1209
 "O-okay! All right..."
 @1210
-"Mmm~ I give up, dasu. You're strong, dasu."
+"Mmm I give up, dasu. You're strong, dasu."
 @1211
 "Anything at all about the island's
 trouble? Please."
@@ -63,7 +63,7 @@ Let's smash it!"
 @1223
 "What a short life that was."
 @1224
-"Ahh~ it's so warm!"
+"Ahh it's so warm!"
 @1225
 "You're passin' through here? Don't make me laugh!"
 @1226
@@ -75,7 +75,7 @@ Beyond here lies a land of bitter cold
 Those not {01:03}equipped for the cold{01:01}
 must not enter
 @1229
-"Little brat, I'll eat you uuup~!"
+"Little brat, I'll eat you uuup!"
 @1230
 "Time to go wild!"
 @1231
@@ -85,9 +85,9 @@ must not enter
 @1233
 "Fight me, fight meee!!"
 @1234
-"Daaarn it~!"
+"Daaarn it!"
 @1235
-"Wanna get beat to a pulp~?"
+"Wanna get beat to a pulp?"
 @1236
 "I'll snap you in two!"
 @1237
@@ -129,7 +129,7 @@ East: Drift Ice Coast
 @1254
 "I am perfect."
 @1255
-"I'll beat youuu~!"
+"I'll beat youuu!"
 @1256
 "As if I'd lose to you!"
 @1257
@@ -153,7 +153,7 @@ Come back here tomorrow at 16:00.
 This time, only the Digimon fight."
 @1264
 "Mm, very well."
-"What a pain~"
+"What a pain"
 @1265
 "It's a promise, see you tomorrow!"
 @1266

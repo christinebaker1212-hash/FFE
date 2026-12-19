@@ -86,9 +86,9 @@ hands for {10:00} points... All right?"
 "Really? Use it all you want,
 okay!"
 @130
-"Move the cursor with the directional buttons. {01:0A}○{01:01} Button
-moves the chosen item to the other side. {01:05}△{01:01} Button
-moves 10 of them, {01:04}□{01:01} Button moves them all."
+"Use the directional buttons to move the cursor.
+{01:0A}○{01:01} Button moves the chosen item across,
+{01:05}△{01:01} Button moves 10, {01:04}□{01:01} Button moves all."
 @131
 Stored
 @132

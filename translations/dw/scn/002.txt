@@ -81,13 +81,13 @@ Etemon joined the town!!!
 @234
 "I'll break that big nose of yours!"
 @235
-"I'm gonna snap it in two~!"
+"I'm gonna snap it in two!"
 @236
-"I won't lose~!"
+"I won't lose!"
 @237
 "Don't come here! Go away!"
 @238
-"That's it, now I'm really mad~!"
+"That's it, now I'm really mad!"
 @239
 "You hit me once, I hit you once!"
 @240
@@ -143,7 +143,7 @@ No need to hold back, go on, go on."
 "All right, let's go!"
 @259
 "In this world, helping one another is what
-matters. Let's meet again~"
+matters. Let's meet again"
 @260
 "Oh, that's right."
 @261
@@ -236,11 +236,11 @@ Got {01:06}Offering Sake{01:01}!
 @296
 {01:07}Market Shopkeeper{01:01}
 "Nobody told me there's a toll
-for the tunnel, aru~"
+for the tunnel, aru"
 @297
 {01:07}Market Shopkeeper{01:01}
 "Ah, you're... could it be! Please do
-something about this, aru~"
+something about this, aru"
 @298
 "What about the Drimogemon inside?"
 @299

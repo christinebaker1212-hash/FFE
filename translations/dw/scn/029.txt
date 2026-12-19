@@ -1,0 +1,310 @@
+@2900
+"I want to recover from fatigue."
+"Please sell us medicine."
+"Nothing, thanks."
+@2901
+"Oh, this is bad. {01:0A}{06:00}{01:01}'s fatigue
+is nearly at its limit. Rest right away!"
+@2902
+"Oh, hmm... {01:0A}{06:00}{01:01} has built up
+quite a lot of fatigue. Rest before
+it's too late."
+@2903
+"Mm......
+Has the fatigue gone away?"
+@2904
+"Rest more."
+"Please sell us medicine."
+"Nothing else, thanks."
+@2905
+"By the way... when fatigue is slow to go
+away, cut back on training and get proper
+meals and sleep."
+@2906
+"By the way... you shouldn't stay long in cold
+or hot places. For some Digimon
+it's a cause of illness."
+@2907
+"By the way... don't count on Bandages too
+much. They're fine for injuries, but
+they hardly work on illness."
+@2908
+"By the way... curing illness with medicine is
+fine, but medicine doesn't remove the fatigue
+that causes illness. It's only medicine."
+@2909
+"By the way... if your HP is low when a
+battle ends, you get injured easily,
+so be careful."
+@2910
+"By the way... keeping mood and fatigue
+in good shape leads to
+a long life."
+@2911
+"I want to recover from fatigue."
+"Please sell us more medicine."
+"Nothing else, thanks."
+@2912
+"Heh... Will you order something?"
+@2913
+"What do you want to eat?"
+@2914
+"Now, what'll you eat?"
+@2915
+　"Red-Hot Ramen"{X:192}400 Bits
+　"Burning Curry"{X:192}1200 Bits
+　"Lava-Style Hot Pot"{X:192}3500 Bits
+@2916
+"It seems you don't have enough Bits."
+@2917
+{01:0A}{06:00}{01:01} enjoyed the
+"Red-Hot Ramen"!
+@2918
+Offense went up by 1!
+Brains went up by 1!
+@2919
+Happiness went up!
+Fatigue went away!
+@2920
+"{01:0A}{06:00}{01:01} doesn't seem to be hungry."
+@2921
+{01:0A}{06:00}{01:01} enjoyed the
+"Burning Curry"!
+@2922
+Offense went up by 3!
+Brains went up by 2!
+@2923
+{01:0A}{06:00}{01:01} enjoyed the
+"Lava-Style Hot Pot"!
+@2924
+Offense went up by 5!
+Brains went up by 3!
+@2925
+Happiness went up!
+Discipline went up!
+Fatigue went away!
+@2926
+"Come again anytime."
+@2927
+　"Tyrant Dragon Soba"{X:192}400 Bits
+　"Saurus Pizza"{X:192}1000 Bits
+　"Jurassic Burger"{X:192}2500 Bits
+@2928
+"You don't have enough Bits."
+@2929
+{01:0A}{06:00}{01:01} enjoyed the
+"Tyrant Dragon Soba"!
+@2930
+Defense went up by 1!
+Speed went up by 1!
+@2931
+"{01:0A}{06:00}{01:01} doesn't seem to be hungry."
+@2932
+{01:0A}{06:00}{01:01} enjoyed the
+"Saurus Pizza"!
+@2933
+Defense went up by 3!
+Speed went up by 2!
+@2934
+{01:0A}{06:00}{01:01} enjoyed the
+"Jurassic Burger"!
+@2935
+Defense went up by 5!
+Speed went up by 3!
+@2936
+"What, done already?"
+@2937
+　"Bone-In Steak"{X:192}1000 Bits
+　"DX Bone-In Steak"{X:192}2500 Bits
+　"Phantom Bone-In Steak"{X:192}5000 Bits
+@2938
+"Ya don't have enough Bits."
+@2939
+{01:0A}{06:00}{01:01} enjoyed the
+"Bone-In Steak"!
+@2940
+HP went up by 10!
+Brains went up by 1!
+@2941
+Discipline went up!
+Fatigue went away!
+@2942
+"{01:0A}{06:00}{01:01} don't seem to be hungry."
+@2943
+{01:0A}{06:00}{01:01} enjoyed the
+"DX Bone-In Steak"!
+@2944
+HP went up by 30!
+Brains went up by 2!
+@2945
+{01:0A}{06:00}{01:01} enjoyed the
+"Phantom Bone-In Steak"!
+@2946
+HP went up by 50!
+Brains went up by 3!
+@2947
+"Come eat again!"
+@2948
+"Hm? What'll you eat?"
+@2949
+"......... WHAT WILL YOU EAT?"
+@2950
+".........?"
+@2951
+　"Snowmelt Shake"{X:192}300 Bits
+　"Ice Cream"{X:192}700 Bits
+　"Absolute Zero Shaved Ice"{X:192}1600 Bits
+@2952
+"You don't have enough Bits."
+@2953
+{01:0A}{06:00}{01:01} enjoyed the
+"Snowmelt Shake"!
+@2954
+MP went up by 10!
+Speed went up by 1!
+@2955
+"{01:0A}{06:00}{01:01} isn't hungry, huh."
+@2956
+{01:0A}{06:00}{01:01} enjoyed the
+"Ice Cream"!
+@2957
+MP went up by 30!
+Speed went up by 2!
+@2958
+{01:0A}{06:00}{01:01} enjoyed the
+"Absolute Zero Shaved Ice"!
+@2959
+MP went up by 50!
+Speed went up by 2!
+@2960
+"Well, see you laaater."
+@2961
+　"Space Salad"{X:192}1500 Bits
+　"Unidentified Flying Soup"{X:192}4000 Bits
+　"Galaxy Full Course"{X:192}9000 Bits
+@2962
+"Bits...... INSUFFICIENT."
+@2963
+{01:0A}{06:00}{01:01} enjoyed the
+"Space Salad"!
+@2964
+HP went up by 10!
+MP went up by 10!
+Offense went up by 1!
+@2965
+Defense went up by 1!
+Speed went up by 1!
+Brains went up by 1!
+@2966
+"{01:0A}{06:00}{01:01}...... FULL."
+@2967
+{01:0A}{06:00}{01:01} enjoyed the
+"Unidentified Flying Soup"!
+@2968
+HP went up by 20!
+MP went up by 20!
+Offense went up by 2!
+@2969
+Defense went up by 2!
+Speed went up by 2!
+Brains went up by 2!
+@2970
+{01:0A}{06:00}{01:01} enjoyed the
+"Galaxy Full Course"!
+@2971
+HP went up by 30!
+MP went up by 30!
+Offense went up by 3!
+@2972
+Defense went up by 3!
+Speed went up by 3!
+Brains went up by 3!
+@2973
+"......... UNTIL WE MEET AGAIN, ALL."
+@2974
+　"Mystery Boiled Egg"{X:192}1000 Bits
+　"Mystery Omelet"{X:192}2500 Bits
+　"Mystery Egg Rice Bowl"{X:192}6000 Bits
+@2975
+{01:0A}{06:00}{01:01} enjoyed the
+"Mystery Boiled Egg"!
+@2976
+HP went up by 10!
+Offense went up by 1!
+Speed went up by 1!
+@2977
+MP went up by 10!
+Defense went up by 1!
+Brains went up by 1!
+@2978
+".........!"
+@2979
+{01:0A}{06:00}{01:01} enjoyed the
+"Mystery Omelet"!
+@2980
+HP went up by 20!
+Offense went up by 2!
+Speed went up by 2!
+@2981
+MP went up by 20!
+Defense went up by 2!
+Brains went up by 2!
+@2982
+{01:0A}{06:00}{01:01} enjoyed the
+"Mystery Egg Rice Bowl"!
+@2983
+HP went up by 30!
+Offense went up by 3!
+Speed went up by 3!
+@2984
+MP went up by 30!
+Defense went up by 3!
+Brains went up by 3!
+@2985
+HP went up by 40!
+MP went up by 40!
+Offense went up by 4!
+@2986
+Defense went up by 4!
+Speed went up by 4!
+Brains went up by 4!
+@2987
+"There is nothing wrong here.
+Please do your best."
+@2988
+"I must help too.
+When I find the time, I will go back
+and forth between the town and here."
+@2989
+Andromon joined the town!!!
+@2990
+"Data restoration is complete.
+Now, let us read the data."
+@2991
+"Please do."
+@2992
+100 years ago: An analog human appeared
+on the island of Digimon. The analog human
+fought fiercely with the native Digimon.
+@2993
+After 10 years of fighting, the analog
+human was defeated, and vanished
+to parts unknown.
+@2994
+Over the next 10 years, the island's area
+and regions expanded. Cause unknown.
+Nearly doubled.
+@2995
+"A human... fought with Digimon..."
+@2996
+"That is as far as the data I could
+restore goes. I am sorry."
+@2997
+"No, this is valuable information.
+This tells us a lot."
+@2998
+"I see."
+@2999
+"The one who threw the island into chaos
+and caused the troubles is probably
+this missing human."

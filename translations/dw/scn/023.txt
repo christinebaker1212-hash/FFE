@@ -12,68 +12,68 @@ on to items."
 "I'll hold your items for free.
 It's a special service."
 @2305
-"More about evolution again~.
+"More about evolution again.
 Umm, it's about the generation after
-Mature~."
+Mature."
 @2306
-"They call it Perfect~. Looks like you can't
-always become it from Mature~."
+"They call it Perfect. Looks like you can't
+always become it from Mature."
 @2307
 "They say the conditions to evolve are really
-strict~. But if you become Perfect, your
-lifespan gets longer~."
+strict. But if you become Perfect, your
+lifespan gets longer."
 @2308
 "Though when you evolve with an item,
-it seems your lifespan stays the same~."
+it seems your lifespan stays the same."
 @2309
-"More about evolution~.
+"More about evolution.
 Umm, it's about the conditions for
-evolving~."
+evolving."
 @2310
 "First, it seems your weight has to be close
-to the weight of what you evolve into~."
+to the weight of what you evolve into."
 @2311
 "And then stats, well, higher is better,
 but which ones need to be high seems
-different for each one~."
+different for each one."
 @2312
 "And about care mistakes, it seems
 sometimes it's better to make a lot
-of them on purpose~."
+of them on purpose."
 @2313
 "Oh right, it seems there are also special
 evolution conditions for each thing you
-evolve into~."
+evolve into."
 @2314
-"Like having really high discipline~.
-Or having fought lots of battles~."
+"Like having really high discipline.
+Or having fought lots of battles."
 @2315
 "If you meet those, you can evolve
 even if the 3 basic conditions
-aren't perfect~."
+aren't perfect."
 @2316
 "I heard from Grandpa that {01:0A}{06:00}{01:01}
-'evolves'~."
+'evolves'."
 @2317
 "They say from Infant 1 to Infant 2
-it evolves in just 6 hours~."
+it evolves in just 6 hours."
 @2318
 "To the next stage, Growth,
-it evolves in about 1 day~."
+it evolves in about 1 day."
 @2319
 "To the one after that, Mature,
-it evolves in about 3 days~."
+it evolves in about 3 days."
 @2320
-"And the generation after that... what was it~?
-I forgot, but there's more~."
+"And the generation after that... what was it?
+I forgot, but there's more."
 @2321
 "They say evolution has to do with weight,
-stats and care mistakes~."
+stats and care mistakes."
 @2322
 "I still don't really get that part,
-so I'll ask Grandpa next time~."
+so I'll ask Grandpa next time."
 @2323
-"Leave it all to meee~!"
+"Leave it all to meee!"
 @2324
 "Vanish!"
 @2325
@@ -159,7 +159,7 @@ a restaurant is a real treat!"
 My restaurant is finally open!"
 @2350
 "My special cold desserts are delicious,
-so be sure to eat some~!"
+so be sure to eat some!"
 @2351
 "Heh... {01:06}{05:00}{01:01}, I've come to work
 as this restaurant's chef."
@@ -212,11 +212,11 @@ I'll be waitin' for hot requests, gigi!"
 @2366
 "Heyyy, {01:06}{05:00}{01:01}.
 Look at my shop.
-I'm gonna sell tons of items~."
+I'm gonna sell tons of items."
 @2367
 "The selection, well, I'll do something
 about it eventually. I'd like you to bring
-Digimon who can help out~."
+Digimon who can help out."
 @2368
 "Welcome, piyo. I've decided to buy
 and sell items, piyo.
@@ -257,7 +257,7 @@ at this shop. I look forward to serving you."
 my abilities can shine.
 I'll do my best from now on."
 @2378
-"Ohh, señor, been doin' well?
+"Ohh, senor, been doin' well?
 Me, I'm busy sellin' items every day.
 Just kiddin'!"
 @2379
@@ -276,9 +276,9 @@ You'll regret it if ya don't buy!"
 "Buy it."
 "Don't buy it."
 @2383
-"Ya don't have nearly enough Bits~."
+"Ya don't have nearly enough Bits."
 @2384
-"Hm, your belongings are full~."
+"Hm, your belongings are full."
 @2385
 "Got the {01:06}Training Manual{01:01}!"
 @2386

@@ -1,0 +1,282 @@
+@2700
+"Hm? It ain't tomorrow yet!
+Or ya buyin' vegetables?"
+@2701
+　Challenge Carrot{X:180}500 Bits
+　Sakura Bird Radish{X:180}500 Bits
+　Never mind
+@2702
+"Ya don't have enough money, keke!"
+@2703
+"I said you're carryin' too many items!"
+@2704
+"Keke, ya still buyin'?"
+@2705
+"Kekek, see ya!"
+@2706
+"Mm... has he come to?
+It looks like it worked!"
+@2707
+"A human...
+Just like Grandpa said."
+@2708
+"Uuunnn..."
+@2709
+"Shh, he's waking up!"
+@2710
+"Hm...? Where... am I?"
+@2711
+"Welcome to the Digimon World!"
+@2712
+"Huh?"
+@2713
+"Waaah!!!"
+@2714
+"Huh? What? What?"
+@2715
+"Wh-wh-what are you guys!?"
+@2716
+"We're Digimon."
+@2717
+"Digimon!? You mean..."
+@2718
+"Hm? You should know
+about Digimon...?"
+@2719
+"Hm? Ahh, I get it, this is
+a dream, right? I see, I see."
+@2720
+"It's not a dream! It's real!"
+@2721
+"Oh. You're a Tokomon.
+Sure enough, a Digimon.
+What a realistic dream."
+@2722
+"Ahem, ahem. Listen, {01:06}{05:00}{01:01}. This is
+not a dream. Though it's not reality either..."
+@2723
+"What are you talking about? If not, how
+do you know my name?
+And who are you, anyway?"
+@2724
+"I am Jijimon."
+@2725
+"Huh, was there a Digimon like that?"
+@2726
+"Heh heh, the Digimon you know aren't
+all there is.
+After all, this is the Digimon World."
+@2727
+"Digimon... World..."
+@2728
+"This is a world that is neither dream nor
+reality. It is the world of Digimon!"
+@2729
+"Uhh, well, when you put it like that...
+It's way too real for a dream..."
+@2730
+"Look behind you. That should make
+it clear."
+@2731
+"Could it be...
+the {01:0A}{06:00}{01:01} I was raising?"
+@2732
+"That's right...! I got sucked
+into my keychain..."
+@2733
+"That's right. Do you understand now?"
+@2734
+"I get it, but... why am I... here?"
+@2735
+"Hm... Now that you understand,
+come to our house.
+We'll talk more there."
+@2736
+"Now, let us continue.
+It was I who summoned you.
+So that you could save us."
+@2737
+"Save you???
+Why? Is something wrong?"
+@2738
+"Where we are now is a place called
+the 'Town of Beginnings,' in the middle
+of an island called File Island."
+@2739
+"A town? This? It's pretty small
+and run-down."
+@2740
+"Heh... Well, perhaps I should say it was
+once a town. But long ago, every kind
+of Digimon lived here."
+@2741
+"But... at some point, the Digimon began
+to lose their 'hearts'... Everyone
+scattered outside the town."
+@2742
+"What do you mean?"
+@2743
+"The cause is unknown...
+The Digimon... are becoming unable
+to speak..."
+@2744
+"There are some who can still speak a little...
+but they've lost their memories of living
+in the town."
+@2745
+"I see, so that's what you mean by
+losing their 'hearts.'"
+@2746
+"Mm. If this goes on, it's dangerous.
+Legend says a crisis for the 'Town of
+Beginnings' is a crisis for all Digimon..."
+@2747
+"But why me? Anyone
+would do, wouldn't they?"
+@2748
+"You're good at raising
+Digimon, aren't you?"
+@2749
+"Huh? ...Yeah. I'm great at it! Tehehe."
+@2750
+"Don't you notice? You're speaking
+the Digimon language."
+@2751
+"Whaat, I think I'm just speaking
+normal Japanese?"
+@2752
+"To us, it sounds just like the
+Digimon language."
+@2753
+"Uh-huh, uh-huh."
+@2754
+"In other words, your love for Digimon
+in the real world has appeared as
+an ability in this world."
+@2755
+"R-reeeally. I'm flattered."
+@2756
+"That's why I chose you.
+You should be able to gather all the
+Digimon of File Island here!"
+@2757
+"Oh"
+@2758
+"Ohh"
+@2759
+"Ohhh! I-I see, that makes sense!
+Now I finally get it all! Ahaha!
+Just leave it to me!"
+@2760
+"Yaaay, hooray, hooray!"
+@2761
+"Mm, mm, thank you.
+I know it's a selfish request,
+but you're all we have now."
+@2762
+"Hehehe. What should I do first?"
+@2763
+"From now on, I'd like you to take
+{01:0A}{06:00}{01:01} as your 'partner,' and
+travel around File Island together."
+@2764
+"And while you search for the cause of
+the troubles, I'd like you to persuade the
+Digimon and bring them to this town."
+@2765
+"Okay, got it.
+All riiight, let's go, {01:0A}{06:00}{01:01}!"
+@2766
+"H-hey, there's more..."
+@2767
+"Shop 1"
+"Shop 2"
+"Other"
+"Name Entry"
+@2768
+"{01:06}{05:00}{01:01}"
+"{01:0A}{06:00}{01:01}"
+@2769
+"Shop"
+"Market"
+"Points"
+@2770
+"Cards"
+"Storage"
+"Other Shops"
+@2771
+"Sound Test"
+"Warp Shop"
+"Trade"
+@2772
+"Entry"
+"Arena"
+"Various"
+"Prices"
+@2773
+"Opening"
+"Ending"
+"Transform"
+"Die (Removed)"
+@2774
+"I didn't have anything."
+@2775
+"You won't give me anything?"
+@2776
+"Thanks."
+@2777
+"Got number 21."
+@2778
+"Transform back."
+@2779
+"Transform into Sukamon."
+@2780
+"Done."
+@2781
+Entered in "-{12:03}-"
+@2782
+"Not entered."
+@2783
+"Current: {10:00} Bits"
+@2784
+"Clear"
+"Add"
+"End"
+@2785
+"I've been waiting for you, {01:06}{05:00}{01:01}.
+At last, this day has come."
+@2786
+"The entrance to Infinity Mountain
+has appeared."
+@2787
+"Huh? Really? Where?"
+@2788
+"In this town... beyond the waterfall."
+@2789
+"Whoa, that's super close!"
+@2790
+"From what I can see, the final
+enemy seems to be on Infinity
+Mountain."
+@2791
+"So it's the last dungeon.
+Bring it on!"
+@2792
+"Mm, do your best!
+But you mustn't rush. Don't do anything
+reckless until you're ready."
+@2793
+"The entrance to Infinity Mountain has
+appeared beyond the town's waterfall."
+@2794
+"Be fully prepared before you go!"
+@2795
+"Be that as it may..."
+@2796
+"The town's Prosperity is now {04:01}."
+@2797
+"It's still a long way from how it was."
+@2798
+"It feels like it's finally taking shape."
+@2799
+"It's really grown quite a bit."

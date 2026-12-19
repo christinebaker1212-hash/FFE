@@ -1,0 +1,258 @@
+@3000
+"Can humans live for 100 years?"
+@3001
+"Hmm, in this world it seems time flows
+extremely slowly for humans only."
+@3002
+"That's why I'm fine without eating or sleeping.
+Still, 100 years is pretty long.
+He must be one tough guy."
+@3003
+"Is he hiding somewhere, perhaps?"
+@3004
+"Find him... and do something about it. Now I get
+it. I was called here to defeat that guy,
+as a fellow human."
+@3005
+"...I am truly sorry for what
+happened this time.
+The factory will be closed for a while."
+@3006
+"With the island in turmoil right now,
+there's no telling what will happen.
+It's not your fault."
+@3007
+"I think whoever was controlling Giromon
+is somewhere out there."
+@3008
+"The computer got smashed... and waste
+liquid that drives Digimon mad poured out.
+I don't think that's a coincidence."
+@3009
+"The computer here has an important purpose.
+I believe it is safe to say someone targeted
+it. Though it is a bit late to say so..."
+@3010
+"What?"
+@3011
+"It seems data about the island's past was
+stored here. But due to Giromon's rampage,
+the data has been corrupted."
+@3012
+"Haven't you seen the data?"
+@3013
+"Unfortunately not. However, part of the
+data seems repairable, so I will try
+piecing it together."
+@3014
+"I see, please do. How long?"
+@3015
+"A while longer... I will lift the closure of
+this town's front entrance, so please
+come again."
+@3016
+"Thanks. I'll come back then."
+@3017
+"Is the data restoration done?"
+@3018
+"It will take a while longer.
+Please come again."
+@3019
+"Then I'll come back."
+@3020
+"Hey, heyyy!"
+@3021
+"...You are. I must apologize
+to you."
+@3022
+"Gah, that can wait. Hurry and stop
+the factory's machines!"
+@3023
+"Ah. Understood."
+@3024
+"The factory's functions have now been stopped."
+@3025
+"All right, I'll go check the Sewer. See you later."
+@3026
+"I must apologize to you..."
+@3027
+"Whoa, there's no time for that now!"
+@3028
+"Our computer is perfect."
+@3029
+"Is the factory really okay? This is bad..."
+@3030
+"All right, in that case let's do something
+about the guards. There's nothing else to try!"
+@3031
+"Oh... You two...
+How did you get into this town?"
+@3032
+"If you have no business here,
+please leave at once."
+@3033
+"Umm... that can wait.
+I want to inspect the factory. It's a matter
+of life and death. Give me permission!"
+@3034
+"Hm...? I fail to understand your intent.
+Permission denied."
+@3035
+"There's a Digimon who's about to die from
+waste liquid coming out of the factory."
+@3036
+"...? From the factory? You must be mistaken.
+The waste liquid breakdown system is
+operating normally."
+@3037
+"You can't tell if it's normal without looking!"
+@3038
+"Our computer is perfect.
+In the unlikely event of an error, the
+'Net Keeper' will act and cut it off."
+@3039
+"What's that? Can't that break down?"
+@3040
+"'Net Keeper' is another name for the perfect
+Digimon, Giromon. His judgment and abilities
+are truly perfect."
+@3041
+"A Digimon?! That's even more dangerous right
+now! Please, give me permission!"
+@3042
+"...... Please leave."
+@3043
+"Ngh..."
+@3044
+"Gigi, I've been waitin' for ya!"
+@3045
+"Hm, are you back to your senses?"
+@3046
+"Gyahaha. Looks like I was gettin'
+a little funky there."
+@3047
+"No, it wasn't anything that easygoing..."
+@3048
+"The factory's closed, so I've got nothin' to do.
+I'm gonna help you out, gihihi!"
+@3049
+"(Even sane, he's not much different.)"
+@3050
+"I'll be headin' off first, gigiii!"
+@3051
+Giromon joined the town!!!
+@3052
+"Someone's here! Who's there!"
+@3053
+"Gihihi! I'll smash the bad computer!
+Giihihihi!"
+@3054
+"So this is the one... Hey! What are you doing!"
+@3055
+"Gihi! Smash! Smash it all! Smash bad things!"
+@3056
+"Ugh... He seems totally out of his mind.
+He's a Perfect, but... we have to stop him!"
+@3057
+"Gihihi! Smash! Smash you!"
+@3058
+"Giii, giii... the electricity... is draining..."
+@3059
+"Oh... looks like the electricity is draining out.
+Oh, right, we have to report to Andromon
+and get the waste liquid stopped!"
+@3060
+"WAITASEC!"
+@3061
+"YOU, WHAT ARE YOU DOING THERE?"
+@3062
+"Gapyooo!"
+@3063
+"Gebagebaa!!"
+@3064
+"Zupposhi?"
+@3065
+"WILL PERFORM MODIFICATION.
+A FEE OF 2000 BITS
+IS REQUIRED."
+@3066
+"MODEL DOES NOT MATCH.
+CANNOT MODIFY."
+@3067
+"Please do."
+"Please don't."
+@3068
+"INSUFFICIENT FEE."
+@3069
+"PLEASE WAIT A MOMENT."
+@3070
+"FAILED. HOWEVER..."
+@3071
+"Whoa, it turned into Giromon!"
+@3072
+"SUCCEEDED!"
+@3073
+"Whoa, it turned into MetalMamemon!"
+@3074
+"FAILED..."
+@3075
+"Th-that's awful!"
+@3076
+"SORRY..."
+@3077
+"CAPTURE. ELIMINATE!"
+@3078
+"PRIMARY OBJECTIVE: DESTROY ENEMY."
+@3079
+"Hekohekoheko. Ahh, I feel awwful."
+@3080
+"Hm, are you okay?"
+@3081
+"Hekoheko. Anyway, I feel awful, I do."
+@3082
+"You live in a place like this?"
+@3083
+"Ahh, I feel sick. So sluggish."
+@3084
+"Hmm. He sure seems to feel awful. He can't
+always be like this. He kind of... looks...
+a little pale, maybe."
+@3085
+"Hekoheko.
+I'm feelin' worse and worse."
+@3086
+"Hmm. Guess we have to find the cause..."
+@3087
+"Where's this waste water coming from?
+Let's find out!"
+@3088
+"Ugh, what is this?"
+@3089
+"! What's wrong, {01:0A}{06:00}{01:01}!?"
+@3090
+"Is it... the smell of this fog...?"
+@3091
+"Hmm... suspicious. Maybe something
+bad is mixed in..."
+@3092
+"All right, it's back to a normal sewer."
+@3093
+"The cause is solved.
+He's sure to be feeling better..."
+@3094
+"Gah!? Something's weird!"
+@3095
+"Wh-wh-wh-whoooooa!"
+@3096
+"Yaaawn...... hekoheko. Huh?
+What's up, everybody?"
+@3097
+"Oh! He got kind of dopey!
+Is he back to his senses?"
+@3098
+"Huh? Callin' me dopey is rude.
+I'm Numemon, or should I say, Numemon?"
+@3099
+"(Ugh... he's not so much dopey as...)
+Ahem, ahem. Numemon, do you know who
+saved you?"
