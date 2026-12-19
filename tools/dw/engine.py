@@ -1,0 +1,603 @@
+"""English text engine patches for the Digimon World (JP) executable SLPS_017.97.
+
+See docs/dw-engine-notes.md. All addresses are RAM addresses.
+"""
+import struct, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from asm import assemble
+import font
+
+EXE_BASE = 0x80090800          # t_addr; file offset = addr - EXE_BASE + 0x800
+
+def off(a):
+    return a - EXE_BASE + 0x800
+
+# ---- reclaimed region (Japanese kana/kanji glyphs 62..991 are no longer used) ----
+KEEP_GLYPHS = 62               # symbols, full-width digits and A-Z, 't'
+CODETAB = 0x80128e90           # SJIS code table (u16 LE), 992 entries
+GLYPHS = 0x80129650            # 22 bytes each, inverted 1bpp, 12 px wide
+FREE_START = 0x80129ba0
+FREE_END = 0x8012eb90
+
+CODE = 0x80129ba0              # code block (jump table first)
+FONT = 0x8012a900
+STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
+ZEROROWS = 0x8012b240
+RING = 0x8012b260
+NSLOT = 32
+SLOTSZ = 88
+RING_END = RING + NSLOT * SLOTSZ
+STR_POOL = (RING_END + 15) & ~15   # relocated EXE strings go here up to FREE_END
+
+LOADIMAGE = 0x8009486c
+TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
+
+# entry points (jump table)
+ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
+           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg']
+def entry(name):
+    return CODE + 8 * ENTRIES.index(name)
+
+SRC = r'''
+# ---------------- jump table ----------------
+    j pglyph
+    nop
+    j drawstr
+    nop
+    j glyph_le
+    nop
+    j line_hook
+    nop
+    j fmt_default
+    nop
+    j fmt_measure
+    nop
+    j fmt_ret
+    nop
+    j numw
+    nop
+    j strwidth
+    nop
+    j fmt_endmsg
+    nop
+
+# ------------------------------------------------------------------
+# pglyph(a0 = code, a1 = x, a2 = y) -> v0 = advance in pixels
+#   code < 0x80: ASCII from FONT (adv byte, width byte, 11 x u16 rows, 1 = ink)
+#   else SJIS code (big-endian, e.g. 0x8140) looked up in CODETAB, 12 px, inverted rows
+# Draws at any pixel x of the 4bpp text page (VRAM x 0x2c0 + x/4, y 0x100 + y).
+# The 4-pixel column shared with the previous glyph is merged from STATE carry.
+# ------------------------------------------------------------------
+pglyph:
+    addiu $sp, $sp, -64
+    sw $ra, 60($sp)
+    sw $s0, 56($sp)
+    sw $s1, 52($sp)
+    sw $s2, 48($sp)
+    sw $s3, 44($sp)
+    sw $s4, 40($sp)
+    sw $s5, 36($sp)
+    move $s4, $a1
+    move $s5, $a2
+    sltiu $t0, $a0, 0x80
+    beqz $t0, pg_sjis
+    nop
+    sltiu $t0, $a0, 0x20
+    bnez $t0, pg_zero
+    nop
+    addiu $t0, $a0, -0x20
+    sll $t1, $t0, 3
+    sll $t0, $t0, 4
+    addu $t0, $t0, $t1
+    lui $t1, %hi({FONT})
+    addiu $t1, $t1, %lo({FONT})
+    addu $t0, $t0, $t1
+    lbu $s0, 0($t0)
+    addiu $s2, $t0, 2
+    b pg_draw
+    move $s3, $zero
+pg_zero:
+    b pg_done
+    move $s0, $zero
+pg_sjis:
+    ori $t0, $zero, 0x8140
+    bne $a0, $t0, pg_look
+    nop
+pg_blank:
+    lui $s2, %hi({ZEROROWS})
+    addiu $s2, $s2, %lo({ZEROROWS})
+    addiu $s0, $zero, 12
+    b pg_draw
+    move $s3, $zero
+pg_look:
+    lui $t1, %hi({CODETAB})
+    addiu $t1, $t1, %lo({CODETAB})
+    move $t2, $zero
+    addiu $t3, $zero, {KEEP_GLYPHS}
+pg_lp:
+    lhu $t4, 0($t1)
+    addiu $t1, $t1, 2
+    beq $t4, $a0, pg_found
+    nop
+    addiu $t2, $t2, 1
+    bne $t2, $t3, pg_lp
+    nop
+    b pg_blank
+    nop
+pg_found:
+    sll $t5, $t2, 4
+    sll $t6, $t2, 2
+    addu $t5, $t5, $t6
+    sll $t6, $t2, 1
+    addu $t5, $t5, $t6
+    lui $t6, %hi({GLYPHS})
+    addiu $t6, $t6, %lo({GLYPHS})
+    addu $s2, $t5, $t6
+    addiu $s0, $zero, 12
+    addiu $s3, $zero, 1
+pg_draw:
+    beqz $s0, pg_done
+    nop
+    addu $t0, $s4, $s0
+    sltiu $t1, $t0, 257
+    beqz $t1, pg_done
+    nop
+    sltiu $t1, $s5, 245
+    beqz $t1, pg_done
+    nop
+    srl $t0, $s4, 2
+    addu $t1, $s4, $s0
+    addiu $t1, $t1, -1
+    srl $t1, $t1, 2
+    subu $t7, $t1, $t0
+    addiu $t7, $t7, 1
+    andi $t8, $s4, 3
+    lui $t9, %hi({STATE})
+    addiu $t9, $t9, %lo({STATE})
+    lhu $t2, 0($t9)
+    lhu $t3, 2($t9)
+    move $v1, $zero
+    bne $t2, $s5, pg_nocarry
+    nop
+    bne $t3, $t0, pg_nocarry
+    nop
+    addiu $v1, $zero, 1
+pg_nocarry:
+    lw $t2, 28($t9)
+    nop
+    addiu $t3, $t2, 1
+    sltiu $t4, $t3, {NSLOT}
+    bnez $t4, pg_slotok
+    nop
+    move $t3, $zero
+pg_slotok:
+    sw $t3, 28($t9)
+    addiu $t4, $zero, {SLOTSZ}
+    mult $t2, $t4
+    mflo $t2
+    lui $t4, %hi({RING})
+    addiu $t4, $t4, %lo({RING})
+    addu $a3, $t2, $t4
+    sw $a3, 24($sp)
+    addiu $t2, $t0, 0x2c0
+    sh $t2, 8($sp)
+    addiu $t2, $s5, 0x100
+    sh $t2, 10($sp)
+    sh $t7, 12($sp)
+    addiu $t2, $zero, 11
+    sh $t2, 14($sp)
+    sh $t1, 28($sp)
+    lbu $t6, {TEXTCOLOR}($gp)
+    nop
+    andi $t6, $t6, 0xf
+    move $a2, $zero
+pg_row:
+    lhu $t2, 0($s2)
+    addiu $s2, $s2, 2
+    beqz $s3, pg_noinv
+    nop
+    nor $t2, $t2, $zero
+    andi $t2, $t2, 0xfff0
+pg_noinv:
+    sw $zero, 16($sp)
+    sw $zero, 20($sp)
+    beqz $v1, pg_px0
+    nop
+    sll $t5, $a2, 1
+    addu $t5, $t5, $t9
+    lhu $t5, 4($t5)
+    nop
+    sh $t5, 16($sp)
+pg_px0:
+    move $t5, $zero
+pg_px:
+    sllv $t0, $t2, $t5
+    andi $t0, $t0, 0x8000
+    beqz $t0, pg_pxnext
+    addu $t0, $t8, $t5
+    srl $t1, $t0, 2
+    sll $t1, $t1, 1
+    addu $t1, $t1, $sp
+    andi $t0, $t0, 3
+    sll $t0, $t0, 2
+    sllv $t0, $t6, $t0
+    lhu $t3, 16($t1)
+    nop
+    or $t3, $t3, $t0
+    sh $t3, 16($t1)
+pg_pxnext:
+    addiu $t5, $t5, 1
+    bne $t5, $s0, pg_px
+    nop
+    # store n columns
+    move $t5, $zero
+    addiu $t1, $sp, 16
+pg_st:
+    lhu $t3, 0($t1)
+    addiu $t1, $t1, 2
+    sh $t3, 0($a3)
+    addiu $t5, $t5, 1
+    bne $t5, $t7, pg_st
+    addiu $a3, $a3, 2
+    # new carry row = last column
+    sll $t5, $a2, 1
+    addu $t5, $t5, $t9
+    sh $t3, 4($t5)
+    addiu $a2, $a2, 1
+    addiu $t0, $zero, 11
+    bne $a2, $t0, pg_row
+    nop
+    sh $s5, 0($t9)
+    lhu $t1, 28($sp)
+    nop
+    sh $t1, 2($t9)
+    addiu $a0, $sp, 8
+    lw $a1, 24($sp)
+    jal {LOADIMAGE}
+    nop
+pg_done:
+    move $v0, $s0
+    lw $ra, 60($sp)
+    lw $s0, 56($sp)
+    lw $s1, 52($sp)
+    lw $s2, 48($sp)
+    lw $s3, 44($sp)
+    lw $s4, 40($sp)
+    lw $s5, 36($sp)
+    jr $ra
+    addiu $sp, $sp, 64
+
+# ------------------------------------------------------------------
+# drawstr(a0 = str, a1 = x, a2 = y): replaces 0x800a5b48
+# ------------------------------------------------------------------
+drawstr:
+    addiu $sp, $sp, -32
+    sw $ra, 28($sp)
+    sw $s0, 24($sp)
+    sw $s1, 20($sp)
+    sw $s2, 16($sp)
+    move $s0, $a0
+    andi $s1, $a1, 0xffff
+    andi $s2, $a2, 0xffff
+    lui $t0, %hi({STATE})
+    addiu $t0, $t0, %lo({STATE})
+    addiu $t1, $zero, -1
+    sh $t1, 0($t0)
+ds_loop:
+    lbu $t0, 0($s0)
+    nop
+    beqz $t0, ds_end
+    sltiu $t1, $t0, 0x80
+    bnez $t1, ds_single
+    nop
+    lbu $t1, 1($s0)
+    sll $t0, $t0, 8
+    or $a0, $t0, $t1
+    b ds_draw
+    addiu $s0, $s0, 2
+ds_single:
+    move $a0, $t0
+    addiu $s0, $s0, 1
+ds_draw:
+    move $a1, $s1
+    jal pglyph
+    move $a2, $s2
+    addu $s1, $s1, $v0
+    b ds_loop
+    nop
+ds_end:
+    lw $ra, 28($sp)
+    lw $s0, 24($sp)
+    lw $s1, 20($sp)
+    lw $s2, 16($sp)
+    jr $ra
+    addiu $sp, $sp, 32
+
+# glyph_le(a0 = SJIS as read by lhu (byte-swapped), a1 = x, a2 = y): replaces 0x800a575c
+glyph_le:
+    andi $t0, $a0, 0xff
+    sll $t0, $t0, 8
+    srl $t1, $a0, 8
+    andi $t1, $t1, 0xff
+    or $a0, $t0, $t1
+    andi $a1, $a1, 0xffff
+    j pglyph
+    andi $a2, $a2, 0xffff
+
+# ------------------------------------------------------------------
+# line_hook: jumped to from 0x800f3d54 (line renderer, default char path)
+# frame of 0x800f3a9c: 0x2f(sp) first byte, s1 -> next byte, s0 pen, 0x34/0x38 x/y
+# ------------------------------------------------------------------
+line_hook:
+    lbu $t0, 0x2f($sp)
+    nop
+    sltiu $t1, $t0, 0x80
+    bnez $t1, lh_single
+    nop
+    lbu $t1, 0($s1)
+    addiu $s1, $s1, 1
+    sll $t0, $t0, 8
+    or $t0, $t0, $t1
+lh_single:
+    move $a0, $t0
+    lh $a1, 0x34($sp)
+    lh $a2, 0x38($sp)
+    jal pglyph
+    addu $a1, $a1, $s0
+    addu $s0, $s0, $v0
+    sll $s0, $s0, 16
+    j 0x800f3ac0
+    sra $s0, $s0, 16
+
+# ------------------------------------------------------------------
+# fmt_default: replaces formatter default path (0x800f511c), s1 = byte, s0 = dst
+# 0x16 00 lo hi rlo rhi : continue reading text at base+lo/hi, return to base+rlo/rhi
+# 0x20-0x7f : one ASCII byte
+# ------------------------------------------------------------------
+fmt_default:
+    addiu $t0, $zero, 0x16
+    beq $s1, $t0, fd_redirect
+    sltiu $t0, $s1, 0x80
+    beqz $t0, fd_two
+    sltiu $t0, $s1, 0x20
+    bnez $t0, fd_two
+    nop
+    sb $s1, 0($s0)
+    j 0x800f49dc
+    addiu $s0, $s0, 1
+fd_two:
+    sb $s1, 0($s0)
+    lw $v1, -0x6cc4($gp)
+    nop
+    addiu $v0, $v1, 1
+    sw $v0, -0x6cc4($gp)
+    lbu $v1, 0($v1)
+    nop
+    sb $v1, 1($s0)
+    j 0x800f49dc
+    addiu $s0, $s0, 2
+fd_redirect:
+    lw $t1, -0x6cc4($gp)
+    lw $t6, -0x6cc8($gp)
+    lbu $t2, 1($t1)
+    lbu $t3, 2($t1)
+    lbu $t4, 3($t1)
+    lbu $t5, 4($t1)
+    sll $t3, $t3, 8
+    or $t2, $t2, $t3
+    sll $t5, $t5, 8
+    or $t4, $t4, $t5
+    addu $t2, $t6, $t2
+    addu $t4, $t6, $t4
+    lui $t7, %hi({STATE})
+    addiu $t7, $t7, %lo({STATE})
+    sw $t4, 32($t7)
+    j 0x800f49dc
+    sw $t2, -0x6cc4($gp)
+
+# fmt_endmsg: replaces "ptr += 2" at message end (0x800f5068): return from redirect if any
+fmt_endmsg:
+    lui $t7, %hi({STATE})
+    addiu $t7, $t7, %lo({STATE})
+    lw $t0, 32($t7)
+    nop
+    beqz $t0, fe_plain
+    nop
+    sw $zero, 32($t7)
+    j 0x800f5078
+    sw $t0, -0x6cc4($gp)
+fe_plain:
+    lw $v0, -0x6cc4($gp)
+    nop
+    addiu $v0, $v0, 2
+    j 0x800f5078
+    sw $v0, -0x6cc4($gp)
+
+# ------------------------------------------------------------------
+# strwidth(a0 = start, a1 = end) -> v0 pixel width of line-buffer bytes [start, end)
+# ------------------------------------------------------------------
+strwidth:
+    move $v0, $zero
+    lui $t9, %hi({FONT})
+    addiu $t9, $t9, %lo({FONT})
+sw_loop:
+    sltu $t0, $a0, $a1
+    beqz $t0, sw_end
+    nop
+    lbu $t0, 0($a0)
+    nop
+    beqz $t0, sw_end
+    addiu $t1, $zero, 0x0d
+    beq $t0, $t1, sw_end
+    sltiu $t1, $t0, 0x20
+    beqz $t1, sw_chr
+    addiu $t1, $zero, 3
+    beq $t0, $t1, sw_skip4
+    addiu $t1, $zero, 0x0f
+    beq $t0, $t1, sw_half
+    nop
+    b sw_loop
+    addiu $a0, $a0, 2
+sw_skip4:
+    b sw_loop
+    addiu $a0, $a0, 4
+sw_half:
+    addiu $v0, $v0, 6
+    b sw_loop
+    addiu $a0, $a0, 2
+sw_chr:
+    sltiu $t1, $t0, 0x80
+    beqz $t1, sw_sjis
+    addiu $t1, $t0, -0x20
+    sll $t2, $t1, 3
+    sll $t1, $t1, 4
+    addu $t1, $t1, $t2
+    addu $t1, $t1, $t9
+    lbu $t1, 0($t1)
+    addiu $a0, $a0, 1
+    b sw_loop
+    addu $v0, $v0, $t1
+sw_sjis:
+    addiu $v0, $v0, 12
+    b sw_loop
+    addiu $a0, $a0, 2
+sw_end:
+    jr $ra
+    nop
+
+# fmt_measure(a0 = line base, a1 = line index, a2 = dst (after "0d xx"), a3 = &max u16)
+fmt_measure:
+    addiu $sp, $sp, -24
+    sw $ra, 20($sp)
+    sw $a3, 16($sp)
+    sll $a1, $a1, 6
+    addu $a0, $a0, $a1
+    jal strwidth
+    addiu $a1, $a2, -2
+    lw $a3, 16($sp)
+    nop
+    lhu $t0, 0($a3)
+    nop
+    sltu $t1, $t0, $v0
+    beqz $t1, fm_end
+    nop
+    sh $v0, 0($a3)
+fm_end:
+    lw $ra, 20($sp)
+    nop
+    jr $ra
+    addiu $sp, $sp, 24
+
+# fmt_ret: formatter epilogue, return max width in 12-px cells (rounded up)
+fmt_ret:
+    lhu $v0, 0x2e($sp)
+    addiu $at, $zero, 12
+    addiu $v0, $v0, 11
+    divu $zero, $v0, $at
+    lw $ra, 0x1c($sp)
+    lw $s2, 0x18($sp)
+    lw $s1, 0x14($sp)
+    lw $s0, 0x10($sp)
+    mflo $v0
+    jr $ra
+    addiu $sp, $sp, 0x30
+
+# ------------------------------------------------------------------
+# numw(a0 = dst, a1 = value, a2 = digits, a3 = no padding) -> v0 = new dst (ASCII digits)
+# replaces 0x800f54fc. Padding uses '_' (figure space, digit width).
+# ------------------------------------------------------------------
+numw:
+    move $v0, $a0
+    lui $t0, 0x8013
+    addiu $t0, $t0, 0x7548
+    move $t3, $zero
+nw_loop:
+    beqz $a2, nw_end
+    addiu $t1, $a2, -1
+    sll $t1, $t1, 2
+    addu $t1, $t1, $t0
+    lw $t1, 0($t1)
+    nop
+    divu $zero, $a1, $t1
+    mflo $t2
+    mfhi $a1
+    addiu $t4, $zero, 1
+    beq $a2, $t4, nw_out
+    nop
+    bnez $t3, nw_out
+    nop
+    bnez $t2, nw_out
+    nop
+    bnez $a3, nw_next
+    addiu $t5, $zero, 0x5f
+    sb $t5, 0($v0)
+    b nw_next
+    addiu $v0, $v0, 1
+nw_out:
+    addiu $t3, $zero, 1
+    addiu $t5, $t2, 0x30
+    sb $t5, 0($v0)
+    addiu $v0, $v0, 1
+nw_next:
+    b nw_loop
+    addiu $a2, $a2, -1
+nw_end:
+    jr $ra
+    nop
+'''
+
+SYMS = dict(FONT=FONT, STATE=STATE, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
+            CODETAB=CODETAB, GLYPHS=GLYPHS, KEEP_GLYPHS=KEEP_GLYPHS, LOADIMAGE=LOADIMAGE,
+            TEXTCOLOR=TEXTCOLOR)
+
+
+def j(target):
+    return struct.pack('<I', 0x08000000 | ((target >> 2) & 0x3ffffff))
+
+def jal(target):
+    return struct.pack('<I', 0x0c000000 | ((target >> 2) & 0x3ffffff))
+
+NOP = b'\0\0\0\0'
+
+
+def patch_exe(exe):
+    """exe: bytearray of SLPS_017.97. Applies the engine patches in place."""
+    def put(addr, data):
+        o = off(addr)
+        exe[o:o + len(data)] = data
+    code = assemble(SRC, CODE, SYMS)
+    assert CODE + len(code) <= FONT, hex(CODE + len(code))
+    # clear reclaimed region, then write code/font/state
+    put(FREE_START, bytes(FREE_END - FREE_START))
+    put(CODE, code)
+    ft = font.table()
+    assert len(ft) == 96 * 24
+    put(FONT, ft)
+    st = bytearray(64)
+    struct.pack_into('<hh', st, 0, -1, -1)
+    put(STATE, bytes(st))
+    # hooks
+    put(0x800a5b48, j(entry('drawstr')) + NOP)           # draw string
+    put(0x800a575c, j(entry('glyph_le')) + NOP)          # draw one glyph (LE code)
+    put(0x800f3d54, j(entry('line_hook')) + NOP)         # line renderer default path
+    put(0x800f511c, j(entry('fmt_default')) + NOP)       # formatter default path
+    put(0x800f5068, j(entry('fmt_endmsg')) + NOP)        # end of message: ptr += 2 / return
+    # newline width measurement (0x800f5024..0x800f5044)
+    put(0x800f5024, assemble('''
+        lw $a0, 0x24($sp)
+        lw $a1, 0x28($sp)
+        addiu $a3, $sp, 0x2e
+        jal {M}
+        move $a2, $s0
+        nop
+        nop
+        nop
+        nop''', 0x800f5024, {'M': entry('fmt_measure')}))
+    put(0x800f5180, j(entry('fmt_ret')) + NOP)           # return width in cells
+    put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
+    return exe
+
+
+if __name__ == '__main__':
+    code = assemble(SRC, CODE, SYMS)
+    print('code bytes', len(code), 'ends', hex(CODE + len(code)), 'pool', hex(STR_POOL), '-', hex(FREE_END))
