@@ -1423,6 +1423,18 @@ def patch_memcard(exe):
     assert n == 10, n
 
 
+def patch_vsreg(exe):
+    """Memory card screens: the caption slice (x 70, y 33) was 108 px, the width of the longest
+    Japanese caption; "Register Battle Digimon" is 111 px: 112 (the frame is 60..188). The
+    "Register Battle Digimon" data box indented its two-character labels by 6 px to line them
+    up with the three-character ones; the English labels all start at x 0 so "Species" and
+    "Move 1" end before the values at x 42."""
+    for a in (0x8010af20, 0x8010b0c8, 0x8010b274, 0x8010b398):
+        _rw(exe, a, 0x2402006c, 0x24020070)
+    for a in (0x8010c380, 0x8010c3dc, 0x8010c428, 0x8010c50c, 0x8010c54c, 0x8010c58c):
+        _rw(exe, a, 0x24050006, 0x24050000)
+
+
 COND_TABLE = 0x80130bb4         # status page label slices: x, y, w (s16), u, v (u8)
 
 
@@ -1453,4 +1465,5 @@ def patch_menus(exe):
     patch_chart(exe)
     patch_strlen_exe(exe)
     patch_memcard(exe)
+    patch_vsreg(exe)
     patch_status_cond(exe)
