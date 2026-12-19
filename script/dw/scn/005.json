@@ -6,7 +6,7 @@
    "D024:01a4"
   ],
   "ja": "「おめぇ、よそもんだな！」",
-  "en": ""
+  "en": "\"You ain't from around here!\""
  },
  {
   "id": 501,
@@ -15,7 +15,7 @@
    "D024:01f0"
   ],
   "ja": "土を捨てた",
-  "en": ""
+  "en": "Dumped the dirt"
  },
  {
   "id": 502,
@@ -24,7 +24,7 @@
    "D024:021e"
   ],
   "ja": "「おっと、土箱をドリモゲモンに\n　返さなきゃ！」",
-  "en": ""
+  "en": "\"Whoops, I have to give the dirt box\nback to Drimogemon!\""
  },
  {
   "id": 503,
@@ -33,7 +33,7 @@
    "D025:09f6"
   ],
   "ja": "「へっへっへ、ごくろうさん！」",
-  "en": ""
+  "en": "\"Heh heh heh, thanks for your trouble!\""
  },
  {
   "id": 504,
@@ -42,7 +42,7 @@
    "D025:0a1e"
   ],
   "ja": "「あんだ？やんのか！」",
-  "en": ""
+  "en": "\"Whaddya want? Wanna fight!?\""
  },
  {
   "id": 505,
@@ -51,7 +51,7 @@
    "D025:0a56"
   ],
   "ja": "「いやー、ごくろうね！」",
-  "en": ""
+  "en": "\"Well now, thanks for your trouble!\""
  },
  {
   "id": 506,
@@ -60,7 +60,7 @@
    "D025:0a78"
   ],
   "ja": "「ほっとけよ！」",
-  "en": ""
+  "en": "\"Leave me alone!\""
  },
  {
   "id": 507,
@@ -70,7 +70,7 @@
    "D026:022e"
   ],
   "ja": "「ムリしちゃって！」",
-  "en": ""
+  "en": "\"Don't overdo it!\""
  },
  {
   "id": 508,
@@ -80,7 +80,7 @@
    "D026:024c"
   ],
   "ja": "「せーなー！」",
-  "en": ""
+  "en": "\"Heave... ho!\""
  },
  {
   "id": 509,
@@ -90,7 +90,7 @@
    "D026:0270"
   ],
   "ja": "「もう、こうさんだよ～」",
-  "en": ""
+  "en": "\"Okay, I give up~\""
  },
  {
   "id": 510,
@@ -100,7 +100,7 @@
    "D026:0292"
   ],
   "ja": "「かしら、行っちゃったなあ。」",
-  "en": ""
+  "en": "\"The boss up and left, huh.\""
  },
  {
   "id": 511,
@@ -110,7 +110,7 @@
    "D026:0312"
   ],
   "ja": "「ぐへへ、貴様ら、ここを通りたきゃ、荷物\n　全部置いてきな！」",
-  "en": ""
+  "en": "\"Guheheh, if you lot wanna pass through here,\nleave all your stuff behind!\""
  },
  {
   "id": 512,
@@ -120,7 +120,7 @@
    "D026:0358"
   ],
   "ja": "「おまえとも長いつきあいだな。」",
-  "en": ""
+  "en": "\"We sure go way back, you and me.\""
  },
  {
   "id": 513,
@@ -130,7 +130,7 @@
    "D026:0380"
   ],
   "ja": "「むぐ！またキサマらか…！」",
-  "en": ""
+  "en": "\"Mugh! You lot again...!\""
  },
  {
   "id": 514,
@@ -140,7 +140,7 @@
    "D026:03a4"
   ],
   "ja": "「それはこっちのセリフだ！こーんな分かり\n　やすい場所にこもって…。\n　覚悟を決めているようだな！」",
-  "en": ""
+  "en": "\"That's my line! Holing up in such an\neasy-to-find spot...\nLooks like you're ready for the end!\""
  },
  {
   "id": 515,
@@ -150,7 +150,7 @@
    "D026:0414"
   ],
   "ja": "「ふぁははは！覚悟だと？\n　俺様が本気になったらどうなるか！\n　見るがいいぜ！」",
-  "en": ""
+  "en": "\"Fwahahaha! Ready, you say?\nYou'll see what happens when I get serious!\nTake a good look!\""
  },
  {
   "id": 516,
@@ -160,7 +160,7 @@
    "D026:0470"
   ],
   "ja": "「終わりにしようぜ！」",
-  "en": ""
+  "en": "\"Let's finish this!\""
  },
  {
   "id": 517,
@@ -170,7 +170,7 @@
    "D026:04da"
   ],
   "ja": "「…なぜ…勝てねえ…」",
-  "en": ""
+  "en": "\"...Why... can't I win...\""
  },
  {
   "id": 518,
@@ -180,7 +180,7 @@
    "D026:0504"
   ],
   "ja": "「どうした？逃げ出さないのか？」",
-  "en": ""
+  "en": "\"What's wrong? Not running away?\""
  },
  {
   "id": 519,
@@ -190,7 +190,7 @@
    "D026:0530"
   ],
   "ja": "「疲れちまった…」",
-  "en": ""
+  "en": "\"I'm worn out...\""
  },
  {
   "id": 520,
@@ -200,7 +200,7 @@
    "D026:055c"
   ],
   "ja": "「俺様が山賊になったのはな、この島は\n　もうだめだ、ならば好き放題やってやる…\n　そう思ったからなのさ…」",
-  "en": ""
+  "en": "\"You know why I turned bandit? 'Cause I\nthought this island was done for, so I might\nas well do whatever I damn well please...\""
  },
  {
   "id": 521,
@@ -210,7 +210,7 @@
    "D026:05ce"
   ],
   "ja": "「この島がやばいってこと、知ってたのか。」",
-  "en": ""
+  "en": "\"You knew the island was in trouble?\""
  },
  {
   "id": 522,
@@ -220,7 +220,7 @@
    "D026:0600"
   ],
   "ja": "「たりめえよ。だけどな、お前らみたいな奴が\n　でてきてな…。いまさら力を合わせてなんて\n　みっともねえじゃねえか…」",
-  "en": ""
+  "en": "\"Course I did. But then guys like you\ncame along... Joining forces now would just\nbe pathetic, wouldn't it...\""
  },
  {
   "id": 523,
@@ -230,7 +230,7 @@
    "D026:0684"
   ],
   "ja": "「そんなことは無いさ。街へ来いよ。」",
-  "en": ""
+  "en": "\"That's not true. Come to the town.\""
  },
  {
   "id": 524,
@@ -240,7 +240,7 @@
    "D026:06b4"
   ],
   "ja": "「ダメさ…俺なんてよ。何の役にも…\n　それに俺がゆるしてもらえるわけが…」",
-  "en": ""
+  "en": "\"It's no good... Me? I'm useless...\nBesides, there's no way they'd forgive me...\""
  },
  {
   "id": 525,
@@ -250,7 +250,7 @@
    "D026:070e"
   ],
   "ja": "「るせーっ！！！\n　ガタガタ言ってねーで来い！！！」",
-  "en": ""
+  "en": "\"Shut uuup!!!\nQuit your whining and come!!!\""
  },
  {
   "id": 526,
@@ -259,7 +259,7 @@
    "D026:075a"
   ],
   "ja": "「お前は役に立つ！\n　今この島に役に立たない奴なんて\n　いやしねーんだ！同じだみんな！」",
-  "en": ""
+  "en": "\"You'll be useful!\nRight now, there's nobody on this island\nwho's useless! We're all the same!\""
  },
  {
   "id": 527,
@@ -273,7 +273,7 @@
    "D206:01d2"
   ],
   "ja": "「！！！」",
-  "en": ""
+  "en": "\"!!!\""
  },
  {
   "id": 528,
@@ -281,7 +281,7 @@
    "D025:06d0"
   ],
   "ja": "「助かる…？この島は助かるのかっ！\n　おまえ達がよ、助けてくれるんだな！\n　ええ！？」",
-  "en": ""
+  "en": "\"Saved...? This island can be saved!?\nYou guys, you're gonna save it,\naren't you!? Huh!?\""
  },
  {
   "id": 529,
@@ -289,7 +289,7 @@
    "D025:073c"
   ],
   "ja": "「ったりめえよ！！！！！！！\n　…街の場所、分かるな？」",
-  "en": ""
+  "en": "\"Damn right we are!!!!!!!\n...You know where the town is, right?\""
  },
  {
   "id": 530,
@@ -297,7 +297,7 @@
    "D025:077c"
   ],
   "ja": "「おおおおお！\n　待ってろよ、俺様のシゴトよぉー！」",
-  "en": ""
+  "en": "\"Ooooooh!\nJust you wait, my new job!\""
  },
  {
   "id": 531,
@@ -305,7 +305,7 @@
    "D025:07ec"
   ],
   "ja": "オーガモンが街に参加した！！！",
-  "en": ""
+  "en": "Ogremon joined the town!!!"
  },
  {
   "id": 532,
@@ -314,7 +314,7 @@
    "D025:08f0"
   ],
   "ja": "「っと！出口はこっちじゃない！」",
-  "en": ""
+  "en": "\"Whoa! The exit isn't this way!\""
  },
  {
   "id": 533,
@@ -323,7 +323,7 @@
    "D025:0936"
   ],
   "ja": "「っと！ドリモゲモンに土箱を\n　返さなきゃ！」",
-  "en": ""
+  "en": "\"Whoa! I have to give the dirt box\nback to Drimogemon!\""
  },
  {
   "id": 534,
@@ -332,7 +332,7 @@
    "D026:0134"
   ],
   "ja": "「今日も～穴掘り～」",
-  "en": ""
+  "en": "\"Today~ we're diggin'~\""
  },
  {
   "id": 535,
@@ -341,7 +341,7 @@
    "D026:0160"
   ],
   "ja": "「明日も～穴掘り～」",
-  "en": ""
+  "en": "\"Tomorrow~ we're diggin'~\""
  },
  {
   "id": 536,
@@ -350,7 +350,7 @@
    "D026:018c"
   ],
   "ja": "「た～のし～いな～」",
-  "en": ""
+  "en": "\"Ain't it fuuun~\""
  },
  {
   "id": 537,
@@ -359,7 +359,7 @@
    "D026:01b2"
   ],
   "ja": "「ん？何だ？ここはまだしばらく\n　かかるぜ。他のとこに行きな。」",
-  "en": ""
+  "en": "\"Hm? What is it? This here's gonna take\na while yet. Go somewhere else.\""
  },
  {
   "id": 538,
@@ -368,7 +368,7 @@
    "D027:0452"
   ],
   "ja": "「入り口のカンバンはもとにもどして\n　おいたよ。ったく…」",
-  "en": ""
+  "en": "\"I put the sign at the entrance\nback the way it was. Sheesh...\""
  },
  {
   "id": 539,
@@ -377,7 +377,7 @@
    "D027:04b2"
   ],
   "ja": "「あつい！暑い！！熱～い！！！\n　何とかしてくれ～！」",
-  "en": ""
+  "en": "\"It's hot! So hot!! Burnin' hooot!!!\nSomebody do somethin'~!\""
  },
  {
   "id": 540,
@@ -386,7 +386,7 @@
    "D027:04fc"
   ],
   "ja": "「なんだよいったい…」",
-  "en": ""
+  "en": "\"What on earth...\""
  },
  {
   "id": 541,
@@ -395,7 +395,7 @@
    "D027:051e"
   ],
   "ja": "「熱いんだよ！もうたえられねー！」",
-  "en": ""
+  "en": "\"It's hot! I can't stand it no more!\""
  },
  {
   "id": 542,
@@ -404,7 +404,7 @@
    "D027:0578"
   ],
   "ja": "「わ、わりぃ、どうにも熱くて変になってた\n　みてえだ。」",
-  "en": ""
+  "en": "\"S-sorry, looks like the heat was\nmakin' me go all funny.\""
  },
  {
   "id": 543,
@@ -413,7 +413,7 @@
    "D027:05c0"
   ],
   "ja": "「たしかに熱いけど…」",
-  "en": ""
+  "en": "\"It is hot, but...\""
  },
  {
   "id": 544,
@@ -422,7 +422,7 @@
    "D027:05de"
   ],
   "ja": "「ここのトンネルはよ…掘れば掘るほど\n　熱くなってきて…火山の中だから当たり前\n　なんだがな。」",
-  "en": ""
+  "en": "\"This here tunnel... the more we dig, the\nhotter it gets... Course, we're inside a\nvolcano, so that's only natural.\""
  },
  {
   "id": 545,
@@ -431,7 +431,7 @@
    "D027:0646"
   ],
   "ja": "「でも最近はそんだけじゃねえみたいなんだ。\n　なんかよ、急～激に熱いんだ。\n　炎がおこってるっていうのかな…」",
-  "en": ""
+  "en": "\"But lately it don't seem like that's all.\nIt's gotten hot real sudden-like.\nLike there's a fire burnin' or somethin'...\""
  },
  {
   "id": 546,
@@ -442,7 +442,7 @@
    "D118:06c0"
   ],
   "ja": "「ふーむ。」",
-  "en": ""
+  "en": "\"Hmmm.\""
  },
  {
   "id": 547,
@@ -451,7 +451,7 @@
    "D027:06d8"
   ],
   "ja": "「けっきょくはガマンして掘るしかねえ。\n　ま、がんばってみるわ。」",
-  "en": ""
+  "en": "\"In the end, all we can do is grin and dig.\nWell, I'll give it my best.\""
  },
  {
   "id": 548,
@@ -460,7 +460,7 @@
    "D027:072a"
   ],
   "ja": "「そうか。俺達も何か原因を調べてみるよ。\n　このトンネルが開通してくれると\n　助かるし。」",
-  "en": ""
+  "en": "\"I see. We'll look into the cause too.\nIt'll help us a lot if this tunnel\ngets opened up.\""
  },
  {
   "id": 549,
@@ -469,7 +469,7 @@
    "D027:078c"
   ],
   "ja": "「おめえ、いいヤツだなあ。よーし、\n　トンネル掘りは急いでやるからな！」",
-  "en": ""
+  "en": "\"You're a good fella. All right,\nwe'll hurry up with the tunnel diggin'!\""
  },
  {
   "id": 550,
@@ -477,7 +477,7 @@
    "D027:03fc"
   ],
   "ja": "「今日は俺っち、メシたんとう。」",
-  "en": ""
+  "en": "\"Today I'm on meal duty.\""
  },
  {
   "id": 551,
@@ -486,7 +486,7 @@
    "D028:09de"
   ],
   "ja": "「おう、土はあらかた運び出した\n　みてえだな。」",
-  "en": ""
+  "en": "\"Hey, looks like you've hauled out\nmost of the dirt.\""
  },
  {
   "id": 552,
@@ -495,7 +495,7 @@
    "D028:0a14"
   ],
   "ja": "「おかげで仕事がはかどってるぜ。\n　あと少し待ってくんなよ。」",
-  "en": ""
+  "en": "\"Thanks to you, the work's goin' fast.\nJust wait a little longer.\""
  },
  {
   "id": 553,
@@ -504,7 +504,7 @@
    "D028:0a7c"
   ],
   "ja": "「おっ、おつかれさん。これバイト賃な。」",
-  "en": ""
+  "en": "\"Oh, good work. Here's your pay.\""
  },
  {
   "id": 554,
@@ -513,7 +513,7 @@
    "D028:0ac8"
   ],
   "ja": "アルバイト賃５００｛｝を得た！",
-  "en": ""
+  "en": "Received 500 Bits in part-time pay!"
  },
  {
   "id": 555,
@@ -522,7 +522,7 @@
    "D028:0aec"
   ],
   "ja": "ＨＰが　５０上がった！\n攻撃力が　５上がった！\n防御力が　５上がった！",
-  "en": ""
+  "en": "HP went up by 50!\nOffense went up by 5!\nDefense went up by 5!"
  },
  {
   "id": 556,
@@ -531,7 +531,7 @@
    "D028:0b64"
   ],
   "ja": "「土はトンネルの外に捨ててくれ。」",
-  "en": ""
+  "en": "\"Dump the dirt outside the tunnel.\""
  },
  {
   "id": 557,
@@ -540,7 +540,7 @@
    "D028:0baa"
   ],
   "ja": "「ほら、そこの土の山から\n　持ってってくれ。」",
-  "en": ""
+  "en": "\"Here, take it from that pile\nof dirt over there.\""
  },
  {
   "id": 558,
@@ -551,7 +551,7 @@
    "D028:0c8c"
   ],
   "ja": "「ん、土運び、やんのか？」",
-  "en": ""
+  "en": "\"Hm, you gonna haul dirt?\""
  },
  {
   "id": 559,
@@ -560,7 +560,7 @@
    "D028:0c28"
   ],
   "ja": "「だいぶつかれがたまってるな。\n　まずは休んでから来な。」",
-  "en": ""
+  "en": "\"You're pretty worn out.\nCome after you get some rest.\""
  },
  {
   "id": 560,
@@ -570,7 +570,7 @@
    "D028:0cb4"
   ],
   "ja": "「やるよ！」\n「ごめん、今度また来る。」",
-  "en": ""
+  "en": "\"I'll do it!\"\n\"Sorry, I'll come back later.\""
  },
  {
   "id": 561,
@@ -579,7 +579,7 @@
    "D028:0cf6"
   ],
   "ja": "「あんだ、おめえは？\n　シロウトはあぶないから近よるな。」",
-  "en": ""
+  "en": "\"Who're you?\nAmateurs, stay back, it's dangerous.\""
  },
  {
   "id": 562,
@@ -588,7 +588,7 @@
    "D028:0d56"
   ],
   "ja": "「あんだ、おめえは？\n　このトンネルはまだ開通前だ。\n　ジャマすんじゃねー。」",
-  "en": ""
+  "en": "\"Who're you?\nThis tunnel ain't open yet.\nDon't get in the way.\""
  },
  {
   "id": 563,
@@ -597,7 +597,7 @@
    "D028:0dac"
   ],
   "ja": "「いや、ごめん。いつごろ開通しそう？」",
-  "en": ""
+  "en": "\"Oh, sorry. When do you think it'll open?\""
  },
  {
   "id": 564,
@@ -606,7 +606,7 @@
    "D028:0dda"
   ],
   "ja": "「まーだ分かんねーよ。まだしばらくだな。」",
-  "en": ""
+  "en": "\"Dunno yet. It'll be a while still.\""
  },
  {
   "id": 565,
@@ -615,7 +615,7 @@
    "D028:0e0c"
   ],
   "ja": "「んー、困ったな…。\n　何か俺達で手伝えること無いか？」",
-  "en": ""
+  "en": "\"Hmm, that's a problem...\nIsn't there something we can help with?\""
  },
  {
   "id": 566,
@@ -624,7 +624,7 @@
    "D028:0e4c"
   ],
   "ja": "「おいおい、俺っちの楽しみをうばう気か？\n　いや、待て…土運びぐれーなら、おめえら\n　でもできるな。」",
-  "en": ""
+  "en": "\"Hey hey, you tryin' to steal my fun?\nNo, wait... Even you folks could manage\nhaulin' dirt.\""
  },
  {
   "id": 567,
@@ -633,7 +633,7 @@
    "D028:0eba"
   ],
   "ja": "「お、何なに？」",
-  "en": ""
+  "en": "\"Oh, what is it?\""
  },
  {
   "id": 568,
@@ -642,7 +642,7 @@
    "D028:0ede"
   ],
   "ja": "「そこに俺っちが掘った土がある。これを\n　トンネルの外まで運んで捨ててくるんだ。」",
-  "en": ""
+  "en": "\"There's dirt I dug out over there. Haul it\noutside the tunnel and dump it.\""
  },
  {
   "id": 569,
@@ -651,7 +651,7 @@
    "D028:0f3e"
   ],
   "ja": "「けっこうつらい仕事なんで\n　アルバイトってことにしてやるぜ。\n　１おうふくで、５００｛｝やろう。」",
-  "en": ""
+  "en": "\"It's pretty tough work, so\nI'll make it a part-time job.\nI'll give ya 500 Bits a round trip.\""
  },
  {
   "id": 570,
@@ -659,7 +659,7 @@
    "D028:06e2"
   ],
   "ja": "「（穴掘りは早く進むし、お金ももらえる\n　のか…トレーニングにもなるし…\n　これはいいかも…！）」",
-  "en": ""
+  "en": "\"(The digging goes faster, and I get\nmoney too... It's training as well...\nThis could be good...!)\""
  },
  {
   "id": 571,
@@ -667,7 +667,7 @@
    "D028:078a"
   ],
   "ja": "　　　土運びアルバイトの説明\n　\n　まず、土の前で{01:0A}ａ{01:01}ｈｉで土箱をつけます。\n　そのままトンネルの外へ行くと\n　自動で捨てます。１おうふくしたら、\n　ドリモゲモンに話しかけてください。",
-  "en": ""
+  "en": "{X:36}Dirt-Hauling Job: How It Works\n`\n`First, press {01:0A}○{01:01} Button by the dirt to pick up\n`a dirt box. Go outside the tunnel like that\n`and you'll dump it automatically. After each\n`round trip, talk to Drimogemon."
  },
  {
   "id": 572,
@@ -675,7 +675,7 @@
    "D028:085e"
   ],
   "ja": "「あんだ、おじけづいたか？」",
-  "en": ""
+  "en": "\"What, you chickenin' out?\""
  },
  {
   "id": 573,
@@ -683,7 +683,7 @@
    "D028:08a4"
   ],
   "ja": "土箱をつけた",
-  "en": ""
+  "en": "Picked up a dirt box"
  },
  {
   "id": 574,
@@ -692,7 +692,7 @@
    "D029:04e4"
   ],
   "ja": "「やべえ、硬い大岩に当たっちまった！」",
-  "en": ""
+  "en": "\"Dang, we hit a hard boulder!\""
  },
  {
   "id": 575,
@@ -701,7 +701,7 @@
    "D029:0510"
   ],
   "ja": "「こいつぁ、俺っちでも掘るのはムリだ。」",
-  "en": ""
+  "en": "\"Even I can't dig through this thing.\""
  },
  {
   "id": 576,
@@ -710,7 +710,7 @@
    "D029:0540"
   ],
   "ja": "「えっ、無理って…そんなぁ！」",
-  "en": ""
+  "en": "\"What, can't...? No way!\""
  },
  {
   "id": 577,
@@ -719,7 +719,7 @@
    "D029:0566"
   ],
   "ja": "「どうにか押してどかすしかねえ…。\n　おめえら、できるか？」",
-  "en": ""
+  "en": "\"The only way is to push it outta the way...\nCan you folks do it?\""
  },
  {
   "id": 578,
@@ -728,7 +728,7 @@
    "D029:05b2"
   ],
   "ja": "「う～ん？！」",
-  "en": ""
+  "en": "\"Hnnnngh!?\""
  },
  {
   "id": 579,
@@ -737,7 +737,7 @@
    "D029:05d4"
   ],
   "ja": "「{01:0A}{06:00}{01:01}、頼むぞ！」",
-  "en": ""
+  "en": "\"{01:0A}{06:00}{01:01}, I'm counting on you!\""
  },
  {
   "id": 580,
@@ -746,7 +746,7 @@
    "D029:0778"
   ],
   "ja": "「やったー！」",
-  "en": ""
+  "en": "\"We did it!\""
  },
  {
   "id": 581,
@@ -755,7 +755,7 @@
    "D029:078e"
   ],
   "ja": "「ひょお、すげえ力だ！岩が動いたぜ。」",
-  "en": ""
+  "en": "\"Whoa, what strength! The rock moved.\""
  },
  {
   "id": 582,
@@ -764,7 +764,7 @@
    "D029:07bc"
   ],
   "ja": "「奥は空洞らしいぞ…」",
-  "en": ""
+  "en": "\"Looks like there's a cavern beyond...\""
  },
  {
   "id": 583,
@@ -772,7 +772,7 @@
    "D029:0368"
   ],
   "ja": "「わ、溶岩の川だ！危ない危ない。」",
-  "en": ""
+  "en": "\"Whoa, a river of lava! Careful, careful.\""
  },
  {
   "id": 584,
@@ -780,7 +780,7 @@
    "D029:0390"
   ],
   "ja": "「川べりの道が奥へ続いてる…行こう！」",
-  "en": ""
+  "en": "\"A path along the river goes on deeper...\nLet's go!\""
  },
  {
   "id": 585,
@@ -789,7 +789,7 @@
    "D029:03f4"
   ],
   "ja": "「おい、中へ行くのか？気をつけろ！」",
-  "en": ""
+  "en": "\"Hey, you're goin' in? Be careful!\""
  },
  {
   "id": 586,
@@ -797,7 +797,7 @@
    "D029:0436"
   ],
   "ja": "「だめだな…{01:0A}{06:00}{01:01}がもう少し\n　成長したらまた来てくれ。」",
-  "en": ""
+  "en": "\"No good... Come back when\n{01:0A}{06:00}{01:01} has grown a bit more.\""
  },
  {
   "id": 587,
@@ -812,7 +812,7 @@
    "D195:0228"
   ],
   "ja": "「！」",
-  "en": ""
+  "en": "\"!\""
  },
  {
   "id": 588,
@@ -821,7 +821,7 @@
    "D030:0762"
   ],
   "ja": "「いったいいつからこの島は変わってしまった\n　というのか…」",
-  "en": ""
+  "en": "\"Since when did this island change\nlike this...\""
  },
  {
   "id": 589,
@@ -829,7 +829,7 @@
    "D030:009e"
   ],
   "ja": "「種族は日に日に離れ…記憶を失って野性化\n　していくばかりだ……私自身もいつまで\n　理性をたもっていられるか…」",
-  "en": ""
+  "en": "\"Each day the species drift apart... losing\ntheir memories and turning wild...... How long\ncan I myself keep hold of my reason...\""
  },
  {
   "id": 590,
@@ -837,7 +837,7 @@
    "D030:0114"
   ],
   "ja": "「このままではいけない！島の異変に気づいて\n　もらわなくては！多少荒っぽくなるが…」",
-  "en": ""
+  "en": "\"This cannot go on! They must be made to\nnotice what's wrong with the island! It may\nget a little rough, but...\""
  },
  {
   "id": 591,
@@ -845,7 +845,7 @@
    "D030:01be"
   ],
   "ja": "「やめろっ！島をメチャメチャにする気か！」",
-  "en": ""
+  "en": "\"Stop! Are you trying to wreck the island!?\""
  },
  {
   "id": 592,
@@ -853,7 +853,7 @@
    "D030:01f8"
   ],
   "ja": "「何だおまえは！？ジャマをするなっ！\n　もはやこれしか手だては無いのだっ！」",
-  "en": ""
+  "en": "\"Who are you!? Don't interfere!\nThis is the only way left!\""
  },
  {
   "id": 593,
@@ -861,7 +861,7 @@
    "D030:027c"
   ],
   "ja": "「はぁ、はぁ、バカなことを…他に方法が\n　あるとでも言うのか！」",
-  "en": ""
+  "en": "\"Hah, hah, such foolishness... Are you\nsaying there is another way!?\""
  },
  {
   "id": 594,
@@ -869,7 +869,7 @@
    "D030:02cc"
   ],
   "ja": "「島がメチャメチャになっちゃったら元も子も\n　ないじゃんか！いいからちょっと聞け。」",
-  "en": ""
+  "en": "\"If the island gets wrecked, what's the\npoint! Just listen to me for a sec.\""
  },
  {
   "id": 595,
@@ -877,7 +877,7 @@
    "D030:0328"
   ],
   "ja": "「何だと…」",
-  "en": ""
+  "en": "\"What did you say...\""
  },
  {
   "id": 596,
@@ -887,7 +887,7 @@
    "D032:0546"
   ],
   "ja": "「俺達は、島のため、街を作っている。\n　島じゅうのデジモンを集めてね。」",
-  "en": ""
+  "en": "\"We're building a town for the island.\nGathering Digimon from all over the island.\""
  },
  {
   "id": 597,
@@ -897,7 +897,7 @@
    "D032:0594"
   ],
   "ja": "「デジモンが団結すれば、島の危機も\n　何とかできるって話だからさ。」",
-  "en": ""
+  "en": "\"They say if Digimon join together,\nwe can do something about the island's crisis.\""
  },
  {
   "id": 598,
@@ -907,7 +907,7 @@
    "D032:05e0"
   ],
   "ja": "「うむ…その考えは正しいと思う。しかし\n　島じゅうのデジモンを集めるなど…」",
-  "en": ""
+  "en": "\"Mm... I think that idea is right. But\ngathering Digimon from all over the island...\""
  },
  {
   "id": 599,
@@ -917,6 +917,6 @@
    "D032:063c"
   ],
   "ja": "「俺達は今それをやっている。できないことは\n　無いさ！」",
-  "en": ""
+  "en": "\"That's what we're doing right now. Nothing's\nimpossible!\""
  }
 ]

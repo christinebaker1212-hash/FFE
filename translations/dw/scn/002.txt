@@ -1,0 +1,248 @@
+@200
+"Munch munch... Not bad..."
+@201
+"Phew, now then, let's fight."
+@202
+"I can't win. What do I do?"
+@203
+"...You'd better come to town and work off what you ate!"
+@204
+"Hmm, I'll do that. I'm Kunemon,
+a bug Digimon. Nice to meet you."
+@205
+Kunemon joined the town!!!
+@206
+"Bring some next time."
+@207
+"Hey hey heyyy!"
+@208
+"Raaaagh!"
+@209
+"Got it!"
+@210
+"It's miiine!"
+@211
+{01:07}???{01:01}
+"..........."
+@212
+{01:07}???{01:01}
+"......I'm a flower."
+@213
+{01:07}???{01:01}
+"......I am a flower, you know."
+@214
+{01:07}???{01:01}
+"I said I'm a flower! You're so pushy!"
+@215
+"Oh, come on! I hate fighting!"
+@216
+"Well then..."
+@217
+"Come to the town. It's peaceful in town."
+@218
+"Town?"
+@219
+"Sounds like fun. Might be nice, yeah!
+I'm Palmon. I'll show you I can be useful!"
+@220
+Palmon joined the town!!!
+@221
+"Hm, there's writing carved here."
+@222
+`
+{X:84}Nobody's home! Go away!
+@223
+"Does somebody live here?"
+@224
+{01:07}???{01:01}
+"Even monkeys fall from trees..."
+@225
+{01:07}???{01:01}
+"Flying... Knee... Droooop!!!"
+@226
+"Ook, I, the great me, lost... No, no,
+you lot are nothing special!"
+@227
+"...Listen to the sore loser.
+And after a sneak attack, too..."
+@228
+"Mukiki! Grr... If it's come to this..."
+@229
+"I'll show you what I can really do
+in that town of yours! Just watch, ook!"
+@230
+Etemon joined the town!!!
+@231
+"You'll only get hurt."
+@232
+"Honestly... What a child."
+@233
+"Well, I suppose I'll go easy on you."
+@234
+"I'll break that big nose of yours!"
+@235
+"I'm gonna snap it in two~!"
+@236
+"I won't lose~!"
+@237
+"Don't come here! Go away!"
+@238
+"That's it, now I'm really mad~!"
+@239
+"You hit me once, I hit you once!"
+@240
+"Try it if you think you can!"
+@241
+"Hmm? {01:06}{05:00}{01:01}, is it?
+Looks like the bridge is fixed now."
+@242
+"I hear you folks are building a town."
+@243
+"So I have one favor to ask.
+Just as I helped you,
+I want you to help me in turn."
+@244
+"?"
+@245
+"Building the town is saving this island.
+Everyone is saved. I am saved, too.
+You understand, don't you?"
+@246
+"You mean you'll come to the town?"
+@247
+"Mm. Then I'll go to your town."
+@248
+Coelamon joined the town!!!
+@249
+"Hmm? Are you perhaps a human?"
+@250
+"Meeting me is quite Coela-rare.
+I am Coelamon, a fish Digimon. Could it be
+that you came all this way to see me?"
+@251
+"I was looking for you!"
+"Just a coincidence."
+@252
+"Oh ho ho, is that so, is that so!"
+@253
+"Heh heh... I can tell.
+No need to be shy."
+@254
+"I've a good idea what you're after.
+The bridge upstream is broken. But you
+want to cross over... Am I right?"
+@255
+"Hmm, very well.
+I'll do something about it."
+@256
+"Ha ha, back again, are you?"
+@257
+"Now, cross over on our heads.
+No need to hold back, go on, go on."
+@258
+"All right, let's go!"
+@259
+"In this world, helping one another is what
+matters. Let's meet again~"
+@260
+"Oh, that's right."
+@261
+Use the {01:06}Lake Master's Flute{01:01}?
+@262
+"Blow the flute."
+"Don't blow the flute."
+@263
+"My friend, do you need my power?"
+@264
+"Take me to the far shore."
+@265
+"Easily done. Now, climb aboard."
+@266
+"Seadramon!"
+@267
+"We meet again.
+Do you have a wish?"
+@268
+"Let's be friends."
+"Teach me a move!"
+"I want an item."
+@269
+"You and I are already friends.
+Any other wish?"
+@270
+"Wh-whoaaa! It's the master of the lake!"
+@271
+"Phew... Indeed. I am Seadramon.
+You're the one who's been fishing so much
+lately? No matter. Do you have a wish?"
+@272
+"Whoa! ...You really are the master, wow.
+Umm, well then."
+@273
+"Very well, so be it."
+@274
+"From now on, you and I are friends.
+As a token, I will give you this flute."
+@275
+"Oh no, my items are full.
+I'll have to throw something away."
+@276
+Got the {01:06}Lake Master's Flute{01:01}!
+@277
+"If you blow it near the lake, I will
+appear any time. As your friend, I will
+carry you across the lake."
+@278
+"Whoa, I can go over there!
+Thanks."
+@279
+"Across the lake there is a rather strange
+forest. Would you like to go right now?"
+@280
+"Oh, I'll go, I'll go!"
+"I'll come after I get ready."
+@281
+"Mm, then I shall teach you this move."
+@282
+Learned 'Aqua Magic'!
+@283
+Learned 'Winter Blast'!
+@284
+Learned 'Giga Freeze'!
+@285
+"Hmm, it seems there are no more
+moves I can teach you..."
+@286
+"Then farewell."
+@287
+"Mm, I shall give you {01:06}Offering Sake{01:01}."
+@288
+Got {01:06}Offering Sake{01:01}!
+@289
+"Then farewell."
+@290
+"Well then, climb on my back."
+@291
+"Then farewell for now."
+@292
+"Drill Tunnel..."
+@293
+"Normal"
+"Ogre Mode"
+@294
+"Ugh, that guy! He never learns...!"
+@295
+"Hm?"
+@296
+{01:07}Market Shopkeeper{01:01}
+"Nobody told me there's a toll
+for the tunnel, aru~"
+@297
+{01:07}Market Shopkeeper{01:01}
+"Ah, you're... could it be! Please do
+something about this, aru~"
+@298
+"What about the Drimogemon inside?"
+@299
+{01:07}Market Shopkeeper{01:01}
+"I don't know, aru..."

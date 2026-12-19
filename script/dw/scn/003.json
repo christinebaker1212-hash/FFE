@@ -6,7 +6,7 @@
    "D008:0614"
   ],
   "ja": "「無事だといいけど…\n　よし、乗りこむぞ！」",
-  "en": ""
+  "en": "\"I hope they're all right...\nOkay, let's go in!\""
  },
  {
   "id": 301,
@@ -15,7 +15,7 @@
    "D008:065a"
   ],
   "ja": "{01:07}マーケット店主{01:01}\n「早くなんとかしてほしいアル。」",
-  "en": ""
+  "en": "{01:07}Market Shopkeeper{01:01}\n\"Please do something soon, aru.\""
  },
  {
   "id": 302,
@@ -27,7 +27,7 @@
    "D024:0386"
   ],
   "ja": "「トンネルにはもう何も無いからな…\n　一気にかけぬけるか？どうする？」",
-  "en": ""
+  "en": "\"There's nothing left in the tunnel...\nShould we run straight through? What do we do?\""
  },
  {
   "id": 303,
@@ -39,7 +39,7 @@
    "D024:03d8"
   ],
   "ja": "「いくぞ！」\n「やめとこう。」",
-  "en": ""
+  "en": "\"Let's go!\"\n\"Let's not.\""
  },
  {
   "id": 304,
@@ -48,7 +48,7 @@
    "D009:0c66"
   ],
   "ja": "「みのほどしらずだね！」",
-  "en": ""
+  "en": "\"You don't know your place!\""
  },
  {
   "id": 305,
@@ -57,7 +57,7 @@
    "D009:0c94"
   ],
   "ja": "「ボクが何したって言うんだよっ！」",
-  "en": ""
+  "en": "\"What do you say I did, huh!?\""
  },
  {
   "id": 306,
@@ -66,7 +66,7 @@
    "D009:0cfa"
   ],
   "ja": "{01:07}？？？{01:01}\n「待たれーい！！！」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"Haaalt right there!!!\""
  },
  {
   "id": 307,
@@ -75,7 +75,7 @@
    "D009:0e98"
   ],
   "ja": "「セッチャ、イガモンともうす！」",
-  "en": ""
+  "en": "\"Thish one ish called Igamon!\""
  },
  {
   "id": 308,
@@ -84,7 +84,7 @@
    "D009:0eda"
   ],
   "ja": "「{01:06}{05:00}{01:01}殿と…\n　{01:0A}{06:00}{01:01}殿とお見うけした！」",
-  "en": ""
+  "en": "\"I take it you are Sir {01:06}{05:00}{01:01}...\nand Sir {01:0A}{06:00}{01:01}!\""
  },
  {
   "id": 309,
@@ -93,7 +93,7 @@
    "D009:0f0c"
   ],
   "ja": "「おぬちらの評判は遠くイガの里まで聞こえ\n　るほどでち。ぜひセッチャと一太刀交えて\n　もらえぬか！」",
-  "en": ""
+  "en": "\"Your reputation ish heard ash far away ash\nthe Iga village. Pleashe, would you crossh\nshwords with thish one!\""
  },
  {
   "id": 310,
@@ -102,7 +102,7 @@
    "D009:0f7e"
   ],
   "ja": "「いーよ。」\n「またね。」",
-  "en": ""
+  "en": "\"Sure.\"\n\"Later.\""
  },
  {
   "id": 311,
@@ -111,7 +111,7 @@
    "D009:0fa6"
   ],
   "ja": "「ふっ、そうはいかないでち！」",
-  "en": ""
+  "en": "\"Heh, it shan't be sho eashy!\""
  },
  {
   "id": 312,
@@ -119,7 +119,7 @@
    "D009:0446"
   ],
   "ja": "「評判どおりの腕前でち！ぜひともセッチャ\n　をデチにしてほしいでち！」",
-  "en": ""
+  "en": "\"Your shkill ish ash great ash they shay!\nPleashe, take thish one ash your pupil!\""
  },
  {
   "id": 313,
@@ -127,7 +127,7 @@
    "D009:049c"
   ],
   "ja": "「デチ…？ああ、弟子ね。それは困るな。\n　でも街作りを手伝ってくれるならいーよ。」",
-  "en": ""
+  "en": "\"Pupil...? Oh, a student. That's a problem.\nBut if you help build the town, sure.\""
  },
  {
   "id": 314,
@@ -136,7 +136,7 @@
    "D013:0670"
   ],
   "ja": "「わかったでち。それも立派な修行でちね。\n　がんばってみるでちよ。」",
-  "en": ""
+  "en": "\"Undershtood. That too ish worthy\ntraining. Thish one shall do hish besht.\""
  },
  {
   "id": 315,
@@ -145,7 +145,7 @@
    "D013:07b8"
   ],
   "ja": "イガモンが街に参加した！！！",
-  "en": ""
+  "en": "Igamon joined the town!!!"
  },
  {
   "id": 316,
@@ -153,7 +153,7 @@
    "D009:0676"
   ],
   "ja": "「ムキーー！」",
-  "en": ""
+  "en": "\"Mukiiii!\""
  },
  {
   "id": 317,
@@ -161,7 +161,7 @@
    "D009:068a"
   ],
   "ja": "「なんでここにいるのか、だと！？」",
-  "en": ""
+  "en": "\"Why am I here, you ask!?\""
  },
  {
   "id": 318,
@@ -169,7 +169,7 @@
    "D009:06b2"
   ],
   "ja": "「おい、{01:06}{05:00}{01:01}！\n　街に俺様のハーレムをつくろうとしたら\n　追い出されたんだよ！」",
-  "en": ""
+  "en": "\"Hey, {01:06}{05:00}{01:01}!\nI tried to make myself a harem in town,\nand they threw me out!\""
  },
  {
   "id": 319,
@@ -177,7 +177,7 @@
    "D009:071e"
   ],
   "ja": "「チッ…そうだ、おまえ最近\n　はぶりがいいらしいなぁ？\n　いいもん売ってやるぜウキッ！」",
-  "en": ""
+  "en": "\"Tch... Oh yeah, I hear you're\ndoing pretty well lately, huh?\nI'll sell you something good, ook!\""
  },
  {
   "id": 320,
@@ -185,7 +185,7 @@
    "D009:077c"
   ],
   "ja": "「世にも貴重な{01:06}金のバナナ{01:01}だぜ。\n　とりあえず５００００｛｝だ。\n　ローンはきかんぞムキキ。」",
-  "en": ""
+  "en": "\"It's the oh-so-precious {01:06}Golden Banana{01:01}.\nFor now, it's 50000 Bits.\nNo loans, mukiki.\""
  },
  {
   "id": 321,
@@ -193,7 +193,7 @@
    "D009:07ea"
   ],
   "ja": "「出す。」\n「出さない。」",
-  "en": ""
+  "en": "\"Pay.\"\n\"Don't pay.\""
  },
  {
   "id": 322,
@@ -201,7 +201,7 @@
    "D009:0836"
   ],
   "ja": "「おまえアホか。集めすぎ！」",
-  "en": ""
+  "en": "\"Are you an idiot? You collected too much!\""
  },
  {
   "id": 323,
@@ -225,7 +225,7 @@
    "D214:02a0"
   ],
   "ja": "「いけね、持ち物がいっぱいだ。」",
-  "en": ""
+  "en": "\"Oops, my items are full.\""
  },
  {
   "id": 324,
@@ -233,7 +233,7 @@
    "D009:0896"
   ],
   "ja": "「ムキ、まいどあり～。」",
-  "en": ""
+  "en": "\"Muki, thanks for your business~\""
  },
  {
   "id": 325,
@@ -241,7 +241,7 @@
    "D009:08b8"
   ],
   "ja": "「人間、生きた金つかわねぇと。」",
-  "en": ""
+  "en": "\"People gotta spend money while it's alive.\""
  },
  {
   "id": 326,
@@ -250,7 +250,7 @@
    "D010:054c"
   ],
   "ja": "「キミなんか、ひとひねりだ！」",
-  "en": ""
+  "en": "\"I'll twist you up in one move!\""
  },
  {
   "id": 327,
@@ -259,7 +259,7 @@
    "D010:0580"
   ],
   "ja": "「クスクスッ、何も知らないで…」",
-  "en": ""
+  "en": "\"Tee hee, not knowing anything...\""
  },
  {
   "id": 328,
@@ -268,7 +268,7 @@
    "D010:05b6"
   ],
   "ja": "「やめてよ、もう！」",
-  "en": ""
+  "en": "\"Stop it, come on!\""
  },
  {
   "id": 329,
@@ -277,7 +277,7 @@
    "D010:05e0"
   ],
   "ja": "「いじめは、カッコわるいんだぞ。」",
-  "en": ""
+  "en": "\"Bullying isn't cool, you know.\""
  },
  {
   "id": 330,
@@ -286,7 +286,7 @@
    "D010:0618"
   ],
   "ja": "「話をきいてよ、たのむからっ！」",
-  "en": ""
+  "en": "\"Listen to me, please!\""
  },
  {
   "id": 331,
@@ -295,7 +295,7 @@
    "D010:064e"
   ],
   "ja": "「きみには勝てそうだ！」",
-  "en": ""
+  "en": "\"Looks like I can beat you!\""
  },
  {
   "id": 332,
@@ -307,7 +307,7 @@
    "D071:05d4"
   ],
   "ja": "　\n　　　　　　　ＭＰスタンド",
-  "en": ""
+  "en": "`\n{X:84}MP Stand"
  },
  {
   "id": 333,
@@ -319,7 +319,7 @@
    "D071:05fe"
   ],
   "ja": "「ＭＰを回復できる機械か。」",
-  "en": ""
+  "en": "\"A machine that restores MP, huh.\""
  },
  {
   "id": 334,
@@ -331,7 +331,7 @@
    "D071:0628"
   ],
   "ja": "ＭＰ１００回復　　　　　　　　２００｛｝\nＭＰ１０００回復　　　　　　１８００｛｝\n使用しない",
-  "en": ""
+  "en": "Restore 100 MP{X:170}200 Bits\nRestore 1000 MP{X:164}1800 Bits\nDon't use"
  },
  {
   "id": 335,
@@ -348,7 +348,7 @@
    "D071:0708"
   ],
   "ja": "ＭＰが回復した！",
-  "en": ""
+  "en": "MP was restored!"
  },
  {
   "id": 336,
@@ -376,7 +376,7 @@
    "D214:01c2"
   ],
   "ja": "「お金が足りないか。」",
-  "en": ""
+  "en": "\"Not enough money, huh.\""
  },
  {
   "id": 337,
@@ -385,7 +385,7 @@
    "D011:0482"
   ],
   "ja": "「やめとこ。」",
-  "en": ""
+  "en": "\"Let's not.\""
  },
  {
   "id": 338,
@@ -394,7 +394,7 @@
    "D011:04a8"
   ],
   "ja": "「あっ、橋！」",
-  "en": ""
+  "en": "\"Ah, the bridge!\""
  },
  {
   "id": 339,
@@ -403,7 +403,7 @@
    "D011:04c4"
   ],
   "ja": "「僕と戦うんですか？」",
-  "en": ""
+  "en": "\"You want to fight me?\""
  },
  {
   "id": 340,
@@ -412,7 +412,7 @@
    "D011:04f0"
   ],
   "ja": "「ずいぶんと、なまいきですね。」",
-  "en": ""
+  "en": "\"You're awfully cheeky, aren't you.\""
  },
  {
   "id": 341,
@@ -421,7 +421,7 @@
    "D011:0526"
   ],
   "ja": "「な、何をするつもり？」",
-  "en": ""
+  "en": "\"Wh-what are you going to do?\""
  },
  {
   "id": 342,
@@ -430,7 +430,7 @@
    "D011:0554"
   ],
   "ja": "「言いつけてやるからな！」",
-  "en": ""
+  "en": "\"I'm gonna tell on you!\""
  },
  {
   "id": 343,
@@ -439,7 +439,7 @@
    "D012:0448"
   ],
   "ja": "「あ～チミ、もしかして街つくってるシト？」",
-  "en": ""
+  "en": "\"Ahh~ youse, are youse perhapsh the\npershon makin' the town?\""
  },
  {
   "id": 344,
@@ -448,7 +448,7 @@
    "D012:047a"
   ],
   "ja": "「そうだけど？」",
-  "en": ""
+  "en": "\"Yeah, so?\""
  },
  {
   "id": 345,
@@ -457,7 +457,7 @@
    "D012:0496"
   ],
   "ja": "「ンー、ボキに会えたの運いーネ、チミ。」",
-  "en": ""
+  "en": "\"Hmm, youse're lucky to meet meshelf, youse.\""
  },
  {
   "id": 346,
@@ -466,7 +466,7 @@
    "D012:04c4"
   ],
   "ja": "「ボキ、こー見えても完全体ヨ。じゃ～\n　ボキとの勝負に勝ったら街手伝うケド？」",
-  "en": ""
+  "en": "\"Meshelf may not look it, but I'm Perfect.\nSo~ if youse win a match againsht meshelf,\nI'll help with the town?\""
  },
  {
   "id": 347,
@@ -475,7 +475,7 @@
    "D012:0524"
   ],
   "ja": "「おーし、受けて立とう。」\n「…急に用事を思い出した。」",
-  "en": ""
+  "en": "\"All right, you're on.\"\n\"...I just remembered something I have to do.\""
  },
  {
   "id": 348,
@@ -485,7 +485,7 @@
    "D013:035e"
   ],
   "ja": "「たまげたネー。ボキの完敗。\n　そんじゃ街で会おうネー。」",
-  "en": ""
+  "en": "\"I'm shtunned. A total losh for meshelf.\nThen I'll shee youse in town.\""
  },
  {
   "id": 349,
@@ -495,7 +495,7 @@
    "D013:03d8"
   ],
   "ja": "ピッコロモンが街に参加した！！！",
-  "en": ""
+  "en": "Piccolomon joined the town!!!"
  },
  {
   "id": 350,
@@ -505,7 +505,7 @@
    "D013:0414"
   ],
   "ja": "「ンー、いくじなしネー。\n　そのうちまた会いましょーネー。」",
-  "en": ""
+  "en": "\"Hmm, what a coward.\nLet'sh meet again shome time.\""
  },
  {
   "id": 351,
@@ -515,7 +515,7 @@
    "D013:048e"
   ],
   "ja": "「もう、セニョリータ！」",
-  "en": ""
+  "en": "\"Come on, señorita!\""
  },
  {
   "id": 352,
@@ -525,7 +525,7 @@
    "D013:04bc"
   ],
   "ja": "「どうしたーい？アミーゴ！」",
-  "en": ""
+  "en": "\"What's up? Amigo!\""
  },
  {
   "id": 353,
@@ -535,7 +535,7 @@
    "D013:04ee"
   ],
   "ja": "「ウッキー、ウッキー！」",
-  "en": ""
+  "en": "\"Ookie, ookie!\""
  },
  {
   "id": 354,
@@ -545,7 +545,7 @@
    "D013:051c"
   ],
   "ja": "「ウホッ！」",
-  "en": ""
+  "en": "\"Ooh-hoh!\""
  },
  {
   "id": 355,
@@ -554,7 +554,7 @@
    "D013:01e0"
   ],
   "ja": "「シャーッ！」",
-  "en": ""
+  "en": "\"Shaaah!\""
  },
  {
   "id": 356,
@@ -563,7 +563,7 @@
    "D013:0204"
   ],
   "ja": "「スゥィィィィィ！」",
-  "en": ""
+  "en": "\"Swiiiiiish!\""
  },
  {
   "id": 357,
@@ -572,7 +572,7 @@
    "D013:022e"
   ],
   "ja": "「シュウ、シュウ！」",
-  "en": ""
+  "en": "\"Shoo, shoo!\""
  },
  {
   "id": 358,
@@ -581,7 +581,7 @@
    "D013:0258"
   ],
   "ja": "「もう、遊んでやんないからなっ！」",
-  "en": ""
+  "en": "\"I'm not playing with you anymore!\""
  },
  {
   "id": 359,
@@ -590,7 +590,7 @@
    "D013:0290"
   ],
   "ja": "「ウッキャー、ウホウホッ！」",
-  "en": ""
+  "en": "\"Ookyaaa, ooh-hoh ooh-hoh!\""
  },
  {
   "id": 360,
@@ -599,7 +599,7 @@
    "D013:02c2"
   ],
   "ja": "「うほほほっ、うっほーい！」",
-  "en": ""
+  "en": "\"Oohohoho, oohooey!\""
  },
  {
   "id": 361,
@@ -608,7 +608,7 @@
    "D014:0ae6"
   ],
   "ja": "「アナタ、デジモンデスカ？」",
-  "en": ""
+  "en": "\"Are-o you-o a Digimon-o?\""
  },
  {
   "id": 362,
@@ -617,7 +617,7 @@
    "D014:0b18"
   ],
   "ja": "「ハウ、アー、ユー？どっからきたの？」",
-  "en": ""
+  "en": "\"How, are, you? Where'd you come from?\""
  },
  {
   "id": 363,
@@ -626,7 +626,7 @@
    "D014:0b54"
   ],
   "ja": "「ボクのことバカにするな！」",
-  "en": ""
+  "en": "\"Don't make fun of me!\""
  },
  {
   "id": 364,
@@ -635,7 +635,7 @@
    "D014:0b86"
   ],
   "ja": "「ガブガブしてやるぅ！」",
-  "en": ""
+  "en": "\"I'm gonna chomp-chomp you!\""
  },
  {
   "id": 365,
@@ -644,7 +644,7 @@
    "D014:0bf0"
   ],
   "ja": "「んー、このままほっとくと本当に\n　かれてしまいそうだ。」",
-  "en": ""
+  "en": "\"Hmm, if we leave it like this,\nit really looks like it'll wither.\""
  },
  {
   "id": 366,
@@ -653,7 +653,7 @@
    "D014:0c30"
   ],
   "ja": "「雨でもふればいいんだけど…」",
-  "en": ""
+  "en": "\"If only it would rain...\""
  },
  {
   "id": 367,
@@ -662,7 +662,7 @@
    "D014:0c5e"
   ],
   "ja": "「へー、珍しい。芽が出てるよ。」",
-  "en": ""
+  "en": "\"Huh, that's unusual. There's a sprout.\""
  },
  {
   "id": 368,
@@ -671,7 +671,7 @@
    "D014:0c92"
   ],
   "ja": "「ん？今少し動いたような…\n　これがウワサの不思議な植物ってやつか？」",
-  "en": ""
+  "en": "\"Hm? I think it moved a bit just now...\nIs this the strange plant everyone talks about?\""
  },
  {
   "id": 369,
@@ -680,7 +680,7 @@
    "D014:0ce8"
   ],
   "ja": "「でも、ちょっとしおれてるなあ。\n　このままだと、かれちゃうぞ。」",
-  "en": ""
+  "en": "\"But it's a bit droopy.\nIf this keeps up, it'll wither.\""
  },
  {
   "id": 370,
@@ -689,7 +689,7 @@
    "D014:0d36"
   ],
   "ja": "何かアイテムを使いますか？",
-  "en": ""
+  "en": "Use an item?"
  },
  {
   "id": 371,
@@ -698,7 +698,7 @@
    "D014:0d5e"
   ],
   "ja": "「使ってみよう。」\n「使わない。」",
-  "en": ""
+  "en": "\"Let's try using one.\"\n\"Don't use one.\""
  },
  {
   "id": 372,
@@ -707,7 +707,7 @@
    "D014:0dd2"
   ],
   "ja": "「今の持ち物じゃダメだな。」",
-  "en": ""
+  "en": "\"Nothing I have now will work.\""
  },
  {
   "id": 373,
@@ -718,7 +718,7 @@
    "D016:0578"
   ],
   "ja": "「これじゃ意味無いか…」",
-  "en": ""
+  "en": "\"This won't do any good...\""
  },
  {
   "id": 374,
@@ -726,7 +726,7 @@
    "D014:06da"
   ],
   "ja": "「ケケケケ！」",
-  "en": ""
+  "en": "\"Kekekeke!\""
  },
  {
   "id": 375,
@@ -734,7 +734,7 @@
    "D014:06ee"
   ],
   "ja": "「ウォッス！オレ、ベジーモン！」",
-  "en": ""
+  "en": "\"Yo! I'm Vegiemon!\""
  },
  {
   "id": 376,
@@ -742,7 +742,7 @@
    "D014:071e"
   ],
   "ja": "「びっくりした～。植物のデジモンかよ…」",
-  "en": ""
+  "en": "\"That startled me~ A plant Digimon...\""
  },
  {
   "id": 377,
@@ -750,7 +750,7 @@
    "D014:074e"
   ],
   "ja": "「ケケッ、ところでおまえ、ヤサイ好きか？」",
-  "en": ""
+  "en": "\"Keke, by the way, do you like veggies?\""
  },
  {
   "id": 378,
@@ -758,7 +758,7 @@
    "D014:078c"
   ],
   "ja": "「なんだよいきなり…ヤサイ？\n　うーん…」",
-  "en": ""
+  "en": "\"What, all of a sudden...? Veggies?\nHmm...\""
  },
  {
   "id": 379,
@@ -766,7 +766,7 @@
    "D014:07c6"
   ],
   "ja": "「好きだな。」\n「キライだな。」",
-  "en": ""
+  "en": "\"I like them.\"\n\"I hate them.\""
  },
  {
   "id": 380,
@@ -774,7 +774,7 @@
    "D014:07ee"
   ],
   "ja": "「…やめとこう。」",
-  "en": ""
+  "en": "\"...Let's not.\""
  },
  {
   "id": 381,
@@ -782,7 +782,7 @@
    "D014:0812"
   ],
   "ja": "「お、ヤサイ好きに悪いヤツはいねー。」",
-  "en": ""
+  "en": "\"Oh, nobody who likes veggies is a bad guy.\""
  },
  {
   "id": 382,
@@ -790,7 +790,7 @@
    "D014:084c"
   ],
   "ja": "「いかんいかーん！ヤサイはいいぞー。」",
-  "en": ""
+  "en": "\"No good, no good! Veggies are great!\""
  },
  {
   "id": 383,
@@ -800,7 +800,7 @@
    "D100:0f5a"
   ],
   "ja": "「？？？」",
-  "en": ""
+  "en": "\"???\""
  },
  {
   "id": 384,
@@ -808,7 +808,7 @@
    "D014:0890"
   ],
   "ja": "「よーし決定。オレ、おまえについていく！」",
-  "en": ""
+  "en": "\"All right, it's decided. I'm following you!\""
  },
  {
   "id": 385,
@@ -816,7 +816,7 @@
    "D014:08ca"
   ],
   "ja": "「げ、強引なやつ…ちょっと待てよ！」",
-  "en": ""
+  "en": "\"Ugh, pushy guy... Wait a sec!\""
  },
  {
   "id": 386,
@@ -824,7 +824,7 @@
    "D014:08fa"
   ],
   "ja": "「じゃあついていかない！じゃーな！」",
-  "en": ""
+  "en": "\"Then I won't follow you! See ya!\""
  },
  {
   "id": 387,
@@ -832,7 +832,7 @@
    "D014:0926"
   ],
   "ja": "「気まぐれすぎるよ！」",
-  "en": ""
+  "en": "\"You're way too fickle!\""
  },
  {
   "id": 388,
@@ -840,7 +840,7 @@
    "D014:0944"
   ],
   "ja": "「あーん？どうすりゃいーんだよ？」",
-  "en": ""
+  "en": "\"Huuuh? So what am I supposed to do?\""
  },
  {
   "id": 389,
@@ -848,7 +848,7 @@
    "D014:0976"
   ],
   "ja": "「えーとな、街に来て何か手伝え！」",
-  "en": ""
+  "en": "\"Um, come to the town and help out!\""
  },
  {
   "id": 390,
@@ -856,7 +856,7 @@
    "D014:09a8"
   ],
   "ja": "「ケケケ、いーぜ！とにかくここにいるのは\n　もうアキた。ケケ！」",
-  "en": ""
+  "en": "\"Kekeke, sure! Anyway, I'm already\nbored of staying here. Keke!\""
  },
  {
   "id": 391,
@@ -864,7 +864,7 @@
    "D014:0a38"
   ],
   "ja": "ベジーモンが街に参加した！！！",
-  "en": ""
+  "en": "Vegiemon joined the town!!!"
  },
  {
   "id": 392,
@@ -873,7 +873,7 @@
    "D015:03a4"
   ],
   "ja": "「ぐるるる…」",
-  "en": ""
+  "en": "\"Grrrr...\""
  },
  {
   "id": 393,
@@ -882,7 +882,7 @@
    "D015:03b8"
   ],
   "ja": "「ぐるるる…る…る？」",
-  "en": ""
+  "en": "\"Grrrr...r...r?\""
  },
  {
   "id": 394,
@@ -891,7 +891,7 @@
    "D015:03d8"
   ],
   "ja": "「ナ…ニカ…何か…\n　何かよみがえってきたぁ！」",
-  "en": ""
+  "en": "\"Some...thing... something...\nSomething's coming back to me!\""
  },
  {
   "id": 395,
@@ -900,7 +900,7 @@
    "D015:042e"
   ],
   "ja": "「ボク、昔街に住んでたんだ。\n　キミ、街のにおいがするんだよね。」",
-  "en": ""
+  "en": "\"I used to live in the town long ago.\nYou smell like the town, you know.\""
  },
  {
   "id": 396,
@@ -909,7 +909,7 @@
    "D015:0482"
   ],
   "ja": "「なんと。」",
-  "en": ""
+  "en": "\"No way.\""
  },
  {
   "id": 397,
@@ -918,7 +918,7 @@
    "D015:0496"
   ],
   "ja": "「こわいなあ、いつのまにか街から\n　出ちゃってて記憶もなくなってるんだ。」",
-  "en": ""
+  "en": "\"Scary, huh? Before I knew it, I'd left\nthe town and lost my memory, too.\""
  },
  {
   "id": 398,
@@ -927,7 +927,7 @@
    "D015:04e6"
   ],
   "ja": "「でも、おかげで全部思い出しましたー！」",
-  "en": ""
+  "en": "\"But thanks to you, I remember everything!\""
  },
  {
   "id": 399,
@@ -936,6 +936,6 @@
    "D015:0514"
   ],
   "ja": "「ボク、街に戻るよ。いいよね？」",
-  "en": ""
+  "en": "\"I'm going back to the town. That's okay, right?\""
  }
 ]

@@ -1,0 +1,240 @@
+@900
+"Ain't the grub ready yeeet?"
+@901
+"Hm, here it is!"
+@902
+"Hm, it's locked?"
+@903
+"Does it open if I turn this knob?"
+@904
+"All right, it's open."
+@905
+"Ow ow... You okay, {01:0A}{06:00}{01:01}?"
+@906
+"Hm? Where is this...?"
+@907
+"Looks like we got into a room
+we've never been in."
+@908
+"All right, nice landing!"
+@909
+"What's here? Any books I can read..."
+@910
+"No good. There aren't any at all."
+@911
+"Hm, but there's just one book with
+a fancy cover!"
+@912
+"Let's take it."
+"It's suspicious... Let's not."
+@913
+Touched the fancy book.
+@914
+"It might be some kind of trap... Let's not."
+@915
+"...No Vamdemon, huh."
+@916
+"Ugh... Me... meat... the refrige... rator... key..."
+@917
+"Ohh... has someone... come to save me...?"
+@918
+"A Digimon...? Are you okay!?"
+@919
+"Hahh... I don't know who you are... but food......"
+@920
+"You're hungry!? What do you want?"
+@921
+"M... meat... ugh... dripping... with blood..."
+@922
+"I've got meat!"
+@923
+"Ugh... no... meat... dripping... with blood..."
+@924
+"Huh...?"
+@925
+"Meat...? Dang, I don't have any right now."
+@926
+"Take... this..."
+@927
+"What... a key?"
+@928
+Received the {01:06}Refrigerator Key{01:01}!
+@929
+"...Hahh... hahh......"
+@930
+"Whoa, I've got to hurry!"
+@931
+"I'll go get it now, so hang in there
+just a little longer!"
+@932
+"Ohh...!"
+@933
+"Fwah, I'm alive again! Oh my,
+I really caused you trouble. I'm sorry."
+@934
+"What on earth happened?"
+@935
+"Hmm... Before that... let me
+introduce myself. I am Vamdemon,
+master of this mansion. And you?"
+@936
+"I'm {01:06}{05:00}{01:01}, a human from the outside world.
+This is my partner, {01:0A}{06:00}{01:01}.
+We're on a journey to save this island."
+@937
+"Oh ho! It seems there is much we should
+talk about. I ought to entertain you at
+a dinner party. Follow me."
+@938
+"Vamdemon!
+What on earth happened...?"
+@939
+"Bake!"
+@940
+"......"
+@941
+"We'll enter the arena again.
+I'm sure some of them get lonely
+without me there, right? Heh heh..."
+@942
+"My servants are slovenly compared to me,
+so I've been taking SkullGreymon
+to the arena."
+@943
+"Oh, and the SkullGreymon now isn't like
+before. It listens to what it's told,
+so rest easy."
+@944
+"Vamdemon, are you all right!?"
+@945
+"Ugh... uhh, oh? It's you! You keep
+saving me, don't you."
+@946
+"What happened?"
+@947
+"Mm... Have you met Devimon?"
+@948
+"I met him. That hateful guy."
+@949
+"He breathed dark energy into the
+material I was researching."
+@950
+"Research, you mean on SkullGreymon!?
+That's dangerous..."
+@951
+"It was less research and more like a
+collection. I gathered bones and assembled
+them... I've reflected on it a bit."
+@952
+"But Devimon is the one who's to blame."
+@953
+"......Actually, I know him."
+@954
+"Whaaat!?"
+@955
+"He was always twisted... but he wasn't
+the type to do something like this.
+Someone may be controlling him."
+@956
+"...So that's how it was..."
+@957
+"Please remember that if he returns to
+normal... even he might become one of
+your friends."
+@958
+"I'll... KILL... YOU...!"
+@959
+"Ugh, a black wall! We've been tricked!"
+@960
+"The sea is nice..."
+@961
+"Out of my waaay!"
+@962
+"I know! I'll tell you something good..."
+@963
+"Well, well, looks like you can handle yourself."
+@964
+"Looks like you've got good sense."
+@965
+"Hmm, hmm, you may show some promise."
+@966
+"So you're that... How interesting!"
+@967
+"Shall I give you this? Tee hee..."
+@968
+"You and I are friends now..."
+@969
+"You enemy? Wanna fight?"
+@970
+"Ahaha, touch me and you get
+a big ZAP, right?"
+@971
+"Hey, hey, you...
+Doesn't that hurt?"
+@972
+"Whoa, amazing, you've got guts."
+@973
+"You show promise!
+All right, I'll lend you a hand."
+@974
+"...Why not use that electric power
+to help build the town?"
+@975
+"...Town? Huh, what is it......
+That sounds so familiar. Why is that?"
+@976
+"Hmm. Okay then, I'll help you.
+I'm Elecmon. Nice to meet ya."
+@977
+Elecmon joined the town!!!
+@978
+"Kwekkwe~!"
+@979
+"Keeeeeeeh!!"
+@980
+"You... are a sacrifice!"
+@981
+"You're doing pretty good. You..."
+@982
+"Haaah, what bad taste."
+@983
+"Cheeky, I beat you!"
+@984
+"A sturdy iron door...
+If this doesn't open, there's no way
+to get inside."
+@985
+"I'll beat youuu!"
+@986
+"Dang~ let's go one more time."
+@987
+"Okay."
+"No way."
+@988
+"I was so close~
+Come on, one more time!"
+@989
+"Fine."
+"Nooo~"
+@990
+"I can't wiiin~! Waaaah~!"
+@991
+"What would you do if you won?"
+@992
+"Huh? Uhh, hmm. What would I do?"
+@993
+"What would you do... you've got nothing?"
+@994
+"It's just for no reason. I'm bored."
+@995
+"Sigh... If you're bored, come to the town.
+There are all kinds of Digimon there."
+@996
+"Whoa, sounds good. I'll go.
+I'm Patamon. See you later!"
+@997
+Patamon joined the town!!!
+@998
+"What, you're no fun!"
+@999
+"Oh, you're coming!"

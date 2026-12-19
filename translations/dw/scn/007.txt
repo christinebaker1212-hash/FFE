@@ -1,0 +1,238 @@
+@700
+"You're no fun!"
+@701
+"Ha ha, did you say something?"
+@702
+"I really can't, I'm telling you..."
+@703
+"I'm not all that confident, you know."
+@704
+"Go easy on me..."
+@705
+"Heh, don't underestimate me!"
+@706
+Press the roof button
+Press the up button
+Don't get on
+@707
+"Hmm, no response..."
+@708
+"Huh, there's a pebble stuck in the machine.
+So that's it...?"
+@709
+Removed the pebble!
+@710
+"That should do it."
+@711
+"Shwaaa!"
+@712
+"Shashashaaa!"
+@713
+"Looks like you're not hurt?"
+@714
+"I'll give ya a good deal."
+@715
+"Don't you go lookin' down on me!"
+@716
+"Don't think you'll get out of here alive."
+@717
+"Owwwwwww!"
+@718
+"...But for falling from that high up...
+I'm fine."
+@719
+"Oh, {01:0A}{06:00}{01:01}, are you okay!?"
+@720
+"Hm? Looks like you're totally fine."
+@721
+"Hey, you flew, didn't you? No fair.
+...Well, I guess it's not unfair."
+@722
+"Come on, let's go."
+@723
+"Looks like that hurt a little. Sorry."
+@724
+"Doryaaaah!"
+@725
+"Haaaaaaah!"
+@726
+"Kieeeeeh!"
+@727
+East: Elevator
+`
+West: Danger! Watch for cliffs
+@728
+"Ogre Mode: ON"
+"Ogre Mode: OFF"
+@729
+"Did the ground just move?
+...Must be my imagination."
+@730
+"Huh! No way..."
+@731
+{01:06}{05:00}{01:01}
+"Wh-whoaaaaaa!"
+@732
+Watch for falling rocks!!
+@733
+"Based on what we've heard so far,
+it looks like this is the road where
+those bandits everyone talks about show up..."
+@734
+"All right, let's go, {01:0A}{06:00}{01:01}."
+@735
+"Yahoooooo!"
+@736
+"Gwahahahaha!"
+@737
+"Yahooo!"
+@738
+"Nuhahaha, give up and leave your stuff!
+Or you're gonna get hurt!"
+@739
+"You're the ones who should give up!"
+@740
+"Hm!? You guys are..."
+@741
+"Could it be..."
+@742
+"B-boss, what do we do!?"
+@743
+"Pipe down! We've got 'em beat in numbers
+and strength. Pound 'em flat!"
+@744
+"Mugugu... Y-you'll pay for this!"
+@745
+"Look at him run! But he won't show up
+around here for a while now."
+@746
+"Lemme at 'em!"
+@747
+"Please go easy on me."
+@748
+"I never let my prey escape."
+@749
+"Heh, it's over..."
+@750
+"This is baaad!"
+@751
+"G-gotta run!"
+@752
+"W-wait a second!"
+@753
+"Get 'eeem!"
+@754
+"Formation C!"
+@755
+"Formation A!"
+@756
+"Formation B!"
+@757
+"Ugheeh!"
+@758
+"S-seriously!?"
+@759
+"It vanished... an illusion...?"
+@760
+"Did we manage to beat it...?"
+@761
+"Ah!?"
+@762
+"Mm, mmm. Huh!?"
+@763
+"I suddenly lost consciousness...
+Oh! S-sorry!"
+@764
+"Hmmmm??
+What was that? Analogman's curse!?
+Oh well, that should do it."
+@765
+"Ah......!"
+@766
+"Hm... Could this elevator be what's
+pushing up the ground above?"
+@767
+"Ride the elevator."
+"Don't ride the elevator."
+@768
+"Hey!"
+@769
+"Hn?"
+@770
+"Muhahaha, came to get beaten?"
+@771
+"That's my line!"
+@772
+"I won't go easy on you like
+last time! I'll make you cry!"
+@773
+"Eeeeek~"
+@774
+"Wawawa~"
+@775
+"D-damn it!"
+@776
+"Whoa, what!?"
+@777
+"Guhyahyahya, so long, you dopes."
+@778
+"Dang it, he got away again!"
+@779
+"He even had an escape elevator...
+No point chasing him now. That guy!"
+@780
+"Hm? Who're you!?"
+@781
+"Who are yaaa!"
+@782
+Got the '{01:04}Dimension Keychain{01:01}'!
+You can now carry up to
+20 items!
+@783
+Got the '{01:04}Dimension Keychain{01:01}'!
+You can now carry up to
+30 items!
+@784
+"Welcome... Oh?
+I've never seen you before. From far away?"
+@785
+"I came from the town. Well, originally
+from another world."
+@786
+"You understand what I'm saying."
+@787
+"Well... th-that's normal... or maybe not...
+Can you run a shop when nobody understands you?"
+@788
+"Well, with experience and gestures.
+But it is hard sometimes, all right.
+Sales just won't grow..."
+@789
+"I see."
+@790
+"Lately it's gotten stale, and customers who
+used to come have stopped coming..."
+@791
+"(Because of what's wrong with the island......)"
+@792
+"So I was hoping you might
+help me out a little."
+@793
+"With what?"
+@794
+"Would you like to try working in my shop?"
+@795
+"Huh, in the shop?"
+@796
+"Just half a day. I'll raise your pay
+according to sales. You understand me, and
+I have a feeling you've got some talent."
+@797
+"Hmm. Don't blame me if you lose money..."
+@798
+"Don't worry about that. Whatever the result,
+I think it'll be good to learn from.
+It's about 8 hours. Will you do it?"
+@799
+"I'll try it."
+"I'm a little busy right now."

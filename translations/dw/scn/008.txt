@@ -1,0 +1,268 @@
+@800
+"I see... That can't be helped. When you
+have some time, won't you come back?"
+@801
+"Oh, feel like doing the part-time job?"
+@802
+"Hmm, we're just past the
+halfway point now."
+@803
+"Mm, the way things look now...
+we might not make a profit.
+Keep at it."
+@804
+"Hmm, sales are fairly good.
+At this rate we might turn a profit."
+@805
+"Hmmm! It's rare for things to sell
+this well.
+Let's keep it up to the end."
+@806
+"Well, looks like time's up."
+@807
+"Hmm, I thought we'd do a bit better,
+but, well, some days luck just isn't with you...
+I'll ask you again."
+@808
+Got 500 Bits!
+@809
+"Mm, sales were just what I expected.
+But for someone of your ability, it's
+still lacking. I'll ask you again."
+@810
+Got 1500 Bits!
+@811
+"I can only say you're remarkable. Your
+wisdom, drive, and character are enough
+to save this island."
+@812
+"Huh?"
+@813
+"I'm sorry. I was testing you.
+Whether you had what it takes to save the
+island. Being strong in battle matters, yes."
+@814
+"But I thought saving the island would
+be hard without wisdom and courage on top
+of strength. Sorry I kept quiet about it."
+@815
+"So, did we pass?"
+@816
+"You far exceeded what I imagined. From now
+on, I will help you with all my might."
+@817
+"Then you'll come to the town.
+Hm? What about this shop?"
+@818
+"Oh, a shop can be built anytime.
+This shop has done its job."
+@819
+Monochromon joined the town!!!
+@820
+Got 2000 Bits!
+@821
+"I must guard this place."
+@822
+"What were my orders again?"
+@823
+"Nwaaaaaah!?"
+@824
+"Here we go!"
+@825
+"(!...... I sense bloodlust...)"
+@826
+"Heh heh heh... Ha ha... So you came after all!"
+@827
+"Who's there!"
+@828
+"I am Devimon! A fallen angel
+enthralled by the power of darkness. Heh heh..."
+@829
+"Looks like you know something!"
+@830
+"Vamdemon is somewhere in the mansion.
+He's probably still alive."
+@831
+"Is this your doing!?"
+@832
+"Who knows. But I am your enemy.
+That much is certain."
+@833
+"Hey, you're not getting away!"
+@834
+"Heh heh heh... Hahahaha!"
+@835
+"Dang it!"
+@836
+"Heh heh... Say hello to Vamdemon for me."
+@837
+"He got away... Damn! What a creep."
+@838
+"Whoa, this mansion looks huge."
+@839
+"Is anybody theeeere?"
+@840
+"Nobody here? Or is it so big they
+can't hear me?"
+@841
+"Oh well. Okay, let the exploring begin!"
+@842
+Used the {01:06}Mansion Key{01:01}!
+@843
+It won't open... It's locked.
+@844
+It won't open...
+It's sealed by a mysterious power.
+@845
+It won't open... It's locked.
+And there's no keyhole!
+@846
+"...No sign of Vamdemon."
+@847
+"Oh!"
+@848
+"All right, a key. Won't this open the doors
+that wouldn't open?"
+@849
+Got the {01:06}Mansion Key{01:01}!
+@850
+"Oops, I need to throw something away."
+@851
+(Munch munch...)
+@852
+"Now then..."
+@853
+"Let me tell you a story."
+@854
+(Chomp chomp...)
+@855
+"Lately my servants have stopped
+listening to what I say.
+@856
+"They aren't rebellious, but they seem to
+have completely forgotten my orders."
+@857
+"Sometimes, before even forgetting, they
+don't understand at all. Now, my meals are
+supposed to be brought by my servants, but..."
+@858
+(Nom nom...)
+@859
+"While I was absorbed in my research, no
+meals came at all... and I was so absorbed,
+I forgot I was hungry. And so, that happened."
+@860
+".........That's way too absorbed."
+@861
+"Indeed, how embarrassing."
+@862
+"But it seems the same trouble as outside
+is happening inside the mansion too."
+@863
+"Oh? By the island's trouble, you mean
+everyone is in the same state
+as my servants?"
+@864
+"Yeah. Species are isolated, losing their
+memories. Not everyone is like that yet,
+but if this goes on..."
+@865
+"Is someone making it happen
+this way? Hmm.
+If so, what is their goal..."
+@866
+"Hmmm..."
+@867
+"What should I do for the island?"
+@868
+"We're building a town to unite the hearts
+of the Digimon. Going around the island
+is to look for those friends."
+@869
+"I see. But this is a problem. Me aside,
+my servants are a bunch who are good for
+nothing but fighting."
+@870
+"And yet I cannot leave my
+servants behind..."
+@871
+"I see..."
+@872
+"I will find an answer to that eventually.
+I also have things to do here.
+I'm truly sorry, but..."
+@873
+"Got it. I'll come back then.
+And make sure you eat your meals!"
+@874
+"Then why not enter the arena?"
+@875
+"Oh... The arena? How interesting.
+Just the thing to whip my servants into shape.
+And I'd like to stretch my legs now and then."
+@876
+"So, you'll join us!?"
+@877
+"Yes, but I still have research I want to
+do here, so I'll go to the town
+in between. Pleased to work with you."
+@878
+"You've helped me many times.
+Allow me to tell you about
+the results of my research."
+@879
+"It seems SkullGreymon is something
+MetalGreymon can become when it dies
+in battle or from illness."
+@880
+"Others that can evolve this way seem
+to include Bakemon, Devimon, Hououmon
+and so on."
+@881
+"I don't know what they evolve from, though.
+This kind of evolution doesn't show on the
+evolution chart, so keep it in mind."
+@882
+"Since my servants began entering the arena,
+they've been gradually returning to how they
+were. It seems to have a wonderful effect."
+@883
+"Entering the arena between my research
+is a nice change of pace for me too."
+@884
+"(What could it be... this research...?)"
+@885
+"Vamdemon, there's an arena in town now!"
+@886
+"Hmm, do you think my servants will be of use?"
+@887
+"Of course! Let them go wild!"
+@888
+"My servants are getting worse and worse...
+It may only be a matter of time before
+they leave this mansion."
+@889
+"I'll cook you!"
+@890
+"Let's see, the note said..."
+@891
+`
+'Return to what "brave" becomes when B turns to G'
+@892
+Used the {01:06}Refrigerator Key{01:01}!
+@893
+"Hmm? It's not here, it's not here?"
+@894
+"Oh? There's a note stuck here..."
+@895
+"Mm, looks like all I can rely on right
+now is this note. Hmmm."
+@896
+"Oh, a refrigerator."
+@897
+"Ugh, it's locked.
+Who has a refrigerator like that?"
+@898
+"Grr~ He got me!"
+@899
+"Master...? No!"

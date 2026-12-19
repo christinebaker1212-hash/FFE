@@ -1,0 +1,269 @@
+@500
+"You ain't from around here!"
+@501
+Dumped the dirt
+@502
+"Whoops, I have to give the dirt box
+back to Drimogemon!"
+@503
+"Heh heh heh, thanks for your trouble!"
+@504
+"Whaddya want? Wanna fight!?"
+@505
+"Well now, thanks for your trouble!"
+@506
+"Leave me alone!"
+@507
+"Don't overdo it!"
+@508
+"Heave... ho!"
+@509
+"Okay, I give up~"
+@510
+"The boss up and left, huh."
+@511
+"Guheheh, if you lot wanna pass through here,
+leave all your stuff behind!"
+@512
+"We sure go way back, you and me."
+@513
+"Mugh! You lot again...!"
+@514
+"That's my line! Holing up in such an
+easy-to-find spot...
+Looks like you're ready for the end!"
+@515
+"Fwahahaha! Ready, you say?
+You'll see what happens when I get serious!
+Take a good look!"
+@516
+"Let's finish this!"
+@517
+"...Why... can't I win..."
+@518
+"What's wrong? Not running away?"
+@519
+"I'm worn out..."
+@520
+"You know why I turned bandit? 'Cause I
+thought this island was done for, so I might
+as well do whatever I damn well please..."
+@521
+"You knew the island was in trouble?"
+@522
+"Course I did. But then guys like you
+came along... Joining forces now would just
+be pathetic, wouldn't it..."
+@523
+"That's not true. Come to the town."
+@524
+"It's no good... Me? I'm useless...
+Besides, there's no way they'd forgive me..."
+@525
+"Shut uuup!!!
+Quit your whining and come!!!"
+@526
+"You'll be useful!
+Right now, there's nobody on this island
+who's useless! We're all the same!"
+@527
+"!!!"
+@528
+"Saved...? This island can be saved!?
+You guys, you're gonna save it,
+aren't you!? Huh!?"
+@529
+"Damn right we are!!!!!!!
+...You know where the town is, right?"
+@530
+"Ooooooh!
+Just you wait, my new job!"
+@531
+Ogremon joined the town!!!
+@532
+"Whoa! The exit isn't this way!"
+@533
+"Whoa! I have to give the dirt box
+back to Drimogemon!"
+@534
+"Today~ we're diggin'~"
+@535
+"Tomorrow~ we're diggin'~"
+@536
+"Ain't it fuuun~"
+@537
+"Hm? What is it? This here's gonna take
+a while yet. Go somewhere else."
+@538
+"I put the sign at the entrance
+back the way it was. Sheesh..."
+@539
+"It's hot! So hot!! Burnin' hooot!!!
+Somebody do somethin'~!"
+@540
+"What on earth..."
+@541
+"It's hot! I can't stand it no more!"
+@542
+"S-sorry, looks like the heat was
+makin' me go all funny."
+@543
+"It is hot, but..."
+@544
+"This here tunnel... the more we dig, the
+hotter it gets... Course, we're inside a
+volcano, so that's only natural."
+@545
+"But lately it don't seem like that's all.
+It's gotten hot real sudden-like.
+Like there's a fire burnin' or somethin'..."
+@546
+"Hmmm."
+@547
+"In the end, all we can do is grin and dig.
+Well, I'll give it my best."
+@548
+"I see. We'll look into the cause too.
+It'll help us a lot if this tunnel
+gets opened up."
+@549
+"You're a good fella. All right,
+we'll hurry up with the tunnel diggin'!"
+@550
+"Today I'm on meal duty."
+@551
+"Hey, looks like you've hauled out
+most of the dirt."
+@552
+"Thanks to you, the work's goin' fast.
+Just wait a little longer."
+@553
+"Oh, good work. Here's your pay."
+@554
+Received 500 Bits in part-time pay!
+@555
+HP went up by 50!
+Offense went up by 5!
+Defense went up by 5!
+@556
+"Dump the dirt outside the tunnel."
+@557
+"Here, take it from that pile
+of dirt over there."
+@558
+"Hm, you gonna haul dirt?"
+@559
+"You're pretty worn out.
+Come after you get some rest."
+@560
+"I'll do it!"
+"Sorry, I'll come back later."
+@561
+"Who're you?
+Amateurs, stay back, it's dangerous."
+@562
+"Who're you?
+This tunnel ain't open yet.
+Don't get in the way."
+@563
+"Oh, sorry. When do you think it'll open?"
+@564
+"Dunno yet. It'll be a while still."
+@565
+"Hmm, that's a problem...
+Isn't there something we can help with?"
+@566
+"Hey hey, you tryin' to steal my fun?
+No, wait... Even you folks could manage
+haulin' dirt."
+@567
+"Oh, what is it?"
+@568
+"There's dirt I dug out over there. Haul it
+outside the tunnel and dump it."
+@569
+"It's pretty tough work, so
+I'll make it a part-time job.
+I'll give ya 500 Bits a round trip."
+@570
+"(The digging goes faster, and I get
+money too... It's training as well...
+This could be good...!)"
+@571
+{X:36}Dirt-Hauling Job: How It Works
+`
+`First, press {01:0A}○{01:01} Button by the dirt to pick up
+`a dirt box. Go outside the tunnel like that
+`and you'll dump it automatically. After each
+`round trip, talk to Drimogemon.
+@572
+"What, you chickenin' out?"
+@573
+Picked up a dirt box
+@574
+"Dang, we hit a hard boulder!"
+@575
+"Even I can't dig through this thing."
+@576
+"What, can't...? No way!"
+@577
+"The only way is to push it outta the way...
+Can you folks do it?"
+@578
+"Hnnnngh!?"
+@579
+"{01:0A}{06:00}{01:01}, I'm counting on you!"
+@580
+"We did it!"
+@581
+"Whoa, what strength! The rock moved."
+@582
+"Looks like there's a cavern beyond..."
+@583
+"Whoa, a river of lava! Careful, careful."
+@584
+"A path along the river goes on deeper...
+Let's go!"
+@585
+"Hey, you're goin' in? Be careful!"
+@586
+"No good... Come back when
+{01:0A}{06:00}{01:01} has grown a bit more."
+@587
+"!"
+@588
+"Since when did this island change
+like this..."
+@589
+"Each day the species drift apart... losing
+their memories and turning wild...... How long
+can I myself keep hold of my reason..."
+@590
+"This cannot go on! They must be made to
+notice what's wrong with the island! It may
+get a little rough, but..."
+@591
+"Stop! Are you trying to wreck the island!?"
+@592
+"Who are you!? Don't interfere!
+This is the only way left!"
+@593
+"Hah, hah, such foolishness... Are you
+saying there is another way!?"
+@594
+"If the island gets wrecked, what's the
+point! Just listen to me for a sec."
+@595
+"What did you say..."
+@596
+"We're building a town for the island.
+Gathering Digimon from all over the island."
+@597
+"They say if Digimon join together,
+we can do something about the island's crisis."
+@598
+"Mm... I think that idea is right. But
+gathering Digimon from all over the island..."
+@599
+"That's what we're doing right now. Nothing's
+impossible!"

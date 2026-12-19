@@ -1,0 +1,239 @@
+@600
+"What is this... Such a grand story... How could
+I believe it... And yet my heart is wavering...
+You might... just be able to do it..."
+@601
+"If you believe in us,
+we'd like you to come to the town."
+@602
+"...Understood. I will go to the town.
+That must be my new path!"
+@603
+Meramon joined the town!!!
+@604
+"How strange... You would come here again...
+I've felt that all along...
+I want an answer!"
+@605
+"So... I've lost after all..."
+@606
+"There's something I'd like you to hear."
+@607
+"Yo, it's almost open!"
+@608
+"Heyyy, I been waitin'! The tunnel's
+finally open!"
+@609
+"Now we don't have to cross the mountain.
+Thanks."
+@610
+"Nah, I'm the one should be thankin' you.
+I couldn't do nothin' about that boulder."
+@611
+"But... what'll I do now?"
+@612
+"Then come to the town. You'll find
+something to do there!"
+@613
+"Ohh, I still got plenty of get-up-and-go.
+Count me in on that!"
+@614
+"It's almost open, ya hear!"
+@615
+Drimogemon joined the town!!!
+@616
+"Today will be your last day."
+@617
+"Don't stand behind me!"
+@618
+"Now that you've seen my face......"
+@619
+"I am not allowed any mistakes."
+@620
+"Too bad... but you must disappear!"
+@621
+"You won't get away!"
+@622
+"Waaah, I won't lose!"
+@623
+"That's it, we're not friends anymore!"
+@624
+"Heehee, you're scared, aren't you?"
+@625
+"You'd better hurry on home!"
+@626
+"Once you go in, you'll never come out..."
+@627
+"Heeheeheeheeheehee~!"
+@628
+"Waaaaait~"
+@629
+"I'm gonna haunt youuu~"
+@630
+"Bake-bake?"
+@631
+"(What? Seems like it's asking something...)"
+@632
+"??...Yes."
+"??...No."
+@633
+"Bake! Bake-bake?"
+@634
+"Hmm...... Yes."
+"Uhh... No."
+@635
+"Bakeee... Bake-bake. Bakeee?"
+@636
+"Mmmm...... Yes."
+"Ugh...... No."
+@637
+"Bake-bake! Bakeee bake-bakeee!"
+@638
+Bakemon joined the town!!!
+@639
+"I feel like... that went well somehow."
+@640
+"What...? Did I make it mad?"
+@641
+Blocked by a mysterious black power!
+@642
+"Wh-what? My legs are moving on their own..."
+@643
+"Hey hey hey heyyy!"
+@644
+"Don't you make me mad!"
+@645
+"Ahahaha! That's a riot."
+@646
+"I'll do it, all right!"
+@647
+"Whoa, wh-whoa, that was close!"
+@648
+"Is there really an invisible bridge
+in a place like this...?"
+@649
+"Oh?"
+@650
+"Whoa, I can walk on it!"
+@651
+"I'll knock you down!"
+@652
+"D-don't push!"
+@653
+"High places calm me down!"
+@654
+"I'm falling! It's dangerous!"
+@655
+"Not here, stop it!"
+@656
+"There's no point in fighting..."
+@657
+`
+{X:84}Elevator
+@658
+Press the down button
+Don't get on
+@659
+"...No response. This is no good."
+@660
+"C-can't we not?"
+@661
+"Shuhaa~ shuhaa~!"
+@662
+"Shh, shh!"
+@663
+"I'm gonna get serious on ya!"
+@664
+"What're ya sayin'?"
+@665
+Northwest: Freezeland
+@666
+Press the up button
+Press the down button
+Don't get on
+@667
+"Huh?"
+@668
+"No good, no response."
+@669
+"In the way?"
+@670
+{01:07}???{01:01}
+"Heeelp meee!"
+@671
+"Hm, a voice from up above...
+Is somebody there?"
+@672
+{01:07}???{01:01}
+"Oh, is somebody down theeere!?"
+@673
+"I'm here!"
+@674
+{01:07}???{01:01}
+"Heeelp meee.
+The ground suddenly rose up, it diiid."
+@675
+"That's crazyyy."
+@676
+{01:07}???{01:01}
+"It's truuue.
+I heard a sound like a machine moving, I diiid."
+@677
+"A machine... Ogremon's hideout, maybe?"
+@678
+{01:07}???{01:01}
+"Didn't you do something different from
+usual over theeere?"
+@679
+"There's all kinds of stuff. Like the elevator...
+Okay, I'll go back to the hideout and check."
+@680
+{01:07}???{01:01}
+"Pleeease."
+@681
+"Hm? Who're you guys? Get lost!"
+@682
+"What, is this your house?"
+@683
+"I ain't allowed to tell!"
+@684
+"......Are you a lookout or something?"
+@685
+"What, you wanna go!? I'll pound you!"
+@686
+"Can't be helped, let's fight."
+"I won't fall for that."
+@687
+"Wh-whoaaa!"
+@688
+"Dang...! ...Heeey!"
+@689
+{01:07}???mon{01:01}
+"Uhehehehe..."
+@690
+"Hm, who's there?"
+@691
+{01:07}???mon{01:01}
+"We ain't done nothin' wrong at all.
+Don't go bargin' into other folks' houses! Heh heh."
+@692
+"Ugh... Looks like I'll have to come back."
+@693
+"Well, good luck with the lookout job."
+@694
+"Hm...? I've seen you somewhere...
+Right, you were in the Ogremon Bandits!
+So this is the hideout."
+@695
+"...Wh-what are you talkin' about?"
+@696
+"You sure ran off on us last time!
+Now, get ready!"
+@697
+"You sure fooled us last time.
+I thought you'd moved the hideout, but...
+you're sure taking it easy!"
+@698
+"This time you won't get away!"
+@699
+"Hey, let me in."

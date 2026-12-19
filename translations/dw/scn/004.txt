@@ -1,0 +1,233 @@
+@400
+"Of course. I bet it's livelier
+than before!"
+@401
+"Really?
+All right, I'll do my best too!"
+@402
+Betamon joined the town!!!
+@403
+"This is my territory!"
+@404
+"Ukya, ukyakyakyaaa!"
+@405
+"J-just watch."
+@406
+"Shaaa, shaaa!"
+@407
+"Bzzz bzzz!"
+@408
+"Ha ha ha! You okay?"
+@409
+"Ugo?"
+@410
+"Hoh! Hohhohhohho!"
+@411
+"Jungle Mojya~"
+@412
+{X:24}{01:03}Warning{01:01}: Reckless intruders will be shelled
+`
+{X:84}Centarumon
+@413
+`Moved. New address: Town of Beginnings
+`
+{X:84}Centarumon
+@414
+{01:07}???{01:01}
+Intrusion confirmed...
+@415
+{01:07}???{01:01}
+Intrusion confirmed...
+Intrusion confirmed...
+@416
+{01:07}???{01:01}
+Intrusion confirmed...
+Intrusion confirmed...
+Preparing to fire immediately...
+@417
+"Are you all right, {01:0A}{06:00}{01:01}!?"
+@418
+"Let's go back for now..."
+@419
+"Oops! I've got to heal {01:0A}{06:00}{01:01}."
+@420
+"!!"
+@421
+"To come through this forest...
+I must say, that's impressive."
+@422
+"I am Centarumon. Allow me to apologize
+for my rudeness until now. I am sorry."
+@423
+"I did not test you on a whim.
+From now on, I intend to help you."
+@424
+"Now, go.
+I will be waiting in town."
+@425
+Centarumon joined the town!!!
+@426
+"{01:0A}{06:00}{01:01},
+looks like we're getting
+pretty famous, heh heh!"
+@427
+"Let's keep it up!"
+@428
+Miss!
+@429
+"No way I'm letting you through!"
+@430
+"I'll strip you of everything you've got!"
+@431
+"I can't let you through."
+@432
+"I'm amazed you think you can win!"
+@433
+"Shall I strip you naked?"
+@434
+"I'll fold you up!"
+@435
+"Seriously, I can't take it!"
+@436
+"Want me to finish ya off?"
+@437
+"You battle me~? Aaall right!"
+@438
+"I'll win!"
+"Whoa, wait a sec."
+@439
+"Nwaaah~ I lost~ That stinks~!"
+@440
+"That was pretty tough..."
+@441
+"You, good guy.
+Mamemon follow you."
+@442
+"Hmm~ following me is kind of...
+Won't you come to the town?"
+@443
+"Okay. Mamemon go to town."
+@444
+Mamemon joined the town!!!
+@445
+"Hmm, come back when you get stroooong."
+@446
+"Daaah~"
+@447
+"Wahahaha."
+@448
+"Nwoooh~"
+@449
+East: Never-Lost Forest
+West: Gear Savanna
+@450
+"Now that's just cruel!"
+@451
+"Leave somethin' behind!"
+@452
+"I'll take on this fight!"
+@453
+"Hold it!"
+@454
+"My wing..."
+@455
+"What's wrong?"
+@456
+"I... hurt my wing...
+Do you have anything that heals wounds?"
+@457
+"That's a bad injury...!
+Wait a second. Umm..."
+@458
+"No good, this won't work."
+@459
+"Phew... It's much better.
+Thank you."
+@460
+"Can you fly now?"
+@461
+"...I'm not sure about long distances yet..."
+@462
+"I see... Oh, right, the town has a clinic.
+You should get it looked at there.
+It's not that far from here."
+@463
+"That's amazing. I'd heard rumors about
+the town, but has it grown that much already?"
+@464
+"Heh heh. Take a good long rest in town."
+@465
+"I'm sorry... I will repay you, I promise."
+@466
+Unimon joined the town!!!
+@467
+"Something that heals wounds...
+Got it. I'll bring something."
+@468
+"Sorry... Please hurry..."
+@469
+A strange pattern is drawn on the ground...
+@470
+"Is this one of those mystery circles?
+It's not all that old yet."
+@471
+"There are more than when I saw it before!
+Could this have something to do with that
+mysterious flying object..."
+@472
+"Whoa!?
+There are more, way more!"
+@473
+"This is finally..."
+@474
+(Vademon's UFO appears)
+@475
+"A... an alien!?"
+@476
+"........."
+@477
+"Is it... a Digimon...?"
+@478
+"Um..."
+@479
+(Vademon readies a gun)
+@480
+"Whoa, no, we're not your enemy!"
+@481
+(Vademon puts the gun away)
+@482
+"(Did it understand? All right...)"
+@483
+{01:06}{05:00}{01:01} desperately tried to persuade it!!
+@484
+"(No good...?)"
+@485
+"Oh-kay."
+@486
+Vademon joined the town!
+@487
+"Th... that guy......"
+@488
+"It can talk!!"
+@489
+"So hot, it's so hot!"
+@490
+"I'm all fired up!"
+@491
+"Well, well, is that so."
+@492
+"Very well. Come on!"
+@493
+"I don't wanna anymore!"
+@494
+"No way, not a chance."
+@495
+"What's your problem!"
+@496
+"Why you!"
+@497
+"I've got a bad feeling about this..."
+@498
+"You too? Yeah."
+@499
+"There, hang in there!"

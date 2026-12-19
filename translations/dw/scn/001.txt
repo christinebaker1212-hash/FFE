@@ -1,0 +1,213 @@
+@100
+{01:07}Coelamon{01:01}
+"Just looking, is it?"
+@101
+{01:07}Coelamon{01:01}
+"What will you have?"
+@102
+{01:07}Coelamon{01:01}
+"Which one will it be?"
+@103
+{01:07}Coelamon{01:01}
+"Much obliged."
+@104
+{01:07}Coelamon{01:01}
+"Is there more?"
+@105
+{01:07}Coelamon{01:01}
+"Ho ho, {01:0A}{06:00}{01:01} is still young, is it?
+Then I'd best knock {10:00} Bits off
+for you."
+@106
+"Today I have this kind of stuff, aru."
+@107
+"No more of today's stock, aru."
+@108
+"Whoa! This is the legendary
+{07:F9} card!"
+@109
+"Oh, it's a {07:F9} card!"
+@110
+"A {07:F9} card
+I don't have yet."
+@111
+"It's a {07:F9} card."
+@112
+"Ugh, another {07:F9} card?"
+@113
+"You didn't have any cards."
+@114
+"Which card do you want to sell?"
+@115
+"Oh, so you too desire 'Merit,' do you?
+Well then, what will you do?"
+@116
+"Show Digimon cards"
+"Use Merit Points"
+"Maybe next time"
+@117
+"Hand it over."
+"Never mind."
+@118
+"Okay!"
+"Never mind."
+@119
+"Is this all right?"
+@120
+"What have you brought me?"
+@121
+"What is it you desire?"
+@122
+"Hmm, this is... super rare!
+I simply must have it! If you give it to me,
+it'll be worth {10:00} points. All right?"
+@123
+"Hmm, this is quite rare!
+Well done finding it. If you give it to me,
+it'll be worth {10:00} points. All right?"
+@124
+"Hmm, this is rather good.
+Let's see... It'd be worth {10:00} points.
+Will you give it to me?"
+@125
+"Hmm, this is utterly ordinary.
+It'll be worth {10:00} points.
+Will you give it to me?"
+@126
+"Hmm, this is... no good at all.
+I wouldn't say no to taking it off your
+hands for {10:00} points... All right?"
+@127
+"Hey! Got business with the 'Storage'?"
+@128
+"Use it."
+"No business."
+@129
+"Really? Use it all you want,
+okay!"
+@130
+"Move the cursor with the directional buttons. {01:0A}○{01:01} Button
+moves the chosen item to the other side. {01:05}△{01:01} Button
+moves 10 of them, {01:04}□{01:01} Button moves them all."
+@131
+Stored
+@132
+On Hand
+@133
+"Which one ya want? Gigigi!"
+@134
+"Request me again next time, gigi!"
+@135
+"{11:F9}, huh."
+@136
+"C'mon! Request me a number
+that'll get me all fired up!"
+@137
+"......Where shall I carry you?"
+@138
+"You'll go on your own two feet......
+Maybe that is best."
+@139
+"Are you sure? Once you go, that's it."
+@140
+"I know."
+"Never mind."
+@141
+"I'm collectin' somethin'.
+If you got any, I'd like ya to trade."
+@142
+"What'll ya give me?"
+@143
+"I'll trade any time,
+so bring 'em on over."
+@144
+"You'll really give me {09:F9}?"
+@145
+"Yeah."
+"I won't give it after all."
+@146
+"I'm much obliged!"
+@147
+"You have too many items."
+@148
+Wanted{X:60}Offered
+@166
+Is that all right?
+Yes{X:24}No
+@167
+Tournament Schedule
+@168
+"Will you enter
+the '-{12:03}-'?"
+@169
+"So {01:0A}{06:00}{01:01} is to fight in
+the '-{12:03}-'...
+Are you really sure?"
+@170
+"Enter."
+"Don't enter."
+@171
+"Penalty"
+@172
+"You can't go in yet.
+Come on the day of the tournament,
+between 10 in the morning and 11 at night."
+@173
+{08:F3}
+was not passed on.
+@174
+"Oh right, today I'm entered
+in the '-{12:03}-'
+aren't I."
+@175
+"Oh no, I forgot I'm entered in
+today's '-{12:03}-'!"
+@176
+"Great"
+@177
+"Version"
+@178
+"Nature"
+@179
+"Special"
+@180
+"Trading Card"
+@181
+'It's {01:06}{09:C8}{01:01}!'
+@182
+'But my items are already full...'
+@183
+"Heh, hold on tight!"
+@184
+"Now then, here we go!"
+@185
+"Heave-ho, heave-ho."
+@186
+"I am going to eat you!"
+@187
+"Wait-o just-o a moment, pleeease."
+@188
+"Here I goooo!"
+@189
+"What!? What did I do?"
+@190
+"I knew I should have stopped..."
+@191
+"Honestly... grumble grumble grumble..."
+@192
+"I won't lose to you, aru!"
+@193
+"Okay, come on, boy!"
+@194
+"Haaah, I wonder what'll happen from here..."
+@195
+"Grumble... As if I could win..."
+@196
+"I'm hungry. Got any food?"
+@197
+"Give food"
+"Give nothing"
+@198
+"Oh, I don't have anything right now..."
+@199
+"Whoa, I can't give this away."

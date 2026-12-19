@@ -7,7 +7,7 @@
    "D056:008a"
   ],
   "ja": "「めしはまだかぁー？」",
-  "en": ""
+  "en": "\"Ain't the grub ready yeeet?\""
  },
  {
   "id": 901,
@@ -16,7 +16,7 @@
    "D057:0182"
   ],
   "ja": "「む、ここだっ！」",
-  "en": ""
+  "en": "\"Hm, here it is!\""
  },
  {
   "id": 902,
@@ -25,7 +25,7 @@
    "D058:0242"
   ],
   "ja": "「ん、カギがかかってる？」",
-  "en": ""
+  "en": "\"Hm, it's locked?\""
  },
  {
   "id": 903,
@@ -34,7 +34,7 @@
    "D058:0266"
   ],
   "ja": "「このツマミをひねると開くのか？」",
-  "en": ""
+  "en": "\"Does it open if I turn this knob?\""
  },
  {
   "id": 904,
@@ -43,7 +43,7 @@
    "D058:0294"
   ],
   "ja": "「よし、開いた。」",
-  "en": ""
+  "en": "\"All right, it's open.\""
  },
  {
   "id": 905,
@@ -52,7 +52,7 @@
    "D058:02f4"
   ],
   "ja": "「いてて…大丈夫か、{01:0A}{06:00}{01:01}？」",
-  "en": ""
+  "en": "\"Ow ow... You okay, {01:0A}{06:00}{01:01}?\""
  },
  {
   "id": 906,
@@ -61,7 +61,7 @@
    "D058:0320"
   ],
   "ja": "「ん？ここは…？」",
-  "en": ""
+  "en": "\"Hm? Where is this...?\""
  },
  {
   "id": 907,
@@ -70,7 +70,7 @@
    "D058:035c"
   ],
   "ja": "「来たこと無い部屋に入れた\n　みたいだぞ。」",
-  "en": ""
+  "en": "\"Looks like we got into a room\nwe've never been in.\""
  },
  {
   "id": 908,
@@ -79,7 +79,7 @@
    "D058:039a"
   ],
   "ja": "「よし、うまく着地した！」",
-  "en": ""
+  "en": "\"All right, nice landing!\""
  },
  {
   "id": 909,
@@ -88,7 +88,7 @@
    "D059:0246"
   ],
   "ja": "「何だろう？読めそうな本は…と…」",
-  "en": ""
+  "en": "\"What's here? Any books I can read...\""
  },
  {
   "id": 910,
@@ -97,7 +97,7 @@
    "D059:02a0"
   ],
   "ja": "「だめだ。全然無いや。」",
-  "en": ""
+  "en": "\"No good. There aren't any at all.\""
  },
  {
   "id": 911,
@@ -106,7 +106,7 @@
    "D059:02be"
   ],
   "ja": "「ん、でも一冊だけゴーカな表紙の本が\n　あるぞ！」",
-  "en": ""
+  "en": "\"Hm, but there's just one book with\na fancy cover!\""
  },
  {
   "id": 912,
@@ -115,7 +115,7 @@
    "D059:02fc"
   ],
   "ja": "「取ってみよう。」\n「怪しいよ…やめておこう。」",
-  "en": ""
+  "en": "\"Let's take it.\"\n\"It's suspicious... Let's not.\""
  },
  {
   "id": 913,
@@ -124,7 +124,7 @@
    "D059:0356"
   ],
   "ja": "ゴーカな本にふれた。",
-  "en": ""
+  "en": "Touched the fancy book."
  },
  {
   "id": 914,
@@ -133,7 +133,7 @@
    "D059:03d2"
   ],
   "ja": "「何かのワナかもしれないし…やめよ。」",
-  "en": ""
+  "en": "\"It might be some kind of trap... Let's not.\""
  },
  {
   "id": 915,
@@ -142,7 +142,7 @@
    "D060:08ee"
   ],
   "ja": "「…ヴァンデモン、いないか。」",
-  "en": ""
+  "en": "\"...No Vamdemon, huh.\""
  },
  {
   "id": 916,
@@ -151,7 +151,7 @@
    "D060:0952"
   ],
   "ja": "「う…く…肉を…れいぞ…う…カギ…」",
-  "en": ""
+  "en": "\"Ugh... Me... meat... the refrige... rator... key...\""
  },
  {
   "id": 917,
@@ -160,7 +160,7 @@
    "D060:0994"
   ],
   "ja": "「おお…誰か…助けに来てくれたのか…？」",
-  "en": ""
+  "en": "\"Ohh... has someone... come to save me...?\""
  },
  {
   "id": 918,
@@ -169,7 +169,7 @@
    "D060:09c4"
   ],
   "ja": "「デジモン…？大丈夫かっ？！」",
-  "en": ""
+  "en": "\"A Digimon...? Are you okay!?\""
  },
  {
   "id": 919,
@@ -178,7 +178,7 @@
    "D060:09ea"
   ],
   "ja": "「はぁ…誰か知らないが…食べ物を……」",
-  "en": ""
+  "en": "\"Hahh... I don't know who you are... but food......\""
  },
  {
   "id": 920,
@@ -187,7 +187,7 @@
    "D060:0a18"
   ],
   "ja": "「腹が減ってるのか？！何が欲しい？」",
-  "en": ""
+  "en": "\"You're hungry!? What do you want?\""
  },
  {
   "id": 921,
@@ -196,7 +196,7 @@
    "D060:0a44"
   ],
   "ja": "「に…肉…う…血の…したたる…」",
-  "en": ""
+  "en": "\"M... meat... ugh... dripping... with blood...\""
  },
  {
   "id": 922,
@@ -205,7 +205,7 @@
    "D060:0a86"
   ],
   "ja": "「肉ならあるぞ！」",
-  "en": ""
+  "en": "\"I've got meat!\""
  },
  {
   "id": 923,
@@ -214,7 +214,7 @@
    "D060:0aa0"
   ],
   "ja": "「う…ちがう…血の…したたる…肉…」",
-  "en": ""
+  "en": "\"Ugh... no... meat... dripping... with blood...\""
  },
  {
   "id": 924,
@@ -224,7 +224,7 @@
    "D205:08ec"
   ],
   "ja": "「えっ…？」",
-  "en": ""
+  "en": "\"Huh...?\""
  },
  {
   "id": 925,
@@ -233,7 +233,7 @@
    "D060:0ae4"
   ],
   "ja": "「肉…？しまった、今持ってない。」",
-  "en": ""
+  "en": "\"Meat...? Dang, I don't have any right now.\""
  },
  {
   "id": 926,
@@ -242,7 +242,7 @@
    "D060:0b0e"
   ],
   "ja": "「これを…」",
-  "en": ""
+  "en": "\"Take... this...\""
  },
  {
   "id": 927,
@@ -251,7 +251,7 @@
    "D060:0b26"
   ],
   "ja": "「なんだ…カギ？」",
-  "en": ""
+  "en": "\"What... a key?\""
  },
  {
   "id": 928,
@@ -260,7 +260,7 @@
    "D060:0b7c"
   ],
   "ja": "{01:06}れいぞうこのカギ{01:01}をうけとった！",
-  "en": ""
+  "en": "Received the {01:06}Refrigerator Key{01:01}!"
  },
  {
   "id": 929,
@@ -269,7 +269,7 @@
    "D060:0ba6"
   ],
   "ja": "「…はぁ…はぁ……」",
-  "en": ""
+  "en": "\"...Hahh... hahh......\""
  },
  {
   "id": 930,
@@ -278,7 +278,7 @@
    "D060:0bc2"
   ],
   "ja": "「うわ、急がなきゃ！」",
-  "en": ""
+  "en": "\"Whoa, I've got to hurry!\""
  },
  {
   "id": 931,
@@ -287,7 +287,7 @@
    "D060:0bde"
   ],
   "ja": "「今から持ってくるからもう少しだけ\n　がんばってくれ！」",
-  "en": ""
+  "en": "\"I'll go get it now, so hang in there\njust a little longer!\""
  },
  {
   "id": 932,
@@ -296,7 +296,7 @@
    "D060:0c28"
   ],
   "ja": "「おお…！」",
-  "en": ""
+  "en": "\"Ohh...!\""
  },
  {
   "id": 933,
@@ -305,7 +305,7 @@
    "D060:0c4c"
   ],
   "ja": "「ふぁっ、生き返ったー！いやいや、\n　ほんとに面倒かけたね。すまなかった。」",
-  "en": ""
+  "en": "\"Fwah, I'm alive again! Oh my,\nI really caused you trouble. I'm sorry.\""
  },
  {
   "id": 934,
@@ -314,7 +314,7 @@
    "D060:0ca0"
   ],
   "ja": "「いったいどうしたんだ？」",
-  "en": ""
+  "en": "\"What on earth happened?\""
  },
  {
   "id": 935,
@@ -323,7 +323,7 @@
    "D060:0cc2"
   ],
   "ja": "「ふむ…その前に…自己しょうかい\n　しようじゃないか。私はヴァンデモン。\n　この館のあるじだ。君たちは？」",
-  "en": ""
+  "en": "\"Hmm... Before that... let me\nintroduce myself. I am Vamdemon,\nmaster of this mansion. And you?\""
  },
  {
   "id": 936,
@@ -332,7 +332,7 @@
    "D060:0d34"
   ],
   "ja": "「俺は外の世界から来た人間、{01:06}{05:00}{01:01}。\n　こいつは相棒の{01:0A}{06:00}{01:01}さ。\n　この島を救うための旅をしてるんだ。」",
-  "en": ""
+  "en": "\"I'm {01:06}{05:00}{01:01}, a human from the outside world.\nThis is my partner, {01:0A}{06:00}{01:01}.\nWe're on a journey to save this island.\""
  },
  {
   "id": 937,
@@ -341,7 +341,7 @@
    "D060:0da4"
   ],
   "ja": "「ほほう！君達とは色々話すべきことが\n　ありそうだ。晩さん会にておもてなしする\n　べきだろうな。ついてきたまえ。」",
-  "en": ""
+  "en": "\"Oh ho! It seems there is much we should\ntalk about. I ought to entertain you at\na dinner party. Follow me.\""
  },
  {
   "id": 938,
@@ -350,7 +350,7 @@
    "D061:0614"
   ],
   "ja": "「ヴァンデモン！\n　いったい何がおきたんだ…？」",
-  "en": ""
+  "en": "\"Vamdemon!\nWhat on earth happened...?\""
  },
  {
   "id": 939,
@@ -359,7 +359,7 @@
    "D061:0666"
   ],
   "ja": "「バケッ！」",
-  "en": ""
+  "en": "\"Bake!\""
  },
  {
   "id": 940,
@@ -376,7 +376,7 @@
    "D143:07de"
   ],
   "ja": "「……」",
-  "en": ""
+  "en": "\"......\""
  },
  {
   "id": 941,
@@ -385,7 +385,7 @@
    "D061:06a2"
   ],
   "ja": "「私たちはまた闘技場に参加しよう。\n　わたしがいないとさびしがる連中も\n　いるだろう？フフ…」",
-  "en": ""
+  "en": "\"We'll enter the arena again.\nI'm sure some of them get lonely\nwithout me there, right? Heh heh...\""
  },
  {
   "id": 942,
@@ -394,7 +394,7 @@
    "D061:071a"
   ],
   "ja": "「私にくらべて部下はだらしないので、\n　スカルグレイモンを闘技場へ連れて\n　いっているんだ。」",
-  "en": ""
+  "en": "\"My servants are slovenly compared to me,\nso I've been taking SkullGreymon\nto the arena.\""
  },
  {
   "id": 943,
@@ -405,7 +405,7 @@
    "D063:031a"
   ],
   "ja": "「おっと、今のスカルグレイモンは\n　以前と違って言うことを聞くやつ\n　だから安心してくれ。」",
-  "en": ""
+  "en": "\"Oh, and the SkullGreymon now isn't like\nbefore. It listens to what it's told,\nso rest easy.\""
  },
  {
   "id": 944,
@@ -416,7 +416,7 @@
    "D064:0410"
   ],
   "ja": "「ヴァンデモン、無事か？！」",
-  "en": ""
+  "en": "\"Vamdemon, are you all right!?\""
  },
  {
   "id": 945,
@@ -427,7 +427,7 @@
    "D064:0458"
   ],
   "ja": "「う…うーん、お？君か！君には助けられっ\n　ぱなしだな。」",
-  "en": ""
+  "en": "\"Ugh... uhh, oh? It's you! You keep\nsaving me, don't you.\""
  },
  {
   "id": 946,
@@ -438,7 +438,7 @@
    "D064:049a"
   ],
   "ja": "「何が起きたんだ？」",
-  "en": ""
+  "en": "\"What happened?\""
  },
  {
   "id": 947,
@@ -449,7 +449,7 @@
    "D064:04b6"
   ],
   "ja": "「うむ…君はデビモンに会ったかね？」",
-  "en": ""
+  "en": "\"Mm... Have you met Devimon?\""
  },
  {
   "id": 948,
@@ -460,7 +460,7 @@
    "D064:04e2"
   ],
   "ja": "「会ったよ。あのにくたらしいやつ。」",
-  "en": ""
+  "en": "\"I met him. That hateful guy.\""
  },
  {
   "id": 949,
@@ -471,7 +471,7 @@
    "D064:050e"
   ],
   "ja": "「やつが、私の研究していた素材に\n　暗黒エネルギーをふきこんだのだ。」",
-  "en": ""
+  "en": "\"He breathed dark energy into the\nmaterial I was researching.\""
  },
  {
   "id": 950,
@@ -482,7 +482,7 @@
    "D064:0564"
   ],
   "ja": "「研究ってスカルグレイモンを？！\n　危ないなあ…」",
-  "en": ""
+  "en": "\"Research, you mean on SkullGreymon!?\nThat's dangerous...\""
  },
  {
   "id": 951,
@@ -493,7 +493,7 @@
    "D064:05a2"
   ],
   "ja": "「研究というよりコレクション感覚で\n　骨を集めては組み立てていたんだが…\n　ちょっと反省したよ。」",
-  "en": ""
+  "en": "\"It was less research and more like a\ncollection. I gathered bones and assembled\nthem... I've reflected on it a bit.\""
  },
  {
   "id": 952,
@@ -504,7 +504,7 @@
    "D064:060c"
   ],
   "ja": "「でも悪いのはデビモンのやつだな。」",
-  "en": ""
+  "en": "\"But Devimon is the one who's to blame.\""
  },
  {
   "id": 953,
@@ -515,7 +515,7 @@
    "D064:0638"
   ],
   "ja": "「……実はな、私はあいつと知り合いでな。」",
-  "en": ""
+  "en": "\"......Actually, I know him.\""
  },
  {
   "id": 954,
@@ -526,7 +526,7 @@
    "D064:066a"
   ],
   "ja": "「ええっ！？」",
-  "en": ""
+  "en": "\"Whaaat!?\""
  },
  {
   "id": 955,
@@ -537,7 +537,7 @@
    "D064:0680"
   ],
   "ja": "「以前からひねくれてはいたが…\n　こんなことをするやつではなかった。\n　何者かに操られているのかもしれんな。」",
-  "en": ""
+  "en": "\"He was always twisted... but he wasn't\nthe type to do something like this.\nSomeone may be controlling him.\""
  },
  {
   "id": 956,
@@ -548,7 +548,7 @@
    "D064:06f6"
   ],
   "ja": "「…そうだったのか…」",
-  "en": ""
+  "en": "\"...So that's how it was...\""
  },
  {
   "id": 957,
@@ -559,7 +559,7 @@
    "D064:0714"
   ],
   "ja": "「元に戻るなら…あいつだって君の仲間に\n　なってくれる可能性があるということを\n　覚えておいてくれ。」",
-  "en": ""
+  "en": "\"Please remember that if he returns to\nnormal... even he might become one of\nyour friends.\""
  },
  {
   "id": 958,
@@ -568,7 +568,7 @@
    "D062:019e"
   ],
   "ja": "「コロシ…テヤル…！」",
-  "en": ""
+  "en": "\"I'll... KILL... YOU...!\""
  },
  {
   "id": 959,
@@ -577,7 +577,7 @@
    "D062:01fc"
   ],
   "ja": "「げ、黒いカベだ！だまされた！」",
-  "en": ""
+  "en": "\"Ugh, a black wall! We've been tricked!\""
  },
  {
   "id": 960,
@@ -586,7 +586,7 @@
    "D063:01b4"
   ],
   "ja": "「海はいいね…」",
-  "en": ""
+  "en": "\"The sea is nice...\""
  },
  {
   "id": 961,
@@ -595,7 +595,7 @@
    "D063:01da"
   ],
   "ja": "「ジャマだぁ！」",
-  "en": ""
+  "en": "\"Out of my waaay!\""
  },
  {
   "id": 962,
@@ -604,7 +604,7 @@
    "D063:0200"
   ],
   "ja": "「そうだ！いいこと教えてあげるよ…」",
-  "en": ""
+  "en": "\"I know! I'll tell you something good...\""
  },
  {
   "id": 963,
@@ -613,7 +613,7 @@
    "D063:023a"
   ],
   "ja": "「なかなかどうして、やるようだ。」",
-  "en": ""
+  "en": "\"Well, well, looks like you can handle yourself.\""
  },
  {
   "id": 964,
@@ -622,7 +622,7 @@
    "D064:0262"
   ],
   "ja": "「センスはいいようだなぁ。」",
-  "en": ""
+  "en": "\"Looks like you've got good sense.\""
  },
  {
   "id": 965,
@@ -631,7 +631,7 @@
    "D064:0294"
   ],
   "ja": "「フムフム、見どころはあるかな。」",
-  "en": ""
+  "en": "\"Hmm, hmm, you may show some promise.\""
  },
  {
   "id": 966,
@@ -640,7 +640,7 @@
    "D064:02cc"
   ],
   "ja": "「貴様があの…。面白い！」",
-  "en": ""
+  "en": "\"So you're that... How interesting!\""
  },
  {
   "id": 967,
@@ -649,7 +649,7 @@
    "D064:02fc"
   ],
   "ja": "「これ、あげようか？クスクス…」",
-  "en": ""
+  "en": "\"Shall I give you this? Tee hee...\""
  },
  {
   "id": 968,
@@ -658,7 +658,7 @@
    "D064:0332"
   ],
   "ja": "「キミとボクはもうトモダチだね…」",
-  "en": ""
+  "en": "\"You and I are friends now...\""
  },
  {
   "id": 969,
@@ -667,7 +667,7 @@
    "D064:036a"
   ],
   "ja": "「おまえテキ？やるか？」",
-  "en": ""
+  "en": "\"You enemy? Wanna fight?\""
  },
  {
   "id": 970,
@@ -676,7 +676,7 @@
    "D065:05e6"
   ],
   "ja": "「あはは、ボクにさわると　バチッ　と\n　くるだろ。」",
-  "en": ""
+  "en": "\"Ahaha, touch me and you get\na big ZAP, right?\""
  },
  {
   "id": 971,
@@ -685,7 +685,7 @@
    "D065:0668"
   ],
   "ja": "「おいおいオマエ…\n　いたくないのかよ？」",
-  "en": ""
+  "en": "\"Hey, hey, you...\nDoesn't that hurt?\""
  },
  {
   "id": 972,
@@ -694,7 +694,7 @@
    "D065:06e6"
   ],
   "ja": "「うわっ、すげー、根性あるなあ。」",
-  "en": ""
+  "en": "\"Whoa, amazing, you've got guts.\""
  },
  {
   "id": 973,
@@ -703,7 +703,7 @@
    "D065:070e"
   ],
   "ja": "「おまえ、見所あるよ！\n　よーし、何か力になっちゃる。」",
-  "en": ""
+  "en": "\"You show promise!\nAll right, I'll lend you a hand.\""
  },
  {
   "id": 974,
@@ -712,7 +712,7 @@
    "D065:0752"
   ],
   "ja": "「…その電気の力、街づくりに役立てて\n　みないか？」",
-  "en": ""
+  "en": "\"...Why not use that electric power\nto help build the town?\""
  },
  {
   "id": 975,
@@ -721,7 +721,7 @@
    "D065:078e"
   ],
   "ja": "「…街？あれ、なんだろ……\n　懐かしいひびきがするな。何でかな？」",
-  "en": ""
+  "en": "\"...Town? Huh, what is it......\nThat sounds so familiar. Why is that?\""
  },
  {
   "id": 976,
@@ -729,7 +729,7 @@
    "D065:02be"
   ],
   "ja": "「んー。そいじゃ、おまえに協力する。\n　ボク、エレキモン。よろしくな。」",
-  "en": ""
+  "en": "\"Hmm. Okay then, I'll help you.\nI'm Elecmon. Nice to meet ya.\""
  },
  {
   "id": 977,
@@ -737,7 +737,7 @@
    "D065:0346"
   ],
   "ja": "エレキモンが街に参加した！！！",
-  "en": ""
+  "en": "Elecmon joined the town!!!"
  },
  {
   "id": 978,
@@ -745,7 +745,7 @@
    "D065:037c"
   ],
   "ja": "「クェックェ～ッ！」",
-  "en": ""
+  "en": "\"Kwekkwe~!\""
  },
  {
   "id": 979,
@@ -753,7 +753,7 @@
    "D065:03a6"
   ],
   "ja": "「ケーーーーーーッ！！」",
-  "en": ""
+  "en": "\"Keeeeeeeh!!\""
  },
  {
   "id": 980,
@@ -761,7 +761,7 @@
    "D065:03d4"
   ],
   "ja": "「オマエ…いけにえだ！」",
-  "en": ""
+  "en": "\"You... are a sacrifice!\""
  },
  {
   "id": 981,
@@ -769,7 +769,7 @@
    "D065:0402"
   ],
   "ja": "「いいセンいってるよ。キミ…」",
-  "en": ""
+  "en": "\"You're doing pretty good. You...\""
  },
  {
   "id": 982,
@@ -777,7 +777,7 @@
    "D065:0436"
   ],
   "ja": "「ハァ～、シュミわるいね。」",
-  "en": ""
+  "en": "\"Haaah, what bad taste.\""
  },
  {
   "id": 983,
@@ -785,7 +785,7 @@
    "D065:0468"
   ],
   "ja": "「ナマイキ、やっつける！」",
-  "en": ""
+  "en": "\"Cheeky, I beat you!\""
  },
  {
   "id": 984,
@@ -793,7 +793,7 @@
    "D065:04b8"
   ],
   "ja": "「がんじょうな鉄のとびらだ…\n　これが開かなきゃ絶対中には\n　入れないな。」",
-  "en": ""
+  "en": "\"A sturdy iron door...\nIf this doesn't open, there's no way\nto get inside.\""
  },
  {
   "id": 985,
@@ -802,7 +802,7 @@
    "D066:04fe"
   ],
   "ja": "「やっつけてやるー！」",
-  "en": ""
+  "en": "\"I'll beat youuu!\""
  },
  {
   "id": 986,
@@ -811,7 +811,7 @@
    "D066:054c"
   ],
   "ja": "「くそ～もう一回やろーよ。」",
-  "en": ""
+  "en": "\"Dang~ let's go one more time.\""
  },
  {
   "id": 987,
@@ -820,7 +820,7 @@
    "D066:0576"
   ],
   "ja": "「いいよ。」\n「ダメだよ。」",
-  "en": ""
+  "en": "\"Okay.\"\n\"No way.\""
  },
  {
   "id": 988,
@@ -829,7 +829,7 @@
    "D066:05d0"
   ],
   "ja": "「あとちょっとなんだよね～。\n　ね、もう一回！」",
-  "en": ""
+  "en": "\"I was so close~\nCome on, one more time!\""
  },
  {
   "id": 989,
@@ -838,7 +838,7 @@
    "D066:0612"
   ],
   "ja": "「しかたない。」\n「ダメ～。」",
-  "en": ""
+  "en": "\"Fine.\"\n\"Nooo~\""
  },
  {
   "id": 990,
@@ -847,7 +847,7 @@
    "D066:067e"
   ],
   "ja": "「勝てない～～！うわ～～ん！」",
-  "en": ""
+  "en": "\"I can't wiiin~! Waaaah~!\""
  },
  {
   "id": 991,
@@ -856,7 +856,7 @@
    "D066:06a8"
   ],
   "ja": "「勝ってどうするのさ。」",
-  "en": ""
+  "en": "\"What would you do if you won?\""
  },
  {
   "id": 992,
@@ -865,7 +865,7 @@
    "D066:06d0"
   ],
   "ja": "「え？う、うーん。どうしよ。」",
-  "en": ""
+  "en": "\"Huh? Uhh, hmm. What would I do?\""
  },
  {
   "id": 993,
@@ -874,7 +874,7 @@
    "D066:06f6"
   ],
   "ja": "「どうしよ…って何もないのか？」",
-  "en": ""
+  "en": "\"What would you do... you've got nothing?\""
  },
  {
   "id": 994,
@@ -883,7 +883,7 @@
    "D066:071e"
   ],
   "ja": "「何となくなんだ。ヒマだし。」",
-  "en": ""
+  "en": "\"It's just for no reason. I'm bored.\""
  },
  {
   "id": 995,
@@ -892,7 +892,7 @@
    "D066:0748"
   ],
   "ja": "「はぁ…。ヒマなら街へおいで。\n　色んなデジモンがいるぜ。」",
-  "en": ""
+  "en": "\"Sigh... If you're bored, come to the town.\nThere are all kinds of Digimon there.\""
  },
  {
   "id": 996,
@@ -901,7 +901,7 @@
    "D066:078c"
   ],
   "ja": "「へえー、いいな。行くよ。\n　ぼくパタモン。また後でね！」",
-  "en": ""
+  "en": "\"Whoa, sounds good. I'll go.\nI'm Patamon. See you later!\""
  },
  {
   "id": 997,
@@ -909,7 +909,7 @@
    "D066:036e"
   ],
   "ja": "パタモンが街に参加した！！！",
-  "en": ""
+  "en": "Patamon joined the town!!!"
  },
  {
   "id": 998,
@@ -917,7 +917,7 @@
    "D066:03a2"
   ],
   "ja": "「なんだい、つまんないの！」",
-  "en": ""
+  "en": "\"What, you're no fun!\""
  },
  {
   "id": 999,
@@ -925,6 +925,6 @@
    "D066:03ce"
   ],
   "ja": "「おう、来るか！」",
-  "en": ""
+  "en": "\"Oh, you're coming!\""
  }
 ]

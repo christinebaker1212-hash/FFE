@@ -1,0 +1,229 @@
+@0
+"Welcome!
+What can I do for you?"
+@1
+"Preparing for business."
+@2
+"I want to buy."
+"I want to sell."
+"Maybe next time."
+@3
+"I want to buy."
+"Maybe next time."
+@4
+"Come again!"
+@5
+"Did you come here just to harass me!?"
+@6
+Bits on hand{X:84}{0A:00}
+@7
+Merit Points{X:96}{0B:00}
+@8
+"Is there something you'd like?"
+@9
+"Which one do you want to sell?"
+@10
+"Thank you very much."
+@11
+"Is there anything else I can do for you?"
+@12
+"We have no more stock."
+@13
+"I gave you a discount of {10:00}."
+@14
+"Wow, you came, you came~
+What are you gonna do?"
+@15
+"I have nothing to sell right now, aru."
+@16
+"I want to buy."
+"I want to sell."
+"Maybe next time."
+@17
+"I want to buy."
+"Maybe next time."
+@18
+"Yay, come again~"
+@19
+"Aww, what? Phooey."
+@20
+Bits on hand{X:72}{0A:00}x
+@21
+Merit Points{X:96}{0B:00}x
+@22
+"Buy lots of stuff, okay?"
+@23
+"Is there something you don't need anymore?"
+@24
+"Yay, thank you."
+@25
+"Is there anything else?"
+@26
+"I have nothing left to sell, aru."
+@27
+"{01:0A}{06:00}{01:01} is still teeny, huh?
+I'll knock {10:00} Bits off for you~"
+@28
+"Welcome."
+@29
+"Come again."
+@30
+"Window-shopping isn't nice."
+@31
+"What will you buy?"
+@32
+"You're selling to me?"
+@33
+"Thank you."
+@34
+"Anything else you need?"
+@35
+"{01:0A}{06:00}{01:01} needs to hurry up
+and grow big.
+All right, I'll knock {10:00} Bits off."
+@36
+"Welcome, piyo.
+What will you do, piyo?"
+@37
+"Thank you as always, piyo."
+@38
+"Ugh, just looking, piyo!?"
+@39
+"Pick one, piyo."
+@40
+"I'll buy anything, piyo."
+@41
+"Thank you, piyo."
+@42
+"Will you keep going, piyo?"
+@43
+"{01:0A}{06:00}{01:01} is a kid, piyo.
+I'll knock {10:00} Bits off for you, piyo."
+@44
+"Hey there, welcome.
+What'll it be?"
+@45
+"Thank you. Please come again."
+@46
+"...Next time you come, then."
+@47
+"Now then, which one will it be?"
+@48
+"What is it you'd like to sell?"
+@49
+"Is there more?"
+@50
+"Oh my, {01:0A}{06:00}{01:01} is little,
+so I'll have to give you {10:00} Bits off."
+@51
+"Hmph, so you've come.
+My wares can't be found anywhere but here.
+Buy as much as you like... Heh heh heh..."
+@52
+"Heh heh heh... Save up your money and come back."
+@53
+"Wha...! You, are you just window-shopping!?"
+@54
+"Buy whatever you like."
+@55
+"I don't take junk. Heh heh..."
+@56
+"Heh heh... Do be careful out there."
+@57
+"You... Do you still want something?"
+@58
+"Heh heh... {01:0A}{06:00}{01:01},
+for your sake I'll knock off {10:00} Bits.
+How about that?"
+@59
+"Ooh, you customer!"
+@60
+"Next time buy more!"
+@61
+"You, cheapskate!"
+@62
+"Buy everything!"
+@63
+"Sell anything!"
+@64
+"Aaall right, good!"
+@65
+"You got anything else?"
+@66
+"{01:0A}{06:00}{01:01}, you a shrimp!
+I knock {10:00} Bits off."
+@67
+"My items is supa-dupa amazin'!"
+grovel grovel."
+@68
+"Please come agaaain, or so they say. Grovel grovel."
+@69
+"Aaah, you're going home already, grovel grovel?"
+@70
+"Whiiich one is it you want?"
+@71
+"Here you go, here you go."
+@72
+"For real? Grovel?"
+@73
+"Anything else? Is there? Huh? Grovel?"
+@74
+"Ooh? A kid? A discount?
+That'll be minus {10:00} Bits, yesss."
+@75
+"I done gathered stuff that's handy for livin'.
+Whaddaya think?"
+@76
+"Y'all come back now."
+@77
+"You makin' fun of me?"
+@78
+"What'll ya have?"
+@79
+"Which one'll it be?"
+@80
+"Much obliged."
+@81
+"You still got more?"
+@82
+"Well now, {01:0A}{06:00}{01:01} is a tiny thing.
+I'll knock {10:00} Bits off for ya."
+@83
+"Now is your big chance, aru.
+Buy as much as you like!"
+@84
+"Please come again, aru."
+@85
+"You plan to get in the way of business, aru?"
+@86
+"Which one will you take?"
+@87
+"What will you sell, aru?"
+@88
+"Thank you, aru!"
+@89
+"You need anything else, aru?"
+@90
+"Oh my, {01:0A}{06:00}{01:01} is a child, aru.
+{10:00} Bits off, as a special service!"
+@91
+"Welcooome."
+@92
+"Come again, okay?"
+@93
+"That's mean, you're not buying?"
+@94
+"What will it be?"
+@95
+"Which one will you sell?"
+@96
+"Is there anything else?"
+@97
+"Hm, {01:0A}{06:00}{01:01} is smaller than me.
+I'll knock {10:00} Bits off for you."
+@98
+{01:07}Coelamon{01:01}
+"This here is the item shop."
+@99
+{01:07}Coelamon{01:01}
+"Come again, now."

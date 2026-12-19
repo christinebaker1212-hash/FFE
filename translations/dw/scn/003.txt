@@ -1,0 +1,238 @@
+@300
+"I hope they're all right...
+Okay, let's go in!"
+@301
+{01:07}Market Shopkeeper{01:01}
+"Please do something soon, aru."
+@302
+"There's nothing left in the tunnel...
+Should we run straight through? What do we do?"
+@303
+"Let's go!"
+"Let's not."
+@304
+"You don't know your place!"
+@305
+"What do you say I did, huh!?"
+@306
+{01:07}???{01:01}
+"Haaalt right there!!!"
+@307
+"Thish one ish called Igamon!"
+@308
+"I take it you are Sir {01:06}{05:00}{01:01}...
+and Sir {01:0A}{06:00}{01:01}!"
+@309
+"Your reputation ish heard ash far away ash
+the Iga village. Pleashe, would you crossh
+shwords with thish one!"
+@310
+"Sure."
+"Later."
+@311
+"Heh, it shan't be sho eashy!"
+@312
+"Your shkill ish ash great ash they shay!
+Pleashe, take thish one ash your pupil!"
+@313
+"Pupil...? Oh, a student. That's a problem.
+But if you help build the town, sure."
+@314
+"Undershtood. That too ish worthy
+training. Thish one shall do hish besht."
+@315
+Igamon joined the town!!!
+@316
+"Mukiiii!"
+@317
+"Why am I here, you ask!?"
+@318
+"Hey, {01:06}{05:00}{01:01}!
+I tried to make myself a harem in town,
+and they threw me out!"
+@319
+"Tch... Oh yeah, I hear you're
+doing pretty well lately, huh?
+I'll sell you something good, ook!"
+@320
+"It's the oh-so-precious {01:06}Golden Banana{01:01}.
+For now, it's 50000 Bits.
+No loans, mukiki."
+@321
+"Pay."
+"Don't pay."
+@322
+"Are you an idiot? You collected too much!"
+@323
+"Oops, my items are full."
+@324
+"Muki, thanks for your business~"
+@325
+"People gotta spend money while it's alive."
+@326
+"I'll twist you up in one move!"
+@327
+"Tee hee, not knowing anything..."
+@328
+"Stop it, come on!"
+@329
+"Bullying isn't cool, you know."
+@330
+"Listen to me, please!"
+@331
+"Looks like I can beat you!"
+@332
+`
+{X:84}MP Stand
+@333
+"A machine that restores MP, huh."
+@334
+Restore 100 MP{X:170}200 Bits
+Restore 1000 MP{X:164}1800 Bits
+Don't use
+@335
+MP was restored!
+@336
+"Not enough money, huh."
+@337
+"Let's not."
+@338
+"Ah, the bridge!"
+@339
+"You want to fight me?"
+@340
+"You're awfully cheeky, aren't you."
+@341
+"Wh-what are you going to do?"
+@342
+"I'm gonna tell on you!"
+@343
+"Ahh~ youse, are youse perhapsh the
+pershon makin' the town?"
+@344
+"Yeah, so?"
+@345
+"Hmm, youse're lucky to meet meshelf, youse."
+@346
+"Meshelf may not look it, but I'm Perfect.
+So~ if youse win a match againsht meshelf,
+I'll help with the town?"
+@347
+"All right, you're on."
+"...I just remembered something I have to do."
+@348
+"I'm shtunned. A total losh for meshelf.
+Then I'll shee youse in town."
+@349
+Piccolomon joined the town!!!
+@350
+"Hmm, what a coward.
+Let'sh meet again shome time."
+@351
+"Come on, señorita!"
+@352
+"What's up? Amigo!"
+@353
+"Ookie, ookie!"
+@354
+"Ooh-hoh!"
+@355
+"Shaaah!"
+@356
+"Swiiiiiish!"
+@357
+"Shoo, shoo!"
+@358
+"I'm not playing with you anymore!"
+@359
+"Ookyaaa, ooh-hoh ooh-hoh!"
+@360
+"Oohohoho, oohooey!"
+@361
+"Are-o you-o a Digimon-o?"
+@362
+"How, are, you? Where'd you come from?"
+@363
+"Don't make fun of me!"
+@364
+"I'm gonna chomp-chomp you!"
+@365
+"Hmm, if we leave it like this,
+it really looks like it'll wither."
+@366
+"If only it would rain..."
+@367
+"Huh, that's unusual. There's a sprout."
+@368
+"Hm? I think it moved a bit just now...
+Is this the strange plant everyone talks about?"
+@369
+"But it's a bit droopy.
+If this keeps up, it'll wither."
+@370
+Use an item?
+@371
+"Let's try using one."
+"Don't use one."
+@372
+"Nothing I have now will work."
+@373
+"This won't do any good..."
+@374
+"Kekekeke!"
+@375
+"Yo! I'm Vegiemon!"
+@376
+"That startled me~ A plant Digimon..."
+@377
+"Keke, by the way, do you like veggies?"
+@378
+"What, all of a sudden...? Veggies?
+Hmm..."
+@379
+"I like them."
+"I hate them."
+@380
+"...Let's not."
+@381
+"Oh, nobody who likes veggies is a bad guy."
+@382
+"No good, no good! Veggies are great!"
+@383
+"???"
+@384
+"All right, it's decided. I'm following you!"
+@385
+"Ugh, pushy guy... Wait a sec!"
+@386
+"Then I won't follow you! See ya!"
+@387
+"You're way too fickle!"
+@388
+"Huuuh? So what am I supposed to do?"
+@389
+"Um, come to the town and help out!"
+@390
+"Kekeke, sure! Anyway, I'm already
+bored of staying here. Keke!"
+@391
+Vegiemon joined the town!!!
+@392
+"Grrrr..."
+@393
+"Grrrr...r...r?"
+@394
+"Some...thing... something...
+Something's coming back to me!"
+@395
+"I used to live in the town long ago.
+You smell like the town, you know."
+@396
+"No way."
+@397
+"Scary, huh? Before I knew it, I'd left
+the town and lost my memory, too."
+@398
+"But thanks to you, I remember everything!"
+@399
+"I'm going back to the town. That's okay, right?"

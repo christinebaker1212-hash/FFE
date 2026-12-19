@@ -6,7 +6,7 @@
    "D002:06c4"
   ],
   "ja": "「ムシャムシャ…なかなか…」",
-  "en": ""
+  "en": "\"Munch munch... Not bad...\""
  },
  {
   "id": 201,
@@ -15,7 +15,7 @@
    "D002:06ea"
   ],
   "ja": "「フゥー、それじゃ戦うとしよう。」",
-  "en": ""
+  "en": "\"Phew, now then, let's fight.\""
  },
  {
   "id": 202,
@@ -24,7 +24,7 @@
    "D002:0744"
   ],
   "ja": "「かなわないね。どうしよう。」",
-  "en": ""
+  "en": "\"I can't win. What do I do?\""
  },
  {
   "id": 203,
@@ -33,7 +33,7 @@
    "D002:0770"
   ],
   "ja": "「…食った分、街に来て働けよな！」",
-  "en": ""
+  "en": "\"...You'd better come to town and work off what you ate!\""
  },
  {
   "id": 204,
@@ -42,7 +42,7 @@
    "D002:07a2"
   ],
   "ja": "「ふむ、そうしよう。ボクは虫デジモンの\n　クネモンだ。ヨロシク。」",
-  "en": ""
+  "en": "\"Hmm, I'll do that. I'm Kunemon,\na bug Digimon. Nice to meet you.\""
  },
  {
   "id": 205,
@@ -51,7 +51,7 @@
    "D003:0732"
   ],
   "ja": "クネモンが街に参加した！！！",
-  "en": ""
+  "en": "Kunemon joined the town!!!"
  },
  {
   "id": 206,
@@ -60,7 +60,7 @@
    "D003:0768"
   ],
   "ja": "「今度は持ってきてよ。」",
-  "en": ""
+  "en": "\"Bring some next time.\""
  },
  {
   "id": 207,
@@ -69,7 +69,7 @@
    "D003:03c6"
   ],
   "ja": "「おらおらー！」",
-  "en": ""
+  "en": "\"Hey hey heyyy!\""
  },
  {
   "id": 208,
@@ -78,7 +78,7 @@
    "D003:03ec"
   ],
   "ja": "「っだらぁー！」",
-  "en": ""
+  "en": "\"Raaaagh!\""
  },
  {
   "id": 209,
@@ -87,7 +87,7 @@
    "D003:0412"
   ],
   "ja": "「いただき！」",
-  "en": ""
+  "en": "\"Got it!\""
  },
  {
   "id": 210,
@@ -96,7 +96,7 @@
    "D003:0436"
   ],
   "ja": "「もらったぁーっ！」",
-  "en": ""
+  "en": "\"It's miiine!\""
  },
  {
   "id": 211,
@@ -105,7 +105,7 @@
    "D003:0470"
   ],
   "ja": "{01:07}？？？{01:01}\n「…………」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"...........\""
  },
  {
   "id": 212,
@@ -114,7 +114,7 @@
    "D003:0498"
   ],
   "ja": "{01:07}？？？{01:01}\n「………花です。」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"......I'm a flower.\""
  },
  {
   "id": 213,
@@ -123,7 +123,7 @@
    "D003:04c6"
   ],
   "ja": "{01:07}？？？{01:01}\n「………ボクは花ですよ。」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"......I am a flower, you know.\""
  },
  {
   "id": 214,
@@ -132,7 +132,7 @@
    "D003:04fc"
   ],
   "ja": "{01:07}？？？{01:01}\n「花なんだってば！しつこいなー！」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"I said I'm a flower! You're so pushy!\""
  },
  {
   "id": 215,
@@ -141,7 +141,7 @@
    "D003:0576"
   ],
   "ja": "「あーもう！僕は戦いがキライなんだよー。」",
-  "en": ""
+  "en": "\"Oh, come on! I hate fighting!\""
  },
  {
   "id": 216,
@@ -150,7 +150,7 @@
    "D003:05ac"
   ],
   "ja": "「じゃあさ…」",
-  "en": ""
+  "en": "\"Well then...\""
  },
  {
   "id": 217,
@@ -159,7 +159,7 @@
    "D003:05c4"
   ],
   "ja": "「街に来なよ。街の中は平和だぜ。」",
-  "en": ""
+  "en": "\"Come to the town. It's peaceful in town.\""
  },
  {
   "id": 218,
@@ -168,7 +168,7 @@
    "D003:05f2"
   ],
   "ja": "「街？」",
-  "en": ""
+  "en": "\"Town?\""
  },
  {
   "id": 219,
@@ -177,7 +177,7 @@
    "D003:0600"
   ],
   "ja": "「面白そうだなー。いいかもね、うん！\n　ボク、パルモン。役に立ってみせるよ！」",
-  "en": ""
+  "en": "\"Sounds like fun. Might be nice, yeah!\nI'm Palmon. I'll show you I can be useful!\""
  },
  {
   "id": 220,
@@ -186,7 +186,7 @@
    "D003:0694"
   ],
   "ja": "パルモンが街に参加した！！！",
-  "en": ""
+  "en": "Palmon joined the town!!!"
  },
  {
   "id": 221,
@@ -196,7 +196,7 @@
    "D005:00a6"
   ],
   "ja": "「ん、字がきざんであるぞ。」",
-  "en": ""
+  "en": "\"Hm, there's writing carved here.\""
  },
  {
   "id": 222,
@@ -206,7 +206,7 @@
    "D005:00ce"
   ],
   "ja": "　\n　　　　　　　ルスだ！帰れ！",
-  "en": ""
+  "en": "`\n{X:84}Nobody's home! Go away!"
  },
  {
   "id": 223,
@@ -216,7 +216,7 @@
    "D005:0102"
   ],
   "ja": "「誰か住んでるのか？」",
-  "en": ""
+  "en": "\"Does somebody live here?\""
  },
  {
   "id": 224,
@@ -226,7 +226,7 @@
    "D005:0142"
   ],
   "ja": "{01:07}？？？{01:01}\n「サルも木から…」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"Even monkeys fall from trees...\""
  },
  {
   "id": 225,
@@ -236,7 +236,7 @@
    "D005:0166"
   ],
   "ja": "{01:07}？？？{01:01}\n「フライング・ニー・ドローップ！！！」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"Flying... Knee... Droooop!!!\""
  },
  {
   "id": 226,
@@ -246,7 +246,7 @@
    "D005:01fa"
   ],
   "ja": "「ウキッ、この俺様が負け…いやいや、\n　キサマらたいしたことないな！」",
-  "en": ""
+  "en": "\"Ook, I, the great me, lost... No, no,\nyou lot are nothing special!\""
  },
  {
   "id": 227,
@@ -256,7 +256,7 @@
    "D005:0254"
   ],
   "ja": "「…負けおしみ言ってらぁ。\n　不意打ちしかけてきたくせに…」",
-  "en": ""
+  "en": "\"...Listen to the sore loser.\nAnd after a sneak attack, too...\""
  },
  {
   "id": 228,
@@ -266,7 +266,7 @@
    "D005:02a4"
   ],
   "ja": "「ムキキ！くぅ～こうなったら…」",
-  "en": ""
+  "en": "\"Mukiki! Grr... If it's come to this...\""
  },
  {
   "id": 229,
@@ -276,7 +276,7 @@
    "D005:02ca"
   ],
   "ja": "「キサマらの街で俺様の実力を\n　思い知らせてやるっ！見てろよウキッ！」",
-  "en": ""
+  "en": "\"I'll show you what I can really do\nin that town of yours! Just watch, ook!\""
  },
  {
   "id": 230,
@@ -286,7 +286,7 @@
    "D005:0356"
   ],
   "ja": "エテモンが街に参加した！！！",
-  "en": ""
+  "en": "Etemon joined the town!!!"
  },
  {
   "id": 231,
@@ -295,7 +295,7 @@
    "D005:0384"
   ],
   "ja": "「痛い目を見るだけですよ。」",
-  "en": ""
+  "en": "\"You'll only get hurt.\""
  },
  {
   "id": 232,
@@ -304,7 +304,7 @@
    "D005:03b6"
   ],
   "ja": "「まったく…、子供ですね。」",
-  "en": ""
+  "en": "\"Honestly... What a child.\""
  },
  {
   "id": 233,
@@ -313,7 +313,7 @@
    "D005:03e8"
   ],
   "ja": "「まあ、かるくお相手しましょうか。」",
-  "en": ""
+  "en": "\"Well, I suppose I'll go easy on you.\""
  },
  {
   "id": 234,
@@ -322,7 +322,7 @@
    "D005:0422"
   ],
   "ja": "「そのハナ、へしおってやるっ！」",
-  "en": ""
+  "en": "\"I'll break that big nose of yours!\""
  },
  {
   "id": 235,
@@ -331,7 +331,7 @@
    "D005:0458"
   ],
   "ja": "「ボキッてしてやるぞ～！」",
-  "en": ""
+  "en": "\"I'm gonna snap it in two~!\""
  },
  {
   "id": 236,
@@ -340,7 +340,7 @@
    "D006:0b96"
   ],
   "ja": "「まけるもんか～！」",
-  "en": ""
+  "en": "\"I won't lose~!\""
  },
  {
   "id": 237,
@@ -349,7 +349,7 @@
    "D006:0bbc"
   ],
   "ja": "「こっちくんな！あっちへ行けよっ！」",
-  "en": ""
+  "en": "\"Don't come here! Go away!\""
  },
  {
   "id": 238,
@@ -358,7 +358,7 @@
    "D006:0bf2"
   ],
   "ja": "「もう、あったまきたかんな～！」",
-  "en": ""
+  "en": "\"That's it, now I'm really mad~!\""
  },
  {
   "id": 239,
@@ -367,7 +367,7 @@
    "D006:0c24"
   ],
   "ja": "「一発ぶったら、一発ぶつぞ！」",
-  "en": ""
+  "en": "\"You hit me once, I hit you once!\""
  },
  {
   "id": 240,
@@ -376,7 +376,7 @@
    "D006:0c54"
   ],
   "ja": "「やれるもんなら、やってみろよ！」",
-  "en": ""
+  "en": "\"Try it if you think you can!\""
  },
  {
   "id": 241,
@@ -385,7 +385,7 @@
    "D006:0d30"
   ],
   "ja": "「んん？{01:06}{05:00}{01:01}か。\n　もう橋は直ったようじゃな。」",
-  "en": ""
+  "en": "\"Hmm? {01:06}{05:00}{01:01}, is it?\nLooks like the bridge is fixed now.\""
  },
  {
   "id": 242,
@@ -394,7 +394,7 @@
    "D006:0d68"
   ],
   "ja": "「おぬしら、街をつくっとるらしいな。」",
-  "en": ""
+  "en": "\"I hear you folks are building a town.\""
  },
  {
   "id": 243,
@@ -403,7 +403,7 @@
    "D006:0d94"
   ],
   "ja": "「そこでひとつたのみがあるんじゃ。\n　わしがおぬしを助けたように、\n　おぬしもまた、わしを助けてほしい。」",
-  "en": ""
+  "en": "\"So I have one favor to ask.\nJust as I helped you,\nI want you to help me in turn.\""
  },
  {
   "id": 244,
@@ -415,7 +415,7 @@
    "D118:022e"
   ],
   "ja": "「？」",
-  "en": ""
+  "en": "\"?\""
  },
  {
   "id": 245,
@@ -424,7 +424,7 @@
    "D006:0e14"
   ],
   "ja": "「街をつくることは、この島を救うこと。\n　みんなが助かる。わしも助かる。\n　わかるのう？」",
-  "en": ""
+  "en": "\"Building the town is saving this island.\nEveryone is saved. I am saved, too.\nYou understand, don't you?\""
  },
  {
   "id": 246,
@@ -433,7 +433,7 @@
    "D006:0e7e"
   ],
   "ja": "「街に来てくれるってこと？」",
-  "en": ""
+  "en": "\"You mean you'll come to the town?\""
  },
  {
   "id": 247,
@@ -442,7 +442,7 @@
    "D006:0ea6"
   ],
   "ja": "「うむ。ではおぬしの街へ行くとしよう。」",
-  "en": ""
+  "en": "\"Mm. Then I'll go to your town.\""
  },
  {
   "id": 248,
@@ -451,7 +451,7 @@
    "D006:0f34"
   ],
   "ja": "シーラモンが街に参加した！！！",
-  "en": ""
+  "en": "Coelamon joined the town!!!"
  },
  {
   "id": 249,
@@ -459,7 +459,7 @@
    "D006:05ca"
   ],
   "ja": "「んん？おぬし、もしかして人間か？」",
-  "en": ""
+  "en": "\"Hmm? Are you perhaps a human?\""
  },
  {
   "id": 250,
@@ -467,7 +467,7 @@
    "D006:05f4"
   ],
   "ja": "「わしに会えるなんてめずらシーラ。\n　わしは魚デジモンのシーラモン。もしや、\n　わざわざ会いに来てくれたのか？」",
-  "en": ""
+  "en": "\"Meeting me is quite Coela-rare.\nI am Coelamon, a fish Digimon. Could it be\nthat you came all this way to see me?\""
  },
  {
   "id": 251,
@@ -475,7 +475,7 @@
    "D006:0676"
   ],
   "ja": "「探したぜ！」\n「ぐうぜんさ。」",
-  "en": ""
+  "en": "\"I was looking for you!\"\n\"Just a coincidence.\""
  },
  {
   "id": 252,
@@ -483,7 +483,7 @@
    "D006:06aa"
   ],
   "ja": "「ほっほーそうかそうか！」",
-  "en": ""
+  "en": "\"Oh ho ho, is that so, is that so!\""
  },
  {
   "id": 253,
@@ -491,7 +491,7 @@
    "D006:06dc"
   ],
   "ja": "「ふふ…わしにはわかるぞ。\n　照れなくてもよいのに。」",
-  "en": ""
+  "en": "\"Heh heh... I can tell.\nNo need to be shy.\""
  },
  {
   "id": 254,
@@ -499,7 +499,7 @@
    "D006:071a"
   ],
   "ja": "「おぬしの目的はだいたい分かるぞ。\n　上流の橋が壊れとる。だが向こうへ渡り\n　たい…そうじゃろう？」",
-  "en": ""
+  "en": "\"I've a good idea what you're after.\nThe bridge upstream is broken. But you\nwant to cross over... Am I right?\""
  },
  {
   "id": 255,
@@ -507,7 +507,7 @@
    "D006:07a4"
   ],
   "ja": "「ふむ、よいじゃろ。\n　わしがなんとかしよう。」",
-  "en": ""
+  "en": "\"Hmm, very well.\nI'll do something about it.\""
  },
  {
   "id": 256,
@@ -515,7 +515,7 @@
    "D006:07e8"
   ],
   "ja": "「はは、また来たのか。」",
-  "en": ""
+  "en": "\"Ha ha, back again, are you?\""
  },
  {
   "id": 257,
@@ -523,7 +523,7 @@
    "D006:089c"
   ],
   "ja": "「さあ、わしらの頭を渡っていけ。\n　エンリョすることはないぞ、ほれほれ。」",
-  "en": ""
+  "en": "\"Now, cross over on our heads.\nNo need to hold back, go on, go on.\""
  },
  {
   "id": 258,
@@ -531,7 +531,7 @@
    "D006:090e"
   ],
   "ja": "「よーし、行くぞ！」",
-  "en": ""
+  "en": "\"All right, let's go!\""
  },
  {
   "id": 259,
@@ -539,7 +539,7 @@
    "D006:0a1a"
   ],
   "ja": "「世の中、助け合いの気持ちが大切じゃ。\n　また会おうな～。」",
-  "en": ""
+  "en": "\"In this world, helping one another is what\nmatters. Let's meet again~\""
  },
  {
   "id": 260,
@@ -548,7 +548,7 @@
    "D007:0b04"
   ],
   "ja": "「おっ、そうだ。」",
-  "en": ""
+  "en": "\"Oh, that's right.\""
  },
  {
   "id": 261,
@@ -559,7 +559,7 @@
    "D097:028c"
   ],
   "ja": "{01:06}湖のぬしの笛{01:01}をつかいますか？",
-  "en": ""
+  "en": "Use the {01:06}Lake Master's Flute{01:01}?"
  },
  {
   "id": 262,
@@ -570,7 +570,7 @@
    "D097:02ba"
   ],
   "ja": "「笛をふく。」\n「笛をふかない。」",
-  "en": ""
+  "en": "\"Blow the flute.\"\n\"Don't blow the flute.\""
  },
  {
   "id": 263,
@@ -579,7 +579,7 @@
    "D007:0c0e"
   ],
   "ja": "「わが友よ、私の力が必要か？」",
-  "en": ""
+  "en": "\"My friend, do you need my power?\""
  },
  {
   "id": 264,
@@ -588,7 +588,7 @@
    "D007:0c3c"
   ],
   "ja": "「向こう岸に乗せてって。」",
-  "en": ""
+  "en": "\"Take me to the far shore.\""
  },
  {
   "id": 265,
@@ -597,7 +597,7 @@
    "D007:0c62"
   ],
   "ja": "「お安いご用。さあ乗った。」",
-  "en": ""
+  "en": "\"Easily done. Now, climb aboard.\""
  },
  {
   "id": 266,
@@ -606,7 +606,7 @@
    "D007:0d92"
   ],
   "ja": "「シードラモン！」",
-  "en": ""
+  "en": "\"Seadramon!\""
  },
  {
   "id": 267,
@@ -615,7 +615,7 @@
    "D007:0dac"
   ],
   "ja": "「また会ったな。\n　何か願い事があるか？」",
-  "en": ""
+  "en": "\"We meet again.\nDo you have a wish?\""
  },
  {
   "id": 268,
@@ -625,7 +625,7 @@
    "D007:0df2"
   ],
   "ja": "「友達になろう。」\n「技を教えてくれ！」\n「アイテムがほしい。」",
-  "en": ""
+  "en": "\"Let's be friends.\"\n\"Teach me a move!\"\n\"I want an item.\""
  },
  {
   "id": 269,
@@ -634,7 +634,7 @@
    "D007:0e4a"
   ],
   "ja": "「私とお前はもう友達だ。\n　他の願いは？」",
-  "en": ""
+  "en": "\"You and I are already friends.\nAny other wish?\""
  },
  {
   "id": 270,
@@ -644,7 +644,7 @@
    "D008:07d6"
   ],
   "ja": "「う、うわぁー！湖のぬしだぁっ！」",
-  "en": ""
+  "en": "\"Wh-whoaaa! It's the master of the lake!\""
  },
  {
   "id": 271,
@@ -653,7 +653,7 @@
    "D007:0f16"
   ],
   "ja": "「ふぅー…いかにも。私はシードラモン。\n　最近釣りばっかりしてるのはお前だな？\n　まぁいい、何か願い事があるか？」",
-  "en": ""
+  "en": "\"Phew... Indeed. I am Seadramon.\nYou're the one who's been fishing so much\nlately? No matter. Do you have a wish?\""
  },
  {
   "id": 272,
@@ -662,7 +662,7 @@
    "D007:0f90"
   ],
   "ja": "「ええっ！…さすがはぬしだな、すげー。\n　えーと、それじゃあ。」",
-  "en": ""
+  "en": "\"Whoa! ...You really are the master, wow.\nUmm, well then.\""
  },
  {
   "id": 273,
@@ -670,7 +670,7 @@
    "D007:0562"
   ],
   "ja": "「よーし、よかろう。」",
-  "en": ""
+  "en": "\"Very well, so be it.\""
  },
  {
   "id": 274,
@@ -678,7 +678,7 @@
    "D007:057e"
   ],
   "ja": "「お前と私は今から友達だ。しるしとして\n　この笛をあげよう。」",
-  "en": ""
+  "en": "\"From now on, you and I are friends.\nAs a token, I will give you this flute.\""
  },
  {
   "id": 275,
@@ -688,7 +688,7 @@
    "D138:0c44"
   ],
   "ja": "「しまった、アイテムがいっぱいだ。\n　捨てなきゃ。」",
-  "en": ""
+  "en": "\"Oh no, my items are full.\nI'll have to throw something away.\""
  },
  {
   "id": 276,
@@ -696,7 +696,7 @@
    "D007:0624"
   ],
   "ja": "{01:06}湖のぬしの笛{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got the {01:06}Lake Master's Flute{01:01}!"
  },
  {
   "id": 277,
@@ -704,7 +704,7 @@
    "D007:064a"
   ],
   "ja": "「それを湖の近くで吹いてくれれば、いつ\n　でも私は現われる。友達として、湖の\n　向こうへ渡してあげよう。」",
-  "en": ""
+  "en": "\"If you blow it near the lake, I will\nappear any time. As your friend, I will\ncarry you across the lake.\""
  },
  {
   "id": 278,
@@ -712,7 +712,7 @@
    "D007:06bc"
   ],
   "ja": "「へぇー、むこうに行けるのか！\n　サンキュ。」",
-  "en": ""
+  "en": "\"Whoa, I can go over there!\nThanks.\""
  },
  {
   "id": 279,
@@ -720,7 +720,7 @@
    "D007:06f2"
   ],
   "ja": "「湖の向こうには、少し変わった森がある\n　のだが、今すぐ行ってみるか？」",
-  "en": ""
+  "en": "\"Across the lake there is a rather strange\nforest. Would you like to go right now?\""
  },
  {
   "id": 280,
@@ -728,7 +728,7 @@
    "D007:074c"
   ],
   "ja": "「お、行く行く！」\n「今度準備してから来るよ。」",
-  "en": ""
+  "en": "\"Oh, I'll go, I'll go!\"\n\"I'll come after I get ready.\""
  },
  {
   "id": 281,
@@ -736,7 +736,7 @@
    "D007:0788"
   ],
   "ja": "「うむ、ではこの技を伝授しよう。」",
-  "en": ""
+  "en": "\"Mm, then I shall teach you this move.\""
  },
  {
   "id": 282,
@@ -744,7 +744,7 @@
    "D007:07c0"
   ],
   "ja": "『アクアマジック』を覚えた！",
-  "en": ""
+  "en": "Learned 'Aqua Magic'!"
  },
  {
   "id": 283,
@@ -752,7 +752,7 @@
    "D007:07f6"
   ],
   "ja": "『ウインターブラスト』を覚えた！",
-  "en": ""
+  "en": "Learned 'Winter Blast'!"
  },
  {
   "id": 284,
@@ -760,7 +760,7 @@
    "D007:0830"
   ],
   "ja": "『ギガフリーズ』を覚えた！",
-  "en": ""
+  "en": "Learned 'Giga Freeze'!"
  },
  {
   "id": 285,
@@ -768,7 +768,7 @@
    "D007:0856"
   ],
   "ja": "「むう、私から教えられる技は\n　もう無いようだ…」",
-  "en": ""
+  "en": "\"Hmm, it seems there are no more\nmoves I can teach you...\""
  },
  {
   "id": 286,
@@ -776,7 +776,7 @@
    "D007:0894"
   ],
   "ja": "「ではさらば。」",
-  "en": ""
+  "en": "\"Then farewell.\""
  },
  {
   "id": 287,
@@ -784,7 +784,7 @@
    "D007:08e2"
   ],
   "ja": "「うむ、{01:06}お供え酒{01:01}を与えよう。」",
-  "en": ""
+  "en": "\"Mm, I shall give you {01:06}Offering Sake{01:01}.\""
  },
  {
   "id": 288,
@@ -792,7 +792,7 @@
    "D007:0964"
   ],
   "ja": "{01:06}お供え酒{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}Offering Sake{01:01}!"
  },
  {
   "id": 289,
@@ -800,7 +800,7 @@
    "D007:0986"
   ],
   "ja": "「ではさらばだ。」",
-  "en": ""
+  "en": "\"Then farewell.\""
  },
  {
   "id": 290,
@@ -808,7 +808,7 @@
    "D007:09d6"
   ],
   "ja": "「それでは、私に乗りなさい。」",
-  "en": ""
+  "en": "\"Well then, climb on my back.\""
  },
  {
   "id": 291,
@@ -816,7 +816,7 @@
    "D007:0a78"
   ],
   "ja": "「ではひとまずさらばだ。」",
-  "en": ""
+  "en": "\"Then farewell for now.\""
  },
  {
   "id": 292,
@@ -825,7 +825,7 @@
    "D008:0408"
   ],
   "ja": "「ドリルトンネル…」",
-  "en": ""
+  "en": "\"Drill Tunnel...\""
  },
  {
   "id": 293,
@@ -834,7 +834,7 @@
    "D008:0440"
   ],
   "ja": "「通常」\n「オーガモード」",
-  "en": ""
+  "en": "\"Normal\"\n\"Ogre Mode\""
  },
  {
   "id": 294,
@@ -843,7 +843,7 @@
    "D008:049c"
   ],
   "ja": "「げっ、あいつ！しょうこりも無く…！」",
-  "en": ""
+  "en": "\"Ugh, that guy! He never learns...!\""
  },
  {
   "id": 295,
@@ -872,7 +872,7 @@
    "D211:02d6"
   ],
   "ja": "「ん？」",
-  "en": ""
+  "en": "\"Hm?\""
  },
  {
   "id": 296,
@@ -881,7 +881,7 @@
    "D008:0502"
   ],
   "ja": "{01:07}マーケット店主{01:01}\n「トンネルに通行料がいるなんて\n　聞いてないアルよ～。」",
-  "en": ""
+  "en": "{01:07}Market Shopkeeper{01:01}\n\"Nobody told me there's a toll\nfor the tunnel, aru~\""
  },
  {
   "id": 297,
@@ -890,7 +890,7 @@
    "D008:0570"
   ],
   "ja": "{01:07}マーケット店主{01:01}\n「あ、君は…もしや！どうにかして\n　ほしいアル～。」",
-  "en": ""
+  "en": "{01:07}Market Shopkeeper{01:01}\n\"Ah, you're... could it be! Please do\nsomething about this, aru~\""
  },
  {
   "id": 298,
@@ -899,7 +899,7 @@
    "D008:05c0"
   ],
   "ja": "「中のドリモゲモンたちは？」",
-  "en": ""
+  "en": "\"What about the Drimogemon inside?\""
  },
  {
   "id": 299,
@@ -908,6 +908,6 @@
    "D008:05e4"
   ],
   "ja": "{01:07}マーケット店主{01:01}\n「わからないアル…」",
-  "en": ""
+  "en": "{01:07}Market Shopkeeper{01:01}\n\"I don't know, aru...\""
  }
 ]
