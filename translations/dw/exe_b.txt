@@ -1,0 +1,592 @@
+@1318f8
+Lovely Attack
+@13190c
+Burning Fist
+@131920
+Death Claw
+@13192c
+Mega Flame
+@13193c
+Fox Fire
+@131954
+Electric Bzzzt
+@131964
+Abduction Beam
+@131978
+Smiley Bomb
+@131988
+Spinning Needle
+@13199c
+Magical Fire
+@1319b0
+Air Shot
+@1319c0
+Sweet Breath
+@1319cc
+Bit Bomb
+@1319d8
+Deadly Bomb
+@1319e8
+Drill Spin
+@1319f8
+Electric Thread
+@131a10
+Energy Bomb
+@131a20
+Genocide Attack
+@131a38
+Giga Destroyer
+@131a4c
+Ground Zero
+@131a5c
+Heaven's Knuckle
+@131a70
+Hell's Hand
+@131a80
+Holy Shot
+@131a94
+Bone Bone Boomerang
+@131aa4
+Hunting Cannon
+@131abc
+Hydro Pressure
+@131ad4
+Ice Arrow
+@131ae4
+Iga School Shuriken
+@131af8
+Jet Arrow
+@131b08
+Love Serenade
+@131b1c
+Mega Blaster
+@131b2c
+Meteor Wing
+@131b3c
+Endless Slapping
+@131b48
+Nightmare Syndrome
+@131b60
+Petra Fire
+@131b74
+Poison Ivy
+@131b88
+Petit Fire
+@131b98
+Scissor Arms
+@131ba8
+Sparkling Thunder
+@131bc0
+Spiral Sword
+@131bd4
+Variable Darts
+@131be8
+Volcano Strike
+@131c00
+Absolute Zero Punch
+@131c10
+Endless Cannon
+@131c20
+Crimson Flare
+@131c34
+Glacial Blast
+@131c4c
+Maelstrom
+@131c60
+High Mega Blaster
+@131c74
+Restores 500 HP.
+@131c8c
+Restores 1500 HP.
+@131ca8
+Restores 5000 HP.
+@131cc4
+Fully restores HP!
+@131cdc
+Restores 500 MP.
+@131cf4
+Restores 1500 MP.
+@131d10
+Restores 5000 MP.
+@131d2c
+Restores 1500 each of HP and MP.
+@131d50
+Cures Poison, Paralysis, Confusion, LCD.
+@131d70
+Cures status ailments, restores HP and MP!
+@131d9c
+Blocks all status changes in battle!
+@131dc0
+Revives from near-death with half HP!
+@131de4
+Cures ailments and near-death, full HP!
+@131e10
+Heals "Injury", may work on "Sickness"?
+@131e38
+Heals "Injury" and "Sickness".
+@131e54
+Raises Offense during the battle used.
+@131e78
+Raises Defense during the battle used.
+@131e9c
+Raises Speed during the battle used.
+@131ec4
+Raises all stats during the battle used.
+@131ee8
+Greatly raises Offense in that battle.
+@131f14
+Greatly raises Defense in that battle.
+@131f40
+Greatly raises Speed in that battle.
+@131f6c
+Instantly returns you to the town!
+@131f8c
+Permanently gives +50 Offense!
+@131fac
+Permanently gives +50 Defense!
+@131fcc
+Permanently gives +50 Brains!
+@131fec
+Permanently gives +50 Speed!
+@13200c
+Permanently gives +500 Max HP!
+@132030
+Permanently gives +500 Max MP!
+@132054
+Permanent +100 Offense, Brains. But...
+@132080
+Permanent +100 Defense, Speed. But...
+@1320ac
+Permanent +1000 Max HP, MP. But...
+@1320d8
+Disposable toilet. Safe even with none!
+@132104
+Just carry it to boost training results!
+@132130
+Just carry it to recover more in sleep!
+@13215c
+Carry it and enemies join less often!
+@132184
+Carry it and enemies join more often!
+@1321ac
+Walk to restore some HP, MP. No running!
+@1321d8
+Food. Fills the belly fairly well.
+@1321fc
+Food. Fills the belly quite a lot.
+@132220
+Food. Fills the belly hugely.
+@132244
+Food. Boosts training for a while!
+@132270
+Food. Relieves lots of fatigue!
+@132290
+Food. Fills the belly a little!
+@1322b4
+Food. Discipline goes way up!
+@1322d4
+Food. All stats go up!
+@1322ec
+Food. Happiness goes way up!
+@13230c
+Food. Eases fatigue, ups Discipline, Happy!
+@132338
+Food. Sells for a high price!
+@132350
+Food. Fills you up, but adds lots of weight!
+@13237c
+Food. Fully restores HP!
+@132398
+Food. Fully restores MP!
+@1323b4
+Food. Reduces weight!
+@1323cc
+Food. Restores HP and MP!
+@1323f0
+Food. Offense goes up by 20!
+@132410
+Food. Defense goes up by 20!
+@132430
+Food. Speed goes up by 20!
+@132450
+Food. Brains goes up by 20!
+@132470
+Food. HP goes up by 200!
+@132490
+Food. MP goes up by 200!
+@1324b0
+Food. Fills the belly a little.
+@1324d0
+Food. Full HP & MP, and longer life too!
+@1324fc
+Food. It does fill the belly, at least!
+@132520
+Food. Happiness up! But if you're unlucky...
+@13254c
+Food. Gives all sorts of wonderful effects!
+@132578
+Evolves into Greymon!
+@132594
+Evolves into Meramon!
+@1325ac
+Evolves into Birdramon!
+@1325c8
+Evolves into Centarumon!
+@1325e4
+Evolves into Monochromon!
+@132600
+Evolves into Drimogemon!
+@13261c
+Evolves into Tyrannomon!
+@132638
+Evolves into Devimon!
+@132650
+Evolves into Ogremon!
+@13266c
+Evolves into Leomon!
+@132684
+Evolves into Angemon!
+@1326a0
+Evolves into Bakemon!
+@1326b8
+Evolves into Kaminarimon!
+@1326d4
+Evolves into Airdramon!
+@1326f0
+Evolves into Cockatrimon!
+@13270c
+Evolves into Unimon!
+@132724
+Evolves into Kabuterimon!
+@132740
+Evolves into Kuwagamon!
+@13275c
+Evolves into Vegiemon!
+@132778
+Evolves into Igamon!
+@132790
+Evolves into Seadramon!
+@1327ac
+Evolves into Whamon!
+@1327c8
+Evolves into Shellmon!
+@1327e4
+Evolves into Coelamon!
+@132800
+Evolves into Garurumon!
+@13281c
+Evolves into Yukidarumon!
+@132838
+Evolves into Mojyamon!
+@132854
+Evolves into Nanimon!
+@13286c
+Evolves into MetalGreymon!
+@13288c
+Evolves into SkullGreymon!
+@1328ac
+Evolves into Andromon!
+@1328c8
+Evolves into Megadramon!
+@1328e4
+Evolves into Mamemon!
+@1328fc
+Evolves into MetalMamemon!
+@13291c
+Evolves into Giromon!
+@132934
+Evolves into Piccolomon!
+@132950
+Evolves into Monzaemon!
+@13296c
+Evolves into Vademon!
+@132988
+Evolves into Etemon!
+@1329a0
+Evolves into Digitamamon!
+@1329bc
+Evolves into Hououmon!
+@1329d8
+Evolves into HerculesKabuterimon!
+@1329fc
+Evolves into MegaSeadramon!
+@132a1c
+Evolves into WereGarurumon!
+@132b2c
+Evolves into Gigadramon!
+@132b48
+Evolves into Panjyamon!
+@132b64
+Evolves into MetalEtemon!
+@132a3c
+A token of friendship with Seadramon.
+@132a5c
+Lets you fish in the lake!
+@132a74
+Lets you fish in the lake, with good bites!
+@132a94
+A stone tablet left by Leomon's ancestors.
+@132ab4
+Key to the Dark Noble's Mansion.
+@132ac8
+Restores 1000 MP. It has other uses too...
+@132af0
+Key that opens the refrigerator.
+@132b0c
+Lets you read the ancient script!
+@13364c
+Heal Floppy
+@13366c
+Medium Heal Floppy
+@13368c
+Large Heal Floppy
+@1336ac
+Super Heal Floppy
+@1336cc
+MP Floppy
+@1336ec
+Medium MP Floppy
+@13370c
+Large MP Floppy
+@13372c
+Double Floppy
+@13374c
+Various Floppy
+@13376c
+All-Purpose Floppy
+@13378c
+Protection Floppy
+@1337ac
+Revive Floppy
+@1337cc
+Super Revive Floppy
+@1337ec
+Bandage
+@13380c
+Medicine
+@13382c
+Offense Plugin
+@13384c
+Defense Plugin
+@13386c
+Speed Plugin
+@13388c
+All-Purpose Plugin
+@1338ac
+Offense Plugin S
+@1338cc
+Defense Plugin S
+@1338ec
+Speed Plugin S
+@13390c
+Autopilot
+@13392c
+Offense Chip
+@13394c
+Defense Chip
+@13396c
+Brains Chip
+@13398c
+Speed Chip
+@1339ac
+HP Chip
+@1339cc
+MP Chip
+@1339ec
+Devil Chip A
+@133a0c
+Devil Chip D
+@133a2c
+Devil Chip E
+@133a4c
+Portable Toilet
+@133a6c
+Training Manual
+@133a8c
+Restful Pillow
+@133aac
+Enemy Repel Charm
+@133acc
+Enemy Lure Signal
+@133aec
+Health Sandals
+@133b0c
+Meat
+@133b2c
+Giant Meat
+@133b4c
+Prime Meat
+@133b6c
+Challenge Carrot
+@133b8c
+Sakura Bird Radish
+@133bac
+Pen-Pen-Pen Grass
+@133bcc
+Digi-Mushroom
+@133bec
+Snowbreak Mushroom
+@133c0c
+Deluxe Mushroom
+@133c2c
+Digi-Pinecone
+@133c4c
+Blue Apple
+@133c6c
+Acelaro
+@133c8c
+Golden Acorn
+@133cac
+Heavy Strawberry
+@133ccc
+Wild Sweet Chestnut
+@133cec
+Mondrake
+@133d0c
+Edible Cactus
+@133d2c
+Orange Banana
+@133d4c
+Power Herb Berry
+@133d6c
+Sturdy Herb Berry
+@133d8c
+Quick Herb Berry
+@133dac
+Wise Herb Berry
+@133dcc
+Hearty Herb Berry
+@133dec
+Calm Herb Berry
+@133e0c
+Digi-Whitebait
+@133e2c
+Digi-Carp
+@133e4c
+Digi-Trout
+@133e6c
+Black Digi-Trout
+@133e8c
+Digi-Catfish
+@133eac
+Digi-Snakehead
+@133ecc
+Rotten Meat
+@133eec
+Chance Mushroom
+@133f0c
+Rotting Melon
+@133f2c
+Gray Claw
+@133f4c
+Flame Shard
+@133f6c
+Burning Feather
+@133f8c
+Iron Hoof
+@133fac
+Monochrome Stone
+@133fcc
+Steel Drill
+@133fec
+Fang Fossil
+@13400c
+Black Feather
+@13402c
+Spiked Club
+@13404c
+Shining Mane
+@13406c
+White Feather
+@13408c
+Tattered Cloth
+@1340ac
+Electric Ring
+@1340cc
+Rainbow Flute
+@1340ec
+Weathercock
+@13410c
+Holy Horn
+@13412c
+Heavy Helmet
+@13414c
+Jagged Pincers
+@13416c
+Organic Fertilizer
+@13418c
+Iga Secret Scroll
+@1341ac
+Offering Sake
+@1341cc
+North Star Sign
+@1341ec
+Red Shell
+@13420c
+Hard Scale
+@13422c
+Mithril
+@13424c
+Ice Crystal
+@13426c
+Hair Grower
+@13428c
+Sunglasses
+@1342ac
+Metal Parts
+@1342cc
+Death-Calling Bone
+@1342ec
+Cyber Parts
+@13430c
+Mega Hand
+@13432c
+Silver Ball
+@13434c
+Metal Armor
+@13436c
+Chainsaw
+@13438c
+Small Spear
+@1343ac
+Love Bandage
+@1343cc
+Beam Gun
+@1343ec
+Golden Banana
+@13440c
+Mystery Egg
+@13442c
+Miracle Ruby
+@13444c
+Beetle Diamond
+@13446c
+Coral Charm
+@13448c
+Moonlight Mirror
+@1344ac
+Lake Master's Flute
+@1344cc
+Shabby Fishing Rod
+@1344ec
+Amazing Fishing Rod
+@13450c
+Leomon Clan Tablet
+@13452c
+Mansion Key
+@13454c
+Gear
+@13456c
+Rain Herb Berry
+@13458c
+Blood-Dripping Meat
+@1345ac
+Refrigerator Key
+@1345cc
+Ancient Decipherer
+@1345ec
+Giga Hand
+@13460c
+Noble Mane
+@13462c
+Metal Banana

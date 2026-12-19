@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn
+import disc, engine, build_scn, insert_exe, overlays, json
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -18,8 +18,21 @@ def main():
     report = []
     exe = bytearray(img.read('/SLPS_017.97'))
     engine.patch_exe(exe)
+    E = insert_exe.Image('EXE', exe, engine.EXE_BASE, hdr=0x800, code_end=0x80118000, gp=insert_exe.GP)
+    ovl = {}
+    for name in overlays.OVL:
+        d = bytearray(img.read('/' + name))
+        ovl[name] = insert_exe.Image(name, d, overlays.base_of(d), gp=insert_exe.GP)
+    pool = insert_exe.Pool(); pool.add(engine.STR_POOL, engine.FREE_END)
+    rows = json.load(open(os.path.join(SCRIPT, 'exe.json')))
+    n = insert_exe.insert(E, rows, [o for k, o in ovl.items() if k != 'MOV_REL.BIN'], pool, report)
+    print('EXE strings relocated:', n, 'pool left:', sum(b - a for a, b in pool.free))
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
     img.replace('/SLPS_017.97', bytes(exe))
+    for name, o in ovl.items():
+        if bytes(o.data) != img.read('/' + name):
+            assert len(o.data) == len(img.read('/' + name))
+            img.replace('/' + name, bytes(o.data))
     img.replace('/SCN/MAPHEAD.SCN', mh)
     img.replace('/SCN/DG.SCN', dg)
     img.save(a.out)
