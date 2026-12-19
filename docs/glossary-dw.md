@@ -602,6 +602,23 @@ Names keep official romanisations where the katakana is the creature name (Agumo
 | ｛｝最大 | Maximum Bits |
 | 開始１０周年 | 10th Anniversary |
 
+## Graphic labels
+Redrawn image text (tools/dw/gfx.py, tools/dw/cards.py).
+
+| Japanese | English | where |
+|---|---|---|
+| アイテム / ステータス / プレイヤー / ほめる / しかる / ねる / つり | ITEM / STATUS / PLAYER / PRAISE / SCOLD / SLEEP / FISH | main menu captions |
+| プロフィール / コンディション / パラメータ | PROFILE / CONDITION / PARAMETERS | status page banners |
+| なまえ / タイプ / おもさ / とし | NAME / TYPE / WEIGHT / AGE | status page |
+| そくせい / せいしつ / ねおき | ATTRIBUTE / NATURE / SLEEP CYCLE | status page |
+| ごきげん / すばやさ / かしこさ | Happiness / Speed / Brains | status page |
+| 火炎 / 格闘 / 大気 / 自然 / 氷水 / 機械 / 汚物 | FIRE / FIGHTER / AIR / NATURE / ICE / MACHINE / FILTH | Move Set grid (specialties, as in the tournament entry rules) |
+| WAZA DATA (romanised 技) | MOVE DATA | Move Set page |
+| 進化 / ウンコ / 死亡 | EVOLVE / POOP / DEATH | FI_INFO boxes (no drawing code found) |
+| □で秒殺 | □ QUICK KILL | battle, finisher gauge full |
+| 主人公 | Protagonist | card 00 |
+| card names | Digimon names as in the table above | 66 card name bars |
+
 ## Judgment calls
 - 才 (age) has no unit in English; the number is shown alone next to the label.
 - ｛｝ is the money glyph; rendered as the word "Bits" everywhere (menus, shops, medals).

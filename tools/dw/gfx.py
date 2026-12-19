@@ -6,7 +6,7 @@ See docs/dw-engine-notes.md (Graphics).
 """
 import struct, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import tim, pixfont, engine
+import tim, pixfont, engine, cards
 
 BUNDLES = {'/ETCDAT/ETCTIM.BIN': ('/ETCDAT/BI_IN.TIM', '/ETCDAT/FI_INFO.TIM', '/ETCDAT/SYSTEM_W.TIM')}
 
@@ -276,6 +276,7 @@ def apply(img, exe, off):
     patch_status_table(exe, res['/ETCDAT/SYSTEM_W.TIM'], off)
     edit('/ETCDAT/SYSTEM_W.TIM', move_labels)
     patch_move_grid(exe, res['/ETCDAT/SYSTEM_W.TIM'], off, engine.GFX_DATA)
+    files['/CARD/CARD.ALL'] = cards.apply(img.read('/CARD/CARD.ALL'))
     # bundles: copy the edited pixel data over the matching TIM inside the bundle
     for bpath, members in BUNDLES.items():
         b = bytearray(img.read(bpath))
