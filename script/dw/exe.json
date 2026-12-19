@@ -6715,7 +6715,7 @@
   "bytes": 4,
   "refs": "gp",
   "ja": "年日",
-  "en": "",
+  "en": "Year{X:32}Day",
   "note": "packed label: drawString(s,0,0xe8), 12px cells"
  },
  {

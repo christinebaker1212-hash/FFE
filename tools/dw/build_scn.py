@@ -14,6 +14,7 @@ import scn, scanstr, textenc
 SEC_MAX = 0x3000          # enlarged section buffer (see engine.patch_script_buffers)
 MAPHEAD_MAX = 0x6800
 LIMIT = 252               # dialogue window text width in pixels
+MAXLINES = 4              # speaker line + 3 text lines
 
 
 def load_tr(script_dir):
@@ -70,6 +71,9 @@ def rebuild(data, a, b, fc, tr, report, tag):
             txt = textenc.wrap(pg, LIMIT)
             for pr in textenc.check_lines(txt, LIMIT):
                 report.append('%s:%04x %s' % (tag, s, pr))
+            nl = txt.count('\n') + 1
+            if nl > max(MAXLINES, ja.count('\n') + 1):
+                report.append('%s:%04x %d lines (window holds %d): %r' % (tag, s, nl, MAXLINES, txt))
             pages.append(textenc.encode_msg(txt))
         items.append((s, e, pages))
     sp = Space(sec)

@@ -642,6 +642,7 @@ def patch_exe(exe):
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
     patch_script_buffers(exe)
     patch_yesno(exe)
+    patch_yearday(exe)
     return exe
 
 
@@ -709,6 +710,40 @@ def patch_yesno(exe):
             if u in (0x0c, 180, 204):
                 struct.pack_into('<I', exe, off(ia), 0x24070000 | (u + 12)); n += 1
     assert n == 7, n
+    return exe
+
+
+def patch_yearday(exe):
+    """Menu header "1年 1日" -> "Year 1  Day 1". The labels are slices of text-page
+    row 0xe8, which now holds "Year{X:32}Day" (exe.json 8013df78). The two slices
+    move left/widen, and both number loops become left-aligned
+    (x = 9 * (count - i) + C instead of 9 * (2 - i) + C) so the digits follow
+    their word."""
+    def chk_put(addr, old, new):
+        o = off(addr)
+        assert struct.unpack_from('<I', exe, o)[0] == old, hex(addr)
+        struct.pack_into('<I', exe, o, new)
+    addiu = lambda rt, imm: 0x24000000 | rt << 16 | imm & 0xffff
+    addi_v0 = lambda imm: 0x20420000 | imm & 0xffff
+    # the label string no longer fits the crowded gp area: load its address with
+    # lui/addiu instead (move $a1, $zero goes into the jal delay slot)
+    lab = 0x8013df78
+    chk_put(0x800be170, 0x2784874c, 0x3c040000 | (lab + 0x8000) >> 16)
+    chk_put(0x800be174, 0x00002821, 0x24840000 | lab & 0xffff)
+    chk_put(0x800be180, 0x00000000, 0x00002821)
+    # "Year" slice: x 7 -> -34, w 12 -> 24 (u 0)
+    chk_put(0x800be77c, addiu(5, 7), addiu(5, -34))
+    chk_put(0x800be784, addiu(7, 12), addiu(7, 24))
+    # "Day" slice: x 44 -> 17, w 12 -> 18, u 12 -> 32
+    chk_put(0x800be7bc, addiu(5, 0x2c), addiu(5, 17))
+    chk_put(0x800be7c4, addiu(7, 12), addiu(7, 18))
+    chk_put(0x800be798, addiu(2, 12), addiu(2, 32))
+    # digit loops: day (first loop) starts at x 38, year (second) at x -8
+    for sw_at, k_at, old_k, start in ((0x800bea1c, 0x800bea30, 0xf, 38),
+                                       (0x800beb7c, 0x800beb90, -0x16, -8)):
+        chk_put(sw_at, 0xafa00024, 0x8fa2003c)          # lw $v0, 0x3c($sp) (digit count)
+        chk_put(sw_at + 4, addiu(2, 2), 0xafa00024)     # sw $zero, 0x24($sp) (load delay)
+        chk_put(k_at, addi_v0(old_k), addi_v0(start - 9))
     return exe
 
 
