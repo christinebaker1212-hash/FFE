@@ -1,0 +1,251 @@
+@1600
+"If you don't want to, that's fine."
+@1601
+"When you put it like that, I kinda want to go.
+I'll go! Of course I'll go!"
+@1602
+Gabumon joined the town!!!
+@1603
+"Sheesh... What a weirdo...!"
+@1604
+"Here I goooo! Just kidding."
+@1605
+"Gahahahaha, what fun, what fun."
+@1606
+"Wahoo, I'm all pumped up."
+@1607
+"Seriously!?"
+@1608
+"Hey, hey, are you for real?"
+@1609
+"Shut up, shut uuup~!"
+@1610
+"Even I can do it when I have to!"
+@1611
+"Hey, how're you doing?"
+@1612
+"Ahh, you saved me!"
+@1613
+"So you're the one who was stuck."
+@1614
+"But this is perfect timing, it is."
+@1615
+"What is?"
+@1616
+"I was on my way to your town
+to put my talents to use!"
+@1617
+"Uh... what talents?"
+@1618
+"Oh? You don't know me?
+Among Digimon, I'm famous for
+knowing everything!"
+@1619
+"Huh. I've never heard of that."
+@1620
+"Well, I suppose I'll head to the town."
+@1621
+"(.........Is this guy going to be any use?)"
+@1622
+"Then, good day."
+@1623
+Shellmon joined the town!!!
+@1624
+East: Elevator
+`
+West: Danger! Watch for cliffs
+@1625
+"It looks like a nest of a bird or something.
+What do you think it is?"
+@1626
+"Hm? A sound...?"
+@1627
+"You're good."
+@1628
+"So this was your nest."
+@1629
+"Heh... As you can see."
+@1630
+"Sorry for barging in."
+@1631
+"Heh... Never mind that."
+@1632
+"I've heard the rumors about you."
+@1633
+"...There are rumors about me?"
+@1634
+"You're probably about the only human
+on this island right now."
+@1635
+"(Right now...? Was someone here before?)"
+@1636
+"Heh... Aren't you going to invite me to the town?"
+@1637
+"Huh, ah, yeah, won't you come to the town?"
+@1638
+"OK. Then let's start with my first job.
+Hold on to me."
+@1639
+Birdramon joined the town!!!
+@1640
+Press down button 1
+Press down button 2
+Don't get on
+@1641
+"This is a 'Digimon Card' shop, aru."
+@1642
+"'Digimon Card'? What's that?"
+@1643
+"Collecting these is all the rage now, aru.
+No loss in collecting them, aru."
+@1644
+"Huh."
+@1645
+"For now, I'll give you this for free, aru.
+Pleasure doing business, aru~"
+@1646
+"Oh! This is my card!"
+@1647
+Got the {01:06}{05:00}{01:01} card!
+@1648
+"Today I've got some lively cards
+all lined up, aru."
+@1649
+"Buy cards"
+"Sell cards"
+"Quit"
+@1650
+"Buy a pack of 3"
+"Buy 1"
+"Never mind"
+@1651
+"Buy 1"
+"Never mind"
+@1652
+"A pack is 500 Bits.
+What's inside is up to luck, aru."
+@1653
+"Buy"
+"Never mind"
+@1654
+"You should open the pack right away."
+@1655
+"Still need something, aru?"
+@1656
+"Come again, aru."
+@1657
+"This is a shop for 'collected goods,' aru."
+@1658
+"I want normal goods."
+"I want collected goods."
+"See ya."
+@1659
+"Oh!?"
+@1660
+"A shop!"
+@1661
+"Mind if I smack you a bit?"
+@1662
+"Don't get cocky!"
+@1663
+"You, don't get carried away!"
+@1664
+"It won't be that easy."
+@1665
+"Hey, if it ain't Mister {01:06}{05:00}{01:01}!"
+@1666
+"Hey, you came again!"
+@1667
+"Hey, I'm Mojyamon!"
+@1668
+"Mister {01:06}{05:00}{01:01}, I'm really
+moved!
+Doin' all that for us folks..."
+@1669
+"I made up my mind. I'm goin' to the town.
+I'm countin' on ya!"
+@1670
+Mojyamon joined the town!!!
+@1671
+"I'll crack yer skull open!"
+@1672
+"Gooo tooo hell"
+@1673
+"Oh, it's you."
+@1674
+"I came to help."
+"Oh, I'm not ready yet..."
+@1675
+"Is... someone there...?"
+@1676
+"You can't see!?"
+@1677
+"I am Whamon. I usually live in the sea.
+I have no eyes, but I can sense most
+things."
+@1678
+"I'm {01:06}{05:00}{01:01}, a human, and this is... well,
+you can't see, but it's {01:0A}{06:00}{01:01},
+a {07:67}. My partner."
+@1679
+"Oh... I sense some kind of strong power..."
+@1680
+"Mm... Will you hear my story?
+A short way from here there is a seaside
+cave I use to rest my body."
+@1681
+"But lately some nasty types have settled
+there, and I was driven out.
+At that time, I dropped an important treasure."
+@1682
+"Nasty types, huh. I'm curious."
+@1683
+"I have a favor to ask. Help me drive them
+out and get my treasure back."
+@1684
+"Got it. I'll help."
+"Right now I've got other things..."
+@1685
+"I see..."
+@1686
+"Then please climb onto my back."
+@1687
+"Let's go!"
+@1688
+"Wh... where is this... a dream...?"
+@1689
+"Whoa! Who's there!? Where's {01:0A}{06:00}{01:01}!?
+Wh-wh-where are they?"
+@1690
+"Okay, okay, calm down.
+I'm Yukidarumon, a snow Digimon.
+This is my house."
+@1691
+"You two passed out in the snow. I
+picked you up and nursed you back.
+Got it?"
+@1692
+"Ah, {01:0A}{06:00}{01:01}, you're okay! Thank goodness."
+@1693
+"Hey! Are you listening!? If I hadn't nursed
+you, you wouldn't be okay!"
+@1694
+"Heh heh, sorry, sorry. Thanks."
+@1695
+"Hey, you, {01:0A}{06:00}{01:01},
+you suddenly keeled over, and
+I went and hit my head too!"
+@1696
+"Don't you know a {07:67} is weak
+against the cold? You did something
+reckless. You're the one who should reflect."
+@1697
+"Was that it... Sorry, {01:0A}{06:00}{01:01}."
+@1698
+"...Thanks for everything, Yukidarumon.
+And sorry to ask on top of that,
+but I have a little favor..."
+@1699
+"Ahh, come on. What if the {07:67}
+keels over again? You should hurry
+on home!"

@@ -7,7 +7,7 @@
    "D093:01c8"
   ],
   "ja": "大きな氷を押すことで、体力をつけます。\n最大ＨＰが大きくアップ、防御力もアップ\nします。",
-  "en": ""
+  "en": "Build stamina by pushing big blocks of ice.\nMax HP goes up a lot, and Defense goes\nup too."
  },
  {
   "id": 1301,
@@ -21,7 +21,7 @@
    "D097:0474"
   ],
   "ja": "　\n{01:05}　　　トレーニング・アイシクルフォール{01:01}",
-  "en": ""
+  "en": "`\n{01:05}{X:36}Training: Icicle Fall{01:01}"
  },
  {
   "id": 1302,
@@ -35,7 +35,7 @@
    "D097:0540"
   ],
   "ja": "大きなつららを受け止めるたん練を行います。\n防御力が大きくアップ、すばやさもアップ\nします。",
-  "en": ""
+  "en": "Practice catching big icicles.\nDefense goes up a lot, and Speed goes\nup too."
  },
  {
   "id": 1303,
@@ -44,7 +44,7 @@
    "D093:0108"
   ],
   "ja": "「はり倒してあげるぜ！」",
-  "en": ""
+  "en": "\"I'll knock you flat!\""
  },
  {
   "id": 1304,
@@ -53,7 +53,7 @@
    "D093:0136"
   ],
   "ja": "「運がわるいと思って、あきらめなっ！」",
-  "en": ""
+  "en": "\"Just call it bad luck and give up!\""
  },
  {
   "id": 1305,
@@ -62,7 +62,7 @@
    "D093:0172"
   ],
   "ja": "「消される前に何か言うことは？」",
-  "en": ""
+  "en": "\"Anything to say before you're erased?\""
  },
  {
   "id": 1306,
@@ -71,7 +71,7 @@
    "D094:0178"
   ],
   "ja": "「君は誰だ？」",
-  "en": ""
+  "en": "\"Who are you?\""
  },
  {
   "id": 1307,
@@ -80,7 +80,7 @@
    "D094:019c"
   ],
   "ja": "「すべてがムダだよ。」",
-  "en": ""
+  "en": "\"It's all pointless.\""
  },
  {
   "id": 1308,
@@ -89,7 +89,7 @@
    "D094:01c8"
   ],
   "ja": "「うーん、カゼひいたかな？」",
-  "en": ""
+  "en": "\"Hmm, did I catch a cold?\""
  },
  {
   "id": 1309,
@@ -98,7 +98,7 @@
    "D094:01fa"
   ],
   "ja": "「なんだい、つめたいなあ！」",
-  "en": ""
+  "en": "\"Hey, that's cold of you!\""
  },
  {
   "id": 1310,
@@ -107,7 +107,7 @@
    "D095:028c"
   ],
   "ja": "「帰ったほうがいいんじゃない？」",
-  "en": ""
+  "en": "\"Shouldn't you go home?\""
  },
  {
   "id": 1311,
@@ -116,7 +116,7 @@
    "D095:02c2"
   ],
   "ja": "「帰れ！」",
-  "en": ""
+  "en": "\"Go home!\""
  },
  {
   "id": 1312,
@@ -125,7 +125,7 @@
    "D095:02e2"
   ],
   "ja": "「もどったほうがいい！」",
-  "en": ""
+  "en": "\"You'd better go back!\""
  },
  {
   "id": 1313,
@@ -135,7 +135,7 @@
    "D096:01a0"
   ],
   "ja": "「ま…まぶしい…！」",
-  "en": ""
+  "en": "\"S... so bright...!\""
  },
  {
   "id": 1314,
@@ -145,7 +145,7 @@
    "D096:01ca"
   ],
   "ja": "{01:07}？？？モン{01:01}\n「我がたましいを求める者よ、今、目ざめの\n　時は来た。なんじにわがつばさの祝福を！」",
-  "en": ""
+  "en": "{01:07}???mon{01:01}\n\"O thou who seekest my soul, now the time\nof awakening is come. Upon thee, the blessing\nof my wings!\""
  },
  {
   "id": 1315,
@@ -155,7 +155,7 @@
    "D096:0236"
   ],
   "ja": "「何だ…？ここは…？誰の…声…？」",
-  "en": ""
+  "en": "\"What...? Where is this...? Whose... voice...?\""
  },
  {
   "id": 1316,
@@ -165,7 +165,7 @@
    "D096:025e"
   ],
   "ja": "「う………！」",
-  "en": ""
+  "en": "\"Ugh.........!\""
  },
  {
   "id": 1317,
@@ -175,7 +175,7 @@
    "D096:0286"
   ],
   "ja": "「今のは…？\n　光が無くなってる…。ここにはもう\n　何も無い…ってことは！上か！」",
-  "en": ""
+  "en": "\"What was that...?\nThe light is gone... There's nothing\nhere anymore... which means! Up above!\""
  },
  {
   "id": 1318,
@@ -184,7 +184,7 @@
    "D096:0106"
   ],
   "ja": "「ここで本当にさよならだ。」",
-  "en": ""
+  "en": "\"This is goodbye for real.\""
  },
  {
   "id": 1319,
@@ -193,7 +193,7 @@
    "D096:0138"
   ],
   "ja": "「この私にミスはないっ！」",
-  "en": ""
+  "en": "\"I make no mistakes!\""
  },
  {
   "id": 1320,
@@ -202,7 +202,7 @@
    "D097:0304"
   ],
   "ja": "「ほうこく、ほうこく。」",
-  "en": ""
+  "en": "\"Report, report.\""
  },
  {
   "id": 1321,
@@ -211,7 +211,7 @@
    "D097:0332"
   ],
   "ja": "「てき　はっけん！」",
-  "en": ""
+  "en": "\"Enemy, sighted!\""
  },
  {
   "id": 1322,
@@ -220,7 +220,7 @@
    "D097:035c"
   ],
   "ja": "「ワッセ、ワッセ。」",
-  "en": ""
+  "en": "\"Heave-ho, heave-ho.\""
  },
  {
   "id": 1323,
@@ -229,7 +229,7 @@
    "D097:0386"
   ],
   "ja": "「今日はつごうがわるいのに。」",
-  "en": ""
+  "en": "\"And today was a bad day, too.\""
  },
  {
   "id": 1324,
@@ -238,7 +238,7 @@
    "D097:03ba"
   ],
   "ja": "「ドクククク…」",
-  "en": ""
+  "en": "\"Dokukukuku...\""
  },
  {
   "id": 1325,
@@ -247,7 +247,7 @@
    "D097:03e0"
   ],
   "ja": "「ふこうへいじゃないか？」",
-  "en": ""
+  "en": "\"Isn't that unfair?\""
  },
  {
   "id": 1326,
@@ -256,7 +256,7 @@
    "D097:0410"
   ],
   "ja": "「くいとめろ！」",
-  "en": ""
+  "en": "\"Hold them back!\""
  },
  {
   "id": 1327,
@@ -265,7 +265,7 @@
    "D097:0436"
   ],
   "ja": "「いそがしい、いそがしい。」",
-  "en": ""
+  "en": "\"Busy, busy.\""
  },
  {
   "id": 1328,
@@ -273,7 +273,7 @@
    "D098:005a"
   ],
   "ja": "「ざんねんだが　もう　エントリー\n　おわった。　あと　いちねん　まて。」",
-  "en": ""
+  "en": "\"Too bad, entry already\nover. Wait one more year.\""
  },
  {
   "id": 1329,
@@ -282,7 +282,7 @@
    "D098:0354"
   ],
   "ja": "「いま　大会きかん　じゃない\n　おれ　ひま。」",
-  "en": ""
+  "en": "\"Now not tournament time.\nMe, bored.\""
  },
  {
   "id": 1330,
@@ -291,7 +291,7 @@
    "D098:039c"
   ],
   "ja": "「いま　大会おわったところ\n　あと　いちねん　まて。」",
-  "en": ""
+  "en": "\"Tournament just now over.\nWait one more year.\""
  },
  {
   "id": 1331,
@@ -299,7 +299,7 @@
    "D098:0164"
   ],
   "ja": "「おまえ　こん虫じゃない\n　大会　参加　だめ。」",
-  "en": ""
+  "en": "\"You not bug.\nTournament, no join.\""
  },
  {
   "id": 1332,
@@ -307,7 +307,7 @@
    "D098:01aa"
   ],
   "ja": "「大会に　エントリー　するか？」",
-  "en": ""
+  "en": "\"Enter tournament?\""
  },
  {
   "id": 1333,
@@ -315,7 +315,7 @@
    "D098:01d8"
   ],
   "ja": "「説明をしてほしい。」\n「説明はいらない。」",
-  "en": ""
+  "en": "\"I'd like an explanation.\"\n\"No explanation needed.\""
  },
  {
   "id": 1334,
@@ -323,7 +323,7 @@
    "D098:0212"
   ],
   "ja": "「２２日は　こん虫デジモンだけの\n　闘技大会　ある\n　今　それに参加エントリー　できる」",
-  "en": ""
+  "en": "\"On the 22nd, bug Digimon only\nfighting tournament is held.\nNow you can enter it.\""
  },
  {
   "id": 1335,
@@ -331,7 +331,7 @@
    "D098:0270"
   ],
   "ja": "「虫デジモン　じゃないと　大会　参加\n　できない。」",
-  "en": ""
+  "en": "\"Must be bug Digimon, or\ncannot join tournament.\""
  },
  {
   "id": 1336,
@@ -339,7 +339,7 @@
    "D098:02aa"
   ],
   "ja": "「ゆうしょう　すると　\n　ごうか　しょうひん　もらえる\n　でて　そんはない」",
-  "en": ""
+  "en": "\"If you win,\nyou get fancy prize.\nNo loss to enter.\""
  },
  {
   "id": 1337,
@@ -347,7 +347,7 @@
    "D098:03da"
   ],
   "ja": "「おまえ　『－{12:03}－』に\n　エントリー中\n　キャンセル　するか？」",
-  "en": ""
+  "en": "\"You entered\nin '-{12:03}-'.\nCancel?\""
  },
  {
   "id": 1338,
@@ -360,7 +360,7 @@
    "D221:0752"
   ],
   "ja": "「しない。」\n「する。」",
-  "en": ""
+  "en": "\"No.\"\n\"Yes.\""
  },
  {
   "id": 1339,
@@ -368,7 +368,7 @@
    "D098:0450"
   ],
   "ja": "「キャンセル　した。」",
-  "en": ""
+  "en": "\"Cancelled.\""
  },
  {
   "id": 1340,
@@ -376,7 +376,7 @@
    "D098:0470"
   ],
   "ja": "「なんだ　いいのか？」",
-  "en": ""
+  "en": "\"What, that okay?\""
  },
  {
   "id": 1341,
@@ -384,7 +384,7 @@
    "D098:0492"
   ],
   "ja": "「エントリー　した。」",
-  "en": ""
+  "en": "\"Entered.\""
  },
  {
   "id": 1342,
@@ -392,7 +392,7 @@
    "D098:04cc"
   ],
   "ja": "「きょう　たいかい　ひらかれない。」",
-  "en": ""
+  "en": "\"Today tournament not held.\""
  },
  {
   "id": 1343,
@@ -400,7 +400,7 @@
    "D098:051c"
   ],
   "ja": "「エントリー　してないやつ\n　はいれない。」",
-  "en": ""
+  "en": "\"Who not entered,\ncannot come in.\""
  },
  {
   "id": 1344,
@@ -408,7 +408,7 @@
    "D098:0574"
   ],
   "ja": "「まだ　じゅんびちゅうだ\n　２２日の　あさ１０：００　から\n　よる２３：００に　はいれ。」",
-  "en": ""
+  "en": "\"Still getting ready.\nOn the 22nd, from morning 10:00\nto night 23:00, come in.\""
  },
  {
   "id": 1345,
@@ -416,7 +416,7 @@
    "D098:05fa"
   ],
   "ja": "「ざんねん　もう　たいかい\n　おわった。\n　らいねん　また　こい。」",
-  "en": ""
+  "en": "\"Too bad, tournament already\nover.\nCome again next year.\""
  },
  {
   "id": 1346,
@@ -424,7 +424,7 @@
    "D098:0692"
   ],
   "ja": "「ざんねん。　また　らいねんだ。」",
-  "en": ""
+  "en": "\"Too bad. Again next year.\""
  },
  {
   "id": 1347,
@@ -434,7 +434,7 @@
    "D212:1dfe"
   ],
   "ja": "　\n参加賞の{01:06}巨大肉{01:01}をもらった！",
-  "en": ""
+  "en": "`\nGot {01:06}Giant Meat{01:01} for taking part!"
  },
  {
   "id": 1348,
@@ -442,7 +442,7 @@
    "D098:06f6"
   ],
   "ja": "「持ち物　いっぱいだ。　すてろ。」",
-  "en": ""
+  "en": "\"Items full. Throw away.\""
  },
  {
   "id": 1349,
@@ -450,7 +450,7 @@
    "D098:0740"
   ],
   "ja": "　\n優勝賞金５０００｛｝！\n　\n優勝賞品{01:06}ビートルダイヤ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nVictory prize money: 5000 Bits!\n`\nGot the victory prize {01:06}Beetle Diamond{01:01}!"
  },
  {
   "id": 1350,
@@ -460,7 +460,7 @@
    "D098:08e4"
   ],
   "ja": "「持ち物　いっぱい！」",
-  "en": ""
+  "en": "\"Items full!\""
  },
  {
   "id": 1351,
@@ -468,7 +468,7 @@
    "D098:07e6"
   ],
   "ja": "　\n準優勝賞金２０００｛｝！\n　\n準優勝賞品{01:06}重い兜{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 2000 Bits!\n`\nGot the runner-up prize {01:06}Heavy Helmet{01:01}!"
  },
  {
   "id": 1352,
@@ -476,7 +476,7 @@
    "D098:0884"
   ],
   "ja": "　\n準優勝賞金２０００｛｝！\n　\n準優勝賞品{01:06}ギザギザはさみ{01:01}をゲット！",
-  "en": ""
+  "en": "`\nRunner-up prize money: 2000 Bits!\n`\nGot the runner-up prize {01:06}Jagged Pincers{01:01}!"
  },
  {
   "id": 1353,
@@ -487,7 +487,7 @@
    "D220:0a62"
   ],
   "ja": "－グレードＤ－\n　成長期のデジモンを中心とした大会。\n\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－とくになし",
-  "en": ""
+  "en": "-Grade D-\n`A tournament mainly for Growth-stage Digimon.\n`\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - None in particular"
  },
  {
   "id": 1354,
@@ -498,7 +498,7 @@
    "D220:0aee"
   ],
   "ja": "－グレードＣ－\n　成熟期のデジモンを中心とした大会。\n\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－とくになし",
-  "en": ""
+  "en": "-Grade C-\n`A tournament mainly for Mature-stage Digimon.\n`\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - None in particular"
  },
  {
   "id": 1355,
@@ -509,7 +509,7 @@
    "D220:0b7a"
   ],
   "ja": "－グレードＢ－\n　成熟期のデジモンのなかでも自信のある\n　ものが集まる大会。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－とくになし",
-  "en": ""
+  "en": "-Grade B-\n`A tournament for the most confident\n`of the Mature-stage Digimon.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - None in particular"
  },
  {
   "id": 1356,
@@ -520,7 +520,7 @@
    "D220:0c1c"
   ],
   "ja": "－グレードＡ－\n　完全体のデジモンを中心とした大会。\n\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－とくになし",
-  "en": ""
+  "en": "-Grade A-\n`A tournament mainly for Perfect-stage Digimon.\n`\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - None in particular"
  },
  {
   "id": 1357,
@@ -531,7 +531,7 @@
    "D220:0ca8"
   ],
   "ja": "－グレードＳ－\n　最強のデジモンたちが集まる大会。\n\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－グレードＡ優勝",
-  "en": ""
+  "en": "-Grade S-\n`A tournament where the strongest Digimon gather.\n`\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Grade A victory"
  },
  {
   "id": 1358,
@@ -542,7 +542,7 @@
    "D220:0d36"
   ],
   "ja": "－グレードＲ－\n　かけひきが決め手のバトルロイヤル大会。\n\n\n\n　４人バトルロイヤル２回戦　８名出場\n参加資格－とくになし",
-  "en": ""
+  "en": "-Grade R-\n`A battle royal where tactics decide it all.\n`\n`\n`\n`4-way battle royal, 2 rounds, 8 entrants\nEntry requirement - None in particular"
  },
  {
   "id": 1359,
@@ -553,7 +553,7 @@
    "D220:0dca"
   ],
   "ja": "－バージョン１カップ－\n　バージョン１デジモンの頂点を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－バージョン１デジモン",
-  "en": ""
+  "en": "-Version 1 Cup-\n`Decides the best of Version 1 Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Version 1 Digimon"
  },
  {
   "id": 1360,
@@ -564,7 +564,7 @@
    "D220:0e7e"
   ],
   "ja": "－バージョン２カップ－\n　バージョン２デジモンの頂点を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－バージョン２デジモン",
-  "en": ""
+  "en": "-Version 2 Cup-\n`Decides the best of Version 2 Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Version 2 Digimon"
  },
  {
   "id": 1361,
@@ -575,7 +575,7 @@
    "D220:0f32"
   ],
   "ja": "－バージョン３カップ－\n　バージョン３デジモンの頂点を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－バージョン３デジモン",
-  "en": ""
+  "en": "-Version 3 Cup-\n`Decides the best of Version 3 Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Version 3 Digimon"
  },
  {
   "id": 1362,
@@ -586,7 +586,7 @@
    "D220:0fe6"
   ],
   "ja": "－バージョン４カップ－\n　バージョン４デジモンの頂点を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－バージョン４デジモン",
-  "en": ""
+  "en": "-Version 4 Cup-\n`Decides the best of Version 4 Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Version 4 Digimon"
  },
  {
   "id": 1363,
@@ -597,7 +597,7 @@
    "D220:109a"
   ],
   "ja": "－バージョンＯカップ－\n　バージョン１～４に属さないデジモンの\n　頂点を決める大会。\n　時間制限試合。\n\n　シングルマッチ３回戦　８名出場\n参加資格－バージョン１～４以外のデジモン",
-  "en": ""
+  "en": "-Version O Cup-\n`Decides the best of Digimon that don't\n`belong to Versions 1 to 4.\n`Matches have a time limit.\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Digimon not in Versions 1-4"
  },
  {
   "id": 1364,
@@ -608,7 +608,7 @@
    "D220:1168"
   ],
   "ja": "－ファイアーカップ－\n　燃えるデジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－火炎性質のデジモン",
-  "en": ""
+  "en": "-Fire Cup-\n`Decides the champion of fiery Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Fire-type Digimon"
  },
  {
   "id": 1365,
@@ -619,7 +619,7 @@
    "D220:1212"
   ],
   "ja": "－グラップルカップ－\n　デジモン格闘技の王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－格闘性質のデジモン",
-  "en": ""
+  "en": "-Grapple Cup-\n`Decides the champion of Digimon fighting arts.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Fighter-type Digimon"
  },
  {
   "id": 1366,
@@ -630,7 +630,7 @@
    "D220:12bc"
   ],
   "ja": "－サンダーウインドカップ－\n　大気デジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－大気性質のデジモン",
-  "en": ""
+  "en": "-Thunder Wind Cup-\n`Decides the champion of air Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Air-type Digimon"
  },
  {
   "id": 1367,
@@ -641,7 +641,7 @@
    "D220:136a"
   ],
   "ja": "－クールカップ－\n　クールなデジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－氷水性質のデジモン",
-  "en": ""
+  "en": "-Cool Cup-\n`Decides the champion of cool Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Ice-type Digimon"
  },
  {
   "id": 1368,
@@ -652,7 +652,7 @@
    "D220:1412"
   ],
   "ja": "－ネイチャーカップ－\n　自然派デジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－自然性質のデジモン",
-  "en": ""
+  "en": "-Nature Cup-\n`Decides the champion of nature Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Nature-type Digimon"
  },
  {
   "id": 1369,
@@ -663,7 +663,7 @@
    "D220:14bc"
   ],
   "ja": "－メタリックカップ－\n　超機械デジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－機械性質のデジモン",
-  "en": ""
+  "en": "-Metallic Cup-\n`Decides the champion of super-mechanical Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Machine-type Digimon"
  },
  {
   "id": 1370,
@@ -674,7 +674,7 @@
    "D220:1566"
   ],
   "ja": "－ダーティカップ－\n　汚～いデジモンの王者を決める大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－汚物性質のデジモン",
-  "en": ""
+  "en": "-Dirty Cup-\n`Decides the champion of fiiilthy Digimon.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - Filth-type Digimon"
  },
  {
   "id": 1371,
@@ -685,7 +685,7 @@
    "D220:160e"
   ],
   "ja": "－ダイノカップ－\n　いにしえの血をひくデジモンが\n　強さをきそう大会。\n　時間制限試合。\n\n　シングルマッチ３回戦　８名出場\n参加資格－？？？",
-  "en": ""
+  "en": "-Dino Cup-\n`Digimon with ancient blood compete\n`in strength.\n`Matches have a time limit.\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - ???"
  },
  {
   "id": 1372,
@@ -696,7 +696,7 @@
    "D220:16b6"
   ],
   "ja": "－ウイングカップ－\n　羽じまんのデジモンが強さをきそう大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－？？？",
-  "en": ""
+  "en": "-Wing Cup-\n`Digimon proud of their wings compete in strength.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - ???"
  },
  {
   "id": 1373,
@@ -707,7 +707,7 @@
    "D220:1756"
   ],
   "ja": "－アニマルカップ－\n　けものの血をひくデジモンが強さを\n　きそう大会。\n　時間制限試合。\n\n　シングルマッチ３回戦　８名出場\n参加資格－？？？",
-  "en": ""
+  "en": "-Animal Cup-\n`Digimon with the blood of beasts compete\n`in strength.\n`Matches have a time limit.\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - ???"
  },
  {
   "id": 1374,
@@ -718,7 +718,7 @@
    "D220:17fe"
   ],
   "ja": "－ヒューマンカップ－\n　人型デジモンが強さをきそう大会。\n　時間制限試合。\n\n\n　シングルマッチ３回戦　８名出場\n参加資格－？？？",
-  "en": ""
+  "en": "-Human Cup-\n`Humanoid Digimon compete in strength.\n`Matches have a time limit.\n`\n`\n`Single matches, 3 rounds, 8 entrants\nEntry requirement - ???"
  },
  {
   "id": 1375,
@@ -727,7 +727,7 @@
    "D099:0b7c"
   ],
   "ja": "「オレ　ここのトレーニング　あきた。\n　どうしよう。」",
-  "en": ""
+  "en": "\"Me, bored of training here.\nWhat do.\""
  },
  {
   "id": 1376,
@@ -736,7 +736,7 @@
    "D099:0bba"
   ],
   "ja": "「どうしようって…」",
-  "en": ""
+  "en": "\"What do, you say...\""
  },
  {
   "id": 1377,
@@ -745,7 +745,7 @@
    "D099:0bd6"
   ],
   "ja": "「おまえ　どこで　しゅぎょう　してる？」",
-  "en": ""
+  "en": "\"Where you do training?\""
  },
  {
   "id": 1378,
@@ -754,7 +754,7 @@
    "D099:0c12"
   ],
   "ja": "「トレーニング場かな。」",
-  "en": ""
+  "en": "\"The training grounds, I guess.\""
  },
  {
   "id": 1379,
@@ -765,7 +765,7 @@
    "D099:0ca8"
   ],
   "ja": "「トレーニング　あきた。　実戦で\n　きたえたい。」",
-  "en": ""
+  "en": "\"Bored of training. Want to\ntoughen up in real fights.\""
  },
  {
   "id": 1380,
@@ -774,7 +774,7 @@
    "D099:0c74"
   ],
   "ja": "「トレーニング場かな。」\n「闘技場かなあ。」",
-  "en": ""
+  "en": "\"The training grounds, I guess.\"\n\"The arena, maybe.\""
  },
  {
   "id": 1381,
@@ -783,7 +783,7 @@
    "D099:0ce4"
   ],
   "ja": "「オレ　そこ　行く。　しゅぎょう　する。」",
-  "en": ""
+  "en": "\"Me, go there. Do training.\""
  },
  {
   "id": 1382,
@@ -792,7 +792,7 @@
    "D099:0d4e"
   ],
   "ja": "カブテリモンが街に参加した！！！",
-  "en": ""
+  "en": "Kabuterimon joined the town!!!"
  },
  {
   "id": 1383,
@@ -801,7 +801,7 @@
    "D099:0d80"
   ],
   "ja": "「まい年２がならぶ日　こん虫武闘大会が\n　ここで　おこなわれる。　ゆうしょう者\n　すごいもの　もらえる。」",
-  "en": ""
+  "en": "\"Every year, on day of two 2s, bug fighting\ntournament is held here. Winner\ngets amazing thing.\""
  },
  {
   "id": 1384,
@@ -810,7 +810,7 @@
    "D099:0df0"
   ],
   "ja": "「ただし　虫のデジモンしか　でられない。」",
-  "en": ""
+  "en": "\"But only bug Digimon can enter.\""
  },
  {
   "id": 1385,
@@ -819,7 +819,7 @@
    "D099:0e2e"
   ],
   "ja": "「カブテリモン　クワガーモン　クネモン\n　それと　あと１しゅるい　虫　いる。\n　でも　ヌメモン　ちがう。」",
-  "en": ""
+  "en": "\"Kabuterimon, Kuwagamon, Kunemon,\nand one more kind of bug there is.\nBut not Numemon.\""
  },
  {
   "id": 1386,
@@ -828,7 +828,7 @@
    "D099:0e9e"
   ],
   "ja": "「まい年　２がならぶ日に　\n　こん虫武闘大会が　ここで　\n　おこなわれる…　ん？」",
-  "en": ""
+  "en": "\"Every year, on day of two 2s,\nbug fighting tournament\nis held here... Hm?\""
  },
  {
   "id": 1387,
@@ -837,7 +837,7 @@
    "D099:0ef6"
   ],
   "ja": "「おまえ　ゆうしょう　したことあるな。」",
-  "en": ""
+  "en": "\"You, you have won before.\""
  },
  {
   "id": 1388,
@@ -846,7 +846,7 @@
    "D099:0f28"
   ],
   "ja": "「カブテリモン　クワガーモン　クネモン\n　それと　あと一しゅるい　虫　いる。\n　それは　ヘラクルカブテリモン。」",
-  "en": ""
+  "en": "\"Kabuterimon, Kuwagamon, Kunemon,\nand one more kind of bug there is.\nIt is HerculesKabuterimon.\""
  },
  {
   "id": 1389,
@@ -854,7 +854,7 @@
    "D099:0442"
   ],
   "ja": "「ヘラクル　とてつもなく　つよい。\n　大会の　ゆうしょうしゃは　ヘラクルに\n　なれる　アイテム　もらえる。」",
-  "en": ""
+  "en": "\"Hercules, tremendously strong.\nTournament winner gets item that\nmakes you Hercules.\""
  },
  {
   "id": 1390,
@@ -862,7 +862,7 @@
    "D099:04b4"
   ],
   "ja": "「こん虫武闘大会　何回でも　でていい。」",
-  "en": ""
+  "en": "\"Bug fighting tournament, enter many times okay.\""
  },
  {
   "id": 1391,
@@ -870,7 +870,7 @@
    "D099:04f2"
   ],
   "ja": "「おまえ　つよい。おれが\n　おしえること　なにもない。」",
-  "en": ""
+  "en": "\"You strong. Nothing\nfor me to teach.\""
  },
  {
   "id": 1392,
@@ -878,7 +878,7 @@
    "D099:0534"
   ],
   "ja": "「オレたち　技のけんきゅうしてる。\n　強い技　覚えるのむずかしい。」",
-  "en": ""
+  "en": "\"We, study moves.\nStrong moves, hard to learn.\""
  },
  {
   "id": 1393,
@@ -886,7 +886,7 @@
    "D099:057e"
   ],
   "ja": "「おまえに　のうりょく　あれば\n　技　おぼえられる　かもしれない\n　おまえ　強い技　ほしいか？」",
-  "en": ""
+  "en": "\"If you have ability,\nmaybe can learn moves.\nYou want strong move?\""
  },
  {
   "id": 1394,
@@ -894,7 +894,7 @@
    "D099:05ec"
   ],
   "ja": "「もっちろん！」\n「いらない。」",
-  "en": ""
+  "en": "\"You bet!\"\n\"No thanks.\""
  },
  {
   "id": 1395,
@@ -902,7 +902,7 @@
    "D099:0618"
   ],
   "ja": "「なら　ためしてみる。」",
-  "en": ""
+  "en": "\"Then we try.\""
  },
  {
   "id": 1396,
@@ -910,7 +910,7 @@
    "D099:0646"
   ],
   "ja": "「おまえ　防御力　たりない。\n　もっと　きたえろ。」",
-  "en": ""
+  "en": "\"You, not enough Defense.\nTrain more.\""
  },
  {
   "id": 1397,
@@ -918,7 +918,7 @@
    "D099:0692"
   ],
   "ja": "「おまえ　すばやさ　たりない。」\n　もっと　きたえろ。」",
-  "en": ""
+  "en": "\"You, not enough Speed.\"\nTrain more.\""
  },
  {
   "id": 1398,
@@ -926,7 +926,7 @@
    "D099:06e2"
   ],
   "ja": "「おまえ　ＨＰ　たりない。」\n　もっと　きたえろ。」",
-  "en": ""
+  "en": "\"You, not enough HP.\"\nTrain more.\""
  },
  {
   "id": 1399,
@@ -934,6 +934,6 @@
    "D099:0722"
   ],
   "ja": "「技　覚えたな。」",
-  "en": ""
+  "en": "\"Move learned.\""
  }
 ]

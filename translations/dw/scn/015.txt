@@ -1,0 +1,266 @@
+@1500
+"I'll tell you about 'moves' another time."
+@1501
+"There are 6 pieces of training equipment
+here, and each one has a sign
+standing near it."
+@1502
+"First, try pressing {01:0A}○{01:01} Button in front of
+a sign. If you read the explanation there,
+you'll get an idea of which ability goes up."
+@1503
+"Depending on the kind of Digimon, some
+abilities go up easily, and some don't.
+You won't know until you try, though."
+@1504
+"After 'Start training,' if you choose
+'Normal training,' you'll keep
+training for 1 hour."
+@1505
+"During training, you can skip ahead
+in time with {01:06}×{01:01} Button."
+@1506
+"Oh, right, I've got to tell you about
+'Bonus try training.'"
+@1507
+"If a 'bonus try' goes well, your
+abilities shoot way up.
+But if it fails..."
+@1508
+"Your abilities hardly go up at all.
+I think you'll get it once you try it."
+@1509
+"Oh, okay...
+I'll pick up some new info eventually."
+@1510
+"Me, tried going to town. Town too
+city for me. Not fit me. So
+came here."
+@1511
+"Equipment here, me rebuilt.
+Better performance than before.
+Train lots."
+@1512
+"...This is...! Amazing!"
+@1513
+"Oh, there's a stone tablet set in here. Let's see..."
+@1514
+"Le... o... mon? It says Leomon.
+The rest... I can't really read."
+@1515
+"Hmm, I can understand any language,
+but writing, not so much..."
+@1516
+"Let's take it."
+@1517
+Got the {01:06}Leomon Clan Tablet{01:01}!
+@1518
+"This is bad. I dug up some kinda shrine
+or somethin'. Sheesh... What a mess..."
+@1519
+"What a fool......"
+@1520
+"I'm gonna make a total mess of ya~!"
+@1521
+"Mmm~ the forest really is nice."
+@1522
+"No one has ever escaped me alive."
+@1523
+"I'll put you out of your misery......"
+@1524
+"I don't wanna be called stupid by a stupid!"
+@1525
+"Need somethin' from this old guy?"
+@1526
+"Hahahaha... Don't be in such a hurry."
+@1527
+"Take your time and relax."
+@1528
+"Shall I turn you into fertilizer?"
+@1529
+"What're you?"
+@1530
+"You'd be better off giving up."
+@1531
+"Stop your useless struggling!"
+@1532
+"Go straight, then right. Kekekekeke..."
+@1533
+"Turn right, then left right away. Keke..."
+@1534
+"You'll never get out of this forest. Kekeke..."
+@1535
+"I got lost..."
+@1536
+"I've been kinda tired lately..."
+@1537
+"You... don't tell me!?"
+@1538
+"Watch your step..."
+@1539
+"Hey yooou!"
+@1540
+"Hmmmm. You're quite something.
+Up so early in the morning, what a fine child."
+@1541
+"Hey, hey, you talk like it's not about you..."
+@1542
+"I knooow.
+You're gathering Digimon for the island
+and building a town, right."
+@1543
+"Oh, so you know.
+Then help us out."
+@1544
+"So, where was it I'm to go and do what?"
+@1545
+"You don't know at all! A job in the town!"
+@1546
+"Well... the early bird gets sixteen worms,
+as they say..."
+@1547
+"That's got nothing to do with it!
+And it's not sixteen worms, it's the worm!"
+@1548
+"Heh, just a little 'fake senility.'
+Well then, see you in toooown."
+@1549
+Cockatrimon joined the town!!!
+@1550
+"How much of what he says is serious...?
+Will he be okay?"
+@1551
+"Huh... A bird feather fell here... It's still new.
+Were we a step too late?"
+@1552
+"You got lost, didn't you, {01:06}{05:00}{01:01}? Kekekekeke!"
+@1553
+"I'm not trying to get in the way or anything..."
+@1554
+"Mis-ty Trees... Okay, now you say it."
+@1555
+"OK! Show time!!"
+@1556
+"Ho ho. You've come a long way, young one."
+@1557
+"You're Jureimon."
+@1558
+"Who are you?"
+@1559
+"What business could you have with
+this old fogey?"
+@1560
+"First, clear away the fog."
+@1561
+"I can't see well in the fog.
+Can you do something about this first?"
+@1562
+"Ho ho. So that's how it is. As I thought."
+@1563
+"...You can't?"
+@1564
+"First, you shall hear my story. Now...
+where shall I begin."
+@1565
+"If you know about the trouble on this island,
+I'd like you to tell me."
+@1566
+"Hmm. Yes, yes. The trouble."
+@1567
+"This island went strange about 80 years
+ago. It started after the land changed."
+@1568
+"Freezeland, the Dark Noble's Mansion, the
+Great Canyon... the land in the island's
+northeast suddenly appeared about 80 years ago."
+@1569
+"After that, the island's Digimon gradually
+moved off to regions that suited them.
+The species scattered."
+@1570
+"And the Digimon, who once spoke together
+in a single language, began using
+their own species' languages."
+@1571
+"Forgetting the language used in the town..."
+@1572
+"As a result, the Town of Beginnings, where
+many species once lived together, saw its
+Digimon dwindle, and it fell into ruin."
+@1573
+"And then... terribly, the Digimon began to
+lose their memories! Their own pasts, the
+island's past, their reason... worse each day."
+@1574
+"Why, even I cannot remember something
+important... something I must
+tell you."
+@1575
+"But you see, in the end it all connects.
+Someone made it turn out this way!
+So that everything would suit them..."
+@1576
+"Soon the Digimon will no longer think
+of the trouble as trouble."
+@1577
+"What can stop it is the unity
+of you and the Town of Beginnings!"
+@1578
+"Gather Digimon in the town and work a miracle.
+A miracle will surely happen. Everyone is
+counting on you!!!"
+@1579
+"...Oh, I got rather heated.
+Phew... That is all I have to say..."
+@1580
+"Well then, I suppose I'll clear the fog."
+@1581
+"I protected the forest with fog so that
+I could tell you my story...
+And one more thing."
+@1582
+"In this forest there are others who know
+of the past.
+Go on deeper. Ho ho ho..."
+@1583
+"Ho ho~ Do you wish to hear this
+old fogey's story again?"
+@1584
+"About the island's trouble."
+"Train {01:0A}{06:00}{01:01} for me."
+"No, never mind."
+@1585
+"Hmm, then I shall tell it."
+@1586
+"Ho ho, very well..."
+@1587
+`
+{01:05}{X:24}Training: Forest Teachings{01:01}
+@1588
+Receive all kinds of knowledge from Jureimon.
+Brains goes up a lot.
+@1589
+"Fwohohoho..."
+@1590
+"Hey hey."
+@1591
+"Hiyah hiyah."
+@1592
+"Hmm~ why don't we stop?"
+@1593
+"It's too early to relax..."
+@1594
+"..............!"
+@1595
+"Waaaah~! No~!
+I don't wanna fight~!"
+@1596
+"...If you don't wanna fight, then run."
+@1597
+"But that'd be frustrating."
+@1598
+"You're a weird one~
+Anyway, won't you come to our town?
+Instead of hiding in a place like this."
+@1599
+"Eek, eee~ T-t-town?"

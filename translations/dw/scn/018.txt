@@ -1,0 +1,275 @@
+@1800
+"There, I think this cave is safe now."
+@1801
+"...... You truly seem to have a good
+heart. Those guys will realize their
+mistakes someday, too."
+@1802
+"I will give you my treasure.
+It is in the back here."
+@1803
+"Huh, wait, isn't that your treasure?
+I can't take it."
+@1804
+"No, I no longer need it.
+Because I have come to want to go
+to your town."
+@1805
+"Huh? What's this all of a sudden? Then
+there was no point taking back this cave."
+@1806
+"I'm sorry if that offends you. But I came
+to want to answer your kindness.
+I truly want to help you."
+@1807
+"I see. Thanks. You're a really
+good guy too."
+@1808
+"Then I will head straight for the town.
+I'll give you a ride partway."
+@1809
+Whamon joined the town!!!
+@1810
+"Going back to the town?"
+@1811
+"Go back."
+"Don't go back."
+@1812
+"Gah!"
+@1813
+"Nwah!?"
+@1814
+"B-boss, this is bad!"
+@1815
+"What are you guys doing!?"
+@1816
+"Guhehe, nice job finding this
+New Ogre Fortress!"
+@1817
+"Planning to do bad things again!"
+@1818
+"Well, duh! Guhihihihi!"
+@1819
+"Hmph, unforgivable!
+I'll have you leave this cave."
+@1820
+"Heh, this time's different from before..."
+@1821
+"Boss, you mean that?"
+@1822
+"Yeah, go!"
+@1823
+"Wh-what!?"
+@1824
+"Master WaruSeadramon!
+Please take care of 'em!"
+@1825
+"So he's your bodyguard!"
+@1826
+"Guhyahyahya!
+It's all over for you!"
+@1827
+"Dammit!"
+@1828
+"Eeek~~~"
+@1829
+"You won't get awaaay!"
+@1830
+"I'm a Digimon card collector."
+@1831
+"If you give me Hagurumon, ToyAgumon and
+WaruMonzaemon cards as a set of 3,
+I'll give you something nice."
+@1832
+"Hand them over."
+"Don't hand them over."
+@1833
+"Sorry, I don't have them."
+@1834
+"Here, this. {01:06}Love Bandage{01:01}."
+@1835
+"You're carrying too many items."
+@1836
+"Have you tried curling yet?"
+@1837
+"If you could get a perfect 10 at that,
+that'd be amazing."
+@1838
+"I feel like it's got nothing to do with it,
+but I'll teach you some fishing tips."
+@1839
+"First off, the rod.
+A good rod casts farther.
+The gauge has a bit more leeway too."
+@1840
+"Next is bait. Fish have different
+tastes, so you'd better remember
+what caught what."
+@1841
+"And when you cast, let go with the
+{01:06}△{01:01} Button to cast at full power!
+Bet you didn't know that."
+@1842
+"Lastly, about the lake master: it seems
+the times it shows up are fixed.
+Morning and evening look suspicious."
+@1843
+"What is it? Only this plush toy feels
+different from the others. How do I put it,
+it's kind of intimidating."
+@1844
+"Oh, there's a zipper on its back."
+@1845
+"What happened, {01:0A}{06:00}{01:01}?!"
+@1846
+"Huh? What! You turned into a different
+Digimon? Is that... a good deal?"
+@1847
+"{01:0A}{06:00}{01:01}, want to try getting in?"
+@1848
+"Oh dear... no good. Your body's stiffer
+than I thought, {01:0A}{06:00}{01:01}. A softer, slimier
+body might fit, though..."
+@1849
+"What the?!"
+@1850
+"Oh, welcome back, Hagurumon!"
+@1851
+"Hagurumon?!"
+@1852
+"What, what?!"
+@1853
+　{01:07}Toys{01:01}
+"This is a story from long, long ago"
+"A bad guy came from somewhere far"
+"And came to this island"
+@1854
+　{01:07}Toys{01:01}
+"The bad guy said to the Digimon"
+"This island is mine"
+@1855
+　{01:07}Toys{01:01}
+"The island's Digimon told the bad guy"
+"That's not true"
+"This island belongs to everyone"
+@1856
+　{01:07}Toys{01:01}
+"And they challenged him to a fight"
+"With all the Digimon working together"
+"The bad guy was taught a lesson"
+@1857
+　{01:07}Toys{01:01}
+"But the bad guy said"
+"Just you wait"
+"And went away somewhere"
+@1858
+　{01:07}Toys{01:01}
+"This is a story from long, long ago"
+@1859
+"Whew~ I feel kind of happy...
+Whoops, no!"
+@1860
+"That song's story is this island's old
+legend, right? About how long ago, the
+Digimon beat up a bad guy..."
+@1861
+"Hmm... A bad guy...
+Who on earth could it be?"
+@1862
+"Thank you for saving me, nano.
+This is a thank-you gift, dayo."
+@1863
+　
+　The Monzaemon plush toy
+　joined the town!!!
+@1864
+"Huh, didn't WaruMonzaemon
+drop something, kai?"
+@1865
+"Good luck! It's the house next door, yo!"
+@1866
+"Want to hear the chorus again, no?"
+@1867
+"Yeah."
+"Nah."
+@1868
+"Oh, Monzaemon!
+You came back to life, ne!"
+@1869
+"Whoa, what's that?"
+@1870
+"Hurry and beat WaruMonzaemon, yo!
+Everyone stopped moving, sa!
+Hurry, hurry!"
+@1871
+"W-wait a second!
+This isn't the Monzaemon
+you know."
+@1872
+"Huh? That's a problem, na. But it's
+Monzaemon, sho?"
+@1873
+"Well... it's definitely Monzaemon,
+no doubt about that."
+@1874
+"Then please, yo. A reaaaaaaaaally bad
+guy called WaruMonzaemon
+kidnapped my friends."
+@1875
+"The only one who can beat him is
+probably Monzaemon, yo!"
+@1876
+"Mmm. I can't let that slide.
+All right, where is he?"
+@1877
+"He's in the house next door, yo. I'll undo
+the seal on the door, so go see."
+@1878
+"I see, OK. We'll save them!"
+@1879
+"Thank you!"
+@1880
+"It won't open."
+@1881
+"Now, which one's the right one?"
+@1882
+"You shall not paaass!"
+@1883
+"Only one in three is right!"
+@1884
+"ELIMINATE THE ENEMY!"
+@1885
+"ENEMY INTRUSION CONFIRMED!"
+@1886
+"WhaT iS iT~?"
+@1887
+"GeT oUt Of HeRe~!"
+@1888
+"DoN't MeSs WiTh Me!"
+@1889
+"You, don't do anything bad again!"
+@1890
+"Yeah, yeah. Probably won't?"
+@1891
+"Hm, this looks like the last room."
+@1892
+{01:07}???{01:01}
+"Whiiich one~~~?"
+@1893
+"That voice... WaruMonzaemon!"
+@1894
+"A big box and a small box.
+Heh heh, I can see right through you!"
+@1895
+"The big box!"
+"The small box!"
+@1896
+"Hm? Waaaaah!"
+@1897
+"Dwahahaha, stupid, stupid!
+Wrooooong~~~!"
+@1898
+"Stuuu-piiid! Guhihihi.
+Was your heart pounding?"
+@1899
+"Dammit~~ Messing with me!"

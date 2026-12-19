@@ -6,7 +6,7 @@
    "D155:01f8"
   ],
   "ja": "「ここをまもっている。」",
-  "en": ""
+  "en": "\"I am guarding this place.\""
  },
  {
   "id": 2301,
@@ -15,7 +15,7 @@
    "D155:0226"
   ],
   "ja": "「なんじはカミを信じま～すか？」",
-  "en": ""
+  "en": "\"Dost thou believe in the gooood?\""
  },
  {
   "id": 2302,
@@ -24,7 +24,7 @@
    "D155:025c"
   ],
   "ja": "「ぼうりょくはいけません、ぼうりょくは！」",
-  "en": ""
+  "en": "\"No violence, no violence!\""
  },
  {
   "id": 2303,
@@ -32,7 +32,7 @@
    "D156:0034"
   ],
   "ja": "「やぁー、よく来てくれたね！\n　オイラ、アイテムを預かる『預り屋』を\n　始めたよ。」",
-  "en": ""
+  "en": "\"Heyyy, thanks for coming!\nI started a 'Storage' shop that holds\non to items.\""
  },
  {
   "id": 2304,
@@ -40,7 +40,7 @@
    "D156:008e"
   ],
   "ja": "「キミ達のはタダでアイテムを預かって\n　あげるよ。特別サービスね。」",
-  "en": ""
+  "en": "\"I'll hold your items for free.\nIt's a special service.\""
  },
  {
   "id": 2305,
@@ -48,7 +48,7 @@
    "D156:00f0"
   ],
   "ja": "「進化の話のまたつづきだよー。\n　えーと、成熟期の次の世代の\n　ことなんだけどー。」",
-  "en": ""
+  "en": "\"More about evolution again~.\nUmm, it's about the generation after\nMature~.\""
  },
  {
   "id": 2306,
@@ -57,7 +57,7 @@
    "D157:0294"
   ],
   "ja": "「完全体っていうんだってー。\n　成熟期から必ずなれるわけじゃない\n　みたいー。」",
-  "en": ""
+  "en": "\"They call it Perfect~. Looks like you can't\nalways become it from Mature~.\""
  },
  {
   "id": 2307,
@@ -66,7 +66,7 @@
    "D157:02ea"
   ],
   "ja": "「進化のじょうけんはすごくきびしいってー。\n　でも、もし完全体なれたら、寿命が\n　のびるんだってー。」",
-  "en": ""
+  "en": "\"They say the conditions to evolve are really\nstrict~. But if you become Perfect, your\nlifespan gets longer~.\""
  },
  {
   "id": 2308,
@@ -75,7 +75,7 @@
    "D157:0356"
   ],
   "ja": "「アイテムで進化した時は寿命は\n　そのままみたいだけどねー。」",
-  "en": ""
+  "en": "\"Though when you evolve with an item,\nit seems your lifespan stays the same~.\""
  },
  {
   "id": 2309,
@@ -84,7 +84,7 @@
    "D157:03aa"
   ],
   "ja": "「進化の話のつづきだよー。\n　えっとね、進化のじょうけんについて\n　なんだけどー。」",
-  "en": ""
+  "en": "\"More about evolution~.\nUmm, it's about the conditions for\nevolving~.\""
  },
  {
   "id": 2310,
@@ -93,7 +93,7 @@
    "D157:0404"
   ],
   "ja": "「まず体重は、進化先の体重に\n　近くないとだめみたいだよー。」",
-  "en": ""
+  "en": "\"First, it seems your weight has to be close\nto the weight of what you evolve into~.\""
  },
  {
   "id": 2311,
@@ -102,7 +102,7 @@
    "D157:0448"
   ],
   "ja": "「それからパラメータは、やっぱり\n　高いほどいいんだけど、何が高いと\n　いいのかはそれぞれ違うみたいー。」",
-  "en": ""
+  "en": "\"And then stats, well, higher is better,\nbut which ones need to be high seems\ndifferent for each one~.\""
  },
  {
   "id": 2312,
@@ -111,7 +111,7 @@
    "D157:04b8"
   ],
   "ja": "「あと育成ミスについてだけど、\n　わざと多く失敗させたほうがいい\n　場合もあるみたいだねー。」",
-  "en": ""
+  "en": "\"And about care mistakes, it seems\nsometimes it's better to make a lot\nof them on purpose~.\""
  },
  {
   "id": 2313,
@@ -120,7 +120,7 @@
    "D157:051c"
   ],
   "ja": "「そうそう、ほかにも進化先ごとに\n　特別に進化のじょうけんになるものが\n　あるみたいー。」",
-  "en": ""
+  "en": "\"Oh right, it seems there are also special\nevolution conditions for each thing you\nevolve into~.\""
  },
  {
   "id": 2314,
@@ -129,7 +129,7 @@
    "D157:057c"
   ],
   "ja": "「たとえばしつけがすごく高いとかー。\n　バトルの回数が多いとかねー。」",
-  "en": ""
+  "en": "\"Like having really high discipline~.\nOr having fought lots of battles~.\""
  },
  {
   "id": 2315,
@@ -138,7 +138,7 @@
    "D157:05c8"
   ],
   "ja": "「そういうのを満たしてれば、３つの\n　基本じょうけんが完全じゃなくても\n　進化できちゃうんだってさー。」",
-  "en": ""
+  "en": "\"If you meet those, you can evolve\neven if the 3 basic conditions\naren't perfect~.\""
  },
  {
   "id": 2316,
@@ -147,7 +147,7 @@
    "D157:063a"
   ],
   "ja": "「じーちゃんに聞いたんだけど、{01:0A}{06:00}{01:01}\n　さんって『進化』するんだってー。」",
-  "en": ""
+  "en": "\"I heard from Grandpa that {01:0A}{06:00}{01:01}\n'evolves'~.\""
  },
  {
   "id": 2317,
@@ -156,7 +156,7 @@
    "D157:068a"
   ],
   "ja": "「幼年期１から幼年期２へは\n　たったの６時間で進化するってー。」",
-  "en": ""
+  "en": "\"They say from Infant 1 to Infant 2\nit evolves in just 6 hours~.\""
  },
  {
   "id": 2318,
@@ -165,7 +165,7 @@
    "D157:06d0"
   ],
   "ja": "「次の成長期へは\n　だいたい１日で進化するってー。」",
-  "en": ""
+  "en": "\"To the next stage, Growth,\nit evolves in about 1 day~.\""
  },
  {
   "id": 2319,
@@ -174,7 +174,7 @@
    "D157:070a"
   ],
   "ja": "「その次の成熟期へは\n　３日ぐらいで進化するってー。」",
-  "en": ""
+  "en": "\"To the one after that, Mature,\nit evolves in about 3 days~.\""
  },
  {
   "id": 2320,
@@ -183,7 +183,7 @@
    "D157:0746"
   ],
   "ja": "「そのまた次の世代は…なんだっけー？\n　忘れちゃったけど、まだあるんだよー。」",
-  "en": ""
+  "en": "\"And the generation after that... what was it~?\nI forgot, but there's more~.\""
  },
  {
   "id": 2321,
@@ -192,7 +192,7 @@
    "D157:079a"
   ],
   "ja": "「進化には、体重とパラメータと育成ミスが\n　関係してるんだってさー。」",
-  "en": ""
+  "en": "\"They say evolution has to do with weight,\nstats and care mistakes~.\""
  },
  {
   "id": 2322,
@@ -200,7 +200,7 @@
    "D156:069c"
   ],
   "ja": "「そのへん、まだよくわかんないから\n　今度じーちゃんに聞いとくねー。」",
-  "en": ""
+  "en": "\"I still don't really get that part,\nso I'll ask Grandpa next time~.\""
  },
  {
   "id": 2323,
@@ -209,7 +209,7 @@
    "D157:019a"
   ],
   "ja": "「このオレにまっかせとき～っ！」",
-  "en": ""
+  "en": "\"Leave it all to meee~!\""
  },
  {
   "id": 2324,
@@ -218,7 +218,7 @@
    "D157:01d0"
   ],
   "ja": "「消えろ！」",
-  "en": ""
+  "en": "\"Vanish!\""
  },
  {
   "id": 2325,
@@ -227,7 +227,7 @@
    "D157:01f2"
   ],
   "ja": "「オレ様をとめられるものか！」",
-  "en": ""
+  "en": "\"Like you could stop me!\""
  },
  {
   "id": 2326,
@@ -236,7 +236,7 @@
    "D157:0226"
   ],
   "ja": "「やってやろーじゃねぇか！」",
-  "en": ""
+  "en": "\"Bring it on!\""
  },
  {
   "id": 2327,
@@ -245,7 +245,7 @@
    "D157:0258"
   ],
   "ja": "「さあ、すべてをかけてかかって来い！」",
-  "en": ""
+  "en": "\"Now, come at me with everything you've got!\""
  },
  {
   "id": 2328,
@@ -253,7 +253,7 @@
    "D158:0030"
   ],
   "ja": "「なんじゃのう、こまめに\n　つかれをとっておくのが健康の\n　ヒケツじゃな。」",
-  "en": ""
+  "en": "\"Well now, the secret to good health\nis to rest off your fatigue\noften.\""
  },
  {
   "id": 2329,
@@ -261,7 +261,7 @@
    "D158:0092"
   ],
   "ja": "「なんじゃのう、はんえい度の\n　増えかたについて教えてやるかのう。」",
-  "en": ""
+  "en": "\"Well now, shall I tell you how\nProsperity goes up?\""
  },
  {
   "id": 2330,
@@ -269,7 +269,7 @@
    "D158:00dc"
   ],
   "ja": "「成長期のデジモンが街に来れば＋１、\n　成熟期のデジモンが街に来れば＋２。」",
-  "en": ""
+  "en": "\"If a Growth Digimon comes to town, +1;\nif a Mature Digimon comes to town, +2.\""
  },
  {
   "id": 2331,
@@ -277,7 +277,7 @@
    "D158:012e"
   ],
   "ja": "「完全体のデジモンが街に来れば＋３、\n　となっておるらしい。」",
-  "en": ""
+  "en": "\"If a Perfect Digimon comes to town,\n+3, it seems.\""
  },
  {
   "id": 2332,
@@ -285,7 +285,7 @@
    "D158:0172"
   ],
   "ja": "「ただ、成熟期の中であまり役に立たない\n　３びきだけは＋１なんじゃよ。」",
-  "en": ""
+  "en": "\"However, the 3 Mature Digimon that aren't\nmuch use are only +1.\""
  },
  {
   "id": 2333,
@@ -293,7 +293,7 @@
    "D158:01d0"
   ],
   "ja": "「なんじゃのう、属性について\n　少し教えてやるかのう。」",
-  "en": ""
+  "en": "\"Well now, shall I teach you\na little about attributes?\""
  },
  {
   "id": 2334,
@@ -301,7 +301,7 @@
    "D158:020e"
   ],
   "ja": "「まず、パートナーと同じ属性の敵は、\n　戦闘に参加しにくいのじゃ。」",
-  "en": ""
+  "en": "\"First, enemies with the same attribute as\nyour partner are less likely to join battles.\""
  },
  {
   "id": 2335,
@@ -309,7 +309,7 @@
    "D158:0258"
   ],
   "ja": "「あと、属性が合わないと入り口で\n　はじかれてしまう場所が２つある。」",
-  "en": ""
+  "en": "\"Also, there are 2 places where you'll be\nturned away at the entrance if the\nattribute doesn't match.\""
  },
  {
   "id": 2336,
@@ -317,7 +317,7 @@
    "D158:02a4"
   ],
   "ja": "「それ以外はまあ、あまり気にしなくて\n　いいかもしれんのう。」",
-  "en": ""
+  "en": "\"Other than that, well, you probably don't\nneed to worry about it much.\""
  },
  {
   "id": 2337,
@@ -325,7 +325,7 @@
    "D158:02f8"
   ],
   "ja": "「なんじゃのう、テイマーレベルについて\n　教えてやるかのう。」",
-  "en": ""
+  "en": "\"Well now, shall I teach you about\nyour Tamer Level?\""
  },
  {
   "id": 2338,
@@ -333,7 +333,7 @@
    "D158:033c"
   ],
   "ja": "「まずは進化の時じゃな。\n　完全体まで育てることができれば確実に\n　１レベル上がるのじゃ。」",
-  "en": ""
+  "en": "\"First, when evolving. If you can raise\none all the way to Perfect, it surely\ngoes up 1 level.\""
  },
  {
   "id": 2339,
@@ -341,7 +341,7 @@
    "D158:039e"
   ],
   "ja": "「それと、高レベルの大会で優勝するのも\n　いいのう。」",
-  "en": ""
+  "en": "\"Also, winning a high-level tournament\nis good too.\""
  },
  {
   "id": 2340,
@@ -349,7 +349,7 @@
    "D158:03da"
   ],
   "ja": "「まあ、あまり意識しなくても自然に\n　上がっていくもんじゃよ。」",
-  "en": ""
+  "en": "\"Well, it goes up naturally even if\nyou don't think about it much.\""
  },
  {
   "id": 2341,
@@ -357,7 +357,7 @@
    "D158:0420"
   ],
   "ja": "「ぎゃくに、下がるほうは気をつけられよ。\n　たとえばライフが無くなると\n　確実に下がってしまう。」",
-  "en": ""
+  "en": "\"On the other hand, be careful of it going\ndown. For example, if you run out of\nLives, it surely goes down.\""
  },
  {
   "id": 2342,
@@ -365,7 +365,7 @@
    "D158:0488"
   ],
   "ja": "「めったにないが、\n　日々の育成のミスでも下がることがある。\n　つねに気をくばるべきじゃな。」",
-  "en": ""
+  "en": "\"It's rare, but it can also go down from\nmistakes in your daily care.\nYou should always pay attention.\""
  },
  {
   "id": 2343,
@@ -376,7 +376,7 @@
    "D160:0b1e"
   ],
   "ja": "「見てくれ、{01:06}{05:00}{01:01}。\n　私は外食屋のオーナー兼シェフになることに\n　したぞ。」",
-  "en": ""
+  "en": "\"Look, {01:06}{05:00}{01:01}.\nI've decided to become owner and chef\nof a restaurant.\""
  },
  {
   "id": 2344,
@@ -387,7 +387,7 @@
    "D160:0b72"
   ],
   "ja": "「おまえ達には私の炎の料理をじっくり\n　味わってもらうぞ…フフフ…」",
-  "en": ""
+  "en": "\"You'll be savoring my flame cooking\nat length... Heh heh heh...\""
  },
  {
   "id": 2345,
@@ -398,7 +398,7 @@
    "D160:0bd8"
   ],
   "ja": "「はっはっは、{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}\n　俺の料理食べてけよ！」",
-  "en": ""
+  "en": "\"Hahaha, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01},\ncome eat my cooking!\""
  },
  {
   "id": 2346,
@@ -409,7 +409,7 @@
    "D160:0c14"
   ],
   "ja": "「まさか俺の隠れた特技を生かせるとは\n　思わなかったぜ。アイテムとは違う本格的な\n　食事を味わってくれよな！」",
-  "en": ""
+  "en": "\"Never thought I'd get to use my hidden\ntalent. Enjoy a real meal, different\nfrom items!\""
  },
  {
   "id": 2347,
@@ -420,7 +420,7 @@
    "D160:0ca4"
   ],
   "ja": "「おーす、{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}！\n　俺は料理で食っていくことにしたぜ。\n　こう見えて料理は得意でな。」",
-  "en": ""
+  "en": "\"Yo, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}!\nI've decided to make my living cooking.\nI may not look it, but I'm good at it.\""
  },
  {
   "id": 2348,
@@ -431,7 +431,7 @@
    "D160:0d0a"
   ],
   "ja": "「けいたい食ばっかりじゃアキるだろ？\n　たまにはゆっくり店で食事すんのもオツな\n　もんだぜ！」",
-  "en": ""
+  "en": "\"You'd get sick of just portable food, right?\nEvery now and then, a nice slow meal at\na restaurant is a real treat!\""
  },
  {
   "id": 2349,
@@ -442,7 +442,7 @@
    "D160:0d8a"
   ],
   "ja": "「やあー！{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}。\n　ぼくのレストランがついにオープンだよ！」",
-  "en": ""
+  "en": "\"Heyyy! {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}.\nMy restaurant is finally open!\""
  },
  {
   "id": 2350,
@@ -453,7 +453,7 @@
    "D160:0dd6"
   ],
   "ja": "「ぼく特製の冷たいデサート、おいしいから\n　ぜひ食べてってよね～！」",
-  "en": ""
+  "en": "\"My special cold desserts are delicious,\nso be sure to eat some~!\""
  },
  {
   "id": 2351,
@@ -464,7 +464,7 @@
    "D160:0e3c"
   ],
   "ja": "「ふ…{01:06}{05:00}{01:01}、私はこの店のシェフと\n　して働くことになった。」",
-  "en": ""
+  "en": "\"Heh... {01:06}{05:00}{01:01}, I've come to work\nas this restaurant's chef.\""
  },
  {
   "id": 2352,
@@ -473,7 +473,7 @@
    "D159:0d46"
   ],
   "ja": "「おまえ達には暑くて熱い料理をじっくり\n　味わってもらうぞ。」",
-  "en": ""
+  "en": "\"You'll be savoring hot, fiery cooking\nat length.\""
  },
  {
   "id": 2353,
@@ -484,7 +484,7 @@
    "D160:0ee2"
   ],
   "ja": "「はっは！{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}。\n　俺ぁ料理人になったんだぜ！」",
-  "en": ""
+  "en": "\"Haha! {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}.\nI've become a cook!\""
  },
  {
   "id": 2354,
@@ -493,7 +493,7 @@
    "D159:0de6"
   ],
   "ja": "「まさか俺の隠れた特技を生かせるたぁ\n　思わなかったぜ。俺の特別料理は他の\n　やつとはひとあじ違うからよろしくな！」",
-  "en": ""
+  "en": "\"Never thought I'd get to use my hidden\ntalent. My special dishes have a flavor\nunlike anyone else's, so count on it!\""
  },
  {
   "id": 2355,
@@ -504,7 +504,7 @@
    "D160:0faa"
   ],
   "ja": "「おーす、{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}！\n　俺は料理に生きることに決めたぜ！」",
-  "en": ""
+  "en": "\"Yo, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}!\nI've decided to live for cooking!\""
  },
  {
   "id": 2356,
@@ -513,7 +513,7 @@
    "D159:0ec2"
   ],
   "ja": "「俺の特別料理は栄養満点だぜ！\n　俺がいる時間は要チェックだぜ。」",
-  "en": ""
+  "en": "\"My special dishes are packed with\nnutrition! Check what times I'm here.\""
  },
  {
   "id": 2357,
@@ -523,7 +523,7 @@
    "D160:059c"
   ],
   "ja": "「やあー！{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}！",
-  "en": ""
+  "en": "\"Heyyy! {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}!"
  },
  {
   "id": 2358,
@@ -533,7 +533,7 @@
    "D160:05bc"
   ],
   "ja": "「ぼく、この店を手伝うことにしたよ。\n　デザート作らせてくれるっていうし。」",
-  "en": ""
+  "en": "\"I decided to help at this restaurant.\nThey said they'd let me make desserts.\""
  },
  {
   "id": 2359,
@@ -543,7 +543,7 @@
    "D160:060e"
   ],
   "ja": "「ぼく特製のデザート、絶対おいしいから\n　食べてってね。」",
-  "en": ""
+  "en": "\"My special desserts are definitely delicious,\nso eat some, okay?\""
  },
  {
   "id": 2360,
@@ -552,7 +552,7 @@
    "D160:0e80"
   ],
   "ja": "　「おまえ達には真昼の暑い料理をじっくり\n　味わってもらうぞ。」",
-  "en": ""
+  "en": "　\"You'll be savoring hot midday cooking\nat length.\""
  },
  {
   "id": 2361,
@@ -561,7 +561,7 @@
    "D160:0f22"
   ],
   "ja": "「まさか俺の隠れた特技を生かせるたぁ\n　思わなかったぜ。俺の特別料理を食いたい\n　なら午前中に来な！」",
-  "en": ""
+  "en": "\"Never thought I'd get to use my hidden\ntalent. If you want my special dishes,\ncome in the morning!\""
  },
  {
   "id": 2362,
@@ -569,7 +569,7 @@
    "D160:053a"
   ],
   "ja": "「俺の特別料理は夜中か早朝にしか\n　食えないが、栄養満点だぜ！」",
-  "en": ""
+  "en": "\"My special dishes are only served late at\nnight or early morning, but they're packed\nwith nutrition!\""
  },
  {
   "id": 2363,
@@ -577,7 +577,7 @@
    "D160:0696"
   ],
   "ja": "「ギギギッ、よお、{01:06}{05:00}{01:01}！\n　さあーこのマシンは何だ？」",
-  "en": ""
+  "en": "\"Gigigi, yo, {01:06}{05:00}{01:01}!\nNow, what's this machine?\""
  },
  {
   "id": 2364,
@@ -585,7 +585,7 @@
    "D160:06d4"
   ],
   "ja": "「ギギッ！あぶねえモンじゃねーよ！\n　こいつぁ　オレのハートをアツくする\n　ジュークボックスだ！ギヒヒ！」",
-  "en": ""
+  "en": "\"Gigi! It ain't nothin' dangerous!\nThis here's a jukebox that gets\nmy heart pumpin'! Gihihi!\""
  },
  {
   "id": 2365,
@@ -593,7 +593,7 @@
    "D160:0744"
   ],
   "ja": "「オマエもよぉ、たまにはハジケるんだよ！\n　バ・ク・ハ・ツ・するんだよぉ！\n　アツいリクエスト待ってるぜ、ギギ！」",
-  "en": ""
+  "en": "\"You gotta cut loose sometimes too!\nEx-plo-sive-ly cut loose!\nI'll be waitin' for hot requests, gigi!\""
  },
  {
   "id": 2366,
@@ -602,7 +602,7 @@
    "D161:15e8"
   ],
   "ja": "「やぁー、{01:06}{05:00}{01:01}さん。\n　見てよ、ぼくのお店。\n　アイテムがんがん売っちゃうよー。」",
-  "en": ""
+  "en": "\"Heyyy, {01:06}{05:00}{01:01}.\nLook at my shop.\nI'm gonna sell tons of items~.\""
  },
  {
   "id": 2367,
@@ -611,7 +611,7 @@
    "D161:1642"
   ],
   "ja": "「品ぞろえは、まあそのうち何とか\n　するよ。手伝ってくれるデジモンを\n　呼んできてほしいなー。」",
-  "en": ""
+  "en": "\"The selection, well, I'll do something\nabout it eventually. I'd like you to bring\nDigimon who can help out~.\""
  },
  {
   "id": 2368,
@@ -620,7 +620,7 @@
    "D161:16dc"
   ],
   "ja": "「ようこそピヨ。ぼく、アイテムの\n　売り買いをすることにしたピヨ。\n　これからよろしくピヨ！」",
-  "en": ""
+  "en": "\"Welcome, piyo. I've decided to buy\nand sell items, piyo.\nNice to meet you, piyo!\""
  },
  {
   "id": 2369,
@@ -629,7 +629,7 @@
    "D161:1740"
   ],
   "ja": "「しなぞろえはまだ少ないけど…\n　誰か手伝ってくれるデジモンが\n　いればどうにかなるかもピヨ。」",
-  "en": ""
+  "en": "\"The selection's still small, but...\nIf there were some Digimon to help,\nI might manage something, piyo.\""
  },
  {
   "id": 2370,
@@ -637,7 +637,7 @@
    "D161:05c2"
   ],
   "ja": "「いらっしゃい。せんえつながら、\n　アイテムをあつかう店を開くことにした。\n　よろしくお願いするよ。」",
-  "en": ""
+  "en": "\"Welcome. If I may be so bold,\nI've decided to open a shop for items.\nI look forward to serving you.\""
  },
  {
   "id": 2371,
@@ -645,7 +645,7 @@
    "D161:062e"
   ],
   "ja": "「まだ品ぞろえがいまいちだが、\n　今後店を大きくしたいと思っている。\n　しばらくがまんしてくれ。」",
-  "en": ""
+  "en": "\"The selection isn't great yet, but\nI hope to make the shop bigger.\nPlease bear with me for a while.\""
  },
  {
   "id": 2372,
@@ -653,7 +653,7 @@
    "D161:06ca"
   ],
   "ja": "「{01:06}{05:00}{01:01}さん、{01:0A}{06:00}{01:01}さん、\n　アイテムショップを開くことができました。\n　大はんじょうの予感がしますよ！」",
-  "en": ""
+  "en": "\"{01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01},\nI was able to open an item shop.\nI have a feeling business will boom!\""
  },
  {
   "id": 2373,
@@ -661,7 +661,7 @@
    "D161:073a"
   ],
   "ja": "「街にもっとデジモンがくれば、\n　もっと品ぞろえを良くできるはず。\n　今はがまんしてくださいね。」",
-  "en": ""
+  "en": "\"If more Digimon came to town, I should\nbe able to improve the selection.\nPlease bear with it for now.\""
  },
  {
   "id": 2374,
@@ -669,7 +669,7 @@
    "D161:07d6"
   ],
   "ja": "「やあー、{01:06}{05:00}{01:01}さん。ぼく、この店の\n　お手伝いすることにしたんだー。\n　いっぱい買ってよね！」",
-  "en": ""
+  "en": "\"Heyyy, {01:06}{05:00}{01:01}. I decided\nto help out at this shop.\nBuy lots, okay!\""
  },
  {
   "id": 2375,
@@ -677,7 +677,7 @@
    "D161:0870"
   ],
   "ja": "「ようこそピヨー！今日から店の手伝いを\n　するピヨ。よろしくピヨ。」",
-  "en": ""
+  "en": "\"Welcome, piyo! Starting today I'm helping\nat the shop, piyo. Nice to meet you, piyo.\""
  },
  {
   "id": 2376,
@@ -685,7 +685,7 @@
    "D161:08ee"
   ],
   "ja": "「いらっしゃい、{01:06}{05:00}{01:01}。\n　せんえつながらこの店を手伝うことに\n　した。よろしくお願いする。」",
-  "en": ""
+  "en": "\"Welcome, {01:06}{05:00}{01:01}.\nIf I may be so bold, I've decided to help\nat this shop. I look forward to serving you.\""
  },
  {
   "id": 2377,
@@ -693,7 +693,7 @@
    "D161:0986"
   ],
   "ja": "「やあ、{01:06}{05:00}{01:01}さん。私の力が\n　いかせるのはやはりここですね。\n　これからがんばりますよ。」",
-  "en": ""
+  "en": "\"Hello, {01:06}{05:00}{01:01}. This is truly where\nmy abilities can shine.\nI'll do my best from now on.\""
  },
  {
   "id": 2378,
@@ -701,7 +701,7 @@
    "D161:0c4e"
   ],
   "ja": "「お～セニョール、元気してたカナ？\n　ボキはアイテム売りでいそがしい毎日ヨ。\n　なーんてネ！」",
-  "en": ""
+  "en": "\"Ohh, señor, been doin' well?\nMe, I'm busy sellin' items every day.\nJust kiddin'!\""
  },
  {
   "id": 2379,
@@ -709,7 +709,7 @@
    "D161:0cb2"
   ],
   "ja": "「ボキ、なかなか面倒くさがりやさんだし、\n　めったに店に出ないと思うネ。\n　でも、すごいものを用意したヨ。」",
-  "en": ""
+  "en": "\"Me, I'm a real lazybones,\nso I don't think I'll be in the shop often.\nBut I've got somethin' amazing ready.\""
  },
  {
   "id": 2380,
@@ -717,7 +717,7 @@
    "D161:0d24"
   ],
   "ja": "「その名は『トレーマニュアル』！\n　これを持ってるだけで、\n　トレーニング効果は絶大ネ！」",
-  "en": ""
+  "en": "\"It's called the 'Training Manual'!\nJust carryin' it makes\ntraining tremendously effective!\""
  },
  {
   "id": 2381,
@@ -725,7 +725,7 @@
    "D161:0d84"
   ],
   "ja": "「とっても貴重なので\n　５００００｛｝で売ってあげるヨ。\n　買わなきゃこうかいするネー！」",
-  "en": ""
+  "en": "\"It's real precious, so\nI'll sell it to ya for 50000 Bits.\nYou'll regret it if ya don't buy!\""
  },
  {
   "id": 2382,
@@ -737,7 +737,7 @@
    "D177:1330"
   ],
   "ja": "「買う。」\n「買わない。」",
-  "en": ""
+  "en": "\"Buy it.\"\n\"Don't buy it.\""
  },
  {
   "id": 2383,
@@ -745,7 +745,7 @@
    "D161:0e28"
   ],
   "ja": "「｛｝がぜんぜん足りないヨ～。」",
-  "en": ""
+  "en": "\"Ya don't have nearly enough Bits~.\""
  },
  {
   "id": 2384,
@@ -753,7 +753,7 @@
    "D161:0e62"
   ],
   "ja": "「ん、もちものがいっぱいネ～。」",
-  "en": ""
+  "en": "\"Hm, your belongings are full~.\""
  },
  {
   "id": 2385,
@@ -761,7 +761,7 @@
    "D161:0e96"
   ],
   "ja": "「{01:06}トレーマニュアル{01:01}を手に入れた！。」",
-  "en": ""
+  "en": "\"Got the {01:06}Training Manual{01:01}!\""
  },
  {
   "id": 2386,
@@ -769,7 +769,7 @@
    "D161:0ec6"
   ],
   "ja": "「ビタ一文まけないネ。」",
-  "en": ""
+  "en": "\"I won't knock off a single Bit.\""
  },
  {
   "id": 2387,
@@ -777,7 +777,7 @@
    "D161:0f1e"
   ],
   "ja": "「そうそう、持ち物がいっぱいで\n　困ってないかプニ？」",
-  "en": ""
+  "en": "\"Oh yeah, aren't you having trouble with\nfull belongings, puni?\""
  },
  {
   "id": 2388,
@@ -785,7 +785,7 @@
    "D161:0f5a"
   ],
   "ja": "「世界のどこかに、かばんの中を異次元に\n　つなげて、持てるアイテム数をふやして\n　くれるキーホルダーがあるらしいプニ！」",
-  "en": ""
+  "en": "\"Somewhere in the world, there's supposedly\na keychain that connects your bag to another\ndimension and lets you carry more items, puni!\""
  },
  {
   "id": 2389,
@@ -793,7 +793,7 @@
    "D161:0fd8"
   ],
   "ja": "「すでに行った場所ももう一度\n　回ってみるといいかもプニ。」",
-  "en": ""
+  "en": "\"It might be good to go around the places\nyou've already been once more, puni.\""
  },
  {
   "id": 2390,
@@ -801,7 +801,7 @@
    "D161:101e"
   ],
   "ja": "「アイテム買いのとっておきのコツを\n　おしえてあげるプニ！」",
-  "en": ""
+  "en": "\"I'll teach you my best tips for\nbuying items, puni!\""
  },
  {
   "id": 2391,
@@ -809,7 +809,7 @@
    "D161:1060"
   ],
   "ja": "「アイテムらんでスタートボタンを\n　押すと説明が出るプニ！」",
-  "en": ""
+  "en": "\"Press the Start button on the item list\nto see a description, puni!\""
  },
  {
   "id": 2392,
@@ -817,7 +817,7 @@
    "D161:10a2"
   ],
   "ja": "「個数を変える時は{01:04}ｃ{01:01}ｈｉで買えるだけ全部、\n　{01:05}ｄ{01:01}ｈｉを押しながら方向キー上下で\n　１０コたんいの上げ下げができるプニ。」",
-  "en": ""
+  "en": "\"When changing the amount, the {01:04}□{01:01} Button\nbuys all you can, and hold the {01:05}△{01:01} Button with\nUp/Down to change it by 10, puni.\""
  },
  {
   "id": 2393,
@@ -825,7 +825,7 @@
    "D161:1128"
   ],
   "ja": "「いちらんが多いときはＲ１ボタンを\n　押しながら方向キー上下で\n　一気に進められるプニ。」",
-  "en": ""
+  "en": "\"When the list is long, hold the R1 Button\nwith Up/Down on the directional\nbuttons to scroll fast, puni.\""
  },
  {
   "id": 2394,
@@ -833,7 +833,7 @@
    "D161:1188"
   ],
   "ja": "「それととっておきの話プニ…\n　生まれ変わりたてのときに\n　何か買い物してみてほしいプニ。」",
-  "en": ""
+  "en": "\"And here's a special secret, puni...\nTry buying something right after\nbeing reborn, puni.\""
  },
  {
   "id": 2395,
@@ -841,7 +841,7 @@
    "D161:11ea"
   ],
   "ja": "「きっといいことがあるプニ！」",
-  "en": ""
+  "en": "\"Something good is sure to happen, puni!\""
  },
  {
   "id": 2396,
@@ -850,7 +850,7 @@
    "D162:0a76"
   ],
   "ja": "「セッチャ、アイテムに関して少し\n　知識があるでち。」",
-  "en": ""
+  "en": "\"Me, I have a little knowledge\nabout items, chi.\""
  },
  {
   "id": 2397,
@@ -859,7 +859,7 @@
    "D162:0ab2"
   ],
   "ja": "「アイテムは全部で１２８種類あると\n　言われているでち。」",
-  "en": ""
+  "en": "\"They say there are 128 kinds of\nitems in all, chi.\""
  },
  {
   "id": 2398,
@@ -868,7 +868,7 @@
    "D162:0af2"
   ],
   "ja": "「そのなかでも食べ物は３２種類も\n　あるでち。」",
-  "en": ""
+  "en": "\"Of those, there are as many as 32\nkinds of food, chi.\""
  },
  {
   "id": 2399,
@@ -877,6 +877,6 @@
    "D162:0b28"
   ],
   "ja": "「地方によって、そこに自然に育って\n　いるものがあって、これは他の場所には\n　無いでち。なかなかめずらしいでち。」",
-  "en": ""
+  "en": "\"Each region has things that grow\nnaturally there, and they aren't found\nanywhere else. They're pretty rare, chi.\""
  }
 ]

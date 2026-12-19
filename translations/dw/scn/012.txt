@@ -1,0 +1,241 @@
+@1200
+"Touch it and check!"
+"Smash it to bits!"
+@1201
+"Huh... It looks like a more ordinary
+meteorite than I thought..."
+@1202
+{01:07}???mon{01:01}
+"Sorry for being ordinary, dasu..."
+@1203
+"It was a Digimon! Who are you?"
+@1204
+{01:07}???mon{01:01}
+"...I'm called Insekimon, dasu."
+@1205
+"Do you know anything about the trouble?"
+@1206
+"...I don't know anything, dasu!"
+@1207
+"You don't know anything... Seriously...
+Aren't you hiding something?"
+@1208
+"Mmm~ how rude of you, dasu!
+Fine, dasu, have a match with me, dasu!
+I'll prove which one of us is right, dasu!"
+@1209
+"O-okay! All right..."
+@1210
+"Mmm~ I give up, dasu. You're strong, dasu."
+@1211
+"Anything at all about the island's
+trouble? Please."
+@1212
+"I don't know, dasu. I was only born
+a little while ago, dasu."
+@1213
+"What!?"
+@1214
+"The Insekimon tribe is born in the sky and
+falls right to the ground, then sleeps still
+for a while, dasu. I should've slept longer, but..."
+@1215
+"I see, time flows fast here."
+@1216
+"That seems to be the reason, dasu.
+Well, I'm going to go look around the island
+now, dasu. I wish you luck, dasu."
+@1217
+"......Sigh. So no clues after all...
+Come on, let's hurry out of here."
+@1218
+"I won't figure anything out by looking anyway.
+Let's smash it!"
+@1219
+{01:07}???mon{01:01}
+"What are you doing, dasu! That's rough, dasu!"
+@1220
+"Oh. My. Gaaah!!"
+@1221
+"Hey, boy! Show me a good time."
+@1222
+"Farewell..."
+@1223
+"What a short life that was."
+@1224
+"Ahh~ it's so warm!"
+@1225
+"You're passin' through here? Don't make me laugh!"
+@1226
+"How pitiful... Fuhahahaha!"
+@1227
+"It's gonna rain blood!"
+@1228
+Beyond here lies a land of bitter cold
+Those not {01:03}equipped for the cold{01:01}
+must not enter
+@1229
+"Little brat, I'll eat you uuup~!"
+@1230
+"Time to go wild!"
+@1231
+"Curse your own weakness!"
+@1232
+"Come on, I'll slice you up!"
+@1233
+"Fight me, fight meee!!"
+@1234
+"Daaarn it~!"
+@1235
+"Wanna get beat to a pulp~?"
+@1236
+"I'll snap you in two!"
+@1237
+"Your stuff is mine!"
+@1238
+"Heh heh, sorry!"
+@1239
+"As if you could beat me!"
+@1240
+"Go to hell!"
+@1241
+"Heh, don't make me laugh."
+@1242
+"I can't let you go any farther."
+@1243
+Blocked by a mysterious white power!
+@1244
+"Leave your valuables behind."
+@1245
+"I'll freeze you solid!"
+@1246
+"I won't let you go right or left."
+@1247
+"I shall freeze you solid!"
+@1248
+"I'll show you an icy hell..."
+@1249
+"Want to freeze to death?"
+@1250
+West: Misty Trees
+`
+East: Drift Ice Coast
+@1251
+"You came a long way, huh."
+@1252
+"Wanna fight? I don't mind!"
+@1253
+"Hmph, you look awfully weak."
+@1254
+"I am perfect."
+@1255
+"I'll beat youuu~!"
+@1256
+"As if I'd lose to you!"
+@1257
+"Kekekeke! Too bad."
+@1258
+"Hey, you're just walkin' right past me?"
+@1259
+"Anybody who passes through here has to
+have a match with me!"
+@1260
+"Tch, I let my guard down. But isn't it
+cheap to go two against one?"
+@1261
+"Now that you mention it, maybe."
+"Being a sore loser isn't nice."
+@1262
+"One on one, I never lose!"
+@1263
+"I challenge you to a one-on-one duel!
+Come back here tomorrow at 16:00.
+This time, only the Digimon fight."
+@1264
+"Mm, very well."
+"What a pain~"
+@1265
+"It's a promise, see you tomorrow!"
+@1266
+"I'm impressed you came instead of running.
+Today it's one on one, as promised!"
+@1267
+"Not showing up at the set time, what a guy!
+But I got to heal my wounds properly,
+so I'll let it slide. Here I come!"
+@1268
+"Mm. I'll just watch.
+Go ahead and start."
+@1269
+"I'm counting on you, {01:0A}{06:00}{01:01}!"
+@1270
+"You... you're strong! Who on earth are you?"
+@1271
+"We're on a journey to save this
+island from its crisis."
+@1272
+"What?"
+@1273
+"All right. I don't mind helping.
+Nothing starts until I see this town of yours."
+@1274
+Garurumon joined the town!!!
+@1275
+"I'll do this thoroughly!"
+@1276
+"That gets on my nerves!"
+@1277
+"Don't say it's cold!"
+@1278
+"Don't be reckless!"
+@1279
+"Whoa, it looks like it's alive..."
+@1280
+"I mean, this kind of thing happens a lot.
+It starts moving if we do something.
+Heh heh, just you wait!"
+@1281
+"What is it? {01:0A}{06:00}{01:01}, find something?"
+@1282
+"Oh, nice going, {01:0A}{06:00}{01:01}!"
+@1283
+"Huh? Come to think of it, the statue..."
+@1284
+"Ah!"
+@1285
+"Phew...... Now then."
+@1286
+"It came back to life. All right!"
+@1287
+"I am Angemon. An angel who guardeth thee.
+Herein have I awakened to fulfill my duty."
+@1288
+"(Whoa, I have no idea what he's saying.)"
+@1289
+"I know the law of heaven. Following the
+guidance of the earth, I shall offer my soul."
+@1290
+"(I don't get it at all......)
+So in the end, will you come to the town...?"
+@1291
+"Thy mission, as my duty bids. I go."
+@1292
+"Hmm. Sorry, but could you talk
+in words I understand?"
+@1293
+"......I will go to the town, so please
+do your best too......
+Is that all right?"
+@1294
+"Yeah, that I understand. Okay, nice to meet you."
+@1295
+Angemon joined the town!!!
+@1296
+"Hey, you're shaking!"
+@1297
+"Cold? Is that so?"
+@1298
+"Don't you think it's pointless?"
+@1299
+`
+{01:05}{X:48}Training: Ice Pushing{01:01}

@@ -5,7 +5,7 @@
    "D104:13b8"
   ],
   "ja": "「『技』については、また今度話すね。」",
-  "en": ""
+  "en": "\"I'll tell you about 'moves' another time.\""
  },
  {
   "id": 1501,
@@ -13,7 +13,7 @@
    "D104:13e8"
   ],
   "ja": "「ここには６つのトレーニング器材が\n　あって、それぞれ近くに看板が\n　立ってるんだ。」",
-  "en": ""
+  "en": "\"There are 6 pieces of training equipment\nhere, and each one has a sign\nstanding near it.\""
  },
  {
   "id": 1502,
@@ -21,7 +21,7 @@
    "D104:1446"
   ],
   "ja": "「まずは看板の前で{01:0A}ａ{01:01}ｈｉを押してみて。\n　そこで説明を読めばどの能力があがるのか\n　だいたいわかるんだよ。」",
-  "en": ""
+  "en": "\"First, try pressing {01:0A}○{01:01} Button in front of\na sign. If you read the explanation there,\nyou'll get an idea of which ability goes up.\""
  },
  {
   "id": 1503,
@@ -29,7 +29,7 @@
    "D104:14bc"
   ],
   "ja": "「デジモンの種類によって、上がりやすい\n　能力、またその反対もあるみたい。\n　やってみないと分からないけどね。」",
-  "en": ""
+  "en": "\"Depending on the kind of Digimon, some\nabilities go up easily, and some don't.\nYou won't know until you try, though.\""
  },
  {
   "id": 1504,
@@ -37,7 +37,7 @@
    "D104:1532"
   ],
   "ja": "「『トレーニング開始』のあと\n　『ノーマルトレーニング』を選べば\n　トレーニングを１時間続けるよ。」",
-  "en": ""
+  "en": "\"After 'Start training,' if you choose\n'Normal training,' you'll keep\ntraining for 1 hour.\""
  },
  {
   "id": 1505,
@@ -45,7 +45,7 @@
    "D104:159c"
   ],
   "ja": "「トレーニング中、{01:06}ｂ{01:01}ｈｉで一気に\n　時間を進められるんだ。」",
-  "en": ""
+  "en": "\"During training, you can skip ahead\nin time with {01:06}×{01:01} Button.\""
  },
  {
   "id": 1506,
@@ -53,7 +53,7 @@
    "D104:15e2"
   ],
   "ja": "「あっ、そうそう、\n　『ボーナストライトレーニング』\n　について教えなきゃ」",
-  "en": ""
+  "en": "\"Oh, right, I've got to tell you about\n'Bonus try training.'\""
  },
  {
   "id": 1507,
@@ -61,7 +61,7 @@
    "D104:1634"
   ],
   "ja": "「『ボーナストライ』はうまくいくと\n　能力がグンとアップするんだよ。\n　でも、失敗すると…」",
-  "en": ""
+  "en": "\"If a 'bonus try' goes well, your\nabilities shoot way up.\nBut if it fails...\""
  },
  {
   "id": 1508,
@@ -69,7 +69,7 @@
    "D104:1696"
   ],
   "ja": "「能力はほとんど上がらないんだ。\n　一度試してみるとわかると思うよ。」",
-  "en": ""
+  "en": "\"Your abilities hardly go up at all.\nI think you'll get it once you try it.\""
  },
  {
   "id": 1509,
@@ -77,7 +77,7 @@
    "D104:16e6"
   ],
   "ja": "「あ、そう…。\n　そのうち新しい情報を聞いとくね。」",
-  "en": ""
+  "en": "\"Oh, okay...\nI'll pick up some new info eventually.\""
  },
  {
   "id": 1510,
@@ -86,7 +86,7 @@
    "D104:18ec"
   ],
   "ja": "「オレ　街行ってみた。街　トカイすぎて\n　オレに　合わない。　だから　ここ\n　来た。」",
-  "en": ""
+  "en": "\"Me, tried going to town. Town too\ncity for me. Not fit me. So\ncame here.\""
  },
  {
   "id": 1511,
@@ -95,7 +95,7 @@
    "D104:1948"
   ],
   "ja": "「ここの　キグ　オレ　かいぞうした。\n　まえより　せいのう　よくなった。\n　くんれん　いっぱい　しろ。」",
-  "en": ""
+  "en": "\"Equipment here, me rebuilt.\nBetter performance than before.\nTrain lots.\""
  },
  {
   "id": 1512,
@@ -104,7 +104,7 @@
    "D105:03f4"
   ],
   "ja": "「…これは！すげー！」",
-  "en": ""
+  "en": "\"...This is...! Amazing!\""
  },
  {
   "id": 1513,
@@ -114,7 +114,7 @@
    "D106:00f6"
   ],
   "ja": "「おや、石板がはめこまれてるぞ。どれ…」",
-  "en": ""
+  "en": "\"Oh, there's a stone tablet set in here. Let's see...\""
  },
  {
   "id": 1514,
@@ -124,7 +124,7 @@
    "D106:014c"
   ],
   "ja": "「レ…オ…モン？レオモンって書いてある。\n　あとは…ちょっと読めないな。」",
-  "en": ""
+  "en": "\"Le... o... mon? It says Leomon.\nThe rest... I can't really read.\""
  },
  {
   "id": 1515,
@@ -134,7 +134,7 @@
    "D106:01a4"
   ],
   "ja": "「うーん、言葉は何でもわかるけど、\n　字はそうでもないみたい…」",
-  "en": ""
+  "en": "\"Hmm, I can understand any language,\nbut writing, not so much...\""
  },
  {
   "id": 1516,
@@ -144,7 +144,7 @@
    "D106:01ee"
   ],
   "ja": "「持っていこう。」",
-  "en": ""
+  "en": "\"Let's take it.\""
  },
  {
   "id": 1517,
@@ -155,7 +155,7 @@
    "D107:0392"
   ],
   "ja": "{01:06}レオモン族の石板{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got the {01:06}Leomon Clan Tablet{01:01}!"
  },
  {
   "id": 1518,
@@ -164,7 +164,7 @@
    "D106:008e"
   ],
   "ja": "「大変だ。何かほこらみたいな所を掘り当て\n　ちまったよ。はー…マイッタな…」",
-  "en": ""
+  "en": "\"This is bad. I dug up some kinda shrine\nor somethin'. Sheesh... What a mess...\""
  },
  {
   "id": 1519,
@@ -173,7 +173,7 @@
    "D107:0238"
   ],
   "ja": "「ばかなやつ……」",
-  "en": ""
+  "en": "\"What a fool......\""
  },
  {
   "id": 1520,
@@ -182,7 +182,7 @@
    "D107:0260"
   ],
   "ja": "「ムッチャクッチャにしたるで～！」",
-  "en": ""
+  "en": "\"I'm gonna make a total mess of ya~!\""
  },
  {
   "id": 1521,
@@ -191,7 +191,7 @@
    "D107:0298"
   ],
   "ja": "「う～ん、やっぱり森はいいねぇ。」",
-  "en": ""
+  "en": "\"Mmm~ the forest really is nice.\""
  },
  {
   "id": 1522,
@@ -200,7 +200,7 @@
    "D107:02d0"
   ],
   "ja": "「私から生きて逃れたヤツはいない。」",
-  "en": ""
+  "en": "\"No one has ever escaped me alive.\""
  },
  {
   "id": 1523,
@@ -209,7 +209,7 @@
    "D107:030a"
   ],
   "ja": "「楽にしてやろう……」",
-  "en": ""
+  "en": "\"I'll put you out of your misery......\""
  },
  {
   "id": 1524,
@@ -218,7 +218,7 @@
    "D107:0336"
   ],
   "ja": "「バカにバカって言われたくないね！」",
-  "en": ""
+  "en": "\"I don't wanna be called stupid by a stupid!\""
  },
  {
   "id": 1525,
@@ -227,7 +227,7 @@
    "D108:02bc"
   ],
   "ja": "「おじさんに、なんかよう？」",
-  "en": ""
+  "en": "\"Need somethin' from this old guy?\""
  },
  {
   "id": 1526,
@@ -236,7 +236,7 @@
    "D108:02ee"
   ],
   "ja": "「ハハハハ…あまりあせらないことだよ。」",
-  "en": ""
+  "en": "\"Hahahaha... Don't be in such a hurry.\""
  },
  {
   "id": 1527,
@@ -245,7 +245,7 @@
    "D108:032c"
   ],
   "ja": "「のんびりしていきたまえ。」",
-  "en": ""
+  "en": "\"Take your time and relax.\""
  },
  {
   "id": 1528,
@@ -254,7 +254,7 @@
    "D108:035e"
   ],
   "ja": "「ひりょうにしたろーか？」",
-  "en": ""
+  "en": "\"Shall I turn you into fertilizer?\""
  },
  {
   "id": 1529,
@@ -263,7 +263,7 @@
    "D108:038e"
   ],
   "ja": "「なんじゃ、おまえ？」",
-  "en": ""
+  "en": "\"What're you?\""
  },
  {
   "id": 1530,
@@ -272,7 +272,7 @@
    "D108:03ba"
   ],
   "ja": "「あきらめた方がみのためだ。」",
-  "en": ""
+  "en": "\"You'd be better off giving up.\""
  },
  {
   "id": 1531,
@@ -281,7 +281,7 @@
    "D108:03ee"
   ],
   "ja": "「ムダなあがきはよしたまえっ！」",
-  "en": ""
+  "en": "\"Stop your useless struggling!\""
  },
  {
   "id": 1532,
@@ -290,7 +290,7 @@
    "D109:06d2"
   ],
   "ja": "「まっすぐ行って、右だよ。ケケケケケ…」",
-  "en": ""
+  "en": "\"Go straight, then right. Kekekekeke...\""
  },
  {
   "id": 1533,
@@ -299,7 +299,7 @@
    "D109:0710"
   ],
   "ja": "「右にまがってすぐ左だよ。ケケッ…」",
-  "en": ""
+  "en": "\"Turn right, then left right away. Keke...\""
  },
  {
   "id": 1534,
@@ -308,7 +308,7 @@
    "D109:074a"
   ],
   "ja": "「この森から出られやしないよ。ケケケ…」",
-  "en": ""
+  "en": "\"You'll never get out of this forest. Kekeke...\""
  },
  {
   "id": 1535,
@@ -317,7 +317,7 @@
    "D109:0788"
   ],
   "ja": "「道に迷っちゃったよ…」",
-  "en": ""
+  "en": "\"I got lost...\""
  },
  {
   "id": 1536,
@@ -326,7 +326,7 @@
    "D109:07b6"
   ],
   "ja": "「なんか最近、つかれぎみで…」",
-  "en": ""
+  "en": "\"I've been kinda tired lately...\""
  },
  {
   "id": 1537,
@@ -334,7 +334,7 @@
    "D109:01ac"
   ],
   "ja": "「てめぇ、まさか！？」",
-  "en": ""
+  "en": "\"You... don't tell me!?\""
  },
  {
   "id": 1538,
@@ -342,7 +342,7 @@
    "D109:01d8"
   ],
   "ja": "「足元に気をつけな…」",
-  "en": ""
+  "en": "\"Watch your step...\""
  },
  {
   "id": 1539,
@@ -351,7 +351,7 @@
    "D110:0406"
   ],
   "ja": "「こりゃああ！」",
-  "en": ""
+  "en": "\"Hey yooou!\""
  },
  {
   "id": 1540,
@@ -360,7 +360,7 @@
    "D110:0452"
   ],
   "ja": "「んーーーむ。おぬし、やるのーーー。\n　朝早くから感心な子だ。」",
-  "en": ""
+  "en": "\"Hmmmm. You're quite something.\nUp so early in the morning, what a fine child.\""
  },
  {
   "id": 1541,
@@ -369,7 +369,7 @@
    "D110:04a2"
   ],
   "ja": "「おいおい、他人ごとみたいに…」",
-  "en": ""
+  "en": "\"Hey, hey, you talk like it's not about you...\""
  },
  {
   "id": 1542,
@@ -378,7 +378,7 @@
    "D110:04ca"
   ],
   "ja": "「わーっとるー。\n　おぬしが島のためにデジモンを集めて\n　街をつくっとるってな。」",
-  "en": ""
+  "en": "\"I knooow.\nYou're gathering Digimon for the island\nand building a town, right.\""
  },
  {
   "id": 1543,
@@ -387,7 +387,7 @@
    "D110:052c"
   ],
   "ja": "「何だ、わかってんのかあ。\n　じゃ協力してくれよ。」",
-  "en": ""
+  "en": "\"Oh, so you know.\nThen help us out.\""
  },
  {
   "id": 1544,
@@ -396,7 +396,7 @@
    "D110:0568"
   ],
   "ja": "「で、わしはどこで何をするんだったかな？」",
-  "en": ""
+  "en": "\"So, where was it I'm to go and do what?\""
  },
  {
   "id": 1545,
@@ -405,7 +405,7 @@
    "D110:05a2"
   ],
   "ja": "「わかってねえじゃん！街でお仕事だろ。」",
-  "en": ""
+  "en": "\"You don't know at all! A job in the town!\""
  },
  {
   "id": 1546,
@@ -414,7 +414,7 @@
    "D110:05d2"
   ],
   "ja": "「まあ…早起きは１６文の得というてな…」",
-  "en": ""
+  "en": "\"Well... the early bird gets sixteen worms,\nas they say...\""
  },
  {
   "id": 1547,
@@ -423,7 +423,7 @@
    "D110:060a"
   ],
   "ja": "「全っ然関係ねーだろー！\n　しかも１６文じゃなくて３文だよ！」",
-  "en": ""
+  "en": "\"That's got nothing to do with it!\nAnd it's not sixteen worms, it's the worm!\""
  },
  {
   "id": 1548,
@@ -432,7 +432,7 @@
    "D110:0658"
   ],
   "ja": "「フ、ほんの『うそボケ』じゃよ。\n　じゃあ街でなぁーーー。」",
-  "en": ""
+  "en": "\"Heh, just a little 'fake senility.'\nWell then, see you in toooown.\""
  },
  {
   "id": 1549,
@@ -441,7 +441,7 @@
    "D110:06d6"
   ],
   "ja": "コカトリモンが街に参加した！！！",
-  "en": ""
+  "en": "Cockatrimon joined the town!!!"
  },
  {
   "id": 1550,
@@ -450,7 +450,7 @@
    "D110:0706"
   ],
   "ja": "「あいつどこまでがマジなんだ…？\n　大丈夫かなー。」",
-  "en": ""
+  "en": "\"How much of what he says is serious...?\nWill he be okay?\""
  },
  {
   "id": 1551,
@@ -459,7 +459,7 @@
    "D110:075a"
   ],
   "ja": "「おや…鳥の羽が落ちてる…。まだ新しいな。\n　一足おそかったかな？」",
-  "en": ""
+  "en": "\"Huh... A bird feather fell here... It's still new.\nWere we a step too late?\""
  },
  {
   "id": 1552,
@@ -468,7 +468,7 @@
    "D110:0268"
   ],
   "ja": "「迷いこんだね、{01:06}{05:00}{01:01}君？ケケケケケッ！」",
-  "en": ""
+  "en": "\"You got lost, didn't you, {01:06}{05:00}{01:01}? Kekekekeke!\""
  },
  {
   "id": 1553,
@@ -477,7 +477,7 @@
    "D110:02c6"
   ],
   "ja": "「別にジャマしてるわけじゃないんです…」",
-  "en": ""
+  "en": "\"I'm not trying to get in the way or anything...\""
  },
  {
   "id": 1554,
@@ -486,7 +486,7 @@
    "D110:0304"
   ],
   "ja": "「みすてぃつりーず…はい、言ってごらん。」",
-  "en": ""
+  "en": "\"Mis-ty Trees... Okay, now you say it.\""
  },
  {
   "id": 1555,
@@ -495,7 +495,7 @@
    "D110:0344"
   ],
   "ja": "「ＯＫ！ショータイム！！」",
-  "en": ""
+  "en": "\"OK! Show time!!\""
  },
  {
   "id": 1556,
@@ -504,7 +504,7 @@
    "D111:0cf6"
   ],
   "ja": "「ほっほー。よく来なすったな少年よ。」",
-  "en": ""
+  "en": "\"Ho ho. You've come a long way, young one.\""
  },
  {
   "id": 1557,
@@ -513,7 +513,7 @@
    "D111:0d38"
   ],
   "ja": "「ジュレイモンだな。」",
-  "en": ""
+  "en": "\"You're Jureimon.\""
  },
  {
   "id": 1558,
@@ -526,7 +526,7 @@
    "D115:00d8"
   ],
   "ja": "「誰だ？」",
-  "en": ""
+  "en": "\"Who are you?\""
  },
  {
   "id": 1559,
@@ -535,7 +535,7 @@
    "D111:0d70"
   ],
   "ja": "「この老いぼれに何の用事がおありかな？」",
-  "en": ""
+  "en": "\"What business could you have with\nthis old fogey?\""
  },
  {
   "id": 1560,
@@ -544,7 +544,7 @@
    "D111:0dac"
   ],
   "ja": "「まずは霧を晴らしてくれ。」",
-  "en": ""
+  "en": "\"First, clear away the fog.\""
  },
  {
   "id": 1561,
@@ -553,7 +553,7 @@
    "D111:0dd4"
   ],
   "ja": "「霧でよく見えないんだ。\n　まずこれを何とかできないかな？」",
-  "en": ""
+  "en": "\"I can't see well in the fog.\nCan you do something about this first?\""
  },
  {
   "id": 1562,
@@ -562,7 +562,7 @@
    "D111:0e1c"
   ],
   "ja": "「ほっほー。そうくるか。やはりそうか。」",
-  "en": ""
+  "en": "\"Ho ho. So that's how it is. As I thought.\""
  },
  {
   "id": 1563,
@@ -571,7 +571,7 @@
    "D111:0e54"
   ],
   "ja": "「…できないのか？」",
-  "en": ""
+  "en": "\"...You can't?\""
  },
  {
   "id": 1564,
@@ -580,7 +580,7 @@
    "D111:0e74"
   ],
   "ja": "「まずはわしの話を聞くのじゃ。さて…\n　何から話そうかのう。」",
-  "en": ""
+  "en": "\"First, you shall hear my story. Now...\nwhere shall I begin.\""
  },
  {
   "id": 1565,
@@ -589,7 +589,7 @@
    "D111:0eba"
   ],
   "ja": "「この島の異変について、知ってるなら\n　教えて欲しい。」",
-  "en": ""
+  "en": "\"If you know about the trouble on this island,\nI'd like you to tell me.\""
  },
  {
   "id": 1566,
@@ -598,7 +598,7 @@
    "D111:0efa"
   ],
   "ja": "「ふむ。そうじゃそうじゃ。異変じゃな。」",
-  "en": ""
+  "en": "\"Hmm. Yes, yes. The trouble.\""
  },
  {
   "id": 1567,
@@ -607,7 +607,7 @@
    "D111:0f2e"
   ],
   "ja": "「この島がおかしくなったのは８０年ほど前\n　のこと。地形が変化してからじゃった。」",
-  "en": ""
+  "en": "\"This island went strange about 80 years\nago. It started after the land changed.\""
  },
  {
   "id": 1568,
@@ -615,7 +615,7 @@
    "D111:0358"
   ],
   "ja": "「フリーズランド、闇貴族の館、グレート\n　キャニオンなど、島の北東の地形は今より\n　８０年前ごろに急に出現したのじゃ。」",
-  "en": ""
+  "en": "\"Freezeland, the Dark Noble's Mansion, the\nGreat Canyon... the land in the island's\nnortheast suddenly appeared about 80 years ago.\""
  },
  {
   "id": 1569,
@@ -628,7 +628,7 @@
    "D116:0688"
   ],
   "ja": "「それ以後、島のデジモン達はだんだん自分の\n　住みやすい地方へと移り住んで行った。\n　種族が散っていったのじゃ。」",
-  "en": ""
+  "en": "\"After that, the island's Digimon gradually\nmoved off to regions that suited them.\nThe species scattered.\""
  },
  {
   "id": 1570,
@@ -640,7 +640,7 @@
    "D116:0700"
   ],
   "ja": "「そして、昔はひとつの言葉で話し合っていた\n　デジモンたちは、自分達の種族の言葉を\n　使うようになった。」",
-  "en": ""
+  "en": "\"And the Digimon, who once spoke together\nin a single language, began using\ntheir own species' languages.\""
  },
  {
   "id": 1571,
@@ -652,7 +652,7 @@
    "D116:0774"
   ],
   "ja": "「街で使っていた言葉を忘れてな…」",
-  "en": ""
+  "en": "\"Forgetting the language used in the town...\""
  },
  {
   "id": 1572,
@@ -664,7 +664,7 @@
    "D116:079c"
   ],
   "ja": "「結果、多くの種族が共存していた\n　はじまりの街も、デジモンの数が激減し\n　さびれていった。」",
-  "en": ""
+  "en": "\"As a result, the Town of Beginnings, where\nmany species once lived together, saw its\nDigimon dwindle, and it fell into ruin.\""
  },
  {
   "id": 1573,
@@ -674,7 +674,7 @@
    "D115:0596"
   ],
   "ja": "「そして…恐ろしいことにデジモンたちは\n　記憶を失い始めた！自分の過去、島の過去、\n　理性…。それは日ごとに進行していく。」",
-  "en": ""
+  "en": "\"And then... terribly, the Digimon began to\nlose their memories! Their own pasts, the\nisland's past, their reason... worse each day.\""
  },
  {
   "id": 1574,
@@ -684,7 +684,7 @@
    "D115:0618"
   ],
   "ja": "「かくいうわしも、何か大切なこと…\n　おぬしに伝えなくてはならないことが\n　思い出せぬ。」",
-  "en": ""
+  "en": "\"Why, even I cannot remember something\nimportant... something I must\ntell you.\""
  },
  {
   "id": 1575,
@@ -694,7 +694,7 @@
    "D115:067c"
   ],
   "ja": "「しかしな、結局はひとつにつながるのじゃ。\n　そうなるように仕向けた者がいる！\n　全てがつごうのいい状態になるように…」",
-  "en": ""
+  "en": "\"But you see, in the end it all connects.\nSomeone made it turn out this way!\nSo that everything would suit them...\""
  },
  {
   "id": 1576,
@@ -704,7 +704,7 @@
    "D115:06fa"
   ],
   "ja": "「いまにデジモン達は異変を異変と思わなく\n　なってしまうだろうて。」",
-  "en": ""
+  "en": "\"Soon the Digimon will no longer think\nof the trouble as trouble.\""
  },
  {
   "id": 1577,
@@ -714,7 +714,7 @@
    "D115:0744"
   ],
   "ja": "「それを止めることができるのは、\n　おぬし達とはじまりの街の団結力じゃ！」",
-  "en": ""
+  "en": "\"What can stop it is the unity\nof you and the Town of Beginnings!\""
  },
  {
   "id": 1578,
@@ -723,7 +723,7 @@
    "D114:0758"
   ],
   "ja": "「街にデジモンを集めて奇跡をおこすのじゃ。\n　奇跡は必ず起きる。みなおぬし達に\n　期待しておるぞ！！！」",
-  "en": ""
+  "en": "\"Gather Digimon in the town and work a miracle.\nA miracle will surely happen. Everyone is\ncounting on you!!!\""
  },
  {
   "id": 1579,
@@ -731,7 +731,7 @@
    "D111:07ba"
   ],
   "ja": "「…と、熱くなってしまったわい。\n　ふぅ…これでわしの話は全てじゃ…」",
-  "en": ""
+  "en": "\"...Oh, I got rather heated.\nPhew... That is all I have to say...\""
  },
  {
   "id": 1580,
@@ -739,7 +739,7 @@
    "D111:081c"
   ],
   "ja": "「それでは霧を晴らすとしようかの。」",
-  "en": ""
+  "en": "\"Well then, I suppose I'll clear the fog.\""
  },
  {
   "id": 1581,
@@ -747,7 +747,7 @@
    "D111:0850"
   ],
   "ja": "「霧によって森を守っておったのは、\n　わしの話をおぬしに伝えるため…。\n　それともうひとつ。」",
-  "en": ""
+  "en": "\"I protected the forest with fog so that\nI could tell you my story...\nAnd one more thing.\""
  },
  {
   "id": 1582,
@@ -755,7 +755,7 @@
    "D111:08b8"
   ],
   "ja": "「この森には他にも過去のことを知る者たち\n　がおるんじゃよ。\n　奥へ行くがよい。ほっほっほ…」",
-  "en": ""
+  "en": "\"In this forest there are others who know\nof the past.\nGo on deeper. Ho ho ho...\""
  },
  {
   "id": 1583,
@@ -763,7 +763,7 @@
    "D111:092c"
   ],
   "ja": "「ほっほ～。また、この老いぼれの話を\n　聞きたいのか？」",
-  "en": ""
+  "en": "\"Ho ho~ Do you wish to hear this\nold fogey's story again?\""
  },
  {
   "id": 1584,
@@ -771,7 +771,7 @@
    "D111:0974"
   ],
   "ja": "「島の異変について。」\n「{01:0A}{06:00}{01:01}をきたえてほしい。」\n「いや、何でもない。」",
-  "en": ""
+  "en": "\"About the island's trouble.\"\n\"Train {01:0A}{06:00}{01:01} for me.\"\n\"No, never mind.\""
  },
  {
   "id": 1585,
@@ -779,7 +779,7 @@
    "D111:09ce"
   ],
   "ja": "「ふむ、では話すとしよう。」",
-  "en": ""
+  "en": "\"Hmm, then I shall tell it.\""
  },
  {
   "id": 1586,
@@ -787,7 +787,7 @@
    "D111:09f8"
   ],
   "ja": "「ほっほ、よいだろう…」",
-  "en": ""
+  "en": "\"Ho ho, very well...\""
  },
  {
   "id": 1587,
@@ -795,7 +795,7 @@
    "D111:0a22"
   ],
   "ja": "　\n{01:05}　　　トレーニング・森の教え{01:01}",
-  "en": ""
+  "en": "`\n{01:05}{X:24}Training: Forest Teachings{01:01}"
  },
  {
   "id": 1588,
@@ -803,7 +803,7 @@
    "D111:0ae4"
   ],
   "ja": "ジュレイモンから様々な知識を授かります。\nかしこさが大きくアップします。",
-  "en": ""
+  "en": "Receive all kinds of knowledge from Jureimon.\nBrains goes up a lot."
  },
  {
   "id": 1589,
@@ -811,7 +811,7 @@
    "D111:0c12"
   ],
   "ja": "「ふぉっほほほ…」",
-  "en": ""
+  "en": "\"Fwohohoho...\""
  },
  {
   "id": 1590,
@@ -820,7 +820,7 @@
    "D112:03e4"
   ],
   "ja": "「うらうら。」",
-  "en": ""
+  "en": "\"Hey hey.\""
  },
  {
   "id": 1591,
@@ -829,7 +829,7 @@
    "D112:0408"
   ],
   "ja": "「ていてい。」",
-  "en": ""
+  "en": "\"Hiyah hiyah.\""
  },
  {
   "id": 1592,
@@ -838,7 +838,7 @@
    "D112:042c"
   ],
   "ja": "「う～ん、やめとかない？」",
-  "en": ""
+  "en": "\"Hmm~ why don't we stop?\""
  },
  {
   "id": 1593,
@@ -847,7 +847,7 @@
    "D112:045c"
   ],
   "ja": "「安心するにはまだ早い…」",
-  "en": ""
+  "en": "\"It's too early to relax...\""
  },
  {
   "id": 1594,
@@ -856,7 +856,7 @@
    "D112:048c"
   ],
   "ja": "「……………！」",
-  "en": ""
+  "en": "\"..............!\""
  },
  {
   "id": 1595,
@@ -865,7 +865,7 @@
    "D112:04d8"
   ],
   "ja": "「うわぁ～～ん！やだよ～！\n　戦うのやだよ～！」",
-  "en": ""
+  "en": "\"Waaaah~! No~!\nI don't wanna fight~!\""
  },
  {
   "id": 1596,
@@ -874,7 +874,7 @@
    "D112:0510"
   ],
   "ja": "「…。戦うのいやなら逃げろよう。」",
-  "en": ""
+  "en": "\"...If you don't wanna fight, then run.\""
  },
  {
   "id": 1597,
@@ -883,7 +883,7 @@
    "D112:053a"
   ],
   "ja": "「それはそれでクヤシイじゃん。」",
-  "en": ""
+  "en": "\"But that'd be frustrating.\""
  },
  {
   "id": 1598,
@@ -892,7 +892,7 @@
    "D112:056a"
   ],
   "ja": "「よくわからんやつだな～。\n　まあともかく、俺達の街に来ないか？\n　こんな所にかくれてないでさ。」",
-  "en": ""
+  "en": "\"You're a weird one~\nAnyway, won't you come to our town?\nInstead of hiding in a place like this.\""
  },
  {
   "id": 1599,
@@ -901,6 +901,6 @@
    "D112:05d4"
   ],
   "ja": "「ひ、ひぃ～、ま、ま、街？」",
-  "en": ""
+  "en": "\"Eek, eee~ T-t-town?\""
  }
 ]

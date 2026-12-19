@@ -1,0 +1,285 @@
+@1400
+Learned 'Bug'!
+@1401
+`
+{01:05}{X:48}Training: Rolling Rock{01:01}
+@1402
+Build hidden strength by pushing a rolling rock.
+Max HP goes up a lot.
+@1403
+`
+{01:05}{X:60}Training: Striking{01:01}
+@1404
+Practice striking with moves on a dummy.
+Offense goes up a lot.
+@1405
+"Me, want to beat those
+Kabuterimon guys.
+How can win?"
+@1406
+"Hmm. You just have to get stronger."
+"Actually, there's a secret way..."
+"Hang in there."
+@1407
+"Thought so.
+Me, go train."
+@1408
+"What. Tell me."
+@1409
+"You just have to come to the town."
+@1410
+"..."
+@1411
+"You, kind. Me, go to town."
+@1412
+Kuwagamon joined the town!!!
+@1413
+"You, not kind.
+Me, disappointed."
+@1414
+"Hm, you, you have been in
+bug fighting tournament."
+@1415
+"Then, me tell good thing."
+@1416
+"You know 'Kunemon's Nest'?
+It is in Never-Lost Forest."
+@1417
+"Child Digimon sleep there.
+When wake up, become Kunemon.
+Sometimes not, depends on luck."
+@1418
+"You, in bug fighting tournament... Hm?
+You now, cannot enter."
+@1419
+"You, enter bug fighting tournament?"
+@1420
+"What's that?"
+@1421
+"If not register by 10:00 on 22nd,
+cannot enter."
+@1422
+"Details, you learn on the day."
+@1423
+"No idea what that's about."
+@1424
+"We, do lots of training.
+But resting, important."
+@1425
+"Rest one hour?"
+@1426
+"Rest."
+"Don't rest."
+@1427
+`
+{01:05}{X:36}Training: Hammer Machine{01:01}
+@1428
+Train by getting hit by the hammer machine.
+Defense goes up a lot.
+@1429
+`
+{01:05}{X:36}Training: Running Belt{01:01}
+@1430
+Run against a moving belt.
+Speed goes up a lot.
+@1431
+"I-I don't know anything!"
+@1432
+"Whoa!"
+@1433
+"............?...!...~"
+@1434
+"Ugh, out of nowhere!
+All right, let's do this!"
+@1435
+"I lost. Phooey."
+@1436
+"(Oh right, I'm supposed to invite it to town.)"
+@1437
+"...Um, hey, so."
+@1438
+"Would you... come to the town...
+maybe?"
+@1439
+"Huh? The town?"
+@1440
+"The town... that run-down place?"
+@1441
+"Hmmm..............."
+@1442
+"Hmmm........................."
+@1443
+"Well, okay.
+I'm Agumon. Nice to meet ya."
+@1444
+Agumon joined the town!!!
+@1445
+"Whoa, it pays to ask.
+All right, I'll invite lots more!"
+@1446
+"This is my turf!"
+@1447
+"Huh!?"
+@1448
+"Now's my chance!"
+@1449
+"...If I run away now, there's no going back."
+@1450
+The road is blocked by a rockslide...
+@1451
+"Battle test!"
+@1452
+"Just kidding. A lie."
+@1453
+"I'm Mr. Handy!
+What'll it be?"
+@1454
+"Change the parameters."
+"Advance the time."
+"Learn all moves."
+@1455
+"Raise."
+"Lower."
+"Reset stats"
+@1456
+"Advance 1 hour."
+"Advance 6 hours."
+"Advance 24 hours."
+@1457
+"+50."
+"+100."
+"+200."
+@1458
+"-50."
+"-100."
+"-200."
+@1459
+The earthquake just now cleared away the rubble!
+@1460
+"The time now is month {04:69}, day {04:6A}, {04:6B}:{04:6C}."
+@1461
+"{01:0A}{06:00}{01:01} has the Data attribute."
+@1462
+"{01:0A}{06:00}{01:01} has the Vaccine attribute."
+@1463
+"{01:0A}{06:00}{01:01} has the Virus attribute."
+@1464
+"Change the parameters."
+"Advance the time."
+"Change to shop."
+@1465
+"Make it the strongest."
+"Make it the weakest."
+"Make it medium."
+@1466
+`
+{01:05}{X:12}Training: Boulder Pushing (Improved){01:01}
+@1467
+`
+{01:05}{X:48}Training: Boulder Pushing{01:01}
+@1468
+Build hidden strength by pushing a boulder.
+Max HP goes up a lot, and Offense goes
+up too.
+@1469
+`
+{01:05}{X:12}Training: Waterfall Practice (Improved){01:01}
+@1470
+`
+{01:05}{X:36}Training: Waterfall Practice{01:01}
+@1471
+Focus your spirit under a waterfall.
+Max MP goes up a lot, and Defense goes
+up too.
+@1472
+`
+{01:05}{X:24}Training: Striking (Improved){01:01}
+@1473
+`
+{01:05}{X:60}Training: Striking{01:01}
+@1474
+Practice striking with moves on a tree.
+Offense goes up a lot, and Speed goes
+up too.
+@1475
+`
+{01:05}{X:12}Training: Punching Glove (Improved){01:01}
+@1476
+`
+{01:05}{X:36}Training: Punching Glove
+@1477
+Train by getting hit by a giant punch machine.
+Defense goes up a lot, and Brains goes
+up too.
+@1478
+`
+{01:05}{X:24}Training: Running (Improved){01:01}
+@1479
+`
+{01:05}{X:60}Training: Running{01:01}
+@1480
+Run all over the course.
+Speed goes up a lot, and Max HP goes
+up too.
+@1481
+`
+{01:05}{X:12}Training: {01:06}{05:00}{01:01}{01:05} Class (Improved){01:01}
+@1482
+`
+{01:05}{X:36}Training: {01:06}{05:00}{01:01}{01:05} Class{01:01}
+@1483
+{01:06}{05:00}{01:01} becomes the teacher and teaches all sorts of things.
+Brains goes up a lot, and Max MP goes
+up too.
+@1484
+"Hey hey, here's some new info."
+@1485
+"Umm, while in the Infant stage,
+try doing the same training over and over."
+@1486
+"They say something good happens."
+@1487
+"Umm, they say if you line up the same
+picture as the sign in a bonus try,
+the stat boost gets even bigger."
+@1488
+"Oh right, I was going to talk about 'moves.'"
+@1489
+"Normally you learn a 'move' that an enemy
+used during battle when the battle ends.
+Only ones you can equip right now, though."
+@1490
+"You won't learn one every time, but
+it's the quickest way to get more moves."
+@1491
+"And, though the chances are really low,
+there's also a way to learn them
+through training."
+@1492
+"Once Brains is fairly high, they say
+you can sometimes learn one by doing
+the {01:06}{05:00}{01:01} Class training."
+@1493
+"I know I keep saying it, but the chances
+really are low, so don't expect too much.
+Balance is what matters!"
+@1494
+"Hey hey, I'm Koromon.
+Gramps told me to teach you
+about training."
+@1495
+"Anything you want to ask?"
+@1496
+"What's training?"
+"Tell me how to train."
+"Nothing."
+@1497
+"If you train here, you can raise
+your Digimon's abilities."
+@1498
+"But training makes you tired.
+It takes quite a while, too. But it raises
+abilities more surely than battling."
+@1499
+"And also, every once in a long while,
+you learn a new 'move.'"

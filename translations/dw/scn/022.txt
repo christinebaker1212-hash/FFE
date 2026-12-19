@@ -1,0 +1,293 @@
+@2200
+"Hm, you've got too much meat.
+I'll take the part you can't carry."
+@2201
+Got {01:06}Meat{01:01}!
+@2202
+"You're carrying too many items."
+@2203
+Got 3 {01:06}Meat{01:01}!
+@2204
+"We got a lot of meat today!
+So I'll give you 5 pieces."
+@2205
+"Hm, sorry, but
+you're carrying too many items."
+@2206
+Got 5 {01:06}Meat{01:01}!
+@2207
+"The next share is tomorrooow."
+@2208
+"Here. Today's meat, go ahead."
+@2209
+"Hm, I already gave you meat today, right?"
+@2210
+"When you run out of food...
+I hear you can find quite a few wild
+mushrooms in the Never-Lost Forest."
+@2211
+"Oh, you've come at a good time!
+There's an important matter only
+you can handle."
+@2212
+"What?"
+@2213
+"Just now I sensed the same evil spirit
+as Analogman and Mugendramon again.
+I still don't know where, though..."
+@2214
+"Again? All right, leave it to me!"
+@2215
+"Oh, thank you. By the way..."
+@2216
+"It seems you've defeated Mugendramon!"
+@2217
+"Yeah. But I don't really get it.
+It felt like some kind of curse of
+Analogman's."
+@2218
+"His grudge must linger on
+very strongly.
+Well, perhaps there will be peace again."
+@2219
+"If Mugendramon comes back again,
+we'll just beat him again.
+It's like a yearly event, kind of fun."
+@2220
+"Haha, how reliable.
+Mm, I know, I'll give you this as thanks.
+It happened to grow in the Meat Farm."
+@2221
+"Oh, a {01:06}Rotting Melon{01:01}?"
+@2222
+"I'll take it, thank you!"
+@2223
+"Oh, you've come!
+This was an important matter only
+you could handle."
+@2224
+"Hehehe, don't mention it.
+So, about Analogman coming back?"
+@2225
+"Mm, I sense it.
+Something just like that man's evil spirit.
+I can't pinpoint where it's coming from..."
+@2226
+"All right, leave it to me!
+I'll find him and beat him."
+@2227
+"You've noticed...
+What a shame."
+@2228
+"Huh, what's this machine?"
+@2229
+"Hmm, that is the
+'{01:04}Memory Card Battle Data Saving Machine{01:01}.'"
+@2230
+"It's a machine that can save your current
+partner's data for versus battles."
+@2231
+"Press the {01:0A}○{01:01} Button there, and the
+machine will tell you what to do next."
+@2232
+`
+"{01:04}Memory Card Battle Data Saving Machine{01:01}"
+Use it?
+@2233
+"Use it."
+"Don't use it."
+@2234
+"Looks like Yuramon picked up
+a new rumor again."
+@2235
+"Oh yeah, they say Yuramon knows
+a new rumor."
+@2236
+"The town's getting livelier bit by bit,
+and it seems what you hear in town
+is changing a little too."
+@2237
+"The way you adventure, {01:06}{05:00}{01:01},
+is pretty unusual."
+@2238
+"Mm, it seems all right for now."
+@2239
+"Phew, thank goodness..."
+@2240
+"For his sake too, we must defeat the
+mastermind as soon as possible."
+@2241
+"...I know, I know."
+@2242
+"Everyone's working hard, shu."
+@2243
+"Looks like it's empty."
+@2244
+　Airdramon is sleeping...
+@2245
+"You've come, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}."
+@2246
+"My job is transporting. I'll carry anything."
+@2247
+"...That said, all you have to carry
+is your own bodies... In that case..."
+@2248
+"Don't you think it's not bad if I carry
+you, bodies and all? Heh heh..."
+@2249
+"I'll take you anywhere you know, anytime.
+For a fee, though."
+@2250
+"Hello, {01:06}{05:00}{01:01}."
+@2251
+"I go back to Gear Savanna now and then
+to keep up my patrols, and this shop
+is very useful."
+@2252
+"By the way, there seems to be a shop
+along the coast of Gear Savanna.
+Have you been there yet?"
+@2253
+`
+{X:72}Arena Information
+@2254
+　Record
+　About Grade Tournaments
+　About Special Tournaments
+@2255
+　Tournaments Won{X:132}{13:00}
+`
+　{14:00} Wins　{15:00} Losses
+@2256
+　Anyone can enter a Grade Tournament,
+　and they are held frequently.
+@2257
+　However, please try to avoid entering
+　Digimon of a very different generation
+　in low-level tournaments.
+@2258
+　Also, if the kind of Digimon has changed
+　between entry and admission,
+　the entry will be canceled.
+@2259
+　Special Tournaments have set entry
+　requirements, and are held only rarely.
+@2260
+　Also, if there are not enough entrants
+　in town, they are not even
+　held at all.
+@2261
+　The same tournament is held only once or
+　twice a year, so it is a good idea to
+　check the schedule well in advance.
+@2262
+"Heh heh...... {01:0A}{06:00}{01:01},
+I'll come up with a title for you
+as the hero who saved the world."
+@2263
+"Let's see..."
+@2264
+"How about
+'{01:0A}{06:00}{01:01} the Invincible Champion'?"
+@2265
+"How about
+'{01:0A}{06:00}{01:01} the Legendary Hero'?"
+@2266
+"How about
+'{01:0A}{06:00}{01:01}, Supreme Ruler of the New World'?"
+@2267
+"How about
+'{01:0A}{06:00}{01:01}, Bringer of Peace'?"
+@2268
+"How about
+'{01:0A}{06:00}{01:01} of the Undefeated Myth'?"
+@2269
+"How about
+'{01:0A}{06:00}{01:01} the Brave'?"
+@2270
+"How about
+'That Cool Guy {01:0A}{06:00}{01:01}'?"
+@2271
+"How about
+'{01:0A}{06:00}{01:01}, Transcendent War God King'?"
+@2272
+"How about
+'{01:0A}{06:00}{01:01}, Fierce Wind of Heaven'?"
+@2273
+"How about
+'{01:0A}{06:00}{01:01} the Stylish Thief'?"
+@2274
+"Hey, hey, that's the audience seating."
+@2275
+"Yo, good to see ya, {01:06}{05:00}{01:01}!"
+@2276
+"This here's a treasure hunter's. I put my
+specialty, diggin' holes, to use and find
+treasure underground. That's the business."
+@2277
+"This island's got all sorts of treasure
+buried by the heap, ya know. Well, just
+leave it to me!"
+@2278
+"Oh, a treasure hunt request? Wanna hear
+the explanation first?"
+@2279
+"Please explain."
+"No explanation needed."
+"I don't need anything."
+@2280
+"In exchange for the up-front fee, I go
+find treasure. There's 2 courses, split by
+time and price."
+@2281
+"The Normal Course is 3 days for 1000 Bits.
+The Special Course is 10 days for 5000
+Bits."
+@2282
+"Course, with the Special Course, you're
+more likely to find good treasure!"
+@2283
+"That's about it for the explanation.
+So, whaddaya wanna do?"
+@2284
+"Please go treasure hunting."
+"Please explain again."
+"No, I don't need anything else."
+@2285
+"Then pick a course!"
+@2286
+Normal Course{X:180}1000 Bits
+Special Course{X:180}5000 Bits
+Cancel
+@2287
+"I see. Later."
+@2288
+"All right, then you'll have the results
+in 3 days. I'll do my best."
+@2289
+"All right, then you'll have the results
+in 10 days. I'll do my best."
+@2290
+"Ya don't have enough Bits. Even I can't
+look for treasure with no funds."
+@2291
+"I'm lookin' for treasure right now.
+Just wait a bit longer."
+@2292
+"Heyyy, the treasure's come up."
+@2293
+"Go clear out your belongings!"
+@2294
+Got {01:06}{09:6E}{01:01}!
+@2295
+"Thanks a bunch!"
+@2296
+"Hi there, {01:06}{05:00}{01:01}!"
+@2297
+"I started helping out Mr. Drimoge.
+I'm pretty good at finding
+things, you know."
+@2298
+"No. Halt."
+@2299
+"As the god wills..."

@@ -1,0 +1,277 @@
+@2000
+"(So I can't invite him to the town...)"
+@2001
+"Hmm, I'm collecting Digimon
+cards, see."
+@2002
+"I want a Great King Sukamon card.
+Will you trade me for an Etemon card?"
+@2003
+"Trade."
+"Don't trade."
+@2004
+"Whoa, what a powerful smell...
+Could this be what they call a trash heap?
+So the Digimon world has them too."
+@2005
+"Hmm? Well, welcome. We welcome
+new comrades, we do."
+@2006
+"Is this a Sukamon village?"
+@2007
+"Indeed. This is the Sukamon paradise,
+the Dust Kingdom. The Great King Sukamon
+lives here too."
+@2008
+"Great King Sukamon..."
+@2009
+"The Great King Sukamon is amazing.
+If you defy the Great King, he'll turn
+you into a different species!"
+@2010
+"Whoa!? So you wouldn't be a Sukamon
+anymore? (Which means......
+he can change him back!?)"
+@2011
+"Ah... hmm, it's a scary story. Horrible."
+@2012
+"(That's good to hear ♪)"
+@2013
+"Oh, Sukamon?!"
+@2014
+"Hmm? You know me?"
+@2015
+"W-well, sorta. (Hmm, do I have to bring
+the Sukamon to the town too...?)"
+@2016
+"Hmm? Now this is rare, it is!"
+@2017
+"Gah, poop is moving and talking!"
+@2018
+"Hmm? You mean me? I'm Sukamon,
+a mutant Digimon."
+@2019
+"You're not poop?"
+@2020
+"In a sense, that's correct. We're
+made from the dregs of digital data."
+@2021
+"(Hmm... should I invite him to the town
+too? Well, discrimination isn't good.)"
+@2022
+"You guys planning to live here?"
+@2023
+"Huh? That never even crossed my mind."
+@2024
+"Hmm, this is a paradise only for the
+Sukamon tribe.
+Sorry, but other species can't live here."
+@2025
+"So you mean you can't live anywhere else?"
+@2026
+"Well, duh!"
+@2027
+"Oh, I see, figures...? (Phew.)"
+@2028
+"Hmm? You can't live here,
+but you're welcome to look around, guest."
+@2029
+"Oh, yeah, just looking."
+@2030
+"Oh, right, you mustn't make the Great King
+angry. If his transformation art turns you
+into something miserable, that's on you!"
+@2031
+"Hey, hey, you've got too many
+Etemon cards! Forget it."
+@2032
+"Oh, thank you!"
+@2033
+"Hmm, hey, you two.
+Did you come from that 'town' place?"
+@2034
+"Hmm, just between us,
+I'm kinda interested."
+@2035
+"I'll drop by sometime."
+@2036
+"Hmm, hey, you two.
+Do you know the Sukamon tribe's specialty?"
+@2037
+"We take in the poop by the roadside
+and turn it into energy!"
+@2038
+"Hmm? This is the Dust Kingdom.
+To you it's a trash heap, though."
+@2039
+"But maybe there's something useful lying
+around. Come to think of it, I saw something
+like a long pole over there."
+@2040
+"Oh, a {01:06}Shabby Fishing Rod{01:01}!"
+@2041
+`
+{01:05}{X:48}Training: Trash Hiding{01:01}
+@2042
+Train your willpower buried in filthy trash.
+Max MP goes up a lot.
+@2043
+"Leave it to meee!"
+@2044
+"You'll have to beat me first!"
+@2045
+"ORDERS. CANNOT BREAK."
+@2046
+"Ooooooooooh!"
+@2047
+"Please go back."
+@2048
+"I must guide you!"
+@2049
+"Now, repent."
+@2050
+"So you've finally come this far!"
+@2051
+"Do as I say."
+@2052
+"I won't let you pass, even if it costs my life!"
+@2053
+"Phew~~, I'm baaack!"
+@2054
+"I'm glad you called me again!
+Nice to work with you again, {01:0A}{06:00}{01:01}!"
+@2055
+`
+　{01:07}Your Tamer Level went up!!!{01:01}
+@2056
+　{01:07}Congratulations!
+　In recognition of your splendid
+　achievements, you have received a medal!{01:01}
+@2057
+　Got the Mugendramon card!
+@2058
+"Get up really early and wander
+around in the fog, desu.
+Something good will happen, desu!"
+@2059
+"Hey, do you know, desu? There's
+supposedly a place up nooorth called
+the Ice Floe Coast, desu."
+@2060
+"There are rumors that a really huge
+Digimon is often at that coast lately, desu."
+@2061
+"Did you beat the bandits, desu?
+They say there's still a bandit 'base,'
+desu."
+@2062
+"Have you been to the
+Great Canyon yet, desu?"
+@2063
+"There are rumors that bandits show
+up there, desu."
+@2064
+"Are they bad guys?"
+@2065
+"When you go through the ravine, they
+surround you and 'rob' you, desu.
+I wish someone would get rid of them, desu."
+@2066
+"Hmm, sounds like I can't ignore that."
+@2067
+"There are rumors that an 'invisible
+bridge' crosses there, desu."
+@2068
+"I heard Mugendramon came back to life,
+desu!"
+@2069
+"You beat Mugendramon again,
+desu? That's amazing, desu."
+@2070
+"Hehe, I'll explain what's outside
+this town, desu."
+@2071
+"Around the town is the 'Never-Lost Forest,'
+desu. There aren't many strong Digimon, desu."
+@2072
+"To the west, very close, there's a training
+ground, desu. I think you'll be going there
+a lot from now on, desu."
+@2073
+"Across the river to the east is 'Tropica
+Jungle,' desu. I don't know what's past it, desu."
+@2074
+"To the west there's a mountain and a lake,
+and it's a dead end, desu. But it seems some
+other land spreads out beyond it, desu."
+@2075
+"Far to the south is the sea, desu. To the north
+a reaaally tall mountain towers up, desu.
+Both are dead ends, desu."
+@2076
+"I don't know much else, desu. But this town is
+supposedly the center of the island, so I think
+there's a big unknown place up north, desu."
+@2077
+"From now on I'll look into rumors about
+outside the town, so please come
+hear them sometimes, desu."
+@2078
+"Hmm, I came to see how things are here, I did!"
+@2079
+"I don't like the toilets, but the rest
+is pretty good, it is!"
+@2080
+"Hmm...... it seems... quite
+lively here."
+@2081
+"Don't I need to go back to
+Factorial Town... you say?"
+@2082
+"My schedule function is operating
+normally. There is no problem."
+@2083
+"Oh, you've come at just the right time!"
+@2084
+"Look at this statue! Eh? Hey?"
+@2085
+"What a splendid masterpiece of art...
+Just what you'd expect from me, eh..."
+@2086
+"Hm? What is this? What did you say?
+Whaaaaat~~. Making fun of me!"
+@2087
+"Now............ what was it? Hmm.
+Well, whatever."
+@2088
+"Hmmmmm... What on earth... was I
+picturing...... Sigh.
+Will you tell me if you figure it out?"
+@2089
+"Zzz..."
+@2090
+"By the way, did you know?
+Some strange plant is growing
+in Tropica Jungle."
+@2091
+"Oh, right, right."
+@2092
+"I planted a {01:06}Rain Plant{01:01} next door.
+It bears fruit around the 15th every year,
+so go ahead and take some."
+@2093
+"What's it for? It makes it rain."
+@2094
+"Ahh, this feels great! Photosynthesis, photosynthesis."
+@2095
+"Whew, this is heaven, heaven."
+@2096
+"Oh, this is..."
+@2097
+　You're carrying too many items
+@2098
+　Got a {01:06}Rain Herb Berry{01:01}!
+@2099
+"Hello, haha, I bet I surprised you.
+Taking everyone on journeys across
+the sea, that's my job, you see."

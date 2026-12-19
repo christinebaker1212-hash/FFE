@@ -12,7 +12,7 @@
    "D177:176c"
   ],
   "ja": "「ん、肉の持ちすぎだね。\n　持てないぶんはぼくがもらうね。」",
-  "en": ""
+  "en": "\"Hm, you've got too much meat.\nI'll take the part you can't carry.\""
  },
  {
   "id": 2201,
@@ -28,7 +28,7 @@
    "D177:17b4"
   ],
   "ja": "{01:06}肉{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}Meat{01:01}!"
  },
  {
   "id": 2202,
@@ -41,7 +41,7 @@
    "D177:165a"
   ],
   "ja": "「アイテムのもちすぎだよ。」",
-  "en": ""
+  "en": "\"You're carrying too many items.\""
  },
  {
   "id": 2203,
@@ -52,7 +52,7 @@
    "D177:1680"
   ],
   "ja": "{01:06}肉{01:01}を３つ手に入れた！",
-  "en": ""
+  "en": "Got 3 {01:06}Meat{01:01}!"
  },
  {
   "id": 2204,
@@ -62,7 +62,7 @@
    "D177:16ba"
   ],
   "ja": "「今日はいっぱいお肉がとれましたよ！\n　だから、５つお肉あげる。」",
-  "en": ""
+  "en": "\"We got a lot of meat today!\nSo I'll give you 5 pieces.\""
  },
  {
   "id": 2205,
@@ -73,7 +73,7 @@
    "D177:0b26"
   ],
   "ja": "「ん、ざんねんだけど\n　アイテムのもちすぎだよ。」",
-  "en": ""
+  "en": "\"Hm, sorry, but\nyou're carrying too many items.\""
  },
  {
   "id": 2206,
@@ -82,7 +82,7 @@
    "D177:04b0"
   ],
   "ja": "{01:06}肉{01:01}を５つ手に入れた！",
-  "en": ""
+  "en": "Got 5 {01:06}Meat{01:01}!"
  },
  {
   "id": 2207,
@@ -94,7 +94,7 @@
    "D177:09d6"
   ],
   "ja": "「次のぶんは明日ですー。」",
-  "en": ""
+  "en": "\"The next share is tomorrooow.\""
  },
  {
   "id": 2208,
@@ -103,7 +103,7 @@
    "D177:0504"
   ],
   "ja": "「はい。今日のお肉どうぞー。」",
-  "en": ""
+  "en": "\"Here. Today's meat, go ahead.\""
  },
  {
   "id": 2209,
@@ -112,7 +112,7 @@
    "D177:067a"
   ],
   "ja": "「ん、今日はもうお肉あげましたよね。」",
-  "en": ""
+  "en": "\"Hm, I already gave you meat today, right?\""
  },
  {
   "id": 2210,
@@ -121,7 +121,7 @@
    "D177:06a6"
   ],
   "ja": "「食べ物が無くなった時は…\n　迷わずの森ではけっこう自然の\n　キノコがみつかるらしいですよ。」",
-  "en": ""
+  "en": "\"When you run out of food...\nI hear you can find quite a few wild\nmushrooms in the Never-Lost Forest.\""
  },
  {
   "id": 2211,
@@ -132,7 +132,7 @@
    "D163:1744"
   ],
   "ja": "「おお、いいところに来てくれた！\n　おぬしにしかたのめない大事な\n　用があるんじゃ。」",
-  "en": ""
+  "en": "\"Oh, you've come at a good time!\nThere's an important matter only\nyou can handle.\""
  },
  {
   "id": 2212,
@@ -144,7 +144,7 @@
    "D164:01e4"
   ],
   "ja": "「何？」",
-  "en": ""
+  "en": "\"What?\""
  },
  {
   "id": 2213,
@@ -155,7 +155,7 @@
    "D164:01f4"
   ],
   "ja": "「今、またアナログマンとムゲンドラモン\n　と同じ邪念を感じたんじゃ。\n　やはり場所はわからんが…」",
-  "en": ""
+  "en": "\"Just now I sensed the same evil spirit\nas Analogman and Mugendramon again.\nI still don't know where, though...\""
  },
  {
   "id": 2214,
@@ -166,7 +166,7 @@
    "D164:025e"
   ],
   "ja": "「またかよー。よし、まかしとけっ！」",
-  "en": ""
+  "en": "\"Again? All right, leave it to me!\""
  },
  {
   "id": 2215,
@@ -185,7 +185,7 @@
    "D168:069e"
   ],
   "ja": "「おお、すまん。ところで…」",
-  "en": ""
+  "en": "\"Oh, thank you. By the way...\""
  },
  {
   "id": 2216,
@@ -196,7 +196,7 @@
    "D164:02c2"
   ],
   "ja": "「ムゲンドラモンを倒したようじゃな！」",
-  "en": ""
+  "en": "\"It seems you've defeated Mugendramon!\""
  },
  {
   "id": 2217,
@@ -207,7 +207,7 @@
    "D164:02f0"
   ],
   "ja": "「うん。でもよくわからないんだ。\n　アナログマンののろいみたいな\n　感じだったよ。」",
-  "en": ""
+  "en": "\"Yeah. But I don't really get it.\nIt felt like some kind of curse of\nAnalogman's.\""
  },
  {
   "id": 2218,
@@ -218,7 +218,7 @@
    "D164:034c"
   ],
   "ja": "「あの者のおんねんが、よほど強く\n　残っているのかのう。\n　まあ、これでまた平和になるかの。」",
-  "en": ""
+  "en": "\"His grudge must linger on\nvery strongly.\nWell, perhaps there will be peace again.\""
  },
  {
   "id": 2219,
@@ -230,7 +230,7 @@
    "D164:03b2"
   ],
   "ja": "「またムゲンドラモンが復活したら、\n　また倒せばいいのさ。\n　年間行事みたいで楽しいじゃん。」",
-  "en": ""
+  "en": "\"If Mugendramon comes back again,\nwe'll just beat him again.\nIt's like a yearly event, kind of fun.\""
  },
  {
   "id": 2220,
@@ -242,7 +242,7 @@
    "D164:0418"
   ],
   "ja": "「はは、たのもしいことじゃ。\n　ん、そうじゃ、おれいにこれをやろう。\n　肉畑にぐうぜん育ったんじゃ。」",
-  "en": ""
+  "en": "\"Haha, how reliable.\nMm, I know, I'll give you this as thanks.\nIt happened to grow in the Meat Farm.\""
  },
  {
   "id": 2221,
@@ -255,7 +255,7 @@
    "D164:0486"
   ],
   "ja": "「おお、{01:06}クサリカケメロン{01:01}？」",
-  "en": ""
+  "en": "\"Oh, a {01:06}Rotting Melon{01:01}?\""
  },
  {
   "id": 2222,
@@ -272,7 +272,7 @@
    "D169:077e"
   ],
   "ja": "「もらっとくよ、サンキュー！」",
-  "en": ""
+  "en": "\"I'll take it, thank you!\""
  },
  {
   "id": 2223,
@@ -288,7 +288,7 @@
    "D168:0548"
   ],
   "ja": "「おお、来てくれたんじゃな！\n　おぬしにしかたのめない大事な\n　ことじゃったんでの。」",
-  "en": ""
+  "en": "\"Oh, you've come!\nThis was an important matter only\nyou could handle.\""
  },
  {
   "id": 2224,
@@ -303,7 +303,7 @@
    "D168:05a6"
   ],
   "ja": "「へへへ、いいってことさ。\n　で、アナログマンが復活したってのは？」",
-  "en": ""
+  "en": "\"Hehehe, don't mention it.\nSo, about Analogman coming back?\""
  },
  {
   "id": 2225,
@@ -318,7 +318,7 @@
    "D168:05f2"
   ],
   "ja": "「うむ、感じるんじゃ。\n　やつと全く同じ邪念のようなものを。\n　場所はどこからなのか特定できんが…」",
-  "en": ""
+  "en": "\"Mm, I sense it.\nSomething just like that man's evil spirit.\nI can't pinpoint where it's coming from...\""
  },
  {
   "id": 2226,
@@ -333,7 +333,7 @@
    "D168:065e"
   ],
   "ja": "「よし、まかせてくれ！\n　探し出してやっつけてやるぜ。」",
-  "en": ""
+  "en": "\"All right, leave it to me!\nI'll find him and beat him.\""
  },
  {
   "id": 2227,
@@ -342,7 +342,7 @@
    "D163:11e0"
   ],
   "ja": "「気づいたか…\n　残念じゃったのう。」",
-  "en": ""
+  "en": "\"You've noticed...\nWhat a shame.\""
  },
  {
   "id": 2228,
@@ -350,7 +350,7 @@
    "D150:0632"
   ],
   "ja": "「おや、この機械は？」",
-  "en": ""
+  "en": "\"Huh, what's this machine?\""
  },
  {
   "id": 2229,
@@ -359,7 +359,7 @@
    "D163:1264"
   ],
   "ja": "「うーむ、それはのう、\n　『{01:04}メモリーカード対戦データ保存マシン{01:01}』\n　じゃよ。」",
-  "en": ""
+  "en": "\"Hmm, that is the\n'{01:04}Memory Card Battle Data Saving Machine{01:01}.'\""
  },
  {
   "id": 2230,
@@ -368,7 +368,7 @@
    "D163:12bc"
   ],
   "ja": "「今のパートナーのデータを、\n　対戦用に保存しておける機械じゃ。」",
-  "en": ""
+  "en": "\"It's a machine that can save your current\npartner's data for versus battles.\""
  },
  {
   "id": 2231,
@@ -377,7 +377,7 @@
    "D163:1304"
   ],
   "ja": "「そこで{01:0A}ａ{01:01}ｈｉを押せば、あとは機械が\n　何をすればいいか教えてくれるぞい。」",
-  "en": ""
+  "en": "\"Press the {01:0A}○{01:01} Button there, and the\nmachine will tell you what to do next.\""
  },
  {
   "id": 2232,
@@ -386,7 +386,7 @@
    "D163:1366"
   ],
   "ja": "　\n『{01:04}メモリーカード対戦データ保存マシン{01:01}』\n　を使いますか？",
-  "en": ""
+  "en": "`\n\"{01:04}Memory Card Battle Data Saving Machine{01:01}\"\nUse it?"
  },
  {
   "id": 2233,
@@ -395,7 +395,7 @@
    "D163:13b2"
   ],
   "ja": "「使う。」\n「使わない。」",
-  "en": ""
+  "en": "\"Use it.\"\n\"Don't use it.\""
  },
  {
   "id": 2234,
@@ -404,7 +404,7 @@
    "D163:0834"
   ],
   "ja": "「ユラモンがまた新しいうわさを\n　しいれたみたいだよ。」",
-  "en": ""
+  "en": "\"Looks like Yuramon picked up\na new rumor again.\""
  },
  {
   "id": 2235,
@@ -413,7 +413,7 @@
    "D163:0886"
   ],
   "ja": "「そうそう、ユラモンが新しいうわさを\n　知ってるってさ。」",
-  "en": ""
+  "en": "\"Oh yeah, they say Yuramon knows\na new rumor.\""
  },
  {
   "id": 2236,
@@ -422,7 +422,7 @@
    "D163:08d6"
   ],
   "ja": "「だんだん街もにぎわってきて、\n　街できける話もすこし変わってきてる\n　みたいだよ。」",
-  "en": ""
+  "en": "\"The town's getting livelier bit by bit,\nand it seems what you hear in town\nis changing a little too.\""
  },
  {
   "id": 2237,
@@ -430,7 +430,7 @@
    "D150:08ea"
   ],
   "ja": "「{01:06}{05:00}{01:01}さんの冒険のしかた、\n　かなりふつうじゃないよ。」",
-  "en": ""
+  "en": "\"The way you adventure, {01:06}{05:00}{01:01},\nis pretty unusual.\""
  },
  {
   "id": 2238,
@@ -439,7 +439,7 @@
    "D151:02b6"
   ],
   "ja": "「うむ、とりあえずは大丈夫なようじゃ。」",
-  "en": ""
+  "en": "\"Mm, it seems all right for now.\""
  },
  {
   "id": 2239,
@@ -448,7 +448,7 @@
    "D151:02e6"
   ],
   "ja": "「ふぅ、よかった…」",
-  "en": ""
+  "en": "\"Phew, thank goodness...\""
  },
  {
   "id": 2240,
@@ -457,7 +457,7 @@
    "D151:0302"
   ],
   "ja": "「こいつのためにも、いっこくも早く親玉を\n　倒さねばなるまいて。」",
-  "en": ""
+  "en": "\"For his sake too, we must defeat the\nmastermind as soon as possible.\""
  },
  {
   "id": 2241,
@@ -466,7 +466,7 @@
    "D151:034c"
   ],
   "ja": "「…わかってるって。」",
-  "en": ""
+  "en": "\"...I know, I know.\""
  },
  {
   "id": 2242,
@@ -475,7 +475,7 @@
    "D151:0450"
   ],
   "ja": "「みんながんばってるでしゅ。」",
-  "en": ""
+  "en": "\"Everyone's working hard, shu.\""
  },
  {
   "id": 2243,
@@ -484,7 +484,7 @@
    "D151:047c"
   ],
   "ja": "「中身は無いみたいだ。」",
-  "en": ""
+  "en": "\"Looks like it's empty.\""
  },
  {
   "id": 2244,
@@ -493,7 +493,7 @@
    "D151:04a2"
   ],
   "ja": "　エアドラモンは眠っている…",
-  "en": ""
+  "en": "　Airdramon is sleeping..."
  },
  {
   "id": 2245,
@@ -502,7 +502,7 @@
    "D152:0396"
   ],
   "ja": "「来たか、{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}。」",
-  "en": ""
+  "en": "\"You've come, {01:06}{05:00}{01:01}, {01:0A}{06:00}{01:01}.\""
  },
  {
   "id": 2246,
@@ -511,7 +511,7 @@
    "D152:03b8"
   ],
   "ja": "「俺の仕事は運送屋だ。何でも運ぶぜ。」",
-  "en": ""
+  "en": "\"My job is transporting. I'll carry anything.\""
  },
  {
   "id": 2247,
@@ -520,7 +520,7 @@
    "D152:03e4"
   ],
   "ja": "「…と言っても、あんたらが運ぶものと\n　言えばその体だけ…。それなら…」",
-  "en": ""
+  "en": "\"...That said, all you have to carry\nis your own bodies... In that case...\""
  },
  {
   "id": 2248,
@@ -529,7 +529,7 @@
    "D152:0432"
   ],
   "ja": "「俺があんたらを体ごと運ぶってのは\n　悪くないと思わないか？フフ…」",
-  "en": ""
+  "en": "\"Don't you think it's not bad if I carry\nyou, bodies and all? Heh heh...\""
  },
  {
   "id": 2249,
@@ -538,7 +538,7 @@
    "D152:047c"
   ],
   "ja": "「あんたらが知っている場所へいつでも\n　連れてってやるぜ。金はもらうがね。」",
-  "en": ""
+  "en": "\"I'll take you anywhere you know, anytime.\nFor a fee, though.\""
  },
  {
   "id": 2250,
@@ -547,7 +547,7 @@
    "D152:04e2"
   ],
   "ja": "「やぁ、{01:06}{05:00}{01:01}。」",
-  "en": ""
+  "en": "\"Hello, {01:06}{05:00}{01:01}.\""
  },
  {
   "id": 2251,
@@ -556,7 +556,7 @@
    "D152:04fc"
   ],
   "ja": "「私は時々ギアサバンナにもどって\n　パトロールをつづけているのだが、\n　この店はとても役に立つな。」",
-  "en": ""
+  "en": "\"I go back to Gear Savanna now and then\nto keep up my patrols, and this shop\nis very useful.\""
  },
  {
   "id": 2252,
@@ -565,7 +565,7 @@
    "D152:0568"
   ],
   "ja": "「ところでギアサバンナの海ぞいには\n　お店があるようだが、もう\n　行ったかい？」",
-  "en": ""
+  "en": "\"By the way, there seems to be a shop\nalong the coast of Gear Savanna.\nHave you been there yet?\""
  },
  {
   "id": 2253,
@@ -574,7 +574,7 @@
    "D153:1e2e"
   ],
   "ja": "　\n　　　　闘技場インフォメーション",
-  "en": ""
+  "en": "`\n{X:72}Arena Information"
  },
  {
   "id": 2254,
@@ -583,7 +583,7 @@
    "D153:1e60"
   ],
   "ja": "　成績\n　グレード大会について\n　特別な大会について",
-  "en": ""
+  "en": "　Record\n　About Grade Tournaments\n　About Special Tournaments"
  },
  {
   "id": 2255,
@@ -592,7 +592,7 @@
    "D153:1ea0"
   ],
   "ja": "　優勝回数　　　　{13:00}\n　\n　{14:00}勝　{15:00}敗",
-  "en": ""
+  "en": "　Tournaments Won{X:132}{13:00}\n`\n　{14:00} Wins　{15:00} Losses"
  },
  {
   "id": 2256,
@@ -601,7 +601,7 @@
    "D153:1ed2"
   ],
   "ja": "　グレード大会は誰でも参加でき、\n　ひんぱんにおこなわれています。",
-  "en": ""
+  "en": "　Anyone can enter a Grade Tournament,\n　and they are held frequently."
  },
  {
   "id": 2257,
@@ -610,7 +610,7 @@
    "D153:1f1a"
   ],
   "ja": "　ただし、あまりに世代がちがう\n　デジモンがレベルのひくい大会に\n　出場するのはなるべくさけてください。",
-  "en": ""
+  "en": "　However, please try to avoid entering\n　Digimon of a very different generation\n　in low-level tournaments."
  },
  {
   "id": 2258,
@@ -619,7 +619,7 @@
    "D153:1f88"
   ],
   "ja": "　また、エントリー時と入場時の\n　デジモンの種類が変わってしまっている\n　場合はエントリー取り消しになります。",
-  "en": ""
+  "en": "　Also, if the kind of Digimon has changed\n　between entry and admission,\n　the entry will be canceled."
  },
  {
   "id": 2259,
@@ -627,7 +627,7 @@
    "D153:02b2"
   ],
   "ja": "　特別大会は参加資格が決まっており、\n　めったに行われません。",
-  "en": ""
+  "en": "　Special Tournaments have set entry\n　requirements, and are held only rarely."
  },
  {
   "id": 2260,
@@ -635,7 +635,7 @@
    "D153:02f6"
   ],
   "ja": "　また、じゅうぶんな参加メンバーが\n　街にいないと、開かれることすら\n　ありません。",
-  "en": ""
+  "en": "　Also, if there are not enough entrants\n　in town, they are not even\n　held at all."
  },
  {
   "id": 2261,
@@ -643,7 +643,7 @@
    "D153:0350"
   ],
   "ja": "　同じ大会は１年に１、２度しか行われない\n　ので、前々からスケジュールを確認して\n　おくとよいでしょう。",
-  "en": ""
+  "en": "　The same tournament is held only once or\n　twice a year, so it is a good idea to\n　check the schedule well in advance."
  },
  {
   "id": 2262,
@@ -651,7 +651,7 @@
    "D153:03d6"
   ],
   "ja": "「ふふ……{01:0A}{06:00}{01:01}、\n　世界を救った勇者としての\n　呼び名を俺が考えてやろう。」",
-  "en": ""
+  "en": "\"Heh heh...... {01:0A}{06:00}{01:01},\nI'll come up with a title for you\nas the hero who saved the world.\""
  },
  {
   "id": 2263,
@@ -659,7 +659,7 @@
    "D153:042a"
   ],
   "ja": "「そうだな…」",
-  "en": ""
+  "en": "\"Let's see...\""
  },
  {
   "id": 2264,
@@ -667,7 +667,7 @@
    "D153:0450"
   ],
   "ja": "「『無敵王者{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01} the Invincible Champion'?\""
  },
  {
   "id": 2265,
@@ -675,7 +675,7 @@
    "D153:0492"
   ],
   "ja": "「『伝説勇者{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01} the Legendary Hero'?\""
  },
  {
   "id": 2266,
@@ -683,7 +683,7 @@
    "D153:04d4"
   ],
   "ja": "「『新世界覇王{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01}, Supreme Ruler of the New World'?\""
  },
  {
   "id": 2267,
@@ -691,7 +691,7 @@
    "D153:0518"
   ],
   "ja": "「『平和を呼ぶ{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01}, Bringer of Peace'?\""
  },
  {
   "id": 2268,
@@ -699,7 +699,7 @@
    "D153:055c"
   ],
   "ja": "「『無敗神話の{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01} of the Undefeated Myth'?\""
  },
  {
   "id": 2269,
@@ -707,7 +707,7 @@
    "D153:05a0"
   ],
   "ja": "「『{01:0A}{06:00}{01:01}・ザ・ブレイブ』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01} the Brave'?\""
  },
  {
   "id": 2270,
@@ -715,7 +715,7 @@
    "D153:05e8"
   ],
   "ja": "「『いかしたアイツは{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'That Cool Guy {01:0A}{06:00}{01:01}'?\""
  },
  {
   "id": 2271,
@@ -723,7 +723,7 @@
    "D153:0632"
   ],
   "ja": "「『超絶武神王{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01}, Transcendent War God King'?\""
  },
  {
   "id": 2272,
@@ -731,7 +731,7 @@
    "D153:0676"
   ],
   "ja": "「『天の烈風{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01}, Fierce Wind of Heaven'?\""
  },
  {
   "id": 2273,
@@ -739,7 +739,7 @@
    "D153:06b8"
   ],
   "ja": "「『おしゃれドロボウ{01:0A}{06:00}{01:01}』\n　というのはどうだ？」",
-  "en": ""
+  "en": "\"How about\n'{01:0A}{06:00}{01:01} the Stylish Thief'?\""
  },
  {
   "id": 2274,
@@ -747,7 +747,7 @@
    "D153:070a"
   ],
   "ja": "「おいおい、そっちは客せきだ。」",
-  "en": ""
+  "en": "\"Hey, hey, that's the audience seating.\""
  },
  {
   "id": 2275,
@@ -756,7 +756,7 @@
    "D154:0dbc"
   ],
   "ja": "「おっす、よー来たな、{01:06}{05:00}{01:01}！」",
-  "en": ""
+  "en": "\"Yo, good to see ya, {01:06}{05:00}{01:01}!\""
  },
  {
   "id": 2276,
@@ -765,7 +765,7 @@
    "D154:0de2"
   ],
   "ja": "「ここは宝探し屋だ。俺っち得意の穴掘りを\n　いかして、地中の宝を探してくるって\n　商売よ。」",
-  "en": ""
+  "en": "\"This here's a treasure hunter's. I put my\nspecialty, diggin' holes, to use and find\ntreasure underground. That's the business.\""
  },
  {
   "id": 2277,
@@ -774,7 +774,7 @@
    "D154:0e44"
   ],
   "ja": "「この島は色んなお宝がざくざく\n　うまってるんだぜ。ま、俺っちにまかせて\n　おきな！」",
-  "en": ""
+  "en": "\"This island's got all sorts of treasure\nburied by the heap, ya know. Well, just\nleave it to me!\""
  },
  {
   "id": 2278,
@@ -785,7 +785,7 @@
    "D175:0b1e"
   ],
   "ja": "「おう、宝探し依頼か？まず説明を聞くか？」",
-  "en": ""
+  "en": "\"Oh, a treasure hunt request? Wanna hear\nthe explanation first?\""
  },
  {
   "id": 2279,
@@ -796,7 +796,7 @@
    "D175:0b58"
   ],
   "ja": "「説明して欲しい。」\n「説明はいらない。」\n「別に用はない。」",
-  "en": ""
+  "en": "\"Please explain.\"\n\"No explanation needed.\"\n\"I don't need anything.\""
  },
  {
   "id": 2280,
@@ -807,7 +807,7 @@
    "D175:0ba4"
   ],
   "ja": "「元手になる代金とひきかえに、俺っちが\n　宝を見つけてくるしくみだ。期間と値段を\n　分けて２つのコースがあるぜ。」",
-  "en": ""
+  "en": "\"In exchange for the up-front fee, I go\nfind treasure. There's 2 courses, split by\ntime and price.\""
  },
  {
   "id": 2281,
@@ -817,7 +817,7 @@
    "D175:0c1c"
   ],
   "ja": "「ノーマルコースは３日間１０００｛｝。\n　スペシャルコースは１０日間で５０００\n　｛｝になっているぞ。」",
-  "en": ""
+  "en": "\"The Normal Course is 3 days for 1000 Bits.\nThe Special Course is 10 days for 5000\nBits.\""
  },
  {
   "id": 2282,
@@ -827,7 +827,7 @@
    "D175:0c8a"
   ],
   "ja": "「もちろん、スペシャルコースのほうが\n　良い宝が見つかる可能性は高いぜ！」",
-  "en": ""
+  "en": "\"Course, with the Special Course, you're\nmore likely to find good treasure!\""
  },
  {
   "id": 2283,
@@ -837,7 +837,7 @@
    "D175:0cda"
   ],
   "ja": "「説明はそんなとこだな。\n　で、どうすんだ？」",
-  "en": ""
+  "en": "\"That's about it for the explanation.\nSo, whaddaya wanna do?\""
  },
  {
   "id": 2284,
@@ -846,7 +846,7 @@
    "D155:04bc"
   ],
   "ja": "「宝探しをたのむ。」\n「もう一度説明してほしい。」\n「いや、もう用はない。」",
-  "en": ""
+  "en": "\"Please go treasure hunting.\"\n\"Please explain again.\"\n\"No, I don't need anything else.\""
  },
  {
   "id": 2285,
@@ -856,7 +856,7 @@
    "D175:0d72"
   ],
   "ja": "「じゃあ、コースを選びな！」",
-  "en": ""
+  "en": "\"Then pick a course!\""
  },
  {
   "id": 2286,
@@ -866,7 +866,7 @@
    "D175:0d9e"
   ],
   "ja": "ノーマルコース　　　　　　　１０００｛｝\nスペシャルコース　　　　　　５０００｛｝\nとりやめ",
-  "en": ""
+  "en": "Normal Course{X:180}1000 Bits\nSpecial Course{X:180}5000 Bits\nCancel"
  },
  {
   "id": 2287,
@@ -876,7 +876,7 @@
    "D175:0e08"
   ],
   "ja": "「そうか。じゃあな。」",
-  "en": ""
+  "en": "\"I see. Later.\""
  },
  {
   "id": 2288,
@@ -886,7 +886,7 @@
    "D175:0e48"
   ],
   "ja": "「よーし、じゃあ３日後には結果が出る\n　からな。がんばるぜ。」",
-  "en": ""
+  "en": "\"All right, then you'll have the results\nin 3 days. I'll do my best.\""
  },
  {
   "id": 2289,
@@ -896,7 +896,7 @@
    "D175:0eb4"
   ],
   "ja": "「よーし、じゃあ１０日後には結果が出る\n　からな。がんばるぜ。」",
-  "en": ""
+  "en": "\"All right, then you'll have the results\nin 10 days. I'll do my best.\""
  },
  {
   "id": 2290,
@@ -906,7 +906,7 @@
    "D175:0f02"
   ],
   "ja": "「｛｝がたりねーぜ。いくら俺っちでも、\n　元手が無くちゃ宝は探せねえ。」",
-  "en": ""
+  "en": "\"Ya don't have enough Bits. Even I can't\nlook for treasure with no funds.\""
  },
  {
   "id": 2291,
@@ -915,7 +915,7 @@
    "D155:075e"
   ],
   "ja": "「いま宝を探してるとこだ。\n　まあもうちょい待ってな。」",
-  "en": ""
+  "en": "\"I'm lookin' for treasure right now.\nJust wait a bit longer.\""
  },
  {
   "id": 2292,
@@ -925,7 +925,7 @@
    "D175:0fe4"
   ],
   "ja": "「いよーう、お宝、あがってるぜえ。」",
-  "en": ""
+  "en": "\"Heyyy, the treasure's come up.\""
  },
  {
   "id": 2293,
@@ -934,7 +934,7 @@
    "D175:1160"
   ],
   "ja": "「持ち物を空けてきてくんな！」",
-  "en": ""
+  "en": "\"Go clear out your belongings!\""
  },
  {
   "id": 2294,
@@ -945,7 +945,7 @@
    "D176:0f68"
   ],
   "ja": "{01:06}{09:6E}{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}{09:6E}{01:01}!"
  },
  {
   "id": 2295,
@@ -954,7 +954,7 @@
    "D175:12ce"
   ],
   "ja": "「まいど！」",
-  "en": ""
+  "en": "\"Thanks a bunch!\""
  },
  {
   "id": 2296,
@@ -962,7 +962,7 @@
    "D154:0bd0"
   ],
   "ja": "「どーも、{01:06}{05:00}{01:01}さん！」",
-  "en": ""
+  "en": "\"Hi there, {01:06}{05:00}{01:01}!\""
  },
  {
   "id": 2297,
@@ -970,7 +970,7 @@
    "D154:0bee"
   ],
   "ja": "「ぼくドリモゲさんのお手伝いを\n　始めたんだ。ぼくけっこう探し物とか\n　得意なんだよ。」",
-  "en": ""
+  "en": "\"I started helping out Mr. Drimoge.\nI'm pretty good at finding\nthings, you know.\""
  },
  {
   "id": 2298,
@@ -979,7 +979,7 @@
    "D155:019e"
   ],
   "ja": "「だめだ。とまれ。」",
-  "en": ""
+  "en": "\"No. Halt.\""
  },
  {
   "id": 2299,
@@ -988,6 +988,6 @@
    "D155:01c8"
   ],
   "ja": "「カミのおもむくままに…」",
-  "en": ""
+  "en": "\"As the god wills...\""
  }
 ]

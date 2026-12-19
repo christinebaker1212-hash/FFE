@@ -1,0 +1,302 @@
+@2100
+"How about you too? I'll take you to places
+you can only reach by sea."
+@2101
+"Well then..."
+@2102
+"Hmm, where shall it be?
+Factorial Town...
+or the beach cave, I suppose."
+@2103
+"To Factorial Town."
+"To the Secret Beach Cave."
+"Never mind."
+@2104
+"Found you!"
+@2105
+"Wh-he's coming at us?!"
+@2106
+"Finally I've found you! I'm a wanderer
+called Greymon. Let's get right down
+to business!"
+@2107
+"What!?"
+@2108
+"I heard the rumors about you and ended up
+here. You're going to fight me!
+And if I win..."
+@2109
+"I'll take this town's signboard!"
+@2110
+"There isn't a signboard."
+@2111
+"Anyway, fight!"
+@2112
+"Heh, making me struggle, impressive.
+But you're still far too green
+to achieve your goal!"
+@2113
+"Grr..."
+@2114
+"I'll stay here and toughen you up.
+I'm going to make you a whole lot
+stronger!"
+@2115
+Greymon joined the town!!!
+@2116
+"Heh heh, I've found you, {01:06}{05:00}{01:01}!"
+@2117
+"A sneak attack!?"
+@2118
+"My goal is to defeat you...
+I'll use any means necessary to do it!"
+@2119
+"(...Those eyes! He's being
+controlled by someone!)"
+@2120
+"Ngh... at this rate...
+Even if it kills me... defeat them...
+those are my orders..."
+@2121
+"What are you saying? At this rate you
+really will die! Quick, get treatment..."
+@2122
+"Bake. Baakee."
+@2123
+"Same as always...
+I can't understand what he's saying."
+@2124
+"Huh? Uh-huh, uh-huh.
+I see, so you're patrolling for us."
+@2125
+"Heh heh heh... Look, my special
+bulletin board."
+@2126
+"Information goes hand in hand with a town's
+growth, right? So I decided to write
+a newspaper! How's that, pretty smart, huh!"
+@2127
+"Well, look forward to my information
+skills."
+@2128
+"Hey, are you reading my newspaper?"
+@2129
+"Haa. It's cold and feels nice."
+@2130
+"Being somewhere nice really puts
+you in a good mood, huh."
+@2131
+"Teheehee, how is it? My shop."
+@2132
+"I'm not actually good at business,
+but right now I'm the only one who can do it!"
+@2133
+"Hurry up and bring lots of
+Digimon, okay!"
+@2134
+"Teheehee, how is it?"
+@2135
+{01:07}Coelamon{01:01}
+"We've decided to work together
+to sell items."
+@2136
+"Mmm. There was some pretty tasty grass
+growing, so I helped myself."
+@2137
+"The town got a little
+breezier, though."
+@2138
+"Come to think of it, the other day I
+happened to pick up something called a
+{01:06}Chance Mushroom{01:01}. It's supposedly rare."
+@2139
+"I hear there's also something called a
+{01:06}Deluxe Mushroom{01:01}. If you found one,
+you could brag about it."
+@2140
+"Come to think of it, the Never-Lost Forest's
+{01:06}Blue Apples{01:01}, those are tasty."
+@2141
+"Come to think of it, Tropica Jungle's
+{01:06}Orange Bananas{01:01}, those are tasty."
+@2142
+"Come to think of it, Overlook Mountain's
+{01:06}Heavy Strawberries{01:01}, those are tasty."
+@2143
+"Come to think of it, Gear Savanna's
+{01:06}Wild Sweet Chestnuts{01:01}, those are tasty."
+@2144
+"Come to think of it, Overdell Cemetery's
+{01:06}Mondrakes{01:01}, those are tasty."
+@2145
+"Come to think of it, the Ancient Dino Region's
+{01:06}Acelaros{01:01}, those are tasty."
+@2146
+"Come to think of it, the Great Canyon's
+{01:06}Edible Cactuses{01:01}, those are tasty."
+@2147
+"Come to think of it, Misty Trees'
+{01:06}Digi-Pinecones{01:01}, those are tasty."
+@2148
+"Come to think of it, Gekko Swamp's
+{01:06}Pen-Pen-Pen Grass{01:01}, that's tasty."
+@2149
+"Come to think of it, Freezeland's
+{01:06}Snowbreak Mushrooms{01:01}, those are tasty."
+@2150
+"Come to think of it, Beetleland's
+{01:06}Golden Acorns{01:01}, those are tasty."
+@2151
+"Hey, listen to me for a sec."
+@2152
+"What is it?"
+"Later."
+@2153
+"Did you see the east bridge? It's fixed, right!
+We worked really hard."
+@2154
+"We're fixing the Digibridge.
+Wait a little longer."
+@2155
+"Oh, come to think of it, they say there's a rare
+Digimon at Coela Cape to the south."
+@2156
+"Rumor has it he shows his face for a
+moment every day around evening."
+@2157
+"Say, did you know there's a broken
+bridge east of the town?"
+@2158
+"We figured nobody would use it,
+so we just left it alone. But we
+can't do that anymore, right?"
+@2159
+"So we're thinking of working hard
+to fix it ourselves."
+@2160
+"Until then, you should go check out the
+west and the south. After you've looked
+around, come see me again."
+@2161
+"Have you been to Gekko Swamp?
+They say a mischievous Digimon sometimes
+messes with people there."
+@2162
+"When you evolve, your
+move set gets reset,
+so don't forget!"
+@2163
+"Tch."
+@2164
+"How is it? I tried putting in lights.
+Is it bright?"
+@2165
+"Everyone, let's build a bright town!"
+@2166
+"You ask if anything changes with the lights on?"
+@2167
+"That's a matter of feeling."
+@2168
+"I am the strongest..."
+@2169
+"I don't consider myself beaten by you.
+Come to the Arena and you'll see..."
+@2170
+"Hey, {01:06}{05:00}{01:01}.
+I'm patrolling to see if there's anyone
+suspicious in town."
+@2171
+"Wh-what?
+I'm not gettin' in anybody's way!"
+@2172
+"Well, well, welcome to my shop!
+For {01:06}{05:00}{01:01}-don, I'll give a special price."
+@2173
+"I'm actually not good at business, you know.
+But there doesn't seem to be anyone else
+who's good at it..."
+@2174
+"Well, that's why for a while I'll be
+the one selling items, so
+nice to meet you."
+@2175
+"{01:06}{05:00}{01:01}-don, keep working hard
+and bring lots of Digimon!"
+@2176
+"Teheehee, how is it?"
+@2177
+"Giromon Computer Room"
+"Toy Deepest Area"
+"Battle Check"
+"Last Battle"
+@2178
+"{01:01}WhiteWhite {01:02}BlueBlue {01:03}RedRed {01:04}Pink
+{01:05}Green {01:06}Aqua {01:07}Yellow {01:0A}Orange"
+{01:0A}○　{01:06}×　{01:04}□　{01:05}△
+@2179
+"I'm Warp-kun.
+Where do you want to go?"
+@2180
+"Near"
+"Far"
+"Really far"
+@2181
+"Top of Overlook Mountain"
+"Tropica Jungle"
+"Drill Tunnel"
+@2182
+"Gear Savanna"
+"Dark Noble's Mansion"
+"Great Canyon"
+@2183
+"Ancient Dino Region: Gate"
+"Ancient Dino Region: Depths"
+"Unknown World"
+@2184
+"Outside Curling Cave"
+"Seadra Fishing"
+"Lava Cave"
+@2185
+"Life 3"
+@2186
+"I'm Evolve-kun.
+What do you want to become?"
+@2187
+"Numemon"
+"Sukamon"
+"Botamon"
+@2188
+"To Normal Debug (Strong Stats)"
+"To Normal Debug (Starting Stats)"
+"To Opening"
+@2189
+"Nearly Dead"
+"Opening Mode"
+"Advance Time"
+@2190
+"Advance 1 hour."
+"Advance 6 hours."
+"Advance 240 hours."
+@2191
+"Oh, hello. Do you need some meat?"
+@2192
+"Oops, I haven't explained yet."
+@2193
+"Um, this is a field of meat, the Meat Farm.
+We grow the meat everyone eats here."
+@2194
+"!, wait a second, you get
+meat from a field?"
+@2195
+"Yeah. Is something weird?"
+@2196
+"No...... well, whatever. And?"
+@2197
+"Grandpa and we talked it over,
+and decided to share 3 pieces of meat a day
+with you, {01:06}{05:00}{01:01}."
+@2198
+"So here you go. Today's meat."
+@2199
+"Hm, you've got too much meat.
+It's fine to skip today's share, right?"

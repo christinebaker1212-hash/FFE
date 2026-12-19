@@ -1,0 +1,246 @@
+@1000
+"You, no smell!"
+@1001
+"Look tasty. Me, you, eat!"
+@1002
+"Gahahahaha, you funny!"
+@1003
+"Whoa, you came again, piyo!"
+@1004
+"Bye-byeee, piyooooo!"
+@1005
+"Hmm... At this rate, this'll
+just keep repeating."
+@1006
+"Maybe we should lie in wait..."
+@1007
+"Hm? Who's there, piyo?"
+@1008
+"N-no way..."
+@1009
+"Ee-eeeeeeek, piyo!"
+@1010
+"Ah, hey, waaait!"
+@1011
+"Ah, again! Wait uuup!"
+@1012
+"Maybe we should lie in wait here..."
+@1013
+"Lie in wait."
+"Go somewhere else."
+@1014
+"All right, {01:0A}{06:00}{01:01},
+chase Piyomon over here!"
+@1015
+"Aw, it went somewhere else!"
+@1016
+"The ambush worked!"
+@1017
+"Ee-eek. Please let me go, piyo."
+@1018
+"Wait a sec. We're not
+bad guys."
+@1019
+"Huh? You're not the Digimon kidnappers
+everyone's talking about?"
+@1020
+"...Seems like the wrong story's been
+going around... Listen,"
+@1021
+{01:06}{05:00}{01:01} tried hard to persuade it!
+@1022
+"I see, piyo... It was a misunderstanding,
+piyo."
+@1023
+"Got it, piyo. I'll go to the town, piyo!"
+@1024
+Piyomon joined the town!!!
+@1025
+"Come on, come on, bring it!"
+@1026
+"Hahaha, you've got guts!"
+@1027
+"Kwah, kwah!"
+@1028
+"Me, first one here."
+@1029
+"Me strong, you no match!"
+@1030
+"Don't get mad if I win, okay..."
+@1031
+"I see... Now that you mention it, maybe so."
+@1032
+"Can you understand this beauty?"
+@1033
+"Kukukukukweeeh!"
+@1034
+"I don't even care anymore!"
+@1035
+"Damn it all! Just kidding..."
+@1036
+"Uuugh... My tummy hurts..."
+@1037
+`
+{X:84}Vending Machine
+@1038
+"It's a machine with prizes!
+What should I do?"
+@1039
+Heal Floppy{X:170}200 Bits
+Portable Toilet{X:170}500 Bits
+Don't buy
+@1040
+"I'm carrying too many items right now."
+@1041
+A {01:06}Heal Floppy{01:01} came out!
+@1042
+A {01:06}Portable Toilet{01:01} came out!
+@1043
+"All right, a prize!"
+@1044
+A {01:06}Double Floppy{01:01} came out!
+@1045
+"Oops, I'm carrying too many items."
+@1046
+"Honestly, you've disappointed me!"
+@1047
+"Kindly do not make me angry."
+@1048
+"Food?"
+@1049
+"Me hungry!"
+@1050
+"Huh? What's that?"
+@1051
+"H-h-help meee~"
+@1052
+"Uh-oh, I've got to help!"
+@1053
+{01:07}???{01:01}
+"That's enough bullying the weak!"
+@1054
+"(Huh, who's that?)"
+@1055
+"Are you all right!?"
+@1056
+"Hyoeee~ Th-thanks."
+@1057
+"No need for thanks. Whenever you're in
+trouble, call for me. I, Leomon,
+will come running at once!"
+@1058
+"Until we meet again!"
+@1059
+"Ah, waaait~"
+@1060
+"......Amazing...... Like a hero.
+Kinda feels like he stole the spotlight."
+@1061
+"Here all my house. You get out!"
+@1062
+"Me, Shamamon... What you...?"
+@1063
+"Useless useless uselesssss!"
+@1064
+"Feed me!"
+@1065
+"The ritual, it begins."
+@1066
+"Won't you try trusting me?"
+@1067
+"Geha geha, geha?"
+@1068
+"Me win, you lose."
+@1069
+"I've heard the rumors about you.
+You've been quite busy."
+@1070
+"If you've heard about us and the town,
+won't you come to the town?"
+@1071
+"...Let me think about it. I have my own
+thoughts on the island's future. And...
+there's something I've long been searching for."
+@1072
+"What are you looking for?"
+@1073
+"An object my ancestors entrusted to the
+future. I don't know what it is, though..."
+@1074
+"I see... If we find it,
+we'll let you know."
+@1075
+"Heh... I've been searching for years.
+I don't think even you could find it
+that easily."
+@1076
+"But I promise you. If it is found,
+I will go to your town."
+@1077
+"...Would that be this?"
+@1078
+"Oh, that's...!"
+@1079
+"Hmm... This is surely written by my
+ancestors! Let's see..."
+@1080
+"When crisis comes to the island... head for
+the center of the island... join your strength...!"
+@1081
+"This is...! My ancestors are telling me to go
+to the town...!"
+@1082
+"!! ...So that means...
+you'll help us?"
+@1083
+"Of course. Leave it to me!"
+@1084
+Leomon joined the town!!!
+@1085
+"There is something I must
+search for... Sorry, but..."
+@1086
+`
+{01:05}{X:24}Training: Strike Special{01:01}
+@1087
+Start training
+About this training
+Quit
+@1088
+Normal training
+Bonus try training
+Quit after all
+@1089
+Practice striking with moves on a concrete
+bag. Offense goes up a lot, and
+Max HP goes up too.
+@1090
+Explain again
+Start training
+Quit
+@1091
+{X:84}{01:07}Slot Game{01:01}
+`
+{X:36}Stop the 3 reels with {01:0A}○{01:01} Button
+{X:48}and line up the pictures.
+@1092
+`
+{01:05}{X:36}Training: Savanna Course{01:01}
+@1093
+Run all over the Savanna Course.
+Speed goes up a lot, and Max HP
+goes up too.
+@1094
+"Dwooryaaaaaah!"
+@1095
+"All riiight, here I goooo!!"
+@1096
+"Shaaaaa!"
+@1097
+"Vroooom!"
+@1098
+"Who the heck are ya!? I won't forgive
+anybody who messes this place up!"
+@1099
+"No, we're traveling the world to
+save the island..."

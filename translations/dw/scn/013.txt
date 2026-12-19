@@ -1,0 +1,391 @@
+@1300
+Build stamina by pushing big blocks of ice.
+Max HP goes up a lot, and Defense goes
+up too.
+@1301
+`
+{01:05}{X:36}Training: Icicle Fall{01:01}
+@1302
+Practice catching big icicles.
+Defense goes up a lot, and Speed goes
+up too.
+@1303
+"I'll knock you flat!"
+@1304
+"Just call it bad luck and give up!"
+@1305
+"Anything to say before you're erased?"
+@1306
+"Who are you?"
+@1307
+"It's all pointless."
+@1308
+"Hmm, did I catch a cold?"
+@1309
+"Hey, that's cold of you!"
+@1310
+"Shouldn't you go home?"
+@1311
+"Go home!"
+@1312
+"You'd better go back!"
+@1313
+"S... so bright...!"
+@1314
+{01:07}???mon{01:01}
+"O thou who seekest my soul, now the time
+of awakening is come. Upon thee, the blessing
+of my wings!"
+@1315
+"What...? Where is this...? Whose... voice...?"
+@1316
+"Ugh.........!"
+@1317
+"What was that...?
+The light is gone... There's nothing
+here anymore... which means! Up above!"
+@1318
+"This is goodbye for real."
+@1319
+"I make no mistakes!"
+@1320
+"Report, report."
+@1321
+"Enemy, sighted!"
+@1322
+"Heave-ho, heave-ho."
+@1323
+"And today was a bad day, too."
+@1324
+"Dokukukuku..."
+@1325
+"Isn't that unfair?"
+@1326
+"Hold them back!"
+@1327
+"Busy, busy."
+@1328
+"Too bad, entry already
+over. Wait one more year."
+@1329
+"Now not tournament time.
+Me, bored."
+@1330
+"Tournament just now over.
+Wait one more year."
+@1331
+"You not bug.
+Tournament, no join."
+@1332
+"Enter tournament?"
+@1333
+"I'd like an explanation."
+"No explanation needed."
+@1334
+"On the 22nd, bug Digimon only
+fighting tournament is held.
+Now you can enter it."
+@1335
+"Must be bug Digimon, or
+cannot join tournament."
+@1336
+"If you win,
+you get fancy prize.
+No loss to enter."
+@1337
+"You entered
+in '-{12:03}-'.
+Cancel?"
+@1338
+"No."
+"Yes."
+@1339
+"Cancelled."
+@1340
+"What, that okay?"
+@1341
+"Entered."
+@1342
+"Today tournament not held."
+@1343
+"Who not entered,
+cannot come in."
+@1344
+"Still getting ready.
+On the 22nd, from morning 10:00
+to night 23:00, come in."
+@1345
+"Too bad, tournament already
+over.
+Come again next year."
+@1346
+"Too bad. Again next year."
+@1347
+`
+Got {01:06}Giant Meat{01:01} for taking part!
+@1348
+"Items full. Throw away."
+@1349
+`
+Victory prize money: 5000 Bits!
+`
+Got the victory prize {01:06}Beetle Diamond{01:01}!
+@1350
+"Items full!"
+@1351
+`
+Runner-up prize money: 2000 Bits!
+`
+Got the runner-up prize {01:06}Heavy Helmet{01:01}!
+@1352
+`
+Runner-up prize money: 2000 Bits!
+`
+Got the runner-up prize {01:06}Jagged Pincers{01:01}!
+@1353
+-Grade D-
+`A tournament mainly for Growth-stage Digimon.
+`
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - None in particular
+@1354
+-Grade C-
+`A tournament mainly for Mature-stage Digimon.
+`
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - None in particular
+@1355
+-Grade B-
+`A tournament for the most confident
+`of the Mature-stage Digimon.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - None in particular
+@1356
+-Grade A-
+`A tournament mainly for Perfect-stage Digimon.
+`
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - None in particular
+@1357
+-Grade S-
+`A tournament where the strongest Digimon gather.
+`
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Grade A victory
+@1358
+-Grade R-
+`A battle royal where tactics decide it all.
+`
+`
+`
+`4-way battle royal, 2 rounds, 8 entrants
+Entry requirement - None in particular
+@1359
+-Version 1 Cup-
+`Decides the best of Version 1 Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Version 1 Digimon
+@1360
+-Version 2 Cup-
+`Decides the best of Version 2 Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Version 2 Digimon
+@1361
+-Version 3 Cup-
+`Decides the best of Version 3 Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Version 3 Digimon
+@1362
+-Version 4 Cup-
+`Decides the best of Version 4 Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Version 4 Digimon
+@1363
+-Version O Cup-
+`Decides the best of Digimon that don't
+`belong to Versions 1 to 4.
+`Matches have a time limit.
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Digimon not in Versions 1-4
+@1364
+-Fire Cup-
+`Decides the champion of fiery Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Fire-type Digimon
+@1365
+-Grapple Cup-
+`Decides the champion of Digimon fighting arts.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Fighter-type Digimon
+@1366
+-Thunder Wind Cup-
+`Decides the champion of air Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Air-type Digimon
+@1367
+-Cool Cup-
+`Decides the champion of cool Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Ice-type Digimon
+@1368
+-Nature Cup-
+`Decides the champion of nature Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Nature-type Digimon
+@1369
+-Metallic Cup-
+`Decides the champion of super-mechanical Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Machine-type Digimon
+@1370
+-Dirty Cup-
+`Decides the champion of fiiilthy Digimon.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - Filth-type Digimon
+@1371
+-Dino Cup-
+`Digimon with ancient blood compete
+`in strength.
+`Matches have a time limit.
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - ???
+@1372
+-Wing Cup-
+`Digimon proud of their wings compete in strength.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - ???
+@1373
+-Animal Cup-
+`Digimon with the blood of beasts compete
+`in strength.
+`Matches have a time limit.
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - ???
+@1374
+-Human Cup-
+`Humanoid Digimon compete in strength.
+`Matches have a time limit.
+`
+`
+`Single matches, 3 rounds, 8 entrants
+Entry requirement - ???
+@1375
+"Me, bored of training here.
+What do."
+@1376
+"What do, you say..."
+@1377
+"Where you do training?"
+@1378
+"The training grounds, I guess."
+@1379
+"Bored of training. Want to
+toughen up in real fights."
+@1380
+"The training grounds, I guess."
+"The arena, maybe."
+@1381
+"Me, go there. Do training."
+@1382
+Kabuterimon joined the town!!!
+@1383
+"Every year, on day of two 2s, bug fighting
+tournament is held here. Winner
+gets amazing thing."
+@1384
+"But only bug Digimon can enter."
+@1385
+"Kabuterimon, Kuwagamon, Kunemon,
+and one more kind of bug there is.
+But not Numemon."
+@1386
+"Every year, on day of two 2s,
+bug fighting tournament
+is held here... Hm?"
+@1387
+"You, you have won before."
+@1388
+"Kabuterimon, Kuwagamon, Kunemon,
+and one more kind of bug there is.
+It is HerculesKabuterimon."
+@1389
+"Hercules, tremendously strong.
+Tournament winner gets item that
+makes you Hercules."
+@1390
+"Bug fighting tournament, enter many times okay."
+@1391
+"You strong. Nothing
+for me to teach."
+@1392
+"We, study moves.
+Strong moves, hard to learn."
+@1393
+"If you have ability,
+maybe can learn moves.
+You want strong move?"
+@1394
+"You bet!"
+"No thanks."
+@1395
+"Then we try."
+@1396
+"You, not enough Defense.
+Train more."
+@1397
+"You, not enough Speed."
+Train more."
+@1398
+"You, not enough HP."
+Train more."
+@1399
+"Move learned."

@@ -5,7 +5,7 @@
    "D066:03f6"
   ],
   "ja": "「オマエ、においしないな！」",
-  "en": ""
+  "en": "\"You, no smell!\""
  },
  {
   "id": 1001,
@@ -13,7 +13,7 @@
    "D066:0428"
   ],
   "ja": "「うまそう、オレ、オマエ、くう！」",
-  "en": ""
+  "en": "\"Look tasty. Me, you, eat!\""
  },
  {
   "id": 1002,
@@ -21,7 +21,7 @@
    "D066:0460"
   ],
   "ja": "「ガハハハハ、オマエおもしろい！」",
-  "en": ""
+  "en": "\"Gahahahaha, you funny!\""
  },
  {
   "id": 1003,
@@ -30,7 +30,7 @@
    "D067:0da8"
   ],
   "ja": "「わ、また来たピヨ！」",
-  "en": ""
+  "en": "\"Whoa, you came again, piyo!\""
  },
  {
   "id": 1004,
@@ -39,7 +39,7 @@
    "D067:0dce"
   ],
   "ja": "「さいならピヨーーーーーー！」",
-  "en": ""
+  "en": "\"Bye-byeee, piyooooo!\""
  },
  {
   "id": 1005,
@@ -48,7 +48,7 @@
    "D067:0e04"
   ],
   "ja": "「むむ…このままでは、これの\n　くりかえしになってしまう。」",
-  "en": ""
+  "en": "\"Hmm... At this rate, this'll\njust keep repeating.\""
  },
  {
   "id": 1006,
@@ -57,7 +57,7 @@
    "D067:0e48"
   ],
   "ja": "「待ちぶせするか…」",
-  "en": ""
+  "en": "\"Maybe we should lie in wait...\""
  },
  {
   "id": 1007,
@@ -66,7 +66,7 @@
    "D067:0e86"
   ],
   "ja": "「ん？だれピヨ？」",
-  "en": ""
+  "en": "\"Hm? Who's there, piyo?\""
  },
  {
   "id": 1008,
@@ -75,7 +75,7 @@
    "D067:0ea0"
   ],
   "ja": "「ま、まさか…」",
-  "en": ""
+  "en": "\"N-no way...\""
  },
  {
   "id": 1009,
@@ -84,7 +84,7 @@
    "D067:0ec8"
   ],
   "ja": "「ひ、ひぇーーーーーーピヨ！」",
-  "en": ""
+  "en": "\"Ee-eeeeeeek, piyo!\""
  },
  {
   "id": 1010,
@@ -93,7 +93,7 @@
    "D067:0efe"
   ],
   "ja": "「ああ、おい待てー！」",
-  "en": ""
+  "en": "\"Ah, hey, waaait!\""
  },
  {
   "id": 1011,
@@ -106,7 +106,7 @@
    "D067:0fae"
   ],
   "ja": "「ああ、また！待てよーー！」",
-  "en": ""
+  "en": "\"Ah, again! Wait uuup!\""
  },
  {
   "id": 1012,
@@ -117,7 +117,7 @@
    "D067:0846"
   ],
   "ja": "「ここで待ちぶせするかな…」",
-  "en": ""
+  "en": "\"Maybe we should lie in wait here...\""
  },
  {
   "id": 1013,
@@ -130,7 +130,7 @@
    "D071:075a"
   ],
   "ja": "「待ちぶせる。」\n「他の場所へ。」",
-  "en": ""
+  "en": "\"Lie in wait.\"\n\"Go somewhere else.\""
  },
  {
   "id": 1014,
@@ -143,7 +143,7 @@
    "D071:07a0"
   ],
   "ja": "「よーし、{01:0A}{06:00}{01:01}、\n　ピヨモンを追い立てて来てくれ！」",
-  "en": ""
+  "en": "\"All right, {01:0A}{06:00}{01:01},\nchase Piyomon over here!\""
  },
  {
   "id": 1015,
@@ -155,7 +155,7 @@
    "D069:07ba"
   ],
   "ja": "「ああ、ちがうとこ行っちゃった！」",
-  "en": ""
+  "en": "\"Aw, it went somewhere else!\""
  },
  {
   "id": 1016,
@@ -163,7 +163,7 @@
    "D067:097a"
   ],
   "ja": "「待ちぶせ成功だぜ！」",
-  "en": ""
+  "en": "\"The ambush worked!\""
  },
  {
   "id": 1017,
@@ -171,7 +171,7 @@
    "D067:099c"
   ],
   "ja": "「ひ、ひぇー。見のがしてくれピヨ。」",
-  "en": ""
+  "en": "\"Ee-eek. Please let me go, piyo.\""
  },
  {
   "id": 1018,
@@ -179,7 +179,7 @@
    "D067:09cc"
   ],
   "ja": "「ちょっと待てよ。俺たち、わるもん\n　じゃないぜ。」",
-  "en": ""
+  "en": "\"Wait a sec. We're not\nbad guys.\""
  },
  {
   "id": 1019,
@@ -187,7 +187,7 @@
    "D067:0a10"
   ],
   "ja": "「え？うわさのデジモンさらいじゃないの？」",
-  "en": ""
+  "en": "\"Huh? You're not the Digimon kidnappers\neveryone's talking about?\""
  },
  {
   "id": 1020,
@@ -195,7 +195,7 @@
    "D067:0a46"
   ],
   "ja": "「…なんかまちがった情報が伝わってる\n　みたいだな…。いいか、」",
-  "en": ""
+  "en": "\"...Seems like the wrong story's been\ngoing around... Listen,\""
  },
  {
   "id": 1021,
@@ -210,7 +210,7 @@
    "D097:07d8"
   ],
   "ja": "{01:06}{05:00}{01:01}はけんめいに説得した！",
-  "en": ""
+  "en": "{01:06}{05:00}{01:01} tried hard to persuade it!"
  },
  {
   "id": 1022,
@@ -218,7 +218,7 @@
    "D067:0ac2"
   ],
   "ja": "「なるほどピヨ…かんちがいだった\n　ピヨね。」",
-  "en": ""
+  "en": "\"I see, piyo... It was a misunderstanding,\npiyo.\""
  },
  {
   "id": 1023,
@@ -226,7 +226,7 @@
    "D067:0af8"
   ],
   "ja": "「わかったピヨ。街に行くピヨ！」",
-  "en": ""
+  "en": "\"Got it, piyo. I'll go to the town, piyo!\""
  },
  {
   "id": 1024,
@@ -234,7 +234,7 @@
    "D067:0b80"
   ],
   "ja": "ピヨモンが街に参加した！！！",
-  "en": ""
+  "en": "Piyomon joined the town!!!"
  },
  {
   "id": 1025,
@@ -242,7 +242,7 @@
    "D067:0bcc"
   ],
   "ja": "「さあ、さあ、かかって来い！」",
-  "en": ""
+  "en": "\"Come on, come on, bring it!\""
  },
  {
   "id": 1026,
@@ -250,7 +250,7 @@
    "D067:0c00"
   ],
   "ja": "「ハハハ、いいどきょうだ！」",
-  "en": ""
+  "en": "\"Hahaha, you've got guts!\""
  },
  {
   "id": 1027,
@@ -258,7 +258,7 @@
    "D067:0c32"
   ],
   "ja": "「クワッ、クワッ！」",
-  "en": ""
+  "en": "\"Kwah, kwah!\""
  },
  {
   "id": 1028,
@@ -266,7 +266,7 @@
    "D067:0c5c"
   ],
   "ja": "「おれ　いちばんのり。」",
-  "en": ""
+  "en": "\"Me, first one here.\""
  },
  {
   "id": 1029,
@@ -274,7 +274,7 @@
    "D067:0c8a"
   ],
   "ja": "「オレつよい、オマエかなわない！」",
-  "en": ""
+  "en": "\"Me strong, you no match!\""
  },
  {
   "id": 1030,
@@ -282,7 +282,7 @@
    "D067:0cc2"
   ],
   "ja": "「ボクが勝っても、おこらないでね…」",
-  "en": ""
+  "en": "\"Don't get mad if I win, okay...\""
  },
  {
   "id": 1031,
@@ -291,7 +291,7 @@
    "D068:066c"
   ],
   "ja": "「なるほど…そう言われればそうかもね。」",
-  "en": ""
+  "en": "\"I see... Now that you mention it, maybe so.\""
  },
  {
   "id": 1032,
@@ -300,7 +300,7 @@
    "D068:06aa"
   ],
   "ja": "「君にこのうつくしさがわかるかな？」",
-  "en": ""
+  "en": "\"Can you understand this beauty?\""
  },
  {
   "id": 1033,
@@ -309,7 +309,7 @@
    "D068:06e4"
   ],
   "ja": "「クククククェーーッ！」",
-  "en": ""
+  "en": "\"Kukukukukweeeh!\""
  },
  {
   "id": 1034,
@@ -319,7 +319,7 @@
    "D069:022a"
   ],
   "ja": "「もうヤケクソ！」",
-  "en": ""
+  "en": "\"I don't even care anymore!\""
  },
  {
   "id": 1035,
@@ -329,7 +329,7 @@
    "D069:0252"
   ],
   "ja": "「くそったれ！　なんてね…」",
-  "en": ""
+  "en": "\"Damn it all! Just kidding...\""
  },
  {
   "id": 1036,
@@ -339,7 +339,7 @@
    "D069:0284"
   ],
   "ja": "「うーん…ハラいたい…」",
-  "en": ""
+  "en": "\"Uuugh... My tummy hurts...\""
  },
  {
   "id": 1037,
@@ -352,7 +352,7 @@
    "D213:05e2"
   ],
   "ja": "　\n　　　　　　　自動はん売機",
-  "en": ""
+  "en": "`\n{X:84}Vending Machine"
  },
  {
   "id": 1038,
@@ -362,7 +362,7 @@
    "D069:02dc"
   ],
   "ja": "「当たりつきの機械だ！\n　どうするかな。」",
-  "en": ""
+  "en": "\"It's a machine with prizes!\nWhat should I do?\""
  },
  {
   "id": 1039,
@@ -371,7 +371,7 @@
    "D069:0314"
   ],
   "ja": "回復フロッピー　　　　　　　　２００｛｝\nけいたいトイレ　　　　　　　　５００｛｝\n買わない",
-  "en": ""
+  "en": "Heal Floppy{X:170}200 Bits\nPortable Toilet{X:170}500 Bits\nDon't buy"
  },
  {
   "id": 1040,
@@ -382,7 +382,7 @@
    "D069:047c"
   ],
   "ja": "「いまアイテム持ちすぎだな。」",
-  "en": ""
+  "en": "\"I'm carrying too many items right now.\""
  },
  {
   "id": 1041,
@@ -392,7 +392,7 @@
    "D075:08d6"
   ],
   "ja": "{01:06}回復フロッピー{01:01}が出てきた！",
-  "en": ""
+  "en": "A {01:06}Heal Floppy{01:01} came out!"
  },
  {
   "id": 1042,
@@ -401,7 +401,7 @@
    "D069:04a4"
   ],
   "ja": "{01:06}けいたいトイレ{01:01}が出てきた！",
-  "en": ""
+  "en": "A {01:06}Portable Toilet{01:01} came out!"
  },
  {
   "id": 1043,
@@ -410,7 +410,7 @@
    "D069:04e6"
   ],
   "ja": "「やった、当たりだ！」",
-  "en": ""
+  "en": "\"All right, a prize!\""
  },
  {
   "id": 1044,
@@ -419,7 +419,7 @@
    "D069:0504"
   ],
   "ja": "{01:06}ダブルフロッピー{01:01}が出てきた！",
-  "en": ""
+  "en": "A {01:06}Double Floppy{01:01} came out!"
  },
  {
   "id": 1045,
@@ -429,7 +429,7 @@
    "D071:05a0"
   ],
   "ja": "「いけね、アイテムのもちすぎだ。」",
-  "en": ""
+  "en": "\"Oops, I'm carrying too many items.\""
  },
  {
   "id": 1046,
@@ -438,7 +438,7 @@
    "D069:0148"
   ],
   "ja": "「まったく、キミには失望したよっ！」",
-  "en": ""
+  "en": "\"Honestly, you've disappointed me!\""
  },
  {
   "id": 1047,
@@ -447,7 +447,7 @@
    "D069:0182"
   ],
   "ja": "「僕をおこらせないでくれたまえ。」",
-  "en": ""
+  "en": "\"Kindly do not make me angry.\""
  },
  {
   "id": 1048,
@@ -456,7 +456,7 @@
    "D069:01ba"
   ],
   "ja": "「めし？」",
-  "en": ""
+  "en": "\"Food?\""
  },
  {
   "id": 1049,
@@ -465,7 +465,7 @@
    "D069:01da"
   ],
   "ja": "「ハラへった！」",
-  "en": ""
+  "en": "\"Me hungry!\""
  },
  {
   "id": 1050,
@@ -474,7 +474,7 @@
    "D070:04dc"
   ],
   "ja": "「あれ？なんだ？」",
-  "en": ""
+  "en": "\"Huh? What's that?\""
  },
  {
   "id": 1051,
@@ -483,7 +483,7 @@
    "D070:0500"
   ],
   "ja": "「た・た・たすけて～～」",
-  "en": ""
+  "en": "\"H-h-help meee~\""
  },
  {
   "id": 1052,
@@ -492,7 +492,7 @@
    "D070:0528"
   ],
   "ja": "「やべ、助けなきゃ！」",
-  "en": ""
+  "en": "\"Uh-oh, I've got to help!\""
  },
  {
   "id": 1053,
@@ -501,7 +501,7 @@
    "D070:055a"
   ],
   "ja": "{01:07}？？？{01:01}\n「弱いものいじめはそこまでだ！」",
-  "en": ""
+  "en": "{01:07}???{01:01}\n\"That's enough bullying the weak!\""
  },
  {
   "id": 1054,
@@ -511,7 +511,7 @@
    "D071:02fc"
   ],
   "ja": "「（えっ、誰だ？）」",
-  "en": ""
+  "en": "\"(Huh, who's that?)\""
  },
  {
   "id": 1055,
@@ -521,7 +521,7 @@
    "D071:0384"
   ],
   "ja": "「きみ、大丈夫かっ！」",
-  "en": ""
+  "en": "\"Are you all right!?\""
  },
  {
   "id": 1056,
@@ -531,7 +531,7 @@
    "D071:03a2"
   ],
   "ja": "「ひょえ～～。あ、ありがと。」",
-  "en": ""
+  "en": "\"Hyoeee~ Th-thanks.\""
  },
  {
   "id": 1057,
@@ -541,7 +541,7 @@
    "D071:03c8"
   ],
   "ja": "「礼にはおよばない。困った時はいつでも\n　呼んでくれたまえ。この私、レオモンが\n　すぐにかけつける！」",
-  "en": ""
+  "en": "\"No need for thanks. Whenever you're in\ntrouble, call for me. I, Leomon,\nwill come running at once!\""
  },
  {
   "id": 1058,
@@ -551,7 +551,7 @@
    "D071:0434"
   ],
   "ja": "「ではまた会おう！」",
-  "en": ""
+  "en": "\"Until we meet again!\""
  },
  {
   "id": 1059,
@@ -561,7 +561,7 @@
    "D071:045c"
   ],
   "ja": "「あ、待ってよ～～。」",
-  "en": ""
+  "en": "\"Ah, waaait~\""
  },
  {
   "id": 1060,
@@ -571,7 +571,7 @@
    "D071:0494"
   ],
   "ja": "「……すごい……ヒーローみたいだ。\n　なんかおいしい所持っていかれたな。」",
-  "en": ""
+  "en": "\"......Amazing...... Like a hero.\nKinda feels like he stole the spotlight.\""
  },
  {
   "id": 1061,
@@ -581,7 +581,7 @@
    "D071:04f6"
   ],
   "ja": "「ココぜんぶオレのウチ、オマエでてけ！」",
-  "en": ""
+  "en": "\"Here all my house. You get out!\""
  },
  {
   "id": 1062,
@@ -590,7 +590,7 @@
    "D071:0534"
   ],
   "ja": "「オレ、シャーマモン…オマエなに…？」",
-  "en": ""
+  "en": "\"Me, Shamamon... What you...?\""
  },
  {
   "id": 1063,
@@ -599,7 +599,7 @@
    "D071:01b0"
   ],
   "ja": "「ムダムダムダーーーッ！」",
-  "en": ""
+  "en": "\"Useless useless uselesssss!\""
  },
  {
   "id": 1064,
@@ -608,7 +608,7 @@
    "D071:01e0"
   ],
   "ja": "「くわせろ！」",
-  "en": ""
+  "en": "\"Feed me!\""
  },
  {
   "id": 1065,
@@ -617,7 +617,7 @@
    "D071:0204"
   ],
   "ja": "「ぎしき、はじまる。」",
-  "en": ""
+  "en": "\"The ritual, it begins.\""
  },
  {
   "id": 1066,
@@ -626,7 +626,7 @@
    "D071:0230"
   ],
   "ja": "「僕を信じてみないかい？」",
-  "en": ""
+  "en": "\"Won't you try trusting me?\""
  },
  {
   "id": 1067,
@@ -635,7 +635,7 @@
    "D071:0260"
   ],
   "ja": "「ゲハゲハッ、ゲハッ？」",
-  "en": ""
+  "en": "\"Geha geha, geha?\""
  },
  {
   "id": 1068,
@@ -644,7 +644,7 @@
    "D071:028e"
   ],
   "ja": "「オレ勝つ、オマエ負ける。」",
-  "en": ""
+  "en": "\"Me win, you lose.\""
  },
  {
   "id": 1069,
@@ -653,7 +653,7 @@
    "D072:0a34"
   ],
   "ja": "「君たちのうわさは聞いているよ。\n　大活躍だね。」",
-  "en": ""
+  "en": "\"I've heard the rumors about you.\nYou've been quite busy.\""
  },
  {
   "id": 1070,
@@ -662,7 +662,7 @@
    "D072:0a7c"
   ],
   "ja": "「俺達のこと、街のこと、聞いているんなら\n　街へ来てくれないか？」",
-  "en": ""
+  "en": "\"If you've heard about us and the town,\nwon't you come to the town?\""
  },
  {
   "id": 1071,
@@ -671,7 +671,7 @@
    "D072:0aca"
   ],
   "ja": "「…考えさせてくれ。私も自分なりに島の\n　行く末については考えている。それと…\n　ずっと探し求めているものもあってね。」",
-  "en": ""
+  "en": "\"...Let me think about it. I have my own\nthoughts on the island's future. And...\nthere's something I've long been searching for.\""
  },
  {
   "id": 1072,
@@ -680,7 +680,7 @@
    "D072:0b56"
   ],
   "ja": "「何を探している？」",
-  "en": ""
+  "en": "\"What are you looking for?\""
  },
  {
   "id": 1073,
@@ -689,7 +689,7 @@
    "D072:0b72"
   ],
   "ja": "「私の先祖が未来へたくしたという物品だ。\n　何なのかは分からないのだが…」",
-  "en": ""
+  "en": "\"An object my ancestors entrusted to the\nfuture. I don't know what it is, though...\""
  },
  {
   "id": 1074,
@@ -698,7 +698,7 @@
    "D072:0bde"
   ],
   "ja": "「そうか…。もし俺達が見つけたら\n　知らせるよ。」",
-  "en": ""
+  "en": "\"I see... If we find it,\nwe'll let you know.\""
  },
  {
   "id": 1075,
@@ -707,7 +707,7 @@
    "D072:0c18"
   ],
   "ja": "「ふふ…私も長年探しているんだ。\n　いくら君でも簡単に見つかるものでは\n　ないと思うよ。」",
-  "en": ""
+  "en": "\"Heh... I've been searching for years.\nI don't think even you could find it\nthat easily.\""
  },
  {
   "id": 1076,
@@ -716,7 +716,7 @@
    "D072:0c7a"
   ],
   "ja": "「しかし約そくしよう。もし見つかったなら\n　君達の街へ行こう。」",
-  "en": ""
+  "en": "\"But I promise you. If it is found,\nI will go to your town.\""
  },
  {
   "id": 1077,
@@ -725,7 +725,7 @@
    "D072:0cd2"
   ],
   "ja": "「…それって、これかな？」",
-  "en": ""
+  "en": "\"...Would that be this?\""
  },
  {
   "id": 1078,
@@ -734,7 +734,7 @@
    "D072:0cfe"
   ],
   "ja": "「おお、それは！」",
-  "en": ""
+  "en": "\"Oh, that's...!\""
  },
  {
   "id": 1079,
@@ -743,7 +743,7 @@
    "D072:0d38"
   ],
   "ja": "「ふむ…確かに我が先祖が書いたものだな！\n　なになに…」",
-  "en": ""
+  "en": "\"Hmm... This is surely written by my\nancestors! Let's see...\""
  },
  {
   "id": 1080,
@@ -752,7 +752,7 @@
    "D072:0d78"
   ],
   "ja": "「島に危機がおとずれたときは…島の中心に\n　向かえ…力を合わせよ……！」",
-  "en": ""
+  "en": "\"When crisis comes to the island... head for\nthe center of the island... join your strength...!\""
  },
  {
   "id": 1081,
@@ -761,7 +761,7 @@
    "D072:0dce"
   ],
   "ja": "「これは！先祖は、私に街へ行けと…！」",
-  "en": ""
+  "en": "\"This is...! My ancestors are telling me to go\nto the town...!\""
  },
  {
   "id": 1082,
@@ -770,7 +770,7 @@
    "D072:0dfc"
   ],
   "ja": "「！！…ってことは…\n　協力してくれるのか？」",
-  "en": ""
+  "en": "\"!! ...So that means...\nyou'll help us?\""
  },
  {
   "id": 1083,
@@ -779,7 +779,7 @@
    "D072:0e38"
   ],
   "ja": "「むろん。任せてくれ！」",
-  "en": ""
+  "en": "\"Of course. Leave it to me!\""
  },
  {
   "id": 1084,
@@ -788,7 +788,7 @@
    "D072:0e90"
   ],
   "ja": "レオモンが街に参加した！！！",
-  "en": ""
+  "en": "Leomon joined the town!!!"
  },
  {
   "id": 1085,
@@ -797,7 +797,7 @@
    "D072:0ec4"
   ],
   "ja": "「私には探さなくてはならない物が\n　あるのだ…悪いが…」",
-  "en": ""
+  "en": "\"There is something I must\nsearch for... Sorry, but...\""
  },
  {
   "id": 1086,
@@ -806,7 +806,7 @@
    "D072:0f16"
   ],
   "ja": "　\n{01:05}　　トレーニング・打ちこみスペシャル{01:01}",
-  "en": ""
+  "en": "`\n{01:05}{X:24}Training: Strike Special{01:01}"
  },
  {
   "id": 1087,
@@ -843,7 +843,7 @@
    "D144:1130"
   ],
   "ja": "トレーニング開始\nこのトレーニングの説明\nやめる",
-  "en": ""
+  "en": "Start training\nAbout this training\nQuit"
  },
  {
   "id": 1088,
@@ -879,7 +879,7 @@
    "D144:1174"
   ],
   "ja": "ノーマルトレーニング\nボーナストライトレーニング\nやっぱりやめる",
-  "en": ""
+  "en": "Normal training\nBonus try training\nQuit after all"
  },
  {
   "id": 1089,
@@ -887,7 +887,7 @@
    "D072:0642"
   ],
   "ja": "コンクリートバッグを練習台に、技の\n打ちこみをします。攻撃力が大きくアップ、\n最大ＨＰもアップします。",
-  "en": ""
+  "en": "Practice striking with moves on a concrete\nbag. Offense goes up a lot, and\nMax HP goes up too."
  },
  {
   "id": 1090,
@@ -926,7 +926,7 @@
    "D144:121c"
   ],
   "ja": "もう一度説明\nトレーニング開始\nやめる",
-  "en": ""
+  "en": "Explain again\nStart training\nQuit"
  },
  {
   "id": 1091,
@@ -963,7 +963,7 @@
    "D144:1264"
   ],
   "ja": "　　　　　　　{01:07}スロットゲーム{01:01}\n　\n　　　{01:0A}ａ{01:01}ｈｉで３つのスロットを止めて、\n　　　　うまく絵をそろえてください。",
-  "en": ""
+  "en": "{X:84}{01:07}Slot Game{01:01}\n`\n{X:36}Stop the 3 reels with {01:0A}○{01:01} Button\n{X:48}and line up the pictures."
  },
  {
   "id": 1092,
@@ -971,7 +971,7 @@
    "D072:079c"
   ],
   "ja": "　\n{01:05}　　　トレーニング・サバンナコース{01:01}",
-  "en": ""
+  "en": "`\n{01:05}{X:36}Training: Savanna Course{01:01}"
  },
  {
   "id": 1093,
@@ -979,7 +979,7 @@
    "D072:0864"
   ],
   "ja": "サバンナコースを走りまくります。\nすばやさが大きくアップ、最大ＨＰもアップ\nします。",
-  "en": ""
+  "en": "Run all over the Savanna Course.\nSpeed goes up a lot, and Max HP\ngoes up too."
  },
  {
   "id": 1094,
@@ -988,7 +988,7 @@
    "D073:07d8"
   ],
   "ja": "「どぅおりゃぁぁぁぁぁ！」",
-  "en": ""
+  "en": "\"Dwooryaaaaaah!\""
  },
  {
   "id": 1095,
@@ -996,7 +996,7 @@
    "D073:0082"
   ],
   "ja": "「おっしゃぁぁ、行くぜぇぇぇぇ！！」",
-  "en": ""
+  "en": "\"All riiight, here I goooo!!\""
  },
  {
   "id": 1096,
@@ -1004,7 +1004,7 @@
    "D073:00bc"
   ],
   "ja": "「シャーーー！」",
-  "en": ""
+  "en": "\"Shaaaaa!\""
  },
  {
   "id": 1097,
@@ -1012,7 +1012,7 @@
    "D073:00e2"
   ],
   "ja": "「ブォーーーン！」",
-  "en": ""
+  "en": "\"Vroooom!\""
  },
  {
   "id": 1098,
@@ -1020,7 +1020,7 @@
    "D073:0132"
   ],
   "ja": "「おめえ何者だぁ？！ここをあらす奴ぁ\n　ゆるさねぇぞ！」",
-  "en": ""
+  "en": "\"Who the heck are ya!? I won't forgive\nanybody who messes this place up!\""
  },
  {
   "id": 1099,
@@ -1028,6 +1028,6 @@
    "D073:017a"
   ],
   "ja": "「いや、俺達は島を救うために世界を\n　めぐって…」",
-  "en": ""
+  "en": "\"No, we're traveling the world to\nsave the island...\""
  }
 ]

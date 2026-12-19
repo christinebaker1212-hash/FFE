@@ -1,0 +1,277 @@
+@1100
+"Like I'd fall for such a stupid lie!
+Take thiiis!"
+@1101
+"H-hey, wait a sec..."
+@1102
+"Could it be you're really...?"
+@1103
+"That's what I've been telling you!"
+@1104
+"Heh, sorry. Outsiders hardly ever come
+around here. It's been a while since I had
+a job, so I got all worked up."
+@1105
+"A job?"
+@1106
+"Yep, I guard the Ancient Dino Region,
+known as the most remote and
+unexplored place on this island!"
+@1107
+"Huh... Then show us around."
+@1108
+"The Ancient Dino Region is split into two
+big parts. First, where us dinosaur Digimon
+live is the 'Still-Time Zone.'"
+@1109
+"It's a special place where time flows
+slower than normal."
+@1110
+"The flow of time...? That's strange."
+@1111
+"And the other one is the 'Fast-Time Zone.'
+A danger zone even deeper past the
+Still-Time Zone."
+@1112
+"What's dangerous is that time flows
+incredibly fast. So the land is all ravaged,
+and bones and fossils are lying everywhere."
+@1113
+"I see, more time has passed there
+than anywhere else."
+@1114
+"That's right. If you don't want to die,
+you'd best not get too close."
+@1115
+"...Not that I'd let you go anyway,
+since I'm the one blocking the road."
+@1116
+"But you lost to us just now."
+@1117
+"Ugh... That was a fluke! It's not
+usually like that!"
+@1118
+"Is that sooo?"
+@1119
+"Hmm... I-I'd better get back to my post!
+Well, ask the Digimon around here
+about anything else. See ya!"
+@1120
+"Hey, come at meeeeee!"
+@1121
+"Bzzz, bzzz, bzzz!"
+@1122
+"Don't stand behind meeee!!"
+@1123
+"Shwawawawa~~~!"
+@1124
+"I'm burning! I'm all fired up!"
+@1125
+"Win win win, I'm gonna! Wiiiin!"
+@1126
+"I think someone in my clan wanted
+to be a merchant... They say he's opened
+a shop somewhere."
+@1127
+"It would be more useful to have him
+join you than me..."
+@1128
+"Why does time here flow differently
+from outside?"
+@1129
+"There's no doubt it's a nice
+place for us to live, though..."
+@1130
+"I've looked far off from up in the sky..."
+@1131
+"Up north there's a land of eternal ice
+and snow. Anybody living somewhere that
+cold really has got a screw loose."
+@1132
+"Out west there's a little town made of
+iron. But the entrance stays shut tight.
+If it were me, I'd just fly in. Keke."
+@1133
+"In the southwest there's a village of weird
+Digimon with horns and pincers on their
+heads. They hollow out trees for houses."
+@1134
+"In the northwest there was a forest covered
+in fog. There was a building in the forest,
+too. It's way far from here, though."
+@1135
+"Have you been to the Great Canyon
+in the east yet?
+That place is seriously tangled. Keke."
+@1136
+"What's in the dead center of this island?
+Even I don't know.
+It's covered in thick clouds."
+@1137
+"...I think you've heard already."
+@1138
+"Time flows slowly here. While one day
+passes outside, only half a day passes here."
+@1139
+"Well, it's a good place for those who
+want to take it easy."
+@1140
+"Farther in, time flows fast in the Fast-Time
+Zone. While one day passes outside,
+two days pass there."
+@1141
+"You could say you grow up faster...
+but once you're bones, it's too late."
+@1142
+"What comes out is a surprise...
+200 Bits a try...?
+Suspicious. What should I do?"
+@1143
+"Give it a try."
+"Not this time."
+@1144
+{01:06}Meat{01:01} came out!
+@1145
+"Oops, my items are full.
+I'll have to throw something away."
+@1146
+{01:06}Rotten Meat{01:01} came out!
+@1147
+An {01:06}MP Floppy{01:01} came out!
+@1148
+"Oops, my items are full.
+I'll have to throw something away."
+@1149
+"Oh, it's you guys. Past here is the
+Fast-Time Zone. Don't go too close."
+@1150
+"Like I said before... we have two goals.
+Find the cause of the trouble. And gather
+Digimon in the town."
+@1151
+"Ahh, that's right. So?"
+@1152
+"Won't you help us?"
+"No... Never mind..."
+@1153
+"Not me. I've got the important job
+of guarding this forest."
+@1154
+"Then about the island's trouble...
+Do you know anything?"
+@1155
+"I dunno...... Hm...? Wait a sec..."
+@1156
+"Come to think of it, a while back a huge
+rock fell out of the sky...
+That was..."
+@1157
+"What, where did it land!?"
+@1158
+"......The Fast-Time Zone. Over that way..."
+@1159
+"Please, let us go! There might be
+some clue there!"
+@1160
+"..................."
+@1161
+"Sigh... If you insist, I guess I can't stop you...
+I did lose to you guys, after all.
+Well, go check it out."
+@1162
+"Past here, time runs twice as fast as
+outside. Bring plenty of food.
+And watch your lifespan, obviously."
+@1163
+"Maybe you should try somewhere else."
+@1164
+"Well? Find anything?"
+@1165
+"No, not yet..."
+@1166
+"According to my master, who used to
+guard this place, there's supposed to be
+a 'secret passage.'"
+@1167
+"Don't ask me where, though."
+@1168
+"Oh, what's up..."
+@1169
+"The meteorite... looks like it had nothing
+to do with it. Sigh..."
+@1170
+"Huh. I see. Well, too bad.
+Sorry, but I don't know anything else."
+@1171
+"......Well, see you."
+@1172
+"Hey yooouuu!!"
+@1173
+"Thiiis is why I call you
+a fledgling!"
+@1174
+"M-m-master!?"
+@1175
+"You blockhead!
+I'm appalled you're still in a place like this!"
+@1176
+"(His master!? What's going on!?)"
+@1177
+"B-but guarding the Ancient Dino Region..."
+@1178
+"You foool! At a time when this island is in
+grave danger! Go to the town and make
+yourself useful to everyone, you idiot!"
+@1179
+"Y... yes, sir..."
+@1180
+"Huh, really!?"
+@1181
+"Analog boy, he's still green, but
+won't you put him to work in the town?
+I'll keep watch here."
+@1182
+"Master..."
+@1183
+"{01:06}{05:00}{01:01}, so anyway,
+is it okay if I go to the town?"
+@1184
+"Of course. Make sure you work hard."
+@1185
+"Yeah, leave it to me!
+Master, I'm off!"
+@1186
+Tyrannomon joined the town!
+@1187
+"(Let's see how far he goes... Heh...)"
+@1188
+"Heh heh... How many years since I last
+stood guard here. Oh, you may come and go
+here freely. Make the most of it."
+@1189
+"Your life... I'll be takin' it."
+@1190
+"Did ya come here to die?"
+@1191
+"Whoo, now you've done it!"
+@1192
+"Heh, do you want to die that badly?"
+@1193
+"You must disappear..."
+@1194
+"Move out of the way there, would ya."
+@1195
+"Whoa, this really does feel like
+a different era."
+@1196
+"...Oops!
+I can't dawdle.
+The meteorite, the meteorite."
+@1197
+"You're that guy, right... Heh heh..."
+@1198
+"Fuhehe... at the side of the bone tunnel...
+you turn..."
+@1199
+"This is it...!
+Definitely a meteorite. First..."

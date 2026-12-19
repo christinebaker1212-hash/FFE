@@ -1,0 +1,253 @@
+@1700
+"O... okay. I'll go evolve {01:0A}{06:00}{01:01}
+into a different Digimon."
+@1701
+"??? Evolve...?"
+@1702
+"Hey there, hello. I came again."
+@1703
+"You're... What happened to your
+Digimon from before?"
+@1704
+"What are you talking about? Same one, same one."
+@1705
+"Hm? R... really? Was it...?"
+@1706
+"I came with a favor to ask again.
+Simply put, I want you to come to the town."
+@1707
+"Huh? Is there anything good there? Is it fun?"
+@1708
+"Um... You can open any shop you like."
+@1709
+"Whaaat! A shop? I've always dreamed of that.
+Sounds great, sounds great, I'll go, I'll go~."
+@1710
+"Oh, I see, I see. Then right away."
+@1711
+"A shop, a shop~ ♪ Shaved ice ♪ Ice cream ♪
+I can't wait~."
+@1712
+Yukidarumon joined the town!!!
+@1713
+"Hey, now! I told you that Digimon is weak
+against the cold!"
+@1714
+"Whoa, I'll come agaaain!"
+@1715
+"Vrooom!"
+@1716
+"Shubibibi..."
+@1717
+"Zauzau..."
+@1718
+"That makes me mad, kero!"
+@1719
+"You lack guts!"
+@1720
+"Stop it, kero!"
+@1721
+"Shaka-shaka!"
+@1722
+"Shuruuuuu..."
+@1723
+"Kero?"
+@1724
+"Get them before they get us, kero!"
+@1725
+"Nyah nyah!"
+@1726
+"Crybaby!"
+@1727
+"Chicken!"
+@1728
+"Loser!"
+@1729
+"Slowpoke!"
+@1730
+"Dummy!"
+@1731
+"Wh-what did you say!"
+@1732
+"Like I can stand being called all that!"
+"They're just kids, I'll ignore them."
+@1733
+"Waaah, they bullied me!"
+@1734
+"Hm, what?"
+@1735
+"Our lord is calling for you, kero.
+You'll come with us, kero."
+@1736
+"Sh-shoot..."
+@1737
+"Heh heh, acting tough.
+I don't fight with kids!"
+@1738
+"Thou art {01:06}{05:00}{01:01} and {01:0A}{06:00}{01:01}, yes?
+Well met, and welcome to the Gekomon
+village!"
+@1739
+"...... Sorry we picked on
+Otamamon."
+@1740
+"Such matters are of no concern."
+@1741
+"Huh?"
+@1742
+"We are grateful to thee.
+We have heard all about thy many deeds
+to save the island."
+@1743
+"Wow."
+@1744
+"We, too, wished to lend thee aid.
+Hast thou yet been to the forest north
+of here, called Misty Trees?"
+@1745
+"Not yet."
+@1746
+"I have."
+@1747
+"That place is shrouded in fog. Going on
+must be hard. But thou shouldst meet
+Jureimon, elder of that forest."
+@1748
+"Jureimon? That's a Digimon I've never
+even heard of..."
+@1749
+"The fog of Misty Trees is Jureimon's
+doing. He knows of the island's troubles,
+and makes the fog to protect the forest."
+@1750
+"That's a problem for us."
+@1751
+"Jureimon seems to know something about
+the cause of the troubles. He is worth
+meeting, even if thou must cross the fog."
+@1752
+"If we could do something about the fog."
+@1753
+"The fog itself will not vanish unless
+Jureimon stops it. But there is a way.
+We shall cast a charm upon thee."
+@1754
+"What will it do?"
+@1755
+"Thou wilt be able to see the path,
+even in the fog."
+@1756
+"That's great!"
+@1757
+"Then let us do it at once."
+@1758
+"Kerokero gerokke~!!"
+@1759
+"That will do.
+Thou shouldst go to Misty Trees
+right away."
+@1760
+"I met him. The fog's already gone, too."
+@1761
+"Wh-what! That is amazing.
+Hmm, then how might we
+aid thee..."
+@1762
+"Mm, I know, we shall give thee this."
+@1763
+Got {01:06}Digi-Snakehead{01:01}!
+@1764
+Please throw something away instead
+@1765
+"It is precious. It shall surely be of use."
+@1766
+"Thanks. By the way, Lord, won't you
+come to the town?"
+@1767
+"We are lord of the 100 Gekomon of
+Gekko Swamp. Alas, we cannot."
+@1768
+"In its stead, we shall spare no help
+from here. Come again."
+@1769
+"Thou seemest troubled. Fine, fine,
+we understand. It is about the
+plush toy, is it not?"
+@1770
+"Huh! You can tell?"
+@1771
+"Do not underestimate us. Now, the plush toy.
+That thing, a Numemon can wear
+it."
+@1772
+"Surprised? Moreover, if one wears it,
+something unbelievable......!
+Well, there is no harm in trying."
+@1773
+"Hmm, I know, the
+{01:06}Amazing Fishing Rod{01:01} is a special item,
+so we shall remove it from thy items."
+@1774
+"Do thy best!"
+@1775
+"You can only fish on the shore
+of Dragon Eye Lake."
+@1776
+"Make way, make waaay!"
+@1777
+"Our lord collects rare things. He used
+to collect items, but now he's
+devoted to Digimon cards."
+@1778
+"Anyone who brings rare cards gets
+'Merit' points."
+@1779
+"Saved-up 'Merit' can be exchanged
+for items. That's how it works."
+@1780
+"Um... no, it's nothing, kero."
+@1781
+"Um...! I want to go to the town, kero!"
+@1782
+"Hm, that's fine, but what's up?"
+@1783
+"I want to try fighting in the place
+called the Arena, kero. It seems we
+Gekomon are mocked as hicks, kero..."
+@1784
+"But hicks have their pride too, kero!
+Please, I'm begging you, kero."
+@1785
+"I see. I know how you feel...
+Then give it your best."
+@1786
+Gekomon joined the Arena!
+@1787
+"There's a voice from the back... That voice!"
+@1788
+"Wait!"
+@1789
+"Like I'd wait!"
+@1790
+"Gaaahahaha!"
+@1791
+"Whoa, there, what a surprise!"
+@1792
+"Whamon, nice!
+Now!"
+@1793
+"Now give it up!"
+@1794
+"Ngh, nghhh..."
+@1795
+"Come work in the town and make up for your crimes."
+@1796
+"F-fine... I'll go to the town..."
+@1797
+"Dwahaha, like I'd ever go!
+Laaater!"
+@1798
+"Whoa, I got tricked! Grrr."
+@1799
+"Oh well. We got the cave back,
+so I guess that's good enough."

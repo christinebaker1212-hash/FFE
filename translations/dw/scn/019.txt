@@ -1,0 +1,241 @@
+@1900
+"Well, well, aren't you lively?
+So what do you want? Did you come to be
+one of my underlings? Fuhihi."
+@1901
+"Give back the friends you kidnapped!"
+@1902
+"Frieeends? Don't know 'em.
+Do I look like I'd do something like that?"
+@1903
+"...You do."
+@1904
+"Dahaha~. I do? Ding-dong!
+Thaaat's riiight, it was meee! But I won't
+give 'em back. 'Cause I'm WaruMonzaemon, ya know?"
+@1905
+"If that's how it is, then by force!"
+@1906
+"Huh? Huh? What, what? Was that a joke?
+You'll beat me? Oh, I see. Hmmm.
+That's no good, ya gotta face reality!"
+@1907
+"Now, give back the friends you kidnapped."
+@1908
+"Gwaaah, so strooong, no waaay...
+There's no way I could looose~~~..."
+@1909
+"Now!"
+@1910
+"Can't be helped. Here ya go."
+@1911
+"Hm? Waaaaah... hey, come on!"
+@1912
+"Y-you, cut it out already!!"
+@1913
+"It was just a joke, sheesh.
+The real thing's this!"
+@1914
+"Hey, what's this? Isn't it a gear?"
+@1915
+"Yeah, it is."
+@1916
+"...... Is this the friend?"
+@1917
+"I didn't take nothin' else. Seriously."
+@1918
+"For now I'll take it back..."
+@1919
+"Ugh, unbelievable. But I can't keep
+bothering with you. I've got things to do."
+@1920
+Got a {01:06}Gear{01:01}!
+@1921
+"WHO ARE YOU?"
+@1922
+"WHY HAVE YOU COME?"
+@1923
+"We shall take a little rest."
+@1924
+"Ai~n?"
+@1925
+"Going back to the town?"
+@1926
+"YOU, WHERE ARE YOU GOING?"
+@1927
+"HALT!"
+@1928
+"Gupiii~!"
+@1929
+"Doihyefi."
+@1930
+"Hm, you're!"
+@1931
+"I'm MetalMamemon, undefeated in 99 battles!
+I'll beat you and make it
+my 100th win!"
+@1932
+"Surely {01:06}{05:00}{01:01}, of all people,
+won't run away?"
+@1933
+"Bring it on!"
+"Sorry. Later."
+@1934
+"Hmm...
+You're better than I thought!"
+@1935
+"I've decided: I acknowledge you
+as my rival!"
+@1936
+"Someday I'll beat you, you'll see!"
+@1937
+MetalMamemon joined the town!!!
+@1938
+"Fuhaha, I thought as much.
+We'll meet again when I feel like it."
+@1939
+"INTRUDER DETECTED!"
+@1940
+"We are weary."
+@1941
+"Hohoho, do as thou seest fit!"
+@1942
+"Hagahogo"
+@1943
+"NO ENTRY BEYOND THIS POINT!"
+@1944
+"WHO ARE YOU?"
+@1945
+"Oh, there's no guard!"
+@1946
+"You may not pass here."
+@1947
+"(Whoa, it's staring right at me!
+Does it think I'm suspicious?)"
+@1948
+"(Let's come back later... Seems I should
+wait where these guys can't see me.
+Was it 0:00 and 12:00?)"
+@1949
+"This factory is probably dumping waste
+liquid or something into the sewers.
+I have to check."
+@1950
+"Um... could you move, please?"
+@1951
+"You may not pass without permission
+from the person in charge."
+@1952
+"I'm kind of in a hurry."
+@1953
+"No. Please get permission."
+@1954
+"Ngh... I guess there's no choice."
+@1955
+"(Now what to do...)"
+@1956
+"Hey, it's time to switch shifts."
+"Let me through or I'll go on a rampage."
+"Oh, never mind."
+@1957
+"It is not shift change time yet."
+@1958
+"Come on, come on."
+"Huh, when do you change shifts?"
+@1959
+"No. Time must be strictly kept."
+@1960
+"Shift change time is 0:00 and 12:00."
+@1961
+"Oh, I see. (Got it!)"
+@1962
+"Threats will not work either.
+Please get permission."
+@1963
+"Actually, I already have permission."
+"I give myself permission!"
+@1964
+"Authorization not granted.
+Please get permission properly."
+@1965
+"Ugh, so strict!"
+@1966
+"(Huh, isn't it shift change time?)"
+@1967
+"(Whoa, it's staring right at me!
+It won't switch shifts like this, of course.)"
+@1968
+"(Let's come back later... Seems I should
+wait where these guys can't see me.)"
+@1969
+"Bopibopipuu~u."
+@1970
+"Gebaa gebaa!"
+@1971
+"Buhyo?"
+@1972
+"We are satisfied!"
+@1973
+"This too is our duty, it is."
+@1974
+"How noisy. What is the matter?"
+@1975
+"You've got no talent!"
+@1976
+"Byepiii!"
+@1977
+"Basuppi, bosuppi~!"
+@1978
+"Bopiiii!"
+@1979
+"Is that all you've got?"
+@1980
+"Wash your face and come back!"
+@1981
+"Hmph! You again! Go home already!"
+@1982
+"Bah, how persistent! Will this do!"
+@1983
+"Hmmph! Well come, my comrade.
+If thou wishest to live here,
+I shall grant thee permission."
+@1984
+"I want to live here."
+"I want to change him back."
+@1985
+"Hmmph! Very good, very good. Hm?
+Not thou, analog one."
+@1986
+"It's no good unless we're together!"
+@1987
+"Hmph, then leave together!"
+@1988
+"Wh? What art thou saying?"
+@1989
+"He wasn't a Sukamon to begin with.
+Great King, change him back!"
+@1990
+"Is it not fortunate he became a Sukamon?"
+@1991
+"No, it's a bad time right now. Please."
+@1992
+"If thou thinkest one becomes a Sukamon
+naturally, thou art sorely mistaken!
+Only those who strive become Sukamon!"
+@1993
+"(He kind of naturally turned into a
+Sukamon, and that's the problem...)"
+@1994
+"Hmph, how appalling! Enough,
+this is what thou deservest!"
+@1995
+"Wow, thanks, Great King!"
+@1996
+"Get out at once!"
+@1997
+"Hmph, what business hast thou with me?"
+@1998
+"Umm..."
+@1999
+"Hmph, I shall hear no favors.
+For I am king of the Sukamon!"

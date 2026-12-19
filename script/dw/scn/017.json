@@ -7,7 +7,7 @@
    "D126:0578"
   ],
   "ja": "「わ…わかった。{01:0A}{06:00}{01:01}は別の\n　デジモンに進化させてくるよ。」",
-  "en": ""
+  "en": "\"O... okay. I'll go evolve {01:0A}{06:00}{01:01}\ninto a different Digimon.\""
  },
  {
   "id": 1701,
@@ -17,7 +17,7 @@
    "D126:05de"
   ],
   "ja": "「？？？進化…？」",
-  "en": ""
+  "en": "\"??? Evolve...?\""
  },
  {
   "id": 1702,
@@ -27,7 +27,7 @@
    "D126:0678"
   ],
   "ja": "「やー、こんちわ。また来たよ。」",
-  "en": ""
+  "en": "\"Hey there, hello. I came again.\""
  },
  {
   "id": 1703,
@@ -37,7 +37,7 @@
    "D126:06a0"
   ],
   "ja": "「きみは…。前のデジモンはどーしたの？」",
-  "en": ""
+  "en": "\"You're... What happened to your\nDigimon from before?\""
  },
  {
   "id": 1704,
@@ -47,7 +47,7 @@
    "D126:06d0"
   ],
   "ja": "「何言ってんの？同じ同じ。」",
-  "en": ""
+  "en": "\"What are you talking about? Same one, same one.\""
  },
  {
   "id": 1705,
@@ -57,7 +57,7 @@
    "D126:06f8"
   ],
   "ja": "「ん？そ…そう？だっけ…？」",
-  "en": ""
+  "en": "\"Hm? R... really? Was it...?\""
  },
  {
   "id": 1706,
@@ -67,7 +67,7 @@
    "D126:0720"
   ],
   "ja": "「あらためてたのみがあって来たんだ。\n　簡単に言うと、街に来て欲しい。」",
-  "en": ""
+  "en": "\"I came with a favor to ask again.\nSimply put, I want you to come to the town.\""
  },
  {
   "id": 1707,
@@ -77,7 +77,7 @@
    "D126:0770"
   ],
   "ja": "「ほえ？なんかいいことある？面白い？」",
-  "en": ""
+  "en": "\"Huh? Is there anything good there? Is it fun?\""
  },
  {
   "id": 1708,
@@ -87,7 +87,7 @@
    "D126:07a6"
   ],
   "ja": "「えーと…何か好きなお店を作っていいよ。」",
-  "en": ""
+  "en": "\"Um... You can open any shop you like.\""
  },
  {
   "id": 1709,
@@ -96,7 +96,7 @@
    "D125:0eba"
   ],
   "ja": "「えーっ！お店？ぼくあこがれてたんだよ。\n　いいないいな、行く、行くよ～。」",
-  "en": ""
+  "en": "\"Whaaat! A shop? I've always dreamed of that.\nSounds great, sounds great, I'll go, I'll go~.\""
  },
  {
   "id": 1710,
@@ -105,7 +105,7 @@
    "D125:0f0e"
   ],
   "ja": "「おーそっかそっか。じゃあすぐにでも。」",
-  "en": ""
+  "en": "\"Oh, I see, I see. Then right away.\""
  },
  {
   "id": 1711,
@@ -114,7 +114,7 @@
    "D125:0f3e"
   ],
   "ja": "「お店お店～♪かき氷♪アイスクリーム♪\n　楽しみだなぁ～。」",
-  "en": ""
+  "en": "\"A shop, a shop~ ♪ Shaved ice ♪ Ice cream ♪\nI can't wait~.\""
  },
  {
   "id": 1712,
@@ -123,7 +123,7 @@
    "D125:0fc4"
   ],
   "ja": "ユキダルモンが街に参加した！！！",
-  "en": ""
+  "en": "Yukidarumon joined the town!!!"
  },
  {
   "id": 1713,
@@ -131,7 +131,7 @@
    "D125:07c4"
   ],
   "ja": "「あ、こらぁ！そのデジモンは寒さに弱いん\n　だってば！」",
-  "en": ""
+  "en": "\"Hey, now! I told you that Digimon is weak\nagainst the cold!\""
  },
  {
   "id": 1714,
@@ -139,7 +139,7 @@
    "D125:080c"
   ],
   "ja": "「うわ、また来まーす！」",
-  "en": ""
+  "en": "\"Whoa, I'll come agaaain!\""
  },
  {
   "id": 1715,
@@ -148,7 +148,7 @@
    "D126:01d8"
   ],
   "ja": "「ブォーン！」",
-  "en": ""
+  "en": "\"Vrooom!\""
  },
  {
   "id": 1716,
@@ -157,7 +157,7 @@
    "D126:01fc"
   ],
   "ja": "「シュビビビ…」",
-  "en": ""
+  "en": "\"Shubibibi...\""
  },
  {
   "id": 1717,
@@ -166,7 +166,7 @@
    "D126:0222"
   ],
   "ja": "「ザウザウ…」",
-  "en": ""
+  "en": "\"Zauzau...\""
  },
  {
   "id": 1718,
@@ -175,7 +175,7 @@
    "D126:0246"
   ],
   "ja": "「あったまくるケロッ！」",
-  "en": ""
+  "en": "\"That makes me mad, kero!\""
  },
  {
   "id": 1719,
@@ -184,7 +184,7 @@
    "D126:0270"
   ],
   "ja": "「どこんじょう！」",
-  "en": ""
+  "en": "\"You lack guts!\""
  },
  {
   "id": 1720,
@@ -193,7 +193,7 @@
    "D126:0294"
   ],
   "ja": "「やめてケロッ！」",
-  "en": ""
+  "en": "\"Stop it, kero!\""
  },
  {
   "id": 1721,
@@ -202,7 +202,7 @@
    "D127:0472"
   ],
   "ja": "「シャカシャカ！」",
-  "en": ""
+  "en": "\"Shaka-shaka!\""
  },
  {
   "id": 1722,
@@ -211,7 +211,7 @@
    "D127:049a"
   ],
   "ja": "「シュルーーーー…」",
-  "en": ""
+  "en": "\"Shuruuuuu...\""
  },
  {
   "id": 1723,
@@ -220,7 +220,7 @@
    "D127:04c4"
   ],
   "ja": "「ケロッ？」",
-  "en": ""
+  "en": "\"Kero?\""
  },
  {
   "id": 1724,
@@ -229,7 +229,7 @@
    "D127:04e2"
   ],
   "ja": "「やらねばやられるでケロ！」",
-  "en": ""
+  "en": "\"Get them before they get us, kero!\""
  },
  {
   "id": 1725,
@@ -238,7 +238,7 @@
    "D127:0510"
   ],
   "ja": "「やーいやーい！」",
-  "en": ""
+  "en": "\"Nyah nyah!\""
  },
  {
   "id": 1726,
@@ -247,7 +247,7 @@
    "D127:052a"
   ],
   "ja": "「よわむしー！」",
-  "en": ""
+  "en": "\"Crybaby!\""
  },
  {
   "id": 1727,
@@ -256,7 +256,7 @@
    "D127:0542"
   ],
   "ja": "「いくじなしー！」",
-  "en": ""
+  "en": "\"Chicken!\""
  },
  {
   "id": 1728,
@@ -265,7 +265,7 @@
    "D127:055c"
   ],
   "ja": "「へっぽこー！」",
-  "en": ""
+  "en": "\"Loser!\""
  },
  {
   "id": 1729,
@@ -274,7 +274,7 @@
    "D127:0574"
   ],
   "ja": "「のろまー！」",
-  "en": ""
+  "en": "\"Slowpoke!\""
  },
  {
   "id": 1730,
@@ -283,7 +283,7 @@
    "D127:058a"
   ],
   "ja": "「まぬけー！」",
-  "en": ""
+  "en": "\"Dummy!\""
  },
  {
   "id": 1731,
@@ -292,7 +292,7 @@
    "D127:05a0"
   ],
   "ja": "「な、なんだとー！」",
-  "en": ""
+  "en": "\"Wh-what did you say!\""
  },
  {
   "id": 1732,
@@ -301,7 +301,7 @@
    "D127:05c0"
   ],
   "ja": "「ここまで言われてがまんできるか！」\n「相手はこどもだし、相手にしないよ。」",
-  "en": ""
+  "en": "\"Like I can stand being called all that!\"\n\"They're just kids, I'll ignore them.\""
  },
  {
   "id": 1733,
@@ -310,7 +310,7 @@
    "D127:0644"
   ],
   "ja": "「うわーん、いじめられたよー！」",
-  "en": ""
+  "en": "\"Waaah, they bullied me!\""
  },
  {
   "id": 1734,
@@ -319,7 +319,7 @@
    "D127:06b2"
   ],
   "ja": "「ん、何だ？」",
-  "en": ""
+  "en": "\"Hm, what?\""
  },
  {
   "id": 1735,
@@ -328,7 +328,7 @@
    "D127:070a"
   ],
   "ja": "「わが殿が呼んでいるケロ。\n　来てもらうケロ。」",
-  "en": ""
+  "en": "\"Our lord is calling for you, kero.\nYou'll come with us, kero.\""
  },
  {
   "id": 1736,
@@ -337,7 +337,7 @@
    "D127:074a"
   ],
   "ja": "「し、しまったぁ…」",
-  "en": ""
+  "en": "\"Sh-shoot...\""
  },
  {
   "id": 1737,
@@ -346,7 +346,7 @@
    "D127:0772"
   ],
   "ja": "「ふふふ、強がっちゃって。\n　こどもは相手にしないのさ！」",
-  "en": ""
+  "en": "\"Heh heh, acting tough.\nI don't fight with kids!\""
  },
  {
   "id": 1738,
@@ -355,7 +355,7 @@
    "D128:0e80"
   ],
   "ja": "「そち達が{01:06}{05:00}{01:01}、{01:0A}{06:00}{01:01}だな？\n　ゲコモン郷へよく来てくれたのう！」",
-  "en": ""
+  "en": "\"Thou art {01:06}{05:00}{01:01} and {01:0A}{06:00}{01:01}, yes?\nWell met, and welcome to the Gekomon\nvillage!\""
  },
  {
   "id": 1739,
@@ -364,7 +364,7 @@
    "D128:0ed4"
   ],
   "ja": "「……。オタマモンをいじめたのは\n　悪かったよ。」",
-  "en": ""
+  "en": "\"...... Sorry we picked on\nOtamamon.\""
  },
  {
   "id": 1740,
@@ -373,7 +373,7 @@
    "D128:0f12"
   ],
   "ja": "「そんなことはどうでもよい。」",
-  "en": ""
+  "en": "\"Such matters are of no concern.\""
  },
  {
   "id": 1741,
@@ -382,7 +382,7 @@
    "D128:0f40"
   ],
   "ja": "「はぁ？」",
-  "en": ""
+  "en": "\"Huh?\""
  },
  {
   "id": 1742,
@@ -391,7 +391,7 @@
    "D128:0f62"
   ],
   "ja": "「ヨはそち達に感謝しておるのじゃ。\n　島を救うために色々活やくしていること、\n　すべて聞いておるぞよ。」",
-  "en": ""
+  "en": "\"We are grateful to thee.\nWe have heard all about thy many deeds\nto save the island.\""
  },
  {
   "id": 1743,
@@ -400,7 +400,7 @@
    "D128:0fd2"
   ],
   "ja": "「へぇー。」",
-  "en": ""
+  "en": "\"Wow.\""
  },
  {
   "id": 1744,
@@ -408,7 +408,7 @@
    "D128:01b2"
   ],
   "ja": "「ヨもそちの手助けをしたいと思って\n　おったんじゃ。ここの北、ミスティツリーズ\n　と呼ばれる森へはもう行かれたか？」",
-  "en": ""
+  "en": "\"We, too, wished to lend thee aid.\nHast thou yet been to the forest north\nof here, called Misty Trees?\""
  },
  {
   "id": 1745,
@@ -416,7 +416,7 @@
    "D128:023a"
   ],
   "ja": "「まだ。」",
-  "en": ""
+  "en": "\"Not yet.\""
  },
  {
   "id": 1746,
@@ -424,7 +424,7 @@
    "D128:0258"
   ],
   "ja": "「行ったけど。」",
-  "en": ""
+  "en": "\"I have.\""
  },
  {
   "id": 1747,
@@ -432,7 +432,7 @@
    "D128:0270"
   ],
   "ja": "「あそこは霧がかかっておってな。進むのは\n　大変なはず。しかしあの森の長である\n　ジュレイモンには会っておくべきじゃ。」",
-  "en": ""
+  "en": "\"That place is shrouded in fog. Going on\nmust be hard. But thou shouldst meet\nJureimon, elder of that forest.\""
  },
  {
   "id": 1748,
@@ -440,7 +440,7 @@
    "D128:0308"
   ],
   "ja": "「ジュレイモン？聞いたことも無い\n　デジモンだな…」",
-  "en": ""
+  "en": "\"Jureimon? That's a Digimon I've never\neven heard of...\""
  },
  {
   "id": 1749,
@@ -448,7 +448,7 @@
    "D128:0344"
   ],
   "ja": "「ミスティツリーズの霧はジュレイモンの\n　しわざなのじゃ。彼は島の異変を知り、\n　森を守ろうとして霧をつくっておる。」",
-  "en": ""
+  "en": "\"The fog of Misty Trees is Jureimon's\ndoing. He knows of the island's troubles,\nand makes the fog to protect the forest.\""
  },
  {
   "id": 1750,
@@ -456,7 +456,7 @@
    "D128:03ca"
   ],
   "ja": "「俺達としては困るなあ。」",
-  "en": ""
+  "en": "\"That's a problem for us.\""
  },
  {
   "id": 1751,
@@ -464,7 +464,7 @@
    "D128:03f8"
   ],
   "ja": "「ジュレイモンは異変の原因について何か\n　知っているようじゃ。霧をぬけてでも\n　会いに行く価値はあろう。」",
-  "en": ""
+  "en": "\"Jureimon seems to know something about\nthe cause of the troubles. He is worth\nmeeting, even if thou must cross the fog.\""
  },
  {
   "id": 1752,
@@ -472,7 +472,7 @@
    "D128:046a"
   ],
   "ja": "「霧をどうにかできればね。」",
-  "en": ""
+  "en": "\"If we could do something about the fog.\""
  },
  {
   "id": 1753,
@@ -480,7 +480,7 @@
    "D128:048e"
   ],
   "ja": "「霧自体はジュレイモンに止めてもらわないと\n　無くならない。しかし方法はあるぞよ。\n　ヨがそち達に、まじないをかける。」",
-  "en": ""
+  "en": "\"The fog itself will not vanish unless\nJureimon stops it. But there is a way.\nWe shall cast a charm upon thee.\""
  },
  {
   "id": 1754,
@@ -488,7 +488,7 @@
    "D128:050e"
   ],
   "ja": "「どうなるんだ？」",
-  "en": ""
+  "en": "\"What will it do?\""
  },
  {
   "id": 1755,
@@ -496,7 +496,7 @@
    "D128:0528"
   ],
   "ja": "「霧の中でも道が見えるようになるぞよ。」",
-  "en": ""
+  "en": "\"Thou wilt be able to see the path,\neven in the fog.\""
  },
  {
   "id": 1756,
@@ -504,7 +504,7 @@
    "D128:0564"
   ],
   "ja": "「そりゃいいな！」",
-  "en": ""
+  "en": "\"That's great!\""
  },
  {
   "id": 1757,
@@ -512,7 +512,7 @@
    "D128:057e"
   ],
   "ja": "「ではさっそくやるぞよ。」",
-  "en": ""
+  "en": "\"Then let us do it at once.\""
  },
  {
   "id": 1758,
@@ -520,7 +520,7 @@
    "D128:05a0"
   ],
   "ja": "「ケロケロッゲロッケ～！！」",
-  "en": ""
+  "en": "\"Kerokero gerokke~!!\""
  },
  {
   "id": 1759,
@@ -528,7 +528,7 @@
    "D128:05dc"
   ],
   "ja": "「これでよしじゃ。\n　さっそくミスティツリーズへ\n　行ってみると良いぞ。」",
-  "en": ""
+  "en": "\"That will do.\nThou shouldst go to Misty Trees\nright away.\""
  },
  {
   "id": 1760,
@@ -536,7 +536,7 @@
    "D128:064a"
   ],
   "ja": "「会ったよ。霧ももう消えてるし。」",
-  "en": ""
+  "en": "\"I met him. The fog's already gone, too.\""
  },
  {
   "id": 1761,
@@ -544,7 +544,7 @@
    "D128:0674"
   ],
   "ja": "「な、なんと！それはすごい。\n　うーむ、そうすると何を手助けして\n　よいのやら…」",
-  "en": ""
+  "en": "\"Wh-what! That is amazing.\nHmm, then how might we\naid thee...\""
  },
  {
   "id": 1762,
@@ -552,7 +552,7 @@
    "D128:06cc"
   ],
   "ja": "「うむ、そうじゃ、これをやろう。」",
-  "en": ""
+  "en": "\"Mm, I know, we shall give thee this.\""
  },
  {
   "id": 1763,
@@ -560,7 +560,7 @@
    "D128:06fa"
   ],
   "ja": "{01:06}デジカムル{01:01}を手に入れた！",
-  "en": ""
+  "en": "Got {01:06}Digi-Snakehead{01:01}!"
  },
  {
   "id": 1764,
@@ -568,7 +568,7 @@
    "D128:0730"
   ],
   "ja": "かわりに何か捨ててください",
-  "en": ""
+  "en": "Please throw something away instead"
  },
  {
   "id": 1765,
@@ -576,7 +576,7 @@
    "D128:075e"
   ],
   "ja": "「貴重なものじゃ。役にたつだろうて。」",
-  "en": ""
+  "en": "\"It is precious. It shall surely be of use.\""
  },
  {
   "id": 1766,
@@ -584,7 +584,7 @@
    "D128:0794"
   ],
   "ja": "「ありがとう。ところでトノサマは\n　街へは来てくれないの？」",
-  "en": ""
+  "en": "\"Thanks. By the way, Lord, won't you\ncome to the town?\""
  },
  {
   "id": 1767,
@@ -592,7 +592,7 @@
    "D128:07d8"
   ],
   "ja": "「ヨはゲッコー湿地のゲコモン１００ぴきの\n　長である。残念だが無理じゃ。」",
-  "en": ""
+  "en": "\"We are lord of the 100 Gekomon of\nGekko Swamp. Alas, we cannot.\""
  },
  {
   "id": 1768,
@@ -600,7 +600,7 @@
    "D128:0828"
   ],
   "ja": "「そのかわり、ここにいながらの協力は\n　おしまない。また来るがよい。」",
-  "en": ""
+  "en": "\"In its stead, we shall spare no help\nfrom here. Come again.\""
  },
  {
   "id": 1769,
@@ -608,7 +608,7 @@
    "D128:08b8"
   ],
   "ja": "「そち、悩み事があるようじゃな。よいよい、\n　分かっておるのじゃ。ぬいぐるみのことで\n　あろう？」",
-  "en": ""
+  "en": "\"Thou seemest troubled. Fine, fine,\nwe understand. It is about the\nplush toy, is it not?\""
  },
  {
   "id": 1770,
@@ -616,7 +616,7 @@
    "D128:0922"
   ],
   "ja": "「えっ！分かるの？」",
-  "en": ""
+  "en": "\"Huh! You can tell?\""
  },
  {
   "id": 1771,
@@ -624,7 +624,7 @@
    "D128:093e"
   ],
   "ja": "「ヨをあなどるでないぞ。さて、ぬいぐるみ。\n　あれはの、ヌメモンなら着ることができる\n　のじゃ。」",
-  "en": ""
+  "en": "\"Do not underestimate us. Now, the plush toy.\nThat thing, a Numemon can wear\nit.\""
  },
  {
   "id": 1772,
@@ -632,7 +632,7 @@
    "D128:09a6"
   ],
   "ja": "「おどろいたかの？しかもな、あれを着ると\n　信じられんことに……！\n　まあ、試してソンはないぞよ。」",
-  "en": ""
+  "en": "\"Surprised? Moreover, if one wears it,\nsomething unbelievable......!\nWell, there is no harm in trying.\""
  },
  {
   "id": 1773,
@@ -640,7 +640,7 @@
    "D128:0a4c"
   ],
   "ja": "「んー、そうじゃ、\n　{01:06}すごい釣りざお{01:01}は特別アイテム\n　じゃからアイテムからはずしておくぞ。」",
-  "en": ""
+  "en": "\"Hmm, I know, the\n{01:06}Amazing Fishing Rod{01:01} is a special item,\nso we shall remove it from thy items.\""
  },
  {
   "id": 1774,
@@ -648,7 +648,7 @@
    "D128:0ac6"
   ],
   "ja": "「がんばるのじゃ！」",
-  "en": ""
+  "en": "\"Do thy best!\""
  },
  {
   "id": 1775,
@@ -656,7 +656,7 @@
    "D128:0af6"
   ],
   "ja": "「釣りは、竜の目の湖のほとり\n　だけでしかできないよ。」",
-  "en": ""
+  "en": "\"You can only fish on the shore\nof Dragon Eye Lake.\""
  },
  {
   "id": 1776,
@@ -664,7 +664,7 @@
    "D128:0b38"
   ],
   "ja": "「ひかえい、ひかえーい！」",
-  "en": ""
+  "en": "\"Make way, make waaay!\""
  },
  {
   "id": 1777,
@@ -672,7 +672,7 @@
    "D128:0b5c"
   ],
   "ja": "「殿はめずらしいものを集めていてね。以前は\n　アイテムを集めていたんだけど、今は\n　デジモンカードにご執心なんだ。」",
-  "en": ""
+  "en": "\"Our lord collects rare things. He used\nto collect items, but now he's\ndevoted to Digimon cards.\""
  },
  {
   "id": 1778,
@@ -680,7 +680,7 @@
    "D128:0bd8"
   ],
   "ja": "「珍しいカードを持ってくれば、誰でも\n　『功績』ポイントがもらえる。」",
-  "en": ""
+  "en": "\"Anyone who brings rare cards gets\n'Merit' points.\""
  },
  {
   "id": 1779,
@@ -688,7 +688,7 @@
    "D128:0c26"
   ],
   "ja": "「ためた『功績』はアイテムと交換して\n　もらえるしくみだ。」",
-  "en": ""
+  "en": "\"Saved-up 'Merit' can be exchanged\nfor items. That's how it works.\""
  },
  {
   "id": 1780,
@@ -696,7 +696,7 @@
    "D128:0c7c"
   ],
   "ja": "「あの…いえ、なんでもないケロ。」",
-  "en": ""
+  "en": "\"Um... no, it's nothing, kero.\""
  },
  {
   "id": 1781,
@@ -704,7 +704,7 @@
    "D128:0ca8"
   ],
   "ja": "「あの…！僕、街へ行きたいケロ！」",
-  "en": ""
+  "en": "\"Um...! I want to go to the town, kero!\""
  },
  {
   "id": 1782,
@@ -712,7 +712,7 @@
    "D128:0cd2"
   ],
   "ja": "「ん、それはいいけど、どうしたの？」",
-  "en": ""
+  "en": "\"Hm, that's fine, but what's up?\""
  },
  {
   "id": 1783,
@@ -720,7 +720,7 @@
    "D128:0cfe"
   ],
   "ja": "「僕、闘技場ってとこで戦ってみたいケロ。\n　どうもわれらゲコモン族はいなか者だと\n　バカにされているようだケロ…」",
-  "en": ""
+  "en": "\"I want to try fighting in the place\ncalled the Arena, kero. It seems we\nGekomon are mocked as hicks, kero...\""
  },
  {
   "id": 1784,
@@ -728,7 +728,7 @@
    "D128:0d76"
   ],
   "ja": "「でもいなか者にはいなか者の意地が\n　あるケロ！どうかおねがいするケロ。」",
-  "en": ""
+  "en": "\"But hicks have their pride too, kero!\nPlease, I'm begging you, kero.\""
  },
  {
   "id": 1785,
@@ -736,7 +736,7 @@
    "D128:0dc8"
   ],
   "ja": "「そうかぁ。気持ちはわかるよ…。\n　じゃあがんばってみてよ。」",
-  "en": ""
+  "en": "\"I see. I know how you feel...\nThen give it your best.\""
  },
  {
   "id": 1786,
@@ -744,7 +744,7 @@
    "D128:0e0e"
   ],
   "ja": "ゲコモンが闘技場に参加した！",
-  "en": ""
+  "en": "Gekomon joined the Arena!"
  },
  {
   "id": 1787,
@@ -753,7 +753,7 @@
    "D129:0e36"
   ],
   "ja": "「奥から声がする…この声は！」",
-  "en": ""
+  "en": "\"There's a voice from the back... That voice!\""
  },
  {
   "id": 1788,
@@ -762,7 +762,7 @@
    "D129:0e98"
   ],
   "ja": "「まて！」",
-  "en": ""
+  "en": "\"Wait!\""
  },
  {
   "id": 1789,
@@ -771,7 +771,7 @@
    "D129:0eaa"
   ],
   "ja": "「誰がまつかよ！」",
-  "en": ""
+  "en": "\"Like I'd wait!\""
  },
  {
   "id": 1790,
@@ -780,7 +780,7 @@
    "D129:0ecc"
   ],
   "ja": "「がーっはっはっは！」",
-  "en": ""
+  "en": "\"Gaaahahaha!\""
  },
  {
   "id": 1791,
@@ -789,7 +789,7 @@
    "D129:0f4e"
   ],
   "ja": "「うわっと、ビックリ！」",
-  "en": ""
+  "en": "\"Whoa, there, what a surprise!\""
  },
  {
   "id": 1792,
@@ -798,7 +798,7 @@
    "D129:0f6e"
   ],
   "ja": "「ホエーモン、ナイス！\n　今だっ！」",
-  "en": ""
+  "en": "\"Whamon, nice!\nNow!\""
  },
  {
   "id": 1793,
@@ -807,7 +807,7 @@
    "D129:0fbe"
   ],
   "ja": "「さあかんねんしろ！」",
-  "en": ""
+  "en": "\"Now give it up!\""
  },
  {
   "id": 1794,
@@ -816,7 +816,7 @@
    "D129:0fea"
   ],
   "ja": "「く、くぅー…」",
-  "en": ""
+  "en": "\"Ngh, nghhh...\""
  },
  {
   "id": 1795,
@@ -824,7 +824,7 @@
    "D129:0318"
   ],
   "ja": "「街に来て働いて、つみをつぐなうんだ。」",
-  "en": ""
+  "en": "\"Come work in the town and make up for your crimes.\""
  },
  {
   "id": 1796,
@@ -832,7 +832,7 @@
    "D129:0348"
   ],
   "ja": "「わ、わかった…街へ行く…」",
-  "en": ""
+  "en": "\"F-fine... I'll go to the town...\""
  },
  {
   "id": 1797,
@@ -840,7 +840,7 @@
    "D129:0380"
   ],
   "ja": "「どわっはっは、行くわけねーだろ！\n　あーばよ！」",
-  "en": ""
+  "en": "\"Dwahaha, like I'd ever go!\nLaaater!\""
  },
  {
   "id": 1798,
@@ -848,7 +848,7 @@
    "D129:0822"
   ],
   "ja": "「うわ、はめられた！くーっ。」",
-  "en": ""
+  "en": "\"Whoa, I got tricked! Grrr.\""
  },
  {
   "id": 1799,
@@ -856,6 +856,6 @@
    "D129:0848"
   ],
   "ja": "「あーあ。でも洞くつは\n　とりもどせたからよしとするか。」",
-  "en": ""
+  "en": "\"Oh well. We got the cave back,\nso I guess that's good enough.\""
  }
 ]
