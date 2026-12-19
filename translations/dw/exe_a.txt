@@ -1,5 +1,7 @@
 @12ebb0
  has fallen ill!
+@132bc4
+ has fallen ill!
 @12f3e0
 Your Tamer Level went up!!!
 @12f400
@@ -94,7 +96,7 @@ Max HP
 @131498
 Max MP
 @1314a4
-Attack
+{02}Offense{1E}
 @1314b0
 {02}Defense{1E}
 @1314bc

@@ -1,0 +1,93 @@
+# Digimon World (SLPS-01797, Japan Rev 1) — engine notes
+
+Disc: one MODE2/2352 data track with XA (Form 2) movie/audio sectors. The builder
+(`tools/dw/build.py`) edits Form 1 files in place, regenerates their EDC/ECC and never
+touches Form 2 sectors, so the output must stay a .bin/.cue.
+
+## Memory map
+| What | Where |
+|---|---|
+| EXE SLPS_017.97 | loaded at 0x80090800; file offset = addr − 0x80090800 + 0x800 |
+| gp | 0x8014582c (gp-relative strings 0x8013d830..0x8014582b; the range is full) |
+| Battle / story / VS overlays (BTL, STD, VS) | 0x80052ae0 |
+| Other overlays ('MWo1' header) | base at header +8 (FISH 0x80070000, SHOP 0x80080800, ...) |
+| MOV_REL.BIN | never loaded (stale build); not translated |
+| Font code table (SJIS, 992 × u16) | 0x80128e90 |
+| 12×11 glyphs (inverted 1bpp, 22 bytes) | 0x80129650 |
+
+## File table
+The game does not open files through the ISO directory: an EXE table of 12-byte entries
+(lba, size, name ptr) is used. When `disc.replace` moves or grows a file, build.py patches
+its entry (DG.SCN at 0x80128a28, MAPHEAD.SCN at 0x80128a34).
+
+## Text engine (tools/dw/engine.py)
+The kana/kanji glyphs 62..991 are no longer used; their space (0x80129ba0..0x8012eb90)
+holds the new code, the proportional font and a string pool:
+
+| Region | Address |
+|---|---|
+| CODE (jump table first) | 0x80129ba0 |
+| BTL_DROP (battle "dropped" piece) | FONT − 0x20 |
+| FONT (proportional, ASCII) | 0x8012a900 |
+| STATE (+62 = TIGHT flag) | 0x8012b200 |
+| glyph upload ring (64 slots × 88 bytes) | 0x8012b260 |
+| STR_POOL (relocated EXE strings) | after the ring .. 0x8012eb90 |
+
+Jump-table entries: `pglyph drawstr glyph_le line_hook fmt_default fmt_measure fmt_ret numw
+strwidth fmt_endmsg bt_char name_s2a name_a2s pxlen`.
+
+- **pglyph** draws one glyph into a 16-px text-page column, carrying the partial column
+  between glyphs. ASCII is proportional. SJIS full-width digits, A–Z, a–z (private codes
+  0x86a1..) and the symbols in `FW_SYMS` are drawn as the ASCII glyph centred in a 12 px
+  cell, so the game's own full-width labels (ＨＰ, ＷＩＮ, tournament codes) read as English.
+- Button icons (SJIS ａｂｃｄ = ○ × □ △) are moved into kept code-table slots 6/14/15/60.
+- **Tight mode**: control 02 turns it on, 1E off; each glyph advances 1 px less, except the
+  space, which keeps its full width. Used only for labels a few pixels wider than a fixed slot.
+- **drawstr** resets the column cache at the start of every string. A string drawn at x
+  clears the rest of its last 16-px column, so a digit overwritten later over a row erases
+  what follows it (see memory card below).
+- **strwidth(a0, a1)** returns pixel width (a1 = −1: to NUL). **pxlen(a0)** = 2·ceil(width/12)
+  is a drop-in for strlen where the game does 12-px-per-2-byte cell maths.
+- R3000 load-delay slots: `tools/dw/hazards.py` checks all new code; `patch_exe` asserts
+  there are none. Test renderer changes on Beetle PSX (cycle-accurate), not just a CPU sim.
+
+## Script (DG.SCN / MAPHEAD.SCN)
+Text block = op 0x1a 00 + message: SJIS pairs, control codes 01..15 (one arg byte; 03 takes
+three), 0d 00 = line end, 0d 00 00 00 = message end. Each English message replaces its
+bytes with a redirect `16 00 lo hi rlo rhi` to the English text placed in freed space or an
+appendix; extra pages chain through new 1a 00 16 00 ops. Section buffers are enlarged
+(`patch_script_buffers`). Window: 252 px, speaker line + 3 lines.
+
+## EXE / overlay strings
+`tools/dw/insert_exe.py` relocates strings that grow, rewriting every reference it finds
+(hi/lo pairs, pointers, gp-relative) in the EXE and the overlays. gp-relative strings must
+stay in the gp range, which is full: anything longer must be redirected by code (BTL_DROP).
+
+## Sprite-sliced labels (translations/dw/labels.txt)
+Menus draw a packed label row once into a text-page row (256 × 12 px) and then show pieces
+of it with slice calls (0x8010423c / 0x80109924: x, y, w, h, u, v, palette). `labels.txt`
+gives each row as segments `U+W<|^|> text` (left/centre/right in the slice's u range, `~`
+for tight); the loader pads them with `{X:n}`. `engine.slice_set` rewrites the constant
+arguments of a slice call where the English needs a wider or moved slice
+(patch_moveset, patch_player, patch_chart, patch_yesno, patch_yearday).
+
+## strlen used as width
+The game sizes several boxes and centres names with strlen × 6. Those sites now call
+pxlen or strwidth (`PXLEN_SITES`, `CENTRE_SITES`, `patch_strlen_exe`, `_name_then_text`
+for "<partner> has fallen ill!", whose second half is drawn after the measured name).
+
+## Memory card screens
+Rows say "スロット１..." and the game overwrites the digit with gp string "２" at a fixed x
+for slot 2 (9 sites) and "プレイヤー１" → "２" (1 site). English rows start "Slot" with the
+digit at x 23 (`{X:23}`); the shared overwrite string is "2:" so the colon the column-clear
+erases is redrawn. The player site points at the freed BTL "dropped" slot (0x8013e388),
+holding "2's", drawn at x 134.
+
+## Battle
+Battle box markup: C → 01, R → 0d, W → 17. The "<name> dropped <item>!" middle piece was a
+gp string read by BTL; `patch_btl` repoints it (lui/addiu) to BTL_DROP.
+
+## Name entry
+SHOP_REL's kana keyboard is replaced by Letters / Numbers / Symbols pages (8 cells; the
+original allowed 6). Names are stored as SJIS full-width codes and converted with
+name_s2a / name_a2s.

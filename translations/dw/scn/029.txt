@@ -37,7 +37,7 @@ that causes illness. It's only medicine."
 battle ends, you get injured easily,
 so be careful."
 @2910
-"By the way... keeping mood and fatigue
+"By the way... keeping happiness and fatigue
 in good shape leads to
 a long life."
 @2911

@@ -4,7 +4,8 @@
   "bytes": 9,
   "refs": "hilo",
   "ja": "{0C:95}ｃ{01:00}{01:24} ",
-  "en": ""
+  "en": "",
+  "handled": "control codes + button icon ｃ (square), no text"
  },
  {
   "addr": "8007b64c",

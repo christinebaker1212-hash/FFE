@@ -83,8 +83,8 @@ skills."
 @2129
 "Haa. It's cold and feels nice."
 @2130
-"Being somewhere nice really puts
-you in a good mood, huh."
+"Being somewhere nice really raises
+your happiness too, huh."
 @2131
 "Teheehee, how is it? My shop."
 @2132

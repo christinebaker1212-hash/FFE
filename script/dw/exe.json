@@ -67,196 +67,224 @@
   "bytes": 22,
   "refs": "ptr",
   "ja": "ステータス技セット戦績",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ff30",
   "bytes": 42,
   "refs": "ptr",
   "ja": "才ｇしつけ／ＬＩＦＥのろいＨＰＭＰゆうよわ",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ff5c",
   "bytes": 40,
   "refs": "ptr",
   "ja": "あさがたひるがたあさよわゆうがたよるがた",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ff88",
   "bytes": 26,
   "refs": "ptr",
   "ja": "つけかえ技必殺技おぼえた技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ffa4",
   "bytes": 20,
   "refs": "ptr",
   "ja": "へルプｃｈｉ近遠全自",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ffbc",
   "bytes": 30,
   "refs": "ptr",
   "ja": "ａｈｉを押すと、技セットモード",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012ffdc",
   "bytes": 16,
   "refs": "ptr",
   "ja": "毒混乱マヒ液晶化",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8012fff0",
   "bytes": 28,
   "refs": "ptr",
   "ja": "技セットモードの解除はｂｈｉ",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130010",
   "bytes": 24,
   "refs": "ptr",
   "ja": "近距離遠距離全体技補助技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8013002c",
   "bytes": 36,
   "refs": "ptr",
   "ja": "まだ３つの技をつけてない時はを選んで",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130054",
   "bytes": 38,
   "refs": "ptr",
   "ja": "つけかえの時はを　ｈｉでキャンセルして",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8013007c",
   "bytes": 36,
   "refs": "ptr",
   "ja": "技セットヘルプを選んで　ｈｉで決定ａ",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801300a4",
   "bytes": 34,
   "refs": "ptr",
   "ja": "は、つけかえ技として選ばれている技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801300c8",
   "bytes": 30,
   "refs": "ptr",
   "ja": "は、つけかえられる技（技あり）",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801300e8",
   "bytes": 32,
   "refs": "ptr",
   "ja": "は、まだ覚えていない技（技なし）",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8013010c",
   "bytes": 28,
   "refs": "ptr",
   "ja": "は、性質でつけかえできない技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8013012c",
   "bytes": 36,
   "refs": "ptr",
   "ja": "は、つけかえようとして今選んでいる技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130154",
   "bytes": 30,
   "refs": "ptr",
   "ja": "合計戦績勝った数負けた数勝率％",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130174",
   "bytes": 36,
   "refs": "ptr",
   "ja": "ステータスデジモン表メダルカードつり",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "8013019c",
   "bytes": 40,
   "refs": "ptr",
   "ja": "メダルコレクションａｂｈｉｊｋｌｍｎｏ？",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801301c8",
   "bytes": 38,
   "refs": "ptr",
   "ja": "名前才テイマーレベル育てたデジモンひき",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801301f0",
   "bytes": 38,
   "refs": "ptr",
   "ja": "持ってるお金｛｝かかった時間：テイマー",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130218",
   "bytes": 28,
   "refs": "ptr",
   "ja": "特別なアイテム集めたメダル枚",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130238",
   "bytes": 38,
   "refs": "ptr",
   "ja": "カードリストａｈｉｊｋｌｂｈｉｍｎｏ枚",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130260",
   "bytes": 38,
   "refs": "ptr",
   "ja": "ａｈｉｊｋｌｂｈｉｍｎｏくわしいデータ",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "80130288",
   "bytes": 38,
   "refs": "ptr",
   "ja": "進化系図幼年期幼年期成長期成熟期完全体",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801302b0",
   "bytes": 28,
   "refs": "ptr",
   "ja": "基本体重ｇ属性活動時間必殺技",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801302d0",
   "bytes": 14,
   "refs": "ptr",
   "ja": "つりの記録全長",
-  "en": ""
+  "en": "",
+  "handled": "labels.txt"
  },
  {
   "addr": "801302e0",
@@ -556,7 +584,7 @@
   "what": "stat label",
   "refs": "hilo",
   "ja": "攻撃力",
-  "en": "Attack"
+  "en": "{02}Offense{1E}"
  },
  {
   "addr": "801314b0",
@@ -590,7 +618,8 @@
   "bytes": 20,
   "refs": "hilo",
   "ja": "０１２３４５６７８９",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "801314ec",
@@ -2172,21 +2201,23 @@
   "bytes": 24,
   "refs": "hilo",
   "ja": "は病気になってしまった！",
-  "en": ""
+  "en": " has fallen ill!"
  },
  {
   "addr": "8013330c",
   "bytes": 5,
   "refs": "none",
   "ja": "神{01:00}[",
-  "en": ""
+  "en": "",
+  "handled": "data, not text"
  },
  {
   "addr": "8013331c",
   "bytes": 5,
   "refs": "none",
   "ja": "神{01:00}U",
-  "en": ""
+  "en": "",
+  "handled": "data, not text"
  },
  {
   "addr": "8013364c",
@@ -4976,112 +5007,128 @@
   "bytes": 20,
   "refs": "hilo",
   "ja": "0123456789ABCDEF　０",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab42",
   "bytes": 4,
   "refs": "none",
   "ja": "　１",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab48",
   "bytes": 4,
   "refs": "none",
   "ja": "　２",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab4e",
   "bytes": 4,
   "refs": "none",
   "ja": "　３",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab54",
   "bytes": 4,
   "refs": "none",
   "ja": "　４",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab5a",
   "bytes": 4,
   "refs": "none",
   "ja": "　５",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab60",
   "bytes": 4,
   "refs": "none",
   "ja": "　６",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab66",
   "bytes": 4,
   "refs": "none",
   "ja": "　７",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab6c",
   "bytes": 4,
   "refs": "none",
   "ja": "　８",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab72",
   "bytes": 4,
   "refs": "none",
   "ja": "　９",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab78",
   "bytes": 4,
   "refs": "none",
   "ja": "１０",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab7e",
   "bytes": 4,
   "refs": "none",
   "ja": "１１",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab84",
   "bytes": 4,
   "refs": "none",
   "ja": "１２",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab8a",
   "bytes": 4,
   "refs": "none",
   "ja": "１３",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab90",
   "bytes": 4,
   "refs": "none",
   "ja": "１４",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ab96",
   "bytes": 4,
   "refs": "none",
   "ja": "１５",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013ae10",
@@ -6800,7 +6847,8 @@
   "bytes": 6,
   "refs": "ptr",
   "ja": "？？？",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e07c",
@@ -6856,161 +6904,184 @@
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ｄ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e12c",
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ｃ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e130",
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ｂ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e134",
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ａ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e138",
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ｓ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e13c",
   "bytes": 2,
   "refs": "ptr",
   "ja": "Ｒ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e140",
   "bytes": 4,
   "refs": "ptr",
   "ja": "Ｖ１",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e148",
   "bytes": 4,
   "refs": "ptr",
   "ja": "Ｖ２",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e150",
   "bytes": 4,
   "refs": "ptr",
   "ja": "Ｖ３",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e158",
   "bytes": 4,
   "refs": "ptr",
   "ja": "Ｖ４",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e160",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＶＯ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e168",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＦＲ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e170",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＧＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e178",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＴＷ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e180",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＣＯ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e188",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＮＴ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e190",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＭＴ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e198",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＤＴ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1a0",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＤＹ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1a8",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＷＩ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1b0",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＡＮ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1b8",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＨＵ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1c0",
   "bytes": 4,
   "refs": "ptr",
   "ja": "ＢＴ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e1ec",
@@ -7066,14 +7137,16 @@
   "bytes": 4,
   "refs": "gp",
   "ja": "ＨＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e244",
   "bytes": 4,
   "refs": "gp",
   "ja": "ＭＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e24c",
@@ -7171,7 +7244,8 @@
   "bytes": 2,
   "refs": "none",
   "ja": "！",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e384",
@@ -7223,14 +7297,16 @@
   "bytes": 4,
   "refs": "none",
   "ja": "ＨＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e458",
   "bytes": 4,
   "refs": "none",
   "ja": "ＭＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e4dc",
@@ -7244,28 +7320,32 @@
   "bytes": 4,
   "refs": "ptr",
   "ja": "　ａ",
-  "en": ""
+  "en": "",
+  "handled": "controller-button icon code (ａ = circle), no text"
  },
  {
   "addr": "8013e6b4",
   "bytes": 10,
   "refs": "none",
   "ja": "{01:03}{05:00}ＷＩＮ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e6c0",
   "bytes": 20,
   "refs": "none",
   "ja": "{03:040200}{04:01}{01:00}@,& {10:07}{03:008267}Ｐ",
-  "en": ""
+  "en": "",
+  "handled": "control-code sequence ending in the Ｐ icon, no text"
  },
  {
   "addr": "8013e6d8",
   "bytes": 4,
   "refs": "none",
   "ja": "ＭＰ",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  },
  {
   "addr": "8013e760",
@@ -7286,6 +7366,7 @@
   "bytes": 8,
   "refs": "none",
   "ja": "{10:00}？？？",
-  "en": ""
+  "en": "",
+  "handled": "full-width Latin/digits/symbols only: pglyph draws them as centred ASCII in 12 px cells"
  }
 ]

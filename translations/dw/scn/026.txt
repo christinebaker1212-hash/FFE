@@ -48,7 +48,7 @@ tired. Don't overdo it."
 Being tired causes all sorts of harm,
 so be careful."
 @2616
-"Now, as for mood..."
+"Now, as for happiness..."
 @2617
 "{01:0A}{06:00}{01:01} is in the most relaxed
 mental state possible. It'll live a long life."

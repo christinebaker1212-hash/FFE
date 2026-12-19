@@ -21,7 +21,7 @@ It seems some of them are the only one
 in the world, chi."
 @2406
 "But compared to normal evolution, you get
-no stat bonus and your mood goes down,
+no stat bonus and their happiness drops,
 so it's not much of a deal, chi."
 @2407
 "But being able to evolve right away into the
