@@ -9,6 +9,7 @@ Codes:
   0x20-0x7E  ASCII
   0x7F       zero-width filler (pads odd-length text to halfword alignment)
   0x5F '_'   figure space (same advance as a digit), used for number padding
+  0x60 '`'   blank indent as wide as '"' (continuation lines inside quotations)
 """
 
 G = {}
@@ -125,6 +126,8 @@ ADV[' '] = 3
 ADV['_'] = 6           # figure space = digit width
 ADV['\x7f'] = 0        # zero-width filler
 G['_'] = [''] * 11
+ADV['`'] = ADV['"']    # quote-width indent for continuation lines
+G['`'] = [''] * 11
 G['\x7f'] = [''] * 11
 
 

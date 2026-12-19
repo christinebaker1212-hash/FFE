@@ -24,7 +24,7 @@ FONT = 0x8012a900
 STATE = 0x8012b200             # +0 cy, +2 ccol, +4 rows[11], +28 ring idx, +32 saved ptr
 ZEROROWS = 0x8012b240
 RING = 0x8012b260
-NSLOT = 32
+NSLOT = 64              # LoadImage reads the slot later: one slot per glyph of a line (<= 62)
 SLOTSZ = 88
 RING_END = RING + NSLOT * SLOTSZ
 STR_POOL = (RING_END + 15) & ~15   # relocated EXE strings go here up to FREE_END
@@ -300,7 +300,7 @@ ds_single:
     addiu $s0, $s0, 1
 ds_draw:
     move $a1, $s1
-    jal pglyph
+    bal pglyph
     move $a2, $s2
     addu $s1, $s1, $v0
     b ds_loop
@@ -342,7 +342,7 @@ lh_single:
     move $a0, $t0
     lh $a1, 0x34($sp)
     lh $a2, 0x38($sp)
-    jal pglyph
+    bal pglyph
     addu $a1, $a1, $s0
     addu $s0, $s0, $v0
     sll $s0, $s0, 16
@@ -377,16 +377,22 @@ fd_two:
     j 0x800f49dc
     addiu $s0, $s0, 2
 fd_redirect:
+    # 16 00 lo hi rlo rhi: signed offsets from the 0x16 byte to the text and
+    # to where the script continues (self-relative: MAPHEAD messages are shown
+    # while the script base points at a DG.SCN section)
     lw $t1, -0x6cc4($gp)
-    lw $t6, -0x6cc8($gp)
+    nop
     lbu $t2, 1($t1)
     lbu $t3, 2($t1)
     lbu $t4, 3($t1)
     lbu $t5, 4($t1)
-    sll $t3, $t3, 8
+    sll $t3, $t3, 24
+    sra $t3, $t3, 16
     or $t2, $t2, $t3
-    sll $t5, $t5, 8
+    sll $t5, $t5, 24
+    sra $t5, $t5, 16
     or $t4, $t4, $t5
+    addiu $t6, $t1, -1
     addu $t2, $t6, $t2
     addu $t4, $t6, $t4
     lui $t7, %hi({STATE})
@@ -472,7 +478,7 @@ fmt_measure:
     sw $a3, 16($sp)
     sll $a1, $a1, 6
     addu $a0, $a0, $a1
-    jal strwidth
+    bal strwidth
     addiu $a1, $a2, -2
     lw $a3, 16($sp)
     nop
@@ -567,6 +573,15 @@ def patch_exe(exe):
         exe[o:o + len(data)] = data
     code = assemble(SRC, CODE, SYMS)
     assert CODE + len(code) <= FONT, hex(CODE + len(code))
+    # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
+    # triangle) by moving them into kept slots the English never uses (々 『 』 and
+    # the unused 0xffff entry)
+    codes = list(struct.unpack_from('<992H', exe, off(CODETAB)))
+    for slot, sj in ((6, 0x8281), (14, 0x8282), (15, 0x8283), (60, 0x8284)):
+        src = codes.index(sj)
+        g = bytes(exe[off(GLYPHS) + 22 * src: off(GLYPHS) + 22 * src + 22])
+        put(GLYPHS + 22 * slot, g)
+        put(CODETAB + 2 * slot, struct.pack("<H", sj))
     # clear reclaimed region, then write code/font/state
     put(FREE_START, bytes(FREE_END - FREE_START))
     put(CODE, code)
@@ -595,7 +610,21 @@ def patch_exe(exe):
         nop''', 0x800f5024, {'M': entry('fmt_measure')}))
     put(0x800f5180, j(entry('fmt_ret')) + NOP)           # return width in cells
     put(0x800f54fc, j(entry('numw')) + NOP)              # number writer
+    patch_script_buffers(exe)
     return exe
+
+
+def patch_script_buffers(exe):
+    """Script buffers (set up at 0x800f05c8): MAPHEAD 0x8015afb8 (now up to 0x6800
+    bytes), DG.SCN header 0x801617b8 (one sector), DG section 0x80161fb8 (up to
+    0x3000 bytes, was 0x2000). 0x80164fb8 and the line buffer stay where they were."""
+    def put(addr, data):
+        exe[off(addr):off(addr) + len(data)] = data
+    def chk(addr, word):
+        assert struct.unpack_from('<I', exe, off(addr))[0] == word, hex(addr)
+    chk(0x800f05e0, 0x24420fb8); put(0x800f05e0, struct.pack('<I', 0x244217b8))
+    chk(0x800f05ec, 0x24422fb8); put(0x800f05ec, struct.pack('<I', 0x24421fb8))
+    chk(0x800f0630, 0x24072000); put(0x800f0630, struct.pack('<I', 0x24070800))
 
 
 if __name__ == '__main__':

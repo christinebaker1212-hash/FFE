@@ -19,4 +19,12 @@ def assemble(src, base, syms=None):
             lines.append(ln)
     code = '.set noreorder\n.set noat\n' + '\n'.join(lines)
     enc, cnt = _ks.asm(code, base)
-    return bytes(enc)
+    out = bytes(enc)
+    # keystone can expand "jal label" into a GOT call (lw $t9, 0($gp); jalr $t9)
+    # depending on process state: never accept that
+    import struct
+    for i in range(0, len(out) - 3, 4):
+        w = struct.unpack_from('<I', out, i)[0]
+        if w & 0xffff0000 == 0x8f990000 and 'lw $t9' not in src:
+            raise ValueError('assembler produced a GOT load at +0x%x' % i)
+    return out
