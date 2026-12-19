@@ -61,3 +61,15 @@ def render(text, font=SMALL, gap=1):
 
 def width(text, font=SMALL, gap=1):
     return len(render(text, font, gap)[0])
+
+
+def render_game(text, gap=1):
+    """Text in the game's English font (tools/dw/font.py, 11 rows: caps rows 1-8)."""
+    import font
+    rows = [''] * 11
+    for i, c in enumerate(text):
+        g = font.G[c]
+        w = font.ADV[c] - 1 if c != ' ' else font.ADV[' ']
+        for y in range(11):
+            rows[y] += g[y].ljust(w, '.')[:w] + ('.' * gap if i < len(text) - 1 else '')
+    return rows

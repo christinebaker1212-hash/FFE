@@ -12,9 +12,9 @@
 # age unit (after the Age box): dropped, the Age label says it
 0+12<
 12+12< g
-24+36< ~Discipline
-60+12^ /
-72+48< Life
+24+42< Discipline
+66+12^ /
+78+42< Life
 120+36< Curse
 156+24< HP
 180+24< MP

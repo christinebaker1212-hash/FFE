@@ -1411,6 +1411,22 @@ def patch_memcard(exe):
     assert n == 10, n
 
 
+COND_TABLE = 0x80130bb4         # status page label slices: x, y, w (s16), u, v (u8)
+
+
+def patch_status_cond(exe):
+    """Status page row 48: Discipline gets its full width (42; the bar starts 42 px right of
+    the label), so "/" and Life move 6 px along the text row."""
+    def ent(a, x, y, w, u, v, nw=None, nu=None, nx=None):
+        o = off(a)
+        assert struct.unpack_from('<hhhBB', exe, o) == (x, y, w, u, v), hex(a)
+        struct.pack_into('<hhhBB', exe, o, nx or x, y, nw or w, nu or u, v)
+    ent(COND_TABLE, -138, 34, 48, 72, 48, nw=42, nu=78)          # Life
+    ent(COND_TABLE + 8, -126, 64, 36, 24, 48, nw=42, nx=-127)    # Discipline
+    slice_set(exe, 0x800c2a74, u=66)                             # "/" (HP and MP rows)
+    slice_set(exe, 0x800c2b10, u=66)
+
+
 def patch_menus(exe):
     """Menu screens: slice arguments and strlen-sized slices (see translations/dw/labels.txt)."""
     def jal_to(addr, old_target, name):
@@ -1425,3 +1441,4 @@ def patch_menus(exe):
     patch_chart(exe)
     patch_strlen_exe(exe)
     patch_memcard(exe)
+    patch_status_cond(exe)
