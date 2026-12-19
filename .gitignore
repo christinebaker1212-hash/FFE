@@ -5,3 +5,12 @@ roms/
 build/
 __pycache__/
 *.pyc
+# Never commit disc images, BIOS or savestates
+*.bin
+*.BIN
+*.cue
+*.iso
+*.img
+*.chd
+*.state
+*.mcr
