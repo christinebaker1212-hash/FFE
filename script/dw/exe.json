@@ -1,0 +1,7280 @@
+[
+ {
+  "addr": "8012ebb0",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "は病気になってしまった！",
+  "en": " has fallen ill!"
+ },
+ {
+  "addr": "8012f388",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "「あっ！だ！」",
+  "en": ""
+ },
+ {
+  "addr": "8012f398",
+  "bytes": 40,
+  "refs": "hilo",
+  "ja": "「でも、持ち物がいっぱいで持てないや。」",
+  "en": ""
+ },
+ {
+  "addr": "8012f3c4",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "「ちぇっ！　カラッポだ」",
+  "en": ""
+ },
+ {
+  "addr": "8012f3e0",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "テイマーレベルが上がった！！！",
+  "en": "Your Tamer Level went up!!!"
+ },
+ {
+  "addr": "8012f400",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "テイマーレベルが下がった！！！",
+  "en": "Your Tamer Level went down!!!"
+ },
+ {
+  "addr": "8012f420",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "おめでとうございます！",
+  "en": "Congratulations!"
+ },
+ {
+  "addr": "8012f438",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "あなたのすばらしい功績に対して",
+  "en": "In recognition of your splendid achievements,"
+ },
+ {
+  "addr": "8012f458",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "メダルがおくられました！",
+  "en": "you have been awarded a medal!"
+ },
+ {
+  "addr": "8012ff18",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ステータス技セット戦績",
+  "en": ""
+ },
+ {
+  "addr": "8012ff30",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "才ｇしつけ／ＬＩＦＥのろいＨＰＭＰゆうよわ",
+  "en": ""
+ },
+ {
+  "addr": "8012ff5c",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "あさがたひるがたあさよわゆうがたよるがた",
+  "en": ""
+ },
+ {
+  "addr": "8012ff88",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "つけかえ技必殺技おぼえた技",
+  "en": ""
+ },
+ {
+  "addr": "8012ffa4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "へルプｃｈｉ近遠全自",
+  "en": ""
+ },
+ {
+  "addr": "8012ffbc",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "ａｈｉを押すと、技セットモード",
+  "en": "Press ○ Button to enter Move Set Mode."
+ },
+ {
+  "addr": "8012ffdc",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "毒混乱マヒ液晶化",
+  "en": "Poison|Confusion|Paralysis|LCD"
+ },
+ {
+  "addr": "8012fff0",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "技セットモードの解除はｂｈｉ",
+  "en": "To leave Move Set Mode, press × Button."
+ },
+ {
+  "addr": "80130010",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "近距離遠距離全体技補助技",
+  "en": ""
+ },
+ {
+  "addr": "8013002c",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "まだ３つの技をつけてない時はを選んで",
+  "en": "If three moves are not set yet, pick"
+ },
+ {
+  "addr": "80130054",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "つけかえの時はを　ｈｉでキャンセルして",
+  "en": "When swapping, cancel with   Button and"
+ },
+ {
+  "addr": "8013007c",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "技セットヘルプを選んで　ｈｉで決定ａ",
+  "en": "Choose Move Set Help and confirm with   Button. ○"
+ },
+ {
+  "addr": "801300a4",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "は、つけかえ技として選ばれている技",
+  "en": " is a move chosen as a swappable move."
+ },
+ {
+  "addr": "801300c8",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "は、つけかえられる技（技あり）",
+  "en": " is a move that can be swapped in (learned)."
+ },
+ {
+  "addr": "801300e8",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "は、まだ覚えていない技（技なし）",
+  "en": " is a move not yet learned (not learned)."
+ },
+ {
+  "addr": "8013010c",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "は、性質でつけかえできない技",
+  "en": " is a move it can't swap in due to its nature."
+ },
+ {
+  "addr": "8013012c",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "は、つけかえようとして今選んでいる技",
+  "en": " is the move you are choosing to swap now."
+ },
+ {
+  "addr": "80130154",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "合計戦績勝った数負けた数勝率％",
+  "en": ""
+ },
+ {
+  "addr": "80130174",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "ステータスデジモン表メダルカードつり",
+  "en": ""
+ },
+ {
+  "addr": "8013019c",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "メダルコレクションａｂｈｉｊｋｌｍｎｏ？",
+  "en": ""
+ },
+ {
+  "addr": "801301c8",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "名前才テイマーレベル育てたデジモンひき",
+  "en": ""
+ },
+ {
+  "addr": "801301f0",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "持ってるお金｛｝かかった時間：テイマー",
+  "en": ""
+ },
+ {
+  "addr": "80130218",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "特別なアイテム集めたメダル枚",
+  "en": ""
+ },
+ {
+  "addr": "80130238",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "カードリストａｈｉｊｋｌｂｈｉｍｎｏ枚",
+  "en": ""
+ },
+ {
+  "addr": "80130260",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "ａｈｉｊｋｌｂｈｉｍｎｏくわしいデータ",
+  "en": ""
+ },
+ {
+  "addr": "80130288",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "進化系図幼年期幼年期成長期成熟期完全体",
+  "en": ""
+ },
+ {
+  "addr": "801302b0",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "基本体重ｇ属性活動時間必殺技",
+  "en": ""
+ },
+ {
+  "addr": "801302d0",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "つりの記録全長",
+  "en": ""
+ },
+ {
+  "addr": "801302e0",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "グレード戦制覇",
+  "en": "Grade Battles Won"
+ },
+ {
+  "addr": "801302f0",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "バージョン杯制覇",
+  "en": "Version Cups Won"
+ },
+ {
+  "addr": "80130304",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "性質杯制覇",
+  "en": "Type Cups Won"
+ },
+ {
+  "addr": "80130310",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "特別杯制覇",
+  "en": "Special Cups Won"
+ },
+ {
+  "addr": "8013031c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "合計１００勝",
+  "en": "100 Wins in Total"
+ },
+ {
+  "addr": "8013032c",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "全技習得",
+  "en": "All Moves Learned"
+ },
+ {
+  "addr": "80130338",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "全デジモン育成",
+  "en": "All Digimon Raised"
+ },
+ {
+  "addr": "80130348",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "全能力ＭＡＸ値",
+  "en": "All Stats at MAX"
+ },
+ {
+  "addr": "80130358",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "カーリング満点",
+  "en": "Perfect Curling Score"
+ },
+ {
+  "addr": "80130368",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "釣り１００ぴき",
+  "en": "100 Fish Caught"
+ },
+ {
+  "addr": "80130378",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "エンディング",
+  "en": "Ending"
+ },
+ {
+  "addr": "80130388",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "街が最大発展",
+  "en": "Town Fully Developed"
+ },
+ {
+  "addr": "80130398",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "カードコンプリート",
+  "en": "Card Collection Complete"
+ },
+ {
+  "addr": "801303ac",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "｛｝最大",
+  "en": "{} Maximum"
+ },
+ {
+  "addr": "801303b8",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "開始１０周年",
+  "en": "10th Anniversary"
+ },
+ {
+  "addr": "801303c8",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "グレード戦Ｄ、Ｃ、Ｂ、Ａ、Ｓ、",
+  "en": "Grade Battles D, C, B, A, S:"
+ },
+ {
+  "addr": "801303e8",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "全てで優勝",
+  "en": "win them all."
+ },
+ {
+  "addr": "801303f4",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "ＶＥＲ　１、２、３、４、０、全てで優勝",
+  "en": "VER 1, 2, 3, 4, 0: win them all."
+ },
+ {
+  "addr": "8013041c",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "ファイアー、グラップル、サンダーウインド、",
+  "en": "Fire, Grapple, Thunder Wind,"
+ },
+ {
+  "addr": "80130448",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "ネイチャー、クール、メタリック、ダーティ杯",
+  "en": "Nature, Cool, Metallic, Dirty Cups:"
+ },
+ {
+  "addr": "80130474",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "の全てで優勝",
+  "en": "win them all."
+ },
+ {
+  "addr": "80130484",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "ダイノ、ウイング、アニマル、ヒューマン杯",
+  "en": "Dino, Wing, Animal, Human Cups:"
+ },
+ {
+  "addr": "801304b0",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "大会（何でもよい）で１００回優勝する",
+  "en": "Win 100 tournaments (any will do)."
+ },
+ {
+  "addr": "801304d8",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "全てのつけかえ技５６種を技リストに習得",
+  "en": "Learn all 56 swappable moves in the move list."
+ },
+ {
+  "addr": "80130500",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "全デジモン６１種を育てる",
+  "en": "Raise all 61 kinds of Digimon."
+ },
+ {
+  "addr": "8013051c",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "デジモン１ぴきのパラメータ６種を",
+  "en": "Get all 6 stats of one Digimon"
+ },
+ {
+  "addr": "80130540",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ＭＡＸにする",
+  "en": "to MAX."
+ },
+ {
+  "addr": "80130550",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "カーリングで満点を取る",
+  "en": "Get a perfect score at curling."
+ },
+ {
+  "addr": "80130568",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "釣った魚の合計１００ぴき",
+  "en": "Catch 100 fish in total."
+ },
+ {
+  "addr": "80130584",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "ラスボスを倒し一度エンディングを見る",
+  "en": "Defeat the final boss and see the ending once."
+ },
+ {
+  "addr": "801305ac",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "ジジモンに最大発展完了のコメントをもらう",
+  "en": "Get Jijimon's comment on reaching full development."
+ },
+ {
+  "addr": "801305d8",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "デジモンカードを全種集める",
+  "en": "Collect every kind of Digimon card."
+ },
+ {
+  "addr": "801305f4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "｛｝を９９９９９９にする",
+  "en": "Make your {} 999999."
+ },
+ {
+  "addr": "80130610",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "ゲームを始めて３００日たった",
+  "en": "300 days have passed since the game began."
+ },
+ {
+  "addr": "80130660",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "しろうと",
+  "en": "Amateur"
+ },
+ {
+  "addr": "8013066c",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "かけだし",
+  "en": "Beginner"
+ },
+ {
+  "addr": "80130678",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ベテラン",
+  "en": "Veteran"
+ },
+ {
+  "addr": "80130684",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "スーパー",
+  "en": "Super"
+ },
+ {
+  "addr": "80130690",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "マスター",
+  "en": "Master"
+ },
+ {
+  "addr": "8013148c",
+  "bytes": 8,
+  "max": 11,
+  "what": "stat label",
+  "refs": "hilo",
+  "ja": "最大ＨＰ",
+  "en": "Max HP"
+ },
+ {
+  "addr": "80131498",
+  "bytes": 8,
+  "max": 11,
+  "what": "stat label",
+  "refs": "none",
+  "ja": "最大ＭＰ",
+  "en": "Max MP"
+ },
+ {
+  "addr": "801314a4",
+  "bytes": 6,
+  "max": 11,
+  "what": "stat label",
+  "refs": "hilo",
+  "ja": "攻撃力",
+  "en": "Offense"
+ },
+ {
+  "addr": "801314b0",
+  "bytes": 6,
+  "max": 11,
+  "what": "stat label",
+  "refs": "hilo",
+  "ja": "防御力",
+  "en": "Defense"
+ },
+ {
+  "addr": "801314bc",
+  "bytes": 8,
+  "max": 11,
+  "what": "stat label",
+  "refs": "none",
+  "ja": "すばやさ",
+  "en": "Speed"
+ },
+ {
+  "addr": "801314c8",
+  "bytes": 8,
+  "max": 11,
+  "what": "stat label",
+  "refs": "none",
+  "ja": "かしこさ",
+  "en": "Brains"
+ },
+ {
+  "addr": "801314d4",
+  "bytes": 20,
+  "refs": "hilo",
+  "ja": "０１２３４５６７８９",
+  "en": ""
+ },
+ {
+  "addr": "801314ec",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ファイアータワー",
+  "en": "Fire Tower"
+ },
+ {
+  "addr": "80131500",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "プロミネンスビーム",
+  "en": "Prominence Beam"
+ },
+ {
+  "addr": "80131514",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "スピットファイアー",
+  "en": "Spit Fire"
+ },
+ {
+  "addr": "80131528",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "レッドインフェルノ",
+  "en": "Red Inferno"
+ },
+ {
+  "addr": "8013153c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "マグマボム",
+  "en": "Magma Bomb"
+ },
+ {
+  "addr": "80131548",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ヒートウェーブ",
+  "en": "Heat Wave"
+ },
+ {
+  "addr": "80131558",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "インフィニティバーン",
+  "en": "Infinity Burn"
+ },
+ {
+  "addr": "80131570",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "メルトダウン",
+  "en": "Meltdown"
+ },
+ {
+  "addr": "80131580",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "サンダージャスティス",
+  "en": "Thunder Justice"
+ },
+ {
+  "addr": "80131598",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "スピニングショット",
+  "en": "Spinning Shot"
+ },
+ {
+  "addr": "801315ac",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "エレキクラウド",
+  "en": "Electric Cloud"
+ },
+ {
+  "addr": "801315bc",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "メガロスパーク",
+  "en": "Megalo Spark"
+ },
+ {
+  "addr": "801315cc",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "スタティックエレクト",
+  "en": "Static Elect"
+ },
+ {
+  "addr": "801315e4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ウインドカッター",
+  "en": "Wind Cutter"
+ },
+ {
+  "addr": "801315f8",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "コンフューズストーム",
+  "en": "Confuse Storm"
+ },
+ {
+  "addr": "80131610",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ハリケーン",
+  "en": "Hurricane"
+ },
+ {
+  "addr": "8013161c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ギガフリーズ",
+  "en": "Giga Freeze"
+ },
+ {
+  "addr": "8013162c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "アイススタチュー",
+  "en": "Ice Statue"
+ },
+ {
+  "addr": "80131640",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ウィンターブラスト",
+  "en": "Winter Blast"
+ },
+ {
+  "addr": "80131654",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "アイスニードル",
+  "en": "Ice Needle"
+ },
+ {
+  "addr": "80131664",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ウォーターブリット",
+  "en": "Water Bullet"
+ },
+ {
+  "addr": "80131678",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "アクアマジック",
+  "en": "Aqua Magic"
+ },
+ {
+  "addr": "80131688",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "オーロラフリーズ",
+  "en": "Aurora Freeze"
+ },
+ {
+  "addr": "8013169c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ティアドロップ",
+  "en": "Teardrop"
+ },
+ {
+  "addr": "801316ac",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "パワークレーン",
+  "en": "Power Crane"
+ },
+ {
+  "addr": "801316bc",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "オールレンジビーム",
+  "en": "All Range Beam"
+ },
+ {
+  "addr": "801316d0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "メタルスプリンター",
+  "en": "Metal Sprinter"
+ },
+ {
+  "addr": "801316e4",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "パルスレーザー",
+  "en": "Pulse Laser"
+ },
+ {
+  "addr": "801316f4",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "デリートプログラム",
+  "en": "Delete Program"
+ },
+ {
+  "addr": "80131708",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ＤＧディメンジョン",
+  "en": "DG Dimension"
+ },
+ {
+  "addr": "8013171c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "フルポテンシャル",
+  "en": "Full Potential"
+ },
+ {
+  "addr": "80131730",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "リバースプログラム",
+  "en": "Reverse Program"
+ },
+ {
+  "addr": "80131744",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ポイズンパウダー",
+  "en": "Poison Powder"
+ },
+ {
+  "addr": "80131758",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "マスモーフ",
+  "en": "Mass Morph"
+ },
+ {
+  "addr": "80131764",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "インセクトプレーグ",
+  "en": "Insect Plague"
+ },
+ {
+  "addr": "80131778",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "チャームパヒューム",
+  "en": "Charm Perfume"
+ },
+ {
+  "addr": "8013178c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ポイズンクロー",
+  "en": "Poison Claw"
+ },
+ {
+  "addr": "8013179c",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "デンジャースティング",
+  "en": "Danger Sting"
+ },
+ {
+  "addr": "801317b4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "グリーントラップ",
+  "en": "Green Trap"
+ },
+ {
+  "addr": "801317c8",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "トレマー",
+  "en": "Tremor"
+ },
+ {
+  "addr": "801317d4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "マッスルチャージ",
+  "en": "Muscle Charge"
+ },
+ {
+  "addr": "801317e8",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ウォークライ",
+  "en": "War Cry"
+ },
+ {
+  "addr": "801317f8",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "マッハジャブ",
+  "en": "Mach Jab"
+ },
+ {
+  "addr": "80131808",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ダイナマイトキック",
+  "en": "Dynamite Kick"
+ },
+ {
+  "addr": "8013181c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "カウンター",
+  "en": "Counter"
+ },
+ {
+  "addr": "80131828",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "メガトンパンチ",
+  "en": "Megaton Punch"
+ },
+ {
+  "addr": "80131838",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "バスターダイブ",
+  "en": "Buster Dive"
+ },
+ {
+  "addr": "80131848",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "超悪臭噴射",
+  "en": "Super Stink Spray"
+ },
+ {
+  "addr": "80131854",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "高速ウンチ投げ",
+  "en": "High-Speed Poop Toss"
+ },
+ {
+  "addr": "80131864",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "巨大ウンチ投げ",
+  "en": "Giant Poop Toss"
+ },
+ {
+  "addr": "80131874",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "巨大ウンチ乱れ投げ",
+  "en": "Giant Poop Barrage"
+ },
+ {
+  "addr": "80131888",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ウンチ乱れ投げ",
+  "en": "Poop Barrage"
+ },
+ {
+  "addr": "80131898",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "高速ウンチ乱れ投げ",
+  "en": "High-Speed Poop Barrage"
+ },
+ {
+  "addr": "801318ac",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "エンガチョキック",
+  "en": "Cooties Kick"
+ },
+ {
+  "addr": "801318c0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "究極ウンチ地獄絵図",
+  "en": "Ultimate Poop Hellscape"
+ },
+ {
+  "addr": "801318d4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ファイアーブレス",
+  "en": "Fire Breath"
+ },
+ {
+  "addr": "801318e8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ベビーフレイム",
+  "en": "Baby Flame"
+ },
+ {
+  "addr": "801318f8",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ラブリーアタック",
+  "en": ""
+ },
+ {
+  "addr": "8013190c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バーニングフィスト",
+  "en": ""
+ },
+ {
+  "addr": "80131920",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "デスクロウ",
+  "en": ""
+ },
+ {
+  "addr": "8013192c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "メガフレイム",
+  "en": ""
+ },
+ {
+  "addr": "8013193c",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "フォックスファイアー",
+  "en": ""
+ },
+ {
+  "addr": "80131954",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "電撃ビリリン",
+  "en": ""
+ },
+ {
+  "addr": "80131964",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "アブダクション光線",
+  "en": ""
+ },
+ {
+  "addr": "80131978",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "スマイリーボム",
+  "en": ""
+ },
+ {
+  "addr": "80131988",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "スピニングニードル",
+  "en": ""
+ },
+ {
+  "addr": "8013199c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "マジカルファイアー",
+  "en": ""
+ },
+ {
+  "addr": "801319b0",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "エアショット",
+  "en": ""
+ },
+ {
+  "addr": "801319c0",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "甘い吐息",
+  "en": ""
+ },
+ {
+  "addr": "801319cc",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ビットボム",
+  "en": ""
+ },
+ {
+  "addr": "801319d8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "デッドリーボム",
+  "en": ""
+ },
+ {
+  "addr": "801319e8",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ドリルスピン",
+  "en": ""
+ },
+ {
+  "addr": "801319f8",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "エレクトリックスレッド",
+  "en": ""
+ },
+ {
+  "addr": "80131a10",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "エネルギーボム",
+  "en": ""
+ },
+ {
+  "addr": "80131a20",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ジェノサイドアタック",
+  "en": ""
+ },
+ {
+  "addr": "80131a38",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ギガデストロイヤー",
+  "en": ""
+ },
+ {
+  "addr": "80131a4c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "グラウンドゼロ",
+  "en": ""
+ },
+ {
+  "addr": "80131a5c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ヘブンズナックル",
+  "en": ""
+ },
+ {
+  "addr": "80131a70",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ヘルズハンド",
+  "en": ""
+ },
+ {
+  "addr": "80131a80",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ホーリーショット",
+  "en": ""
+ },
+ {
+  "addr": "80131a94",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "骨骨ブーメラン",
+  "en": ""
+ },
+ {
+  "addr": "80131aa4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ハンティングキャノン",
+  "en": ""
+ },
+ {
+  "addr": "80131abc",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ハイドロプレッシャー",
+  "en": ""
+ },
+ {
+  "addr": "80131ad4",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "アイスアロー",
+  "en": ""
+ },
+ {
+  "addr": "80131ae4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "イガ流手裏剣投げ",
+  "en": ""
+ },
+ {
+  "addr": "80131af8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ジェットアロー",
+  "en": ""
+ },
+ {
+  "addr": "80131b08",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ラブ・セレナーデ",
+  "en": ""
+ },
+ {
+  "addr": "80131b1c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "メガブラスター",
+  "en": ""
+ },
+ {
+  "addr": "80131b2c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "メテオウイング",
+  "en": ""
+ },
+ {
+  "addr": "80131b3c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "無限ビンタ",
+  "en": ""
+ },
+ {
+  "addr": "80131b48",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ナイトメアシンドローム",
+  "en": ""
+ },
+ {
+  "addr": "80131b60",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ペトラファイアー",
+  "en": ""
+ },
+ {
+  "addr": "80131b74",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ポイズンアイビー",
+  "en": ""
+ },
+ {
+  "addr": "80131b88",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "プチファイアー",
+  "en": ""
+ },
+ {
+  "addr": "80131b98",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "シザーアームズ",
+  "en": ""
+ },
+ {
+  "addr": "80131ba8",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "スパークリングサンダー",
+  "en": ""
+ },
+ {
+  "addr": "80131bc0",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "スパイラルソード",
+  "en": ""
+ },
+ {
+  "addr": "80131bd4",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ヴァリアブルダーツ",
+  "en": ""
+ },
+ {
+  "addr": "80131be8",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ヴォルケーノストライク",
+  "en": ""
+ },
+ {
+  "addr": "80131c00",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "絶対零度パンチ",
+  "en": ""
+ },
+ {
+  "addr": "80131c10",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "無限キャノン",
+  "en": ""
+ },
+ {
+  "addr": "80131c20",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "クリムゾンフレア",
+  "en": ""
+ },
+ {
+  "addr": "80131c34",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "グレイシャルブラスト",
+  "en": ""
+ },
+ {
+  "addr": "80131c4c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "メイルストローム",
+  "en": ""
+ },
+ {
+  "addr": "80131c60",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ハイメガブラスター",
+  "en": ""
+ },
+ {
+  "addr": "80131c74",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ＨＰを５００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131c8c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ＨＰを１５００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131ca8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ＨＰを５０００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131cc4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ＨＰをフル回復するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131cdc",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ＭＰを５００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131cf4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ＭＰを１５００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131d10",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ＭＰを５０００回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131d2c",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "ＨＰとＭＰを１５００ずつ回復する。",
+  "en": ""
+ },
+ {
+  "addr": "80131d50",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "毒・マヒ・混乱・液晶化を治す。",
+  "en": ""
+ },
+ {
+  "addr": "80131d70",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "状態異常を治し、ＨＰ、ＭＰも回復するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131d9c",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "戦闘中の全ての状態変化を防ぐぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131dc0",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "仮死を治し、ＨＰは半分回復するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131de4",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "状態異常、仮死を治し、ＨＰも全快するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131e10",
+  "bytes": 38,
+  "refs": "ptr",
+  "ja": "「ケガ」を治し、「病気」にも効くかも？",
+  "en": ""
+ },
+ {
+  "addr": "80131e38",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "「ケガ」、「病気」を治す。",
+  "en": ""
+ },
+ {
+  "addr": "80131e54",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "使った戦闘中、攻撃力がアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131e78",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "使った戦闘中、防御力がアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131e9c",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "使った戦闘中、すばやさがアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131ec4",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "使った戦闘中、全能力がアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131ee8",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "使った戦闘中、攻撃力が大きくアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131f14",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "使った戦闘中、防御力が大きくアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131f40",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "使った戦闘中、すばやさが大きくアップする。",
+  "en": ""
+ },
+ {
+  "addr": "80131f6c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "街に一瞬で戻ることができるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131f8c",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "攻撃力を永久に＋５０するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131fac",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "防御力を永久に＋５０するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131fcc",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "かしこさを永久に＋５０するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80131fec",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "すばやさを永久に＋５０するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013200c",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "ＨＰ上限を永久に＋５００するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132030",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "ＭＰ上限を永久に＋５００するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132054",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "攻撃力、かしこさを永久に＋１００。しかし…",
+  "en": ""
+ },
+ {
+  "addr": "80132080",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "防御力、すばやさを永久に＋１００。しかし…",
+  "en": ""
+ },
+ {
+  "addr": "801320ac",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "ＨＰ、ＭＰ上限を永久に＋１０００。しかし…",
+  "en": ""
+ },
+ {
+  "addr": "801320d8",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "使い捨てのトイレ。トイレが無い場所も安心！",
+  "en": ""
+ },
+ {
+  "addr": "80132104",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "持っているだけで、トレーニング効果アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132130",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "持っているだけで、睡眠時の回復力アップ！",
+  "en": ""
+ },
+ {
+  "addr": "8013215c",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "持っていると敵が参加しにくくなるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132184",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "持っていると敵が参加しやすくなるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801321ac",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "歩くとＨＰとＭＰが少し回復。走るとダメ！",
+  "en": ""
+ },
+ {
+  "addr": "801321d8",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "食べ物。そこそこおなかがふくれる。",
+  "en": ""
+ },
+ {
+  "addr": "801321fc",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "食べ物。かなりおなかがふくれる。",
+  "en": ""
+ },
+ {
+  "addr": "80132220",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "食べ物。すごくおなかがふくれる。",
+  "en": ""
+ },
+ {
+  "addr": "80132244",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "食べ物。しばらくトレーニング効果アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132270",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "食べ物。大幅に疲れがとれるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132290",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "食べ物。少しおなかがふくれるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801322b4",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "食べ物。しつけが大幅アップ！",
+  "en": ""
+ },
+ {
+  "addr": "801322d4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "食べ物。全能力アップ！",
+  "en": ""
+ },
+ {
+  "addr": "801322ec",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "食べ物。ごきげんが大幅アップ！",
+  "en": ""
+ },
+ {
+  "addr": "8013230c",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "食べ物。疲れ回復、しつけとごきげんアップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132338",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "食べ物。高く売れるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132350",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "食べ物。満腹になるが体重が大きくアップ！",
+  "en": ""
+ },
+ {
+  "addr": "8013237c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "食べ物。ＨＰが全快するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132398",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "食べ物。ＭＰが全快するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801323b4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "食べ物。体重が減るぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801323cc",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "食べ物。ＨＰとＭＰが回復するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801323f0",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "食べ物。攻撃力が２０アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132410",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "食べ物。防御力が２０アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132430",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "食べ物。すばやさが２０アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132450",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "食べ物。かしこさが２０アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132470",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "食べ物。ＨＰが２００アップ！",
+  "en": ""
+ },
+ {
+  "addr": "80132490",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "食べ物。ＭＰが２００アップ！",
+  "en": ""
+ },
+ {
+  "addr": "801324b0",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "食べ物。少しおなかがふくれる。",
+  "en": ""
+ },
+ {
+  "addr": "801324d0",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "食べ物。ＨＰ＆ＭＰ全快、寿命ものびるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801324fc",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "食べ物。一応おなかはふくれるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132520",
+  "bytes": 40,
+  "refs": "ptr",
+  "ja": "食べ物。ごきげんアップ！でも運が悪いと…",
+  "en": ""
+ },
+ {
+  "addr": "8013254c",
+  "bytes": 42,
+  "refs": "ptr",
+  "ja": "食べ物。様々なすばらしい効果がえられるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132578",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "グレイモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132594",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "メラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801325ac",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "バードラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801325c8",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ケンタルモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801325e4",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "モノクロモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132600",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ドリモゲモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013261c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ティラノモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132638",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "デビモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132650",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "オーガモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013266c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "レオモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132684",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "エンジェモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801326a0",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "バケモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801326b8",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "カミナリモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801326d4",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "エアドラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801326f0",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "コカトリモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013270c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ユニモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132724",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "カブテリモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132740",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "クワガーモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013275c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ベジーモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132778",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "イガモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132790",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "シードラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801327ac",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ホエーモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801327c8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "シェルモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801327e4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "シーラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132800",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ガルルモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013281c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ユキダルモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132838",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "モジャモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132854",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ナニモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013286c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "メタルグレイモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013288c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "スカルグレイモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801328ac",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "アンドロモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801328c8",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "メガドラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801328e4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "マメモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801328fc",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "メタルマメモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013291c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ギロモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132934",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ピッコロモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132950",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "もんざえモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "8013296c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ベーダモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132988",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "エテモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801329a0",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "デジタマモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801329bc",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ホウオウモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801329d8",
+  "bytes": 34,
+  "refs": "ptr",
+  "ja": "ヘラクルカブテリモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "801329fc",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "メガシードラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132a1c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "ウェアガルルモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132a3c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "シードラモンとの友情のあかし。",
+  "en": ""
+ },
+ {
+  "addr": "80132a5c",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "湖で釣りができるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132a74",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "湖で釣りができ、よく釣れるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132a94",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "レオモンの先祖がのこした石板。",
+  "en": ""
+ },
+ {
+  "addr": "80132ab4",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "闇貴族の館のカギ。",
+  "en": ""
+ },
+ {
+  "addr": "80132ac8",
+  "bytes": 36,
+  "refs": "ptr",
+  "ja": "ＭＰが１０００回復。他にも使い道が…",
+  "en": ""
+ },
+ {
+  "addr": "80132af0",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "れいぞうこをあけるカギ。",
+  "en": ""
+ },
+ {
+  "addr": "80132b0c",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "古代文字が読めるようになるぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132b2c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "ギガドラモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132b48",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "パンジャモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132b64",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "メタルエテモンに進化するぞ！",
+  "en": ""
+ },
+ {
+  "addr": "80132bc4",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "は病気になってしまった！",
+  "en": ""
+ },
+ {
+  "addr": "8013330c",
+  "bytes": 5,
+  "refs": "none",
+  "ja": "神{01:00}[",
+  "en": ""
+ },
+ {
+  "addr": "8013331c",
+  "bytes": 5,
+  "refs": "none",
+  "ja": "神{01:00}U",
+  "en": ""
+ },
+ {
+  "addr": "8013364c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "hilo",
+  "ja": "回復フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013366c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "中回復フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013368c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "大回復フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801336ac",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "超回復フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801336cc",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ＭＰフロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801336ec",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "中ＭＰフロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013370c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "大ＭＰフロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013372c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ダブルフロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013374c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "色々フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013376c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "万能フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "8013378c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "対変化フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801337ac",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "再生フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801337cc",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "超再生フロッピー",
+  "en": ""
+ },
+ {
+  "addr": "801337ec",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ばんそうこう",
+  "en": ""
+ },
+ {
+  "addr": "8013380c",
+  "bytes": 2,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "薬",
+  "en": ""
+ },
+ {
+  "addr": "8013382c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "攻撃プラグイン",
+  "en": ""
+ },
+ {
+  "addr": "8013384c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "防御プラグイン",
+  "en": ""
+ },
+ {
+  "addr": "8013386c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "高速プラグイン",
+  "en": ""
+ },
+ {
+  "addr": "8013388c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "万能プラグイン",
+  "en": ""
+ },
+ {
+  "addr": "801338ac",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "攻撃プラグインＳ",
+  "en": ""
+ },
+ {
+  "addr": "801338cc",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "防御プラグインＳ",
+  "en": ""
+ },
+ {
+  "addr": "801338ec",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "高速プラグインＳ",
+  "en": ""
+ },
+ {
+  "addr": "8013390c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "オートパイロット",
+  "en": ""
+ },
+ {
+  "addr": "8013392c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "攻撃チップ",
+  "en": ""
+ },
+ {
+  "addr": "8013394c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "防御チップ",
+  "en": ""
+ },
+ {
+  "addr": "8013396c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "かしこさチップ",
+  "en": ""
+ },
+ {
+  "addr": "8013398c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "すばやさチップ",
+  "en": ""
+ },
+ {
+  "addr": "801339ac",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ＨＰチップ",
+  "en": ""
+ },
+ {
+  "addr": "801339cc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ＭＰチップ",
+  "en": ""
+ },
+ {
+  "addr": "801339ec",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デビルチップＡ",
+  "en": ""
+ },
+ {
+  "addr": "80133a0c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デビルチップＤ",
+  "en": ""
+ },
+ {
+  "addr": "80133a2c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デビルチップＥ",
+  "en": ""
+ },
+ {
+  "addr": "80133a4c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "けいたいトイレ",
+  "en": ""
+ },
+ {
+  "addr": "80133a6c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "トレーマニュアル",
+  "en": ""
+ },
+ {
+  "addr": "80133a8c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "安眠まくら",
+  "en": ""
+ },
+ {
+  "addr": "80133aac",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "敵よけお守り",
+  "en": ""
+ },
+ {
+  "addr": "80133acc",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "敵よせシグナル",
+  "en": ""
+ },
+ {
+  "addr": "80133aec",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "健康サンダル",
+  "en": ""
+ },
+ {
+  "addr": "80133b0c",
+  "bytes": 2,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "肉",
+  "en": ""
+ },
+ {
+  "addr": "80133b2c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "巨大肉",
+  "en": ""
+ },
+ {
+  "addr": "80133b4c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "極上肉",
+  "en": ""
+ },
+ {
+  "addr": "80133b6c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "挑戦ニンジン",
+  "en": ""
+ },
+ {
+  "addr": "80133b8c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "サクラ鳥大根",
+  "en": ""
+ },
+ {
+  "addr": "80133bac",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ペンペンペン草",
+  "en": ""
+ },
+ {
+  "addr": "80133bcc",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジタケ",
+  "en": ""
+ },
+ {
+  "addr": "80133bec",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "雪割りキノコ",
+  "en": ""
+ },
+ {
+  "addr": "80133c0c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デラックスキノコ",
+  "en": ""
+ },
+ {
+  "addr": "80133c2c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジぼっくり",
+  "en": ""
+ },
+ {
+  "addr": "80133c4c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ブルーリンゴ",
+  "en": ""
+ },
+ {
+  "addr": "80133c6c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "アセラロ",
+  "en": ""
+ },
+ {
+  "addr": "80133c8c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "黄金ドングリ",
+  "en": ""
+ },
+ {
+  "addr": "80133cac",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ヘビーいちご",
+  "en": ""
+ },
+ {
+  "addr": "80133ccc",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "天然あまぐり",
+  "en": ""
+ },
+ {
+  "addr": "80133cec",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "モンドレイク",
+  "en": ""
+ },
+ {
+  "addr": "80133d0c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "食用サボテン",
+  "en": ""
+ },
+ {
+  "addr": "80133d2c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "オレンジバナナ",
+  "en": ""
+ },
+ {
+  "addr": "80133d4c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ごうりき草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133d6c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "じょうぶ草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133d8c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "はやあし草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133dac",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ものしり草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133dcc",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "もりもり草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133dec",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "やすらぎ草の実",
+  "en": ""
+ },
+ {
+  "addr": "80133e0c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジジャコ",
+  "en": ""
+ },
+ {
+  "addr": "80133e2c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジブナ",
+  "en": ""
+ },
+ {
+  "addr": "80133e4c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジマス",
+  "en": ""
+ },
+ {
+  "addr": "80133e6c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ブラックデジマス",
+  "en": ""
+ },
+ {
+  "addr": "80133e8c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジナマズ",
+  "en": ""
+ },
+ {
+  "addr": "80133eac",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "デジカムル",
+  "en": ""
+ },
+ {
+  "addr": "80133ecc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "くさった肉",
+  "en": ""
+ },
+ {
+  "addr": "80133eec",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "運だめしキノコ",
+  "en": ""
+ },
+ {
+  "addr": "80133f0c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "クサリカケメロン",
+  "en": ""
+ },
+ {
+  "addr": "80133f2c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "灰色の爪",
+  "en": ""
+ },
+ {
+  "addr": "80133f4c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "炎のかけら",
+  "en": ""
+ },
+ {
+  "addr": "80133f6c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "燃える羽",
+  "en": ""
+ },
+ {
+  "addr": "80133f8c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "鉄のヒヅメ",
+  "en": ""
+ },
+ {
+  "addr": "80133fac",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "モノクロストーン",
+  "en": ""
+ },
+ {
+  "addr": "80133fcc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "鋼のドリル",
+  "en": ""
+ },
+ {
+  "addr": "80133fec",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "牙の化石",
+  "en": ""
+ },
+ {
+  "addr": "8013400c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "黒い羽",
+  "en": ""
+ },
+ {
+  "addr": "8013402c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "トゲこん棒",
+  "en": ""
+ },
+ {
+  "addr": "8013404c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "輝くたてがみ",
+  "en": ""
+ },
+ {
+  "addr": "8013406c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "白い羽",
+  "en": ""
+ },
+ {
+  "addr": "8013408c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ボロ布",
+  "en": ""
+ },
+ {
+  "addr": "801340ac",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "電気リング",
+  "en": ""
+ },
+ {
+  "addr": "801340cc",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "虹色の笛",
+  "en": ""
+ },
+ {
+  "addr": "801340ec",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "風見鶏",
+  "en": ""
+ },
+ {
+  "addr": "8013410c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "聖なる角",
+  "en": ""
+ },
+ {
+  "addr": "8013412c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "重い兜",
+  "en": ""
+ },
+ {
+  "addr": "8013414c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ギザギザはさみ",
+  "en": ""
+ },
+ {
+  "addr": "8013416c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "有機肥料",
+  "en": ""
+ },
+ {
+  "addr": "8013418c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "イガ流の秘伝書",
+  "en": ""
+ },
+ {
+  "addr": "801341ac",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "お供え酒",
+  "en": ""
+ },
+ {
+  "addr": "801341cc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "北極星の印",
+  "en": ""
+ },
+ {
+  "addr": "801341ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "赤い貝がら",
+  "en": ""
+ },
+ {
+  "addr": "8013420c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "硬いウロコ",
+  "en": ""
+ },
+ {
+  "addr": "8013422c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ミスリル",
+  "en": ""
+ },
+ {
+  "addr": "8013424c",
+  "bytes": 6,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "氷水晶",
+  "en": ""
+ },
+ {
+  "addr": "8013426c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "けはえ薬",
+  "en": ""
+ },
+ {
+  "addr": "8013428c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "サングラス",
+  "en": ""
+ },
+ {
+  "addr": "801342ac",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "メタルパーツ",
+  "en": ""
+ },
+ {
+  "addr": "801342cc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "死を呼ぶ骨",
+  "en": ""
+ },
+ {
+  "addr": "801342ec",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "サイバーパーツ",
+  "en": ""
+ },
+ {
+  "addr": "8013430c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "メガハンド",
+  "en": ""
+ },
+ {
+  "addr": "8013432c",
+  "bytes": 4,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "銀玉",
+  "en": ""
+ },
+ {
+  "addr": "8013434c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "メタルアーマー",
+  "en": ""
+ },
+ {
+  "addr": "8013436c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "チェンソー",
+  "en": ""
+ },
+ {
+  "addr": "8013438c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "小さな槍",
+  "en": ""
+ },
+ {
+  "addr": "801343ac",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "愛のばんそうこう",
+  "en": ""
+ },
+ {
+  "addr": "801343cc",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ビームガン",
+  "en": ""
+ },
+ {
+  "addr": "801343ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "金のバナナ",
+  "en": ""
+ },
+ {
+  "addr": "8013440c",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "謎のタマゴ",
+  "en": ""
+ },
+ {
+  "addr": "8013442c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "奇跡のルビー",
+  "en": ""
+ },
+ {
+  "addr": "8013444c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ビートルダイヤ",
+  "en": ""
+ },
+ {
+  "addr": "8013446c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "サンゴのお守り",
+  "en": ""
+ },
+ {
+  "addr": "8013448c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "月光の鏡",
+  "en": ""
+ },
+ {
+  "addr": "801344ac",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "湖のぬしの笛",
+  "en": ""
+ },
+ {
+  "addr": "801344cc",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ぼろい釣ざお",
+  "en": ""
+ },
+ {
+  "addr": "801344ec",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "すごい釣ざお",
+  "en": ""
+ },
+ {
+  "addr": "8013450c",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "レオモン族の石板",
+  "en": ""
+ },
+ {
+  "addr": "8013452c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "館のカギ",
+  "en": ""
+ },
+ {
+  "addr": "8013454c",
+  "bytes": 8,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "はぐるま",
+  "en": ""
+ },
+ {
+  "addr": "8013456c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "雨ふり草の実",
+  "en": ""
+ },
+ {
+  "addr": "8013458c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "血のしたたる肉",
+  "en": ""
+ },
+ {
+  "addr": "801345ac",
+  "bytes": 16,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "れいぞうこのカギ",
+  "en": ""
+ },
+ {
+  "addr": "801345cc",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "古代文字解読機",
+  "en": ""
+ },
+ {
+  "addr": "801345ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "ギガハンド",
+  "en": ""
+ },
+ {
+  "addr": "8013460c",
+  "bytes": 14,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "高貴なたてがみ",
+  "en": ""
+ },
+ {
+  "addr": "8013462c",
+  "bytes": 12,
+  "max": 19,
+  "what": "item name",
+  "refs": "none",
+  "ja": "メタルバナナ",
+  "en": ""
+ },
+ {
+  "addr": "80135768",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "シーラ岬",
+  "en": ""
+ },
+ {
+  "addr": "80135774",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "竜の目の湖ほとり",
+  "en": ""
+ },
+ {
+  "addr": "80135788",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ドリルトンネル入り口",
+  "en": ""
+ },
+ {
+  "addr": "801357a0",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "デジブリッジ",
+  "en": ""
+ },
+ {
+  "addr": "801357b0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "トロピカジャングル",
+  "en": ""
+ },
+ {
+  "addr": "801357c4",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "マングローブ域",
+  "en": ""
+ },
+ {
+  "addr": "801357d4",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ミハラシ山道",
+  "en": ""
+ },
+ {
+  "addr": "801357e4",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "はじまりの街入り口",
+  "en": ""
+ },
+ {
+  "addr": "801357f8",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ミハラシ台",
+  "en": ""
+ },
+ {
+  "addr": "80135804",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ミハラシすそ野",
+  "en": ""
+ },
+ {
+  "addr": "80135814",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ミハラシ山・ホウシ域",
+  "en": ""
+ },
+ {
+  "addr": "8013582c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ドリルトンネル",
+  "en": ""
+ },
+ {
+  "addr": "8013583c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ドリルトンネル地下２階",
+  "en": ""
+ },
+ {
+  "addr": "80135854",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ドリルトンネル地下３階",
+  "en": ""
+ },
+ {
+  "addr": "8013586c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ドリモゲモン居住区",
+  "en": ""
+ },
+ {
+  "addr": "80135880",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "オーバーデル",
+  "en": ""
+ },
+ {
+  "addr": "80135890",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "オーバーデル墓地",
+  "en": ""
+ },
+ {
+  "addr": "801358a4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "グレートキャニオン入り口",
+  "en": ""
+ },
+ {
+  "addr": "801358c0",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "グレートキャニオン上層",
+  "en": ""
+ },
+ {
+  "addr": "801358d8",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "グレ大橋",
+  "en": ""
+ },
+ {
+  "addr": "801358e4",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "トリデ入り口",
+  "en": ""
+ },
+ {
+  "addr": "801358f4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "グレートキャニオン下層",
+  "en": ""
+ },
+ {
+  "addr": "8013590c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "オーガトリデ",
+  "en": ""
+ },
+ {
+  "addr": "8013591c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "モノクロ店",
+  "en": ""
+ },
+ {
+  "addr": "80135928",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "闇貴族の館",
+  "en": ""
+ },
+ {
+  "addr": "80135934",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "闇貴族の館地下",
+  "en": ""
+ },
+ {
+  "addr": "80135944",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "地下実験場",
+  "en": ""
+ },
+ {
+  "addr": "80135950",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ギアサバンナ",
+  "en": ""
+ },
+ {
+  "addr": "80135960",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ダイノ古代境入り口",
+  "en": ""
+ },
+ {
+  "addr": "80135974",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ダイノ古代境時静域",
+  "en": ""
+ },
+ {
+  "addr": "80135988",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ダイノ古代境時急域",
+  "en": ""
+ },
+ {
+  "addr": "8013599c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "フリーズランド",
+  "en": ""
+ },
+ {
+  "addr": "801359ac",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "アイスサンクチュアリ",
+  "en": ""
+ },
+ {
+  "addr": "801359c4",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "グリーンジム",
+  "en": ""
+ },
+ {
+  "addr": "801359d4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "レオモン先祖の洞くつ",
+  "en": ""
+ },
+ {
+  "addr": "801359ec",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ミスティツリーズ",
+  "en": ""
+ },
+ {
+  "addr": "80135a00",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "グレートキャニオン",
+  "en": ""
+ },
+ {
+  "addr": "80135a14",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ゲッコー湿地",
+  "en": ""
+ },
+ {
+  "addr": "80135a24",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "ダイオン郷",
+  "en": ""
+ },
+ {
+  "addr": "80135a30",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "はじまりの街",
+  "en": ""
+ },
+ {
+  "addr": "80135a40",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ケンタル医院",
+  "en": ""
+ },
+ {
+  "addr": "80135a50",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "レストラン",
+  "en": ""
+ },
+ {
+  "addr": "80135a5c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "アイテムショップ",
+  "en": ""
+ },
+ {
+  "addr": "80135a70",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ジジモンの家",
+  "en": ""
+ },
+ {
+  "addr": "80135a80",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ひみつアイテムショップ",
+  "en": ""
+ },
+ {
+  "addr": "80135a98",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "おもちゃのまち",
+  "en": ""
+ },
+ {
+  "addr": "80135aa8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ひみつの海岸洞",
+  "en": ""
+ },
+ {
+  "addr": "80135ab8",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ファクトリアルタウン",
+  "en": ""
+ },
+ {
+  "addr": "80135ad0",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "バードラ運送",
+  "en": ""
+ },
+ {
+  "addr": "80135ae0",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "闘技場ロビー",
+  "en": ""
+ },
+ {
+  "addr": "80135af0",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "宝探し屋",
+  "en": ""
+ },
+ {
+  "addr": "80135afc",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ゴミの山",
+  "en": ""
+ },
+ {
+  "addr": "80135b08",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ビートランド",
+  "en": ""
+ },
+ {
+  "addr": "80135b18",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ムゲンマウンテン",
+  "en": ""
+ },
+ {
+  "addr": "80135b2c",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "デジモンカーリング場",
+  "en": ""
+ },
+ {
+  "addr": "80135b44",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "おもちゃ館",
+  "en": ""
+ },
+ {
+  "addr": "80135b50",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ぬいぐるみハウス",
+  "en": ""
+ },
+ {
+  "addr": "80135b64",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ロボットハウス",
+  "en": ""
+ },
+ {
+  "addr": "80135b74",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "闇貴族の館・２階",
+  "en": ""
+ },
+ {
+  "addr": "80135b88",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "闇貴族の館・てんじょう裏",
+  "en": ""
+ },
+ {
+  "addr": "80135ba4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "闇貴族の館・地下",
+  "en": ""
+ },
+ {
+  "addr": "80135bb8",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "クネモンのねどこ",
+  "en": ""
+ },
+ {
+  "addr": "80135bcc",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "あみだ森",
+  "en": ""
+ },
+ {
+  "addr": "801373e4",
+  "bytes": 12,
+  "refs": "none",
+  "ja": "{05:00}{0C:00}戦闘配置",
+  "en": ""
+ },
+ {
+  "addr": "801373f4",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "育成配置",
+  "en": ""
+ },
+ {
+  "addr": "80137400",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "基本配置",
+  "en": ""
+ },
+ {
+  "addr": "8013740c",
+  "bytes": 18,
+  "refs": "hilo",
+  "ja": "本当に捨てますか？",
+  "en": ""
+ },
+ {
+  "addr": "80137434",
+  "bytes": 4,
+  "refs": "hilo",
+  "ja": "使う",
+  "en": ""
+ },
+ {
+  "addr": "8013743c",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "移動",
+  "en": ""
+ },
+ {
+  "addr": "80137444",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "せいり",
+  "en": ""
+ },
+ {
+  "addr": "8013744c",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "捨てる",
+  "en": ""
+ },
+ {
+  "addr": "801374e0",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "かんばん",
+  "en": ""
+ },
+ {
+  "addr": "801374ec",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "ベタモン",
+  "en": ""
+ },
+ {
+  "addr": "801374f8",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "シーラモン",
+  "en": ""
+ },
+ {
+  "addr": "80137504",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "タネモン",
+  "en": ""
+ },
+ {
+  "addr": "80137510",
+  "bytes": 8,
+  "refs": "ptr",
+  "ja": "パルモン",
+  "en": ""
+ },
+ {
+  "addr": "80137724",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "迷わずの森のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137738",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "迷わずの森・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137750",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "トロピカのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137764",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "トロピカ・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "8013777c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "ミハラシ山のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137790",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ミハラシ山・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801377a8",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ドリルトンネルのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801377c0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "オーガモンのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801377d4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "オーバーデル墓地のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801377f0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "キャニオンのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137804",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "オーガモンのテーマ２",
+  "en": ""
+ },
+ {
+  "addr": "8013781c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "よろず屋のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137830",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "オーガモンのテーマ３",
+  "en": ""
+ },
+ {
+  "addr": "80137848",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "溶岩洞のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137858",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "闇貴族の館のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "8013786c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "地下実験場のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137880",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ギアサバンナのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137898",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ギアサバンナ・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801378b4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "レオモンのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801378c8",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "アミダ森のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801378dc",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "アミダ森・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801378f4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "古代境時急域のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "8013790c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "古代境時急域・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137928",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "古代境時静域のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137940",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "古代境時静域・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "8013795c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "フリーズランドのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137974",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "フリーズ・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "8013798c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "かまくらのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801379a0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "カーリングのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801379b4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "サンクチュアリのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801379cc",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "サンクチュアリ下のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "801379e8",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ゲッコー湿地のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a00",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ゲッコー湿地・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a1c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ミスティツリーズのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a38",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ミスティ・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a50",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ワルモンザエモンのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a6c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "おもちゃのまちのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a84",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ファクトリアルのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137a9c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ファクトリー・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137ab8",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "下水道のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137ac8",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ゴミの山のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137adc",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ゴミの山・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137af4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ビートランドのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b0c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ビートランド・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b28",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ひみつの海岸洞のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b40",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ムゲンマウンテンのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b5c",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ラストルームのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b74",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "はじまりの街のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137b8c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "はじまりの街・夜のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137ba8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "トーナメント開始のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137bc4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "トーナメント進行のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137be0",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "トーナメント優勝のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137bfc",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "パートナー入場のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137c14",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "対戦相手入場のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137c2c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "闘技場バトルのテーマ１",
+  "en": ""
+ },
+ {
+  "addr": "80137c44",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "パートナー勝利のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137c5c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "パートナー敗北のテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137c74",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "闘技場バトルのテーマ２",
+  "en": ""
+ },
+ {
+  "addr": "80137c8c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "闘技場バトルのテーマ３",
+  "en": ""
+ },
+ {
+  "addr": "80137ca4",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "イベントバトルのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137cbc",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "ノーマルバトルのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137cd4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ノーマルバトルのテーマ２",
+  "en": ""
+ },
+ {
+  "addr": "80137cf0",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ラストバトルのテーマ",
+  "en": ""
+ },
+ {
+  "addr": "80137d08",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＤ",
+  "en": ""
+ },
+ {
+  "addr": "80137d14",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＣ",
+  "en": ""
+ },
+ {
+  "addr": "80137d20",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＢ",
+  "en": ""
+ },
+ {
+  "addr": "80137d2c",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＡ",
+  "en": ""
+ },
+ {
+  "addr": "80137d38",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＳ",
+  "en": ""
+ },
+ {
+  "addr": "80137d44",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "グレードＲ",
+  "en": ""
+ },
+ {
+  "addr": "80137d50",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バージョン１カップ",
+  "en": ""
+ },
+ {
+  "addr": "80137d64",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バージョン２カップ",
+  "en": ""
+ },
+ {
+  "addr": "80137d78",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バージョン３カップ",
+  "en": ""
+ },
+ {
+  "addr": "80137d8c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バージョン４カップ",
+  "en": ""
+ },
+ {
+  "addr": "80137da0",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "バージョンＯカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137db4",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ファイアーカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137dc8",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "グラップルカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137ddc",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "サンダーウインドカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137df4",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "クールカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e04",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ネイチャーカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e18",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "メタリックカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e2c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ダーティカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e3c",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "ダイノカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e4c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ウイングカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e5c",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "アニマルカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e6c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ヒューマンカップ",
+  "en": ""
+ },
+ {
+  "addr": "80137e80",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ビートルカップ",
+  "en": ""
+ },
+ {
+  "addr": "8013a354",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "あたらしく冒険を始める",
+  "en": ""
+ },
+ {
+  "addr": "8013a36c",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "冒険の続きをする",
+  "en": ""
+ },
+ {
+  "addr": "8013a380",
+  "bytes": 10,
+  "refs": "ptr",
+  "ja": "冒険を消す",
+  "en": ""
+ },
+ {
+  "addr": "8013a38c",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "メモリーカード対戦",
+  "en": ""
+ },
+ {
+  "addr": "8013a3a0",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "スロット１で冒険を始める",
+  "en": ""
+ },
+ {
+  "addr": "8013a3bc",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "スロット１から続きをする",
+  "en": ""
+ },
+ {
+  "addr": "8013a3d8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "スロット１の冒険を消す　",
+  "en": ""
+ },
+ {
+  "addr": "8013a3f4",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "メモリーカードを使わない",
+  "en": ""
+ },
+ {
+  "addr": "8013a410",
+  "bytes": 14,
+  "refs": "ptr",
+  "ja": "ゲーム中セーブ",
+  "en": ""
+ },
+ {
+  "addr": "8013a420",
+  "bytes": 18,
+  "refs": "ptr",
+  "ja": "対戦デジモンの登録",
+  "en": ""
+ },
+ {
+  "addr": "8013a434",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "スペシャルアイテム記録",
+  "en": ""
+ },
+ {
+  "addr": "8013a44c",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "メモリーカードチェック中",
+  "en": ""
+ },
+ {
+  "addr": "8013a468",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "データファイルをセーブ中",
+  "en": ""
+ },
+ {
+  "addr": "8013a484",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "データファイルロード中",
+  "en": ""
+ },
+ {
+  "addr": "8013a49c",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "データファイルコピー中",
+  "en": ""
+ },
+ {
+  "addr": "8013a4b4",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "データファイル消去中",
+  "en": ""
+ },
+ {
+  "addr": "8013a4cc",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "メモリーカードフォーマット中",
+  "en": ""
+ },
+ {
+  "addr": "8013a4ec",
+  "bytes": 16,
+  "refs": "ptr",
+  "ja": "ささっていません",
+  "en": ""
+ },
+ {
+  "addr": "8013a500",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "データエラー",
+  "en": ""
+ },
+ {
+  "addr": "8013a510",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "ぬきさししないでください",
+  "en": ""
+ },
+ {
+  "addr": "8013a52c",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "フォーマットされていません",
+  "en": ""
+ },
+ {
+  "addr": "8013a548",
+  "bytes": 20,
+  "refs": "ptr",
+  "ja": "ファイルがありません",
+  "en": ""
+ },
+ {
+  "addr": "8013a560",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "空きブロックがありません",
+  "en": ""
+ },
+ {
+  "addr": "8013a57c",
+  "bytes": 32,
+  "refs": "ptr",
+  "ja": "対戦デジモンが登録されていません",
+  "en": ""
+ },
+ {
+  "addr": "8013a5a0",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "アイテムがいっぱいです",
+  "en": ""
+ },
+ {
+  "addr": "8013a5b8",
+  "bytes": 24,
+  "refs": "ptr",
+  "ja": "すでにアイテムがあります",
+  "en": ""
+ },
+ {
+  "addr": "8013a5d4",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "番に新しい冒険を記録しますか？",
+  "en": ""
+ },
+ {
+  "addr": "8013a5f4",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "番の冒険の続きをしますか？　　",
+  "en": ""
+ },
+ {
+  "addr": "8013a614",
+  "bytes": 30,
+  "refs": "ptr",
+  "ja": "番の冒険を消しますか？　　　　",
+  "en": ""
+ },
+ {
+  "addr": "8013a634",
+  "bytes": 26,
+  "refs": "ptr",
+  "ja": "番の記録を読みこみますか？",
+  "en": ""
+ },
+ {
+  "addr": "8013a650",
+  "bytes": 28,
+  "refs": "ptr",
+  "ja": "番のデータにアイテムを追加？",
+  "en": ""
+ },
+ {
+  "addr": "8013a670",
+  "bytes": 12,
+  "refs": "ptr",
+  "ja": "冒険を始める",
+  "en": ""
+ },
+ {
+  "addr": "8013a680",
+  "bytes": 22,
+  "refs": "ptr",
+  "ja": "メモリーカード対戦体験",
+  "en": ""
+ },
+ {
+  "addr": "8013a698",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "メモリーカードとコントローラを",
+  "en": ""
+ },
+ {
+  "addr": "8013a6b8",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "ぬきさし　しないでください。",
+  "en": ""
+ },
+ {
+  "addr": "8013a6d8",
+  "bytes": 42,
+  "refs": "hilo",
+  "ja": "メモリーカードを使ってのセーブはできません",
+  "en": ""
+ },
+ {
+  "addr": "8013a704",
+  "bytes": 38,
+  "refs": "hilo",
+  "ja": "途中でメモリーカードをさしてもセーブは",
+  "en": ""
+ },
+ {
+  "addr": "8013a72c",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "できないのでご注意ください。",
+  "en": ""
+ },
+ {
+  "addr": "8013a74c",
+  "bytes": 36,
+  "refs": "hilo",
+  "ja": "本体の電源を切ったり、リセットすると",
+  "en": ""
+ },
+ {
+  "addr": "8013a774",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "冒険の内容は消えてしまいます。",
+  "en": ""
+ },
+ {
+  "addr": "8013a794",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "はいいえ",
+  "en": ""
+ },
+ {
+  "addr": "8013a7a0",
+  "bytes": 18,
+  "refs": "hilo",
+  "ja": "使用されていません",
+  "en": ""
+ },
+ {
+  "addr": "8013a7b4",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "スロット１のメモリーカードが",
+  "en": ""
+ },
+ {
+  "addr": "8013a7d4",
+  "bytes": 20,
+  "refs": "hilo",
+  "ja": "未フォーマットです。",
+  "en": ""
+ },
+ {
+  "addr": "8013a7ec",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "フォーマットを行ないますか？",
+  "en": ""
+ },
+ {
+  "addr": "8013a80c",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "スロット１のメモリーカードに",
+  "en": ""
+ },
+ {
+  "addr": "8013a82c",
+  "bytes": 12,
+  "refs": "hilo",
+  "ja": "このまま寝る",
+  "en": ""
+ },
+ {
+  "addr": "8013a83c",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "セーブして寝る",
+  "en": ""
+ },
+ {
+  "addr": "8013a84c",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "データファイルは上書きされます",
+  "en": ""
+ },
+ {
+  "addr": "8013a86c",
+  "bytes": 32,
+  "refs": "hilo",
+  "ja": "データファイルをセーブしますか？",
+  "en": ""
+ },
+ {
+  "addr": "8013a890",
+  "bytes": 26,
+  "refs": "hilo",
+  "ja": "スロット１にプレイヤー１の",
+  "en": ""
+ },
+ {
+  "addr": "8013a8ac",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "対戦用デジモンデータの入った",
+  "en": ""
+ },
+ {
+  "addr": "8013a8cc",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "メモリーカードをさしてください",
+  "en": ""
+ },
+ {
+  "addr": "8013a8ec",
+  "bytes": 10,
+  "refs": "hilo",
+  "ja": "はいいいえ",
+  "en": ""
+ },
+ {
+  "addr": "8013a8f8",
+  "bytes": 36,
+  "refs": "hilo",
+  "ja": "このデジモンを登録しますか？はいいえ",
+  "en": ""
+ },
+ {
+  "addr": "8013a920",
+  "bytes": 24,
+  "refs": "hilo",
+  "ja": "登録番号を選んでください",
+  "en": ""
+ },
+ {
+  "addr": "8013a93c",
+  "bytes": 12,
+  "refs": "hilo",
+  "ja": "を登録します",
+  "en": ""
+ },
+ {
+  "addr": "8013a94c",
+  "bytes": 40,
+  "refs": "hilo",
+  "ja": "よろしいですか？　　　　　　　　はいいえ",
+  "en": ""
+ },
+ {
+  "addr": "8013a978",
+  "bytes": 32,
+  "refs": "hilo",
+  "ja": "対戦デジモンの登録をすると同時に",
+  "en": ""
+ },
+ {
+  "addr": "8013a99c",
+  "bytes": 30,
+  "refs": "hilo",
+  "ja": "データファイルもセーブされます",
+  "en": ""
+ },
+ {
+  "addr": "8013a9bc",
+  "bytes": 42,
+  "refs": "hilo",
+  "ja": "メモリーカードを使わずにゲームを始めたので",
+  "en": ""
+ },
+ {
+  "addr": "8013a9e8",
+  "bytes": 34,
+  "refs": "hilo",
+  "ja": "対戦デジモンの登録は、できません。",
+  "en": ""
+ },
+ {
+  "addr": "8013aa0c",
+  "bytes": 28,
+  "refs": "hilo",
+  "ja": "冒険の記録をセーブしますか？",
+  "en": ""
+ },
+ {
+  "addr": "8013aa2c",
+  "bytes": 38,
+  "refs": "hilo",
+  "ja": "幼年期のデジモンなので、メモリーカード",
+  "en": ""
+ },
+ {
+  "addr": "8013aa54",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "対戦用に登録できません",
+  "en": ""
+ },
+ {
+  "addr": "8013aa6c",
+  "bytes": 26,
+  "refs": "hilo",
+  "ja": "スロット１にゲームデータの",
+  "en": ""
+ },
+ {
+  "addr": "8013aa88",
+  "bytes": 22,
+  "refs": "hilo",
+  "ja": "入ったメモリーカードを",
+  "en": ""
+ },
+ {
+  "addr": "8013aaa0",
+  "bytes": 14,
+  "refs": "hilo",
+  "ja": "さしてください",
+  "en": ""
+ },
+ {
+  "addr": "8013aab0",
+  "bytes": 12,
+  "refs": "hilo",
+  "ja": "－－－－－－",
+  "en": ""
+ },
+ {
+  "addr": "8013ab00",
+  "bytes": 12,
+  "refs": "hilo",
+  "ja": "しゅじんこう",
+  "en": ""
+ },
+ {
+  "addr": "8013ab10",
+  "bytes": 8,
+  "refs": "hilo",
+  "ja": "デジモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ab2c",
+  "bytes": 20,
+  "refs": "hilo",
+  "ja": "0123456789ABCDEF　０",
+  "en": ""
+ },
+ {
+  "addr": "8013ab42",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　１",
+  "en": ""
+ },
+ {
+  "addr": "8013ab48",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　２",
+  "en": ""
+ },
+ {
+  "addr": "8013ab4e",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　３",
+  "en": ""
+ },
+ {
+  "addr": "8013ab54",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　４",
+  "en": ""
+ },
+ {
+  "addr": "8013ab5a",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　５",
+  "en": ""
+ },
+ {
+  "addr": "8013ab60",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　６",
+  "en": ""
+ },
+ {
+  "addr": "8013ab66",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　７",
+  "en": ""
+ },
+ {
+  "addr": "8013ab6c",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　８",
+  "en": ""
+ },
+ {
+  "addr": "8013ab72",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "　９",
+  "en": ""
+ },
+ {
+  "addr": "8013ab78",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１０",
+  "en": ""
+ },
+ {
+  "addr": "8013ab7e",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１１",
+  "en": ""
+ },
+ {
+  "addr": "8013ab84",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１２",
+  "en": ""
+ },
+ {
+  "addr": "8013ab8a",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１３",
+  "en": ""
+ },
+ {
+  "addr": "8013ab90",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１４",
+  "en": ""
+ },
+ {
+  "addr": "8013ab96",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１５",
+  "en": ""
+ },
+ {
+  "addr": "8013ae10",
+  "bytes": 64,
+  "refs": "hilo",
+  "ja": "デジモン　　　　　　　　　　　　　　　　　　　　　　　　　　　　",
+  "en": ""
+ },
+ {
+  "addr": "8013b344",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "hilo",
+  "ja": "しゅじんこう",
+  "en": ""
+ },
+ {
+  "addr": "8013b378",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ボタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b3ac",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "コロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b3e0",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アグモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b414",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b448",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "グレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b47c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "デビモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b4b0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エアドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b4e4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ティラノモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b518",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b54c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b580",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヌメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b5b4",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルグレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b5e8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "マメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b61c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "もんざえモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b650",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "プニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b684",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ツノモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b6b8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ガブモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b6ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エレキモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b720",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "カブテリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b754",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エンジェモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b788",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "バードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b7bc",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ガルルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b7f0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユキダルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b824",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ホエーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b858",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベジーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b88c",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スカルグレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b8c0",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルマメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b8f4",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベーダモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b928",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ポヨモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b95c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "トコモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b990",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "パタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b9c4",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "クネモン",
+  "en": ""
+ },
+ {
+  "addr": "8013b9f8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ba2c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "オーガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ba60",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シェルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ba94",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ケンタルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bac8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "バケモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bafc",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ドリモゲモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bb30",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スカモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bb64",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アンドロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bb98",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ギロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bbcc",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エテモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bc00",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bc34",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "タネモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bc68",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ピヨモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bc9c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "パルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bcd0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モノクロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bd04",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "レオモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bd38",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シーラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bd6c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "コカトリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bda0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "クワガーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bdd4",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モジャモン",
+  "en": ""
+ },
+ {
+  "addr": "8013be08",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ナニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013be3c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メガドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013be70",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ピッコロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bea4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "デジタマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bed8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ペンモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bf0c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "イガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bf40",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ホウオウモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bf74",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "Ｈカブテリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bfa8",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メガシードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013bfdc",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ウェアガルルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c010",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "パンジャモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c044",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ギガドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c078",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルエテモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c0ac",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヴァンデモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c0e0",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヤンマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c114",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゴツモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c148",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "フレアリザモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c17c",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ワルモンザエモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c1b0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユキアグモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c1e4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヒョーガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c218",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "プラチナスカモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c24c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ドクネモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c280",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シマユニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c2b4",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "タンクモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c2e8",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "レッドベジーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c31c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "Ｊモジャモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c350",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ニセドリモゲモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c384",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゴブリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c3b8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ツチダルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c3ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "サイケモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c420",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モドキベタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c454",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "トイアグモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c488",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ピッドモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c4bc",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アルラウモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c4f0",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゲレモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c524",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヴァーミリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c558",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "フーガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c58c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "テッカモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c5c0",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モリシェルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c5f4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ガードロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c628",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ムーチョモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c65c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アイスモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c690",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アカトリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c6c4",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ツカイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c6f8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シャーマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c72c",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "クリアアグモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c760",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ザッソーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c794",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アイスデビモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c7c8",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ダークリザモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c7fc",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "サンドヤンマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c830",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スノーゴブリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c864",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ブルーメラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c898",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "グルルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c8cc",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "セーバードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c900",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ソウルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c934",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゴーレモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c968",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "オタマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c99c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゲコモン",
+  "en": ""
+ },
+ {
+  "addr": "8013c9d0",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "テントモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ca04",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ワルシードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ca38",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "インセキモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ca6c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "デジモン",
+  "en": ""
+ },
+ {
+  "addr": "8013caa0",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ムゲンドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cad4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アナログマン",
+  "en": ""
+ },
+ {
+  "addr": "8013cb08",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ジジモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cb3c",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "マーケット店主",
+  "en": ""
+ },
+ {
+  "addr": "8013cb70",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "トノサマゲコモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cba4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スカモン大王",
+  "en": ""
+ },
+ {
+  "addr": "8013cbd8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ジュレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cc0c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ハグルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cc40",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ブリキ人形",
+  "en": ""
+ },
+ {
+  "addr": "8013cc74",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ティラノ師匠",
+  "en": ""
+ },
+ {
+  "addr": "8013cca8",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ゴブリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ccdc",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ブラキモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cd10",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "プチメラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cd44",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cd78",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "グレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cdac",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "デビモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cde0",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エアドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ce14",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ティラノモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ce48",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ce7c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013ceb0",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヌメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cee4",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルグレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cf18",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "マメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cf4c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "もんざえモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cf80",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ガブモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cfb4",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エレキモン",
+  "en": ""
+ },
+ {
+  "addr": "8013cfe8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "カブテリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d01c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エンジェモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d050",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "バードラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d084",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ガルルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d0b8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユキダルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d0ec",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ホエーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d120",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベジーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d154",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スカルグレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d188",
+  "bytes": 14,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルマメモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d1bc",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ベーダモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d1f0",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "パタモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d224",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "クネモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d258",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ユニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d28c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "オーガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d2c0",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シェルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d2f4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ケンタルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d328",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "バケモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d35c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ドリモゲモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d390",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "スカモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d3c4",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "アンドロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d3f8",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ギロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d42c",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "エテモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d460",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ピヨモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d494",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "パルモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d4c8",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モノクロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d4fc",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "レオモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d530",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "シーラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d564",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "コカトリモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d598",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "クワガーモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d5cc",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "モジャモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d600",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ナニモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d634",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メガドラモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d668",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ピッコロモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d69c",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "デジタマモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d6d0",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "イガモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d704",
+  "bytes": 8,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ペンモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d738",
+  "bytes": 12,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "ヴァンデモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d76c",
+  "bytes": 10,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "グレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013d7a0",
+  "bytes": 16,
+  "max": 19,
+  "what": "digimon name",
+  "refs": "none",
+  "ja": "メタルグレイモン",
+  "en": ""
+ },
+ {
+  "addr": "8013df76",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "{0C:00}年日",
+  "en": ""
+ },
+ {
+  "addr": "8013df7e",
+  "bytes": 12,
+  "refs": "gp",
+  "ja": "{01:01}{01:01}{01:01}半人前",
+  "en": ""
+ },
+ {
+  "addr": "8013df8c",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "初級",
+  "en": ""
+ },
+ {
+  "addr": "8013df94",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "中級",
+  "en": ""
+ },
+ {
+  "addr": "8013df9c",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "一流",
+  "en": ""
+ },
+ {
+  "addr": "8013dfa4",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "天才",
+  "en": ""
+ },
+ {
+  "addr": "8013dfac",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "伝説",
+  "en": ""
+ },
+ {
+  "addr": "8013dffc",
+  "bytes": 12,
+  "refs": "gp",
+  "ja": "x|x|{10:10}{14:14}バグ",
+  "en": ""
+ },
+ {
+  "addr": "8013e00c",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "ウンチ",
+  "en": ""
+ },
+ {
+  "addr": "8013e014",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "覇王拳",
+  "en": ""
+ },
+ {
+  "addr": "8013e01c",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "獣王拳",
+  "en": ""
+ },
+ {
+  "addr": "8013e024",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "あわ",
+  "en": ""
+ },
+ {
+  "addr": "8013e02c",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "？？？",
+  "en": ""
+ },
+ {
+  "addr": "8013e07c",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "溶岩洞",
+  "en": ""
+ },
+ {
+  "addr": "8013e084",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "預り屋",
+  "en": ""
+ },
+ {
+  "addr": "8013e08c",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "下水道",
+  "en": ""
+ },
+ {
+  "addr": "8013e094",
+  "bytes": 6,
+  "refs": "ptr",
+  "ja": "裏次元",
+  "en": ""
+ },
+ {
+  "addr": "8013e0b8",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "はい",
+  "en": ""
+ },
+ {
+  "addr": "8013e0c0",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "いいえ",
+  "en": ""
+ },
+ {
+  "addr": "8013e0e4",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "はこ",
+  "en": ""
+ },
+ {
+  "addr": "8013e128",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ｄ",
+  "en": ""
+ },
+ {
+  "addr": "8013e12c",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ｃ",
+  "en": ""
+ },
+ {
+  "addr": "8013e130",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ｂ",
+  "en": ""
+ },
+ {
+  "addr": "8013e134",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ａ",
+  "en": ""
+ },
+ {
+  "addr": "8013e138",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ｓ",
+  "en": ""
+ },
+ {
+  "addr": "8013e13c",
+  "bytes": 2,
+  "refs": "ptr",
+  "ja": "Ｒ",
+  "en": ""
+ },
+ {
+  "addr": "8013e140",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "Ｖ１",
+  "en": ""
+ },
+ {
+  "addr": "8013e148",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "Ｖ２",
+  "en": ""
+ },
+ {
+  "addr": "8013e150",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "Ｖ３",
+  "en": ""
+ },
+ {
+  "addr": "8013e158",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "Ｖ４",
+  "en": ""
+ },
+ {
+  "addr": "8013e160",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＶＯ",
+  "en": ""
+ },
+ {
+  "addr": "8013e168",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＦＲ",
+  "en": ""
+ },
+ {
+  "addr": "8013e170",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＧＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e178",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＴＷ",
+  "en": ""
+ },
+ {
+  "addr": "8013e180",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＣＯ",
+  "en": ""
+ },
+ {
+  "addr": "8013e188",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＮＴ",
+  "en": ""
+ },
+ {
+  "addr": "8013e190",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＭＴ",
+  "en": ""
+ },
+ {
+  "addr": "8013e198",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＤＴ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1a0",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＤＹ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1a8",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＷＩ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1b0",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＡＮ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1b8",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＨＵ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1c0",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "ＢＴ",
+  "en": ""
+ },
+ {
+  "addr": "8013e1ec",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "ポーズ",
+  "en": ""
+ },
+ {
+  "addr": "8013e21c",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "２",
+  "en": ""
+ },
+ {
+  "addr": "8013e220",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "に",
+  "en": ""
+ },
+ {
+  "addr": "8013e224",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "が",
+  "en": ""
+ },
+ {
+  "addr": "8013e228",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "を",
+  "en": ""
+ },
+ {
+  "addr": "8013e22c",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "登録名",
+  "en": ""
+ },
+ {
+  "addr": "8013e234",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "種族",
+  "en": ""
+ },
+ {
+  "addr": "8013e23c",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "ＨＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e244",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "ＭＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e24c",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "攻撃力",
+  "en": ""
+ },
+ {
+  "addr": "8013e254",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "防御力",
+  "en": ""
+ },
+ {
+  "addr": "8013e25c",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "技１",
+  "en": ""
+ },
+ {
+  "addr": "8013e264",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "技２",
+  "en": ""
+ },
+ {
+  "addr": "8013e26c",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "技３",
+  "en": ""
+ },
+ {
+  "addr": "8013e274",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "番に",
+  "en": ""
+ },
+ {
+  "addr": "8013e27c",
+  "bytes": 2,
+  "refs": "gp",
+  "ja": "（",
+  "en": ""
+ },
+ {
+  "addr": "8013e280",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "）は",
+  "en": ""
+ },
+ {
+  "addr": "8013e304",
+  "bytes": 10,
+  "refs": "gp",
+  "ja": "{0A:0C}{10:00}取得金",
+  "en": ""
+ },
+ {
+  "addr": "8013e310",
+  "bytes": 4,
+  "refs": "gp",
+  "ja": "｛｝",
+  "en": ""
+ },
+ {
+  "addr": "8013e318",
+  "bytes": 6,
+  "refs": "gp",
+  "ja": "所持金",
+  "en": ""
+ },
+ {
+  "addr": "8013e358",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "にげろ",
+  "en": ""
+ },
+ {
+  "addr": "8013e360",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "にげる",
+  "en": ""
+ },
+ {
+  "addr": "8013e368",
+  "bytes": 2,
+  "refs": "none",
+  "ja": "！",
+  "en": ""
+ },
+ {
+  "addr": "8013e388",
+  "bytes": 7,
+  "refs": "none",
+  "ja": "C1はRC7",
+  "en": ""
+ },
+ {
+  "addr": "8013e390",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "２０",
+  "en": ""
+ },
+ {
+  "addr": "8013e398",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１５",
+  "en": ""
+ },
+ {
+  "addr": "8013e3a0",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "１０",
+  "en": ""
+ },
+ {
+  "addr": "8013e3a8",
+  "bytes": 2,
+  "refs": "none",
+  "ja": "５",
+  "en": ""
+ },
+ {
+  "addr": "8013e450",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "ＨＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e458",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "ＭＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e4dc",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "にげる",
+  "en": ""
+ },
+ {
+  "addr": "8013e668",
+  "bytes": 4,
+  "refs": "ptr",
+  "ja": "　ａ",
+  "en": ""
+ },
+ {
+  "addr": "8013e6b4",
+  "bytes": 10,
+  "refs": "none",
+  "ja": "{01:03}{05:00}ＷＩＮ",
+  "en": ""
+ },
+ {
+  "addr": "8013e6c0",
+  "bytes": 20,
+  "refs": "none",
+  "ja": "{03:040200}{04:01}{01:00}@,& {10:07}{03:008267}Ｐ",
+  "en": ""
+ },
+ {
+  "addr": "8013e6d8",
+  "bytes": 4,
+  "refs": "none",
+  "ja": "ＭＰ",
+  "en": ""
+ },
+ {
+  "addr": "8013e760",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "にげる",
+  "en": ""
+ },
+ {
+  "addr": "8013e848",
+  "bytes": 6,
+  "refs": "none",
+  "ja": "所持金",
+  "en": ""
+ },
+ {
+  "addr": "8013e86e",
+  "bytes": 8,
+  "refs": "none",
+  "ja": "{10:00}？？？",
+  "en": ""
+ }
+]

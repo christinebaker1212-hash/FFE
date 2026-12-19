@@ -1,0 +1,238 @@
+@12ebb0
+ has fallen ill!
+@12f3e0
+Your Tamer Level went up!!!
+@12f400
+Your Tamer Level went down!!!
+@12f420
+Congratulations!
+@12f438
+In recognition of your splendid achievements,
+@12f458
+you have been awarded a medal!
+@12ffbc
+Press ○ Button to enter Move Set Mode.
+@12ffdc
+Poison|Confusion|Paralysis|LCD
+@12fff0
+To leave Move Set Mode, press × Button.
+@13002c
+If three moves are not set yet, pick
+@130054
+When swapping, cancel with   Button and
+@13007c
+Choose Move Set Help and confirm with   Button. ○
+@1300a4
+ is a move chosen as a swappable move.
+@1300c8
+ is a move that can be swapped in (learned).
+@1300e8
+ is a move not yet learned (not learned).
+@13010c
+ is a move it can't swap in due to its nature.
+@13012c
+ is the move you are choosing to swap now.
+@1302e0
+Grade Battles Won
+@1302f0
+Version Cups Won
+@130304
+Type Cups Won
+@130310
+Special Cups Won
+@13031c
+100 Wins in Total
+@13032c
+All Moves Learned
+@130338
+All Digimon Raised
+@130348
+All Stats at MAX
+@130358
+Perfect Curling Score
+@130368
+100 Fish Caught
+@130378
+Ending
+@130388
+Town Fully Developed
+@130398
+Card Collection Complete
+@1303ac
+{} Maximum
+@1303b8
+10th Anniversary
+@1303c8
+Grade Battles D, C, B, A, S:
+@1303e8
+win them all.
+@1303f4
+VER 1, 2, 3, 4, 0: win them all.
+@13041c
+Fire, Grapple, Thunder Wind,
+@130448
+Nature, Cool, Metallic, Dirty Cups:
+@130474
+win them all.
+@130484
+Dino, Wing, Animal, Human Cups:
+@1304b0
+Win 100 tournaments (any will do).
+@1304d8
+Learn all 56 swappable moves in the move list.
+@130500
+Raise all 61 kinds of Digimon.
+@13051c
+Get all 6 stats of one Digimon
+@130540
+to MAX.
+@130550
+Get a perfect score at curling.
+@130568
+Catch 100 fish in total.
+@130584
+Defeat the final boss and see the ending once.
+@1305ac
+Get Jijimon's comment on reaching full development.
+@1305d8
+Collect every kind of Digimon card.
+@1305f4
+Make your {} 999999.
+@130610
+300 days have passed since the game began.
+@130660
+Amateur
+@13066c
+Beginner
+@130678
+Veteran
+@130684
+Super
+@130690
+Master
+@13148c
+Max HP
+@131498
+Max MP
+@1314a4
+Offense
+@1314b0
+Defense
+@1314bc
+Speed
+@1314c8
+Brains
+@1314ec
+Fire Tower
+@131500
+Prominence Beam
+@131514
+Spit Fire
+@131528
+Red Inferno
+@13153c
+Magma Bomb
+@131548
+Heat Wave
+@131558
+Infinity Burn
+@131570
+Meltdown
+@131580
+Thunder Justice
+@131598
+Spinning Shot
+@1315ac
+Electric Cloud
+@1315bc
+Megalo Spark
+@1315cc
+Static Elect
+@1315e4
+Wind Cutter
+@1315f8
+Confuse Storm
+@131610
+Hurricane
+@13161c
+Giga Freeze
+@13162c
+Ice Statue
+@131640
+Winter Blast
+@131654
+Ice Needle
+@131664
+Water Bullet
+@131678
+Aqua Magic
+@131688
+Aurora Freeze
+@13169c
+Teardrop
+@1316ac
+Power Crane
+@1316bc
+All Range Beam
+@1316d0
+Metal Sprinter
+@1316e4
+Pulse Laser
+@1316f4
+Delete Program
+@131708
+DG Dimension
+@13171c
+Full Potential
+@131730
+Reverse Program
+@131744
+Poison Powder
+@131758
+Mass Morph
+@131764
+Insect Plague
+@131778
+Charm Perfume
+@13178c
+Poison Claw
+@13179c
+Danger Sting
+@1317b4
+Green Trap
+@1317c8
+Tremor
+@1317d4
+Muscle Charge
+@1317e8
+War Cry
+@1317f8
+Mach Jab
+@131808
+Dynamite Kick
+@13181c
+Counter
+@131828
+Megaton Punch
+@131838
+Buster Dive
+@131848
+Super Stink Spray
+@131854
+High-Speed Poop Toss
+@131864
+Giant Poop Toss
+@131874
+Giant Poop Barrage
+@131888
+Poop Barrage
+@131898
+High-Speed Poop Barrage
+@1318ac
+Cooties Kick
+@1318c0
+Ultimate Poop Hellscape
+@1318d4
+Fire Breath
+@1318e8
+Baby Flame
