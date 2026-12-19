@@ -843,7 +843,6 @@ def patch_exe(exe):
     assert not hazards.check(code, CODE), 'load-delay hazard at ' + ' '.join(hex(a) for a in hazards.check(code, CODE))
     code += b''.join(struct.pack('<HBB', c, ord(a), 0) for c, a in FW_SYMS) + bytes(4)
     assert CODE + len(code) <= GFX_DATA, hex(CODE + len(code))
-    put(BTL_DROP, BTL_DROP_TEXT + bytes(FONT - BTL_DROP - len(BTL_DROP_TEXT)))
     # keep the controller-button icons (SJIS ａｂｃｄ = circle, cross, square,
     # triangle) by moving them into kept slots the English never uses (々 『 』 and
     # the unused 0xffff entry)
@@ -856,6 +855,7 @@ def patch_exe(exe):
     # clear reclaimed region, then write code/font/state
     put(FREE_START, bytes(FREE_END - FREE_START))
     put(CODE, code)
+    put(BTL_DROP, BTL_DROP_TEXT + bytes(FONT - BTL_DROP - len(BTL_DROP_TEXT)))   # after the clear
     ft = font.table()
     assert len(ft) == 96 * 24
     put(FONT, ft)
