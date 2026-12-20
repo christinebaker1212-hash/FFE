@@ -1897,3 +1897,21 @@ def patch_menus(exe):
     patch_vsreg(exe)
     patch_cardtitle(exe)
     patch_status_cond(exe)
+    patch_sleepmenu(exe)
+
+
+MENU_RECS = 0x8013ab9c          # per-menu records, 16 bytes: flag, rows, ..., x, y, w, h (s16 at +8)
+
+
+def patch_sleepmenu(exe):
+    """Bedtime prompt (menu 11): the window showed 84 px of each text row (7 kana);
+    "Sleep Without Saving" is 102 px. Rows, highlight and frame grow to 104 + 2 x 10 px
+    margins and stay centred on x 160."""
+    for a in (0x8010ac34, 0x8010ac6c):              # row slices (0x80109924: w at sp+0x14)
+        _rw(exe, a, 0x24020054, 0x24020068)          # w 84 -> 104
+        _rw(exe, a + 0x1c, 0x24050076, 0x2405006c)   # x 118 -> 108
+    _rw(exe, 0x8010aca8, 0x2404006c, 0x24040062)     # frame x 108 -> 98
+    _rw(exe, 0x8010acb0, 0x24060068, 0x2406007c)     # frame w 104 -> 124
+    o = off(MENU_RECS + 11 * 16 + 8)
+    assert struct.unpack_from('<4h', exe, o) == (118, 106, 84, 12)
+    struct.pack_into('<4h', exe, o, 108, 106, 104, 12)
