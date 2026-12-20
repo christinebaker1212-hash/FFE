@@ -336,7 +336,7 @@ def _homography(src, dst):
 
 
 def design_text(lines, font, w, h, ss=8, fill=0.86, width=0.94, gap=0.18, sx=1.0, sizes=None,
-                boxes=None, fonts=None):
+                boxes=None, fonts=None, sxs=None):
     """Lay the lines out flat in a w x h design rectangle at ss px per design px.
     Without boxes: one centred block, as large as fits (cap block <= fill * h, every line
     <= width * w; sizes = relative cap heights).  With boxes: each line is fitted on its
@@ -346,7 +346,7 @@ def design_text(lines, font, w, h, ss=8, fill=0.86, width=0.94, gap=0.18, sx=1.0
     W, Hh = int(round(w * ss)), int(round(h * ss))
     im = Image.new('L', (W, Hh), 0)
 
-    def glyph_img(t, f):
+    def glyph_img(t, f, sx=sx):
         l, tp, r, b = f.getbbox(t)
         g = Image.new('L', (r - l + 4, b - tp + 4), 0)
         ImageDraw.Draw(g).text((2 - l, 2 - tp), t, font=f, fill=255)
@@ -355,7 +355,7 @@ def design_text(lines, font, w, h, ss=8, fill=0.86, width=0.94, gap=0.18, sx=1.0
         hb = f.getbbox('H')
         return g, hb[1] - tp, hb[3] - hb[1]          # image, cap-top offset, cap height
 
-    def fit(t, path, bw, bh):
+    def fit(t, path, bw, bh, sx=sx):
         lo, hi = 4, 4000
         while hi - lo > 1:
             mid = (lo + hi) // 2
@@ -371,8 +371,9 @@ def design_text(lines, font, w, h, ss=8, fill=0.86, width=0.94, gap=0.18, sx=1.0
     if boxes:
         for k, (t, (u0, v0, u1, v1)) in enumerate(zip(lines, boxes)):
             path = FONTS.get((fonts or [font] * len(lines))[k], font)
-            f = fit(t, path, (u1 - u0) * ss, (v1 - v0) * ss)
-            g, off, cap = glyph_img(t, f)
+            sx_ = sxs[k] if sxs else sx
+            f = fit(t, path, (u1 - u0) * ss, (v1 - v0) * ss, sx_)
+            g, off, cap = glyph_img(t, f, sx_)
             cx, cy = (u0 + u1) / 2 * ss, (v0 + v1) / 2 * ss
             im.paste(g, (int(round(cx - g.width / 2)), int(round(cy - cap / 2 - off - 2))), g)
         return np.asarray(im, float) / 255
@@ -658,7 +659,7 @@ def blur(a, r):
 # 0.0014) but the lettering inside does not follow the arch: its supporting lines are
 # straight (top slope 0.018, bottom 0.0145).  Tubes: 2-3 px yellow cores; glow colour by
 # distance from the core sampled from the original.
-COLISEUM = dict(corners=[(362, 158.2), (498, 160.7), (498, 192.0), (362, 190.0)],
+COLISEUM = dict(corners=[(362, 158.2), (498, 160.7), (498, 192.0), (362, 190.0)], tubes=(8.0, 26.5, 7.0),
                 glow=[(240, 240, 24), (240, 104, 32), (240, 80, 40), (160, 56, 40), (112, 40, 32),
                       (56, 32, 32)])
 
@@ -689,26 +690,111 @@ def neon(a, pal, box, geom, lines, font, keep, glow, erase, fill=0.9, width=0.94
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
+def _arc(cx, cy, rx, ry, a0, a1, n=12):
+    t = np.radians(np.linspace(a0, a1, n))
+    return [(cx + rx * np.cos(v), cy - ry * np.sin(v)) for v in t]
+
+
+# Neon-tube capitals: centreline polylines in a unit cell (x 0..1, y 0..1, y down) and the
+# cell's relative width.  Rounded like bent glass tube.
+NEON_STROKES = {
+    'C': (0.62, [_arc(0.5, 0.5, 0.5, 0.5, 42, 318, 24)]),
+    'O': (0.66, [_arc(0.5, 0.5, 0.5, 0.5, 0, 360, 28)]),
+    'L': (0.5, [[(0, 0), (0, 1), (1, 1)]]),
+    'I': (0.0, [[(0, 0), (0, 1)]]),
+    'S': (0.6, [_arc(0.5, 0.25, 0.5, 0.25, 25, 270, 16) + _arc(0.5, 0.75, 0.5, 0.25, 90, -155, 16)[1:]]),
+    'E': (0.55, [[(1, 0), (0, 0), (0, 1), (1, 1)], [(0, 0.5), (0.85, 0.5)]]),
+    'U': (0.64, [[(0, 0)] + _arc(0.5, 0.6, 0.5, 0.4, 180, 360, 16) + [(1, 0)]]),
+    'M': (0.8, [[(0, 1), (0, 0), (0.5, 0.62), (1, 0), (1, 1)]]),
+}
+
+
+def neon_tubes(text, geom, box, v0, v1, gap, ss=4, drop=0.7):
+    """Distance (image px) from every subsample of box to the nearest tube centreline, and
+    the same for the glow, whose centre sits drop px lower (the measured red glow hangs
+    below the tubes).  Letters are laid out in design space between v0 and v1 and mapped
+    through geom, so the tubes follow the sign's perspective with constant thickness."""
+    x0, y0, x1, y1 = box
+    hgt = v1 - v0
+    ws = [NEON_STROKES[c][0] * hgt for c in text]
+    tot = sum(ws) + gap * (len(text) - 1)
+    u = (geom.w - tot) / 2
+    segs = []
+    for c, w_ in zip(text, ws):
+        for pl in NEON_STROKES[c][1]:
+            X, Y = geom.map(np.array([u + px * w_ for px, _ in pl]), np.array([v0 + py * hgt for _, py in pl]))
+            segs += [(X[i], Y[i], X[i + 1], Y[i + 1]) for i in range(len(pl) - 1)]
+        u += w_ + gap
+    H, W = (y1 - y0) * ss, (x1 - x0) * ss
+    yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
+    xx += x0; yy += y0
+
+    def field(dy):
+        d = np.full((H, W), 1e9)
+        for ax, ay, bx, by in segs:
+            vx, vy = bx - ax, by - ay
+            t = np.clip(((xx - ax) * vx + (yy - dy - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
+            d = np.minimum(d, np.hypot(xx - ax - t * vx, yy - dy - ay - t * vy))
+        return d
+    return field(0), field(drop), tot
+
+
 def coliseum(t):
-    """BETL02: neon コロシアム in the green-framed sign over the arena gate."""
+    """BETL02: neon コロシアム in the green-framed sign over the arena gate.  Measured: the
+    lettering band is straight (supporting lines 0.018 / 0.0145) although the frame arches;
+    tubes have a 2-px yellow core, then orange -> red glow over ~4 px above and ~5 px below.
+    The sign's interior is open: the dark wall shows through between the tubes."""
     a, pal = t.idx, t.pals[0]
     box = (356, 150, 506, 198)
     x0, y0, x1, y1 = box
-    rgb = pal[a[y0:y1, x0:x1]].astype(float)
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     green = (g > 120) & (r < 150)
     yellow = (r > 150) & (g > 150) & (b < 120)
     frame = dilate(green, 3)
     yy, xx = np.mgrid[y0:y1, x0:x1]
-    # inside the frame's measured inner arcs
     u = xx - 350.0
     inner = (yy - 145 > 1.52e-3 * u * u - 0.2437 * u + 16.2) & (yy - 145 < 1.372e-3 * u * u - 0.2045 * u + 52.8)
     inner &= (xx > 362) & (xx < 497)
-    warm = (r > 48) & (r - b > 16)
-    erase = dilate(warm | yellow, 1) & inner & ~green & ~(frame & yellow)
-    erase &= ~((rgb.sum(-1) > 450) & (b > 100))         # the lit arena roof stays
-    neon(a, pal, box, Geom(COLISEUM['corners']), ['COLISEUM'], 'tiltneon', inner & ~green,
-         COLISEUM['glow'], erase, fill=0.74, width=0.88)
+    keep = inner & ~green & ~(frame & yellow)
+    keep &= ~((rgb.sum(-1) > 450) & (b > 100))          # the lit arena roof stays
+    warm = (r > 40) & (r - b > 12)
+    erase = dilate(warm | yellow, 1) & keep
+    # the old glow lights almost the whole backing; rebuild it as the dark wall texture
+    # seen through the unlit gaps (inside ロ etc.), sampled at random (fixed seed)
+    clean = keep & ~dilate(warm | yellow, 1) & (rgb.sum(-1) < 160)
+    pool = sub[clean]
+    rng = np.random.default_rng(1)
+    bgi = np.where(erase, pool[rng.integers(0, len(pool), sub.shape)], sub)
+    bg = pal[bgi].astype(float)
+    geom = Geom(COLISEUM['corners'])
+    d, dg, _ = neon_tubes('COLISEUM', geom, box, *COLISEUM['tubes'])
+    # measured glow, by distance from the tube centre: below (red) and above (browner)
+    lo_ramp = [(1.0, (240, 128, 32)), (1.8, (240, 96, 48)), (2.6, (240, 64, 48)), (3.3, (232, 48, 40)),
+               (4.0, (144, 32, 24)), (4.8, (96, 32, 32)), (5.6, (56, 36, 32)), (6.3, None)]
+    hi_ramp = [(1.0, (240, 128, 32)), (1.8, (200, 112, 48)), (2.6, (160, 104, 56)), (3.3, (128, 88, 56)),
+               (4.0, (104, 72, 48)), (4.8, (72, 48, 40)), (5.6, (48, 36, 32)), (6.3, None)]
+    ramp = lo_ramp
+    ss = 4
+    bgs = np.repeat(np.repeat(bg, ss, 0), ss, 1)
+    above = np.clip((dg - d) / 0.7, 0, 1)[..., None]       # 1 straight above a tube
+
+    def paint(rp):
+        col = bgs.copy()
+        for (k0, c0), (k1, c1) in zip(rp, rp[1:]):
+            sel = (dg > k0) & (dg <= k1)
+            f = ((dg - k0) / (k1 - k0))[..., None]
+            c1_ = bgs if c1 is None else np.array(c1, float)
+            col = np.where(sel[..., None], np.maximum(bgs, np.array(c0, float) * (1 - f) + c1_ * f), col)
+        return col
+    col = paint(lo_ramp) * (1 - above) + paint(hi_ramp) * above
+    col = np.where((dg <= 1.0)[..., None], np.array(ramp[0][1], float), col)
+    core = np.clip((1.15 - d) / 0.3, 0, 1)[..., None]
+    col = col * (1 - core) + np.array((240, 240, 24), float) * core
+    out = col.reshape(y1 - y0, ss, x1 - x0, ss, 3).mean((1, 3))
+    touched = (erase | (np.abs(out - bg).sum(-1) > 4)) & keep
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 def shear_y(al, k):
@@ -839,7 +925,7 @@ NOREN = dict(corners=[(244, 2.7), (332, 12.6), (332, 38.3), (244, 25.6)],
 
 
 def noren(t, font='potta', lines=('WAITING', 'ROOM'), fill=0.92,
-          boxes=((1, 0.5, 87, 14.5), (29, 15.5, 58.5, 24.5))):
+          boxes=((1, 0.5, 87, 14.5), (27.5, 15.3, 59.5, 25.5)), sxs=(1.0, 0.8)):
     """Navy noren over the side door: pale pink dyed ひかえ -> WAITING ROOM."""
     a, pal = t.idx, t.pals[0]
     x0, y0, x1, y1 = 236, 0, 346, 50
@@ -863,7 +949,7 @@ def noren(t, font='potta', lines=('WAITING', 'ROOM'), fill=0.92,
     cols = np.array([c for _, c in NOREN['dye']], float)
     dye = np.stack([np.interp(lum, keys, cols[:, ch]) for ch in range(3)], -1)
     g = Geom(NOREN['corners'])
-    d = design_text(list(lines), font, g.w, g.h, fill=fill, boxes=boxes)
+    d = design_text(list(lines), font, g.w, g.h, fill=fill, boxes=boxes, sxs=sxs)
     al = warp_forward(d, g, (x0, y0, x1, y1)) * cloth * ~slit
     out = bg * (1 - al[..., None]) + dye * al[..., None]
     touched = m | (al > 0.04)
@@ -1025,27 +1111,54 @@ MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MA
 # (x, y) = TFS (x + dx, y + dy).  The edited TFS is copied across only where the atlas
 # matched the original TFS (palette 0) exactly, so neighbouring packed textures are untouched.
 # (found with an exact-match patch search over every atlas of the map)
-ATLAS_FROM_TFS = {'GIAS08': [(0, -40, -152), (0, -160, -104), (0, 72, -240)],
+ATLAS_FROM_TFS = {'GIAS08': [(0, -40, -152), (0, -48, -152), (0, -160, -104), (0, 72, -240)],
                   'BETL02': [(1, -352, -280)],
                   'ROOM13': [(0, 0, 0), (2, 16, -120)],
                   'ROOM19': [(0, 0, 0), (2, -176, -56)]}
 
 
-def tfs_copy(at, t0, t1, k, dx, dy):
-    a, pal = at.idx[k], at.pals[k]
-    h, w = a.shape
-    ys, xs = np.mgrid[0:h, 0:w]
-    ty, tx = ys - dy, xs - dx
-    ok = (ty >= 0) & (tx >= 0) & (ty < t0.idx.shape[0]) & (tx < t0.idx.shape[1])
-    ty, tx = np.where(ok, ty, 0), np.where(ok, tx, 0)
-    c0, c1 = t0.pals[0][t0.idx[ty, tx]], t1.pals[0][t1.idx[ty, tx]]
-    here = pal[a]
-    match = ok & (here == c0).all(-1)
-    nb = sum(shift(match.astype(int), dy_, dx_) for dy_ in (-1, 0, 1) for dx_ in (-1, 0, 1))
-    m = match & (nb >= 6) & here.any(-1) & (c0 != c1).any(-1)   # no stray coincidences
-    if m.any():
-        a[m] = quantize(pal, c1[m][None].astype(float), True)[0]
-    return int(m.sum())
+def tfs_copy(at, t0, t1, copies):
+    """Copy the TFS edit into the atlas copies [(atlas, dx, dy), ...].  An atlas pixel
+    belongs to the copy that matches the original TFS best over its 7x7 neighbourhood (so
+    overlapping or coincidental matches - flat black, say - never pull in the wrong part
+    of the sign); it is rewritten only if it matches that copy exactly and lies within
+    the region flooded from the copy's body (isolated chance matches are left alone)."""
+    n = 0
+    for k in sorted({c[0] for c in copies}):
+        a, pal = at.idx[k], at.pals[k]
+        here = pal[a]
+        h, w = a.shape
+        ys, xs = np.mgrid[0:h, 0:w]
+        best = np.zeros((h, w)); new = None; take = np.zeros((h, w), bool)
+        for kk, dx, dy in copies:
+            if kk != k:
+                continue
+            ty, tx = ys - dy, xs - dx
+            ok = (ty >= 0) & (tx >= 0) & (ty < t0.idx.shape[0]) & (tx < t0.idx.shape[1])
+            ty, tx = np.where(ok, ty, 0), np.where(ok, tx, 0)
+            c0, c1 = t0.pals[0][t0.idx[ty, tx]], t1.pals[0][t1.idx[ty, tx]]
+            match = ok & (here == c0).all(-1)
+            mi = match.astype(int)
+            sc = sum(shift(mi, j, i) for j in range(-3, 4) for i in range(-3, 4))
+            s3 = sum(shift(mi, j, i) for j in range(-1, 2) for i in range(-1, 2))
+            # the copy's body (7x7 mostly matching), flooded out through its own matching
+            # pixels to the edges and thin tips
+            cand = match & (s3 >= 4)
+            region = cand & (sc >= 30)
+            for _ in range(64):
+                grown = dilate(region, 1) & cand
+                if (grown == region).all():
+                    break
+                region = grown
+            win = region & (sc > best)
+            best = np.where(win, sc, best)
+            new = c1 if new is None else np.where(win[..., None], c1, new)
+            take = np.where(win, (c0 != c1).any(-1), take & ~win)
+        m = take & here.any(-1)
+        if m.any():
+            a[m] = quantize(pal, new[m][None].astype(float), True)[0]
+        n += int(m.sum())
+    return n
 
 
 ATLAS_EDITS = {
@@ -1077,7 +1190,7 @@ def apply(img):
         out[path] = nd
         if name in ATLAS_FROM_TFS:
             atl('/MAP/%s/%s.MAP' % (MAP_DIR[name], name),
-                lambda at: [tfs_copy(at, Tfs(d), t, *c) for c in ATLAS_FROM_TFS[name]])
+                lambda at: tfs_copy(at, Tfs(d), t, ATLAS_FROM_TFS[name]))
     for name, fn in ATLAS_EDITS.items():
         atl('/MAP/%s/%s.MAP' % (MAP_DIR[name], name), fn)
     atl('/MAP/MAP5/GIAS00.MAP', gear_board)
