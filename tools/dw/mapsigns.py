@@ -1508,7 +1508,46 @@ def tourney_hall(t):
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'OMOC08': graffiti,
+# FRZL06 signpost: two arrow boards on a lamp post, 流氷岬 (pale ice-blue, pointing
+# right / east) and 霧森 (green, pointing left / west; the sign's short form of Misty
+# Trees, as the post's examine text names it).  Boards measured twice: dark-board column
+# extents (closed, hole-filled, robust line fits) and a 9x grid read.  Right board flat,
+# y 69-85; left board top y = 0.1656x - 3.19, bottom y = 0.150x + 20.93 (grid: 0.12 /
+# 0.15).  Two lines per board in the full board height (the kanji were ~12 px tall).
+SIGNPOST = dict(cap=5.8, gap=1.6, font='semi', contrast=0.65, boards=(
+    dict(board=[(566.5, 69), (604, 69), (604, 86), (566.5, 86)],
+         text=[(566.5, 70.2), (604.5, 70.2), (604.5, 84.8), (566.5, 84.8)],
+         lines=('ICE FLOE', 'CAPE'), col=(208, 240, 240)),
+    dict(board=[(527, 84.2), (557, 89.2), (557, 104.6), (527, 100.0)],
+         text=[(528.5, 85.6), (557.5, 90.4), (557.5, 103.9), (528.5, 99.4)],
+         lines=('MISTY', 'TREES'), col=(88, 184, 96))))
+
+
+def signpost(a, pal):
+    from scipy import ndimage as nd
+    S = SIGNPOST
+    rgb = pal[a][..., :3].astype(int)
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] + 0.5
+    for B in S['boards']:
+        inb = in_quad(xx, yy, B['board'])
+        txt = inb & (rgb.max(-1) > 40)
+        _, (iy, ix) = nd.distance_transform_edt(~(inb & ~txt), return_indices=True)
+        a[txt] = a[iy[txt], ix[txt]]                          # bare board
+        geom = Geom(B['text'])
+        w, h, cap, gap = geom.w, geom.h, S['cap'], S['gap']
+        v0 = (h - (2 * cap + gap)) / 2
+        d = design_text(B['lines'], S['font'], w, h, ss=8, fill=1.0, width=1.0,
+                        boxes=[(0, v0, w, v0 + cap), (0, v0 + cap + gap, w, v0 + 2 * cap + gap)])
+        xs, ys = [p[0] for p in B['text']], [p[1] for p in B['text']]
+        box = (int(min(xs)) - 1, int(min(ys)) - 1, int(max(xs)) + 2, int(max(ys)) + 2)
+        cov = np.clip((warp_forward(d, geom, box) - 0.12) / (S['contrast'] - 0.12), 0, 1)
+        x0, y0, x1, y1 = box
+        out = pal[a[y0:y1, x0:x1]][..., :3] * (1 - cov[..., None]) + np.array(B['col'], float) * cov[..., None]
+        m = cov > 0.04
+        a[y0:y1, x0:x1][m] = quantize(pal, out[m][None])[0]
+
+
+TFS_EDITS = {'OMOC08': graffiti, 'FRZL06': lambda t: signpost(t.idx, t.pals[0]),
              'MAYO10': lambda t: notice_board(t.idx, t.pals[0], 'MAYO10'),
              'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0], 'MAYO11')),
              'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),

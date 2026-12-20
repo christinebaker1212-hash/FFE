@@ -485,6 +485,9 @@ Names keep official romanisations where the katakana is the creature name (Agumo
 | 闇貴族の館・地下 | Dark Noble's Mansion: Basement |
 | クネモンのねどこ | Kunemon's Nest |
 | あみだ森 | Amida Forest |
+| 流氷海岸 | Ice Floe Coast |
+| 流氷岬 | Ice Floe Cape (FRZL06 signpost) |
+| 霧森 | Misty Trees (signpost short form of ミスティツリーズ) |
 
 ## Tournaments
 
@@ -622,6 +625,23 @@ Redrawn image text (tools/dw/gfx.py, tools/dw/cards.py).
 | シングルバトル / チームバトル | SINGLE BATTLE / TEAM BATTLE | Memory Card Battle mode cards |
 | デジモン / ビートウッド / エキストラ コロシアム | DIGIMON / BEETLEWOOD / EXTRA COLISEUM | Memory Card Battle stages (ビート as in ビートランド Beetleland) |
 | card names | Digimon names as in the table above | 66 card name bars |
+
+## Map signage
+Redrawn background (TFS) and 3D-texture (MAP atlas) text (tools/dw/mapsigns.py).
+
+| Japanese | English | where |
+|---|---|---|
+| 公衆便所 | PUBLIC TOILET | GIAS08 |
+| 受付 / 待合室 | RECEPTION / WAITING ROOM | ROOM13, ROOM19 (LED sign, noren) |
+| コロシアム | COLISEUM | BETL02 neon arch and desk |
+| リサイクルショップ | RECYCLE SHOP | GIAS06B |
+| 雑貨屋 | GENERAL STORE | GCAN09 (and its atlas copy) |
+| ドリルトンネル / オーガトンネル | DRILL TUNNEL / OGRE TUNNEL | MAYO11 board and atlas |
+| 釣りモンのおきて | FISHERMON'S CODE ("Thou shalt not ...") | MAYO11, MAYO10 notice board |
+| 悪紋左衛門参上 | WARU- / MONZAEMON / WAS HERE! | OMOC08 wall graffiti |
+| 超重量 | SUPER / HEAVY | TRAI00 training boulder (brush paint) |
+| グリーン GYM | GREEN / GYM | TRAI00 signboard |
+| 霧森 / 流氷岬 | MISTY TREES / ICE FLOE CAPE | FRZL06 signpost |
 
 ## Judgment calls
 - 才 (age) has no unit in English; the number is shown alone next to the label.
