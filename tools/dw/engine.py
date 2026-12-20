@@ -46,7 +46,11 @@ ART_KINDS = ('a', 'an', 'some', 'pl', 'the', 'none')
 ART_PREFIX = (('a ', 'an ', 'some ', 'some ', 'the ', ''),                 # mode 0: in a sentence
               ('A ', 'An ', 'Some ', 'Some ', 'The ', ''),                 # mode 1: starts a sentence
               ("It's a ", "It's an ", "It's some ", "They're ", "It's the ", "It's "))  # mode 2
-STR_POOL = ART_END             # relocated EXE strings go here up to FREE_END
+# evolution path table, moved here and extended from ids 1..62 to 1..65 (patch_evo)
+EVO_PATH = ART_END
+EVO_PATH_OLD = 0x80138e5c      # 11 bytes per Digimon, index id - 1: from[5], to[6]
+EVO_PATH_N = 65
+STR_POOL = (EVO_PATH + 11 * EVO_PATH_N + 15) & ~15   # relocated EXE strings go here up to FREE_END
 
 LOADIMAGE = 0x8009486c
 TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
@@ -941,6 +945,7 @@ def patch_exe(exe):
     patch_menus(exe)
     patch_yesno(exe)
     patch_yearday(exe)
+    patch_evo(exe)
     return exe
 
 
@@ -1221,6 +1226,41 @@ def art_data():
             d += p.encode('ascii').ljust(12, b'\0')
     assert len(d) == ART_BUF - ART
     return bytes(d) + bytes(ART_END - ART_BUF)
+
+
+# ---- unused Digimon: Panjyamon (63), Gigadramon (64), MetalEtemon (65) ----
+# The path table (from/to lists) stops at id 62, so these three read the next table as
+# their evolution lists (Panjyamon -> Vegiemon or invalid ids 85/105/194, Gigadramon ->
+# Cockatrimon/Tokomon). The table is copied here with three proper rows added.
+EVO_PATH_REFS = (0x800c180c, 0x800c1890, 0x800c19e4, 0x800c1bf0, 0x800c2004, 0x800c21dc,
+                 0x800ff8d8, 0x801000a8, 0x801004cc)   # lui v0, 0x8014 / addiu v0, v0, -0x71a4
+FF = 0xff
+EVO_PATH_NEW = {
+    # Panjyamon is a Champion in this game (level 4, Champion stats, Noble Mane only on a
+    # Rookie): it gets the Ultimates of Leomon, its line in the anime and card game.
+    63: (FF, FF, FF, FF, FF, FF, FF, 40, 13, FF, FF),       # -> Andromon, Mamemon
+    64: (FF,) * 11,                                         # Gigadramon: Ultimate, no further
+    65: (FF,) * 11,                                         # MetalEtemon: Ultimate, no further
+}
+
+
+def evo_path_table(exe):
+    t = bytearray(exe[off(EVO_PATH_OLD):off(EVO_PATH_OLD) + 11 * 62])
+    for i in range(63, EVO_PATH_N + 1):
+        t += bytes(EVO_PATH_NEW[i])
+    return bytes(t)
+
+
+def patch_evo(exe):
+    def chk_put(addr, old, new):
+        assert struct.unpack_from('<I', exe, off(addr))[0] == old, hex(addr)
+        struct.pack_into('<I', exe, off(addr), new)
+    t = evo_path_table(exe)
+    exe[off(EVO_PATH):off(EVO_PATH) + len(t)] = t
+    hi, lo = (EVO_PATH + 0x8000) >> 16, EVO_PATH & 0xffff
+    for a in EVO_PATH_REFS:
+        chk_put(a - 4, 0x3c028014, 0x3c020000 | hi)
+        chk_put(a, 0x24428e5c, 0x24420000 | lo)
 
 
 def phrase_call(put_chk, at, src_reg, mode, dst_reg):

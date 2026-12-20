@@ -267,3 +267,29 @@ name_s2a / name_a2s.
   - Fishing "X was reeled in!" (FISH 0x8007ca30/ca84/cdcc/ce18): mode 1.
 - The article kind per item comes from translations/dw/item_articles.txt (table ART,
   128 bytes; prefixes at ART+128, 18 x 12 bytes).
+
+## Unused Digimon: Panjyamon (63), Gigadramon (64), MetalEtemon (65)
+- Digimon records 0x8013b344, 52 bytes (name[20], bones +20, radius +24, height +26,
+  type +28, level +29 (3 Rookie, 4 Champion, 5 Ultimate), specialties +30..32, drop item
+  +33, drop % +34, moves +35..). Partner id: *(0x8016c8b8); stats from 0x8016c8f0.
+- Evolution path table 0x80138e5c: 11 bytes per id (index id - 1): from[5], to[6]. It only
+  covers ids 1..62; ids 63..65 read the following table (Panjyamon -> Vegiemon or ids
+  85/105/194, Gigadramon -> Cockatrimon/Tokomon). engine.patch_evo copies it to EVO_PATH
+  with rows 63..65 and repoints the nine lui/addiu pairs (EVO_PATH_REFS).
+- Requirements table 0x801383dc (28 bytes, ids 0..62: bonus Digimon, HP/10, MP/10, Off, Def,
+  Spd, Brains, care mistakes, weight, discipline, happiness, battles, techs, flags +0x1a).
+  Only read for ids in a to-list, so 63..65 need no rows.
+- Evolution check 0x800ff898 (scores each to-list entry with 0x800ffa20, needs >= 3).
+- Evolution target stats 0x80138ac0 (14 bytes, ids 0..65): EVL_REL skips the stat change
+  for an item evolution (gp - 0x6c22 = 1, set by 0x800cccbc).
+- Item evolution 0x800cccbc: items 0x47..0x72 via table 0x801348cc[item - 71]; 0x7d Giga Hand
+  -> 64, 0x7e Noble Mane -> 63, 0x7f Metal Banana -> 65. The stage check is in the "will it
+  eat this" routine 0x800a9a9c: Noble Mane only on a Rookie, Giga Hand / Metal Banana only
+  on a Champion. Electric Ring (83) maps to id 0 (its text says WereGarurumon, which has no
+  record or model); it is not obtainable.
+- Digimon Chart slots 0x80130dc4 (8 bytes: x, y, icon u, v, CLUT; ids 1..61); the three have
+  no slot, so raising them does not show on the chart. Icon sheet ETCDAT/SBOY.TIM (VRAM
+  512,256).
+- Item spawns (DG.SCN): build_scn.patch_spawns. Script offsets in a spawn block count from
+  the script's base (a map's second script copy is a duplicate with its own base); a warp
+  (entrance, map) at 0x8015e210 loads the DG section numbered by the entrance.

@@ -680,3 +680,10 @@ Burned-in text in the STR movies (tools/dw/fmv.py, fmv_op1.py, fmv_op2.py).
 - "Press the Start / button to confirm." (VS) follows the dialogue's "Start button".
 - Player names are limited to 8 letters by the English name-entry keyboard (the original
   allowed 6 kana cells).
+- Item names in sentences take an article or plural form per item
+  (translations/dw/item_articles.txt): "Oh! It's a Digi-Mushroom!", "Oh! It's some Meat!",
+  "Oh! They're Sunglasses!".
+- Restored unused Digimon (see docs/dw-engine-notes.md): Panjyamon stays a Champion
+  (level 4) as the game's data defines it, although it is an Ultimate elsewhere in the
+  franchise; its onward evolutions are Leomon's (Andromon, Mamemon). Noble Mane, Giga Hand
+  and Metal Banana spawn at 5 % in Freezeland, the Dino Region and Tropica Jungle.
