@@ -46,14 +46,25 @@ class Atlases:
         offs = struct.unpack_from('<%dI' % n, self.d, 0)
         self.at = []          # (pixel offset, w, h)
         self.pals = []        # each TIM's own CLUT (usually the TFS palette)
+        self.raw = []         # the CLUT words (0x0000 = transparent, 0x8000 = opaque black)
         for o in offs:
             if o + 8 <= len(self.d) and struct.unpack_from('<2I', self.d, o) == (0x10, 9):
-                self.pals.append(_pal(struct.unpack_from('<256H', self.d, o + 20)))
+                self.raw.append(np.array(struct.unpack_from('<256H', self.d, o + 20)))
+                self.pals.append(_pal(self.raw[-1]))
                 q = o + 8 + struct.unpack_from('<I', self.d, o + 8)[0]
                 _, _, _, w, h = struct.unpack_from('<I4H', self.d, q)
                 self.at.append((q + 12, w * 2, h))
         self.idx = [np.frombuffer(bytes(self.d[p:p + w * h]), np.uint8).reshape(h, w).copy()
                     for p, w, h in self.at]
+
+    def qpal(self, k):
+        """Palette k for quantize(..., skip0=False): transparent entries made unreachable."""
+        p = self.pals[k].copy()
+        p[self.raw[k] == 0] = 1 << 12
+        return p
+
+    def opaque(self, k):
+        return self.raw[k][self.idx[k]] != 0
 
     def bytes(self):
         for (p, w, h), a in zip(self.at, self.idx):
@@ -1023,7 +1034,86 @@ LED_STROKES = {
     'I': [[(0, 0), (0, 1)]],
     'O': [[(0.25, 0), (0.75, 0), (1, 0.14), (1, 0.86), (0.75, 1), (0.25, 1), (0, 0.86), (0, 0.14), (0.25, 0)]],
     'N': [[(0, 1), (0, 0), (1, 1), (1, 0)]],
+    'G': [[(1, 0.14), (0.75, 0), (0.25, 0), (0, 0.14), (0, 0.86), (0.25, 1), (0.75, 1), (1, 0.86),
+           (1, 0.55), (0.55, 0.55)]],
+    'A': [[(0, 1), (0, 0.25), (0.3, 0), (0.7, 0), (1, 0.25), (1, 1)], [(0, 0.55), (1, 0.55)]],
+    'L': [[(0, 0), (0, 1), (1, 1)]],
+    'S': [[(1, 0.12), (0.75, 0), (0.25, 0), (0, 0.12), (0, 0.38), (0.25, 0.5), (0.75, 0.5), (1, 0.62),
+           (1, 0.88), (0.75, 1), (0.25, 1), (0, 0.88)]],
 }
+
+
+def stroke_runs(runs, geom, box, v0, v1, cw=4.0, gap=1.6, space=2.6, width=1.0, ss=8):
+    """Coverage of each run of text drawn with the single-stroke capitals (LED_STROKES) at
+    constant line width through geom: runs = [text, ...] laid out as one centred line
+    between design rows v0..v1.  Returns one coverage map per run."""
+    x0, y0, x1, y1 = box
+    adv = lambda c: 0.0 if c in 'I ' else cw
+    chars = ' '.join(runs)
+    tot = sum(adv(c) for c in chars) + sum(space if c == ' ' else gap for c in chars[1:]) \
+        - sum(gap for c in chars[1:] if False)
+    u = (geom.w - tot) / 2
+    H, W = (y1 - y0) * ss, (x1 - x0) * ss
+    yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
+    xx += x0; yy += y0
+    out = []
+    for k, run in enumerate(runs):
+        if k:
+            u += space
+        d = np.full((H, W), 1e9)
+        for j, c in enumerate(run):
+            if j:
+                u += gap
+            for pl in LED_STROKES[c]:
+                X, Y = geom.map(np.array([u + px * adv(c) for px, _ in pl]),
+                                np.array([v0 + py * (v1 - v0) for _, py in pl]))
+                for i in range(len(pl) - 1):
+                    ax, ay, bx, by = X[i], Y[i], X[i + 1], Y[i + 1]
+                    vx, vy = bx - ax, by - ay
+                    t = np.clip(((xx - ax) * vx + (yy - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
+                    d = np.minimum(d, np.hypot(xx - ax - t * vx, yy - ay - t * vy))
+            u += adv(c)
+        out.append((d <= width / 2).astype(float).reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3)))
+    return out
+
+
+# GCAN09 よろず屋 board (general store), measured twice: white board edges slope 0.092 /
+# 0.096, sides lean 0.107 / 0.116, the よろず glyph band 0.095 / 0.077 - one ~5.3 degree
+# rotation.  Black brush kana よろず + red 屋 (6 px tall) and illegible 1-2 px micro-print.
+# The atlas copy (GCAN09.MAP atlas 2) is a separate, brighter render of the same board.
+GSTORE = dict(tfs=dict(board=[(544.5, 69.0), (623.7, 76.3), (621.6, 94.7), (542.6, 87.1)]),
+              # the atlas texture is sheared, not rotated: top / bottom 0.094 / 0.096, sides vertical
+              atlas=dict(board=[(16.0, 117.3), (94.5, 124.6), (94.5, 143.0), (16.0, 135.5)]))
+
+
+def general_store(a, pal, board, box, ink_col, red_col, qpal=None):
+    """Black GENERAL + red STORE on the white board (mirrors black よろず + red 屋)."""
+    x0, y0, x1, y1 = box
+    qp = pal if qpal is None else qpal
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    g = Geom(board)
+    # text area: the board inset by ~3 px all round (keeps the border
+    # and the worn vignette)
+    ins = Geom(board)
+    q = [ins.map(np.array([u_]), np.array([v_])) for u_, v_ in ((3, 3), (g.w - 2.5, 3), (g.w - 2.5, g.h - 3), (3, g.h - 3))]
+    area = in_quad(xx, yy, [(float(p_[0][0]), float(p_[1][0])) for p_ in q])
+    lum = rgb.min(-1)
+    red = (rgb[..., 0] - rgb[..., 1] >= 24) & (rgb[..., 0] >= 100)
+    board_px = area & ~red & (lum >= np.percentile(lum[area], 35) - 12)
+    ink = area & ~board_px
+    m = dilate(ink, 1) & area
+    bgi = np.where(m, fill_nearest(sub, ~(area & ~m), 'h'), sub)
+    bg = pal[bgi].astype(float)
+    k, s_ = stroke_runs(['GENERAL', 'STORE'], g, box, g.h / 2 - 3.6, g.h / 2 + 3.4, cw=3.7, gap=1.55,
+                        space=3.0, width=1.25)
+    k, s_ = np.clip(k * 1.3, 0, 1), np.clip(s_ * 1.45, 0, 1)     # brush ink is opaque
+    out = bg * (1 - k[..., None]) + np.array(ink_col, float) * k[..., None]
+    out = out * (1 - s_[..., None]) + np.array(red_col, float) * s_[..., None]
+    touched = m | (np.maximum(k, s_) > 0.03)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(qp, np.clip(out, 0, 255), False), sub)
+
 
 
 def led_stroke_cov(text, quad, box, cw=4.0, gap=2.0, cap=0.86, width=1.05, ss=8):
@@ -1100,7 +1190,8 @@ def tourney_hall(t):
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
+TFS_EDITS = {'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
+             'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
 
 
 MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MAP15', 'GIAS08': 'MAP6',
@@ -1127,6 +1218,7 @@ def tfs_copy(at, t0, t1, copies):
     for k in sorted({c[0] for c in copies}):
         a, pal = at.idx[k], at.pals[k]
         here = pal[a]
+        solid = at.opaque(k)
         h, w = a.shape
         ys, xs = np.mgrid[0:h, 0:w]
         best = np.zeros((h, w)); new = None; take = np.zeros((h, w), bool)
@@ -1154,14 +1246,16 @@ def tfs_copy(at, t0, t1, copies):
             best = np.where(win, sc, best)
             new = c1 if new is None else np.where(win[..., None], c1, new)
             take = np.where(win, (c0 != c1).any(-1), take & ~win)
-        m = take & here.any(-1)
+        m = take & solid
         if m.any():
-            a[m] = quantize(pal, new[m][None].astype(float), True)[0]
+            a[m] = quantize(at.qpal(k), new[m][None].astype(float), False)[0]
         n += int(m.sum())
     return n
 
 
 ATLAS_EDITS = {
+    'GCAN09': lambda at: general_store(at.idx[2], at.pals[2], GSTORE['atlas']['board'], (8, 110, 104, 150),
+                                       (8, 8, 0), (248, 32, 32), at.qpal(2)),
 }
 
 
