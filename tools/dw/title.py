@@ -10,10 +10,12 @@ over; the outlines and shadow are rebuilt with the original widths. The red line
 same words and is dropped. The old logo pixels that the new one does not cover are
 inpainted from the picture around the logo (shift-copy, keeps the glow and the grid).
 """
+import struct
 import numpy as np
 from PIL import Image
 import tim
 import logos
+import newlogo
 from logos import depth, inpaint, text_mask
 
 PERIOD = 6
@@ -118,15 +120,32 @@ CFG = {
 }
 
 
+# where the DIGIMON WORLD logo (newlogo.py) goes: letters' width, centre
+LOGO = {'TITLE256': dict(width=250, centre=(162, 80)),
+        'TITLE2': dict(width=126, centre=(237, 190))}
+
+
 def build(name, data):
+    """Erase the katakana logo, rebuild the picture behind it (titlebg.py) and put the
+    DIGIMON WORLD logo over it, then rebuild the palette: the background keeps its
+    entries, the logo gets the entries freed by merging near-identical background colours."""
+    import titlebg
     d = bytearray(data)
     t = tim.Tim(d)
     img = logos.rgba_of(t)
     c = CFG[name]
-    fill, old = masks(img, c['region'], c.get('grey', False))
-    new = render(img, fill, old, c['box'], c['shear'], 'DIGIMON WORLD', c['white_w'], c['black_w'], c['shadow'],
-                 inner_white=c.get('inner_white', True), shadow_rgb=c.get('shadow_rgb'), erase_rgb=c.get('erase_rgb'))
-    logos.to_tim(t, new)
+    rgb = img[..., :3].astype(float)
+    if name == 'TITLE256':
+        fill, old = masks(img, c['region'])
+        rgb, old = titlebg.glow_grid(rgb, old)
+    else:
+        old = titlebg.wire_mask(img, c['region'])
+        rgb, old = titlebg.wireframe(rgb, old)
+    lg, x0, y0 = newlogo.place(LOGO[name]['width'], *LOGO[name]['centre'])
+    cov = newlogo.composite(rgb, lg, x0, y0)
+    idx, clut = newlogo.repalette(t.indices(), t.clut[0], np.clip(rgb, 0, 255), cov | old)
+    t.put_indices(idx.tolist())
+    struct.pack_into('<%dH' % len(clut), d, t.clut_off, *clut)
     return bytes(d)
 
 
