@@ -98,7 +98,7 @@ def rebuild(data, a, b, fc, tr, report, tag):
 # ---- item spawns for the evolution items of the unused Digimon ----
 # A field spawn block is
 #   24 00 6e 63               var 0x6e = random 0..99
-#   19 00 0b 00 6e PP 18 00 TT TT 19 00   if var 0x6e < PP (else go to TT = end of block)
+#   19 00 0b 00 6e PP 18 00 TT TT 19 00   if var 0x6e <= PP (else go to TT = end of block)
 #   74 II XX 00 ZZ 00         put item II on tile (XX, ZZ)
 # Freezeland FRZL14 (section 121) and Dino Region KODA07 (section 79) have a Wise Herb Berry
 # spawn at 0 %: those become Noble Mane (Panjyamon) and Giga Hand (Gigadramon). Tropica

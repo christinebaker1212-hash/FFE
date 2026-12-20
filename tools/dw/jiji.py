@@ -596,9 +596,9 @@ def strings():
     nl = b'\x0d\x00' + textenc.encode_line('`')
     end = b'\x0d\x00\x00\x00'
     s = [('S_ITS', b'"Its '), ('S_BUTITS', b'"But its '), ('S_AND', b' and '), ('S_COMMA', b', '),
-         ('S_IS', nl + b'is coming along nicely."' + end),
+         ('S_IS', b' is coming along nicely."' + end),          # one item: one line
          ('S_ARE', nl + b'are coming along nicely."' + end),
-         ('S_NEEDS', nl + b'needs '), ('S_NEED', nl + b'need ')]
+         ('S_NEEDS', b' needs '), ('S_NEED', nl + b'need ')]
     s += [('S_DEG%d' % i, d.encode('ascii') + end) for i, d in enumerate(DEGREE)]
     return s
 
@@ -647,9 +647,14 @@ def check_text():
         for pre in ('"Its ', '"But its '):
             if pre == '"But its ' and m == 63:
                 continue          # "But" needs a met stat, so at most five are short
-            worst = max(worst, textenc.line_w(pre + lst(m)))
-    for tail in ['`needs ' + DEGREE[2], '`are coming along nicely."']:
+            if bin(m).count('1') > 1:
+                worst = max(worst, textenc.line_w(pre + lst(m)))
+    for tail in ['`need ' + DEGREE[2], '`are coming along nicely."']:
         worst = max(worst, textenc.line_w(tail))
+    for nm in STATS:              # a single item stays on one line
+        worst = max(worst, textenc.line_w('"Its %s is coming along nicely."' % nm))
+        for d in DEGREE:
+            worst = max(worst, textenc.line_w('"But its %s needs %s' % (nm, d)))
     assert worst <= 252, worst
     return worst
 
@@ -723,7 +728,7 @@ def script(at, old, tx):
         c = conds[0] + b''.join(bytes((x[0] | 0x40,)) + x[1:] for x in conds[1:])
         return [B('19 00') + c + B('18 00')]
     EQ = lambda v, n: cond(0x08, v, n)
-    LT = lambda v, n: cond(0x0b, v, n)
+    LT = lambda v, n: cond(0x0b, v, n - 1)      # op 0b tests var <= K
     T = lambda k: ('T', k)
     G = lambda l: ('G', l)
     L = lambda l: ('L', l)

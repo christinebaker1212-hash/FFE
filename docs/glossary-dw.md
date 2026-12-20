@@ -700,3 +700,11 @@ Burned-in text in the STR movies (tools/dw/fmv.py, fmv_op1.py, fmv_op2.py).
   RECEPTION: nine letters would be about 2 px each there and unreadable.
 - The shop windows' "×" after the Bits / Merit Points totals is not in the English font
   (it printed as nothing), so it was dropped from those two rows.
+- Jijimon's talk menu ("Town Status" / "Advice" / "Nothing") is new: it replaces only his
+  fallback Prosperity talk, so story events and new-arrival comments still come first, and
+  "Town Status" runs the original Prosperity lines unchanged. "Advice" names the closest form
+  (the one the game would pick, or the best-scoring one), but gives stats only as rough
+  averages (100 / 1000 for Mature, 400 / 4000 for Perfect) and the shortfall as "just a little
+  / some / a good deal more work". The Numemon warning describes it ("Slimy, smelly, living in
+  the sewers...") without naming it. A "fewer battles" hint was dropped: no form's at-most
+  battle limit can be the missing bonus point (the other bonus checks pass first).

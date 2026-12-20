@@ -44,6 +44,11 @@ Digimon Chart.
   like Greymon or Angemon allow almost none; Meramon or Ogremon want some.
 - The bonus is usually the cheapest: scold it when it misbehaves for Discipline, keep it
   happy, learn moves, or fight (or avoid) battles as listed.
+- Talk to Jijimon and choose "Advice": he looks at your partner, names the form it is
+  closest to, grades its progress (D to A), says which stats are coming along and which are
+  short, and hints at weight, care, discipline, happiness, battles and moves. When a Growth
+  Digimon is over two days old and nothing is in reach yet, he warns you how much time is
+  left. ("Town Status" gives his usual Prosperity report.)
 
 ## Infant II to Growth
 

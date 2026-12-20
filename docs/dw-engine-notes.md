@@ -308,10 +308,31 @@ name_s2a / name_a2s.
   the new-arrival comments (one per recruit: if recruited flag and not commented flag ->
   comment, set the flag, end). With nothing to comment on, 201 ends with
   `17 00 b4 00 4d 00` -> section 180 tag 0x4d (offset 0x3c0): "The town's Prosperity is now
-  {04:01}." and one tier line by var 1: < 10, < 30, < 50, < 70, < 99, < 100; then the Tamer
+  {04:01}." and one tier line by var 1: <= 10, 30, 50, 70, 99, 100 (op 0b is <=); then the Tamer
   Level / "Town Fully Developed" medal award. Section 158 gives the rule: +1 per Growth,
   +2 per Mature, +3 per Perfect Digimon in town.
 - Section 181 tag 8 (hints, reached from 150) is Jijimon's record-keeper, not Jijimon.
+
+### Jijimon's talk menu (tools/dw/jiji.py)
+
+- Section 180 tag 0x4d now points at new script appended to the section: "Hmmm? What can I
+  help you with?", choice `1b fd 10 03 <3 offsets> <text> 12 00` (CROSS cancels to the third
+  target), Town Status = `16 00 c0 03` (the original Prosperity script), Nothing = goodbye.
+- Advice runs a new script op 0x80 (`80 00 <u16 slot offset>`). The dispatcher 0x800f0d38 has
+  no handler for 0x59-0x63 or >= 0x80 (they fall into the error path 0x800f0e5c, `addiu v0,
+  zero,1; sw v0,-0x6cac(gp)`); that path now jumps to CODE_AT (FREE_END - 0x900, 0x8012e290),
+  which handles op 0x80 and otherwise replays the two original instructions.
+- The op scores every form the partner can evolve into with the game's own 0x800ffa20 and
+  writes free script vars: b0 case (0 infant, 1 Growth, 2 Mature, 3 Perfect), b1 target id
+  (for {07:B1}), b3 score, b6 weight (1 heavy, 2 light), b7 slots (1 met list, 2 short
+  list), b9 Numemon warning (Growth, >= 48 h: 1/2/3 by hours to 96), bb virus >= 12, bd care
+  "fend for itself", be missing bonus (1 discipline, 2 happiness, 3 battles, 4 moves). It
+  writes two 128-byte text slots in the section ("Its X is coming along nicely." / "But its Y
+  needs ... more work."), shown with ordinary text ops.
+- Script condition `0b 00 VV KK` is var <= K (score 2 failed a "< 2" test written as K=2).
+- Test hook: scheduler 0x80105854 (Test addresses) with SEC 180, TAG 0x4d; speaker 05 then
+  shows the partner's name. Real path: Jijimon's house (map 218), flag 0xcb set (past the
+  first errand), talk with CIRCLE held about 6 frames.
 
 ## Test addresses
 | What | Where |
@@ -399,7 +420,7 @@ name_s2a / name_a2s.
     Revive Floppy; otherwise it jumps back to the original script. The truncated dead
     copy of the script after 0x1d98 is dropped to make room.
 - Script ops met here: `19 00 <cond> 18 00 TT TT 19 00` if/else-goto; cond `08 00 VV KK`
-  var == K, `0b 00 VV KK` var < K, `00 00 FF FF` / `01 00 FF FF` flag tests, high bits
+  var == K, `0b 00 VV KK` var <= K (not <: checked in-game), `00 00 FF FF` / `01 00 FF FF` flag tests, high bits
   0x40 / 0x80 OR / AND with the previous condition, `00 00 00 00` "the last item give
   failed"; `16 00 TT` goto; `17 00 SEC TAG` call another section; `2a 00 u32` money;
   `28 00 IT N` give item; `24 00 VV N` var = random 0..N; `35 15 01 00` Tamer Level + 1;
