@@ -631,14 +631,18 @@ Redrawn background (TFS) and 3D-texture (MAP atlas) text (tools/dw/mapsigns.py).
 
 | Japanese | English | where |
 |---|---|---|
-| 公衆便所 | PUBLIC TOILET | GIAS08 |
-| 受付 / 待合室 | RECEPTION / WAITING ROOM | ROOM13, ROOM19 (LED sign, noren) |
-| コロシアム | COLISEUM | BETL02 neon arch and desk |
-| リサイクルショップ | RECYCLE SHOP | GIAS06B |
-| 雑貨屋 | GENERAL STORE | GCAN09 (and its atlas copy) |
-| ドリルトンネル / オーガトンネル | DRILL TUNNEL / OGRE TUNNEL | MAYO11 board and atlas |
-| 釣りモンのおきて | FISHERMON'S CODE ("Thou shalt not ...") | MAYO11, MAYO10 notice board |
-| 悪紋左衛門参上 | WARU- / MONZAEMON / WAS HERE! | OMOC08 wall graffiti |
+| 公ウンコ (公衆便所 with ウンコ) | PUBLIC TOILET | GIAS08 toilet hut |
+| 受付 | RECEPTION | ROOM13, ROOM19 amber LED screen; BETL02 desk cloth |
+| ひかえ | WAITING ROOM | ROOM13, ROOM19 noren |
+| コロシアム | COLISEUM | BETL02 neon arch |
+| 回収再生品&カード市 | RECYCLED GOODS / & CARD MARKET | GIAS06B |
+| よろず屋 | GENERAL STORE | GCAN09 board (and its atlas copy) |
+| ドリル / オーガ トンネル | DRILL / OGRE TUNNEL | MAYO11 board and atlas |
+| 釣りモンの心得 | FISHERMON'S CODE ("Thou shalt not ...") | MAYO11, MAYO10 notice board |
+| うるせ～ / 知るか / 乱獲しよう | SHUT UUUP! / WHO CARES / rule 2's NOT scribbled out | notice board graffiti |
+| 悪紋左衛門 参上 | WARU- / MONZAEMON / WAS HERE! | OMOC08 wall graffiti |
+| ジジモンノイエ and the other LED messages | JIJIMON'S HOUSE / DIGIMON TOWN / OVERLOOK MOUNTAIN / DRILL TUNNEL / NEVER-LOST FOREST / GREEN GYM | forest LED board (MAYO00, MAYO01_2, MAYO02_2) |
+| gear board place names | FACTORIAL TOWN / OVERLOOK MOUNTAIN | GIAS00 |
 | 超重量 | SUPER / HEAVY | TRAI00 training boulder (brush paint) |
 | グリーン GYM | GREEN / GYM | TRAI00 signboard |
 | 霧森 / 流氷岬 | MISTY TREES / ICE FLOE CAPE | FRZL06 signpost |
