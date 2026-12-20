@@ -243,6 +243,16 @@ class Emu:
         else:
             self.pins.pop(addr, None)
 
+    def card(self):
+        """Memory card 1 (libretro SAVE_RAM) contents."""
+        n = self.lib.retro_get_memory_size(0)
+        return C.string_at(self.lib.retro_get_memory_data(0), n)
+
+    def set_card(self, data):
+        n = self.lib.retro_get_memory_size(0)
+        assert len(data) == n, (len(data), n)
+        C.memmove(self.lib.retro_get_memory_data(0), data, n)
+
     def find(self, pat, start=0):
         b = bytes(self.ram)
         res = []

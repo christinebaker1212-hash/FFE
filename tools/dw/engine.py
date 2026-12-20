@@ -1435,6 +1435,48 @@ def patch_vsreg(exe):
         _rw(exe, a, 0x24050006, 0x24050000)
 
 
+CARD_COPY = 0x80110870
+CARD_COPY_SRC = """
+    move $v0, $a0
+    blez $a2, done
+    move $t0, $zero
+loop:
+    lb $v1, 0($a1)
+    nop
+    beqz $v1, term
+    andi $at, $t0, 1
+    sb $v1, 0($v0)
+    addiu $a1, $a1, 1
+    addiu $t0, $t0, 1
+    slt $at, $t0, $a2
+    bnez $at, loop
+    addiu $v0, $v0, 1
+    jr $ra
+    nop
+term:
+    beqz $at, done
+    addiu $v1, $zero, 0x20
+    sb $v1, 0($v0)
+done:
+    jr $ra
+    nop
+"""
+
+
+def patch_cardtitle(exe):
+    """Memory card file title: the builder copies each field (slot digit, name, species,
+    location) over a template of full-width spaces and stops at the terminator; an English
+    field of odd length left the second byte of a full-width space ("@") behind it. The copy
+    routine (only used by the three title builders) now writes an ASCII space there."""
+    o = off(CARD_COPY)
+    assert struct.unpack_from('<I', exe, o)[0] == 0x27bdfff0
+    code = assemble(CARD_COPY_SRC, CARD_COPY)
+    import hazards
+    assert not hazards.check(code, CARD_COPY)
+    assert len(code) <= 0x801108f4 - CARD_COPY
+    exe[o:o + len(code)] = code
+
+
 COND_TABLE = 0x80130bb4         # status page label slices: x, y, w (s16), u, v (u8)
 
 
@@ -1466,4 +1508,5 @@ def patch_menus(exe):
     patch_strlen_exe(exe)
     patch_memcard(exe)
     patch_vsreg(exe)
+    patch_cardtitle(exe)
     patch_status_cond(exe)
