@@ -129,12 +129,45 @@ name_s2a / name_a2s.
   x and x + 8 (left first), split at a word / camel-case boundary when both fit in 10 rows.
   Rows are 7 px from y = table(0x80084994) + 0x12; 10 rows end at screen y 234.
 
-## Title logo (ETCNA/TITLE256.TIM, TITLE2.TIM) — title.py
-- 8 bpp. The katakana logo (blue fill, white ring, black plate) and the red
-  "DIGIMONWORLD" line are masked by colour, the plate holes flood-filled from the border,
-  and the area is inpainted (TITLE256) or set to black (TITLE2, the title-menu copy). The
-  English "DIGIMON WORLD" is Inter Black sheared -0.18 with the same white ring and black
-  plate; its fill copies the original tiling (same row, same phase modulo 6 px).
+## Title logo (ETCNA/TITLE256.TIM, TITLE2.TIM) — title.py, newlogo.py, titlebg.py
+- 8 bpp, one CLUT. The katakana logo and the red "DIGIMONWORLD" line are replaced
+  everywhere by the project owner's DIGIMON WORLD logo (tools/dw/art/dw_logo.png, the
+  "Next Order" line removed). newlogo.py scales it with premultiplied alpha and rebuilds
+  the palette: the background keeps its own entries, the logo gets the freed ones.
+- The new logo's arch leaves parts of the old plate open, so the picture behind is
+  rebuilt (titlebg.py), not smeared: TITLE256's ceiling grid is continued line by line
+  (horizontal lines every 3.5 px, every slanted line extended along its own slope, seen
+  through a per-column fitted screen-blend light), the glow band below by a biharmonic
+  fill with the same row's scan-line residual put back; TITLE2's wireframe lines that
+  cross the plate are drawn through it. The plate's neutral anti-aliased outline (2 px)
+  is erased with it.
+
+## Movies (MOVIE/*.STR) — mdec.py, fmv.py, fmv_op1.py, fmv_op2.py
+- STR v2, 320 x 176 in all four movies (OP1 3642 frames, OP2 3271, EDR 3452, ED2 2659); a frame takes 7–10 sectors
+  (Form 2 video sectors interleaved with XA audio). mdec.py parses and emits the
+  bitstream bit-exactly (round trip at dead zone 0 is lossless) and encodes
+  macroblocks; fmv.rewrite() decodes a frame, lets an editor change pixels, re-encodes
+  only the macroblocks it touched and writes the frame back into the same sectors.
+- Rate control when a frame outgrows its sectors (capacity = its own sector count):
+  first drop ±1 levels above a zigzag cut (64 → 32 in steps of 4) across every block of
+  the frame (the finest grain, spread evenly), only then a dead zone on the edited
+  macroblocks. A dead zone of 1.5 already drops about 2/3 of the coefficients, so it is
+  the last resort (credits-roll frames such as 2000 still need 2.0).
+- EDR (ending): the credits roll is re-typeset (Liberation Sans Bold at 73 % width) on
+  the scrolling canvas; the closing card 制作 / バンダイ → Produced by / BANDAI; the
+  end logo; the Coliseum's neon sign コロシアム → COLISEUM (frames 2669–2787: two head
+  poses alternate in front of it, each pose gets its own occlusion mask, the fade in/out
+  is a least-squares scale against the pose).
+- OP1: the logo's arrival (outline in the clouds, code-filled plate, streak, colour,
+  zoom, hold, fade) is redone with the new logo; see fmv_op1.py for the measured stages.
+- OP2: the elevator buttons 閉/開 → CLOSE/OPEN (frames 1–47; the kanji located by fitting
+  the IPA Gothic glyph with an affine transform, the finger kept in front, the button's
+  travel in 28–30 followed) and Mom's note (1257–1373; the paper tracked by ECC
+  homographies to a template made from the frames, tools/dw/track_note.py →
+  data/op2_note_H.json; the handwriting erased by a harmonic fill and rewritten in the
+  paper's plane in Patrick Hand thickened to the felt pen; the hand and its toy kept in
+  front, the paper in the hand's shadow treated as paper because its writing shows).
+- ED2 has no Japanese text.
 
 ## Memory cards and Memory Card Battle (VS_REL) — engine.patch_vsreg, vsfont.py
 - Card file title: SJIS template "デジモン　…" (0x8013ae10, 64 bytes) with fields copied

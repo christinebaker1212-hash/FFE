@@ -13,6 +13,7 @@ SCRIPT = os.path.join(ROOT, 'script', 'dw')
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src'); ap.add_argument('out'); ap.add_argument('--jp', required=True)
+    ap.add_argument('--no-movies', action='store_true', help='skip the STR movie rewrite')
     a = ap.parse_args()
     img = disc.Image(a.src)
     report = []
@@ -78,6 +79,12 @@ def main():
         n += 1
     print('file table entries updated:', n)
     img.replace('/SLPS_017.97', bytes(exe))
+    if not a.no_movies:
+        import fmv
+        log = []
+        cache = os.path.join(os.path.dirname(os.path.abspath(a.out)), 'fmv_cache')
+        print('movies edited:', ', '.join(fmv.apply(img, cache_dir=cache, log=log)))
+        for l in log: print('  ', l)
     img.save(a.out)
     cue = os.path.splitext(a.out)[0] + '.cue'
     open(cue, 'w').write('FILE "%s" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n' % os.path.basename(a.out))

@@ -222,7 +222,11 @@ def rewrite(raw, editor, log=None, frames=None):
     order = mdec.mb_order(w, h)
     index = {xy: i for i, xy in enumerate(order)}
     nchanged = 0
-    for f in sorted(s.frames) if frames is None else frames:
+    if frames is None:
+        frames = sorted(s.frames)
+        if getattr(editor, 'frames', None) is not None:     # the editor's own range
+            frames = [f for f in frames if f in editor.frames]
+    for f in frames:
         d = s.frame_data(f)
         q, ver, mbs, _ = mdec.parse_frame(d, w, h)
         Y, U, V = mdec.decode_yuv(q, ver, mbs, w, h)
@@ -599,7 +603,8 @@ def _src_hash():
     import fmv_op1, fmv_op2, titlebg
     import mapsigns
     for p in (__file__, mdec.__file__, CREDIT_FONT, newlogo.__file__, newlogo.ART, fmv_op1.__file__,
-              fmv_op2.__file__, fmv_op2.IPAG, titlebg.__file__, mapsigns.__file__):
+              fmv_op2.__file__, fmv_op2.IPAG, fmv_op2.NOTE_FONT, fmv_op2.NOTE_DATA,
+              titlebg.__file__, mapsigns.__file__):
         h.update(open(p, 'rb').read())
     return h.hexdigest()[:16]
 

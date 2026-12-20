@@ -408,4 +408,5 @@ def op1_editor(log=None):
         U[cc] = u2[cc]; V[cc] = v2[cc]
         import fmv
         return fmv.dirty_mbs(changed)
+    ed.frames = set(range(FRAMES[0], FRAMES[1]))
     return ed

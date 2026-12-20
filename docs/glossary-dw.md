@@ -647,6 +647,22 @@ Redrawn background (TFS) and 3D-texture (MAP atlas) text (tools/dw/mapsigns.py).
 | グリーン GYM | GREEN / GYM | TRAI00 signboard |
 | 霧森 / 流氷岬 | MISTY TREES / ICE FLOE CAPE | FRZL06 signpost |
 
+## Movies
+Burned-in text in the STR movies (tools/dw/fmv.py, fmv_op1.py, fmv_op2.py).
+
+| Japanese | English | where |
+|---|---|---|
+| デジモンワールド logo | DIGIMON WORLD logo (the owner's artwork) | OP1 end, EDR end |
+| 閉 / 開 | CLOSE / OPEN | OP2 elevator buttons |
+| すこし遅くなります。 | I'll be a little late. | OP2 Mom's note |
+| 冷蔵庫にプリンが / 入ってます。 | There's pudding in / the fridge. | OP2 Mom's note |
+| おやつに食べてね。 | Have it for a snack. | OP2 Mom's note |
+| P.S. / おやつの前には / 手を洗うこと | P.S. / Wash your hands / before your snack. | OP2 Mom's note |
+| ママより | From Mom | OP2 Mom's note (signature) |
+| コロシアム | COLISEUM | EDR neon sign (as the BETL02 arch) |
+| 制作 / バンダイ | Produced by / BANDAI | EDR closing card |
+| credits roll | romanised names, English job titles | EDR (fmv.CREDITS) |
+
 ## Judgment calls
 - 才 (age) has no unit in English; the number is shown alone next to the label.
 - ｛｝ is the money glyph; rendered as the word "Bits" everywhere (menus, shops, medals).

@@ -18,6 +18,10 @@
    darkening with the original ink/face ratio measured per channel, and the finger
    (skin: R - B) stays in front.  Lettering: the credits' face, Liberation Sans Bold at
    73% width, cap height 0.32 em on both buttons (CLOSE is 1.1 em wide, inside the face).
+
+2. Mom's note, frames 1257..1373 (see the section below): すこし遅くなります。/ 冷蔵庫に
+   プリンが / 入ってます。/ おやつに食べてね。/ P.S. / おやつの前には / 手を洗うこと /
+   ママより, rewritten in the paper's plane as handwriting.
 """
 import json, os
 import numpy as np
@@ -208,12 +212,18 @@ def op2_editor(log=None):
     state = {}
 
     def ed(f, Y, U, V):
-        if not 1 <= f <= 47:
+        if 1 <= f <= 47:
+            if 'b' not in state:
+                state['b'] = Buttons(ed.raw)
+            e = state['b']
+        elif NOTE_FRAMES[0] <= f <= NOTE_FRAMES[1]:
+            if 'n' not in state:
+                state['n'] = Note(ed.raw)
+            e = state['n']
+        else:
             return set()
-        if 'b' not in state:
-            state['b'] = Buttons(ed.raw)
         rgb = mdec.yuv_to_rgb(Y.clip(0, 255), U.clip(0, 255), V.clip(0, 255)).astype(float)
-        new, ch = state['b'].edit(f, rgb)
+        new, ch = e.edit(f, rgb)
         if not ch.any():
             return set()
         y2, u2, v2 = mdec.rgb_to_yuv(new)
@@ -222,4 +232,187 @@ def op2_editor(log=None):
         cc = ch.reshape(H // 2, 2, W // 2, 2).any((1, 3))
         U[cc] = u2[cc]; V[cc] = v2[cc]
         return fmv.dirty_mbs(ch)
+    ed.frames = set(range(1, 48)) | set(range(NOTE_FRAMES[0], NOTE_FRAMES[1] + 1))
     return ed
+
+
+# ---- 2. Mom's note, frames 1257..1373 ------------------------------------------------
+# The note lies on the table; the camera moves.  Each frame's homography (canonical paper
+# 200 x 280 units -> frame) was measured by ECC registration (tools/dw/track_note.py) to
+# a template of the paper made from the frames themselves, the hand masked out; corner
+# paths are smooth to 0.03 px except where the camera really accelerates (1284..1293).
+# The Japanese ink is found on the same template (median of the rectified frames), erased
+# per frame by a harmonic fill, and the English is written in the paper's plane with a
+# handwriting face (Patrick Hand, OFL), thickened to the felt pen's 1.9-unit stroke, a
+# little per-letter wobble, on the Japanese lines' centres and left margins.  Occluders
+# (the hand and the toy it holds) are what is much darker than the paper around it.
+NOTE_FRAMES = (1257, 1373)
+NOTE_FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'PatrickHand-Regular.ttf')
+NOTE_DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'op2_note_H.json')
+NCW, NCH = 200, 280
+NOTE_CAP = 14.0                # cap height, units (the kana are ~17-21 tall)
+NOTE_PEN = 0.35                # stroke growth each side, units
+# (left x, line centre y, text): the Japanese lines' left margins and centres
+NOTE_LINES = [(16.5, 28.0, "I'll be a little late."),
+              (16.5, 58.0, "There's pudding in"),
+              (16.5, 85.0, "the fridge."),
+              (16.5, 111.0, "Have it for a snack."),
+              (25.0, 169.0, "P.S."),
+              (31.5, 195.0, "Wash your hands"),
+              (31.5, 218.0, "before your snack."),
+              (None, 262.0, "From Mom")]          # None: centred under the Japanese 'ママより'
+NOTE_SIGN_CX = 149.0
+NPX = 8                        # canonical raster, px per unit
+NOTE_RATIO_FRAME = 1340        # the ink/paper ratio is measured here (large and sharp)
+TS, TMG = 2.0, 24              # template: px per unit, margin units
+
+
+def note_text():
+    """English ink coverage over the canonical paper, NPX px per unit."""
+    hs = 2
+    f0 = ImageFont.truetype(NOTE_FONT, 1000)
+    _, t0, _, b0 = f0.getbbox('H')
+    f = ImageFont.truetype(NOTE_FONT, int(round(1000 * NOTE_CAP * NPX * hs / (b0 - t0))))
+    _, ht, _, hb = f.getbbox('H')
+    W, H = NCW * NPX * hs, NCH * NPX * hs
+    canvas = np.zeros((H, W))
+    rng = np.random.RandomState(1997)
+    for x, cy, s in NOTE_LINES:
+        width = f.getlength(s)
+        if x is None:
+            x = NOTE_SIGN_CX - width / (NPX * hs) / 2
+        pen = x * NPX * hs
+        base = cy * NPX * hs + (hb - ht) / 2           # baseline: caps centred on cy
+        for i, ch in enumerate(s):
+            adv = f.getlength(s[:i + 1]) - f.getlength(s[:i])
+            if ch != ' ':
+                g = Image.new('L', (int(f.size * 2), int(f.size * 2)))
+                ImageDraw.Draw(g).text((f.size // 2, f.size), ch, font=f, fill=255, anchor='ls')
+                g = g.rotate(rng.uniform(-2.0, 2.0), resample=Image.BICUBIC,
+                             center=(f.size // 2 + adv / 2, f.size))
+                a = np.asarray(g, float) / 255
+                dy = int(round(rng.uniform(-0.35, 0.35) * NPX * hs))
+                X0 = int(round(pen)) - f.size // 2; Y0 = int(round(base)) - f.size + dy
+                ys, xs = slice(max(Y0, 0), min(Y0 + a.shape[0], H)), slice(max(X0, 0), min(X0 + a.shape[1], W))
+                canvas[ys, xs] = np.maximum(canvas[ys, xs], a[ys.start - Y0:ys.stop - Y0, xs.start - X0:xs.stop - X0])
+            pen += adv
+    # felt pen: grow the strokes, then back to NPX px per unit
+    r = NOTE_PEN * NPX * hs
+    yy, xx = np.mgrid[-int(r) - 1:int(r) + 2, -int(r) - 1:int(r) + 2]
+    canvas = nd.grey_dilation(canvas, footprint=(xx ** 2 + yy ** 2) <= r * r)
+    return canvas.reshape(H // hs, hs, W // hs, hs).mean((1, 3))
+
+
+def _apply_h(H, x, y):
+    d = H[2, 0] * x + H[2, 1] * y + H[2, 2]
+    return (H[0, 0] * x + H[0, 1] * y + H[0, 2]) / d, (H[1, 0] * x + H[1, 1] * y + H[1, 2]) / d
+
+
+def occluder(rgb, inpaper, ink, R):
+    """the hand and its toy over the paper.  R: the paper's expected relative luma here
+    (1 on bare paper, ~0.3 on a stroke core), from the template.  Occluders are what is
+    much darker than expected; strokes inside them are swallowed by closing/filling;
+    shadowed paper, where the strokes still show, is taken back out."""
+    L = rgb.mean(-1)
+    pl = nd.maximum_filter(np.where(inpaper & (R > 0.95), nd.grey_closing(L, size=(5, 5)), 0), size=41)
+    pl = nd.gaussian_filter(pl, 6)
+    o = inpaper & (L < 0.6 * pl * R)
+    o = nd.binary_opening(o, iterations=1)
+    lab, n = nd.label(o)
+    if n:
+        sz = nd.sum(o, lab, range(1, n + 1))
+        o = np.isin(lab, 1 + np.nonzero(sz >= 30)[0])
+    o = nd.binary_fill_holes(nd.binary_closing(o, iterations=3))
+    # paper in the hand's shadow is dark too, but its writing still shows: where expected
+    # stroke cores are visibly darker than their surroundings, it is paper, not hand
+    Lc = nd.grey_closing(L, size=(5, 5))
+    core = (R < 0.55) & o & (Lc > 12)
+    vis = core & (1 - L / np.maximum(Lc, 1) > 0.35 * (1 - R))
+    if vis.sum() >= 4:
+        ref = np.median(Lc[vis])
+        shade = nd.binary_dilation(vis, iterations=5) & o & (Lc > 0.6 * ref) & (Lc < 1.6 * ref)
+        o &= ~shade
+        o = nd.binary_opening(o, iterations=1)
+        lab, n = nd.label(o)
+        if n:
+            sz = nd.sum(o, lab, range(1, n + 1))
+            o = np.isin(lab, 1 + np.nonzero(sz >= 30)[0])
+    return nd.binary_dilation(o, iterations=1) & inpaper
+
+
+class Note:
+    def __init__(self, raw):
+        d = json.load(open(NOTE_DATA))
+        self.H = {int(k): np.array(v, float).reshape(3, 3) for k, v in d['H'].items()}
+        self.st = mdec.Str(raw)
+        self.T = self.template()
+        # the paper's own level: smooth, fitted around the ink (normalised convolution,
+        # ink re-estimated twice), so that dense kanji do not pull it down
+        T = self.T
+        paper = nd.gaussian_filter(nd.grey_closing(T, size=(9, 9)), 3)
+        for _ in range(3):
+            keep = (T > paper - 8).astype(float)
+            paper = nd.gaussian_filter(T * keep, 6) / np.maximum(nd.gaussian_filter(keep, 6), 1e-3)
+        self.strength = np.clip(paper - self.T, 0, None)
+        self.R = np.clip(self.T / np.maximum(paper, 1), 0, 1)       # relative luma
+        ink = self.strength > 14
+        ink[:, :int((TMG + 2) * TS)] = False; ink[:, int((TMG + NCW - 2) * TS):] = False
+        ink[:int((TMG + 2) * TS)] = False; ink[int((TMG + NCH - 2) * TS):] = False
+        self.ink = nd.binary_dilation(ink, iterations=2)          # 1 unit
+        self.C = note_text()
+        self.ratio = None
+        self.edit(NOTE_RATIO_FRAME, frame_rgb(self.st, NOTE_RATIO_FRAME))   # sets the ratio
+
+    def template(self):
+        """median of the rectified frames (luma), template px TS per unit, margin TMG."""
+        th, tw = int((NCH + 2 * TMG) * TS), int((NCW + 2 * TMG) * TS)
+        v, u = np.mgrid[0:th, 0:tw].astype(float)
+        u = u / TS - TMG; v = v / TS - TMG
+        stack = []
+        for f in range(NOTE_FRAMES[0], NOTE_FRAMES[1] + 1, 2):
+            L = frame_rgb(self.st, f).mean(-1)
+            hand = nd.binary_dilation(nd.binary_opening(L < 90, iterations=2), iterations=3)
+            x, y = _apply_h(self.H[f], u, v)
+            s = nd.map_coordinates(L, [y, x], order=1, cval=np.nan)
+            ok = nd.map_coordinates((~hand).astype(float), [y, x], order=0, cval=0) > 0.5
+            stack.append(np.where(ok, s, np.nan))
+        with np.errstate(all='ignore'):
+            T = np.nanmedian(np.array(stack), 0)
+        return np.where(np.isnan(T), np.nanmean(T), T)
+
+    def edit(self, f, rgb):
+        if f not in self.H:
+            return rgb, np.zeros(rgb.shape[:2], bool)
+        H = self.H[f]; Hi = np.linalg.inv(H)
+        h, w = rgb.shape[:2]
+        cx, cy = _apply_h(H, np.array([0, 0, NCW, NCW]), np.array([0, NCH, NCH, 0]))
+        x0, x1 = max(int(np.floor(cx.min())) - 2, 0), min(int(np.ceil(cx.max())) + 3, w)
+        y0, y1 = max(int(np.floor(cy.min())) - 2, 0), min(int(np.ceil(cy.max())) + 3, h)
+        ys, xs = np.mgrid[y0:y1, x0:x1].astype(float)
+        u, v = _apply_h(Hi, xs, ys)
+        inpaper = (u > 2) & (u < NCW - 2) & (v > 2) & (v < NCH - 2)
+        J = nd.map_coordinates(self.ink.astype(float), [(v + TMG) * TS, (u + TMG) * TS], order=1, cval=0) > 0.3
+        J = nd.binary_dilation(J, iterations=1) & inpaper
+        ss = 4; t = np.zeros(u.shape)
+        o = (np.arange(ss) + 0.5) / ss - 0.5
+        for oy in o:
+            for ox in o:
+                uu, vv = _apply_h(Hi, xs + ox, ys + oy)
+                t += nd.map_coordinates(self.C, [vv * NPX - 0.5, uu * NPX - 0.5], order=1, cval=0)
+        t /= ss * ss
+        sub = rgb[y0:y1, x0:x1]
+        R = nd.map_coordinates(self.R, [(v + TMG) * TS, (u + TMG) * TS], order=1, cval=1)
+        occ = occluder(sub, inpaper, J, R)
+        unknown = (J | occ) & inpaper
+        bg = harmonic_fill(sub, unknown, iters=400)
+        if self.ratio is None:                       # ink / paper on the strokes' cores
+            k = nd.map_coordinates(self.strength, [(v + TMG) * TS, (u + TMG) * TS], order=1, cval=0)
+            core = (k > np.percentile(self.strength[self.ink], 90)) & ~occ & inpaper
+            self.ratio = np.median(sub[core] / np.maximum(bg[core], 1), axis=0)
+        new = bg * (1 - t[..., None] * (1 - self.ratio))
+        m = (J | (t > 0.003)) & inpaper & ~occ
+        out = rgb.copy()
+        out[y0:y1, x0:x1][m] = new[m]
+        changed = np.zeros(rgb.shape[:2], bool)
+        changed[y0:y1, x0:x1] = m
+        return out, changed
