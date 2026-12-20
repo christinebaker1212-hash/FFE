@@ -7,8 +7,11 @@ row-major.  MAP: u32 section offsets (count = first offset / 4); the TIM section
 (0x10, 9: 8 bpp 256 x 256) are the atlases.  They use the TFS palette (index 0 is
 transparent), so one quantiser serves both.
 """
+import os
 import struct
 import numpy as np
+
+FONTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
 
 # ---------------------------------------------------------------- containers
 class Tfs:
@@ -291,9 +294,156 @@ def preview(at, k, path, scale=2):
     Image.fromarray(rgb).resize((rgb.shape[1] * scale, rgb.shape[0] * scale), Image.NEAREST).save(path)
 
 
+# ---------------------------------------------------------------- sign geometry
+# Every redrawn sign is placed through a measured geometry (see signfit.py): the four
+# corners of the Japanese text block on its surface (from the glyphs' supporting lines,
+# cross-checked against the surface's own edges) give a homography; optional bows add
+# the curvature of arched or sagging surfaces (a quadratic offset of the top and bottom
+# edges, blended across the block).  Text is laid out flat in a design rectangle and
+# forward-mapped (supersampled splatting), so perspective, foreshortening and curvature
+# all come from the one measured mapping.
+
+class Geom:
+    def __init__(self, corners, bow_top=0.0, bow_bot=0.0, size=None):
+        """corners: TL, TR, BR, BL in image coordinates; bows: sagitta in px (+ down) of
+        the top / bottom edge at its middle.  size: design rectangle (w, h); default the
+        mean side lengths."""
+        self.c = np.asarray(corners, float)
+        tl, tr, br, bl = self.c
+        w = (np.hypot(*(tr - tl)) + np.hypot(*(br - bl))) / 2
+        h = (np.hypot(*(bl - tl)) + np.hypot(*(br - tr))) / 2
+        self.w, self.h = size if size else (w, h)
+        self.H = _homography([(0, 0), (self.w, 0), (self.w, self.h), (0, self.h)], self.c)
+        self.bt, self.bb = bow_top, bow_bot
+
+    def map(self, u, v):
+        """Design (u, v) in px -> image (x, y)."""
+        q = self.H @ np.stack([u, v, np.ones_like(u)])
+        x, y = q[0] / q[2], q[1] / q[2]
+        t = np.clip(u / self.w, 0, 1); f = np.clip(v / self.h, 0, 1)
+        bow = 4 * t * (1 - t) * (self.bt * (1 - f) + self.bb * f)
+        return x, y + bow
+
+
+def _homography(src, dst):
+    A = []
+    for (x, y), (u, v) in zip(src, dst):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y, -u])
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y, -v])
+    _, _, vt = np.linalg.svd(np.array(A, float))
+    H = vt[-1].reshape(3, 3)
+    return H / H[2, 2]
+
+
+def design_text(lines, font, w, h, ss=8, fill=0.86, width=0.94, gap=0.18, sx=1.0, sizes=None,
+                boxes=None, fonts=None):
+    """Lay the lines out flat in a w x h design rectangle at ss px per design px.
+    Without boxes: one centred block, as large as fits (cap block <= fill * h, every line
+    <= width * w; sizes = relative cap heights).  With boxes: each line is fitted on its
+    own into its (u0, v0, u1, v1) design box (cap height <= fill * box height, width <=
+    width * box width) and centred there.  Returns coverage (h*ss, w*ss)."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, Hh = int(round(w * ss)), int(round(h * ss))
+    im = Image.new('L', (W, Hh), 0)
+
+    def glyph_img(t, f):
+        l, tp, r, b = f.getbbox(t)
+        g = Image.new('L', (r - l + 4, b - tp + 4), 0)
+        ImageDraw.Draw(g).text((2 - l, 2 - tp), t, font=f, fill=255)
+        if sx != 1.0:
+            g = g.resize((max(1, int(g.width * sx)), g.height), Image.LANCZOS)
+        hb = f.getbbox('H')
+        return g, hb[1] - tp, hb[3] - hb[1]          # image, cap-top offset, cap height
+
+    def fit(t, path, bw, bh):
+        lo, hi = 4, 4000
+        while hi - lo > 1:
+            mid = (lo + hi) // 2
+            f = ImageFont.truetype(path, mid)
+            cap = f.getbbox('H')[3] - f.getbbox('H')[1]
+            wd = (f.getbbox(t)[2] - f.getbbox(t)[0]) * sx
+            if cap <= fill * bh and wd <= width * bw:
+                lo = mid
+            else:
+                hi = mid
+        return ImageFont.truetype(path, lo)
+
+    if boxes:
+        for k, (t, (u0, v0, u1, v1)) in enumerate(zip(lines, boxes)):
+            path = FONTS.get((fonts or [font] * len(lines))[k], font)
+            f = fit(t, path, (u1 - u0) * ss, (v1 - v0) * ss)
+            g, off, cap = glyph_img(t, f)
+            cx, cy = (u0 + u1) / 2 * ss, (v0 + v1) / 2 * ss
+            im.paste(g, (int(round(cx - g.width / 2)), int(round(cy - cap / 2 - off - 2))), g)
+        return np.asarray(im, float) / 255
+
+    path = FONTS.get(font, font)
+    rel = sizes or [1.0] * len(lines)
+
+    def layout(px):
+        fs = [ImageFont.truetype(path, max(4, int(px * r))) for r in rel]
+        caps = [f.getbbox('H')[3] - f.getbbox('H')[1] for f in fs]
+        wid = [(f.getbbox(t)[2] - f.getbbox(t)[0]) * sx for f, t in zip(fs, lines)]
+        tot = sum(caps) + gap * caps[0] * (len(lines) - 1)
+        return fs, caps, wid, tot
+    lo, hi = 4, 4000
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        _, caps, wid, tot = layout(mid)
+        if tot <= fill * Hh and max(wid) <= width * W:
+            lo = mid
+        else:
+            hi = mid
+    fs, caps, wid, tot = layout(lo)
+    y = (Hh - tot) / 2
+    for f, cap, t in zip(fs, caps, lines):
+        g, off, _ = glyph_img(t, f)
+        im.paste(g, (int(round((W - g.width) / 2)), int(round(y - off - 2))), g)
+        y += cap * (1 + gap)
+    return np.asarray(im, float) / 255
+
+
+def warp_forward(design, geom, box, ss_in=8, ss_out=4):
+    """Splat the design coverage (ss_in px per design px) through geom into box
+    (x0, y0, x1, y1); returns coverage at 1 px resolution."""
+    x0, y0, x1, y1 = box
+    Hd, Wd = design.shape
+    v, u = np.mgrid[0:Hd, 0:Wd]
+    x, y = geom.map((u.ravel() + 0.5) / ss_in, (v.ravel() + 0.5) / ss_in)
+    X = np.floor((x - x0) * ss_out).astype(int); Y = np.floor((y - y0) * ss_out).astype(int)
+    bw, bh = (x1 - x0) * ss_out, (y1 - y0) * ss_out
+    ok = (X >= 0) & (Y >= 0) & (X < bw) & (Y < bh)
+    acc = np.zeros((bh, bw)); cnt = np.zeros((bh, bw))
+    np.add.at(acc, (Y[ok], X[ok]), design.ravel()[ok])
+    np.add.at(cnt, (Y[ok], X[ok]), 1)
+    cov = np.where(cnt > 0, acc / np.maximum(cnt, 1), 0)
+    filled = (cnt > 0).astype(float)
+    cov = cov.reshape(y1 - y0, ss_out, x1 - x0, ss_out).mean((1, 3))
+    return cov
+
+
+def lighting(rgb, surface, smooth=1):
+    """Illumination of a surface: its luminance, carried under the masked parts by
+    diffusion, relative to the surface median (1.0 = typical lighting)."""
+    lum = rgb.max(-1).astype(float)
+    L = inpaint(lum[..., None].repeat(3, -1), ~surface)[..., 0]
+    if smooth:
+        L = blur(L, smooth)
+    return L / max(np.median(lum[surface]), 1)
+
+
 # ---------------------------------------------------------------- painted signs
 FONTS = {
     'black': '/usr/share/fonts/opentype/inter/Inter-Black.otf',
+    'potta': os.path.join(FONTDIR, 'PottaOne-Regular.woff'),
+    'kaushan': os.path.join(FONTDIR, 'KaushanScript-Regular.woff'),
+    'shojumaru': os.path.join(FONTDIR, 'Shojumaru-Regular.woff'),
+    'reggae': os.path.join(FONTDIR, 'ReggaeOne-Regular.woff'),
+    'tiltneon': os.path.join(FONTDIR, 'TiltNeon-Regular.woff'),
+    'oswald6': os.path.join(FONTDIR, 'Oswald-SemiBold.woff'),
+    'marker': os.path.join(FONTDIR, 'PermanentMarker-Regular.woff'),
+    'dela': os.path.join(FONTDIR, 'DelaGothicOne-Regular.woff'),
+    'anton': os.path.join(FONTDIR, 'Anton-Regular.woff'),
     'bold': '/usr/share/fonts/opentype/inter/Inter-Bold.otf',
     'xbold': '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf',
     'semi': '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf',
@@ -384,15 +534,16 @@ def compose(bg, alpha, fill, edge=None, edge_px=(1, 1), shadow=None, shadow_px=(
     return out
 
 
-def fill_nearest(a, mask, order='v'):
+def fill_nearest(a, mask, order='v', step=1):
     """Index-space erase: each masked pixel takes the index of the closest unmasked pixel,
     searching vertically first ('v': keeps horizontal gradients and the board's grain)
-    or horizontally first ('h')."""
+    or horizontally first ('h').  step=2 only looks at pixels of the same x/y parity
+    (keeps a 2-pixel dot matrix in phase)."""
     out = a.copy()
     h, w = a.shape
     dirs = ((1, 0), (-1, 0), (0, 1), (0, -1)) if order == 'v' else ((0, 1), (0, -1), (1, 0), (-1, 0))
     for y, x in zip(*np.nonzero(mask)):
-        for r in range(1, max(h, w)):
+        for r in range(step, max(h, w), step):
             got = None
             for dy, dx in dirs[:2]:
                 yy, xx = y + dy * r, x + dx * r
@@ -452,10 +603,39 @@ def _red_only_below(row):
     return f
 
 
+# GIAS06B shop board, measured: the red lettering's supporting lines slope 0.0368 (top)
+# and 0.0403 (bottom), the small English line under it 0.038 (agrees); vertical strokes
+# are exactly vertical (the board's top edge, 0.019, is cut by the roof and not used).
+# Paint: flat red with a 1-px dark shadow to the lower right.
+RECYCLE = dict(corners=[(194, 35.1), (344, 40.6), (344, 69.3), (194, 63.2)],
+               red=(104, 16, 16), shadow=(48, 40, 40))
+
+
 def recycle_shop(t):
     """GIAS06B: red 回収再生品&カード市 above the shop's own English line."""
-    sign((t.idx, t.pals[0]), (192, 37, 346, 72), _red_only_below(31), ['RECYCLED GOODS', '& CARD MARKET'],
-         'xbold', 14, (110, 18, 18), gap=3, shadow=(70, 40, 45), shadow_px=(1, 1))
+    a, pal = t.idx, t.pals[0]
+    x0, y0, x1, y1 = 190, 33, 348, 73
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    red = rgb[..., 0] - rgb[..., 1] >= 20
+    tint = rgb[..., 0] - rgb[..., 1] >= 8
+    shadow = (rgb.sum(-1) < 240) & dilate(red, 1)
+    # the small black English line (measured top: y 69 at x 206, 73 at x 330); never touch
+    english = yy >= 68.6 + 0.034 * (xx - 200)
+    board = (np.abs(rgb[..., 0] - rgb[..., 1]) <= 8) & (rgb.sum(-1) >= 280)
+    m = (dilate(red, 2) & (tint | shadow | ~board)) & ~english
+    m &= yy >= 35.6 + 0.0193 * (xx - 190)      # inside the board's measured top edge
+    bgi = np.where(m, fill_nearest(sub, m | ~board, 'v'), sub)
+    bg = pal[bgi].astype(float)
+    g = Geom(RECYCLE['corners'])
+    d = design_text(['RECYCLED GOODS', '& CARD MARKET'], 'semi', g.w, g.h, fill=0.96, gap=0.3)
+    al = warp_forward(d, g, (x0, y0, x1, y1))
+    sh = shift(al, 1, 1)
+    out = bg * (1 - sh[..., None]) + np.array(RECYCLE['shadow']) * sh[..., None]
+    out = out * (1 - al[..., None]) + np.array(RECYCLE['red']) * al[..., None]
+    touched = (m | (np.maximum(al, sh) > 0.04)) & ~english
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 def neon_alpha(lines, font, size, w, h, gap=1, sx=1.0):
@@ -474,28 +654,61 @@ def blur(a, r):
     return out
 
 
+# BETL02 neon, measured: the arched frame's inner edges are quadratics (a = 0.0015 /
+# 0.0014) but the lettering inside does not follow the arch: its supporting lines are
+# straight (top slope 0.018, bottom 0.0145).  Tubes: 2-3 px yellow cores; glow colour by
+# distance from the core sampled from the original.
+COLISEUM = dict(corners=[(362, 158.2), (498, 160.7), (498, 192.0), (362, 190.0)],
+                glow=[(240, 240, 24), (240, 104, 32), (240, 80, 40), (160, 56, 40), (112, 40, 32),
+                      (56, 32, 32)])
+
+
+def neon(a, pal, box, geom, lines, font, keep, glow, erase, fill=0.9, width=0.94):
+    """Neon tubes: erase old tubes + glow (mask erase), relight the background from its
+    dark parts, draw new tube cores through geom with the measured glow profile."""
+    x0, y0, x1, y1 = box
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    bg = inpaint(rgb, erase, src=(rgb.sum(-1) < 200) & ~erase)
+    d = design_text(lines, font, geom.w, geom.h, fill=fill, width=width)
+    al = warp_forward(d, geom, box)
+    core = al > 0.45
+    dist = np.full(al.shape, 99)
+    ring = core.copy(); dist[core] = 0
+    for k in range(1, len(glow)):
+        nxt = dilate(ring, 1)
+        dist[nxt & (dist == 99)] = k
+        ring = nxt
+    out = bg.copy()
+    for k in range(len(glow) - 1, 0, -1):
+        sel = dist == k
+        out[sel] = np.maximum(bg[sel], np.array(glow[k], float))
+    c0 = np.clip((al - 0.2) / 0.5, 0, 1)[..., None]
+    out = out * (1 - c0) + np.array(glow[0], float) * c0
+    touched = (erase | (dist < len(glow)) | (c0[..., 0] > 0)) & keep
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
 def coliseum(t):
     """BETL02: neon コロシアム in the green-framed sign over the arena gate."""
     a, pal = t.idx, t.pals[0]
-    x0, y0, x1, y1 = 362, 154, 500, 193
+    box = (356, 150, 506, 198)
+    x0, y0, x1, y1 = box
     rgb = pal[a[y0:y1, x0:x1]].astype(float)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     green = (g > 120) & (r < 150)
     yellow = (r > 150) & (g > 150) & (b < 120)
-    warm = (r > 80) & (r - b > 50)
     frame = dilate(green, 3)
-    tube = (warm | yellow) & ~(frame & yellow) & ~green
-    m = dilate(tube, 1) & ~green & ~(frame & yellow)
-    bg = inpaint(rgb, m, src=rgb.sum(-1) < 200)
-    # new tubes: thin strokes, yellow core, red glow
-    al = text_alpha(['COLISEUM'], 'medium', 24, x1 - x0, y1 - y0, sx=0.92)
-    core = np.clip(al * 1.6, 0, 1)
-    glow = np.clip(blur(dilate(al > 0.25, 1).astype(float), 2) * 1.8, 0, 1)
-    out = bg * (1 - glow[..., None]) + np.array([200, 24, 16]) * glow[..., None]
-    out = out * (1 - core[..., None]) + np.array([232, 216, 64]) * core[..., None]
-    keep = ~(m | (glow > 0.05) | (core > 0.05))
-    newidx = quantize(pal, np.clip(out, 0, 255))
-    a[y0:y1, x0:x1] = np.where(keep, a[y0:y1, x0:x1], newidx)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    # inside the frame's measured inner arcs
+    u = xx - 350.0
+    inner = (yy - 145 > 1.52e-3 * u * u - 0.2437 * u + 16.2) & (yy - 145 < 1.372e-3 * u * u - 0.2045 * u + 52.8)
+    inner &= (xx > 362) & (xx < 497)
+    warm = (r > 48) & (r - b > 16)
+    erase = dilate(warm | yellow, 1) & inner & ~green & ~(frame & yellow)
+    erase &= ~((rgb.sum(-1) > 450) & (b > 100))         # the lit arena roof stays
+    neon(a, pal, box, Geom(COLISEUM['corners']), ['COLISEUM'], 'tiltneon', inner & ~green,
+         COLISEUM['glow'], erase, fill=0.74, width=0.88)
 
 
 def shear_y(al, k):
@@ -512,44 +725,69 @@ def gradient_fill(h, w, top, bottom):
     return np.broadcast_to(np.array(top) * (1 - f) + np.array(bottom) * f, (h, w, 3))
 
 
-def reception_desk(a, pal, box, top_edge, bot_edge, lines, size, slope):
-    """Red cloth on the front of a reception desk: grey embossed 受付 -> RECEPTION.
-    top_edge/bot_edge: (x, y) pairs of the cloth's slanted top and bottom lines."""
-    x0, y0, x1, y1 = box
+def in_quad(xx, yy, q):
+    """Pixels inside the convex quad q (TL, TR, BR, BL)."""
+    ok = np.ones(np.shape(xx), bool)
+    for k in range(4):
+        (ax, ay), (bx, by) = q[k], q[(k + 1) % 4]
+        ok &= (bx - ax) * (yy - ay) - (by - ay) * (xx - ax) >= 0
+    return ok
+
+
+def emboss(al, ramp, light=(-0.6, -0.8), depth=2.2, rim=0.35):
+    """Raised chrome lettering from coverage al: a height field (the coverage blurred,
+    so strokes are domed), lit from `light`, plus a ridge highlight along the stroke
+    centres; mapped through ramp (dark -> mid -> light colours)."""
+    h = blur(al, 1)
+    gy, gx = np.gradient(h)
+    lam = 0.5 - depth * (gx * light[0] + gy * light[1])
+    ridge = np.clip((blur(al, 1) - 0.75) * 4, 0, 1)
+    lam = np.clip(lam + rim * ridge, 0, 1)
+    ramp = np.asarray(ramp, float)
+    pos = lam * (len(ramp) - 1)
+    lo = np.minimum(np.floor(pos).astype(int), len(ramp) - 2)
+    f = (pos - lo)[..., None]
+    return ramp[lo] * (1 - f) + ramp[lo + 1] * f
+
+
+# BETL02 desk front, measured: cloth edges slope 0.163 (top) / 0.191 (bottom); the 受付
+# glyph band 0.167 / 0.178 (consistent); vertical strokes of 付 and the cloth's left edge
+# lean -0.06..-0.08 (dx/dy).  Text quad from those lines, sides at the glyph extents.
+DESK = dict(text=[(481.7, 305.2), (543.8, 315.6), (542.2, 337.5), (480.3, 326.5)],
+            cloth=[(477.3, 300.0), (545.9, 311.2), (546.3, 341.5), (475.5, 327.9)],
+            ramp=[(32, 40, 56), (48, 56, 72), (72, 88, 96), (112, 128, 128), (136, 144, 152)],
+            shadow=(16, 16, 24))
+
+
+def reception_desk(a, pal, dx=0, dy=0):
+    """Red cloth on the reception desk: embossed chrome 受付 -> RECEPTION."""
+    sh_ = lambda q: [(x + dx, y + dy) for x, y in q]
+    cq, tq = sh_(DESK['cloth']), sh_(DESK['text'])
+    x0, y0 = int(min(p[0] for p in cq)) - 2, int(min(p[1] for p in cq)) - 2
+    x1, y1 = int(max(p[0] for p in cq)) + 3, int(max(p[1] for p in cq)) + 3
     sub = a[y0:y1, x0:x1]
     rgb = pal[sub].astype(float)
     yy, xx = np.mgrid[y0:y1, x0:x1]
-    def line(e, x):
-        (ax, ay), (bx, by) = e
-        return ay + (by - ay) * (x - ax) / (bx - ax)
-    cloth = (yy > line(top_edge, xx) + 1) & (yy < line(bot_edge, xx) - 1) & \
-        (xx >= top_edge[0][0] + 1) & (xx <= top_edge[1][0] - 1)
-    red = rgb[..., 0] - rgb[..., 1] > 40
-    m = cloth & dilate(~red & cloth, 1)
-    m &= cloth
-    bgi = fill_nearest(sub, m | ~cloth, 'v')
-    bgi = np.where(m, bgi, sub)
+    cloth = in_quad(xx, yy, [(x + 0.5, y + 1) if k < 2 else (x - 0.5, y - 1) for k, (x, y) in enumerate(cq)])
+    red = (rgb[..., 0] - rgb[..., 1] > 40) & (rgb[..., 1] < 56)
+    m = dilate(~red & cloth, 1) & cloth
+    bgi = np.where(m, fill_nearest(sub, m | ~cloth | (sub == 0), 'v'), sub)
     bg = pal[bgi].astype(float)
-    al = shear_y(text_alpha(lines, 'xbold', size, x1 - x0, y1 - y0, gap=2), slope)
-    al *= cloth
-    edge = np.zeros_like(al)
-    for dy in (-1, 0, 1):
-        for dx in (-1, 0, 1):
-            edge = np.maximum(edge, shift(al, dy, dx))
-    edge *= cloth
-    out = bg * (1 - edge[..., None]) + np.array([24, 32, 40]) * edge[..., None]
-    fill = gradient_fill(y1 - y0, x1 - x0, (136, 148, 152), (64, 76, 88))
-    out = out * (1 - al[..., None]) + fill * al[..., None]
-    touched = (edge > 0.04) | m
+    g = Geom(tq)
+    d = design_text(['RECEPTION'], 'oswald6', g.w, g.h, fill=0.8, width=0.97)
+    al = warp_forward(d, g, (x0, y0, x1, y1)) * cloth
+    col = emboss(al, DESK['ramp'])
+    sh = np.clip(shift(al, 1, 1) * 0.9, 0, 1) * cloth
+    out = bg * (1 - sh[..., None]) + np.array(DESK['shadow']) * sh[..., None]
+    out = out * (1 - al[..., None]) + col * al[..., None]
+    touched = (m | (np.maximum(al, sh) > 0.04)) & (sub != 0)
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 def coliseum_desk(a, pal, dx=0, dy=0):
     """BETL02's desk: in the background (TFS) and again as a foreground object in atlas 2
     (same pixels, offset by (-352, -280))."""
-    reception_desk(a, pal, (472 + dx, 296 + dy, 552 + dx, 344 + dy),
-                   ((478 + dx, 299 + dy), (546 + dx, 309 + dy)), ((478 + dx, 328 + dy), (546 + dx, 340 + dy)),
-                   ['RECEPTION'], 10, 0.16)
+    reception_desk(a, pal, dx, dy)
 
 
 def affine_alpha(al, kx, ky):
@@ -591,45 +829,226 @@ def led_screen(a, pal, box, area, lines, size, sx, kx=-0.1, ky=0.13, font='semi'
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
-def noren(t):
-    """ROOM13/ROOM19: navy noren over the side door, pale pink ひかえ -> WAITING ROOM."""
+# ROOM13/ROOM19 noren, measured with signfit (glyph supporting lines of ひかえ: top
+# slope 0.113, bottom 0.144; the hem below slopes 0.158, consistent; the slits are
+# exactly vertical, so the block's sides are vertical).  Dye colour against cloth
+# brightness, sampled at the three glyphs (the left one sits in shadow).
+NOREN = dict(corners=[(244, 2.7), (332, 12.6), (332, 38.3), (244, 25.6)],
+             dye=[(56, (96, 80, 72)), (64, (176, 128, 112)), (80, (232, 168, 144))],
+             slits=[(270, 21), (304, 27)])
+
+
+def noren(t, font='potta', lines=('WAITING', 'ROOM'), fill=0.92,
+          boxes=((1, 0.5, 87, 14.5), (29, 15.5, 58.5, 24.5))):
+    """Navy noren over the side door: pale pink dyed ひかえ -> WAITING ROOM."""
     a, pal = t.idx, t.pals[0]
-    x0, y0, x1, y1 = 243, 4, 338, 46
+    x0, y0, x1, y1 = 236, 0, 346, 50
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    blue = rgb[..., 2] - rgb[..., 0] > 30
+    hem = 33 + (xx - 244) * 0.158
+    cloth = (yy < hem) & (xx >= 243) & (xx <= 338)
+    # slits: 1-px lines below their knots down to the hem; they cut through the dye
+    slit = np.zeros_like(cloth)
+    for sx_, sy_ in NOREN['slits']:
+        slit |= (xx == sx_) & (yy >= sy_ - 1)
+        slit |= (abs(xx - sx_) <= 1) & (abs(yy - sy_) <= 1) & (rgb.sum(-1) > 140)
+    ink = cloth & ~blue & (rgb.sum(-1) > 140)
+    m = dilate(ink, 1) & cloth & ~slit
+    bgi = np.where(m, fill_nearest(sub, m | ~cloth | slit, 'v'), sub)
+    bg = pal[bgi].astype(float)
+    lum = lighting(rgb, cloth & blue & ~m, smooth=1) * np.median(rgb.max(-1)[cloth & blue & ~m])
+    keys = np.array([k for k, _ in NOREN['dye']], float)
+    cols = np.array([c for _, c in NOREN['dye']], float)
+    dye = np.stack([np.interp(lum, keys, cols[:, ch]) for ch in range(3)], -1)
+    g = Geom(NOREN['corners'])
+    d = design_text(list(lines), font, g.w, g.h, fill=fill, boxes=boxes)
+    al = warp_forward(d, g, (x0, y0, x1, y1)) * cloth * ~slit
+    out = bg * (1 - al[..., None]) + dye * al[..., None]
+    touched = m | (al > 0.04)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
+# GIAS08 toilet-hut panel, measured: panel edges slope -0.159 (top) / -0.172 (bottom),
+# consistent; the long vertical strokes (コ, ウ) are vertical within 0.03.  (The kana's
+# own supporting lines disagree, -0.10 / -0.22, because ン is short and 公 has a low
+# tail, so the panel edges, inset to the lettering's margins, define the block.)
+# Material: extruded gold - flat front face, a 2-px top face above every upper edge.
+TOILET = dict(text=[(92, 220.0), (225, 198.9), (225, 226.3), (92, 249.2)],
+              panel=[(86.5, 218.4), (223, 196.7), (226, 228.0), (91, 251.0)],
+              face=(112, 88, 0), top=[(240, 176, 0), (160, 120, 0)])
+
+
+def public_toilet(a, pal, dx=0, dy=0):
+    """GIAS08: 公ウンコ (公衆便所 'public toilet' with ウンコ 'poop') on the toilet hut."""
+    sh_ = lambda q: [(x + dx, y + dy) for x, y in q]
+    pq, tq = sh_(TOILET['panel']), sh_(TOILET['text'])
+    x0, y0 = int(min(p[0] for p in pq)) - 3, int(min(p[1] for p in pq)) - 4
+    x1, y1 = int(max(p[0] for p in pq)) + 4, int(max(p[1] for p in pq)) + 4
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    panel = in_quad(xx, yy, pq)
+    opq = rgb.any(-1)                       # raw 0x0000 = transparent; TFS index 0 is opaque
+    gold = (rgb[..., 0] > 32) & (rgb[..., 0] - rgb[..., 2] > 22)
+    # strokes poke a pixel or two past the panel edge; out there only clear gold counts
+    # (the brick wall has dull brown pixels that pass the loose test)
+    strong = (rgb[..., 0] >= 96) & (rgb[..., 1] >= 64) & (rgb[..., 2] <= 16)
+    out_ = dilate(panel, 3) & ~panel & strong
+    m = dilate(gold & panel, 1) & panel | dilate(out_, 1) & dilate(panel, 3)
+    src = panel & ~m & opq
+    bgi = np.where(m, fill_nearest(sub, ~src, 'h'), sub)
+    left = m & opq & (~pal[bgi].any(-1) | gold & (bgi == sub))
+    bgi[left] = np.bincount(sub[src]).argmax()
+    bg = pal[bgi].astype(float)
+    g = Geom(tq)
+    d = design_text(['PUBLIC POOP'], 'anton', g.w, g.h, fill=0.8, width=0.98)
+    al = warp_forward(d, g, (x0, y0, x1, y1)) * panel
+    # the original is hard-edged pixel art: face (112,88,0) with its extruded top face
+    # showing above and slightly left (measured: bright 2 px up, mid 1 px up)
+    face = (al > 0.5).astype(float)
+    out = bg.copy()
+    for (ky, kx), col in zip(((-2, -1), (-1, 0)), TOILET['top']):
+        la = shift(face, ky, kx) * panel
+        out = out * (1 - la[..., None]) + np.array(col) * la[..., None]
+    out = out * (1 - face[..., None]) + np.array(TOILET['face']) * face[..., None]
+    touched = (m | (np.abs(out - bg).sum(-1) > 6)) & opq
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+# ROOM13/ROOM19 amber LED screen (受付), measured with signfit and by hand, twice:
+# screen face top / bottom edges slope 0.177-0.179 / 0.183-0.186 (parallel); the kanji's
+# supporting lines 0.160 / 0.182 agree.  Long vertical strokes lean 0.08-0.13 (top to the
+# right), the face's sides 0.07-0.16.  The kanji are 1-px hand-drawn strokes: a hot core
+# (240,152..232,24) with orange anti-aliasing and a dark red fringe, over a black face with
+# a dot matrix at (odd x, even y).
+LED_SIGN = dict(top=(139.0, 192, 0.17), bot=(160.0, 205, 0.183), lean=0.11, x=(185.0, 237.0),
+                ramp=[(0.0, None), (0.12, (56, 24, 16)), (0.25, (120, 64, 16)), (0.4, (184, 104, 32)),
+                      (0.55, (232, 128, 16)), (0.7, (240, 152, 24)), (0.85, (240, 192, 24)),
+                      (1.0, (240, 232, 24))])
+
+# Condensed single-stroke LED capitals: polylines in a unit cell (x 0..1, y 0..1, y down).
+LED_STROKES = {
+    'R': [[(0, 1), (0, 0), (0.7, 0), (1, 0.1), (1, 0.38), (0.7, 0.48), (0, 0.48)], [(0.45, 0.48), (1, 1)]],
+    'E': [[(1, 0), (0, 0), (0, 1), (1, 1)], [(0, 0.48), (0.8, 0.48)]],
+    'C': [[(1, 0.14), (0.75, 0), (0.25, 0), (0, 0.14), (0, 0.86), (0.25, 1), (0.75, 1), (1, 0.86)]],
+    'P': [[(0, 1), (0, 0), (0.7, 0), (1, 0.1), (1, 0.4), (0.7, 0.5), (0, 0.5)]],
+    'T': [[(0, 0), (1, 0)], [(0.5, 0), (0.5, 1)]],
+    'I': [[(0, 0), (0, 1)]],
+    'O': [[(0.25, 0), (0.75, 0), (1, 0.14), (1, 0.86), (0.75, 1), (0.25, 1), (0, 0.86), (0, 0.14), (0.25, 0)]],
+    'N': [[(0, 1), (0, 0), (1, 1), (1, 0)]],
+}
+
+
+def led_stroke_cov(text, quad, box, cw=4.0, gap=2.0, cap=0.86, width=1.05, ss=8):
+    """Coverage of text drawn as 1-px strokes: each letter's polylines are laid out flat
+    (advance cw + gap, 'I' has no width), mapped through the text quad's homography and
+    rasterised in image space with a constant line width, so strokes stay one pixel thick
+    whatever the perspective does."""
+    x0, y0, x1, y1 = box
+    adv = [0.0 if c == 'I' else cw for c in text]
+    tot = sum(adv) + gap * (len(text) - 1)
+    g = Geom(quad)
+    sx = g.w / tot if tot > g.w else 1.0
+    u = (g.w - tot * sx) / 2
+    segs = []
+    vh = g.h * cap; v0 = (g.h - vh) / 2
+    for c, w_ in zip(text, adv):
+        for pl in LED_STROKES[c]:
+            pts = [(u + px * w_ * sx, v0 + py * vh) for px, py in pl]
+            X, Y = g.map(np.array([p[0] for p in pts]), np.array([p[1] for p in pts]))
+            segs += [((X[i], Y[i]), (X[i + 1], Y[i + 1])) for i in range(len(pts) - 1)]
+        u += (w_ + gap) * sx
+    H, W = (y1 - y0) * ss, (x1 - x0) * ss
+    yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
+    xx += x0; yy += y0
+    d = np.full((H, W), 1e9)
+    for (ax, ay), (bx, by) in segs:
+        vx, vy = bx - ax, by - ay
+        t = np.clip(((xx - ax) * vx + (yy - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
+        d = np.minimum(d, np.hypot(xx - ax - t * vx, yy - ay - t * vy))
+    cov = (d <= width / 2).astype(float)
+    return cov.reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
+
+
+def led_sign(a, pal, text='RECEPTION'):
+    L = LED_SIGN
+    (ty, tx, ts), (by, bx, bs), k = L['top'], L['bot'], L['lean']
+    xl, xr = L['x']
+    def corner(xe, line):                     # side through xe (at y~150) meets a line
+        y0_, x0_, s_ = line
+        x = xe
+        for _ in range(8):
+            y = y0_ + s_ * (x - x0_)
+            x = xe + k * (150 - y)
+        return (x, y0_ + s_ * (x - x0_))
+    quad = [corner(xl, L['top']), corner(xr, L['top']), corner(xr, L['bot']), corner(xl, L['bot'])]
+    x0, y0, x1, y1 = 178, 130, 246, 172
     sub = a[y0:y1, x0:x1]
     rgb = pal[sub].astype(int)
     yy, xx = np.mgrid[y0:y1, x0:x1]
-    cloth = yy < 33 + (xx - 244) * 0.15          # the noren's hem slants down to the right
-    m = dilate(rgb.sum(-1) > 200, 1) & (rgb.sum(-1) > 110) & cloth
-    bgi = fill_nearest(sub, m | ~cloth, 'v')
-    bgi = np.where(cloth, bgi, sub)
+    face = in_quad(xx, yy, [(184.0, 136.0), (242.0, 146.4), (239.0, 167.0), (182.5, 156.6)])
+    warm = (rgb[..., 0] >= 48) & (rgb[..., 0] - rgb[..., 2] >= 24)
+    m = dilate(warm, 1) & face & ((rgb[..., 0] - rgb[..., 2] >= 24) | (rgb.max(-1) > 20))
+    bgi = fill_nearest(sub, m, 'h', step=2)
     bg = pal[bgi].astype(float)
-    al = np.zeros(sub.shape)
-    al[2:32] = text_alpha(['WAITING', 'ROOM'], 'bold', 13, x1 - x0, 30, gap=3)
-    al *= cloth
-    out = bg * (1 - al[..., None]) + np.array([232, 172, 148]) * al[..., None]
-    touched = m | (al > 0.06)
+    cov = led_stroke_cov(text, quad, (x0, y0, x1, y1)) * face
+    # hot spots: the original's lit dots vary from orange to yellow along a stroke
+    rnd = ((xx * 7919 + yy * 104729) % 97) / 96.0
+    i = cov * np.where(cov > 0.6, 0.82 + 0.18 * rnd, 1.0)
+    ks = [r[0] for r in L['ramp']]
+    out = bg.copy()
+    for j in range(1, len(ks)):
+        lo, hi = ks[j - 1], ks[j]
+        sel = (i > lo) & (i <= hi)
+        f = ((i - lo) / (hi - lo))[..., None]
+        c0 = bg if L['ramp'][j - 1][1] is None else np.array(L['ramp'][j - 1][1], float)
+        c1 = np.array(L['ramp'][j][1], float)
+        out = np.where(sel[..., None], c0 * (1 - f) + c1 * f, out)
+    touched = m | (cov > 0.02)
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 def tourney_hall(t):
     noren(t)
-    led_screen(t.idx, t.pals[0], (179, 134, 238, 170), (184, 137, 238, 167), ['RECEPTION'], 15, 0.55,
-               font='medium')
+    led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
+TFS_EDITS = {'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
 
 
 MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MAP15', 'GIAS08': 'MAP6',
            'GCAN09': 'MAP3', 'MAYO11': 'MAP1', 'MAYO10': 'MAP1', 'OMOC08': 'MAP11', 'ROOM05A': 'MAP15',
            'ROOM05B': 'MAP15', 'TRAI00': 'MAP8', 'TROP05': 'MAP2', 'FRZL06': 'MAP7'}
 
+# Atlases that hold a pixel copy of part of the TFS background: (atlas, dx, dy) with atlas
+# (x, y) = TFS (x + dx, y + dy).  The edited TFS is copied across only where the atlas
+# matched the original TFS (palette 0) exactly, so neighbouring packed textures are untouched.
+# (found with an exact-match patch search over every atlas of the map)
+ATLAS_FROM_TFS = {'GIAS08': [(0, -40, -152), (0, -160, -104), (0, 72, -240)],
+                  'BETL02': [(1, -352, -280)],
+                  'ROOM13': [(0, 0, 0), (2, 16, -120)],
+                  'ROOM19': [(0, 0, 0), (2, -176, -56)]}
+
+
+def tfs_copy(at, t0, t1, k, dx, dy):
+    a, pal = at.idx[k], at.pals[k]
+    h, w = a.shape
+    ys, xs = np.mgrid[0:h, 0:w]
+    ty, tx = ys - dy, xs - dx
+    ok = (ty >= 0) & (tx >= 0) & (ty < t0.idx.shape[0]) & (tx < t0.idx.shape[1])
+    ty, tx = np.where(ok, ty, 0), np.where(ok, tx, 0)
+    c0, c1 = t0.pals[0][t0.idx[ty, tx]], t1.pals[0][t1.idx[ty, tx]]
+    here = pal[a]
+    match = ok & (here == c0).all(-1)
+    nb = sum(shift(match.astype(int), dy_, dx_) for dy_ in (-1, 0, 1) for dx_ in (-1, 0, 1))
+    m = match & (nb >= 6) & here.any(-1) & (c0 != c1).any(-1)   # no stray coincidences
+    if m.any():
+        a[m] = quantize(pal, c1[m][None].astype(float), True)[0]
+    return int(m.sum())
+
+
 ATLAS_EDITS = {
-    'BETL02': lambda at: coliseum_desk(at.idx[1], at.pals[1], -352, -280),
-    'ROOM13': lambda at: led_screen(at.idx[2], at.pals[2], (195, 14, 254, 50), (200, 17, 254, 47),
-                                    ['RECEPTION'], 15, 0.55, font='medium'),
-    'ROOM19': lambda at: led_screen(at.idx[2], at.pals[2], (3, 78, 62, 114), (8, 81, 62, 111),
-                                    ['RECEPTION'], 15, 0.55, font='medium'),
 }
 
 
@@ -656,6 +1075,9 @@ def apply(img):
         nd = t.bytes()
         assert len(nd) == len(d), path
         out[path] = nd
+        if name in ATLAS_FROM_TFS:
+            atl('/MAP/%s/%s.MAP' % (MAP_DIR[name], name),
+                lambda at: [tfs_copy(at, Tfs(d), t, *c) for c in ATLAS_FROM_TFS[name]])
     for name, fn in ATLAS_EDITS.items():
         atl('/MAP/%s/%s.MAP' % (MAP_DIR[name], name), fn)
     atl('/MAP/MAP5/GIAS00.MAP', gear_board)
