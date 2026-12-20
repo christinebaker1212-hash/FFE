@@ -176,11 +176,6 @@ def led_text(a, box, lines, font, pitch, dot, phase=(0, 0), gap=2):
         ty += lh + gap
 
 
-def _lit(pal, a):
-    rgb = pal[a]
-    return (rgb[..., 0] > 120) & (rgb[..., 0] - rgb[..., 2] > 60)
-
-
 def gear_board(at, pal=None):
     """GIAS00 atlas 2: the animated LED board (3 messages, text cells 96 wide, arrows to
     the right).  One-pixel dots on a 2-px lattice over opaque black."""
@@ -601,20 +596,6 @@ def dilate(m, r=1):
     return o
 
 
-def red_ink(rgb):
-    """Red lettering and its dark anti-aliased edge."""
-    red = (rgb[..., 0] - rgb[..., 1] >= 8) | (rgb.sum(-1) < 240)
-    return dilate(red, 1)
-
-
-def _red_only_below(row):
-    def f(rgb):
-        m = red_ink(rgb)
-        m[row:] &= dilate(rgb[..., 0] - rgb[..., 1] >= 20, 1)[row:]
-        return m
-    return f
-
-
 # GIAS06B shop board, measured: the red lettering's supporting lines slope 0.0368 (top)
 # and 0.0403 (bottom), the small English line under it 0.038 (agrees); vertical strokes
 # are exactly vertical (the board's top edge, 0.019, is cut by the roof and not used).
@@ -648,10 +629,6 @@ def recycle_shop(t):
     out = out * (1 - al[..., None]) + np.array(RECYCLE['red']) * al[..., None]
     touched = (m | (np.maximum(al, sh) > 0.04)) & ~english
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
-
-
-def neon_alpha(lines, font, size, w, h, gap=1, sx=1.0):
-    return text_alpha(lines, font, size, w, h, gap=gap, sx=sx)
 
 
 def blur(a, r):
@@ -808,20 +785,6 @@ def coliseum(t):
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
-def shear_y(al, k):
-    """Shear an alpha map vertically: a pixel at x moves down by k * (x - centre)."""
-    from PIL import Image
-    h, w = al.shape
-    im = Image.fromarray((al * 255).astype(np.uint8))
-    im = im.transform((w, h), Image.AFFINE, (1, 0, 0, -k, 1, k * w / 2), Image.BILINEAR)
-    return np.asarray(im, float) / 255
-
-
-def gradient_fill(h, w, top, bottom):
-    f = np.linspace(0, 1, h)[:, None, None]
-    return np.broadcast_to(np.array(top) * (1 - f) + np.array(bottom) * f, (h, w, 3))
-
-
 def in_quad(xx, yy, q):
     """Pixels inside the convex quad q (TL, TR, BR, BL)."""
     ok = np.ones(np.shape(xx), bool)
@@ -885,45 +848,6 @@ def coliseum_desk(a, pal, dx=0, dy=0):
     """BETL02's desk: in the background (TFS) and again as a foreground object in atlas 2
     (same pixels, offset by (-352, -280))."""
     reception_desk(a, pal, dx, dy)
-
-
-def affine_alpha(al, kx, ky):
-    """x' = x + kx * (y - cy), y' = y + ky * (x - cx) about the centre."""
-    from PIL import Image
-    h, w = al.shape
-    A = np.array([[1, kx], [ky, 1]], float)
-    c = np.array([w / 2, h / 2])
-    Ai = np.linalg.inv(A); t = c - Ai @ c
-    im = Image.fromarray((al * 255).astype(np.uint8)).transform(
-        (w, h), Image.AFFINE, (Ai[0, 0], Ai[0, 1], t[0], Ai[1, 0], Ai[1, 1], t[1]), Image.BILINEAR)
-    return np.asarray(im, float) / 255
-
-
-def led_screen(a, pal, box, area, lines, size, sx, kx=-0.1, ky=0.13, font='semi'):
-    """Amber LED screen (受付 in the tournament hall): erase the warm pixels in area
-    (index fill from the dark screen around them) and draw lines, sheared to the screen's
-    perspective, with the original's yellow-core / orange-edge colour ramp."""
-    x0, y0, x1, y1 = box
-    sub = a[y0:y1, x0:x1]
-    rgb = pal[sub].astype(int)
-    warm = (rgb[..., 0] > 100) & (rgb[..., 0] - rgb[..., 2] > 50)
-    ax0, ay0, ax1, ay1 = area
-    lim = np.zeros_like(warm); lim[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = True
-    m = dilate(warm & lim, 1) & lim & (rgb.sum(-1) > 60)
-    bgi = fill_nearest(sub, m, 'v')
-    bg = pal[bgi].astype(float)
-    al = np.zeros(sub.shape)
-    w, h = ax1 - ax0, ay1 - ay0
-    al[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = affine_alpha(
-        text_alpha(lines, font, size, w, h, sx=sx, gap=2), kx, ky)
-    ramp = np.array([[0, 0, 0], [136, 88, 24], [232, 128, 24], [240, 220, 56]], float)
-    v = np.clip(al * 1.35, 0, 1) * 3
-    lo = np.floor(np.minimum(v, 2.999)).astype(int)
-    f = (v - lo)[..., None]
-    col = ramp[lo] * (1 - f) + ramp[lo + 1] * f
-    out = np.maximum(bg, col)
-    touched = m | (al > 0.08)
-    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 # ROOM13/ROOM19 noren, measured with signfit (glyph supporting lines of ひかえ: top
