@@ -6,7 +6,7 @@ See docs/dw-engine-notes.md (Graphics).
 """
 import struct, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import tim, pixfont, engine, cards, logos, stdnames, title, vsfont
+import tim, pixfont, engine, cards, logos, stdnames, title, vsfont, mapsigns
 
 BUNDLES = {'/ETCDAT/ETCTIM.BIN': ('/ETCDAT/BI_IN.TIM', '/ETCDAT/FI_INFO.TIM', '/ETCDAT/SYSTEM_W.TIM')}
 
@@ -279,6 +279,7 @@ def apply(img, exe, off):
     files['/CARD/CARD.ALL'] = cards.apply(img.read('/CARD/CARD.ALL'))
     files.update(logos.apply(img))
     files.update(title.apply(img))
+    files.update(mapsigns.apply(img))
     files['/STDDAT/STDTIM.BIN'] = bytes(stdnames.apply_fonts(bytearray(img.read('/STDDAT/STDTIM.BIN'))))
     files['/STDDAT/TAISEN_F.TIM'] = bytes(vsfont.apply_font(bytearray(img.read('/STDDAT/TAISEN_F.TIM'))))
     # bundles: copy the edited pixel data over the matching TIM inside the bundle
