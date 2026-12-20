@@ -60,7 +60,7 @@ TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
 # entry points (jump table)
 ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
            'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s', 'pxlen',
-           'item_phrase']
+           'item_phrase', 'pxtab']
 def entry(name):
     return CODE + 8 * ENTRIES.index(name)
 
@@ -95,6 +95,8 @@ SRC = r'''
     j pxlen
     nop
     j item_phrase
+    nop
+    j pxtab
     nop
 
 # ------------------------------------------------------------------
@@ -869,6 +871,18 @@ nw_next:
 nw_end:
     jr $ra
     nop
+
+# ------------------------------------------------------------------
+# pxtab(a0 = dst, a1 = column px) -> v0 = new dst: writes "0c px", a tab the line
+# renderer pads to that pen x (see patch_listtab). Replaces the full-width-space
+# padding 0x800ff158(dst, cells, strlen) in list rows.
+# ------------------------------------------------------------------
+pxtab:
+    addiu $t0, $zero, 0x0c
+    sb $t0, 0($a0)
+    sb $a1, 1($a0)
+    jr $ra
+    addiu $v0, $a0, 2
 '''
 
 SYMS = dict(FONT=FONT, STATE=STATE, SCRATCH=SCRATCH, TIGHT=TIGHT, LOWER_HI=LOWER & 0xff00, LOWER_LO=LOWER & 0xff, NAMELEN=NAMELEN, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
@@ -1322,6 +1336,19 @@ def ne_label_widths():
     return w(NE_TITLE), [w(m) for m in NE_MODES]
 
 
+def title_lens():
+    """Encoded byte lengths of the list titles whose end the SHOP code patches (scn 001)."""
+    import json, textenc
+    rows = json.load(open(os.path.join(os.path.dirname(__file__), '..', '..', 'script', 'dw', 'scn', '001.json')))
+    en = {r['id']: r['en'] for r in rows}
+    trade = [r['en'] for r in rows if r['ja'] == 'ほしいものくれるもの']
+    assert len(trade) == 1 and en[131] and en[132]
+    n = {131: len(textenc.encode_line(en[131])), 132: len(textenc.encode_line(en[132])),
+         'trade': len(textenc.encode_line(trade[0]))}
+    assert all(v < 30 for v in n.values()), n
+    return n
+
+
 def patch_shop(d):
     """English keyboard for the name entry screen. The grid keeps 2-byte cells
     (full-width codes, drawn as centred ASCII by pglyph); names are converted to and
@@ -1380,6 +1407,22 @@ def patch_shop(d):
     slot = max(mw)
     ents = [(14, 6, tw)] + [(38 - slot // 2, y, slot) for y in NE_MODE_Y]
     struct.pack_into('<18h', d, 0x800885c8 - base, *[v for e in ents for v in e])
+    # Storage windows (0x80083528, only for the two item lists): the title slice was 36 px
+    # (three kanji) at x + 56; "On Hand" is 39 px. 48 px at x + 50 keeps the centre; the
+    # titles are padded to centre in it (scn 131/132).
+    chk_put(0x8008376c, 0x20450038, 0x20450032)
+    chk_put(0x80083780, 0x24070024, 0x24070030)
+    # After loading a list title, the code overwrites the title's end-of-message byte
+    # (byte 6 after three kanji; byte 20 after the ten-kana trade header) with a line
+    # break in both line-buffer copies, so the box goes on to draw the list rows from the
+    # following lines. The English titles end elsewhere: "On Hand" was cut to "On Han"
+    # and a shorter title would end the box before its rows.
+    n = title_lens()
+    for a, o, k in ((0x800828b0, 0x240, 131), (0x800828c0, 0x3c0, 131),
+                    (0x8008291c, 0x260, 132), (0x8008292c, 0x3e0, 132),
+                    (0x800844dc, 0x240, 'trade'), (0x800844ec, 0x340, 'trade')):
+        old = {131: 6, 132: 6, 'trade': 20}[k]
+        chk_put(a, 0xa0430000 | (o + old), 0xa0430000 | (o + n[k]))
     return d
 
 
@@ -1898,6 +1941,7 @@ def patch_menus(exe):
     patch_cardtitle(exe)
     patch_status_cond(exe)
     patch_sleepmenu(exe)
+    patch_listtab(exe)
 
 
 MENU_RECS = 0x8013ab9c          # per-menu records, 16 bytes: flag, rows, ..., x, y, w, h (s16 at +8)
@@ -1915,3 +1959,62 @@ def patch_sleepmenu(exe):
     o = off(MENU_RECS + 11 * 16 + 8)
     assert struct.unpack_from('<4h', exe, o) == (118, 106, 84, 12)
     struct.pack_into('<4h', exe, o, 108, 106, 104, 12)
+
+
+LIST_TAB = 108                  # list rows: count column (code 0c), px
+
+
+def patch_listtab(exe):
+    """Line renderer (0x800f3a9c) code 0c, the list-row tab before a count or price: the
+    Japanese pads to the next 8-cell (96 px) column in 12 px cells. With proportional
+    names the pen is not on a cell boundary, so counts landed anywhere in a 12 px range,
+    and the blank fill started at the 4-px group the last letter was in, cutting it.
+    English: pad to LIST_TAB px (longest item name: 105 px), filling from the first
+    4-px group after the name (the glyph writer already blanks the rest of its group)."""
+    o = off(0x800f3b80)
+    assert struct.unpack_from('<I', exe, o)[0] == 0x26310001
+    assert struct.unpack_from('<I', exe, off(0x800f3c3c))[0] == 0x26310001
+    code = assemble('''
+        addiu $s1, $s1, 1
+        lbu $s2, -1($s1)
+        nop
+        bnez $s2, have
+        nop
+        addiu $s2, $zero, {TAB}
+    have:
+        slt $at, $s0, $s2
+        beqz $at, done
+        addiu $t0, $s0, 3
+        addiu $t1, $zero, -4
+        and $t0, $t0, $t1
+        subu $v1, $s2, $t0
+        blez $v1, set
+        lh $v0, 0x34($sp)
+        nop
+        addu $v0, $v0, $t0
+        sh $v0, 0x24($sp)
+        lh $v0, 0x38($sp)
+        sh $v1, 0x28($sp)
+        sh $v0, 0x26($sp)
+        addiu $v0, $zero, 12
+        sh $v0, 0x2a($sp)
+        jal 0x800a5698
+        addiu $a0, $sp, 0x24
+    set:
+        move $s0, $s2
+    done:
+        j 0x800f3ac0
+        nop''', 0x800f3b80, {'TAB': LIST_TAB})
+    import hazards
+    assert not hazards.check(code, 0x800f3b80)
+    assert len(code) <= 0x800f3c3c - 0x800f3b80
+    exe[o:o + len(code)] = code
+    # list rows padded with full-width spaces to a cell count (0x800ff158: cells - strlen/2;
+    # an English name longer than 2 x cells bytes made the count negative and the loop
+    # never ended: jukebox titles up to 30 bytes, place names 29, trade items 18) now end
+    # with a pixel tab. Jukebox: trailing pad (clears the rest of the row) after "43 " +
+    # title (longest 157 px); transport: place name (151 px), then the price; trade:
+    # "wanted" item after a 12 px mark (92 px), then the "offered" item.
+    for call, cells, px in ((0x800fe6f4, 12, 180), (0x800fe880, 12, 156), (0x800feab4, 8, LIST_TAB)):
+        _rw(exe, call, 0x0c000000 | 0x800ff158 >> 2 & 0x3ffffff, 0x0c000000 | entry('pxtab') >> 2 & 0x3ffffff)
+        _rw(exe, call - 4, 0x24050000 | cells, 0x24050000 | px)

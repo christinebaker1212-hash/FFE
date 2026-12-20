@@ -90,9 +90,9 @@ okay!"
 {01:0A}○{01:01} Button moves the chosen item across,
 {01:05}△{01:01} Button moves 10, {01:04}□{01:01} Button moves all."
 @131
-Stored
+{X:7}Stored
 @132
-On Hand
+{X:4}On Hand
 @133
 "Which one ya want? Gigigi!"
 @134

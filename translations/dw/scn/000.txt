@@ -47,9 +47,9 @@ What are you gonna do?"
 @19
 "Aww, what? Phooey."
 @20
-Bits on hand{X:72}{0A:00}x
+Bits on hand{X:72}{0A:00}
 @21
-Merit Points{X:96}{0B:00}x
+Merit Points{X:96}{0B:00}
 @22
 "Buy lots of stuff, okay?"
 @23

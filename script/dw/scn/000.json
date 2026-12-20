@@ -165,7 +165,7 @@
    "M000:3bbc"
   ],
   "ja": "所持｛｝　　{0A:00}×",
-  "en": "Bits on hand{X:72}{0A:00}x"
+  "en": "Bits on hand{X:72}{0A:00}"
  },
  {
   "id": 21,
@@ -173,7 +173,7 @@
    "M000:3bd2"
   ],
   "ja": "功績ポイント　　{0B:00}×",
-  "en": "Merit Points{X:96}{0B:00}x"
+  "en": "Merit Points{X:96}{0B:00}"
  },
  {
   "id": 22,
