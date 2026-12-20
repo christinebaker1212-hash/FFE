@@ -633,6 +633,7 @@ Redrawn background (TFS) and 3D-texture (MAP atlas) text (tools/dw/mapsigns.py).
 |---|---|---|
 | 公ウンコ (公衆便所 with ウンコ) | PUBLIC TOILET | GIAS08 toilet hut |
 | 受付 | RECEPTION | ROOM13, ROOM19 amber LED screen; BETL02 desk cloth |
+| 受付 | INFO | ROOM02 (Storage room) counter tent card (and its atlas copy) |
 | ひかえ | WAITING ROOM | ROOM13, ROOM19 noren |
 | コロシアム | COLISEUM | BETL02 neon arch |
 | 回収再生品&カード市 | RECYCLED GOODS / & CARD MARKET | GIAS06B |
@@ -695,3 +696,7 @@ Burned-in text in the STR movies (tools/dw/fmv.py, fmv_op1.py, fmv_op2.py).
   and one of the restored Digimon's evolution items (Giga Hand, Noble Mane, Metal Banana)
   for the winner, 3000 Bits and a Revive Floppy for the runner-up, Grade A's Tamer Level
   chance. The Grade medal text names D to S, as its check does, so it was left alone.
+- The Storage-room counter card (受付, about 22 × 14 px) says INFO instead of the glossary's
+  RECEPTION: nine letters would be about 2 px each there and unreadable.
+- The shop windows' "×" after the Bits / Merit Points totals is not in the English font
+  (it printed as nothing), so it was dropped from those two rows.

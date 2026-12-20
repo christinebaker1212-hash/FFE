@@ -244,6 +244,39 @@ name_s2a / name_a2s.
 - MAYO11 DRILL / TUNNEL board (background y 156–228) is outside the camera's reachable
   window (top ≥ 276 there), so it could only be previewed.
 
+## List windows, tabs and shop screens (engine.patch_listtab, patch_sleepmenu, patch_shop)
+- Line renderer 0x800f3a9c codes: 00 ends the box (returns 1), 0d end of line, 01 nn
+  colour, 03 skips 3 bytes, 0e tab to 11 cells, 0f a 6 px half space, 0c nn tab. The 0c
+  handler (0x800f3b80) is rewritten as a pixel tab: advance the pen to x = nn (or to
+  LIST_TAB = 108 when nn is 0), blanking the gap with 0x800a5698 so a shorter row erases
+  the longer one it replaces.
+- Row builders (via 0x800fbd14): 0x800fdf38 storage / items (name, 0c 00, 0f 00, count from
+  numw right-aligned with '_' figure spaces, so counts end at the original's 126 px edge),
+  0x800fe5b0 jukebox, 0x800fe72c transport, 0x800fe900 trade.
+- Pad function 0x800ff158(dst, cells, strlen) writes cells − strlen/2 full-width spaces and
+  loops forever if that is negative (an English name over 2 × cells bytes hung the
+  jukebox, transport and trade lists). Its three list callers now call `pxtab`
+  (writes 0c nn) with a pixel column instead: jukebox 180, transport 156, trade 108.
+  SHOP's name-entry caller (0x80085788) still uses it with short strings.
+- SHOP_REL (base 0x80080800) writes 0x0d over the title's terminating 00 in the line buffer
+  so the box carries on into the rows; the offsets are hard-coded (6 for the storage
+  titles, 20 for the trade header) and are patched to the English titles' encoded lengths
+  (`title_lens()`, from script/dw/scn/001.json ids 131, 132 and the trade header).
+  Storage title slice: x + 50, w 48.
+- Shop screens are opened by the script op `1e 00 fe 05 64 NN`: 0x0b Storage, 0x01 Merit
+  Points exchange, 0x02 item trade, 0x09 jukebox, 0x0a transport.
+- Message boxes: table 0x801658ec stride 0x34; line buffers *(gp − 0x6ce4) + line × 64.
+- Sleep prompt (menu 11, drawer 0x8010ac18): cursor records at 0x8013ab9c (16 bytes:
+  +8 x, +10 y, +12 w, +14 h). Slices use 0x80109924 (a1 x, a2 y, a3 u, sp+0x10 v,
+  sp+0x14 w, sp+0x18 h) — not the a3 = w layout `slice_set` assumes; frame 0x80109b48
+  (x, y, w, h). Widened to 104 px rows in a 124 px frame for "Sleep Without Saving".
+- Test recipes: Storage room = section 156 / map 211 (warp pair at 0x8015e210). The banker
+  only appears with story progress; run its script directly through the scheduler hook
+  (section 156 tag 0x51 with flags 0x25 and 0x33 set) and poke the shop id byte after
+  `1e 00 fe 05 64` to open the other shop screens. Inventory ids 0x80147760 (30 bytes),
+  counts 0x8014777e. Under the hook the storage screen ignores input on both discs.
+  Sleep prompt: set the clock (hour gp − 0x6b74) to 21:55, TRIANGLE, choose SLEEP.
+
 ## Test addresses
 | What | Where |
 |---|---|

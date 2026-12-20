@@ -1471,14 +1471,42 @@ def signpost(a, pal):
         a[y0:y1, x0:x1][m] = quantize(pal, out[m][None])[0]
 
 
+# ROOM02 (Storage room) tent card on the counter: 受付 in dark grey on a white card about
+# 22x14 px, top edge sloping ~0.25 and the sides leaning with the card.  "RECEPTION" would
+# be ~2 px a letter here, so the card says INFO (glossary judgment call).  Face and text
+# quads measured from the card's edges and the glyph band.
+CARD = dict(face=[(256.6, 188.2), (274.6, 192.6), (272.6, 205.8), (251.4, 201.4)],
+            text=[(256.6, 192.0), (271.8, 195.8), (269.4, 203.6), (254.2, 199.8)])
+
+
+def counter_card(a, pal, text='INFO', font='xbold'):
+    x0, y0, x1, y1 = 248, 184, 280, 208
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub][..., :3].astype(float)
+    L = rgb.mean(-1)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    face = in_quad(xx + 0.5, yy + 0.5, CARD['face'])
+    inkm = face & (L < 196)
+    ink = np.median(rgb[face & (L < 90)], 0)
+    bgi = np.where(inkm, fill_nearest(sub, ~(face & ~inkm), 'h'), sub)
+    bg = pal[bgi][..., :3].astype(float)
+    g = Geom(CARD['text'])
+    d = design_text([text], font, g.w, g.h, fill=0.82, width=0.92)
+    al = warp_forward(d, g, (x0, y0, x1, y1)) * face
+    out = bg * (1 - al[..., None]) + ink * al[..., None]
+    touched = inkm | (al > 0.04)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
 TFS_EDITS = {'OMOC08': graffiti, 'FRZL06': lambda t: signpost(t.idx, t.pals[0]),
              'MAYO10': lambda t: notice_board(t.idx, t.pals[0], 'MAYO10'),
              'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0], 'MAYO11')),
              'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
-             'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
+             'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0])),
+             'ROOM02': lambda t: counter_card(t.idx, t.pals[0])}
 
 
-MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MAP15', 'GIAS08': 'MAP6',
+MAP_DIR = {'ROOM02': 'MAP15', 'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MAP15', 'GIAS08': 'MAP6',
            'GCAN09': 'MAP3', 'MAYO11': 'MAP1', 'MAYO10': 'MAP1', 'OMOC08': 'MAP11', 'ROOM05A': 'MAP15',
            'ROOM05B': 'MAP15', 'TRAI00': 'MAP8', 'TROP05': 'MAP2', 'FRZL06': 'MAP7'}
 
@@ -1489,7 +1517,8 @@ MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MA
 ATLAS_FROM_TFS = {'GIAS08': [(0, -40, -152), (0, -48, -152), (0, -160, -104), (0, 72, -240)],
                   'BETL02': [(1, -352, -280)],
                   'ROOM13': [(0, 0, 0), (2, 16, -120)],
-                  'ROOM19': [(0, 0, 0), (2, -176, -56)]}
+                  'ROOM19': [(0, 0, 0), (2, -176, -56)],
+                  'ROOM02': [(0, -96, -120)]}
 
 
 def tfs_copy(at, t0, t1, copies):
