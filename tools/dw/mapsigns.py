@@ -1315,8 +1315,10 @@ def pen_segments(text, u, v, cap, sx=1.0, rot=0.0, jitter=0.0, seed=0):
     return out, x * cap
 
 
-def pen_cov(segs, geom, box, width, ss=8):
-    """Coverage of constant-width pen strokes (design-space segments) drawn through geom."""
+def pen_cov(segs, geom, box, width, ss=8, soft=0.0):
+    """Coverage of pen strokes (design-space segments) drawn through geom.  width: image px,
+    or a function of image (x, y) for strokes that shrink with distance; soft > 0 gives a
+    sprayed edge (linear falloff over soft px)."""
     x0, y0, x1, y1 = box
     H, W = (y1 - y0) * ss, (x1 - x0) * ss
     yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
@@ -1332,7 +1334,9 @@ def pen_cov(segs, geom, box, width, ss=8):
         sx_, sy_ = xx[lo_y:hi_y, lo_x:hi_x], yy[lo_y:hi_y, lo_x:hi_x]
         t = np.clip(((sx_ - ax) * vx + (sy_ - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
         d[lo_y:hi_y, lo_x:hi_x] = np.minimum(d[lo_y:hi_y, lo_x:hi_x], np.hypot(sx_ - ax - t * vx, sy_ - ay - t * vy))
-    return (d <= width / 2).astype(float).reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
+    w = width(xx, yy) if callable(width) else width
+    cov = (d <= w / 2).astype(float) if soft <= 0 else np.clip((w / 2 + soft / 2 - d) / soft, 0, 1)
+    return cov.reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
 
 
 def notice_board(a, pal, view):
@@ -1410,12 +1414,102 @@ def notice_board(a, pal, view):
     a[y0:y1, x0:x1] = np.where(touched & ~grass, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
+# OMOC08 (WaruMonzaemon's hideout) right wall: red spray-paint graffiti 悪紋左衛門 / 参上 -
+# gang-style ateji for WaruMonzaemon plus "was here" - over a lavender overspray band,
+# with drips.  The wall recedes steeply: its brick courses (five measured, slopes 0.74 to
+# 1.29) meet at the vanishing point (178, -117), and the kanji narrow from 12 px (near)
+# to 8 px (far) as (x - 178)^2 predicts.  Wall units along the courses follow
+# s = A / (178 - x) (A = 126100, from the kanji being square); heights are measured as the
+# course's y at x = 339.  Cross-check: the yellow skirting's top edge (slope 1.43)
+# extrapolates to (178, -106), close to the same vanishing point.
+GRAFFITI = dict(vp=(178.0, -117.0), A=126100.0, x=(336, 381), bands=((4, 74), (91, 125)),
+                lines=('WARU-', 'MONZAEMON', 'WAS HERE!'), rows=((20, 37), (47, 66), (78, 96)),
+                box=(330, 36, 384, 170), red=(208, 96, 96), lav=(184, 144, 192))
+
+
+def _wall_pt(x, h, G=GRAFFITI):
+    vx, vy = G['vp']
+    return (x, vy + (h - vy) * (x - vx) / (339 - vx))
+
+
+def graffiti(t):
+    G = GRAFFITI
+    a, pal = t.idx, t.pals[0]
+    x0, y0, x1, y1 = G['box']
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    yy_, xx_ = np.mgrid[y0:y1, x0:x1]
+    edge = 157 + 1.43 * (xx_ - 362)                         # the yellow skirting's top edge
+    wall = (yy_ < edge - 1) & (xx_ >= 336)
+    skirt = (yy_ >= edge - 1) & (yy_ < edge + 22) & (b < 150) & ~((b - r) >= 40)
+    paint = ((r - g >= 16) | ((b - g >= 10) & (r - g >= 0))) & wall
+    paint |= dilate(paint, 1) & (r - g >= 6) & wall         # the overspray's grey-pink fringe
+    near = dilate(paint, 6)
+    paint |= near & wall & (b - r >= 24)                    # blue-grey speckle of the overspray
+    paint |= near & skirt & ~((b <= 72) & (np.abs(r - g) <= 16))   # overspray that strayed onto the skirting
+    region = np.where(wall, 1, np.where(skirt, 2, 0))
+    clean = (~paint) & (mx - mn <= 24) | (skirt & ~paint & (b <= 72))
+    # erase along the brick courses (lines through the vanishing point): each painted
+    # pixel takes the nearest clean pixel of its own surface on its own course line
+    vx, vy = G['vp']
+    bgi = sub.copy()
+    for yy, xx in zip(*np.nonzero(paint)):
+        X, Y = xx + x0 + 0.5, yy + y0 + 0.5
+        h = vy + (Y - vy) * (339 - vx) / (X - vx)            # this pixel's course height
+        got = None
+        for dx in list(range(1, x1 - x0)) + [-k for k in range(1, x1 - x0)]:   # nearer wall first
+            ix = xx + dx
+            if not 0 <= ix < sub.shape[1]:
+                continue
+            iy = int(np.floor(vy + (h - vy) * (ix + x0 + 0.5 - vx) / (339 - vx))) - y0
+            if 0 <= iy < sub.shape[0] and clean[iy, ix] and region[iy, ix] == region[yy, xx]:
+                got = sub[iy, ix]; break
+        if got is not None:
+            bgi[yy, xx] = got
+    bg = pal[bgi].astype(float)
+    xa, xb = G['x']
+    (h0, h1), (h2, h3) = G['bands']
+    A = G['A']
+    s = lambda x: A * (1 / (xa - vx) - 1 / (x - vx))
+    W, H = s(xb), h3 - h0
+    geom = Geom([_wall_pt(xa, h0), _wall_pt(xb, h0), _wall_pt(xb, h3), _wall_pt(xa, h3)], size=(W, H))
+    # three spray-painted lines in single strokes: the name breaks at its compound
+    # boundary (Waru + Monzaemon) to stay legible on the narrow, foreshortened wall
+    segs = []
+    for k, (text, (hb0, hb1)) in enumerate(zip(G['lines'], G['rows'])):
+        cap = (hb1 - hb0)
+        _, adv = pen_segments(text, 0, 0, cap)
+        sx = min(1.25, (W - 4) / adv)                        # right-aligned: the near end is roomier
+        sg, _ = pen_segments(text, W - 2 - adv * sx, hb1 - h0, cap, sx=sx, jitter=0.03, seed=40 + k)
+        segs += sg
+    scale = lambda X, Y: (X - vx) / (360 - vx)
+    al = pen_cov(segs, geom, G['box'], lambda X, Y: 1.9 * scale(X, Y), soft=0.9)
+    # lavender overspray: the lettering's soft halo, settled a little below it
+    halo = np.clip(blur(np.maximum(shift(al, 2, -1), shift(al, 1, 0)), 1) * 1.6, 0, 0.8)
+    # drips under a few downstrokes
+    rng = np.random.default_rng(8)
+    drip = np.zeros_like(al)
+    cols = np.nonzero((al > 0.6).any(0))[0]
+    for c in rng.choice(cols, size=min(7, len(cols)), replace=False):
+        ys_ = np.nonzero(al[:, c] > 0.6)[0]
+        yb = ys_.max()
+        drip[yb + 1:yb + 1 + rng.integers(2, 7), c] = 0.85
+    out = bg * (1 - halo[..., None]) + np.array(G['lav'], float) * halo[..., None]
+    red = np.maximum(al, drip)[..., None]
+    out = out * (1 - red) + np.array(G['red'], float) * red
+    touched = paint | (halo > 0.05) | (red[..., 0] > 0.05)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
 def tourney_hall(t):
     noren(t)
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'MAYO10': lambda t: notice_board(t.idx, t.pals[0], 'MAYO10'),
+TFS_EDITS = {'OMOC08': graffiti,
+             'MAYO10': lambda t: notice_board(t.idx, t.pals[0], 'MAYO10'),
              'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0], 'MAYO11')),
              'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
              'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
