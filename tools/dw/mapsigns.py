@@ -1574,11 +1574,165 @@ def tfs_copy(at, t0, t1, copies):
     return n
 
 
+def patch_fill(rgb, hole, src, ps=7, win=36):
+    """Exemplar (Criminisi-style) fill for textured surfaces: grow inward from the hole's
+    edge, each time copying the unknown part of the best-matching ps x ps patch made only
+    of src pixels within win px (SSD on the known pixels, plus a small distance term)."""
+    from scipy import ndimage as nd
+    img = rgb.astype(float).copy(); hole = hole.copy(); r = ps // 2
+    H, W = hole.shape
+    conf = (~hole).astype(float)
+    cy, cx = np.nonzero(nd.binary_erosion(src & ~hole, np.ones((ps, ps)), border_value=0))
+    offs = np.mgrid[-r:r + 1, -r:r + 1].reshape(2, -1)
+    while hole.any():
+        fy, fx = np.nonzero(hole & nd.binary_dilation(~hole, np.ones((3, 3))))
+        pri = np.array([conf[max(0, y - r):y + r + 1, max(0, x - r):x + r + 1].mean() for y, x in zip(fy, fx)])
+        i = pri.argmax()
+        y, x = min(max(fy[i], r), H - r - 1), min(max(fx[i], r), W - r - 1)
+        T = img[y - r:y + r + 1, x - r:x + r + 1]; m = hole[y - r:y + r + 1, x - r:x + r + 1].copy()
+        sel = (abs(cy - y) <= win) & (abs(cx - x) <= win)
+        sy, sx = cy[sel], cx[sel]
+        kk = ~m.reshape(-1)
+        Pc = img[sy[:, None] + offs[0][None, kk], sx[:, None] + offs[1][None, kk]]
+        d = ((Pc - T.reshape(-1, 3)[kk][None]) ** 2).sum((1, 2)) + 0.5 * ((sy - y) ** 2 + (sx - x) ** 2)
+        j = d.argmin()
+        T[m] = img[sy[j] - r:sy[j] + r + 1, sx[j] - r:sx[j] + r + 1][m]
+        conf[y - r:y + r + 1, x - r:x + r + 1][m] = pri[i]
+        hole[y - r:y + r + 1, x - r:x + r + 1][m] = False
+    return img
+
+
+# TRAI00 training boulder (MAP atlas 1): red brush kanji 超重量 painted on the rock's
+# curved face.  The texture is a pre-rendered view, shown nearly 1:1 in-game.  Measured
+# twice: the strokes' dominant horizontal angle per 8 px column (structure tensor, mean and
+# median agree within ~5 deg) falls from 27-29 deg at x 150-180 to 18 at 210 and 5-8 at 240,
+# and the glyph centres (161,146) -> (185,172) -> (222,188) descend the same way.  Glyph
+# widths grow 25 -> 45 px left to right at constant height: the face turns away on the left.
+# Model: a vertical-axis curved face; world-horizontal lines are vertically shifted copies
+# of one curve f (slope tan theta(x)), verticals stay screen-vertical, and the horizontal
+# scale g(x) foreshortens the left.
+BOULDER = dict(theta=([150, 180, 210, 245], [29, 27, 18, 7]), g=([150, 230], [0.6, 1.0]),
+               cap=20.0, sx=0.82, pen=5.0,
+               lines=(('SUPER', 150, 125), ('HEAVY', 179, 173)),      # text, left x, top y
+               box=(136, 100, 256, 232),
+               cols=dict(hi=(232, 16, 8), mid=(184, 0, 0), dry=(128, 24, 24)))
+
+
+class CurvedFace:
+    """Design (u, v) -> texture (x, y): u runs along the face's horizontal (u advances
+    1/g(x) per px), v is screen-vertical px below the reference curve f (f(150) = 0)."""
+    def __init__(self, theta, g, x0=120, x1=256):
+        xs = np.linspace(x0, x1, 2001)
+        sl = np.tan(np.radians(np.interp(xs, *theta)))
+        f = np.concatenate([[0], np.cumsum((sl[1:] + sl[:-1]) / 2 * np.diff(xs))])
+        gi = 1 / np.interp(xs, *g)
+        u = np.concatenate([[0], np.cumsum((gi[1:] + gi[:-1]) / 2 * np.diff(xs))])
+        self.xs, self.f, self.u, self.g = xs, f - np.interp(150, xs, f), u - np.interp(150, xs, u), g
+
+    def x_of(self, u):
+        return np.interp(u, self.u, self.xs)
+
+    def u_of(self, x):
+        return np.interp(x, self.xs, self.u)
+
+    def fy(self, x):
+        return np.interp(x, self.xs, self.f)
+
+    def gx(self, x):
+        return np.interp(x, *self.g)
+
+    def map(self, u, v):
+        x = self.x_of(np.asarray(u, float))
+        return x, self.fy(x) + np.asarray(v, float)
+
+
+def brush_cov(segs, geom, box, w0, ss=4, seed=3, sub=6):
+    """Brush strokes through geom: pressed at the start and lifted toward the end, a nib
+    angle that thins some directions, width foreshortened by geom.gx horizontally, and
+    dry-brush streaks along the stroke's later part.  Returns coverage, a core-tone map
+    (1 on the stroke's spine) and a dry-streak map at texture resolution."""
+    rng = np.random.default_rng(seed)
+    x0, y0, x1, y1 = box
+    H, W = (y1 - y0) * ss, (x1 - x0) * ss
+    yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
+    xx += x0; yy += y0
+    cov = np.zeros((H, W)); tone = np.zeros((H, W)); dry = np.zeros((H, W))
+    for u1, v1, u2, v2 in segs:
+        ts = np.linspace(0, 1, sub + 1)
+        X, Y = geom.map(u1 + (u2 - u1) * ts, v1 + (v2 - v1) * ts)
+        L = np.concatenate([[0], np.cumsum(np.hypot(np.diff(X), np.diff(Y)))]); Lt = max(L[-1], 1e-6)
+        ph, k = rng.uniform(0, 100), rng.uniform(0.25, 0.55)
+        for i in range(sub):
+            ax, ay, vx, vy = X[i], Y[i], X[i + 1] - X[i], Y[i + 1] - Y[i]
+            lo_x, hi_x = int(max(0, (min(X[i], X[i + 1]) - x0 - 4) * ss)), int(min(W, (max(X[i], X[i + 1]) - x0 + 4) * ss))
+            lo_y, hi_y = int(max(0, (min(Y[i], Y[i + 1]) - y0 - 4) * ss)), int(min(H, (max(Y[i], Y[i + 1]) - y0 + 4) * ss))
+            if lo_x >= hi_x or lo_y >= hi_y:
+                continue
+            sl = (slice(lo_y, hi_y), slice(lo_x, hi_x))
+            sx_, sy_ = xx[sl], yy[sl]
+            n2 = max(vx * vx + vy * vy, 1e-9)
+            t = np.clip(((sx_ - ax) * vx + (sy_ - ay) * vy) / n2, 0, 1)
+            px, py = sx_ - ax - t * vx, sy_ - ay - t * vy
+            gx = geom.gx(sx_)
+            d = np.hypot(px / gx, py)
+            s_ = (L[i] + t * np.sqrt(n2)) / Lt
+            w = w0 * (1.22 - 0.42 * s_) * (0.72 + 0.38 * abs(np.sin(np.arctan2(vy, vx) - 0.6)))
+            c = np.clip((w / 2 + 0.35 - d) / 0.7, 0, 1)
+            side = np.clip((px * vy - py * vx) / np.sqrt(n2) / np.maximum(w / 2 * gx, 0.5), -1, 1)
+            st = 0.5 + 0.5 * np.sin(side * 7.0 + ph) * np.sin(side * 3.1 + 2 * ph)
+            dr = (st > 0.58) * np.clip((s_ - k) / 0.3, 0, 1)
+            better = c > cov[sl]
+            cov[sl] = np.where(better, c, cov[sl])
+            tone[sl] = np.where(better, 1 - abs(side), tone[sl])
+            dry[sl] = np.where(better, dr, dry[sl])
+    down = lambda z: z.reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
+    on = cov > 0
+    return down(cov), down(tone * on), down(dry * on)
+
+
+def boulder(at, k=1):
+    from scipy import ndimage as nd
+    B = BOULDER
+    a, P = at.idx[k], at.pals[k]
+    rgb = P[a][..., :3].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    # erase: the kanji's red (and its blended rim), not the barbell in the corner or the
+    # rusty blue strap at the bottom right
+    red = (r - g >= 40) & (r - b >= 40)
+    reg = np.zeros_like(red); reg[115:217, 145:246] = True; reg[:124, :153] = False
+    lab, n = nd.label(red & reg, np.ones((3, 3)))
+    sz = nd.sum(np.ones_like(lab), lab, range(1, n + 1))
+    ink = np.isin(lab, 1 + np.nonzero(sz >= 3)[0])
+    halo = nd.binary_dilation(ink, np.ones((3, 3))) & ~ink & (r - g >= 14) & (r - b >= 14)
+    hole = nd.binary_dilation(ink | halo, np.ones((2, 2))) & reg & ~(b - r >= 10)
+    src = np.zeros_like(red); src[95:240, 132:256] = True
+    src &= ~red & ~(b - r >= 10) & ~nd.binary_dilation(red, np.ones((5, 5)))
+    src[:125, :152] = False
+    clean = patch_fill(rgb, hole, src)
+    # letter: two lines staggered down the face like the kanji, same brush and reds
+    geom = CurvedFace(B['theta'], B['g'])
+    segs = []
+    for i, (txt, x, top) in enumerate(B['lines']):
+        sg, _ = pen_segments(txt, geom.u_of(x), top - geom.fy(x) + B['cap'], B['cap'], sx=B['sx'],
+                             jitter=0.025, seed=11 + i)
+        segs += sg
+    x0, y0, x1, y1 = B['box']
+    cov, tone, dry = brush_cov(segs, geom, B['box'], B['pen'])
+    hi, mid, dk = (np.array(B['cols'][c], float) for c in ('hi', 'mid', 'dry'))
+    core = mid + (hi - mid) * np.clip((tone[..., None] - 0.55) * 3.0, 0, 1)
+    core = core + (dk - core) * np.clip(dry[..., None] * 1.6, 0, 1)
+    bg = clean[y0:y1, x0:x1]
+    clean[y0:y1, x0:x1] = bg * (1 - cov[..., None]) + core * cov[..., None]
+    ch = hole.copy(); ch[y0:y1, x0:x1] |= cov > 0.02
+    a[ch] = quantize(at.qpal(k), clean[ch][None], False)[0]
+
+
 ATLAS_EDITS = {
     'MAYO11': lambda at: (tunnel_sign(at.idx[1], at.pals[1], -152, qpal=at.qpal(1)),
                           tunnel_sign(at.idx[1], at.pals[1], -56, 'OGRE', TUNNEL['ogre'], at.qpal(1))),
     'GCAN09': lambda at: general_store(at.idx[2], at.pals[2], GSTORE['atlas']['board'], (8, 110, 104, 150),
                                        (8, 8, 0), (248, 32, 32), at.qpal(2)),
+    'TRAI00': boulder,
 }
 
 
@@ -1590,7 +1744,7 @@ def apply(img):
     out = {}
 
     def atl(path, fn):
-        d = img.read(path)
+        d = out[path] if path in out else img.read(path)
         at = Atlases(d)
         fn(at)
         nd = at.bytes()
