@@ -91,6 +91,13 @@ gp string read by BTL; `patch_btl` repoints it (lui/addiu) to BTL_DROP.
 SHOP_REL's kana keyboard is replaced by Letters / Numbers / Symbols pages (8 cells; the
 original allowed 6). Names are stored as SJIS full-width codes and converted with
 name_s2a / name_a2s.
+- Entry buffer 0x80169400 (2 bytes per cell, terminator after the cell written, so up to
+  0x80169410 with 8 cells; the EXE's next variable is 0x80169414). Cursor cell gp-0x6c36.
+- Every length constant must follow NAMELEN: the last-cell checks (0x80084c8c, 0x80084cc8,
+  0x80084cb4), the box padding (0x80085780), the trim scan (0x800858a0), the box loop
+  (0x800864a8) and the entry clamp at 0x800849a4 (cursor = strlen/2, pulled back onto the
+  last cell when the name is full). Missing that last one hung the rename after a rebirth
+  (the name is pre-filled with 8 letters).
 
 ## Graphics (tools/dw/gfx.py, cards.py, logos.py, stdnames.py)
 - VRAM textures uploaded at boot (ETCDAT/*.TIM, SYSTEM_W, FI_INFO, BI_IN) and the EXE are

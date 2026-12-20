@@ -1080,6 +1080,11 @@ def patch_shop(d):
     chk_put(0x80084c8c, 0x24010005, 0x24010000 | (NAMELEN - 1))
     chk_put(0x80084cc8, 0x24010005, 0x24010000 | (NAMELEN - 1))
     chk_put(0x80084cb4, 0x8022940a, 0x80220000 | (0x9400 + 2 * (NAMELEN - 1)))
+    # on entry the cursor goes to strlen/2, pulled back onto the last cell when the name
+    # is full (Japanese: == 6 -> 5). Left at 6, a full 8-cell name (renaming after a
+    # rebirth) put the cursor past the end: the next letter overran the buffer and the
+    # name box loop never ended (hang).
+    chk_put(0x800849a4, 0x24010006, 0x24010000 | NAMELEN)
     chk_put(0x80085780, 0x24050006, 0x24050000 | NAMELEN)          # pad name box to NAMELEN cells
     chk_put(0x800858a0, 0x2a01000c, 0x2a010000 | (2 * NAMELEN))     # trailing-space trim scan
     # name box: title slice, then one 12 px slice per cell (Japanese: 6 cells 14 px apart
