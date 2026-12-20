@@ -1259,12 +1259,150 @@ def tunnel_sign(a, pal, dy=0, first='DRILL', first_col=None, qpal=None, font='po
     a[y0:y1, x0:x1] = np.where(touched, quantize(qp, np.clip(out, 0, 255), qpal is None), sub)
 
 
+# MAYO11 notice board 釣りモンの心得 ("Fishermon's Code"): a white board, black felt-pen
+# handwriting in vertical columns and a red title column, vandalised: a blue doodle over
+# the text, a poop drawing, a red splat, うるせ～ ("shut up") and 知るか ("who cares")
+# scrawled under the rules, and rule 2's ending struck out and rewritten 乱獲しよう
+# ("let's overfish").  Measured twice: frame edges (top 0.392, bottom 0.532 - converging
+# to the left; sides lean -0.099 / -0.207 (inner frame edge under the rust), converging
+# downward) and the rectified Japanese, whose columns come out vertical with level heads.
+NOTICE = dict(quad=[(556.16, 504.74), (675.48, 551.46), (653.49, 657.94), (546.66, 601.17)], size=(120, 104),
+              box=(536, 496, 692, 640),
+              keep=[(84, 3, 103, 24), (88, 32, 101, 50)],        # poop drawing, red splat (design u0 v0 u1 v1)
+              ink=(24, 24, 24), red=(112, 16, 24), blue=(88, 80, 112))
+
+_HERSHEY = {}
+
+
+def hershey():
+    if not _HERSHEY:
+        import json
+        _HERSHEY.update(json.load(open(os.path.join(FONTDIR, 'hershey-futural.json'))))
+    return _HERSHEY
+
+
+def pen_segments(text, u, v, cap, sx=1.0, rot=0.0, jitter=0.0, seed=0):
+    """Design-space segments of text in the single-stroke Hershey font, baseline-left at
+    (u, v), cap height cap, optional rotation (radians, + clockwise in image space) and
+    hand jitter (fraction of cap).  Returns [(u1, v1, u2, v2)] and the advance."""
+    F = hershey()
+    rng = np.random.default_rng(seed)
+    out, x = [], 0.0
+    c_, s_ = np.cos(rot), np.sin(rot)
+    for ch in text:
+        adv, segs = F[ch]
+        dy = rng.normal(0, jitter * cap) if jitter else 0.0
+        pts = {}
+        for x1, y1, x2, y2 in segs:
+            q = []
+            for px, py in ((x1, y1), (x2, y2)):
+                k = (round(px, 3), round(py, 3))
+                if k not in pts:
+                    pts[k] = rng.normal(0, jitter, 2) if jitter else np.zeros(2)
+                lx = (x + px * sx + pts[k][0]) * cap
+                ly = -(py + pts[k][1]) * cap + dy
+                q.append((u + lx * c_ - ly * s_, v + lx * s_ + ly * c_))
+            out.append((*q[0], *q[1]))
+        x += adv * sx
+    return out, x * cap
+
+
+def pen_cov(segs, geom, box, width, ss=8):
+    """Coverage of constant-width pen strokes (design-space segments) drawn through geom."""
+    x0, y0, x1, y1 = box
+    H, W = (y1 - y0) * ss, (x1 - x0) * ss
+    yy, xx = (np.mgrid[0:H, 0:W] + 0.5) / ss
+    xx += x0; yy += y0
+    d = np.full((H, W), 1e9)
+    for u1, v1, u2, v2 in segs:
+        X, Y = geom.map(np.array([u1, u2], float), np.array([v1, v2], float))
+        ax, ay, vx, vy = X[0], Y[0], X[1] - X[0], Y[1] - Y[0]
+        lo_x, hi_x = int(max(0, (min(X) - x0 - 2) * ss)), int(min(W, (max(X) - x0 + 2) * ss))
+        lo_y, hi_y = int(max(0, (min(Y) - y0 - 2) * ss)), int(min(H, (max(Y) - y0 + 2) * ss))
+        if lo_x >= hi_x or lo_y >= hi_y:
+            continue
+        sx_, sy_ = xx[lo_y:hi_y, lo_x:hi_x], yy[lo_y:hi_y, lo_x:hi_x]
+        t = np.clip(((sx_ - ax) * vx + (sy_ - ay) * vy) / max(vx * vx + vy * vy, 1e-9), 0, 1)
+        d[lo_y:hi_y, lo_x:hi_x] = np.minimum(d[lo_y:hi_y, lo_x:hi_x], np.hypot(sx_ - ax - t * vx, sy_ - ay - t * vy))
+    return (d <= width / 2).astype(float).reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
+
+
+def notice_board(a, pal):
+    N = NOTICE
+    x0, y0, x1, y1 = N['box']
+    y1 = min(y1, a.shape[0])
+    box = (x0, y0, x1, y1)
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    mx, mn = rgb.max(-1), rgb.min(-1)
+    geom = Geom(N['quad'], size=N['size'])
+    yy, xx = np.mgrid[y0:y1, x0:x1] + 0.5
+    Hi = np.linalg.inv(geom.H)
+    q = Hi @ np.stack([xx.ravel(), yy.ravel(), np.ones(xx.size)])
+    uu, vv = (q[0] / q[2]).reshape(xx.shape), (q[1] / q[2]).reshape(xx.shape)
+    inside = (uu >= 1.5) & (uu <= geom.w - 1.5) & (vv >= 1.5) & (vv <= geom.h - 1.5)
+    grey = (mx - mn <= 16)
+    from scipy import ndimage as nd
+    lab, _ = nd.label(grey & (mx <= 72) & inside, np.ones((3, 3)))
+    keep = np.zeros_like(inside)
+    (pu0, pv0, pu1, pv1), (su0, sv0, su1, sv1) = N['keep']
+    for i, sl in enumerate(nd.find_objects(lab)):              # the poop drawing: one big stroke
+        k = lab == i + 1
+        if k.sum() >= 80 and pu0 <= uu[k].mean() < pu1 and pv0 <= vv[k].mean() < pv1:
+            keep |= k
+    keep = dilate(keep, 1) & (grey & (mx < 96)) | keep
+    keep |= (uu >= su0) & (uu < su1) & (vv >= sv0) & (vv < sv1)
+    board = grey & (mn >= 96)
+    blue = (b - r >= 16) & (b >= 96)
+    dkblue = (b - r >= 16) & (b < 96)                       # black ink under the blue doodle
+    black = grey & (mx <= 72)
+    red = (r - g >= 40) & (r >= 80)
+    ink = inside & ~keep & (black | dkblue | red)
+    halo = dilate(ink, 1) & inside & ~keep & ~board & ~blue  # the pens' anti-aliased edges
+    erase = ink | halo
+    bgi = np.where(erase, fill_nearest(sub, erase | ~board, 'v'), sub)
+    bg = pal[bgi].astype(float)
+    T = N
+    cap = 6.0
+    groups = []                                             # (segments, width, colour)
+    seg, _ = pen_segments("FISHERMON'S CODE", 3, 11, 7.0, sx=0.80, jitter=0.02, seed=1)
+    groups.append((seg, 1.2, T['red']))
+    rules = [("1. THOU SHALT NOT", 3, 22.5), ("POLLUTE THE", 12, 32), ("PUBLIC SEA.", 12, 41.5),
+             ("2. THOU SHALT NOT", 3, 54), ("OVERFISH OUR", 12, 63.5), ("SHARED RESOURCES.", 12, 73)]
+    body = []
+    for k, (t_, u_, v_) in enumerate(rules):
+        sg, _ = pen_segments(t_, u_, v_, cap, sx=0.88, jitter=0.025, seed=10 + k)
+        body += sg
+    groups.append((body, 1.05, T['ink']))
+    # graffiti: rule 2's NOT scribbled out; SHUT UUUP! and WHO CARES in thick marker
+    _, a1 = pen_segments("2. THOU SHALT ", 3, 54, cap, sx=0.88)
+    _, a2 = pen_segments("2. THOU SHALT NOT", 3, 54, cap, sx=0.88)
+    ua, ub = 3 + a1 - 1.0, 3 + a2 + 0.5
+    graf = [(ua, 54 - cap * 0.30, ub, 54 - cap * 0.55), (ub, 54 - cap * 0.55, ua + 1, 54 - cap * 0.70)]
+    sg, _ = pen_segments("SHUT UUUP!", 5, 87, 7.5, sx=0.95, rot=-0.08, jitter=0.05, seed=30)
+    graf += sg
+    sg, _ = pen_segments("WHO CARES", 44, 98, 7.5, sx=0.9, rot=-0.09, jitter=0.05, seed=31)
+    graf += sg
+    groups.append((graf, 1.5, T['ink']))
+    out = bg.copy()
+    touched = erase.copy()
+    for segs, w, col in groups:
+        c = np.clip(pen_cov(segs, geom, box, w) * 1.25, 0, 1) * inside
+        out = out * (1 - c[..., None]) + np.array(col, float) * c[..., None]
+        touched |= c > 0.06
+    # the blue doodle stays on top of the writing
+    out = np.where((blue | dkblue)[..., None] & inside[..., None],
+                   np.where(dkblue[..., None], np.array(T['blue'], float), rgb), out)
+    a[y0:y1, x0:x1] = np.where(touched & ~blue, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
 def tourney_hall(t):
     noren(t)
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'MAYO11': lambda t: tunnel_sign(t.idx, t.pals[0]),
+TFS_EDITS = {'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0])),
              'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
              'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
 
