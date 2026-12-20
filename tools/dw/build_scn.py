@@ -245,6 +245,7 @@ def build(jp, script_dir, report):
     new_mh = rebuild(mh, 0, len(mh), fc, tr, report, 'M000')
     assert len(new_mh) <= MAPHEAD_MAX, hex(len(new_mh))
     secs = scn.sections(dg)
+    poop._blocks.clear()
     out = bytearray(dg[:secs[0][0]])
     offs = []
     for i, (a, b) in enumerate(secs):
@@ -257,7 +258,7 @@ def build(jp, script_dir, report):
             body = patch_royal(body, dg[a:b], fc, tr)
         if i == jiji.SEC:
             body = jiji.patch_section(body, report)
-            body = poop.patch_section(body, report)
+        body = poop.patch_section(i, body, report)
         body = body + b'\x00' * (-len(body) % 0x800)
         if i:
             assert len(body) <= SEC_MAX, (i, hex(len(body)))
