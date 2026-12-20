@@ -11,9 +11,11 @@ edge is row 53, faint horizontal scan lines, and a green floor glow below.
     the grid's own rows are left out of the glow's support;
   - scan lines: the residual (picture - glow, clipped to +-14) of the nearest clean pixel
     on the same row is added back;
-  - grid (rows <= 53, x 58..264): each hidden run of a row is copied from the visible
-    part of the same row one run-width away, which keeps the horizontal lines and the
-    spacing of the near-vertical ones.
+  - ceiling (rows <= 72): the grid is continued, not copied: its horizontal lines every
+    3.5 px as measured on the open rows, every straight line that reaches the plate's
+    edge extended along its own slope, all seen through the light, which is a screen
+    blend whose red/blue rise ~6-7 levels a row (fitted per column on the open rows),
+    plus the open ceiling's own dither; it hands over to the glow fill by row 72.
 
 TITLE2 (title menu): green wireframe lines on black.  The plate becomes black and every
 straight line that runs into the plate on one side and out of it on the other (a
@@ -79,14 +81,117 @@ def glowfill(img, hole):
     return np.where(hole[..., None], Lf + C, img)
 
 
+def plate_hole(im, old):
+    """The old plate plus its outline: neutral (grey/white/black) pixels within 2 px of it.
+    The real gaps between the plate's characters (green grid, white glow) stay."""
+    near = nd.binary_dilation(old, iterations=2) & ~old
+    sat = im.max(-1) - im.min(-1)
+    hole = old.copy()
+    for _ in range(3):
+        hole |= nd.binary_dilation(hole) & near & (sat < 45)
+    return hole
+
+
+# horizontal grid lines measured on the open ceiling (46, 49-50, 53) continue every 3.5 px
+HROWS = (46, 49, 50, 53, 56, 57, 60, 63, 64, 67, 70, 71, 74, 77, 78)
+LINE = np.array([8., 247., 49.])     # grid line before the light (90th percentile)
+GRID_BG = np.array([0., 8., 0.])     # grid background before the light
+
+
+def screen(a, b):
+    return 255 - (255 - a) * (255 - b) / 255
+
+
+def ceiling(im, hole, seed=5):
+    """TITLE256 ceiling behind the plate: the grid continued under the light.
+    Returns (model picture, coverage of grid lines)."""
+    H, W = hole.shape
+    vis = ~hole
+    R, G, B = im[..., 0], im[..., 1], im[..., 2]
+    # vertical and slanted lines: straight lines through the open ceiling (rows 28..53, the
+    # horizontal-line rows left out) that are on >= 90% of their open samples and on the
+    # last three before the plate, i.e. lines that run on behind it
+    hl = {29, 32, 34, 35, 39, 42, 43, 46, 47, 49, 50, 52, 53}
+    ys = np.array([y for y in range(28, 54) if y not in hl])
+    lin = ((G - nd.percentile_filter(G, 20, size=(1, 9))) > 35) & vis
+    cand = []
+    for xb in np.arange(40, 285, 0.25):
+        for k in np.arange(-2.5, 2.51, 0.05):
+            xs = np.round(xb + k * (ys - 54)).astype(int)
+            if xs.min() < 0 or xs.max() >= W:
+                continue
+            v = vis[ys, xs]
+            if v.sum() < 10:
+                continue
+            h = lin[ys, xs][v]
+            if h.mean() >= 0.9 and h[-3:].all():
+                cand.append((h.mean() * v.sum(), xb, k))
+    cand.sort(reverse=True)
+    lines = []
+    for sc, xb, k in cand:
+        if all(abs(xb - a) > 1.5 or abs(k - b) > 0.3 for _, a, b in lines):
+            lines.append((sc, xb, k))
+    cov = np.zeros((H, W))
+    for r in HROWS:
+        cov[r, :] = 1
+    for _, xb, k in lines:
+        for y in range(40, 80):
+            x = xb + k * (y - 54); i = int(np.floor(x)); f = x - i
+            if 0 <= i < W - 1:
+                cov[y, i] = max(cov[y, i], 1 - f); cov[y, i + 1] = max(cov[y, i + 1], f)
+    # the light: red and blue of the open background rise ~6-7 levels a row towards the
+    # plate; per column, the 30th percentile of a 13-px window on rows 42..53, a linear
+    # fit (slope 4..7) anchored on the last three open rows, then smoothed across x
+    fitr = [y for y in range(42, 54) if y != 48]
+    xc = np.arange(W)
+    A = {0: np.full(W, np.nan), 2: np.full(W, np.nan)}
+    S = {0: np.full(W, np.nan), 2: np.full(W, np.nan)}
+    for x in range(40, 285):
+        for c, ch in ((0, R), (2, B)):
+            pts = []
+            for y in fitr:
+                v = ch[y, max(0, x - 6):x + 7][vis[y, max(0, x - 6):x + 7]]
+                if len(v) > 3:
+                    pts.append((y, np.percentile(v, 30)))
+            if len(pts) < 4:
+                continue
+            yv, vv = np.array(pts).T
+            b = np.clip(np.polyfit(yv - 53, vv, 1)[0], 4, 7)
+            last = np.argsort(yv)[-3:]
+            A[c][x] = np.mean(vv[last] - b * (yv[last] - 53)); S[c][x] = b
+
+    def sm(v):
+        ok = np.isfinite(v)
+        return nd.gaussian_filter1d(np.interp(xc, xc[ok], v[ok]), 6)
+    yy = np.arange(H)[:, None]
+    lr = np.clip(sm(A[0])[None] + sm(S[0])[None] * (yy - 53), 0, 235)
+    lb = np.clip(sm(A[2])[None] + sm(S[2])[None] * (yy - 53), 0, 240)
+    light = np.dstack([lr, np.clip(lr + 25, 0, 245), lb])     # open background: G ~ R + 25
+    grid = GRID_BG + cov[..., None] * (LINE - GRID_BG)
+    model = screen(grid, light)
+    # the picture's own fine texture (dither, scan lines): residuals of open background
+    # pixels on rows 44..53 within 20 px, added at 60%
+    res = np.clip(im - model, -18, 18)
+    pm = np.zeros((H, W), bool); pm[44:54, 60:262] = True; pm &= vis & (cov == 0)
+    py, px = np.nonzero(pm)
+    rng = np.random.default_rng(seed)
+    out = model.copy()
+    for y, x in zip(*np.nonzero(hole & (yy <= 80) & (xc[None] >= 40) & (xc[None] <= 284))):
+        c = np.nonzero(np.abs(px - x) <= 20)[0]
+        if len(c) == 0:
+            c = np.arange(len(px))
+        j = c[rng.integers(len(c))]
+        out[y, x] = np.clip(model[y, x] + 0.6 * res[py[j], px[j]], 0, 255)
+    return out, cov
+
+
 def glow_grid(im, old):
     """TITLE256: im HxWx3 float, old: mask of the old logo.  Returns the rebuilt picture."""
     H, W = old.shape
-    hole = nd.binary_dilation(old, iterations=2)
+    hole = plate_hole(im, old)
     yy, xx = np.mgrid[0:H, 0:W]
     gr = im[..., 1] - np.maximum(im[..., 0], im[..., 2])
-    Z = (yy <= 53) & (xx >= 58) & (xx <= 264)
-    unknown = hole | (Z & (yy >= 36)) | nd.binary_dilation(gr > 25, iterations=1) & (yy < 60) & (yy >= 30)
+    unknown = hole | nd.binary_dilation(gr > 25, iterations=1) & (yy < 60) & (yy >= 30)
     nan = np.where(unknown[..., None], np.nan, im)
     y0, y1 = 24, 140
     import warnings
@@ -99,28 +204,19 @@ def glow_grid(im, old):
     solve = nd.binary_dilation(unknown, iterations=1)
     G = glowfill(src, solve)
     out = im.copy()
-    glow = hole & ~Z
     res = np.clip(im - np.where(solve[..., None], G, src), -14, 14)
-    out[glow] = G[glow]
+    out[hole] = G[hole]
     for y in range(H):
-        for x in np.nonzero(glow[y])[0]:
+        for x in np.nonzero(hole[y])[0]:
             for dx in range(1, 60):
                 s = next((s for s in (x - dx, x + dx) if 0 <= s < W and not hole[y, s] and not unknown[y, s]), None)
                 if s is not None:
                     out[y, x] += res[y, s]
                     break
-    gz = hole & Z
-    for y in range(H):
-        if not gz[y].any():
-            continue
-        lab, n = nd.label(gz[y])
-        for i in range(1, n + 1):
-            xs = np.nonzero(lab == i)[0]
-            w = xs.max() - xs.min() + 1
-            for x in xs:
-                s = next((s for s in (x + w, x - w, x + 2 * w, x - 2 * w)
-                          if 0 <= s < W and Z[y, s] and not hole[y, s]), None)
-                out[y, x] = im[y, s] if s is not None else G[y, x]
+    # the ceiling: the grid continued under the light, handing over to the glow by row 72
+    ceil, _ = ceiling(im, hole)
+    w = np.clip((72 - yy) / 10.0, 0, 1)[..., None] * ((xx >= 40) & (xx <= 284))[..., None]
+    out[hole] = (w * ceil + (1 - w) * out)[hole]
     return out, hole
 
 
@@ -141,7 +237,9 @@ def wire_mask(img, region):
     for _ in range(4):
         grow |= nd.binary_dilation(grow) & neutral
     old = fill_holes(grow)
-    old |= nd.binary_dilation(old, iterations=3) & (mx - mn < 48) & (R + G + B >= 30)
+    near = nd.binary_dilation(old, iterations=3)
+    old |= near & (mx - mn < 48) & (R + G + B >= 30)
+    old |= near & (R > G + 30) & (R > B + 20)       # anti-aliasing of the red text
     return old
 
 
