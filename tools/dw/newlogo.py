@@ -80,6 +80,39 @@ def place(width, cx, cy, sub=True):
     return rgba, ix, iy
 
 
+PLATE_X = (78, 919)           # the letters' outline: columns with runs >= 150 px tall
+
+
+def plate():
+    """The logo's plate (source resolution, bool): its opaque body (alpha >= 200) between
+    the end letters' outer edges (the particles beyond are left out), the gap between the
+    two words bridged by a horizontal closing, holes filled."""
+    if 'plate' not in _cache:
+        from scipy import ndimage as nd
+        a = source()[..., 3] >= 200
+        a[:, :PLATE_X[0]] = False
+        a[:, PLATE_X[1] + 1:] = False
+        a = nd.binary_closing(np.pad(a, 40), structure=np.ones((1, 25), bool))[40:-40, 40:-40]
+        _cache['plate'] = nd.binary_fill_holes(a)
+    return _cache['plate']
+
+
+def place_plate(width, cx, cy):
+    """plate() placed exactly as place(width, cx, cy) places the logo: (coverage 0..1,
+    x0, y0)."""
+    src = source()
+    s = width / float(LETTERS[1] - LETTERS[0])
+    lx = (LETTERS[0] + LETTERS[1]) / 2.0 * s
+    ly = src.shape[0] / 2.0 * s
+    fx, fy = cx - lx - 1, cy - ly - 1
+    ix, iy = int(np.floor(fx)), int(np.floor(fy))
+    sub = (fx - ix, fy - iy)
+    H, W = src.shape[:2]
+    ow, oh = int(np.ceil(W * s + abs(sub[0]))) + 2, int(np.ceil(H * s + abs(sub[1]))) + 2
+    cov = np.asarray(_area(plate().astype(float), s, ow, oh, sub), dtype=float)
+    return np.clip(cov, 0, 1), ix, iy
+
+
 def composite(dst, rgba, x0, y0):
     """dst: HxWx3 float (modified in place) <- rgba over it at (x0, y0); returns the
     coverage mask (alpha > 0) in dst coordinates."""
