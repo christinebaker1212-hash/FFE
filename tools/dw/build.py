@@ -4,7 +4,7 @@ JPDIR holds the files extracted from the original (tools/dw/extract_iso.py)."""
 import os, sys, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import disc, engine, build_scn, insert_exe, overlays, json, struct, labels, gfx, stdnames, vsfont, jiji
+import disc, engine, build_scn, insert_exe, overlays, json, struct, labels, gfx, stdnames, vsfont, jiji, poop
 
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 SCRIPT = os.path.join(ROOT, 'script', 'dw')
@@ -25,7 +25,7 @@ def main():
     for name in overlays.OVL:
         d = bytearray(img.read('/' + name))
         ovl[name] = insert_exe.Image(name, d, overlays.base_of(d), gp=insert_exe.GP)
-    pool = insert_exe.Pool(); pool.add(engine.STR_POOL, jiji.CODE_AT)
+    pool = insert_exe.Pool(); pool.add(engine.STR_POOL, poop.POO_AT)
     rows = json.load(open(os.path.join(SCRIPT, 'exe.json')))
     lab, errs = labels.load(os.path.join(ROOT, 'translations', 'dw', 'labels.txt'))
     for e in errs: report.append(e)
@@ -58,6 +58,7 @@ def main():
         if n: print(name, 'strings relocated:', n)
     print('pool left:', sum(b - a for a, b in pool.free))
     mh, dg = build_scn.build(a.jp, SCRIPT, report)
+    poop.patch_exe(exe)                     # needs the section offset build_scn chose
     before = dict(img.files)
     print('graphics edited:', ', '.join(gfx.apply(img, exe, engine.off)))
     # tournament bracket / big opponent name: read the English EXE names
