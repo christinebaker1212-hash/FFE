@@ -9,7 +9,7 @@ Extra pages ({PAGE}) are chained: the return of page n points at a new
 """
 import os, sys, json, glob, struct
 sys.path.insert(0, os.path.dirname(__file__))
-import scn, scanstr, textenc
+import scn, scanstr, textenc, jiji
 
 SEC_MAX = 0x3000          # enlarged section buffer (see engine.patch_script_buffers)
 MAPHEAD_MAX = 0x6800
@@ -255,6 +255,8 @@ def build(jp, script_dir, report):
         body = patch_spawns(i, body)
         if i == ROYAL_SEC:
             body = patch_royal(body, dg[a:b], fc, tr)
+        if i == jiji.SEC:
+            body = jiji.patch_section(body, report)
         body = body + b'\x00' * (-len(body) % 0x800)
         if i:
             assert len(body) <= SEC_MAX, (i, hex(len(body)))
