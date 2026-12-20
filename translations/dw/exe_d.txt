@@ -1,9 +1,10 @@
 @8013df78
 Year{X:32}Day
 # Item pickup box (engine.patch_itemmsg): row 0x24 holds the two halves around the item
-# name; the first half is ITEM_PRE px wide and the second starts right after it.
+# phrase ("It's a Heal Floppy", translations/dw/item_articles.txt); the first half is
+# ITEM_PRE px wide and the second starts right after the phrase.
 @8012f388
-"Oh! It's !"
+"Oh! !"
 @8012f398
 "But my bag is full, so I can't carry it."
 @8012f3c4

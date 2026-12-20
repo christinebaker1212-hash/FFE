@@ -62,3 +62,17 @@ inserted word reads naturally ("{18:2F} Castle", "Give {02} to me").
 Short labels (menus, commands, statuses) get the clearest full English word: たたかう →
 Fight, にげる → Run, まほう → Magic, そうび → Equip, ちから → Strength. Do not
 abbreviate; the menu code gets widened.
+
+## 6. Item names in sentences (articles and plurals)
+Item names are stored bare ("Meat", "MP Floppy", "Sunglasses"). When a game builds a
+sentence around an item name (pickups, drops, fishing), the sentence must read as natural
+English, so the article and verb follow the item: "Oh! It's a Digi-Mushroom!",
+"Oh! It's an MP Floppy!", "Oh! It's some Meat!", "Oh! They're Sunglasses!",
+"Oh! It's the Mansion Key!". Each item is tagged with one kind:
+- `a` / `an`: countable singular (choose by sound: "an MP Floppy", "a Unicorn").
+- `some`: uncountable mass nouns (Meat, Steak, Medicine, food you scoop).
+- `pl`: plural-only names ("Sunglasses"): "They're ..." / "some ...".
+- `the`: unique named objects (keys, the one-of-a-kind items).
+- `none`: proper nouns that take no article.
+Digimon World keeps the table in `translations/dw/item_articles.txt`; a new item name
+must get a line there.

@@ -26,12 +26,12 @@ for you."
 "Whoa! This is the legendary
 {07:F9} card!"
 @109
-"Oh, it's a {07:F9} card!"
+"Oh, it's the {07:F9} card!"
 @110
-"A {07:F9} card
-I don't have yet."
+"The {07:F9} card!
+One I don't have yet."
 @111
-"It's a {07:F9} card."
+"It's the {07:F9} card."
 @112
 "Ugh, another {07:F9} card?"
 @113
@@ -173,7 +173,7 @@ today's '-{12:03}-'!"
 @180
 "Trading Card"
 @181
-'It's {01:06}{09:C8}{01:01}!'
+'Oh, {01:06}{09:C8}{01:01}!'
 @182
 'But my items are already full...'
 @183

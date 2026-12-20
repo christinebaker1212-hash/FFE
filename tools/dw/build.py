@@ -35,6 +35,11 @@ def main():
     print('EXE strings relocated:', n, 'pool left:', sum(b - a for a, b in pool.free))
     engine.patch_btl(ovl['BTL_REL.BIN'].data)
     engine.patch_shop(ovl['SHOP_REL.BIN'].data)
+    engine.patch_fish(ovl['FISH_REL.BIN'].data, ovl['FISH_REL.BIN'].base)
+    # item_phrase reads the names in place (0x8013364c + 32 * id): none may be relocated
+    for i, n in enumerate(engine.item_names()):
+        o = engine.off(0x8013364c + 32 * i)
+        assert exe[o:o + len(n) + 1] == n.encode('ascii') + b'\0', ('item name moved', i, n)
     for name in ('BTL_REL.BIN', 'STD_REL.BIN', 'VS_REL.BIN', 'TRN_REL.BIN'):
         engine.patch_strlen_ovl(name, ovl[name].data, ovl[name].base)
     for name in ('BTL_REL.BIN', 'STD_REL.BIN', 'VS_REL.BIN'):

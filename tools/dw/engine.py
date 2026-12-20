@@ -36,14 +36,25 @@ RING = 0x8012b260
 NSLOT = 64              # LoadImage reads the slot later: one slot per glyph of a line (<= 62)
 SLOTSZ = 88
 RING_END = RING + NSLOT * SLOTSZ
-STR_POOL = (RING_END + 15) & ~15   # relocated EXE strings go here up to FREE_END
+# item_phrase data: article kind per item (128 bytes), prefix strings (3 modes x 6 kinds,
+# 12 bytes each), then the 48-byte output buffer
+ART = (RING_END + 15) & ~15
+ART_PFX = ART + 128
+ART_BUF = ART_PFX + 18 * 12
+ART_END = (ART_BUF + 48 + 15) & ~15
+ART_KINDS = ('a', 'an', 'some', 'pl', 'the', 'none')
+ART_PREFIX = (('a ', 'an ', 'some ', 'some ', 'the ', ''),                 # mode 0: in a sentence
+              ('A ', 'An ', 'Some ', 'Some ', 'The ', ''),                 # mode 1: starts a sentence
+              ("It's a ", "It's an ", "It's some ", "They're ", "It's the ", "It's "))  # mode 2
+STR_POOL = ART_END             # relocated EXE strings go here up to FREE_END
 
 LOADIMAGE = 0x8009486c
 TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
 
 # entry points (jump table)
 ENTRIES = ['pglyph', 'drawstr', 'glyph_le', 'line_hook', 'fmt_default', 'fmt_measure',
-           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s', 'pxlen']
+           'fmt_ret', 'numw', 'strwidth', 'fmt_endmsg', 'bt_char', 'name_s2a', 'name_a2s', 'pxlen',
+           'item_phrase']
 def entry(name):
     return CODE + 8 * ENTRIES.index(name)
 
@@ -76,6 +87,8 @@ SRC = r'''
     j name_a2s
     nop
     j pxlen
+    nop
+    j item_phrase
     nop
 
 # ------------------------------------------------------------------
@@ -602,6 +615,46 @@ s2a_end:
 
 # pxlen(a0 = string) -> v0 = 2 * ceil(pixel width / 12): a stand-in for strlen where the
 # game sizes a slice as (strlen / 2) * 12 px (one 12 px cell per 2-byte character)
+# item_phrase(a0 = item id, a1 = mode) -> v0 = ART_BUF holding article/verb + item name
+# (ART_PREFIX[mode][kind of item]); see translations/dw/item_articles.txt
+item_phrase:
+    lui $t0, %hi({ART})
+    addiu $t0, $t0, %lo({ART})
+    addu $t1, $t0, $a0
+    lbu $t1, 0($t1)
+    sll $t2, $a1, 1
+    sll $t3, $a1, 2
+    addu $t2, $t2, $t3
+    addu $t2, $t2, $t1
+    sll $t3, $t2, 2
+    sll $t2, $t2, 3
+    addu $t2, $t2, $t3
+    addu $t2, $t2, $t0
+    addiu $t2, $t2, 128
+    addiu $v0, $t0, {ARTBUF_OFF}
+    move $t3, $v0
+ip_pfx:
+    lbu $t4, 0($t2)
+    addiu $t2, $t2, 1
+    beqz $t4, ip_name
+    nop
+    sb $t4, 0($t3)
+    b ip_pfx
+    addiu $t3, $t3, 1
+ip_name:
+    sll $t2, $a0, 5
+    lui $t4, 0x8013
+    addiu $t4, $t4, 0x364c
+    addu $t2, $t2, $t4
+ip_nl:
+    lbu $t4, 0($t2)
+    addiu $t2, $t2, 1
+    sb $t4, 0($t3)
+    bnez $t4, ip_nl
+    addiu $t3, $t3, 1
+    jr $ra
+    nop
+
 pxlen:
     addiu $sp, $sp, -8
     sw $ra, 4($sp)
@@ -814,7 +867,7 @@ nw_end:
 
 SYMS = dict(FONT=FONT, STATE=STATE, SCRATCH=SCRATCH, TIGHT=TIGHT, LOWER_HI=LOWER & 0xff00, LOWER_LO=LOWER & 0xff, NAMELEN=NAMELEN, ZEROROWS=ZEROROWS, RING=RING, NSLOT=NSLOT, SLOTSZ=SLOTSZ,
             CODETAB=CODETAB, GLYPHS=GLYPHS, KEEP_GLYPHS=KEEP_GLYPHS, LOADIMAGE=LOADIMAGE,
-            TEXTCOLOR=TEXTCOLOR)
+            TEXTCOLOR=TEXTCOLOR, ART=ART, ARTBUF_OFF=ART_BUF - ART)
 
 # full-width symbols drawn as centred ASCII (see pg_sjis)
 FW_SYMS = [(0x8149, '!'), (0x8148, '?'), (0x8144, '.'), (0x8143, ','), (0x817c, '-'), (0x8195, '&'),
@@ -862,6 +915,7 @@ def patch_exe(exe):
     st = bytearray(64)
     struct.pack_into('<hh', st, 0, -1, -1)
     put(STATE, bytes(st))
+    put(ART, art_data())
     # hooks
     put(0x800a5b48, j(entry('drawstr')) + NOP)           # draw string
     put(0x800a575c, j(entry('glyph_le')) + NOP)          # draw one glyph (LE code)
@@ -906,6 +960,8 @@ def patch_btl(d):
     # "<name> dropped <item>!": middle piece from BTL_DROP (a0 reload, a1 in the delay slot)
     chk_put(0x80065de0, 0x27858b5c, 0x3c050000 | (BTL_DROP + 0x8000) >> 16)
     chk_put(0x80065de8, 0, 0x24a50000 | BTL_DROP & 0xffff)
+    # ... then "a Heal Floppy" (item_phrase mode 0) instead of the bare item name
+    phrase_call(chk_put, 0x80065e1c, 2, 0, 5)
     # overhead command shout "<command>!": the "!" (gp string, now ASCII) was drawn at
     # 12 * (strlen / 2) and the label was 12 * ((strlen + 2) / 2) wide; now at the pixel
     # width, and the label is width + 4 (the "!" and its gap)
@@ -1141,25 +1197,83 @@ if __name__ == '__main__':
     print('code bytes', len(code), 'ends', hex(CODE + len(code)), 'pool', hex(STR_POOL), '-', hex(FREE_END))
 
 
+# ---- item names inside sentences: article / verb per item ----
+ARTICLES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'translations',
+                        'dw', 'item_articles.txt')
+
+
+def art_kinds():
+    k = {}
+    for ln in open(ARTICLES, encoding='utf-8'):
+        ln = ln.split('#')[0].strip()
+        if ln:
+            i, kind = ln.split(':')
+            k[int(i)] = ART_KINDS.index(kind.strip())
+    assert sorted(k) == list(range(128)), 'item_articles.txt must list items 0..127'
+    return bytes(k[i] for i in range(128))
+
+
+def art_data():
+    d = bytearray(art_kinds())
+    for mode in ART_PREFIX:
+        for p in mode:
+            assert len(p) < 12
+            d += p.encode('ascii').ljust(12, b'\0')
+    assert len(d) == ART_BUF - ART
+    return bytes(d) + bytes(ART_END - ART_BUF)
+
+
+def phrase_call(put_chk, at, src_reg, mode, dst_reg):
+    """Replace 'sll v1, src, 5; lui v0, 0x8013; addiu v0, v0, 0x364c; addu dst, v0, v1'
+    (address of item `src`'s name) by dst = item_phrase(src, mode)."""
+    sll = 0x00000000 | src_reg << 16 | 3 << 11 | 5 << 6
+    put_chk(at, sll, 0x00002021 | src_reg << 21)                       # move a0, src
+    put_chk(at + 4, 0x3c028013, _jal('item_phrase'))
+    put_chk(at + 8, 0x2442364c, 0x24050000 | mode)                     # addiu a1, zero, mode
+    put_chk(at + 12, 0x00430021 | dst_reg << 11, 0x00400021 | dst_reg << 11)   # move dst, v0
+
+
 # ---- item pickup box (0x800aed34 window callback) ----
-ITEM_PRE = '"Oh! It\'s '     # first half of the row-0x24 fragment (exe_d.txt @8012f388)
-ITEM_W = 112                  # item name slice (Japanese 96); widest English item name is 105
+ITEM_PRE = '"Oh! '            # first half of the row-0x24 fragment (exe_d.txt @8012f388)
+
+
+def item_names():
+    import json
+    rows = json.load(open(os.path.join(os.path.dirname(ARTICLES), '..', '..', 'script', 'dw',
+                                       'exe.json'), encoding='utf-8'))
+    by = {int(r['addr'], 16): r['en'] for r in rows}
+    return [by[0x8013364c + 32 * i] for i in range(128)]
+
+
+def item_w():
+    """Slice width of the pickup phrase ("It's a Heal Floppy", ART_PREFIX mode 2)."""
+    k = art_kinds()
+    return max(sum(font.ADV[c] for c in ART_PREFIX[2][k[i]] + n)
+               for i, n in enumerate(item_names())) + 2
 
 
 def patch_itemmsg(exe):
     """The Japanese box shows  [row 0x24, 48 px][item name, 96 px][row 0x24 from u 48, 36 px]
-    and places the second half at 12 * strlen(name)/2. English: the first half is
-    ITEM_PRE wide, the second half is placed at the item name's pixel width."""
+    and places the second half at 12 * strlen(name)/2. English: the first half ('"Oh! ') is
+    ITEM_PRE wide, the middle is item_phrase(id, 2) ("It's a Heal Floppy", "They're
+    Sunglasses"), rendered and measured in pixels, and the second half ('!"') follows it."""
     def chk_put(addr, old, new):
         assert struct.unpack_from('<I', exe, off(addr))[0] == old, hex(addr)
         struct.pack_into('<I', exe, off(addr), new)
     pre = sum(font.ADV[c] for c in ITEM_PRE)
+    iw = item_w()
     x0 = -0x7d
+    assert x0 + pre + iw + sum(font.ADV[c] for c in '!"') <= -0x82 + 0x106 - 4, iw   # inside the box
     addiu = lambda rt, imm: 0x24000000 | rt << 16 | imm & 0xffff
     NOPW = 0
     chk_put(0x800aedb4, addiu(7, 0x30), addiu(7, pre))              # first half width
-    chk_put(0x800aede4, addiu(5, -0x4d), addiu(5, x0 + pre))        # item name x
-    chk_put(0x800aedec, addiu(7, 0x60), addiu(7, ITEM_W))           # item name width
+    chk_put(0x800aede4, addiu(5, -0x4d), addiu(5, x0 + pre))        # item phrase x
+    chk_put(0x800aedec, addiu(7, 0x60), addiu(7, iw))               # item phrase width
+    # the phrase is rendered into the row at both pickup paths (field item / dropped item)
+    # and measured by the window callback
+    phrase_call(chk_put, 0x800ad31c, 2, 2, 4)
+    phrase_call(chk_put, 0x800ad7b0, 2, 2, 4)
+    phrase_call(chk_put, 0x800aee00, 2, 2, 4)
     chk_put(0x800aee10, 0x0c024508, 0x0c000000 | entry('strwidth') >> 2 & 0x3ffffff)
     chk_put(0x800aee14, NOPW, addiu(5, -1))                         # end = none (stops at NUL)
     chk_put(0x800aee18, 0x0002c843, 0x00408021)                     # move s0, v0 (pixels)
@@ -1171,6 +1285,23 @@ def patch_itemmsg(exe):
     chk_put(0x800aee58, 0x00501020, NOPW)
     chk_put(0x800aee5c, 0x00021080, NOPW)
     chk_put(0x800aee60, 0x2045ffb3, 0x20450000 | (x0 + pre) & 0xffff)  # addi a1, v0, x0+pre
+    # script control code 09 (item name, 0x800f4cb0): copy "a Heal Floppy" instead of the
+    # bare name, and take its length
+    phrase_call(chk_put, 0x800f4cdc, 17, 0, 5)                      # a1 = phrase (strcpy src)
+    chk_put(0x800f4cf8, 0x00111940, 0x3c040000 | (ART_BUF + 0x8000) >> 16)   # lui a0
+    chk_put(0x800f4cfc, 0x3c028013, 0x24840000 | ART_BUF & 0xffff)  # addiu a0, a0, lo
+    chk_put(0x800f4d00, 0x2442364c, NOPW)
+    chk_put(0x800f4d04, 0x00432021, NOPW)
+
+
+def patch_fish(d, base):
+    """FISH_REL: "<item> was reeled in!" / "<item> got hooked!" start with the item:
+    "A Digi-Trout was reeled in!" (item_phrase mode 1)."""
+    def chk_put(addr, old, new):
+        assert struct.unpack_from('<I', d, addr - base)[0] == old, hex(addr)
+        struct.pack_into('<I', d, addr - base, new)
+    for a in (0x8007ca30, 0x8007ca84, 0x8007cdcc, 0x8007ce18):
+        phrase_call(chk_put, a, 2, 1, 4)
 
 
 # ---- sprite slice arguments ----

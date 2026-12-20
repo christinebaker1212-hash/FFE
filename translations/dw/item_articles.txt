@@ -1,0 +1,137 @@
+# Article kind per item (id: kind  # name). Used by engine.item_phrase wherever the game
+# splices an item name into a sentence (pickup box, script code {09}, battle drop, fishing).
+# Kinds:
+#   a     countable, consonant sound      "a Heal Floppy"        "It's a Heal Floppy!"
+#   an    countable, vowel sound          "an MP Floppy"         "It's an MP Floppy!"
+#   some  uncountable (mass noun)         "some Meat"            "It's some Meat!"
+#   pl    plural noun                     "some Sunglasses"      "They're Sunglasses!"
+#   the   one of a kind                   "the Mansion Key"      "It's the Mansion Key!"
+#   none  proper noun, no article         "X"                    "It's X!"
+0: a     # Heal Floppy
+1: a     # Medium Heal Floppy
+2: a     # Large Heal Floppy
+3: a     # Super Heal Floppy
+4: an    # MP Floppy ("em")
+5: a     # Medium MP Floppy
+6: a     # Large MP Floppy
+7: a     # Double Floppy
+8: a     # Various Floppy
+9: an    # All-Purpose Floppy
+10: a    # Protection Floppy
+11: a    # Revive Floppy
+12: a    # Super Revive Floppy
+13: a    # Bandage
+14: some # Medicine
+15: an   # Offense Plugin
+16: a    # Defense Plugin
+17: a    # Speed Plugin
+18: an   # All-Purpose Plugin
+19: an   # Offense Plugin S
+20: a    # Defense Plugin S
+21: a    # Speed Plugin S
+22: an   # Autopilot
+23: an   # Offense Chip
+24: a    # Defense Chip
+25: a    # Brains Chip
+26: a    # Speed Chip
+27: an   # HP Chip ("aitch")
+28: an   # MP Chip ("em")
+29: a    # Devil Chip A
+30: a    # Devil Chip D
+31: a    # Devil Chip E
+32: a    # Portable Toilet
+33: a    # Training Manual
+34: a    # Restful Pillow
+35: an   # Enemy Repel Charm
+36: an   # Enemy Lure Signal
+37: pl   # Health Sandals
+38: some # Meat
+39: some # Giant Meat
+40: some # Prime Meat
+41: a    # Challenge Carrot
+42: a    # Sakura Bird Radish
+43: some # Pen-Pen-Pen Grass
+44: a    # Digi-Mushroom
+45: a    # Snowbreak Mushroom
+46: a    # Deluxe Mushroom
+47: a    # Digi-Pinecone
+48: a    # Blue Apple
+49: an   # Acelaro
+50: a    # Golden Acorn
+51: a    # Heavy Strawberry
+52: a    # Wild Sweet Chestnut
+53: a    # Mondrake
+54: an   # Edible Cactus
+55: an   # Orange Banana
+56: a    # Power Herb Berry
+57: a    # Sturdy Herb Berry
+58: a    # Quick Herb Berry
+59: a    # Wise Herb Berry
+60: a    # Hearty Herb Berry
+61: a    # Calm Herb Berry
+62: some # Digi-Whitebait
+63: a    # Digi-Carp
+64: a    # Digi-Trout
+65: a    # Black Digi-Trout
+66: a    # Digi-Catfish
+67: a    # Digi-Snakehead
+68: some # Rotten Meat
+69: a    # Chance Mushroom
+70: a    # Rotting Melon
+71: a    # Gray Claw
+72: a    # Flame Shard
+73: a    # Burning Feather
+74: an   # Iron Hoof
+75: a    # Monochrome Stone
+76: a    # Steel Drill
+77: a    # Fang Fossil
+78: a    # Black Feather
+79: a    # Spiked Club
+80: a    # Shining Mane
+81: a    # White Feather
+82: a    # Tattered Cloth
+83: an   # Electric Ring
+84: a    # Rainbow Flute
+85: a    # Weathercock
+86: a    # Holy Horn
+87: a    # Heavy Helmet
+88: pl   # Jagged Pincers
+89: some # Organic Fertilizer
+90: an   # Iga Secret Scroll
+91: some # Offering Sake
+92: a    # North Star Sign
+93: a    # Red Shell
+94: a    # Hard Scale
+95: some # Mithril
+96: an   # Ice Crystal
+97: some # Hair Grower
+98: pl   # Sunglasses
+99: pl   # Metal Parts
+100: a   # Death-Calling Bone
+101: pl  # Cyber Parts
+102: a   # Mega Hand
+103: a   # Silver Ball
+104: some # Metal Armor
+105: a   # Chainsaw
+106: a   # Small Spear
+107: a   # Love Bandage
+108: a   # Beam Gun
+109: a   # Golden Banana
+110: a   # Mystery Egg
+111: a   # Miracle Ruby
+112: a   # Beetle Diamond
+113: a   # Coral Charm
+114: a   # Moonlight Mirror
+115: the # Lake Master's Flute
+116: a   # Shabby Fishing Rod
+117: an  # Amazing Fishing Rod
+118: a   # Leomon Clan Tablet
+119: the # Mansion Key
+120: a   # Gear
+121: a   # Rain Herb Berry
+122: some # Blood-Dripping Meat
+123: the # Refrigerator Key
+124: an  # Ancient Decipherer
+125: a   # Giga Hand
+126: a   # Noble Mane
+127: a   # Metal Banana

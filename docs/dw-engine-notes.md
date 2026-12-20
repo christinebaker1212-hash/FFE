@@ -251,3 +251,19 @@ name_s2a / name_a2s.
 | Battle HP / MP (ours) | 0x8016c904 / 0x8016c906; opponent HP 0x8016ca54 |
 | Script variables | *(0x8013eb44) = 0x80164fb8, flags from +0x159 |
 | Force a tournament | cup id → 0x80164fb8+0x15c; u16 6, 2 → 0x8013eb84; 0x64 → 0x8013eb74; 0 → 0x8013eb80; then walk |
+
+## Item articles (engine.item_phrase)
+- Item table 0x8013364c, 32 bytes per item (name +0, price +0x14, merit u16 +0x18, type +0x1a).
+- Field item records 0x801477cc, 11 x 16 bytes: +0 x, +2 y, +4 z (world), +8 item id
+  (0xff = empty), +0xc/+0xe tile (tile x = x/100 + 50, tile z = 50 - z/100). Script op
+  `74 II xx16 zz16` spawns one (handler 0x800ef620 -> 0x800ce1e0). Poking a record at the
+  player's tile and pressing Circle is enough to test a pickup.
+- Places that build a sentence from an item name, all now call `item_phrase(id, mode)`
+  (new routine, returns a 48-byte buffer ART_BUF): mode 0 "a X", mode 1 "A X",
+  mode 2 "It's a X" / "They're X".
+  - Pickup window: 0x800ad31c, 0x800ad7b0 (draw), 0x800aee00 (measure), mode 2.
+  - Script code `{09:xx}` (handler 0x800f4cb0): mode 0.
+  - Battle drop strcat (BTL 0x80065e1c): mode 0.
+  - Fishing "X was reeled in!" (FISH 0x8007ca30/ca84/cdcc/ce18): mode 1.
+- The article kind per item comes from translations/dw/item_articles.txt (table ART,
+  128 bytes; prefixes at ART+128, 18 x 12 bytes).
