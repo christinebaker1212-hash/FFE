@@ -1727,12 +1727,71 @@ def boulder(at, k=1):
     a[ch] = quantize(at.qpal(k), clean[ch][None], False)[0]
 
 
+# TRAI00 "グリーン GYM" signboard (MAP atlas 0, x 0-64, y 80-175).  The board is two
+# quads: texture columns x >= 32 are drawn 8 px higher on screen than x < 32 (measured
+# with a test grid in-game: both halves 1:1, no x offset; the dotted border's 7.4 px step
+# at the seam agrees).  The Japanese lettering was painted straight across the seam, so
+# in-game it is broken there; the English is laid out in seam-corrected "sign space" and
+# split back.  Sign-space dotted border (outer edge, robust fits + grid read): left
+# x = 0.075y + 1.02, right x = 0.034y + 52.74, top y = 97.95 - 0.201x, bottom
+# y = 163.0 - 0.22x.  "GYM" was already English but is redrawn so it is no longer broken.
+GYM = dict(seam=32, dy=8, outer=[(8.24, 96.3), (55.67, 86.8), (57.85, 150.3), (13.03, 160.1)],
+           text=[(12.6, 99.4), (51.9, 91.4), (53.7, 146.4), (16.8, 156.2)], size=(40.0, 57.0),
+           grey=(120, 112, 104), pink=(112, 32, 72), blue=(32, 64, 104), pen=2.5, edge=2.1,
+           rows=(('GREEN', 'grey', 10.0, 0.80, 12.6), ('G', 'pink', 10.5, 1.65, 27.2),
+                 ('Y', 'pink', 10.5, 1.65, 41.2), ('M', 'pink', 10.5, 1.5, 55.2)))
+
+
+def gym_sign(at, k=0):
+    G = GYM
+    a, P = at.idx[k], at.pals[k]
+    c, dy = G['seam'], G['dy']
+    si = a.copy(); si[:-dy, c:2 * c] = a[dy:, c:2 * c]        # sign space
+    rgb = P[si][..., :3].astype(int)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] + 0.5
+    outer = in_quad(xx, yy, G['outer']) & (xx < 2 * c)
+    border = (g >= 56) & (r >= 40) & (b <= 64) & (g - b >= 24)
+    panel = (r <= 40) & (g >= 24) & (g <= 56) & (b <= 24) & (g - r >= 8)
+    inner = in_quad(xx, yy, [(x + dx, y + dv) for (x, y), (dx, dv) in
+                             zip(G['outer'], ((3, 3), (-3, 3), (-3, -3), (3, -3)))])
+    erase = inner & ~panel
+    band = outer & ~inner & ~border & ~panel & ((b - r >= 16) | ((r >= 88) & (g >= 80)) | ((r - g >= 50) & (b >= 48)))
+    vals, cnt = np.unique(si[panel & inner], return_counts=True)
+    si[erase] = vals[cnt.argmax()]                            # the board is flat paint
+    f = fill_nearest(si, band | ~(outer & ~inner & (border | panel)), 'h')
+    si[band] = f[band]
+    # lettering, through the board's quad
+    geom = Geom(G['text'], size=G['size'])
+    bg = P[si][..., :3].astype(float)
+    box = (0, 80, 2 * c, 172)
+    x0, y0, x1, y1 = box
+    out = bg[y0:y1, x0:x1]
+    ink = np.zeros(out.shape[:2])
+    for i, (txt, col, cap, sx, base) in enumerate(G['rows']):
+        segs, _ = pen_segments(txt, 0, base, cap, sx=sx, jitter=0.04, seed=21 + i)
+        us = [s_[0] for s_ in segs] + [s_[2] for s_ in segs]
+        off = (G['size'][0] - (max(us) - min(us))) / 2 - min(us)
+        segs = [(u1 + off, v1, u2 + off, v2) for u1, v1, u2, v2 in segs]
+        fill = pen_cov(segs, geom, box, G['pen'])
+        edge = pen_cov(segs, geom, box, G['pen'] + G['edge'])
+        out = out * (1 - edge[..., None]) + np.array(G['blue'], float) * edge[..., None]
+        out = out * (1 - fill[..., None]) + np.array(G[col], float) * fill[..., None]
+        ink = np.maximum(ink, edge)
+    bg[y0:y1, x0:x1] = out
+    ch = np.zeros_like(erase); ch[y0:y1, x0:x1] = ink > 0.05
+    si[ch] = quantize(at.qpal(k), bg[ch][None], False)[0]
+    back = si.copy(); back[dy:, c:2 * c] = si[:-dy, c:2 * c]
+    m = np.zeros_like(erase); m[:, :2 * c] = True; m[:, c:2 * c] &= yy[:, c:2 * c] >= dy
+    a[m] = back[m]
+
+
 ATLAS_EDITS = {
     'MAYO11': lambda at: (tunnel_sign(at.idx[1], at.pals[1], -152, qpal=at.qpal(1)),
                           tunnel_sign(at.idx[1], at.pals[1], -56, 'OGRE', TUNNEL['ogre'], at.qpal(1))),
     'GCAN09': lambda at: general_store(at.idx[2], at.pals[2], GSTORE['atlas']['board'], (8, 110, 104, 150),
                                        (8, 8, 0), (248, 32, 32), at.qpal(2)),
-    'TRAI00': boulder,
+    'TRAI00': lambda at: (boulder(at), gym_sign(at)),
 }
 
 
