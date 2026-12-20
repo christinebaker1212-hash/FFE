@@ -687,3 +687,11 @@ Burned-in text in the STR movies (tools/dw/fmv.py, fmv_op1.py, fmv_op2.py).
   (level 4) as the game's data defines it, although it is an Ultimate elsewhere in the
   franchise; its onward evolutions are Leomon's (Andromon, Mamemon). Noble Mane, Giga Hand
   and Metal Banana spawn at 5 % in Freezeland, the Dino Region and Tropica Jungle.
+- Grade R ("Royal Grade"): the unfinished 22nd tournament is now held on days 6, 12, 18 and
+  24 (the days with only Grade C and one special cup). Its "4-way battle royal" round is
+  played as three consecutive bouts against the other three Digimon of the player's block
+  (the tournament screen's memory holds one opponent model at a time), then a 1-on-1 final.
+  Opponent strength 200 (Grade B's, as the field is three bouts long). Prizes: 10000 Bits
+  and one of the restored Digimon's evolution items (Giga Hand, Noble Mane, Metal Banana)
+  for the winner, 3000 Bits and a Revive Floppy for the runner-up, Grade A's Tamer Level
+  chance. The Grade medal text names D to S, as its check does, so it was left alone.

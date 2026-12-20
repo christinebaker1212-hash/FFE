@@ -50,7 +50,9 @@ ART_PREFIX = (('a ', 'an ', 'some ', 'some ', 'the ', ''),                 # mod
 EVO_PATH = ART_END
 EVO_PATH_OLD = 0x80138e5c      # 11 bytes per Digimon, index id - 1: from[5], to[6]
 EVO_PATH_N = 65
-STR_POOL = (EVO_PATH + 11 * EVO_PATH_N + 15) & ~15   # relocated EXE strings go here up to FREE_END
+# Grade R (cup 5) tournament code, called from STD_REL (patch_royal_exe / patch_royal_std)
+ROYAL_CODE = (EVO_PATH + 11 * EVO_PATH_N + 15) & ~15
+STR_POOL = ROYAL_CODE + 0x200   # relocated EXE strings go here up to FREE_END
 
 LOADIMAGE = 0x8009486c
 TEXTCOLOR = -0x7950            # gp offset (u8: colour nibble)
@@ -946,7 +948,216 @@ def patch_exe(exe):
     patch_yesno(exe)
     patch_yearday(exe)
     patch_evo(exe)
+    patch_royal_exe(exe)
     return exe
+
+
+# ---- Grade R ("Royal Grade", cup 5) ----
+# The data for Grade R was in place (description, logo, entry rule "8 Digimon living in
+# town", an empty opponent list meaning "any Digimon in town", and the EXE result check
+# 0x80105758 that wants 2 wins for cup 5 instead of 3), but it was never put on the
+# schedule, had opponent strength 0 (STD 0x80083ebc), no prizes in the result script, and
+# STD ran it as a normal 3-round bracket. Now:
+#   round 1  the block of four: the player's Digimon battles the other three in turn (the
+#            first-round pairing, then slots p ^ 2 and p ^ 3), with the same clean-up STD
+#            does between rounds; a loss in any of them ends the run. STD's heap (about
+#            160 KB, 133 KB free here) holds one opponent model (60-96 KB) at a time, so a
+#            three-enemy battle like the field's (same species) cannot be loaded here.
+#            The bracket then credits the block's second-round match.
+#   round 2  the final, 1-on-1 against the other block's winner (the normal round 3)
+# and STD reports 2 wins for the title, 1 for runner-up.
+SCHEDULE = 0x80138268          # 30 days x 6 cup ids (0xff = none), day = (day count % 30)
+ROYAL_DAYS = (6, 12, 18, 24)   # days that only had Grade C and one special cup
+STD_SETUP = 0x80056e64         # (Digimon id, round index -> entity slot index + 2, cup)
+STD_BATTLE = 0x8005772c        # (entity, flag) -> 1 won, -1 lost
+STD_STRENGTH = 0x80083ebc      # s16 per cup: opponent stat base
+ROYAL_STRENGTH = 200           # Grade B's value: round 1 is three opponents at once
+
+
+ROYAL_ROUND = ROYAL_CODE          # fixed entry points (each assembled on its own)
+ROYAL_RET = ROYAL_CODE + 0x1a0
+ROYAL_END = ROYAL_CODE + 0x200
+STD_SFX = 0x800d02b8           # (0x10) as STD's loop after a won battle
+STD_WON1 = 0x800732d0
+STD_WON2 = 0x800577bc
+ENEMY_UNLOAD = 0x800bc150      # frees every enemy slot's model
+ROYAL_SRC = {ROYAL_ROUND: '''
+    royal_round:                      # (a0 opponent list, a1 round, a2 cup, a3 flag) -> v0 result, v1 skipped
+        addiu $sp, $sp, -48
+        sw $ra, 44($sp)
+        sw $s0, 40($sp)
+        sw $s1, 36($sp)
+        sw $s2, 32($sp)
+        sw $s3, 28($sp)
+        sw $s4, 24($sp)
+        move $s0, $a0
+        move $s1, $a1
+        move $s2, $a2
+        move $s3, $a3
+        move $s4, $zero
+        addiu $t0, $zero, 5
+        bne $s2, $t0, rr_bout         # other cups: one battle in round s1
+        addiu $t0, $zero, 1
+        beq $s1, $t0, rr_skip
+        nop
+        bnez $s1, rr_bout             # Grade R final = the normal third round
+        nop
+    rr_block:                         # Grade R round 1: bouts s4 = 0, 1, 2
+        bnez $s4, rr_mate
+        nop
+        lbu $a0, 0($s0)               # the first-round pairing (slot p ^ 1)
+        b rr_setup
+        nop
+    rr_mate:
+        lbu $t1, -0x6a3b($gp)         # player's bracket slot p
+        addiu $t0, $s4, 1
+        xor $t1, $t1, $t0             # p ^ 2, p ^ 3
+        addiu $t2, $gp, -0x6a38       # the 8 entrants
+        addu $t2, $t2, $t1
+        lbu $a0, 0($t2)
+    rr_setup:
+        move $a1, $s4
+        jal {SETUP}
+        move $a2, $s2
+        sll $t0, $s4, 2
+        lui $t1, 0x8014
+        addu $t1, $t1, $t0
+        lw $a0, -0x2824($t1)          # entity table [bout + 2]
+        nop
+        sw $a0, -0x6aa0($gp)
+        jal {BATTLE}
+        move $a1, $s3
+        slti $t0, $s4, 2
+        beqz $t0, rr_done             # third bout: STD's loop handles the result
+        addiu $t0, $zero, 1
+        bne $v0, $t0, rr_done         # lost: out in round 1
+        nop
+        jal {SFX}                     # won: what STD's loop does after a won round
+        addiu $a0, $zero, 0x10
+        jal {WON1}
+        nop
+        jal {WON2}
+        nop
+        addiu $t0, $zero, 10
+        sw $t0, -0x6a9c($gp)
+        jal {UNLOAD}
+        nop
+        addiu $t0, $zero, 5
+        sb $t0, -0x6b26($gp)
+        b rr_block
+        addiu $s4, $s4, 1
+    rr_bout:                          # one battle: opponent list[s1] in entity slot s1 + 2
+        addu $t0, $s0, $s1
+        lbu $a0, 0($t0)
+        move $a1, $s1
+        jal {SETUP}
+        move $a2, $s2
+        sll $t0, $s1, 2
+        lui $t1, 0x8014
+        addu $t1, $t1, $t0
+        lw $a0, -0x2824($t1)          # entity table [round + 2]
+        nop
+        sw $a0, -0x6aa0($gp)
+        jal {BATTLE}
+        move $a1, $s3
+    rr_done:
+        b rr_out
+        move $v1, $zero
+    rr_skip:                          # the block's second match was settled in round 1
+        addiu $v0, $zero, 1
+        addiu $v1, $zero, 1
+    rr_out:
+        lw $ra, 44($sp)
+        lw $s0, 40($sp)
+        lw $s1, 36($sp)
+        lw $s2, 32($sp)
+        lw $s3, 28($sp)
+        lw $s4, 24($sp)
+        jr $ra
+        addiu $sp, $sp, 48
+''', ROYAL_RET: '''
+    royal_ret:                        # (a0 rounds played, a1 last result, a2 cup) -> wins
+        addiu $t0, $zero, 1
+        beq $a1, $t0, rt_cup
+        move $v0, $a0
+        addiu $v0, $a0, -1
+    rt_cup:
+        addiu $t0, $zero, 5
+        bne $a2, $t0, rt_out
+        slti $t1, $v0, 2
+        bnez $t1, rt_out
+        nop
+        addiu $v0, $v0, -1            # Grade R: rounds 1 and 2 of the bracket were one round
+    rt_out:
+        sll $v0, $v0, 16
+        jr $ra
+        sra $v0, $v0, 16
+'''}
+
+
+def royal_code():
+    """[(address, code)] for the three routines."""
+    syms = {'SETUP': STD_SETUP, 'BATTLE': STD_BATTLE, 'SFX': STD_SFX, 'WON1': STD_WON1,
+            'WON2': STD_WON2, 'UNLOAD': ENEMY_UNLOAD}
+    return [(a, assemble(src, a, syms)) for a, src in sorted(ROYAL_SRC.items())]
+
+
+def royal_entry(name):
+    return {'royal_round': ROYAL_ROUND, 'royal_ret': ROYAL_RET}[name]
+
+
+def patch_royal_exe(exe):
+    import hazards
+    parts = royal_code()
+    for (a, code), nxt in zip(parts, [p[0] for p in parts[1:]] + [ROYAL_END]):
+        assert a + len(code) <= nxt, (hex(a), hex(len(code)))
+        assert not hazards.check(code, a), [hex(x) for x in hazards.check(code, a)]
+        exe[off(a):off(a) + len(code)] = code
+    for day in ROYAL_DAYS:
+        o = off(SCHEDULE) + 6 * (day - 1)
+        row = bytearray(exe[o:o + 6])
+        assert 5 not in row and 0xff in row, (day, row.hex())
+        row[row.index(0xff)] = 5
+        exe[o:o + 6] = row
+
+
+def patch_royal_std(d):
+    base = 0x80052ae0
+    def chk_put(addr, old, new):
+        o = addr - base
+        assert d[o:o + len(old)] == old, (hex(addr), bytes(d[o:o + len(old)]).hex())
+        d[o:o + len(new)] = new
+    def W(*ws):
+        return b''.join(struct.pack('<I', w) for w in ws)
+    # round: opponent setup + battle -> royal_round (result in v0, v1 = 1: no battle held)
+    old = bytes(d[0x80057e34 - base:0x80057e98 - base])
+    assert old[:4] == W(0x03b21021) and old[-4:] == W(0xa782955c), old.hex()
+    new = assemble('''
+        addiu $a0, $sp, 0x28
+        move $a1, $s2
+        lbu $a2, 0($s1)
+        jal {RR}
+        lh $a3, 0x2e($sp)
+        sh $v0, -0x6aa4($gp)
+        .word {BNEZ}
+        nop
+        j 0x80057e98
+        nop''', 0x80057e34, {'RR': royal_entry('royal_round'),
+                             'BNEZ': 0x14600000 | (0x80057eec - 0x80057e50) >> 2})   # bnez v1 (at 0x80057e4c)
+    chk_put(0x80057e34, old, new + bytes(len(old) - len(new)))
+    # wins reported to the EXE
+    old = bytes(d[0x80058064 - base:0x80058090 - base])
+    assert old[:4] == W(0x8782955c), old.hex()
+    new = assemble('''
+        move $a0, $s2
+        lh $a1, -0x6aa4($gp)
+        jal {RT}
+        lbu $a2, 0($s1)
+        j 0x80058090
+        nop''', 0x80058064, {'RT': royal_entry('royal_ret')})
+    chk_put(0x80058064, old, new + bytes(len(old) - len(new)))
+    # opponent strength for Grade R
+    chk_put(STD_STRENGTH + 2 * 5, struct.pack('<h', 0), struct.pack('<h', ROYAL_STRENGTH))
 
 
 def patch_btl(d):

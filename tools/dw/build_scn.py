@@ -141,6 +141,102 @@ def patch_spawns(i, body):
     return bytes(body)
 
 
+# ---- Grade R (cup 5) results in the Coliseum result room (section 212) ----
+# The result script starts (tag 0x33, offset 0x0e) with
+#   1d 00 25 00                              clear flag 0x25 (entered)
+#   19 00 08 00 ff 03 18 00 22 00 19 00 16 00 ce 00   wins == 3 -> winners' chain by cup
+#   19 00 08 00 ff 02 18 00 32 00 19 00 16 00 4c 10   wins == 2 -> runners-up chain by cup
+#   ...participation prize
+# and neither chain has cup 5. Grade R reports 2 wins for the title, 1 for runner-up (the
+# STD patch), so the script gets a branch for cup 5 first: winner 10000 Bits and, picked at
+# random as Grade S does, one of the evolution items of the restored Digimon (Giga Hand,
+# Noble Mane, Metal Banana), then Grade A's Tamer Level chance (19 %) and the medal check
+# (section 221 tag 0x33) like every winner; runner-up 3000 Bits and a Revive Floppy (Grade
+# A's runner-up prize). Section 212 holds a truncated second copy at 0x1d98 that is never run.
+ROYAL_SEC = 212
+ROYAL_LIVE = 0x1d98            # end of the live script; the dead partial copy after it is dropped
+ROYAL_TEXT = {'full': 0xa0, 'tl': 0x2dc, 'win': 0x436, 'ru': 0x123a}   # JP blocks used as models
+ROYAL_ITEMS = ((0x7d, 'Giga Hand'), (0x7e, 'Noble Mane'), (0x7f, 'Metal Banana'))
+
+
+def royal_texts(jp_sec, fc, tr):
+    out = {}
+    blocks = {p: (p, e, t) for p, e, t in scn.find_blocks(jp_sec, fc)}
+    for k, at in ROYAL_TEXT.items():
+        p, e, t = blocks[at]
+        en = tr.get(scn.tok_text(t))
+        out[k] = textenc.encode_msg(en) if en else bytes(jp_sec[p + 2:e])
+        if k == 'win':
+            assert en is None or 'Metal Parts' in en and '10000' in en, en
+            for it, name in ROYAL_ITEMS:
+                out[(k, it)] = textenc.encode_msg(en.replace('Metal Parts', name)) if en else out[k]
+        if k == 'ru':
+            assert en is None or 'Revive Floppy' in en and '3000' in en, en
+    return out
+
+
+def royal_script(at, tx):
+    """Script bytes for section offset `at` (copy 1: offsets count from 0)."""
+    B = bytes.fromhex
+    full = [B('19 00 00 00 00 00 18 00'), None, B('19 00 1b 05'), ('T', tx['full']), B('1c 00 03 00 64 00 64 0d')]
+    def prize(money, it, text, after):
+        p = [B('2a 00') + struct.pack('<I', money), B('1b ff'), ('T', text), bytes((0x28, 0, it, 1))]
+        f = list(full); f[1] = ('G', after)
+        return p + f + [bytes((0x28, 0, it, 1))]
+    code = [B('1d 00 25 00'),
+            B('19 00 08 00 03 05 18 00'), ('G', 'back'), B('19 00'),
+            B('19 00 08 00 ff 02 18 00'), ('G', 'ru'), B('19 00'),
+            B('24 00 6e 02')]
+    for n, (it, name) in enumerate(ROYAL_ITEMS):
+        if n:
+            code += [('L', 'w%d' % n)]
+        if n < len(ROYAL_ITEMS) - 1:
+            code += [B('19 00 08 00 6e') + bytes((n,)) + B('18 00'), ('G', 'w%d' % (n + 1)), B('19 00')]
+        code += prize(10000, it, tx[('win', it)], 'p%d' % n) + [('L', 'p%d' % n)]
+        if n < len(ROYAL_ITEMS) - 1:
+            code += [B('16 00'), ('G', 'tl')]
+    code += [('L', 'tl'), B('24 00 6e 63'),
+             B('19 00 20 00 15 01 0a 00 18 00'), ('G', 'end'), B('19 00'),
+             B('19 00 0b 00 6e 13 18 00'), ('G', 'end'), B('19 00'),
+             B('35 15 01 00 1b ff'), ('T', tx['tl']),
+             ('L', 'end'), B('17 00 dd 00 33 00'),
+             ('L', 'ru'), B('19 00 08 00 ff 01 18 00'), ('G', 'back'), B('19 00')]
+    code += prize(3000, 0x0b, tx['ru'], 'rend') + [('L', 'rend'), B('fe 00'),
+             ('L', 'back'), B('16 00 12 00')]
+    # layout: code, then the texts (a text op is 1a 00 16 00 <text - here> <next op - here>)
+    def size(x):
+        return len(x) if isinstance(x, bytes) else {'G': 2, 'L': 0, 'T': 8}[x[0]]
+    labels, pos = {}, at
+    for x in code:
+        if isinstance(x, tuple) and x[0] == 'L':
+            labels[x[1]] = pos
+        pos += size(x)
+    out, texts, tpos = bytearray(), bytearray(), pos
+    for x in code:
+        here = at + len(out)
+        if isinstance(x, bytes):
+            out += x
+        elif x[0] == 'G':
+            out += struct.pack('<H', labels[x[1]])
+        elif x[0] == 'T':
+            t = x[1] + bytes(len(x[1]) & 1)
+            k = texts.find(t)
+            if k < 0 or k & 1:
+                k = len(texts); texts += t
+            out += struct.pack('<BBBBhh', 0x1a, 0, 0x16, 0, tpos + k - (here + 2), 6)
+    assert at + len(out) == pos
+    return bytes(out + texts)
+
+
+def patch_royal(body, jp_sec, fc, tr):
+    body = bytearray(body)
+    assert body[0x0e:0x12] == bytes.fromhex('1d 00 25 00'), body[0x0e:0x12].hex()
+    e = (len(body) + 1) & ~1
+    body[len(body):] = bytes(e - len(body)) + royal_script(e, royal_texts(jp_sec, fc, tr))
+    body[0x0e:0x12] = struct.pack('<BBH', 0x16, 0, e)
+    return bytes(body)
+
+
 def build(jp, script_dir, report):
     fc = scanstr.font_chars(os.path.join(jp, 'SLPS_017.97'))
     tr = {} if os.environ.get("DW_NOTR") else load_tr(script_dir)
@@ -152,8 +248,13 @@ def build(jp, script_dir, report):
     out = bytearray(dg[:secs[0][0]])
     offs = []
     for i, (a, b) in enumerate(secs):
+        if i == ROYAL_SEC:
+            assert dg[a + ROYAL_LIVE:a + ROYAL_LIVE + 12] == dg[a:a + 12], 'section 212 layout'
+            b = a + ROYAL_LIVE
         body = dg[a:b] if i == 0 else rebuild(dg, a, b, fc, tr, report, 'D%03d' % i)
         body = patch_spawns(i, body)
+        if i == ROYAL_SEC:
+            body = patch_royal(body, dg[a:b], fc, tr)
         body = body + b'\x00' * (-len(body) % 0x800)
         if i:
             assert len(body) <= SEC_MAX, (i, hex(len(body)))

@@ -63,6 +63,7 @@ def main():
     o = stdnames.SPLIT - stdnames.STD_BASE
     assert std[o:o + 0x7d0] == img.read('/STD_REL.BIN')[o:o + 0x7d0]
     stdnames.patch_std(std, nm)
+    engine.patch_royal_std(std)
     stdnames.patch_vs(ovl['VS_REL.BIN'].data); vsfont.patch(ovl['VS_REL.BIN'].data)
     for name, o in ovl.items():
         if bytes(o.data) != img.read('/' + name):

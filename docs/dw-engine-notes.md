@@ -293,3 +293,56 @@ name_s2a / name_a2s.
 - Item spawns (DG.SCN): build_scn.patch_spawns. Script offsets in a spawn block count from
   the script's base (a map's second script copy is a duplicate with its own base); a warp
   (entrance, map) at 0x8015e210 loads the DG section numbered by the entrance.
+
+## Grade R ("Royal Grade", cup 5) — engine.patch_royal_exe / patch_royal_std, build_scn.patch_royal
+- Cup ids: 0–5 Grade D, C, B, A, S, R; 6–10 Version 1–4, O; 11–21 the type cups; 22 Beetle.
+- Already in the data: description (DG.SCN section 13, "4-way battle royal, 2 rounds, 8
+  entrants / Entry requirement - None in particular"), the GRADER logo, the cup-name row
+  (EXE 0x80137d44), the cup-table record (rules `08 00 00` = at least 8 Digimon living in
+  town; empty opponent list = any town Digimon) and the EXE result check 0x80105744, which
+  wants 2 wins for cup 5 and 3 for the others.
+- Missing, now added:
+  - Schedule: EXE 0x80138268, 30 days × 6 cup ids (0xff = none), row = day count
+    (gp − 0x6b2c) % 30. Grade R was on no day; it is added to rows 6, 12, 18 and 24, the
+    days that only held Grade C and one special cup.
+  - Opponent strength: STD 0x80083ebc, s16 per cup (100 150 200 250 300 **0** ...); cup 5
+    now 200.
+  - Format: STD's round loop (0x80057c98, rounds s2 = 0..2) calls `royal_round` (EXE, at
+    ROYAL_CODE) instead of the inline setup 0x80056e64 + battle 0x8005772c. For cup 5,
+    round 1 is the block of four: the player's Digimon fights the first-round pairing
+    (slot p ^ 1) and then slots p ^ 2 and p ^ 3, each in its own entity slot, with STD's
+    between-round steps after each win (0x800d02b8(0x10), STD 0x800732d0, STD 0x800577bc,
+    gp − 0x6a9c = 10, enemy unload 0x800bc150, gp − 0x6b26 = 5); a loss ends it. Round 2 of
+    the bracket returns "won, no battle" (v1 = 1 jumps to 0x80057eec), so the bracket moves
+    the player on; round 3 is the final. `royal_ret` (replaces 0x80058064) gives the wins:
+    2 for the title, 1 for runner-up, 0 for out in round 1.
+  - Why not one 4-way battle: STD's heap (K&R free list, head 0x8011c314, 0x801c8d90 to
+    0x801efef8, about 160 KB, 133 KB free at round 1) holds the cached model file of one
+    opponent (MMD files are 60–96 KB of mesh and animation; 0x800a2c30 mallocs the whole
+    file, and on failure calls 0x800a2acc and stalls). Field battles with three enemies use
+    one species. Three different opponents at once stall on the second load, so the block
+    is played as consecutive bouts.
+  - Prizes: result script DG.SCN section 212 (tag 0x33, called from section 153 tag 0x3d).
+    It starts `1d 00 25 00` (clear flag 0x25) and branches on var 0xff (wins) for winners
+    and runners-up; neither chain had cup 5. A cup-5 branch is appended: winner 10000 Bits
+    + one of Giga Hand / Noble Mane / Metal Banana (`24 00 6e 02` gives 0..2), Grade A's
+    Tamer Level chance and the medal check (section 221 tag 0x33); runner-up 3000 Bits + a
+    Revive Floppy; otherwise it jumps back to the original script. The truncated dead
+    copy of the script after 0x1d98 is dropped to make room.
+- Script ops met here: `19 00 <cond> 18 00 TT TT 19 00` if/else-goto; cond `08 00 VV KK`
+  var == K, `0b 00 VV KK` var < K, `00 00 FF FF` / `01 00 FF FF` flag tests, high bits
+  0x40 / 0x80 OR / AND with the previous condition, `00 00 00 00` "the last item give
+  failed"; `16 00 TT` goto; `17 00 SEC TAG` call another section; `2a 00 u32` money;
+  `28 00 IT N` give item; `24 00 VV N` var = random 0..N; `35 15 01 00` Tamer Level + 1;
+  `1c 00 03 00 64 00 64 0d` discard menu; `1a 00 ...` text; `fe 00` end.
+- Section headers: u16 header size, then (tag, offset) pairs up to 0xffff. In section 220
+  (Coliseum reception) tag 0x51 is the receptionist's conversation, 0x36 the "not entered"
+  line. Tag lookup: EXE 0x800f1004(section, tag); run a script: 0x800f0740(section, tag, 1).
+- Test recipes: force a cup (Test addresses above) after a warp with entrance 153 to map
+  106, so the cup table (tag 0xa of sections 98/153/179/220) is loaded; the forced start
+  ends on a black screen after the last round in the original as well. To run a result
+  script, the tournament scheduler 0x80105854 is used as a hook: set flag 0x25, var 4 =
+  partner id, var 2 ≠ day, time 13:00 (gp − 0x6b74 hour, − 0x6b72 minute), and patch
+  0x801059bc / 0x801059c0 in RAM to `addiu a0, zero, SEC` / `addiu a1, zero, TAG`. The
+  BIOS rand() seed is at 0x80009010; money 0x8013ecb4; inventory ids 0x80147760 (30,
+  0xff empty), counts 0x8014777e. Enemy HP: entity table 0x8013d7d4[slot] + 0x4c.
