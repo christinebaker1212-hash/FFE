@@ -57,9 +57,9 @@ Hold Out
 @STD 084bac
 Change Target
 @VS 083190
-Press the START Button
+Press the Start
 @VS 0831a4
-to confirm.
+button to confirm.
 @VS 084090
 Damage
 @VS 08409c

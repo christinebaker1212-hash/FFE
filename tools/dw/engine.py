@@ -1350,8 +1350,8 @@ JAL_STRLEN = 0x0c000000 | STRLEN >> 2 & 0x3ffffff
 # returns 2 * ceil(pixel width / 12), so the cell maths keeps working for English
 PXLEN_SITES = {
     'EXE': (0x800e482c,),
-    # (the tournament-name sites in STD/VS are handled by stdnames.py)
-    'VS_REL.BIN': (0x80058c0c, 0x80058f6c, 0x8005b3f4),
+    # (the tournament-name sites in STD/VS are handled by stdnames.py, the VS 8 x 8 text
+    # loops by vsfont.py)
     'TRN_REL.BIN': (0x8008af24,),
 }
 # x = (120 - 6 * strlen) / 2: centred in 120 px -> (120 - pixel width) / 2

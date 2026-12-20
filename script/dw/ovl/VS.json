@@ -4,14 +4,14 @@
   "bytes": 16,
   "refs": "hilo",
   "ja": "スタートボタンで",
-  "en": "Press the START Button"
+  "en": "Press the Start"
  },
  {
   "addr": "800831a4",
   "bytes": 16,
   "refs": "hilo",
   "ja": "決定して下さい。",
-  "en": "to confirm."
+  "en": "button to confirm."
  },
  {
   "addr": "80083214",
