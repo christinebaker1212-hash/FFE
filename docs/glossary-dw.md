@@ -617,6 +617,10 @@ Redrawn image text (tools/dw/gfx.py, tools/dw/cards.py).
 | 進化 / ウンコ / 死亡 | EVOLVE / POOP / DEATH | FI_INFO boxes (no drawing code found) |
 | □で秒殺 | □ QUICK KILL | battle, finisher gauge full |
 | 主人公 | Protagonist | card 00 |
+| デジモンワールド | DIGIMON WORLD | title logo (one line; the red romanised line duplicated it) |
+| バトルモードセレクト / ステージセレクト | BATTLE MODE SELECT / STAGE SELECT | Memory Card Battle titles |
+| シングルバトル / チームバトル | SINGLE BATTLE / TEAM BATTLE | Memory Card Battle mode cards |
+| デジモン / ビートウッド / エキストラ コロシアム | DIGIMON / BEETLEWOOD / EXTRA COLISEUM | Memory Card Battle stages (ビート as in ビートランド Beetleland) |
 | card names | Digimon names as in the table above | 66 card name bars |
 
 ## Judgment calls
@@ -631,5 +635,8 @@ Redrawn image text (tools/dw/gfx.py, tools/dw/cards.py).
 - ～ and ♪ are not in the allowed character set and were removed from dialogue.
 - Rows the game never reads (Total Record, Basic Weight, Fishing Record) are translated
   but their layout could not be checked in-game.
+- Memory Card Battle text uses a condensed 3 px font (the info box beside the Digimon
+  icon is 44 px; most move names need two or three rows).
+- "Press the Start / button to confirm." (VS) follows the dialogue's "Start button".
 - Player names are limited to 8 letters by the English name-entry keyboard (the original
   allowed 6 kana cells).

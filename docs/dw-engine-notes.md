@@ -129,6 +129,35 @@ name_s2a / name_a2s.
   x and x + 8 (left first), split at a word / camel-case boundary when both fit in 10 rows.
   Rows are 7 px from y = table(0x80084994) + 0x12; 10 rows end at screen y 234.
 
+## Title logo (ETCNA/TITLE256.TIM, TITLE2.TIM) — title.py
+- 8 bpp. The katakana logo (blue fill, white ring, black plate) and the red
+  "DIGIMONWORLD" line are masked by colour, the plate holes flood-filled from the border,
+  and the area is inpainted (TITLE256) or set to black (TITLE2, the title-menu copy). The
+  English "DIGIMON WORLD" is Inter Black sheared -0.18 with the same white ring and black
+  plate; its fill copies the original tiling (same row, same phase modulo 6 px).
+
+## Memory cards and Memory Card Battle (VS_REL) — engine.patch_vsreg, vsfont.py
+- Card file title: SJIS template "デジモン　…" (0x8013ae10, 64 bytes) with fields copied
+  over it at 8 (slot digit), 0xe (Tamer name), 0x1c (species), 0x2e (location) by
+  0x80110870 (only the three title builders call it). An odd-length English field left
+  half a full-width space ("@"); the copy now writes an ASCII space there
+  (`patch_cardtitle`).
+- "Register Battle Digimon" (Jijimon's house, the red machine, DG section D150 event 0x55;
+  talk with CIRCLE from its right side): caption slice width 108 → 112, data-box labels at
+  x 0 (`patch_vsreg`). The VS file is BISLPS-01797DMR0.
+- Memory Card Battle needs a VS file in both slots; the slot-2 prompt takes controller 2.
+- VS_REL text with its own 8 × 8 font (STDDAT/TAISEN_F.TIM cells, 15 columns from 0,0;
+  white 0 on transparent 15): Tamer name in the panel (0x80058c0c), move names in the
+  paged info box (0x80058f6c; struct 0x8008504c + 80·player, page +0x2c, scroll +0x2e,
+  pages 24 px, window 22 px; slot j rows from the u8 table 0x80083208[6 + 2j + row]),
+  VS MODE card names (0x8005b3f4). The SJIS lookup table (0x80083504) now holds vs_char
+  (ASCII walker with word wrap), the advance table and a new row table (1–2 rows at +2/+12,
+  3 rows at +1/+8/+15); the cell table 0x800836b4 maps i → i.
+- TAISEN_F labels (POLY_FT4 quads): titles (120,0) and (120,14) 124 × 14, CLUT rows 1 / 2;
+  stage names (120,52), (120,28) 52 × 24 and (172,28) 48 × 24, rows 3 / 4; mode cards
+  (0/52/104, 232) 52 × 23, rows 12 / 13 (the "1 vs 1" part is Latin already).
+- VS battle HP: 1P 0x8016c904, 2P 0x8016c984.
+
 ## Test addresses
 | What | Where |
 |---|---|
