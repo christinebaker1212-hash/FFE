@@ -297,6 +297,22 @@ name_s2a / name_a2s.
 - On evolution EVL_REL calls 0x800a70c4 -> 0x800a71e4: care mistakes and battles = 0,
   weight = the new form's base weight.
 
+## Jijimon's talk script (DG.SCN sections 163-168, 180, 201)
+- Section header: u16 header size, then (u16 tag, u16 offset) pairs, 0xffff ends.
+  Ops seen: 16 00 oooo goto; 17 00 ss 00 tt 00 jump to section ss tag tt; 19 00 <conds>
+  18 00 oooo 19 00 = if (else goto oooo); conds 00 ff flag set, 81 ff flag clear, 08 vv nn
+  var == n, 0b vv nn var < n, 48 00 or; 1c / 1d set / clear flag; 22 vv var = ?; 1b nn
+  speaker; fe 00 end.
+- Jijimon's house sections (163, 164, 166-168) end in `17 00 b4 00 33 00` -> section 180
+  tag 0x33: story events (Infinity Mountain), then `17 00 c9 00 05 00` -> section 201 tag 5,
+  the new-arrival comments (one per recruit: if recruited flag and not commented flag ->
+  comment, set the flag, end). With nothing to comment on, 201 ends with
+  `17 00 b4 00 4d 00` -> section 180 tag 0x4d (offset 0x3c0): "The town's Prosperity is now
+  {04:01}." and one tier line by var 1: < 10, < 30, < 50, < 70, < 99, < 100; then the Tamer
+  Level / "Town Fully Developed" medal award. Section 158 gives the rule: +1 per Growth,
+  +2 per Mature, +3 per Perfect Digimon in town.
+- Section 181 tag 8 (hints, reached from 150) is Jijimon's record-keeper, not Jijimon.
+
 ## Test addresses
 | What | Where |
 |---|---|
