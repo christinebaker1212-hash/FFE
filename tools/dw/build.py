@@ -37,6 +37,8 @@ def main():
     engine.patch_btl(ovl['BTL_REL.BIN'].data)
     engine.patch_shop(ovl['SHOP_REL.BIN'].data)
     engine.patch_fish(ovl['FISH_REL.BIN'].data, ovl['FISH_REL.BIN'].base)
+    for name in engine.SLOT_STOP:
+        engine.patch_slots(name, ovl[name].data, ovl[name].base)
     # item_phrase reads the names in place (0x8013364c + 32 * id): none may be relocated
     for i, n in enumerate(engine.item_names()):
         o = engine.off(0x8013364c + 32 * i)

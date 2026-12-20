@@ -334,6 +334,22 @@ name_s2a / name_a2s.
   shows the partner's name. Real path: Jijimon's house (map 218), flag 0xcb set (past the
   first errand), talk with CIRCLE held about 6 frames.
 
+## Gym bonus try slot machine (TRN_REL / TRN2_REL) — engine.patch_slots
+
+- Both overlays load at 0x80088800. State (TRN_REL 0x80090610, TRN2_REL 0x8008eabc): +6 reels
+  stopped, +8..+a reel positions (13-symbol strips at 0x80090414 / 0x8008e8d0), +0xe..+0x10
+  extra symbols a stopped reel slides on, +0x12 sub-position (0-31), +0x18 speed (>> 6 per
+  logic tick; logic runs every third frame), +0x22 mode. Payout from the final positions only:
+  7-7-7 100, the gym's own symbol 40, any other line 20, no line 5.
+- The mode is rand() % 10 into [0,0,0,0,0,1,1,1,1,2]. stop(reel, state) (0x8008f970 /
+  0x8008df20) then rigs the slide: mode 0 slides the last reel off a line the player hit,
+  mode 1 slides onto matches but off 7-7-7, mode 2 steers every reel onto 7.
+- Patched: stop() clears the slide and returns, so a reel lands on the symbol after the press.
+  Checked by stopping each reel on a chosen symbol with the mode forced to 0, 1 and 2: the
+  English build lands 7-7-7 / 3-3-3 in every mode; the original slides mode 0's 3-3-3 to 3-3-1.
+- Item menu Sort window (0x800e83b4): label slices 48 -> 63 px (u 192 + 64 wraps to 0),
+  window 72 -> 88, highlight 54 -> 70 (engine.patch_sortmenu).
+
 ## Test addresses
 | What | Where |
 |---|---|

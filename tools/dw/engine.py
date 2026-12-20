@@ -1588,6 +1588,29 @@ def patch_itemmsg(exe):
     chk_put(0x800f4d04, 0x00432021, NOPW)
 
 
+# Bonus try slot machine (gym training, TRN_REL / TRN2_REL): stop(reel, state) runs when a
+# reel is stopped and sets how many extra symbols it slides on (state +0xe + reel). Each game
+# draws a mode from [0,0,0,0,0,1,1,1,1,2] (rand() % 10): mode 0 slides the last reel off a
+# line the player has hit (no win possible), mode 1 slides any reel onto a match but off
+# 7-7-7, mode 2 steers every reel onto 7. Unrigged: no slide, a reel stops on the symbol
+# after the press, so the result is the player's timing. The payout check reads only the
+# final reel positions (7-7-7 100, the gym's own symbol 40, other line 20, none 5).
+SLOT_STOP = {'TRN_REL.BIN': (0x8008f970, 0x8008ff2c), 'TRN2_REL.BIN': (0x8008df20, 0x8008e4dc)}
+
+
+def patch_slots(name, d, base):
+    fn, end = SLOT_STOP[name]
+    def word(a):
+        return struct.unpack_from('<I', d, a - base)[0]
+    assert word(fn) == 0x27bdffe0 and word(fn + 0x14) == 0x00808821 and word(fn + 0x18) == 0x00a08021
+    assert word(fn + 0x1c) == 0x24010002 and word(fn + 0x24) == 0 and word(end) == 0x8fbf001c
+    at = fn + 0x1c
+    struct.pack_into('<3I', d, at - base,
+                     0x02111021,                                          # addu v0, s0, s1
+                     0x10000000 | ((end - (at + 8)) >> 2 & 0xffff),       # b end
+                     0xa040000e)                                          # sb zero, 0xe(v0)
+
+
 def patch_fish(d, base):
     """FISH_REL: "<item> was reeled in!" / "<item> got hooked!" start with the item:
     "A Digi-Trout was reeled in!" (item_phrase mode 1)."""
@@ -1941,6 +1964,7 @@ def patch_menus(exe):
     patch_cardtitle(exe)
     patch_status_cond(exe)
     patch_sleepmenu(exe)
+    patch_sortmenu(exe)
     patch_listtab(exe)
 
 
@@ -1959,6 +1983,17 @@ def patch_sleepmenu(exe):
     o = off(MENU_RECS + 11 * 16 + 8)
     assert struct.unpack_from('<4h', exe, o) == (118, 106, 84, 12)
     struct.pack_into('<4h', exe, o, 108, 106, 104, 12)
+
+
+def patch_sortmenu(exe):
+    """Item menu > Sort (0x800e83b4): the three orders are drawn at u 192 of the text page
+    and shown as 48 px slices (four kanji) in a 72 px window with a 54 px highlight, which
+    cut "Battle Order" (61 px) and "Raising Order" (63 px of ink). Slices 63 px (u 192-254,
+    rows used only by these labels; 64 would put the quad's right edge at u 256, which wraps
+    to 0), window 88, highlight 70: the original 12 / 9 px margins."""
+    _rw(exe, 0x800e846c, 0x24020048, 0x24020058)     # window w 72 -> 88
+    _rw(exe, 0x800e865c, 0x24070030, 0x2407003f)     # label slice w 48 -> 63
+    _rw(exe, 0x800e8690, 0x24060036, 0x24060046)     # highlight w 54 -> 70
 
 
 LIST_TAB = 108                  # list rows: count column (code 0c), px
