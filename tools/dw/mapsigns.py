@@ -1266,10 +1266,18 @@ def tunnel_sign(a, pal, dy=0, first='DRILL', first_col=None, qpal=None, font='po
 # ("let's overfish").  Measured twice: frame edges (top 0.392, bottom 0.532 - converging
 # to the left; sides lean -0.099 / -0.207 (inner frame edge under the rust), converging
 # downward) and the rectified Japanese, whose columns come out vertical with level heads.
-NOTICE = dict(quad=[(556.16, 504.74), (675.48, 551.46), (653.49, 657.94), (546.66, 601.17)], size=(120, 104),
-              box=(536, 496, 692, 640),
-              keep=[(84, 3, 103, 24), (88, 32, 101, 50)],        # poop drawing, red splat (design u0 v0 u1 v1)
-              ink=(24, 24, 24), red=(112, 16, 24), blue=(88, 80, 112))
+# The same board stands front-on in MAYO10 (the beach below), which gives its true
+# proportions, 1.56 : 1; both views share one design rectangle of that shape so the
+# English is laid out once and keeps its letter proportions in either view.
+NOTICE = dict(size=(156, 100),
+              keep=[(109, 3, 134, 23), (111, 29, 132, 51)],      # poop drawing, red splat (design u0 v0 u1 v1)
+              ink=(24, 24, 24), red=(112, 16, 24), blue=(88, 80, 112),
+              MAYO11=dict(quad=[(556.16, 504.74), (675.48, 551.46), (653.49, 657.94), (546.66, 601.17)],
+                          box=(536, 496, 692, 640)),
+              # MAYO10: top 0.049 (cut by the map edge), bottom 0.093, sides -0.056 / -0.100;
+              # grass in the foreground covers the bottom-right corner
+              MAYO10=dict(quad=[(503.26, -1.24), (601.14, 3.54), (594.12, 73.7), (499.54, 64.92)],
+                          box=(494, 0, 608, 80), pen=0.8))
 
 _HERSHEY = {}
 
@@ -1327,16 +1335,16 @@ def pen_cov(segs, geom, box, width, ss=8):
     return (d <= width / 2).astype(float).reshape(y1 - y0, ss, x1 - x0, ss).mean((1, 3))
 
 
-def notice_board(a, pal):
+def notice_board(a, pal, view):
     N = NOTICE
-    x0, y0, x1, y1 = N['box']
+    x0, y0, x1, y1 = N[view]['box']
     y1 = min(y1, a.shape[0])
     box = (x0, y0, x1, y1)
     sub = a[y0:y1, x0:x1]
     rgb = pal[sub].astype(int)
     r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
     mx, mn = rgb.max(-1), rgb.min(-1)
-    geom = Geom(N['quad'], size=N['size'])
+    geom = Geom(N[view]['quad'], size=N['size'])
     yy, xx = np.mgrid[y0:y1, x0:x1] + 0.5
     Hi = np.linalg.inv(geom.H)
     q = Hi @ np.stack([xx.ravel(), yy.ravel(), np.ones(xx.size)])
@@ -1347,10 +1355,13 @@ def notice_board(a, pal):
     lab, _ = nd.label(grey & (mx <= 72) & inside, np.ones((3, 3)))
     keep = np.zeros_like(inside)
     (pu0, pv0, pu1, pv1), (su0, sv0, su1, sv1) = N['keep']
-    for i, sl in enumerate(nd.find_objects(lab)):              # the poop drawing: one big stroke
+    best = 0
+    for i, sl in enumerate(nd.find_objects(lab)):              # the poop drawing: the biggest stroke there
         k = lab == i + 1
-        if k.sum() >= 80 and pu0 <= uu[k].mean() < pu1 and pv0 <= vv[k].mean() < pv1:
-            keep |= k
+        if k.sum() > best and pu0 <= uu[k].mean() < pu1 and pv0 <= vv[k].mean() < pv1:
+            best, poop = k.sum(), k
+    if best:
+        keep |= poop
     keep = dilate(keep, 1) & (grey & (mx < 96)) | keep
     keep |= (uu >= su0) & (uu < su1) & (vv >= sv0) & (vv < sv1)
     board = grey & (mn >= 96)
@@ -1364,37 +1375,39 @@ def notice_board(a, pal):
     bgi = np.where(erase, fill_nearest(sub, erase | ~board, 'v'), sub)
     bg = pal[bgi].astype(float)
     T = N
-    cap = 6.0
+    cap, sx = 6.5, 0.85
     groups = []                                             # (segments, width, colour)
-    seg, _ = pen_segments("FISHERMON'S CODE", 3, 11, 7.0, sx=0.80, jitter=0.02, seed=1)
+    seg, _ = pen_segments("FISHERMON'S CODE", 4, 11.5, 7.8, sx=0.82, jitter=0.02, seed=1)
     groups.append((seg, 1.2, T['red']))
-    rules = [("1. THOU SHALT NOT", 3, 22.5), ("POLLUTE THE", 12, 32), ("PUBLIC SEA.", 12, 41.5),
-             ("2. THOU SHALT NOT", 3, 54), ("OVERFISH OUR", 12, 63.5), ("SHARED RESOURCES.", 12, 73)]
+    rules = [("1. THOU SHALT NOT", 4, 22.5), ("POLLUTE THE", 15, 32), ("PUBLIC SEA.", 15, 41.5),
+             ("2. THOU SHALT NOT", 4, 54), ("OVERFISH OUR", 15, 63.5), ("SHARED RESOURCES.", 15, 73)]
     body = []
     for k, (t_, u_, v_) in enumerate(rules):
-        sg, _ = pen_segments(t_, u_, v_, cap, sx=0.88, jitter=0.025, seed=10 + k)
+        sg, _ = pen_segments(t_, u_, v_, cap, sx=sx, jitter=0.025, seed=10 + k)
         body += sg
     groups.append((body, 1.05, T['ink']))
     # graffiti: rule 2's NOT scribbled out; SHUT UUUP! and WHO CARES in thick marker
-    _, a1 = pen_segments("2. THOU SHALT ", 3, 54, cap, sx=0.88)
-    _, a2 = pen_segments("2. THOU SHALT NOT", 3, 54, cap, sx=0.88)
-    ua, ub = 3 + a1 - 1.0, 3 + a2 + 0.5
+    _, a1 = pen_segments("2. THOU SHALT ", 4, 54, cap, sx=sx)
+    _, a2 = pen_segments("2. THOU SHALT NOT", 4, 54, cap, sx=sx)
+    ua, ub = 4 + a1 - 1.0, 4 + a2 + 0.5
     graf = [(ua, 54 - cap * 0.30, ub, 54 - cap * 0.55), (ub, 54 - cap * 0.55, ua + 1, 54 - cap * 0.70)]
-    sg, _ = pen_segments("SHUT UUUP!", 5, 87, 7.5, sx=0.95, rot=-0.08, jitter=0.05, seed=30)
+    sg, _ = pen_segments("SHUT UUUP!", 7, 87, 8.0, sx=0.9, rot=-0.08, jitter=0.05, seed=30)
     graf += sg
-    sg, _ = pen_segments("WHO CARES", 44, 98, 7.5, sx=0.9, rot=-0.09, jitter=0.05, seed=31)
+    sg, _ = pen_segments("WHO CARES", 60, 97.5, 8.0, sx=0.88, rot=-0.07, jitter=0.05, seed=31)
     graf += sg
     groups.append((graf, 1.5, T['ink']))
     out = bg.copy()
     touched = erase.copy()
-    for segs, w, col in groups:
-        c = np.clip(pen_cov(segs, geom, box, w) * 1.25, 0, 1) * inside
+    for k, (segs, w, col) in enumerate(groups):
+        if k == 2:
+            # the blue doodle lies over the notice but under the later scrawls
+            doodle = (blue | dkblue) & inside
+            out = np.where(doodle[..., None], np.where(dkblue[..., None], np.array(T['blue'], float), rgb), out)
+        c = np.clip(pen_cov(segs, geom, box, w * N[view].get('pen', 1.0)) * 1.25, 0, 1) * inside
         out = out * (1 - c[..., None]) + np.array(col, float) * c[..., None]
         touched |= c > 0.06
-    # the blue doodle stays on top of the writing
-    out = np.where((blue | dkblue)[..., None] & inside[..., None],
-                   np.where(dkblue[..., None], np.array(T['blue'], float), rgb), out)
-    a[y0:y1, x0:x1] = np.where(touched & ~blue, quantize(pal, np.clip(out, 0, 255)), sub)
+    grass = (g - np.maximum(r, b) >= 16)                    # foreground plants stay in front
+    a[y0:y1, x0:x1] = np.where(touched & ~grass, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
 def tourney_hall(t):
@@ -1402,7 +1415,8 @@ def tourney_hall(t):
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0])),
+TFS_EDITS = {'MAYO10': lambda t: notice_board(t.idx, t.pals[0], 'MAYO10'),
+             'MAYO11': lambda t: (tunnel_sign(t.idx, t.pals[0]), notice_board(t.idx, t.pals[0], 'MAYO11')),
              'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
              'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
 
