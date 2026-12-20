@@ -291,6 +291,348 @@ def preview(at, k, path, scale=2):
     Image.fromarray(rgb).resize((rgb.shape[1] * scale, rgb.shape[0] * scale), Image.NEAREST).save(path)
 
 
+# ---------------------------------------------------------------- painted signs
+FONTS = {
+    'black': '/usr/share/fonts/opentype/inter/Inter-Black.otf',
+    'bold': '/usr/share/fonts/opentype/inter/Inter-Bold.otf',
+    'xbold': '/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf',
+    'semi': '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf',
+    'medium': '/usr/share/fonts/opentype/inter/Inter-Medium.otf',
+}
+
+
+def quantize(pal, rgb, skip0=True):
+    """Vectorised nearest-palette-index for an H x W x 3 array."""
+    p = pal.astype(np.int64)
+    if skip0:
+        p = p.copy(); p[0] = 1 << 20
+    flat = rgb.reshape(-1, 3).astype(np.int64)
+    out = np.empty(len(flat), np.uint8)
+    for k in range(0, len(flat), 4096):
+        e = ((flat[k:k + 4096, None, :] - p[None]) ** 2).sum(-1)
+        out[k:k + 4096] = e.argmin(1)
+    return out.reshape(rgb.shape[:2])
+
+
+def inpaint(rgb, mask, iters=400, src=None):
+    """Fill the masked pixels from their unmasked neighbours (repeated 4-neighbour
+    averaging), which carries gradients and flat colours smoothly across the hole.
+    src limits which unmasked pixels may feed the fill."""
+    img = rgb.astype(float).copy()
+    orig_mask = mask
+    known = ~mask if src is None else (~mask & src)
+    mask = ~known
+    img[mask] = 0
+    k = known.astype(float)
+    keep = rgb.astype(float).copy()
+    for _ in range(iters):
+        acc = np.zeros_like(img); cnt = np.zeros(k.shape)
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            acc += np.roll(img * k[..., None], (dy, dx), (0, 1))
+            cnt += np.roll(k, (dy, dx), (0, 1))
+        upd = mask & (cnt > 0)
+        img[upd] = acc[upd] / cnt[upd][:, None]
+        k = np.where(mask, (cnt > 0).astype(float), 1.0)
+    return img if src is None else np.where(orig_mask[..., None], img, keep)
+
+
+def text_alpha(lines, font, size, box_w, box_h, gap=1, sx=1.0, align='c', ss=4):
+    """Coverage (0..1) of the lines, rendered at ss x and boxed down, centred in
+    box_w x box_h.  sx < 1 squeezes horizontally."""
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(FONTS.get(font, font), size * ss)
+    asc = f.getbbox('H')[1]; cap = f.getbbox('H')[3] - asc
+    W, H = box_w * ss, box_h * ss
+    im = Image.new('L', (W, H), 0)
+    dr = ImageDraw.Draw(im)
+    total = len(lines) * cap + (len(lines) - 1) * gap * ss
+    y = (H - total) // 2
+    for ln in lines:
+        l, _, r, _ = f.getbbox(ln)
+        tw = int((r - l) * sx)
+        t = Image.new('L', (r - l + 8, cap + 4 * ss), 0)
+        ImageDraw.Draw(t).text((-l + 4, -asc + 2 * ss), ln, font=f, fill=255)
+        t = t.resize((max(1, int(t.width * sx)), t.height), Image.LANCZOS)
+        x = (W - tw) // 2 if align == 'c' else 0
+        im.paste(t, (x - int(4 * sx), y - 2 * ss), t)
+        y += cap + gap * ss
+    im = im.resize((box_w, box_h), Image.BOX)
+    return np.asarray(im, float) / 255
+
+
+def shift(a, dy, dx):
+    out = np.zeros_like(a)
+    h, w = a.shape
+    out[max(dy, 0):h + min(dy, 0), max(dx, 0):w + min(dx, 0)] = a[max(-dy, 0):h - max(dy, 0), max(-dx, 0):w - max(dx, 0)]
+    return out
+
+
+def compose(bg, alpha, fill, edge=None, edge_px=(1, 1), shadow=None, shadow_px=(1, 1)):
+    """Paint fill through alpha over bg, with an optional dark edge (alpha dilated)
+    and drop shadow, as in the hand-lettered originals."""
+    out = bg.astype(float).copy()
+    if shadow is not None:
+        sa = np.clip(shift(alpha, shadow_px[1], shadow_px[0]), 0, 1)
+        out = out * (1 - sa[..., None]) + np.array(shadow) * sa[..., None]
+    if edge is not None:
+        ea = alpha.copy()
+        for dy in range(-edge_px[1], edge_px[1] + 1):
+            for dx in range(-edge_px[0], edge_px[0] + 1):
+                ea = np.maximum(ea, shift(alpha, dy, dx))
+        out = out * (1 - ea[..., None]) + np.array(edge) * ea[..., None]
+    out = out * (1 - alpha[..., None]) + np.array(fill) * alpha[..., None]
+    return out
+
+
+def fill_nearest(a, mask, order='v'):
+    """Index-space erase: each masked pixel takes the index of the closest unmasked pixel,
+    searching vertically first ('v': keeps horizontal gradients and the board's grain)
+    or horizontally first ('h')."""
+    out = a.copy()
+    h, w = a.shape
+    dirs = ((1, 0), (-1, 0), (0, 1), (0, -1)) if order == 'v' else ((0, 1), (0, -1), (1, 0), (-1, 0))
+    for y, x in zip(*np.nonzero(mask)):
+        for r in range(1, max(h, w)):
+            got = None
+            for dy, dx in dirs[:2]:
+                yy, xx = y + dy * r, x + dx * r
+                if 0 <= yy < h and 0 <= xx < w and not mask[yy, xx]:
+                    got = a[yy, xx]; break
+            if got is None:
+                for dy, dx in dirs[2:]:
+                    yy, xx = y + dy * r, x + dx * r
+                    if 0 <= yy < h and 0 <= xx < w and not mask[yy, xx]:
+                        got = a[yy, xx]; break
+            if got is not None:
+                out[y, x] = got; break
+    return out
+
+
+def sign(t, box, mask_fn, lines, font, size, fill, erase='v', **kw):
+    """Painted sign on an index image: erase the pixels mask_fn(rgb) selects inside box
+    (index-space fill from the surrounding board, or RGB inpaint), then paint the lines."""
+    a, pal = t
+    x0, y0, x1, y1 = box
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    m = mask_fn(rgb)
+    if erase == 'rgb':
+        bg = inpaint(rgb, m)
+    else:
+        bg = pal[fill_nearest(sub, m, erase)].astype(float)
+    tk = {k: kw.pop(k) for k in ('gap', 'sx', 'align') if k in kw}
+    al = text_alpha(lines, font, size, x1 - x0, y1 - y0, **tk)
+    out = compose(bg, al, fill, **kw)
+    # keep untouched board pixels exactly as they were
+    touched = (np.abs(out - bg).sum(-1) > 4)
+    newidx = fill_nearest(sub, m, erase) if erase != 'rgb' else quantize(pal, np.clip(bg, 0, 255))
+    newidx = np.where(touched, quantize(pal, np.clip(out, 0, 255)), newidx)
+    a[y0:y1, x0:x1] = newidx
+
+
+def dilate(m, r=1):
+    o = m.copy()
+    for dy in range(-r, r + 1):
+        for dx in range(-r, r + 1):
+            o |= shift(m, dy, dx)
+    return o
+
+
+def red_ink(rgb):
+    """Red lettering and its dark anti-aliased edge."""
+    red = (rgb[..., 0] - rgb[..., 1] >= 8) | (rgb.sum(-1) < 240)
+    return dilate(red, 1)
+
+
+def _red_only_below(row):
+    def f(rgb):
+        m = red_ink(rgb)
+        m[row:] &= dilate(rgb[..., 0] - rgb[..., 1] >= 20, 1)[row:]
+        return m
+    return f
+
+
+def recycle_shop(t):
+    """GIAS06B: red 回収再生品&カード市 above the shop's own English line."""
+    sign((t.idx, t.pals[0]), (192, 37, 346, 72), _red_only_below(31), ['RECYCLED GOODS', '& CARD MARKET'],
+         'xbold', 14, (110, 18, 18), gap=3, shadow=(70, 40, 45), shadow_px=(1, 1))
+
+
+def neon_alpha(lines, font, size, w, h, gap=1, sx=1.0):
+    return text_alpha(lines, font, size, w, h, gap=gap, sx=sx)
+
+
+def blur(a, r):
+    """Cheap separable box blur, applied twice (close to a gaussian)."""
+    out = a.astype(float)
+    for _ in range(2):
+        for ax in (0, 1):
+            acc = np.zeros_like(out)
+            for d in range(-r, r + 1):
+                acc += np.roll(out, d, ax)
+            out = acc / (2 * r + 1)
+    return out
+
+
+def coliseum(t):
+    """BETL02: neon コロシアム in the green-framed sign over the arena gate."""
+    a, pal = t.idx, t.pals[0]
+    x0, y0, x1, y1 = 362, 154, 500, 193
+    rgb = pal[a[y0:y1, x0:x1]].astype(float)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    green = (g > 120) & (r < 150)
+    yellow = (r > 150) & (g > 150) & (b < 120)
+    warm = (r > 80) & (r - b > 50)
+    frame = dilate(green, 3)
+    tube = (warm | yellow) & ~(frame & yellow) & ~green
+    m = dilate(tube, 1) & ~green & ~(frame & yellow)
+    bg = inpaint(rgb, m, src=rgb.sum(-1) < 200)
+    # new tubes: thin strokes, yellow core, red glow
+    al = text_alpha(['COLISEUM'], 'medium', 24, x1 - x0, y1 - y0, sx=0.92)
+    core = np.clip(al * 1.6, 0, 1)
+    glow = np.clip(blur(dilate(al > 0.25, 1).astype(float), 2) * 1.8, 0, 1)
+    out = bg * (1 - glow[..., None]) + np.array([200, 24, 16]) * glow[..., None]
+    out = out * (1 - core[..., None]) + np.array([232, 216, 64]) * core[..., None]
+    keep = ~(m | (glow > 0.05) | (core > 0.05))
+    newidx = quantize(pal, np.clip(out, 0, 255))
+    a[y0:y1, x0:x1] = np.where(keep, a[y0:y1, x0:x1], newidx)
+
+
+def shear_y(al, k):
+    """Shear an alpha map vertically: a pixel at x moves down by k * (x - centre)."""
+    from PIL import Image
+    h, w = al.shape
+    im = Image.fromarray((al * 255).astype(np.uint8))
+    im = im.transform((w, h), Image.AFFINE, (1, 0, 0, -k, 1, k * w / 2), Image.BILINEAR)
+    return np.asarray(im, float) / 255
+
+
+def gradient_fill(h, w, top, bottom):
+    f = np.linspace(0, 1, h)[:, None, None]
+    return np.broadcast_to(np.array(top) * (1 - f) + np.array(bottom) * f, (h, w, 3))
+
+
+def reception_desk(a, pal, box, top_edge, bot_edge, lines, size, slope):
+    """Red cloth on the front of a reception desk: grey embossed 受付 -> RECEPTION.
+    top_edge/bot_edge: (x, y) pairs of the cloth's slanted top and bottom lines."""
+    x0, y0, x1, y1 = box
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    def line(e, x):
+        (ax, ay), (bx, by) = e
+        return ay + (by - ay) * (x - ax) / (bx - ax)
+    cloth = (yy > line(top_edge, xx) + 1) & (yy < line(bot_edge, xx) - 1) & \
+        (xx >= top_edge[0][0] + 1) & (xx <= top_edge[1][0] - 1)
+    red = rgb[..., 0] - rgb[..., 1] > 40
+    m = cloth & dilate(~red & cloth, 1)
+    m &= cloth
+    bgi = fill_nearest(sub, m | ~cloth, 'v')
+    bgi = np.where(m, bgi, sub)
+    bg = pal[bgi].astype(float)
+    al = shear_y(text_alpha(lines, 'xbold', size, x1 - x0, y1 - y0, gap=2), slope)
+    al *= cloth
+    edge = np.zeros_like(al)
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1):
+            edge = np.maximum(edge, shift(al, dy, dx))
+    edge *= cloth
+    out = bg * (1 - edge[..., None]) + np.array([24, 32, 40]) * edge[..., None]
+    fill = gradient_fill(y1 - y0, x1 - x0, (136, 148, 152), (64, 76, 88))
+    out = out * (1 - al[..., None]) + fill * al[..., None]
+    touched = (edge > 0.04) | m
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
+def coliseum_desk(a, pal, dx=0, dy=0):
+    """BETL02's desk: in the background (TFS) and again as a foreground object in atlas 2
+    (same pixels, offset by (-352, -280))."""
+    reception_desk(a, pal, (472 + dx, 296 + dy, 552 + dx, 344 + dy),
+                   ((478 + dx, 299 + dy), (546 + dx, 309 + dy)), ((478 + dx, 328 + dy), (546 + dx, 340 + dy)),
+                   ['RECEPTION'], 10, 0.16)
+
+
+def affine_alpha(al, kx, ky):
+    """x' = x + kx * (y - cy), y' = y + ky * (x - cx) about the centre."""
+    from PIL import Image
+    h, w = al.shape
+    A = np.array([[1, kx], [ky, 1]], float)
+    c = np.array([w / 2, h / 2])
+    Ai = np.linalg.inv(A); t = c - Ai @ c
+    im = Image.fromarray((al * 255).astype(np.uint8)).transform(
+        (w, h), Image.AFFINE, (Ai[0, 0], Ai[0, 1], t[0], Ai[1, 0], Ai[1, 1], t[1]), Image.BILINEAR)
+    return np.asarray(im, float) / 255
+
+
+def led_screen(a, pal, box, area, lines, size, sx, kx=-0.1, ky=0.13, font='semi'):
+    """Amber LED screen (受付 in the tournament hall): erase the warm pixels in area
+    (index fill from the dark screen around them) and draw lines, sheared to the screen's
+    perspective, with the original's yellow-core / orange-edge colour ramp."""
+    x0, y0, x1, y1 = box
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(int)
+    warm = (rgb[..., 0] > 100) & (rgb[..., 0] - rgb[..., 2] > 50)
+    ax0, ay0, ax1, ay1 = area
+    lim = np.zeros_like(warm); lim[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = True
+    m = dilate(warm & lim, 1) & lim & (rgb.sum(-1) > 60)
+    bgi = fill_nearest(sub, m, 'v')
+    bg = pal[bgi].astype(float)
+    al = np.zeros(sub.shape)
+    w, h = ax1 - ax0, ay1 - ay0
+    al[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] = affine_alpha(
+        text_alpha(lines, font, size, w, h, sx=sx, gap=2), kx, ky)
+    ramp = np.array([[0, 0, 0], [136, 88, 24], [232, 128, 24], [240, 220, 56]], float)
+    v = np.clip(al * 1.35, 0, 1) * 3
+    lo = np.floor(np.minimum(v, 2.999)).astype(int)
+    f = (v - lo)[..., None]
+    col = ramp[lo] * (1 - f) + ramp[lo + 1] * f
+    out = np.maximum(bg, col)
+    touched = m | (al > 0.08)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
+def noren(t):
+    """ROOM13/ROOM19: navy noren over the side door, pale pink ひかえ -> WAITING ROOM."""
+    a, pal = t.idx, t.pals[0]
+    x0, y0, x1, y1 = 243, 4, 338, 46
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(int)
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    cloth = yy < 33 + (xx - 244) * 0.15          # the noren's hem slants down to the right
+    m = dilate(rgb.sum(-1) > 200, 1) & (rgb.sum(-1) > 110) & cloth
+    bgi = fill_nearest(sub, m | ~cloth, 'v')
+    bgi = np.where(cloth, bgi, sub)
+    bg = pal[bgi].astype(float)
+    al = np.zeros(sub.shape)
+    al[2:32] = text_alpha(['WAITING', 'ROOM'], 'bold', 13, x1 - x0, 30, gap=3)
+    al *= cloth
+    out = bg * (1 - al[..., None]) + np.array([232, 172, 148]) * al[..., None]
+    touched = m | (al > 0.06)
+    a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
+
+
+def tourney_hall(t):
+    noren(t)
+    led_screen(t.idx, t.pals[0], (179, 134, 238, 170), (184, 137, 238, 167), ['RECEPTION'], 15, 0.55,
+               font='medium')
+
+
+TFS_EDITS = {'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
+
+
+MAP_DIR = {'GIAS06B': 'MAP9', 'BETL02': 'MAP8', 'ROOM13': 'MAP14', 'ROOM19': 'MAP15', 'GIAS08': 'MAP6',
+           'GCAN09': 'MAP3', 'MAYO11': 'MAP1', 'MAYO10': 'MAP1', 'OMOC08': 'MAP11', 'ROOM05A': 'MAP15',
+           'ROOM05B': 'MAP15', 'TRAI00': 'MAP8', 'TROP05': 'MAP2', 'FRZL06': 'MAP7'}
+
+ATLAS_EDITS = {
+    'BETL02': lambda at: coliseum_desk(at.idx[1], at.pals[1], -352, -280),
+    'ROOM13': lambda at: led_screen(at.idx[2], at.pals[2], (195, 14, 254, 50), (200, 17, 254, 47),
+                                    ['RECEPTION'], 15, 0.55, font='medium'),
+    'ROOM19': lambda at: led_screen(at.idx[2], at.pals[2], (3, 78, 62, 114), (8, 81, 62, 111),
+                                    ['RECEPTION'], 15, 0.55, font='medium'),
+}
+
+
 FOREST5 = ['jijimon', 'town', 'overlook', 'drill', 'forest']
 
 
@@ -306,6 +648,16 @@ def apply(img):
         assert len(nd) == len(d), path
         out[path] = nd
 
+    for name, fn in TFS_EDITS.items():
+        path = '/MAP/%s/%s.TFS' % (MAP_DIR[name], name)
+        d = img.read(path)
+        t = Tfs(d)
+        fn(t)
+        nd = t.bytes()
+        assert len(nd) == len(d), path
+        out[path] = nd
+    for name, fn in ATLAS_EDITS.items():
+        atl('/MAP/%s/%s.MAP' % (MAP_DIR[name], name), fn)
     atl('/MAP/MAP5/GIAS00.MAP', gear_board)
     atl('/MAP/MAP8/MAYO00.MAP', lambda at: forest_sheared(at, 2))
     atl('/MAP/MAP8/MAYO02_2.MAP', lambda at: forest_flat(at, 2, FOREST5, True))
