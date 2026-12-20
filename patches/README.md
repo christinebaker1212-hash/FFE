@@ -18,3 +18,5 @@ Digimon World (PlayStation): apply `dw_en.bps` to the .bin of the Japanese Rev 1
 (cue SHA-1 `4f0b12bfd10e1539c8912aac66c184e6132103b8`), then point the cue's FILE line at the
 patched .bin. The image keeps its Mode 2 Form 2 movie and audio sectors, so keep it as
 .bin/.cue (not .iso). Tested in Beetle PSX (Mednafen) with a real BIOS.
+
+A raising and evolution guide for players is in `docs/dw-player-guide.md`.

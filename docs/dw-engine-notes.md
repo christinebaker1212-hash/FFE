@@ -277,6 +277,26 @@ name_s2a / name_a2s.
   counts 0x8014777e. Under the hook the storage screen ignores input on both discs.
   Sleep prompt: set the clock (hour gp − 0x6b74) to 21:55, TRIANGLE, choose SLEEP.
 
+## Evolution rules (EXE 0x800abd10 hourly check; docs/dw-player-guide.md)
+- Stage timer s16 0x801427a2 (hours since the last evolution). Level 1 at >= 6 h ->
+  0x800ff824 (fixed); level 2 at >= 24 h -> 0x800ff898 (Growth form: candidate scored >= 3,
+  strictly better replaces); level 3 at >= 72 h -> 0x80100070; level 4 at >= 144 h ->
+  0x80100494; level 4 at 360 h -> 0x80100888 (special). Result id in gp - 0x6c24.
+- 0x80100070 / 0x80100494: among candidates scoring >= 3, the highest average of the
+  partner's stats in the candidate's required stats (HP, MP / 10) wins. 0x80100070 returns
+  Numemon (11) when nothing qualifies and the timer is >= 96 h.
+- Scoring 0x800ffa20(cur, cand, care_at_most, battles_at_most, best): +1 stats (level-3
+  targets: the partner's highest stat is one marked 1; otherwise every listed stat >=),
+  +1 care mistakes (>= req, or <= with flag 0x10), +1 weight within req +- 5, +1 bonus (any
+  of: cur == bonus Digimon, discipline >=, happiness >=, battles >= (<= with flag 0x01),
+  moves learned (0x80100bcc) >=). With a current best: a candidate already raised (flag
+  0x200 + id, 0x800ff52c) scores 0 against an unraised best; an unraised one gets +1.
+- Partner block 0x8014274c: +0x1e virus (poop left on the ground, 0x800a9390; >= 16 ->
+  Sukamon), +0x28 discipline, +0x2a happiness, +0x42 weight, +0x52 care mistakes, +0x54
+  battles, +0x56 stage timer. Stats 0x8016c8f0: Off, Def, Spd, Brains, +0x10 HP, +0x12 MP.
+- On evolution EVL_REL calls 0x800a70c4 -> 0x800a71e4: care mistakes and battles = 0,
+  weight = the new form's base weight.
+
 ## Test addresses
 | What | Where |
 |---|---|
