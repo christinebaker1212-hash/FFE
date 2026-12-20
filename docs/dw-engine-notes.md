@@ -452,3 +452,27 @@ name_s2a / name_a2s.
   0x801059bc / 0x801059c0 in RAM to `addiu a0, zero, SEC` / `addiu a1, zero, TAG`. The
   BIOS rand() seed is at 0x80009010; money 0x8013ecb4; inventory ids 0x80147760 (30,
   0xff empty), counts 0x8014777e. Enemy HP: entity table 0x8013d7d4[slot] + 0x4c.
+
+## NPCs, talking and poop remarks (tools/dw/poop.py)
+- NPC slots 2..9: definition 0x80146e3c + (slot - 2) * 0xc4 (species s16 +0, spawn x/y/z +0xa8/
+  +0xaa/+0xac; from the MAP file's NPC list, parsed by 0x800bb384), runtime record 0x8016c938 +
+  (slot - 2) * 0x68 (entity +4, position +0x78 x / +0x80 z; speaker id / tag +0x65). Slot pointer
+  table 0x8013d7d4 + slot * 4 (0 player, 1 partner): non-zero only while the NPC is out.
+  0x800f5660(id) returns the active slot with speaker id `id` (0xff: none); the speaker op
+  `1b id` uses it for the name box.
+- NPCs are spawned by the map's MAPHEAD.SCN entry (`fb 00 SEC MAP`, then `46 SP` load model,
+  `47 SP IDX X` spawn, under flag conditions). Warping by poking 0x8015e210 skips this, so
+  rooms entered that way have no NPCs out.
+- Talking: 0x800ae7c4 `0x800f0740(section, record +0x65, 1)` (slot gp - 0x6e9c). CIRCLE on a
+  trigger tile 0x50..0x6d: 0x800ae9b0 `0x800f0740(section, tile, 0)`; tile grid 0x801c64a8
+  (100 x 100, tile x = x / 100 + 50 - (x < 0), z = 50 - z / 100 - (z > 0)). Shop counters,
+  Punimon's bed (section 163 tile 0x52) and the Green Gym machines are tiles.
+- Recruit flags: section 201 tag 5 lists them (if recruit flag and not commented flag), e.g.
+  Patamon 0xe7, Piyomon 0xf5, Unimon 0xe9, Monochromon 0xf7 (any of these: Punimon leaves the
+  bed for the item shop), Meramon 0xd1, Tyrannomon 0xd0.
+- Poop table 0x801427f0: 100 x (map, tile x, tile z, height), placed by 0x800a8e34 (callers
+  0x800a8ca0 on waking, 0x800eb0b4 in the field; partner flag 8 = needs to go).
+- Poop remarks: hooks at the two talk calls, the two poop placements and the per-minute
+  sleepiness check (0x800abb80); code and tables at POO_AT (0x8012da90, 2 KB from the string
+  pool); one remark block per character appended to each town section; flags 720 + index.
+  See docs/dw-poop-lines.md.

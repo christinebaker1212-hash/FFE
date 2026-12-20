@@ -18,7 +18,8 @@ Hooks (POO_AT, taken from the end of the string pool):
       the pc to the character's remark block if poo_find agrees: the species is in SPECIES,
       its flag (FLAG0 + index) is clear, the current section has a block for it, and a poop
       of the current map (table 0x801427f0: 100 x map, tile x, tile z, height; world
-      x = (tx - 50) * 100 + 50, z = (50 - tz) * 100 - 50) lies within RANGE of it.
+      x = (tx - 50) * 100 + 50, z = (50 - tz) * 100 - 50) lies within RANGE of it (of the
+      player for counters: the shopkeeper stands about four tiles behind the counter).
   poo_drop  wraps the poop placement 0x800a8e34 (on waking 0x800a8ca0, in the field
       0x800eb0b4): in Jijimon's house, once Punimon's bed has been used on this map
       visit, a new poop is marked pending.
@@ -224,8 +225,10 @@ ptl_npc:
     nop
     andi $a0, $v0, 0xff
     addiu $at, $zero, 0xff
-    beq $a0, $at, ptl_out
+    beq $a0, $at, ptl_out           # nobody behind the counter
     nop
+ptl_have:
+    ori $a0, $a0, 0x100             # behind a counter: measure from the player
     lbu $a1, 2($s2)
 ptl_call:
     lbu $a2, 3($s2)
@@ -291,8 +294,11 @@ pt_out:
     jr $ra
     nop
 
-# poo_find(a0 slot or 0) -> v0 = the BLK entry of the remark to show, or 0
+# poo_find(a0 slot or 0, + 0x100 to measure from the player) -> v0 = the BLK entry of the
+# remark to show, or 0
 poo_find:
+    andi $t9, $a0, 0x100            # 0x100: measure from the player (counters)
+    andi $a0, $a0, 0xff
     beqz $a0, pf_puni
     addiu $t0, $a0, -2
     sll $t1, $t0, 7                 # definition 0x80146e3c + (slot - 2) * 0xc4
@@ -303,6 +309,7 @@ poo_find:
     lui $at, 0x8014
     addu $at, $at, $t1
     lh $t3, 0x6e3c($at)             # species
+    bnez $t9, pf_player
     sll $t1, $t0, 6                 # record 0x8016c938 + (slot - 2) * 0x68
     sll $t2, $t0, 5
     addu $t1, $t1, $t2
@@ -314,6 +321,16 @@ poo_find:
     nop
     lw $t5, 0x78($t4)               # x
     lw $t6, 0x80($t4)               # z
+    b pf_have
+    nop
+pf_player:
+    lui $at, 0x8014
+    lw $t4, -0x282c($at)            # player record
+    nop
+    lw $t4, 4($t4)
+    nop
+    lw $t5, 0x78($t4)
+    lw $t6, 0x80($t4)
     b pf_have
     nop
 pf_puni:
