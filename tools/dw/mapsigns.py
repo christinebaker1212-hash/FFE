@@ -223,17 +223,79 @@ def _board_lit(pal, a):
     return g & (rgb[..., 0] - rgb[..., 2] >= 8)
 
 
+# The board's own lettering is a dot matrix: separate oval dots, 2 px wide, on a 4-px
+# column pitch; the kana are about 20 px tall and each message is staggered (line 1 high
+# and left, line 2 low and right) so the arrow sprite the game lays over the board in a
+# free corner never touches the text.  English uses a 3 x 5 cap font on a 3-px lattice
+# (2 x 2 dots with a 1-px gap, so every dot stays distinct) and keeps the stagger: line 1
+# starts where the Japanese line 1 starts, line 2 ends where the Japanese line 2 ends.
+LEDF = {
+    'A': '.#.|#.#|###|#.#|#.#', 'B': '##.|#.#|##.|#.#|##.', 'C': '.##|#..|#..|#..|.##',
+    'D': '##.|#.#|#.#|#.#|##.', 'E': '###|#..|##.|#..|###', 'F': '###|#..|##.|#..|#..',
+    'G': '.##|#..|#.#|#.#|.##', 'H': '#.#|#.#|###|#.#|#.#', 'I': '#|#|#|#|#',
+    'J': '..#|..#|..#|#.#|.#.', 'K': '#.#|#.#|##.|#.#|#.#', 'L': '#..|#..|#..|#..|###',
+    'M': '#...#|##.##|#.#.#|#...#|#...#', 'N': '#..#|##.#|#.##|#..#|#..#',
+    'O': '.##.|#..#|#..#|#..#|.##.', 'P': '##.|#.#|##.|#..|#..', 'R': '##.|#.#|##.|#.#|#.#',
+    'S': '.##|#..|.#.|..#|##.', 'T': '###|.#.|.#.|.#.|.#.', 'U': '#.#|#.#|#.#|#.#|###',
+    'V': '#...#|#...#|.#.#.|.#.#.|..#..', 'W': '#...#|#...#|#.#.#|#.#.#|.#.#.',
+    'Y': '#.#|#.#|.#.|.#.|.#.', "'": '#|#|.|.|.', '-': '..|..|##|..|..', ' ': '.|.|.|.|.',
+}
+LED_PITCH = 3
+
+
+def led_lines(a, lines, boxes, dot, pitch=LED_PITCH, limit=(2, 142)):
+    """Stamp `dot` for each font dot.  boxes: per line (x0, x1, yc, align) -- the line is
+    left-aligned at x0 or right-aligned at x1 and centred on row yc."""
+    dh, dw = dot.shape
+    for s, (x0, x1, yc, align) in zip(lines, boxes):
+        w = (text_cols(LEDF, s) - 1) * pitch + dw
+        h = (len(_glyph(LEDF, 'A')) - 1) * pitch + dh
+        tx = x0 if align == 'l' else x1 - w
+        tx = max(limit[0], min(tx, limit[1] - w))
+        ty = int(round(yc - h / 2))
+        for c, r in text_dots(LEDF, s):
+            X, Y = tx + c * pitch, ty + r * pitch
+            a[Y:Y + dh, X:X + dw] = dot
+
+
+def jp_line_boxes(lit, y0, y1, x0=0, x1=144):
+    """The two Japanese lines of a message: (x0, x1, y0, y1) each, split at the widest
+    empty row band."""
+    m = lit[y0:y1, x0:x1]
+    rows = np.nonzero(m.any(1))[0]
+    g = int(np.argmax(np.diff(rows)))
+    out = []
+    for rr in (rows[:g + 1], rows[g + 1:]):
+        cols = np.nonzero(m[rr.min():rr.max() + 1].any(0))[0]
+        out.append((x0 + int(cols.min()), x0 + int(cols.max()) + 1, y0 + int(rr.min()), y0 + int(rr.max()) + 1))
+    return out
+
+
+# jp_line_boxes of the five MAYO02_2 messages (MAYO01_2 holds the same lettering on the
+# board texture, where the lit mask also catches the frame)
+FOREST_JP = [[(9, 115, 4, 27), (43, 135, 32, 50)], [(5, 119, 60, 84), (62, 138, 88, 106)],
+             [(9, 115, 114, 132), (74, 131, 136, 154)], [(10, 84, 162, 185), (36, 134, 186, 206)],
+             [(11, 121, 210, 233), (55, 130, 236, 254)]]
+
+
+def stagger(jp, key):
+    """English line boxes for led_lines from the Japanese line boxes.  The kana carry
+    dakuten above the line, so the English sits on the lower part of line 1."""
+    (a0, a1, b0, b1), (c0, c1, d0, d1) = jp
+    return [(a0, a1, (b0 + b1) / 2 + 1.5, 'l'), (c0, c1, (d0 + d1) / 2, 'r')]
+
+
 def dot_stamp(pal, a, lit, region):
-    """A 3 x 2 LED dot in the original's colours: bright core row, dimmer top and bottom
-    rows (taken from the 90th and 60-90th brightness percentiles of the original dots)."""
+    """A 2 x 2 LED dot in the original's colours: bright upper row, dimmer lower row
+    (the top 4 % and the 80-92nd brightness percentiles of the original dots)."""
     x0, y0, x1, y1 = region
     rgb = pal[a[y0:y1, x0:x1]][lit[y0:y1, x0:x1]].astype(float)
     rgb = rgb[rgb.sum(-1) > 60]
     s = rgb.sum(-1)
-    hi = rgb[s >= np.percentile(s, 90)].mean(0)
-    lo = rgb[(s >= np.percentile(s, 60)) & (s < np.percentile(s, 90))].mean(0)
+    hi = rgb[s >= np.percentile(s, 96)].mean(0)
+    lo = rgb[(s >= np.percentile(s, 80)) & (s < np.percentile(s, 92))].mean(0)
     h, l = nearest(pal, hi, skip0=True), nearest(pal, lo, skip0=True)
-    return np.array([[l, l], [h, h], [l, l]], np.uint8)
+    return np.array([[h, h], [l, l]], np.uint8)
 
 
 def forest_flat(at, k, keys, additive):
@@ -241,18 +303,20 @@ def forest_flat(at, k, keys, additive):
     lit = _additive_lit(pal, a) if additive else _board_lit(pal, a)
     lit[:, 144:] = False                           # arrows live right of x = 144
     dot = dot_stamp(pal, a, lit, (0, 0, 144, 256))
-    for (y0, y1), key in zip(FOREST_FLAT, keys):
+    for (y0, y1), key, boxes in zip(FOREST_FLAT, keys, FOREST_JP):
         box = (0, y0 - 4, 144, y1 + 4)
         if additive:
             sub = a[y0 - 4:y1 + 4, :144]
             sub[lit[y0 - 4:y1 + 4, :144]] = 0 if pal[0].sum() == 0 else np.bincount(a[~lit]).argmax()
         else:
             led_erase(a, box, lit)
-        led_text(a, (5, y0, 137, y1), FOREST_TEXT[key], LED5, (3, 3), dot, gap=6)
+        led_lines(a, FOREST_TEXT[key], stagger(boxes, key), dot)
 
 
 def forest_sheared(at, k):
-    from PIL import Image
+    """MAYO00: the messages are pre-sheared to the board's perspective.  Lay the English
+    out flat as for the other boards, then move each dot's centre through the shear and
+    stamp an upright 2 x 2 dot there, as the Japanese dots are."""
     a, pal = at.idx[k], at.pals[k]
     lit = _additive_lit(pal, a)
     # keep the arrow sprites (top right, and the small one below them)
@@ -261,22 +325,24 @@ def forest_sheared(at, k):
     black = np.bincount(a[~lit]).argmax()
     jp_lit = lit & ~keep
     a[jp_lit] = black
-    col = pal[dot].reshape(-1, 3).mean(0)
     for box, key in SHEAR_BOXES:
         x0, y0, x1, y1 = box
         # the Japanese message's own horizontal extent: stay inside it, since the game's
         # texture rectangle for the message may be cut tight around it
         cols = np.nonzero(jp_lit[y0:y1, :130].any(0))[0]
-        jx0, jx1 = cols.min(), cols.max()
+        jx0, jx1 = cols.min(), cols.max() + 1
         flat = np.zeros((52, 144), np.uint8)
-        led_text(flat, (6, 2, 138, 50), FOREST_TEXT[key], LED5, (3, 3), np.full(dot.shape, 1, np.uint8), gap=6)
+        led_lines(flat, FOREST_TEXT[key], [(8, 136, 14, 'l'), (8, 136, 38, 'r')],
+                  np.array([[1, 0], [0, 0]], np.uint8), limit=(4, 140))
+        pts = np.argwhere(flat == 1)[:, ::-1] + 1.0          # dot centres (x, y)
+        c = np.array([72.0, 26.0]); d = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
         for f in np.arange(1.0, 0.8, -0.02):
-            w = _warp(flat, np.diag([f, 1.0]), box)
-            xs = np.nonzero((w > 0.15).any(0))[0]
-            if xs.min() >= jx0 and xs.max() <= jx1:
+            q = (SHEAR_A @ np.diag([f, 1.0]) @ (pts - c).T).T + d - 1.0
+            q = np.round(q).astype(int)
+            if q[:, 0].min() >= jx0 and q[:, 0].max() + 2 <= jx1:
                 break
-        for y, x in zip(*np.nonzero(w > 0.15)):
-            a[y, x] = nearest(pal, col * min(1.0, w[y, x] * 1.25), skip0=True)
+        for X, Y in q:
+            a[Y:Y + 2, X:X + 2] = dot
 
 
 def _warp(flat, S, box):
