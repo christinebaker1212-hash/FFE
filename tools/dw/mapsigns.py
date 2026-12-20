@@ -1185,12 +1185,87 @@ def led_sign(a, pal, text='RECEPTION'):
     a[y0:y1, x0:x1] = np.where(touched, quantize(pal, np.clip(out, 0, 255)), sub)
 
 
+# MAYO11 tunnel board: bold lime brush paint (152,240,0) with a 1-px olive edge (anti-
+# aliasing against the dark board), no shadow.  The katakana are set as two staggered lines
+# that rise to the right more steeply than the board (a lettering choice, measured from the
+# glyph boxes: line 1 ドリル -0.21 / -0.23 (top / bottom), line 2 トンネル -0.13 / -0.17).
+# MAYO11.MAP atlas 1 holds two copies: (0, -152) exact, and (0, -56) where line 1 has
+# been repainted オーガ in duller green (64,104,24) - Ogremon's tunnel.
+TUNNEL = dict(lines=[dict(base=(81.0, 206.0), slope=-0.22, length=66.0),
+                     dict(base=(103.0, 222.5), slope=-0.15, length=84.0)],
+              cap=0.82, lime=(152, 240, 0), ogre=(64, 104, 24))
+
+
+def _rot_quad(base, slope, length, height):
+    th = np.arctan(slope)
+    ux, uy = np.cos(th), np.sin(th)            # along the baseline
+    nx, ny = uy, -ux                           # up, perpendicular
+    bl = np.array(base); br = bl + length * np.array([ux, uy])
+    return [tuple(bl + height * np.array([nx, ny])), tuple(br + height * np.array([nx, ny])), tuple(br), tuple(bl)]
+
+
+def tunnel_sign(a, pal, dy=0, first='DRILL', first_col=None, qpal=None, font='potta', sx=0.85):
+    """DRILL / TUNNEL (or OGRE / TUNNEL) painted on the MAYO11 tunnel board."""
+    from PIL import Image, ImageDraw, ImageFont
+    T = TUNNEL
+    x0, y0, x1, y1 = 70, 156 + dy, 194, 228 + dy
+    sub = a[y0:y1, x0:x1]
+    rgb = pal[sub].astype(float)
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    green = (g - b >= 14) & (g >= 36) & (g > r)
+    m = dilate(green, 1)
+    bgi = np.where(m, fill_nearest(sub, m, 'h'), sub)
+    bg = pal[bgi].astype(float)
+    path = FONTS[font]
+    texts = [first, 'TUNNEL']
+    # one font size for both lines: the largest whose cap height fits cap * line height
+    # and whose width fits each line's length
+    hgt = 30.0
+    ss = 8
+
+    def fits(px):
+        f = ImageFont.truetype(path, px)
+        cap = f.getbbox('H')[3] - f.getbbox('H')[1]
+        return cap <= T['cap'] * hgt * ss and all(
+            (f.getbbox(t)[2] - f.getbbox(t)[0]) * sx <= 0.97 * L['length'] * ss for t, L in zip(texts, T['lines']))
+    lo, hi = 8, 2000
+    while hi - lo > 1:
+        mid = (lo + hi) // 2
+        lo, hi = (mid, hi) if fits(mid) else (lo, mid)
+    f = ImageFont.truetype(path, lo)
+    capb = f.getbbox('H')
+    cap = (capb[3] - capb[1]) / ss
+    out = bg.copy()
+    for t, L, col in zip(texts, T['lines'], [first_col or T['lime'], T['lime']]):
+        bx, by = L['base']
+        q = _rot_quad((bx, by + dy), L['slope'], L['length'], cap)
+        W, H = int(L['length'] * ss), int(cap * ss)
+        tb = f.getbbox(t)
+        ln = Image.new('L', (tb[2] - tb[0] + 4, H + 2 * ss * 6), 0)   # room for strokes past the cap band
+        ImageDraw.Draw(ln).text((2 - tb[0], 6 * ss - capb[1]), t, font=f, fill=255)
+        ln = ln.resize((max(1, int(ln.width * sx)), ln.height), Image.LANCZOS)
+        im = Image.new('L', (W, H + 2 * ss * 6), 0)
+        im.paste(ln, ((W - ln.width) // 2, 0))
+        d = np.asarray(im, float) / 255
+        g2 = Geom(q, size=(L['length'], cap))
+        # design rows include 6 px of margin above and below the cap band
+        g2.map0 = g2.map
+        g2.map = (lambda gg: (lambda u, v: gg.map0(u, v - 6)))(g2)
+        al = warp_forward(d, g2, (x0, y0, x1, y1))
+        face = np.clip((al - 0.25) / 0.5, 0, 1)[..., None]
+        out = out * (1 - face) + np.array(col, float) * face
+    touched = m | (np.abs(out - bg).sum(-1) > 6)
+    qp = pal if qpal is None else qpal
+    a[y0:y1, x0:x1] = np.where(touched, quantize(qp, np.clip(out, 0, 255), qpal is None), sub)
+
+
 def tourney_hall(t):
     noren(t)
     led_sign(t.idx, t.pals[0])
 
 
-TFS_EDITS = {'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
+TFS_EDITS = {'MAYO11': lambda t: tunnel_sign(t.idx, t.pals[0]),
+             'GCAN09': lambda t: general_store(t.idx, t.pals[0], GSTORE['tfs']['board'], (538, 64, 630, 100), (40, 32, 32), (176, 72, 72)),
              'GIAS08': lambda t: public_toilet(t.idx, t.pals[0]), 'ROOM13': tourney_hall, 'ROOM19': tourney_hall, 'GIAS06B': recycle_shop, 'BETL02': lambda t: (coliseum(t), coliseum_desk(t.idx, t.pals[0]))}
 
 
@@ -1254,6 +1329,8 @@ def tfs_copy(at, t0, t1, copies):
 
 
 ATLAS_EDITS = {
+    'MAYO11': lambda at: (tunnel_sign(at.idx[1], at.pals[1], -152, qpal=at.qpal(1)),
+                          tunnel_sign(at.idx[1], at.pals[1], -56, 'OGRE', TUNNEL['ogre'], at.qpal(1))),
     'GCAN09': lambda at: general_store(at.idx[2], at.pals[2], GSTORE['atlas']['board'], (8, 110, 104, 150),
                                        (8, 8, 0), (248, 32, 32), at.qpal(2)),
 }
