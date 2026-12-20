@@ -582,17 +582,24 @@ def op1_editor(log=None):
     return fmv_op1.op1_editor(log)
 
 
+def op2_editor(log=None):
+    import fmv_op2
+    return fmv_op2.op2_editor(log)
+
+
 MOVIES = {
     '/MOVIE/EDR.STR': edr_editor,
     '/MOVIE/OP1.STR': op1_editor,
+    '/MOVIE/OP2.STR': op2_editor,
 }
 
 
 def _src_hash():
     h = hashlib.sha1()
-    import fmv_op1, titlebg
+    import fmv_op1, fmv_op2, titlebg
     import mapsigns
-    for p in (__file__, mdec.__file__, CREDIT_FONT, newlogo.__file__, newlogo.ART, fmv_op1.__file__, titlebg.__file__, mapsigns.__file__):
+    for p in (__file__, mdec.__file__, CREDIT_FONT, newlogo.__file__, newlogo.ART, fmv_op1.__file__,
+              fmv_op2.__file__, fmv_op2.IPAG, titlebg.__file__, mapsigns.__file__):
         h.update(open(p, 'rb').read())
     return h.hexdigest()[:16]
 
