@@ -158,6 +158,52 @@ name_s2a / name_a2s.
   (0/52/104, 232) 52 × 23, rows 12 / 13 (the "1 vs 1" part is Latin already).
 - VS battle HP: 1P 0x8016c904, 2P 0x8016c984.
 
+## Map backgrounds and signage (tools/dw/mapsigns.py)
+- `MAP/MAPn/NAME.TFS`: the pre-rendered background. Header u16 tw, th, npal, 0; npal
+  256-colour CLUTs (512 bytes each); then tw × th tiles of 128 × 128 8-bit pixels, each
+  tile 4 header bytes + 16384 pixel bytes (16388 per tile), row-major. Some maps have
+  fewer stored tiles than tw × th (the missing ones are never shown).
+- `NAME.MAP`: begins with an offset table (u32 count × 4 = first offset); entries that
+  start with TIM magic `10 00 00 00 09 00 00 00` are the 3D objects' 8-bit texture atlases
+  (usually 256 × 256) with their own CLUT. CLUT word 0x0000 is transparent and 0x8000
+  opaque black, so quantising onto an atlas must skip the transparent entries
+  (`Atlases.qpal`). Some atlases hold copies of background areas (e.g. GCAN09, MAYO11,
+  GIAS08 objects that overlap the background): edit those too (`tfs_copy`; find them with
+  a byte-pattern search of the edited rows).
+- File sizes never change; edits are in place (`apply()` returns {path: bytes}, atlas
+  edits chain on top of TFS-copied atlas changes for the same map).
+- Map name table in the EXE: 0x80135d08 (exe_cur.bin 0xa5d08), 16 bytes per map, index =
+  the map id at 0x8013eb8a.
+- Warping for tests: Jijimon's House door warp record `fb 00 a3 00 da 00` at 0x8015e20e;
+  poke the entrance / map u16 pair at 0x8015e210 and walk up into the door
+  (scratch go.py). Warp records in RAM are `fb 00 <entrance u16> <map u16>`.
+- JP-state trick: the free-roam savestate made on the JP disc can be loaded on the English
+  disc. The EXE in RAM (map-name captions etc.) is then the Japanese one, but everything
+  read from the disc after loading (TFS, MAP atlases) is English, so both runs are
+  identical for comparing signs side by side.
+- Savestates keep VRAM: a map's TFS and atlases are uploaded when the map is entered, so
+  after a rebuild re-enter the map (from a state outside it) instead of reusing a state
+  made inside it.
+- Player position: int32 X 0x80142a0c, Z 0x80142a14 (fixed-point ×32768 copies at
+  0x8016c88c / 0x8016c894; poke both to teleport). Camera centre s16 x, y at 0x8013eac0
+  (mirrored at 0x8015af20). The camera only follows a moving player, so a teleport does not
+  scroll it; walk a few frames afterwards. Background tile streaming: column byte
+  0x8013eab6, row byte 0x8013eab8; pinning the camera elsewhere does not stream tiles in.
+  Screenshots from the core are 350 px wide.
+- Signage pipeline: measure each surface twice by independent means (robust line fits on
+  frames / glyph bands / stroke orientation, plus a grid read or an in-game test pattern),
+  model the surface (homography quad, bowed edges, a curved face, a seam), lay the English
+  out in a flat design space and draw it through the model (`warp_forward` for fonts,
+  `pen_cov` / `brush_cov` for single-stroke pen, spray and brush lettering with the
+  Hershey futural font), then quantise onto the original CLUT. Erase with board-coloured
+  nearest fills for flat paint, course-aligned sampling for brick, and exemplar patch fill
+  (`patch_fill`) for rock.
+- TRAI00 GREEN GYM board: its atlas is split at x = 32 and the right half is drawn 8 px
+  higher on screen (measured with a test grid), so the lettering is laid out in
+  seam-corrected space. The Japanese, painted straight across the seam, was broken there.
+- MAYO11 DRILL / TUNNEL board (background y 156–228) is outside the camera's reachable
+  window (top ≥ 276 there), so it could only be previewed.
+
 ## Test addresses
 | What | Where |
 |---|---|
