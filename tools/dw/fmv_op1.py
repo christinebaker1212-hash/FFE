@@ -406,7 +406,6 @@ def op1_editor(log=None):
         Y[changed] = y2[changed]
         cc = changed.reshape(H // 2, 2, W // 2, 2).any((1, 3))
         U[cc] = u2[cc]; V[cc] = v2[cc]
-        ys, xs = np.nonzero(changed)
-        return {(mx, my) for mx in range(xs.min() // 16, xs.max() // 16 + 1)
-                for my in range(ys.min() // 16, ys.max() // 16 + 1)}
+        import fmv
+        return fmv.dirty_mbs(changed)
     return ed

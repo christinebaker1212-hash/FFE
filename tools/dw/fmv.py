@@ -231,26 +231,33 @@ def rewrite(raw, editor, log=None, frames=None):
         if not dirty:
             continue
         new = [list(mb) for mb in mbs]
-        for dz in (0.0, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48):
-            for (mx, my) in dirty:
-                new[index[(mx, my)]] = mdec.encode_mb(Y, U, V, mx, my, q, ver, dz)
-            data = mdec.emit_frame(q, ver, new)
-            if len(data) <= s.capacity(f):
-                break
+        enc = {xy: mdec.encode_mb(Y, U, V, xy[0], xy[1], q, ver, 0.0) for xy in dirty}
+        for xy, mb in enc.items():
+            new[index[xy]] = mb
+        data = mdec.emit_frame(q, ver, new)
+        # too big: first drop +-1 levels at the highest frequencies (zigzag >= cut), spread
+        # over every block of the frame, cut lowered step by step (the gentlest loss: the
+        # picture's finest grain, evenly); then a dead zone on the edited blocks
         cut = 64
+        while len(data) > s.capacity(f) and cut > 32:
+            cut -= 4
+            for i in range(len(new)):
+                src = enc[order[i]] if order[i] in enc else mbs[i]
+                new[i] = [(dc, _trim(acs, cut)) for dc, acs in src]
+            data = mdec.emit_frame(q, ver, new)
+        dz = 0.0
         if len(data) > s.capacity(f):
-            # last resort: drop +-1 coefficients above zigzag index `cut` in the other blocks
-            others = [i for i in range(len(new)) if order[i] not in dirty]
-            while len(data) > s.capacity(f) and cut > 8:
-                cut -= 4
-                for i in others:
-                    new[i] = [(dc, _trim(acs, cut)) for dc, acs in mbs[i]]
+            for dz in (1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48):
+                for xy in dirty:
+                    new[index[xy]] = mdec.encode_mb(Y, U, V, xy[0], xy[1], q, ver, dz)
                 data = mdec.emit_frame(q, ver, new)
+                if len(data) <= s.capacity(f):
+                    break
         assert len(data) <= s.capacity(f), (f, len(data), s.capacity(f))
+        if log is not None and cut < 64:
+            log.append('frame %d: +-1 levels above coefficient %d dropped to fit' % (f, cut))
         if log is not None and dz > 0:
             log.append('frame %d: dead zone %.1f to fit' % (f, dz))
-        if log is not None and cut < 64:
-            log.append('frame %d: other blocks trimmed above coefficient %d to fit' % (f, cut))
         s.put_frame(f, data)
         nchanged += 1
     return bytes(s.raw), nchanged
@@ -445,6 +452,10 @@ def edr_editor(log=None):
             if 'logo' not in state:
                 state['logo'] = MovingLogo(ed.raw, EDR_LOGO)
             d |= state['logo'].draw(f, Y, U, V)
+        if COLISEUM['frames'][0] <= f < COLISEUM['frames'][1]:
+            if 'col' not in state:
+                state['col'] = ColiseumSign(ed.raw)
+            d |= state['col'].draw(f, Y, U, V)
         d |= edit_roll(f, Y, U, V, rt, log)
         if CARD['frames'][0] <= f < CARD['frames'][1]:
             if 'ref' not in state:
@@ -462,6 +473,110 @@ def edr_editor(log=None):
     return ed
 
 
+# ---- EDR: the Coliseum's neon sign コロシアム -> COLISEUM ------------------------------
+# A held shot (frames 2669..2787): the sign is still, two Digimon heads in front of it
+# bob between two poses (frames alternate), and the whole shot fades in (2669..2698)
+# and out (2760..2787) linearly.  The English sign is built once per pose on that pose's
+# full-brightness frame and laid on every frame as the difference from the original
+# pose, scaled by the frame's brightness (least squares against the pose), so the fade
+# and anything else in the frame carry through.  The heads: the thick yellow core
+# (5x5 opening of the yellow pixels) grown 2 px through yellow (not orange) pixels.
+# The letters: the map signs' neon tubes (mapsigns.neon_tubes) in the original's
+# colour ramp (yellow core, orange, red, dark red), on the sign's quad.
+COLISEUM = dict(frames=(2669, 2788), poses=(2700, 2699), box=(48, 36, 132, 72))
+
+
+def _head_mask(sub):
+    from scipy import ndimage as nd
+    r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
+    yel = (r > 110) & (g > 0.6 * r) & (b < 0.9 * g)
+    head = nd.binary_opening(yel, structure=np.ones((5, 5)))
+    for _ in range(2):
+        head |= nd.binary_dilation(head) & (g > 0.72 * r) & (r > 90)
+    return nd.binary_fill_holes(head)
+
+
+def coliseum_sign(sub, heads):
+    """sub: the sign's box (rgb float) at full brightness; returns (new, touched)."""
+    import mapsigns
+    from mapsigns import Geom, neon_tubes, dilate
+    x0, y0, x1, y1 = COLISEUM['box']
+    r, g, b = sub[..., 0], sub[..., 1], sub[..., 2]
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    green = (g > 110) & (r < 170) & (g > b + 30)                 # the sign's tube frame
+    inner = mapsigns.in_quad(xx, yy, [(55.5, 44), (124.5, 42), (124.5, 61), (55.5, 63)]) & ~green
+    warm = ((r > 90) & (r - b > 40)) | ((r > 150) & (g > 120) & (b < 140) & ~green)
+    erase = dilate(warm, 1) & inner & ~heads
+    clean = inner & ~dilate(warm, 1) & ~heads
+    bgc = np.median(sub[clean], 0) if clean.sum() > 5 else np.array([20, 10, 30.])
+    bg = sub.copy(); bg[erase] = bgc
+    geom = Geom([(57, 45.5), (123, 43.5), (123, 59.5), (57, 61.5)])
+    k = geom.h / 33
+    d, dg, _ = neon_tubes('COLISEUM', geom, (x0, y0, x1, y1), 8.0 * k, 26.5 * k, 7.0 * k * 0.9, ss=4, drop=0.35)
+    ss = 4
+    bgs = np.repeat(np.repeat(bg, ss, 0), ss, 1)
+    h = 0.5
+    ramp = [(1.0 * h, (250, 170, 40)), (1.8 * h, (240, 110, 40)), (2.6 * h, (240, 64, 48)), (3.3 * h, (232, 48, 40)),
+            (4.0 * h, (144, 32, 24)), (4.8 * h, (96, 32, 32)), (5.6 * h, (56, 36, 32)), (6.3 * h, None)]
+    col = bgs.copy()
+    for (k0, c0), (k1, c1) in zip(ramp, ramp[1:]):
+        sel = (dg > k0) & (dg <= k1); t = ((dg - k0) / (k1 - k0))[..., None]
+        c1_ = bgs if c1 is None else np.array(c1, float)
+        col = np.where(sel[..., None], np.maximum(bgs, np.array(c0, float) * (1 - t) + c1_ * t), col)
+    col = np.where((dg <= ramp[0][0])[..., None], np.array(ramp[0][1], float), col)
+    core = np.clip((1.0 - d) / 0.35, 0, 1)[..., None]
+    col = col * (1 - core) + np.array((250, 240, 60), float) * core
+    out = col.reshape(y1 - y0, ss, x1 - x0, ss, 3).mean((1, 3))
+    inq = mapsigns.in_quad(xx, yy, [(56, 44), (124, 42), (124, 61), (56, 63)])
+    touched = (erase | (np.abs(out - bg).sum(-1) > 4)) & inq & ~heads & ~green
+    new = sub.copy(); new[touched] = out[touched]
+    return new, touched
+
+
+class ColiseumSign:
+    def __init__(self, raw):
+        st = mdec.Str(raw)
+        x0, y0, x1, y1 = COLISEUM['box']
+        self.poses = []
+        for f in COLISEUM['poses']:
+            q, ver, mbs, _ = mdec.parse_frame(st.frame_data(f), st.w, st.h)
+            Y, U, V = mdec.decode_yuv(q, ver, mbs, st.w, st.h)
+            sub = mdec.yuv_to_rgb(Y.clip(0, 255), U.clip(0, 255), V.clip(0, 255)).astype(float)[y0:y1, x0:x1]
+            new, touched = coliseum_sign(sub, _head_mask(sub))
+            self.poses.append((sub, new - sub, touched))
+
+    def draw(self, f, Y, U, V):
+        x0, y0, x1, y1 = COLISEUM['box']
+        rgb = mdec.yuv_to_rgb(Y.clip(0, 255), U.clip(0, 255), V.clip(0, 255)).astype(float)
+        sub = rgb[y0:y1, x0:x1]
+        best = None
+        for o, dlt, t in self.poses:
+            k = float((sub * o).sum() / max((o * o).sum(), 1e-6))
+            e = float(np.abs(sub - k * o).mean())
+            if best is None or e < best[0]:
+                best = (e, k, dlt, t)
+        _, k, dlt, t = best
+        if k < 0.02:
+            return set()
+        sub[t] = np.clip(sub[t] + k * dlt[t], 0, 255)
+        rgb[y0:y1, x0:x1] = sub
+        ch = np.zeros(Y.shape, bool); ch[y0:y1, x0:x1] = t
+        y2, u2, v2 = mdec.rgb_to_yuv(rgb)
+        H, W = Y.shape
+        Y[ch] = y2[ch]
+        cc = ch.reshape(H // 2, 2, W // 2, 2).any((1, 3))
+        U[cc] = u2[cc]; V[cc] = v2[cc]
+        return dirty_mbs(ch)
+
+
+def dirty_mbs(ch):
+    """the macroblocks (mx, my) holding any changed pixel (a chroma sample covers 2x2
+    pixels, which never straddle a macroblock)."""
+    H, W = ch.shape
+    m = ch.reshape(H // 16, 16, W // 16, 16).any((1, 3))
+    return {(int(mx), int(my)) for my, mx in zip(*np.nonzero(m))}
+
+
 def op1_editor(log=None):
     import fmv_op1
     return fmv_op1.op1_editor(log)
@@ -476,7 +591,8 @@ MOVIES = {
 def _src_hash():
     h = hashlib.sha1()
     import fmv_op1, titlebg
-    for p in (__file__, mdec.__file__, CREDIT_FONT, newlogo.__file__, newlogo.ART, fmv_op1.__file__, titlebg.__file__):
+    import mapsigns
+    for p in (__file__, mdec.__file__, CREDIT_FONT, newlogo.__file__, newlogo.ART, fmv_op1.__file__, titlebg.__file__, mapsigns.__file__):
         h.update(open(p, 'rb').read())
     return h.hexdigest()[:16]
 
