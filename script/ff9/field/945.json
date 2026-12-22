@@ -156,7 +156,7 @@
 {"id": "154", "ja": "{45}チョコ!{09}", "en": "Choco!", "w": 31, "l": 1},
 {"id": "155", "ja": "クェ～", "en": "Kweeeh", "w": 29, "l": 1},
 {"id": "156", "ja": "メネ\n「そうくると思ったクポ!", "en": "Mene/\"I knew you'd come, kupo! You really can't do without me, can you, Choco, kupo~\"", "w": 109, "l": 2},
-{"id": "157", "ja": "メネ\n「やっぱりチョコはオイラが\n{F8}いないとだめクポね～", "en": "", "w": 124, "l": 3},
+{"id": "157", "ja": "メネ\n「やっぱりチョコはオイラが\n{F8}いないとだめクポね～", "en": "Mene/\"Choco just can't do without me after all, kupo~\"", "w": 124, "l": 3},
 {"id": "158", "ja": "{10}\n「メネがチョコと\n{F8}一緒にいたいんだろ?", "en": "@Z/\"You're the one who wants to be with Choco, right, Mene?\"", "w": 104, "l": 3},
 {"id": "159", "ja": "クェ～", "en": "Kweeeh", "w": 29, "l": 1},
 {"id": "160", "ja": "メネ\n「とにかく、一緒に森へ戻るクポ!", "en": "Mene/\"Anyway, let's go back to the forest together, kupo!\"", "w": 151, "l": 2},
