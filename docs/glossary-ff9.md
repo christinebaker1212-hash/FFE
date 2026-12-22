@@ -20,6 +20,10 @@ and whose English does not.
 - Katakana-spoken lines (Dark Phantom, Dahaka, the defense system, 344:209-233) are in CAPITALS.
 - Developer and test strings are translated too ("SE: explosion", "FMV: ...", "CD version ends here").
 
+- Place names that the Japanese title cards also give in Latin letters use that spelling: Gargan Roo, Fossil Roo,
+  Conde Petie, Gulg, Qu, Pinnacle Rocks, Madain Sari, Oeilvert, Bran Bal, Pandemonium.
+- 戦闘不能 is "unable to fight", 全滅 "wiped out". 機関 is an engine, but Gargan Roo (機関 = transport) is a "line".
+
 ## Characters: names and voices
 | Japanese | English | Voice |
 |---|---|---|

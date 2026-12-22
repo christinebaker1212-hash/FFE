@@ -1,4 +1,4 @@
-# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom) and VIII (PlayStation)
+# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom), VIII and IX (PlayStation)
 
 A from-scratch English translation of the three Famicom Final Fantasy games,
 done directly from the Japanese ROM text. It does not use any existing human
@@ -17,6 +17,10 @@ ROM images are **not** included and must never be committed. The patches target:
 | | `Final Fantasy VIII (Japan) (Disc 2).bin` | `1bef175c6d8ac369a7aefdfca1d1e1889907b6ea` |
 | | `Final Fantasy VIII (Japan) (Disc 3).bin` | `f91ca8ed852d8d095f3c3c0783262e1645a71773` |
 | | `Final Fantasy VIII (Japan) (Disc 4).bin` | `85d20f75c0b06942e67e92a00450d538b66f7d55` |
+| Final Fantasy IX (Japan) | `Final Fantasy IX (Japan) (Disc 1).bin` | `a7300a940665e2da1398780a2a1e51c18ca39891` |
+| | `Final Fantasy IX (Japan) (Disc 2).bin` | `b1683bb7359b343865ce560c7ba0475e293b8ff2` |
+| | `Final Fantasy IX (Japan) (Disc 3).bin` | `fc7e0fa9b3de4213d4def61ddab2939c87f500b0` |
+| | `Final Fantasy IX (Japan) (Disc 4).bin` | `637d2c7829a9d25c94316c06a9a086ac9e4937b0` |
 
 Disc images are not included either and must never be committed.
 
@@ -43,6 +47,8 @@ Disc images are not included either and must never be committed.
   - `ff3/` — FF III character table and script extractor
   - `ff8/` — FF VIII (PlayStation): ISO/IMG reader, LZS, TIM, MIPS disassembler,
     character table and field-text extractor
+  - `ff9/` — FF IX (PlayStation): `build9.py` builds the English discs; extractors, encoder, fonts,
+    pictures, movies, and `duck.py`/`duckd.py`, which drive DuckStation for tests
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

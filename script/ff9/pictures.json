@@ -70,5 +70,15 @@
 {"id": "title:2952", "ja": "チョコボの空中庭園", "latin": "Chocobo's Aerial Garden", "en": "Chocobo's/Sky Garden"},
 {"id": "title:2953", "ja": "チョコボの夢の中", "latin": "Chocobo's DreamWorld", "en": "Inside a/Chocobo's Dream"},
 {"id": "title:2954", "ja": "チョコボの桃源郷", "latin": "Chocobo's Paradise", "en": "Chocobo's/Paradise"},
-{"id": "title:3100", "ja": "モグネット本部", "latin": "Mognet Central", "en": "Mognet/Headquarters"}
+{"id": "title:3100", "ja": "モグネット本部", "latin": "Mognet Central", "en": "Mognet/Headquarters"},
+{"id": "effect:42", "ja": "黙", "en": "SILENCE"},
+{"id": "effect:127", "ja": "黙", "en": "SILENCE"},
+{"id": "effect:35", "ja": "りょうたろうたかはしはてんさいだ", "en": "R y o ta r o Ta ka ha shi is a ge ni us !"},
+{"id": "effect:127b", "ja": "おれを信じろ!", "en": "Trust me!"},
+{"id": "effect:134,143", "ja": "としえちゃん 日本に帰ったらデートだ!", "en": "Toshie, when I'm back in Japan, it's a date!"},
+{"id": "effect:251,378", "ja": "りえぴょん大好き", "en": "I love you, Rie-pyon!"},
+{"id": "effect:381,447", "ja": "うえ ひだり みぎ した", "en": "Up Left Right Down"},
+{"id": "effect:79,87,129", "ja": "うえ した", "en": "Up Dn"},
+{"id": "effect:59,179,406,186,226", "ja": "だみー", "en": "dummy"},
+{"id": "effect:437", "ja": "ダミ～～", "en": "Dummy~~"}
 ]

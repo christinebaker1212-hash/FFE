@@ -12,6 +12,10 @@ Work-in-progress builds; see the commit log for what each contains.
 | `ff8_disc2_en.bps` | `Final Fantasy VIII (Japan) (Disc 2).bin` `1bef175c6d8ac369a7aefdfca1d1e1889907b6ea` | Final Fantasy VIII Disc 2 (English) `b7b18c24b0b09aa0b2f9f0bda810a1bc0eb7edda` |
 | `ff8_disc3_en.bps` | `Final Fantasy VIII (Japan) (Disc 3).bin` `f91ca8ed852d8d095f3c3c0783262e1645a71773` | Final Fantasy VIII Disc 3 (English) `fad2a993b432f79ccd869c31b5364b582eb53bdb` |
 | `ff8_disc4_en.bps` | `Final Fantasy VIII (Japan) (Disc 4).bin` `85d20f75c0b06942e67e92a00450d538b66f7d55` | Final Fantasy VIII Disc 4 (English) `560767eef8085be5b446cbf8e37ffc7d423effd4` |
+| `ff9_disc1_en.bps` | `Final Fantasy IX (Japan) (Disc 1).bin` `a7300a940665e2da1398780a2a1e51c18ca39891` | Final Fantasy IX Disc 1 (English) `957aed44fd075dde626efceca3a59ee7cbd342a7` |
+| `ff9_disc2_en.bps` | `Final Fantasy IX (Japan) (Disc 2).bin` `b1683bb7359b343865ce560c7ba0475e293b8ff2` | Final Fantasy IX Disc 2 (English) `62eca820ec40c0ddc4c578f163097fdfd33ed245` |
+| `ff9_disc3_en.bps` | `Final Fantasy IX (Japan) (Disc 3).bin` `fc7e0fa9b3de4213d4def61ddab2939c87f500b0` | Final Fantasy IX Disc 3 (English) `86700a18a30d7138e295e89fe533d8f1f2230879` |
+| `ff9_disc4_en.bps` | `Final Fantasy IX (Japan) (Disc 4).bin` `637d2c7829a9d25c94316c06a9a086ac9e4937b0` | Final Fantasy IX Disc 4 (English) `23975aa232b4b6b1dae065751328dbe7b0be0d59` |
 
 The results are MMC5 (mapper 5) ROMs: the FF I・II cartridge is split into two standalone
 games, and FF III is moved to MMC5 for the room the English needs (1 MB). Use an emulator
@@ -22,6 +26,9 @@ grows by about 1,640 sectors). Copy the disc's `.cue` and point its `FILE` line 
 `.bin`. Large images: `python3 tools/bps.py apply-files SOURCE.bin PATCH.bps OUT.bin`.
 Rebuild them from the script with
 `python3 tools/ff8/build.py DISC.bin OUT.bin --patch patches/ff8_discN_en.bps`.
+
+The FF IX patches work the same way (raw `.bin` of each Japanese disc, 454 to 627 sectors longer). Rebuild with
+`python3 tools/ff9/build9.py OUTDIR DISC.bin`. They change text, font, pictures and two short movie passages, not the game.
 
 ### FF VIII: changes from the Japanese release (on request)
 
