@@ -124,7 +124,7 @@
 {"id": "122", "ja": "{0B}{07:0808}{0D:8230FF8260FF7C70FFFFFF}{0C}どちらにゆきますか?\n{08}　　1:ダリ(霧の上)\n　　2:トレノ(霧の上)\n　　3:リンドブルム(霧の上)\n　　4:ダリ(霧の下)\n　　5:トレノ(霧の下)\n　　6:リンドブルム(霧の下)\n　　7:ブルメシア(霧の下)\n　　Cancel", "en": "Where will you go?>>1: Dali (above the Mist)/2: Treno (above the Mist)/3: Lindblum (above the Mist)/4: Dali (below the Mist)/5: Treno (below the Mist)/6: Lindblum (below the Mist)/7: Burmecia (below the Mist)/Cancel", "w": 101, "l": 9},
 {"id": "123", "ja": "ガーネット\n「ここはどこですか?", "en": "Garnet/\"Where are we?\"", "w": 101, "l": 2},
 {"id": "124", "ja": "{10}\n「アレクサンドリアと\n{F8}ブルメシアの国境にある\n{F8}{25}北ゲート{20}の“霧”の下の門だと思う", "en": "@Z/\"I think this is the gate below the 'Mist' at the {25}North Gate{20}, on the border of Alexandria and Burmecia.\"", "w": 155, "l": 4},
-{"id": "125", "ja": "{53}{10}\n「たしか{02:02}……{42}\n{F8}メリダアーチって言ったかな", "en": "@Z/\"If I remember right... it's called Melda Arch.\"", "w": 128, "l": 3},
+{"id": "125", "ja": "{53}{10}\n「たしか{02:02}……{42}\n{F8}メリダアーチって言ったかな", "en": "@Z/\"If I remember right... it's called Merida Arch.\"", "w": 128, "l": 3},
 {"id": "126", "ja": "{53}{10}\n「{02:02}……{42}まだ新しい足跡\n{F8}それに立ち上る煙、か", "en": "@Z/\"...Footprints, still fresh, and rising smoke, huh.\"", "w": 103, "l": 3},
 {"id": "127", "ja": "{5F:000080FF0000}{13}\n「あの旗は{02:02}……{42}\n{F8}わがアレクサンドリアの戦旗ではないか!", "en": "@S/\"That flag... That is the battle flag of our Alexandria!\"", "w": 186, "l": 3},
 {"id": "128", "ja": "{5F:000080FF0000}{13}\n「くくっ、“霧”の下に\n{F8}アレクサンドリアの名をかたる\n{F8}不届きな輩がいようとは!", "en": "@S/\"Kuku, to think that some insolent louts beneath the 'Mist' would falsely claim the name of Alexandria!\"", "w": 135, "l": 4},

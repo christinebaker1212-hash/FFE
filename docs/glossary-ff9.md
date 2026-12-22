@@ -25,18 +25,18 @@ and whose English does not.
 |---|---|---|
 | ジタン | Zidane | casual, cocky; calls Steiner "old man", Tot "Doc" |
 | ビビ | Vivi | timid, short sentences, stutters |
-| ダガー / ガーネット・ティル・アレクサンドロス17世 / セーラ | Dagger / Garnet Til Alexandros XVII / Sarah | formal, no contractions, slowly loosening; "Mother", "Uncle" (Cid) |
+| ダガー / ガーネット=ティル=アレクサンドロス / セーラ | Dagger / Garnet Til Alexandros / Sarah | formal, no contractions, slowly loosening; "Mother", "Uncle" (Cid) |
 | スタイナー (アデルバート) | Steiner (Adelbert) | bombastic, archaic; 貴様 "knave", "Princess", "Master Vivi", "Lady Eiko" |
 | フライヤ | Freya | archaic, formal, no contractions |
 | クイナ | Quina | broken pidgin: no copula or articles, "I no ..." |
-| エーコ・キャルオル | Eiko (Carol) | bratty, lively, often calls herself Eiko |
-| サラマンダー / 焔色のサラマンダー | Salamander / the flame-red Salamander | terse |
+| エーコ=キャルオル | Eiko (Carol) | bratty, lively, often calls herself Eiko |
+| サラマンダー / 焔〈ほむら〉色のサラマンダー | Salamander / the flame-red Salamander | terse |
 | ベアトリクス | Beatrix | formal; "slayer of a hundred", 女将軍 "woman general" |
 | ブラネ | Brahne | regal and coarse |
 | クジャ | Kuja | silky, theatrical |
 | ガーランド | Garland | solemn, no contractions; テラの管理者 "keeper of the planet" |
 | ミコト, ジェノム | Mikoto, Genomes | flat, no contractions |
-| シド大公 (シド・ファブール9世) | Grand Duke Cid (Cid Fabool IX) | as a buri bug ", buri"; as a frog ", ribbit" |
+| シド大公 (シド=ファブール) | Grand Duke Cid (Cid Fabool, the ninth) | as a buri bug ", buri"; as a frog ", ribbit" |
 | ヒルダ | Grand Duchess Hilda | refined |
 | 文臣オルベルタ / ゼボルト | Minister Olberta / Chief Engineer Zebolt | formal / Scots-ish "I tell ye" |
 | ゾーン / ソーン | Zorn / Thorn | ", so it is" / ", so it be" |
@@ -48,10 +48,10 @@ and whose English does not.
 | ルビィ | Ruby | folksy ("ain't", "ya") |
 | トット先生 | Doctor Tot | elderly, polite |
 | ラニ | Lani | haughty lady |
-| 炎髪の男 | Flame-Haired Man | terse |
+| 焔〈ほむら〉色の髪の男 | Flame-Haired Man | terse |
 | ラムウ (雷帝) | Ramuh (Thunder Emperor) | solemn, archaic |
 | フラットレイ / パック王子 | Fratley / Prince Puck | formal / cheeky |
-| クエール / クアン | Quale / Quan | like Quina, more solemn |
+| クエール / クワン | Quale / Quan | like Quina, more solemn |
 | クイーン・ステラ | Queen Stella | ", don't you know", royal "we" |
 | エリン | Erin | "siiir" |
 | ロウェル | Lowell Bridges | stretched showbiz English |
@@ -63,44 +63,44 @@ and whose English does not.
 | デブチョコボ, チョコ, メネ | Fat Chocobo, Choco, Mene | Choco is "it" |
 | ドワーフ | dwarves | Scots; ラリホー "Lali-ho!" |
 | 料理人 | cooks | ", yeees" |
-| リンドブルムのコック | Lindblum Chef | lisps |
-| 赤ひげ等の酒場の親父 | Pale-Faced Sam | coughs ", hack" |
-| カードゲームガイド | Card Game Guide | rhymes, ends ", hoy!" |
+| (リンドブルム) | Lindblum Chef | lisps |
+| 青白い顔のサム | Pale-Faced Sam | coughs ", hack" |
+| (card stadium guide) | Card Game Guide | rhymes, ends ", hoy!" |
 
 ## Places
 | Japanese | English | Note |
 |---|---|---|
 | アレクサンドリア / 城下町 / 尖塔 | Alexandria / castle town / steeple | |
 | リンドブルム | Lindblum | 商業区 Commercial, 劇場街 Theater, 工場区 Factory District |
-| 天竜の門 / 竜星の門 / 水竜の門 / 地竜の門 | Sky Dragon / Dragon Star / Water Dragon / Earth Dragon Gate | |
-| 会議室 / 大公の間 / 客室 / 見張り台 | conference room / Grand Duke's chamber / guest room / lookout tower | |
+| 天竜の門 / 竜の星の門 / 水竜の門 / 地竜の門 | Sky Dragon / Dragon Star / Water Dragon / Earth Dragon Gate | |
+| 会議室 / 大公の間 / 客室 / 見張り台, 展望台 | conference room / Grand Duke's chamber / guest room / lookout tower | |
 | ブルメシア / クレイラ | Burmecia / Cleyra | 大聖堂 Cathedral, 風車広場 Windmill Plaza, 水車広場 Water Wheel Plaza |
 | トレノ | Treno | カードスタジアム Card Stadium, オークション会場 auction hall |
 | ダリ / 魔の森 / 氷の洞窟 | Dali / Evil Forest / Ice Cavern | |
 | ギザマルークの洞窟 | Gizamaluke's Grotto | |
-| 南ゲート / 北ゲート | South Gate / North Gate | ボーデン Boden, メルダ Melda, ブルメシア, トレノ Arch |
+| 南ゲート / 北ゲート | South Gate / North Gate | ボーデン Boden, メリダ Merida, ブルメシア, トレノ Arch |
 | 山頂の駅 | Summit Station | |
 | ガルガン・ルー / フォッシル・ルー | Gargan Rue / Fossil Rue | |
 | ピナックルロックス | Pinnacle Rocks | |
 | コンデヤ・パタ | Condeya Pata | |
 | 黒魔道士の村 | Black Mage Village | |
 | マダイン・サリ | Madain Sari | 召喚壁 Summoning Wall, 召喚塚 summoning mound |
-| イーファの樹 | Iifa Tree | 魂の選別装置 Soul Divider |
+| イーファの樹 | Iifa Tree | (イーファの樹の役目) Soul Divider |
 | 聖地 | 'Sanctuary' | dwarves' word |
 | 砂の魔宮 / キエラ砂漠 | Desert Demon Palace / Kiera Desert | |
 | ウイユヴェール / シアウェイズキャニオン | Oeilvert / Shearways Canyon | |
 | エスト・ガザ / グルグ火山 | Esto Gaza / Gurgu Volcano | |
 | イプセンの古城 | Ipsen's Old Castle | |
 | ダゲレオ | Daguerreo | |
-| ク族の沼 / クアンの洞窟 | Swamp of the Ku / Quan's Cave | |
+| ク族の沼 / クワン洞 | Swamp of the Ku / Quan's Cave | |
 | サルベージュ諸島 / パームネル | Salvage Archipelago / Palmnel | |
 | 霧の大陸 / 外側の大陸 / 忘れ去られた大陸 / 閉ざされた大陸 | Mist / Outer / Forgotten / Closed Continent | |
 | 輝く島 | Shining Island | |
-| 水 / 火 / 土 / 風のほこら | Water / Fire / Earth / Wind Shrine | |
+| 水 / 火 / 土 / 風の祠 | Water / Fire / Earth / Wind Shrine | |
 | テラ / ガイア / ブラン・バル / パンデモニウム | Terra / Gaia / Bran Bal / Pandemonium | |
 | 記憶の場所 / クリスタルワールド | Place of Memories / Crystal World | |
 | チョコボの森 / 入り江 / 空中庭園 / 桃源郷 | Chocobo's Forest / Inlet / Sky Garden / Paradise | the Fat Chocobo calls it a Shangri-la |
-| シーテンス氷原 / トリクアイキス平原 / ノルッチ高原 | Citence Ice Field / Triquaikis Plains / Norucci Highlands | |
+| シーテンス氷原 / トリクァイキス大平野 / ノールッチ高原 | Citence Ice Field / Triquaikis Plains / Norucci Highlands | |
 
 ## Vehicles, organizations, terms
 | Japanese | English | Note |
@@ -125,9 +125,9 @@ and whose English does not.
 | チョコグラフ / 模様のある石版 | Chocograph / Patterned Slab | |
 | クチバシLv | Beak Lv | |
 | 合成屋 | synthesis shop; synthesist (the person) | |
-| アクティブタイムイベント | Active Time Event (ATE) | |
+| ATE | ATE (Active Time Event) | |
 | まんまるカステラ | Roly-Poly Castella | |
-| 不揃いなもの達 etc. (plays) | 'I Want to Be Your Little Bird', 'Wishing on a Star', 'I Wanted to Be a Moogle 2' | |
+| 『君の小鳥になりたい』 etc. (plays) | 'I Want to Be Your Little Bird', 'Wishing on a Star', 'I Wanted to Be a Moogle 2' | |
 
 ## References inside the game
 - Pinnacle Rocks, 'The Story of the Heroes': Final Fantasy II (Josef, Nelly, Borghen, Adamantaimai,
