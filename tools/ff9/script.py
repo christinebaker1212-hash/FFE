@@ -20,7 +20,7 @@ def area_chars(objs):
     """Characters of the area font of a field/world file (from the glyph bitmaps)."""
     f = [o for _, t, _, o in objs if t == 0x0D]; tm = [o for _, t, _, o in objs if t == 0x04]
     if not f: return []
-    im, _, pos, _ = font.tim(tm[0]); y0 = pos[1] - 256; out = []
+    im, _, pos, _ = next(t for t in map(font.tim, tm) if t[2][0] == 896); y0 = pos[1] - 256; out = []
     for u, v, b2, b3 in font.table(f[0]):
         h = hashlib.sha1(font.glyph(im, (u, v - y0, b2, b3)).tobytes()).hexdigest()[:12]
         out.append(G['area'].get(h, '〓'))
