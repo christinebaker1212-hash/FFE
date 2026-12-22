@@ -79,9 +79,9 @@ def system(x):
         if c == ' ': px += 5; continue
         gx, gy = at[c]; t.i[y:y + 7, px:px + 8] = old[gy:gy + 7, gx:gx + 8]; px += 8
     return t.store()
-def cards(x):
-    """file 1100: "Please discard a card" of the card game"""
-    t = Tim(x, 0x64800); pal = t.pal[0]; r = np.s_[168:186, 136:256]; used = np.unique(t.i[r]); ok = np.zeros(256, bool); ok[used] = True
+def cards(x, at=0x64800):
+    """file 1100: "Please discard a card" of the card game; disc 4 has the same sheet once more in file 12100 (Blackjack after THE END)"""
+    t = Tim(x, at); pal = t.pal[0]; r = np.s_[168:186, 136:256]; used = np.unique(t.i[r]); ok = np.zeros(256, bool); ok[used] = True
     a = asset('discard'); f = np.linspace(1, .86, 18)[:, None, None]; c = a[..., None] * (np.array([30, 28, 21.]) * f); i = near(pal, c, ok); i[a < .06] = 0; m = box((18, 120), (0, 0, 120, 16)); m[:, :2] = False; t.i[r] = np.where(m, i, t.i[r]); return t.store()
 def continents(x):
     """files 10002/10006: names of the continents shown over the world map, each with a blurred glow"""
@@ -130,11 +130,12 @@ def wrong_disc(x):
     c = rgb(pal); ok = c.max(-1) - c.min(-1) <= 1; ok[1:7] = False; a = asset('wrongdisc')
     old = v[r]; t = near(pal, np.repeat(a[..., None] * 31, 3, 2), ok); keep = c[old].max(-1) - c[old].min(-1) > 3     # (coloured: the edge of the !!)
     v[r] = np.where(keep & (a < .05), old, t); x[0x20C:0x20C + v.size] = v.tobytes(); return bytes(x)
-FILES = (40, 41, 42, 43, 60, 1100, 10000, 10002, 10006, 12000, 12001)
+FILES = (40, 41, 42, 43, 60, 1100, 10000, 10002, 10006, 12000, 12001, 12100)
 def patch(fid, x):
     x = bytearray(x); n = len(x)
     if fid == 10000: system(x)
     elif fid == 1100: cards(x)
+    elif fid == 12100: cards(x, 0x89698)
     elif fid in (10002, 10006): continents(x)
     elif fid == 60: title(x)
     elif fid in (40, 41, 42, 43): discs(fid - 40, x)
