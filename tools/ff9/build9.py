@@ -6,7 +6,7 @@ import hashlib, json, multiprocessing as mp, os, re, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import img, font, ftext, script, stores, enc, disc, patches
+import img, font, ftext, script, stores, enc, disc, patches, places, labels
 from glyphtab import MAIN
 from xref import refs
 ROOT = os.path.normpath(HERE + '/../..'); SCR = ROOT + '/script/ff9'; ASSETS = ROOT + '/assets/ff9'
@@ -268,7 +268,8 @@ def build_code(d, SY):
                 F[f].u16(lo + 4 * k, a - lo); F[f].u16(lo + 4 * k + 2, (t.lines & 15) << 12 | min(t.w, 4095))
             else: a = sp[f].add(enc.header(t) + t.body, c[2], c[2] + 65536); setrec(F, c, k, a - c[2], t)
     print('resident: code to %X, strings free %d' % (code_end, pool.r[0][1] - pool.r[0][0]), {k: sum(b - a for a, b in s.r) for k, s in sp.items()})
-    return {k: bytes(c.b) for k, c in F.items()}
+    def spare(b): a = pool.add(b, RES, RES_END); return a
+    return {k: c.b for k, c in F.items()}, spare
 
 def tabn(c): return c[6]
 def setrec(F, c, k, off, t):
@@ -298,11 +299,22 @@ def files(d):
             LOG.extend(log)
             if y: out[dr, i] = y
             if dr == 5 and y: big.append((used, k, n))
+    for dr in (3, 4):                                         # place names in the event headers
+        for i, e in d.dirs[dr][2].items():
+            if e[3] and (y := places.patch(out.get((dr, i)) or d.file(dr, i))): out[dr, i] = y
+    for i, e in d.dirs[1][2].items():
+        if e[0] in (10002, 10006) and (y := places.regions(out.get((1, i)) or d.file(1, i))): out[1, i] = y
     assert max(big)[0] <= 0x2800, max(big)
     print('battle files, largest', sorted(big)[-5:], 'grown past their sectors', sum(u > l for u, _, l in big))
-    C = build_code(d, rows(SCR + '/system.json')); sheet, tab, _ = name_font(out[1, 21])
+    C, spare = build_code(d, rows(SCR + '/system.json')); sheet, tab, _ = name_font(out[1, 21])
+    T = labels.table(); used = set()                          # small menu labels
     for i, e in d.dirs[0][2].items():
-        if e[0] in C: out[0, i] = C[e[0]]
+        if e[0] in C: out[0, i] = bytes(C[e[0]])
+        if e[3] and (y := labels.patch(e[0], out.get((0, i)) or d.file(0, i), T, used, spare)): out[0, i] = bytes(y)
+    assert used == set(T), set(T) - used
+    x = bytearray(out[1, 21]); o = next(o for o in objects(x) if o[1:3] == (4, 10003)); q = o[3] + 8 + struct.unpack_from('<I', x, o[3] + 8)[0]
+    vx, vy, vw, vh = struct.unpack_from('<4H', x, q + 4); assert (vx, vw) == (960, 64); q += 12 + (384 - vy) * 128
+    x[q:q + 24 * 128] = labels.tiles(x[q:q + 24 * 128]); out[1, 21] = bytes(x)
     x = bytearray(C['m10001']); o = next(o for o in objects(x) if o[1:3] == (0, 20)); assert o[4] - o[3] == len(sheet); x[o[3]:o[4]] = sheet; out[1, 22] = bytes(x)
     e = bytearray(C['exe']); e[0xBC0:0xBC0 + 227] = tab[:227]
     return out, d.exe()[:0x800] + bytes(e)

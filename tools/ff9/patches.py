@@ -2,6 +2,7 @@
 import os, struct, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ff8'))
 import asm as A
+import labels
 
 EXE = 0x80010000; OV = 0x800A9800; MENU = 0x801EDF00
 
@@ -68,4 +69,40 @@ def apply(F, at):
     # battle command window: 108 wide instead of 66 (longest name 93), the labels sliding out of it likewise
     o = 0x800FB490 - OV; assert struct.unpack_from('<HH', b.b, o) == (66, 72); struct.pack_into('<H', b.b, o, 108)
     word(b, OV, 0x800EF290, A.addiu('v0', 'zero', 62), A.addiu('v0', 'zero', 104))
+    # the status screen copies the command names to its stack: use the shared copy instead (labels are repointed later)
+    st = F[56]; word(st, MENU, 0x801EE748, A.andi('v0', 'v1', 3), A.sw('v1', 0x260, 'sp')); word(st, MENU, 0x801EE74C, A.beq('v0', 'zero', 0x801EE74C, 0x801EE7AC), A.j(0x801EE7E0))
+    word(st, MENU, 0x801EE750, A.addiu('a0', 'sp', 0x260), A.addu('s1', 'zero', 'zero')); word(st, MENU, 0x801EE8BC, A.addiu('v0', 'sp', 0x260), A.lw('v0', 0x260, 'sp'))
+
+    # small menu font 8002A018: its own pitch for every character, small letters from tile row 2 (labels.py)
+    t = labels.pitches() + bytes([7]) * 128; exe.b[at - EXE:at - EXE + 256] = t; hi = at + 0x8000 >> 16; lo = (at & 0xFFFF) - (at & 0x8000) * 2
+    word(exe, EXE, 0x8002A0D4, A.sltiu('v0', 'v0', 26), A.sltiu('v0', 'v0', 30)); word(exe, EXE, 0x8002A0E8, A.addiu('v1', 'v0', -64), A.addiu('v1', 'v0', -32))
+    new = [A.lbu('v0', 0, 'a3'), A.addu('v1', 't2', 'zero'), A.lui('at', hi), A.addu('at', 'at', 'v0'), A.lbu('v0', lo, 'at'), A.sh('t3', -2, 't1'),
+           A.sh('a1', 0, 't1'), A.addu('t3', 't3', 'v0')]
+    new += [A.j(0x8002A1E0), A.nop()] + [A.nop()] * 5; new = struct.pack('<15I', *new); A.check_load_delay(new, 0x8002A1A4); word(exe, EXE, 0x8002A1A8, 0, 0)
+    exe.b[0x1A1A4:0x1A1A4 + 60] = new; at += 256
+    word(F[57], MENU, 0x801F44E4, A.sb('v0', 4, 's0'), A.sb('v0', 5, 's0'))         # "Slot 1"
+
+    # save menu: the place name of a slot may have 27 letters instead of 13 (28 bytes are stored); the work copy of the
+    # whole "area/room" stops at its buffer's 37 letters
+    sv = F[57]; word(sv, MENU, 0x801F90C8, A.slti('v0', 's2', 13), A.slti('v0', 's2', 27))
+    code, L = A.prog(at, [A.sltiu('at', 'a2', 38), lambda pc, L: A.bne('at', 'zero', pc, L['ok']), A.nop(), A.addiu('a2', 'zero', 37),
+                          'ok', A.j(0x80015D00), A.nop()])
+    word(sv, MENU, 0x801F9050, A.jal(0x80015D00), A.jal(at)); exe.b[at - EXE:at - EXE + len(code)] = code; at += len(code)
+    # card title: a name without a Shift-JIS copy (world map regions) is converted from its glyph codes; v1 keeps to 15 letters
+    code, L = A.prog(at, [A.lbu('v0', 0, 'a1'), A.nop(), A.sltiu('at', 'v0', 0x81), lambda pc, L: A.beq('at', 'zero', pc, L['plain']), A.nop(),
+        lambda pc, L: A.bne('v0', 'zero', pc, L['end']), A.nop(),
+        A.lui('a1', 0x8006), A.lw('a1', 0x7CD4, 'a1'), A.nop(), A.lw('a1', 0x1C, 'a1'), A.nop(), A.lw('a1', 0x80C, 'a1'),
+        'end', A.lbu('v0', 0, 'a0'), A.nop(), lambda pc, L: A.bne('v0', 'zero', pc, L['end']), A.addiu('a0', 'a0', 1), A.addiu('a0', 'a0', -1), A.addiu('v1', 'zero', 15),
+        'next', A.lbu('v0', 0, 'a1'), A.addiu('a1', 'a1', 1),
+        lambda pc, L: A.beq('v0', 'zero', pc, L['done']), A.sltiu('at', 'v0', 74), lambda pc, L: A.beq('at', 'zero', pc, L['done']), A.nop(),
+        A.addiu('at', 'zero', 47), lambda pc, L: A.beq('v0', 'at', pc, L['put']), A.addiu('a2', 'zero', 0x8144 - 0x10000),
+        A.addiu('at', 'zero', 15), lambda pc, L: A.beq('v0', 'at', pc, L['put']), A.addiu('a2', 'zero', 0x8140 - 0x10000),
+        A.sltiu('at', 'v0', 48), lambda pc, L: A.bne('at', 'zero', pc, L['put']), A.addiu('a2', 'v0', 0x8260 - 16 - 0x10000), A.addiu('a2', 'v0', 0x8281 - 48 - 0x10000),
+        'put', A.srl('at', 'a2', 8), A.sb('at', 0, 'a0'), A.sb('a2', 1, 'a0'), A.addiu('v1', 'v1', -1), lambda pc, L: A.bne('v1', 'zero', pc, L['next']), A.addiu('a0', 'a0', 2),
+        'done', A.jr('ra'), A.sb('zero', 0, 'a0'), 'plain', A.j(0x8006305C), A.nop()])
+    word(sv, MENU, 0x801F9444, A.jal(0x8006305C), A.jal(at)); exe.b[at - EXE:at - EXE + len(code)] = code; at += len(code)
+    # title of the memory card file and the names of the "next disc" files, Shift-JIS
+    for a, ja, en in ((0x801F4330, 'ＦＦ９／ファイル００／００：００／', 'ＦＦ９／Ｆｉｌｅ００／００：００／'),
+                      *((0x801F4318 - 24 * k, 'ＤＩＳＣ　%s～スタート' % n, 'ＤＩＳＣ%s～Ｓｔａｒｔ' % n) for k, n in enumerate('１２３４'))):
+        a -= MENU; ja, en = ja.encode('cp932'), en.encode('cp932'); assert sv.b[a:a + len(ja)] == ja and len(en) <= len(ja); sv.b[a:a + len(ja)] = en.ljust(len(ja), b'\0')
     return at

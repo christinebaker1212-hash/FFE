@@ -53,13 +53,49 @@ def serve(sock, cue, bios, root, speed='5', disp='77'):
             if word(q) >> 24 == 0 and word(q) >> 16 == 0x11:
                 word(q, 0x110000 | id); word(q + 4, e[2]); word(q + 8, e[3])
         jump(id, 2)
+    def field(id):
+        """Any field from a running one: rewrites the first neighbour map and its text in the map's sector list."""
+        import img as fimg, struct, importlib.util as iu
+        sp = iu.spec_from_file_location('ff9disc', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'disc.py')); disc = iu.module_from_spec(sp); sp.loader.exec_module(disc)
+        if 'D' not in env: env['D'] = fimg.FF9Disc(cue.replace('.cue', '.bin'))
+        D = env['D']
+        if 'TXT' not in env:                                    # field -> text file, from every map's own list
+            env['TXT'] = T = {}
+            for i, e in D.dirs[4][2].items():
+                if not e[3]: continue
+                x = D.file(4, i)
+                for o in disc.lists(x):
+                    n = struct.unpack_from('<H', x, o + 2)[0]
+                    for q in range(o + 4, o + 4 + 16 * n, 16):
+                        a, _, _, b = struct.unpack_from('<4I', x, q)
+                        if a >> 16 == 5 and b >> 16 == 6: T[a & 0xFFFF] = b & 0xFFFF
+        m = next(e for e in D.dirs[4][2].values() if e[0] == id); t = next((e for e in D.dirs[2][2].values() if e[0] == env['TXT'].get(id)), None)
+        p = word(0x8FA50 + 0x7E4) & 0x1FFFFF; n = word(p) >> 16; done = 0
+        for q in range(p + 4, p + 4 + 16 * n, 16):
+            w = word(q)
+            if w >> 16 == 5 and word(q + 8):
+                word(q, 0x50000 | id); word(q + 4, m[2]); word(q + 8, m[3]); word(q + 12, 0x60000 | t[0] if t else 0); done |= 1
+            if w >> 16 == 6 and t: word(q, 0x60000 | t[0]); word(q + 4, t[2]); word(q + 8, t[3]); done |= 2
+        jump(id); return done, t and t[0]
+    def call(fn, a0=0, a1=0, at=0x800477F0):
+        """Calls a game routine from the event loop (the common exit of all script commands) with a GDB breakpoint."""
+        import struct
+        J = lambda op, t: op << 26 | (t & 0xFFFFFFF) >> 2
+        d.poke(0x8D700, struct.pack('<5I', J(3, fn), 0, J(2, at), 0, 0))
+        g = d.gdb('g'); d.gdb('Z0,%x,4' % at); d.cont(); d.s.settimeout(20); r = d._reply(); d.s.settimeout(None)
+        g = d.gdb('g'); q = lambda i: g[8 * i:8 * i + 8]; W = lambda v: struct.pack('<I', v).hex()
+        R = [q(i) for i in range(len(g) // 8)]; R[4], R[5], R[37] = W(a0), W(a1), W(0x8008D700)
+        out = d.gdb('G' + ''.join(R)); d.gdb('z0,%x,4' % at); d.cont(); return r, q(37), out
+    def menu(id, sub=0):
+        """Script command MENU: 1 name entry, 2 shop, 4 save ..."""
+        return call(0x800323A8, id, sub)
     def k(*names, gap=.35, hold=.06):
         for n in names: d.key(n, hold, gap)
     while d.rambase() is None: time.sleep(.2)
     time.sleep(4)
     for w, n in d.windows():
         if 'Disc' in n: d.xdo('windowfocus', w)
-    env = dict(im=im, word=word, jump=jump, battle=battle, d=d, img=img, until=until, newgame=newgame, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
+    env = dict(im=im, word=word, jump=jump, battle=battle, field=field, call=call, menu=menu, d=d, img=img, until=until, newgame=newgame, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
     if os.path.exists(sock): os.unlink(sock)
     s = socket.socket(socket.AF_UNIX); s.bind(sock); s.listen(1)
     while d.p.poll() is None:

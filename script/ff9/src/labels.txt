@@ -1,0 +1,103 @@
+# Small 8x8 labels of the menus and the battle screen (tools/ff9/labels.py).  Japanese: ASCII and half-width kana, @ = hiragana
+# English: capitals, digits and signs are 7 px wide, small letters 2-6 px, { = 4 px gap, | = 10 px gap, ` = 5 px gap, } = narrow colon, ~ = narrow apostrophe
+# equipment slots: the colon stays in one column (35 px in Japanese)
+@ﾌﾞｷ   : = Weapon|}
+@ｱﾀﾏ  : = Head||}
+@ｳﾃﾞ   : = Arm||`}
+@ｶﾗﾀﾞ  : = Body||}
+ｱｸｾｻﾘ: = Accessory}
+@ｿｳﾋﾞ: = Equip}
+@ｽﾊﾞﾔｻ = Speed
+@ﾁｶﾗ = Strength
+@ﾏﾘｮｸ = Magic{Power
+@ｷﾘｮｸ = Spirit
+@ﾌﾞﾂﾘｺｳｹﾞｷ = Phys.Attack
+@ﾌﾞﾂﾘﾎﾞｳｷﾞｮ = Phys.Defense
+@ﾌﾞﾂﾘｶｲﾋ = Phys.Evasion
+@ﾏﾎｳﾎﾞｳｷﾞｮ = Magic{Defense
+@ﾏﾎｳｶｲﾋ = Magic{Evasion
+@ｺｳｹﾞｷﾘｮｸ = Attack{Power
+@ﾎﾞｳｷﾞｮﾘｮｸ = Defense{Power
+@ｶｲﾋﾘﾂ = Evasion{Rate
+# "Next [Lv] in"
+@ﾂｷﾞﾉ = Next
+@ﾏﾃﾞ = in
+# main menu window beside the characters
+ｽﾃｰﾀｽ = Status
+@ｾｲｼﾞｮｳ = Normal
+ @ｲｼﾞｮｳ = Abnormal
+# lasting status
+@ｾｷｶ = Petrify
+@ﾓｳﾄﾞｸ = Venom
+ｳｲﾙｽ = Virus
+@ﾁﾝﾓｸ = Silence
+@ｸﾗﾔﾐ = Blind
+@ﾒｲﾜｸ = Nuisance
+ｿﾞﾝﾋﾞ = Zombie
+# battle
+ﾃﾞｨｽｸｶﾊﾞｰ@ｶﾞﾋﾗｲﾃｲﾏｽ = The{disc{cover{is{open.
+ｽｷｯﾌﾟ = Skip
+@ﾎﾞｳｷﾞｮ = Guard
+ﾁｪﾝｼﾞ = Change
+# cards
+@ｼｮｼﾞｽｳ: = Owned}
+@ｼｭﾙｲ: = Types}
+ｺﾚｸﾀｰｽﾞﾚﾍﾞﾙ: = Collector{Level}
+# chocographs
+@ﾓｯﾃｲﾙ@ﾁｮｺｸﾞﾗﾌ: = Chocographs{Held}
+@ﾐﾂｹﾀ@ﾎﾟｲﾝﾄ   : = Points{Found|`{}
+@ｴﾗﾝﾀﾞ@ﾁｮｺｸﾞﾗﾌ = Chosen{Chocograph
+@ﾋﾂﾖｳﾅ@ｱﾋﾞﾘﾃｨ = Needed{Ability
+# config
+ｻｳﾝﾄﾞ = Sound
+ｽﾃﾚｵ = Stereo
+ﾓﾉﾗﾙ = Mono
+ｺﾝﾄﾛｰﾗ = Controller
+ﾉｰﾏﾙ = Normal
+ｶｽﾀﾑ = Custom
+ｶｰｿﾙ@ｷｵｸ = Cursor{Memory
+@ｼｮｷ = Initial
+@ｷｵｸ = Memory
+ｱｸﾃｨﾌﾞ = Active
+ｳｴｲﾄ = Wait
+ﾊﾞﾄﾙｶﾒﾗ = Battle{Camera
+ｵｰﾄ = Auto
+@ｺﾃｲ = Fixed
+ｷｬﾗｸﾀ@ｿｳｻ = Character{Control
+@ﾂｳｼﾞｮｳｲﾄﾞｳ = Normal{Movement
+@ｱﾙｸ = Walk
+ﾀﾞｯｼｭ = Dash
+ﾊﾞﾄﾙｽﾋﾟｰﾄﾞ = Battle{Speed
+ﾌｨｰﾙﾄﾞﾒｯｾｰｼﾞ = Field{Messages
+@ｵｿｲ = Slow
+@ﾊﾔｲ = Fast
+HEREｱｲｺﾝ = HERE Icon
+ｳｲﾝﾄﾞｳｶﾗｰ = Window{Color
+ｸﾗｼｯｸ = Classic
+ﾀｰｹﾞｯﾄｳｲﾝﾄﾞｳ = Target{Window
+@ﾂﾈﾆﾋｮｳｼﾞ = Always{Shown
+ﾊﾞｲﾌﾞﾚｰｼｮﾝ = Vibration
+# controller screen
+@ｹｯﾃｲ/ﾊﾅｽ/ｼﾗﾍﾞﾙ = Confirm/Talk/Check
+ｷｬﾝｾﾙ/ﾀﾞｯｼｭ = Cancel/Dash
+ﾒﾆｭｰ = Menu
+ｶｰﾄﾞ/ﾓｰｸﾞﾘ@ﾖﾋﾞﾀﾞｼ = Card/Call{Moogle
+ｶﾒﾗ@ｶｲﾃﾝ = Turn{Camera
+ｶﾒﾗ@ｺﾃｲ = Lock{Camera
+@ｼﾃﾝｷﾘｶｴ = Switch{View
+# save menu: the digits are written at fixed places
+ﾌｧｲﾙ00 = File00
+ｽﾛｯﾄ1 = Slot 1
+# shop, synthesis shop
+ｷﾞ   ﾙ: = Gil|`{{{}
+@ｿｳﾋﾞｽｳ: = Equipped}
+@ｺｽｳ: = Quantity}
+@ﾈﾀﾞﾝ: = Price}
+# after battle
+@ﾆｭｳｼｭ@ｷﾞﾙ = Gil{Obtained
+@ｹﾞﾝｻﾞｲﾉ@ｷﾞﾙ = Current{Gil
+# side labels
+@ｿｳﾋﾞ@ﾒﾆｭｰ = Equip{Menu
+ｱﾋﾞﾘﾃｨﾒﾆｭｰ = Ability{Menu
+ﾄﾗﾝｽｹﾞｰｼﾞ = Trance{Gauge
+@ﾋﾂﾖｳﾅ@ｱｲﾃﾑ = Needed{Items
