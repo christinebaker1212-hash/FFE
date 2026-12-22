@@ -135,7 +135,7 @@
 {"id": "133", "ja": "トット\n「まあ今更このような話をしても\n{F8}始まりませんでしたな{02:02}……{42}", "en": "Tot/\"Well, it will do no good to speak of it now...\"", "w": 151, "l": 3},
 {"id": "134", "ja": "{5B}トット\n「それでは、よろしく頼みますぞ", "en": "Tot/\"Then I shall leave the rest to you\"", "w": 147, "l": 2},
 {"id": "135", "ja": "{5B}{0D:240013FFFFFF}トット\n「{13}殿{02:02}……{42}", "en": "Tot/\"Sir @S...\"", "w": 36, "l": 2},
-{"id": "136", "ja": "{5B}トット\n「{13}殿は、姫さまの\n{F8}お着替えにご興味がおありかな?", "en": "Tot/\"Are you perhaps interested in seeing the princess change her clothes?\"", "w": 160, "l": 3},
+{"id": "136", "ja": "{5B}トット\n「{13}殿は、姫さまの\n{F8}お着替えにご興味がおありかな?", "en": "Tot/\"Sir @S... Are you perhaps interested in seeing the princess change her clothes?\"", "w": 160, "l": 3},
 {"id": "137", "ja": "{13}\n「そ、そのようなことは{02:02}……{42}", "en": "@S/\"I-I would never...\"", "w": 125, "l": 2},
 {"id": "138", "ja": "{13}\n「し、失礼いたしました!", "en": "@S/\"E-Excuse me!\"", "w": 112, "l": 2},
 {"id": "139", "ja": "ベアトリクス{02:02}……{42}", "en": "Beatrix...", "w": 73, "l": 1},

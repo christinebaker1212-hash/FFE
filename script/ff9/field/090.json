@@ -347,7 +347,7 @@
 {"id": "345", "ja": "{5A}バクー\n「ガハハハ、このボウズのほうが\n{F8}よっぽど素直な感情を持っているじゃねえか!", "en": "Baku/\"Gahahaha, this kid's got feelin's a whole lot more honest than yours!\"", "w": 212, "l": 3},
 {"id": "346", "ja": "{58}{0D:4A0010FFFFFF}ねぇ行こうよ、{10}!", "en": "Come on, let's go, @Z!", "w": 74, "l": 1},
 {"id": "347", "ja": "{58}ねぇったら!", "en": "Come on!", "w": 53, "l": 1},
-{"id": "348", "ja": "{10}\n「ああ、分かったよ", "en": "", "w": 90, "l": 2},
+{"id": "348", "ja": "{10}\n「ああ、分かったよ", "en": "@Z/\"Yeah, all right\"", "w": 90, "l": 2},
 {"id": "349", "ja": "{0D:830012FFFFFF}{10}\n「城へ行って、女王になる{12}に\n{F8}『がんばれよ』って応援してあげよう!", "en": "@Z/\"Let's go to the castle and cheer @D on for becoming queen! 'Hang in there', we'll say!\"", "w": 176, "l": 3},
 {"id": "350", "ja": "{58}うんっ!", "en": "Okay!", "w": 34, "l": 1},
 {"id": "351", "ja": "アレクサンドリア兵\n「船に乗れば城へ行けます", "en": "Alexandrian Soldier/\"You can go to the castle by boat\"", "w": 123, "l": 2},
