@@ -104,7 +104,7 @@
 {"id": "102", "ja": "冒険者\n「カードが足りないぜ", "en": "Adventurer/\"You don't have enough cards.\"", "w": 97, "l": 2},
 {"id": "103", "ja": "{10}\n「なになに{02:02}……{42}\n{F8}『母なる石に龍神の力を』??", "en": "@Z/\"Let me see... 'To the mother stone, the power of the dragon god'??\"", "w": 143, "l": 3},
 {"id": "104", "ja": "{0D:84000E00FFFFFF}{10}\n「なんか石を置く所みたいだけど{02:02}……{42}\n{F8}母なる石{02:02}……{42}?　{0E:00}のことか?", "en": "@Z/\"It looks like a place to put a stone, but... The mother stone...? Does it mean {0E:00}?\"", "w": 172, "l": 3},
-{"id": "105", "ja": "{03:1E001E}{0D:86000E004005FF1D0040064007FFFFFF}{0C}{0E:00}何個置きますか?(所持数：{40:05})\n　　{40:06}{40:07}個\n{3A}{3B}：個数増減\n{3C}{3D}：桁移動\n{60}：決定　{61}：やめる{0F:01}{09}", "en": "How many {0E:00} will you put in? (You have: {40:05})/{40:06}{40:07}/{3A}{3B}: change number/{3C}{3D}: move digit/{60}: confirm {61}: cancel", "w": 134, "l": 5},
+{"id": "105", "ja": "{03:1E001E}{0D:86000E004005FF1D0040064007FFFFFF}{0C}{0E:00}何個置きますか?(所持数：{40:05})\n　　{40:06}{40:07}個\n{3A}{3B}：個数増減\n{3C}{3D}：桁移動\n{60}：決定　{61}：やめる{0F:01}{09}", "en": "Put in how many {0E:00}? (Owned: {40:05})/{43:12}{40:06}{40:07}/{3A}{3B}: change number/{3C}{3D}: move digit/{60}: confirm {61}: cancel", "w": 134, "l": 5},
 {"id": "106", "ja": "{03:30002E}{0B}{0D:00004006FFFFFF}{0C}{26}{40:06}{09}", "en": "", "w": 0, "l": 1},
 {"id": "107", "ja": "{03:39002E}{0B}{0D:00004007FFFFFF}{0C}{26}{40:07}{09}", "en": "", "w": 0, "l": 1},
 {"id": "108", "ja": "{0D:70000E00FFFFFF}{10}\n「{02:02}……{42}何も起きないな{02:02}……{42}\n{F8}やっぱり{0E:00}は持って行こう", "en": "@Z/\"...Nothing's happening... I guess I'll take the {0E:00} with me after all.\"", "w": 119, "l": 3},

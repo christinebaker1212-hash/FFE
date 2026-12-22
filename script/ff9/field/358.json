@@ -872,7 +872,7 @@
 {"id": "870", "ja": "{5B}{5F:0000A0FF0000}{4F:0303}{0D:5A10FF8920FFFFFF}{0C}モリスン\n「いらっしゃいませ\n{F8}{08}　　代金と交換する\n{F8}　　パーティーを編成しなおす\n{F8}　　やめておく", "en": "Morrison/\"Welcome.\">>Trade money for things/Reorganize the party/Never mind", "w": 85, "l": 5},
 {"id": "871", "ja": "落書きがある", "en": "There is some graffiti.", "w": 64, "l": 1},
 {"id": "872", "ja": "{0D:1E0016FFFFFF}{48:1E0016FF}{16}3さい\n{48:3B00FF}モグ、3さい\n{48:3D00FF}おないどし!!", "en": "@E, age 3/Mog, age 3/Same age!!", "w": 61, "l": 3},
-{"id": "873", "ja": "{03:5A001E}{0C}えっと{02:02}……{42}結局、何人分くめばいいクポ?\n　　{40:06}{40:07}人\n{3A}{3B}:人数増減\n{3C}{3D}:桁移動\n{60}:決定　{61}:もう1度聞く{0F:01}{09}", "en": "Um...so in the end, water for how many people, kupo?/{40:06}{40:07} people/{3A}{3B}: change number/{3C}{3D}: move digit/{60}: confirm {61}: ask again", "w": 193, "l": 5},
+{"id": "873", "ja": "{03:5A001E}{0C}えっと{02:02}……{42}結局、何人分くめばいいクポ?\n　　{40:06}{40:07}人\n{3A}{3B}:人数増減\n{3C}{3D}:桁移動\n{60}:決定　{61}:もう1度聞く{0F:01}{09}", "en": "Um...so water for how many, kupo?/{43:12}{40:06}{40:07} people/{3A}{3B}: change number/{3C}{3D}: move digit/{60}: confirm {61}: ask again", "w": 193, "l": 5},
 {"id": "874", "ja": "{03:6C002E}{0B}{0D:00004006FFFFFF}{0C}{26}{40:06}{09}", "en": "", "w": 0, "l": 1},
 {"id": "875", "ja": "{03:75002E}{0B}{0D:00004007FFFFFF}{0C}{26}{40:07}{09}", "en": "", "w": 0, "l": 1},
 {"id": "876", "ja": "チモモ\n「ラニって人、いきだおれてたクポ\n{F8}助けてあげたら、ここに居着いちゃった\n{F8}もう悪いことはしないみたいだけど{02:02}……{42}", "en": "Chimomo/\"That person called Lani had collapsed by the road, kupo. We helped her, and now she's settled in here. It doesn't look like she'll do bad things anymore, but...\"", "w": 186, "l": 4}

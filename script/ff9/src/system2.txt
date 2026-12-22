@@ -467,8 +467,8 @@
 48 Choose where to place the card./{49:04}<You cannot place a card here.>/Choose another place./{61}{43:02}button to go back to choosing a card.
 49 Choose the card to battle./{49:04}<There is no card to battle here.>/Choose another place.
 50 Choose the 5 cards to use in the game.
-51 Owned:
-52 card(s)
+51 Owned:{F8}{F8}{F8}{F8}
+52  card(s)
 ## choco
 0 {43:FE}Chocograph
 1 Choose

@@ -890,7 +890,8 @@
 10 {43:10}Level: 
 11 HP: 
 12 {43:10}MP: 
-14 : weak point
+13 \/
+14  is its weak point
 ## btlsummon
 0  Sword
 1 Gravitational Object 199

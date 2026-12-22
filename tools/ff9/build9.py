@@ -6,7 +6,8 @@ import hashlib, json, multiprocessing as mp, os, re, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies, pics
+import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies, pics, tables
+from glyphtab import MAIN
 from glyphtab import MAIN
 from xref import refs
 ROOT = os.path.normpath(HERE + '/../..'); SCR = ROOT + '/script/ff9'; ASSETS = ROOT + '/assets/ff9'
@@ -46,11 +47,50 @@ def splice(x, a, b, new):
 def pad4(b): return bytes(b) + bytes(-len(b) % 4)
 
 # ---------------------------------------------------------------- text objects
-def text8(old, R, name):
+def carry(b, p):
+    """A Japanese string without words, unchanged but for the glyph codes."""
+    out = bytearray()
+    for k, v, at in ftext.tokens(b, p):
+        if k == 'c': out += bytes([0xF9, v[0]]) + v[1]
+        elif k == 'g': c = MAIN[v]; out += b'\xF9\x43\x09' if c == '　' else bytes(a[1] for a in enc.lex(c))
+        else: out.append({'nl': 0xF7, 'px': 0xF8, 'page': 0xFE, 'end': 0xFF}[k])
+    return bytes(out)
+
+# windows that draw the digit being changed on top of the digits of another window: (file, main) -> overlays
+DIGITS = {('023', 153): (154, 155), ('070', 204): (205, 206, 207), ('741', 204): (205, 206, 207), ('166', 105): (106, 107),
+          ('358', 873): (874, 875), ('945', 250): (251, 252), ('945', 275): (276,)}
+def digits(h, body):
+    """Screen position of every number 5-7 of a window (or of the gap left for a number)."""
+    X, Y = struct.unpack_from('<HB', h, h.index(b'\xF9\x03') + 2); x = y = 0; out = {}
+    for k, v, at in ftext.tokens(body, 0):
+        if k == 'g': x += enc.ADV[v]
+        elif k == 'nl': x = 0; y += 16
+        elif k == 'px': x += 1
+        elif k == 'c' and v[0] == 0x40: out[v[1][0]] = X + x, Y + y; x += 7
+        elif k == 'c' and v[0] == 0x43:
+            if v[1][0] == 0x24: out['gap'] = X + x, Y + y
+            x += v[1][0]
+        elif k == 'c' and v[0] in enc.ICONW: x += enc.ICONW[v[0]]
+    return out
+
+def text8(old, R, name, area):
     """Field/world object: u32 n, n x {header, lines<<12|width, text, 0}."""
     n = struct.unpack_from('<I', old, 0)[0]; out = bytearray(); rec = []; seen = {}
     for k in range(n):
-        r = R[str(k)]; t = enc.encode(r['ja'], r['en'], r['l']); h = enc.header(t, r['w'])
+        r = R[str(k)]
+        if not r['en'] and not re.search('[ぁ-んァ-ヶ一-龥…]', re.sub(r'\{[^}]*\}', '', r['ja'])):          # word tables, counters, blanks
+            a, wl, b, _ = struct.unpack_from('<4H', old, 4 + 8 * k); h = old[4 + a:4 + b]
+            m = next((m for (f, m), o in DIGITS.items() if f == name and k in o), None)
+            if m is not None:
+                q = R[str(m)]; q = enc.encode(q['ja'], q['en'], q['l']); assert q.lines == R[str(m)]['l'], (name, m, q.lines)
+                q = digits(enc.header(q, R[str(m)]['w']), bytes(q.body)); v = int(re.search(r'\{40:(..)\}', r['ja'])[1], 16)
+                i = h.index(b'\xF9\x03') + 2; h = h[:i] + struct.pack('<HB', *q[v if v in q else 'gap']) + h[i + 3:]
+            if r['ja'] == '{04}': body = tables.convert(old, 4 + b, area)
+            else: body = carry(old, 4 + b)
+            key = (h, body)
+            if key not in seen: seen[key] = len(out); out += h + body
+            o = seen[key]; rec.append(struct.pack('<4H', 8 * n + o, wl, 8 * n + o + len(h), 0)); continue
+        t = enc.encode(r['ja'], r['en'], r['l']); h = enc.header(t, r['w'])
         key = (h, t.body)
         if key not in seen: seen[key] = len(out); out += h + t.body
         o = seen[key]; rec.append(struct.pack('<4H', 8 * n + o, (t.lines & 15) << 12 | min(t.w, 4095), 8 * n + o + len(h), 0))
@@ -111,10 +151,20 @@ def battle_help(i, r):
     if len(LOG) > n: del LOG[n:]; t = parchment(i, dict(r, en=r['en'].replace('/', ' ')), HELP, ((0, 16), (1, 16)))
     return t
 
+def codes(r):
+    """A row of codes, icons, digits and signs only: the bytes of the Japanese."""
+    t = enc.Text(); t.hdr = []; t.vlist = []; t.w = r['w']; t.ink = t.w; t.lines = r['l']; t.body = bytearray()
+    for m in re.finditer(r'\{([0-9A-F]{2})(?::([0-9A-F]*))?\}|(\n)|(.)', r['ja']):
+        if m[1]: t.body += bytes([0xF9, int(m[1], 16)]) + bytes.fromhex(m[2] or '')
+        elif m[3]: t.body.append(0xF7)
+        else: t.body += bytes(a[1] for a in enc.lex(m[4]) if a[0] == 'g')
+    t.body = bytes(t.body) + b'\xFF'; return t
+
 def one(i, r, strict=True):
     if i in NAMES: r = dict(r, en=NAMES[i])
     if i in GRID:
         t = enc.Text(); t.hdr = []; t.vlist = []; t.body = bytes(enc.grid(GRID[i])) + b'\xFF'; t.w = r['w']; t.lines = 1; return t
+    if not r['en'] and r['ja'].strip(' ') and not re.search('[ぁ-んァ-ヶ一-龥…]', r['ja']): return codes(r)
     j = max(1, r['l'], r['ja'].count('\n') + 1 if strict else 1)
     if i.startswith('keylong:') and r['en']: return parchment(i, r)
     if i.split(':')[0] in ('itembtl', 'cmdhelp', 'abilhelp') and r['en']: return battle_help(i, r)
@@ -340,7 +390,7 @@ def one_file(a):
     if not o: return dr, i, k, None, [], 0, len(x)
     assert len(o) == 1; old = x[o[0][0]:o[0][1]]
     if dr == 5: new = pad4(text4(BATTLE[k], ['%d:%d' % (k, q) for q in range(struct.unpack_from('<I', old, 0)[0])]))
-    else: name = '%03d' % k if dr == 2 else 'world'; new = text8(old, rows('%s/field/%s.json' % (SCR, name)), name)
+    else: name = '%03d' % k if dr == 2 else 'world'; new = text8(old, rows('%s/field/%s.json' % (SCR, name)), name, script.area_chars([(None, t, q, x[a:b]) for _, t, q, a, b in objects(x)]))
     y = splice(x, *o[0], new); return dr, i, k, y, list(LOG), max(b for *_, a, b in objects(y)), len(x)
 
 def picture(a): return a[0], pics.patch(a[1], a[2])
