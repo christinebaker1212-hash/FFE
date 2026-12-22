@@ -8,7 +8,7 @@
 6 The most heartrending <love story>, now.../Love Story/<'I Want to Be Your Kitten'/>"Cursed fate, memories that won't fade.../Dream and reality, and life and death."
 7 "Bro's medicines always work great/on anything! They're amazin', bro!/All except the <love potion>... Ah!?/Don't you ever tell Sis about this, bro!"/=Marcus=
 8 "While dreams have no end, neither/does the road. If there is aught/that bars it, it is the 'fear'/within you, and that alone."/=Fratley the Iron Tail=
-9 "And turn that 'fear' into advance./Ye weak, look not back at your tails./Ye brave, let not your whiskers be wet."/=Fratley the Iron Tail=
+9 "Now turn that 'fear' into a way forward./Ye weak, look not back at your tails./Ye brave, let not your whiskers be wet."/=Fratley the Iron Tail=
 10 "That...on yer head... Y'know, that.../...pompom... Wanna touch it..."/=Baku, talking in his sleep=
 11 <"Kupo~, kupupu, kupokupipoo.../Po... Kupo!? Guppii~!!/Fugafuga... Fugafuga... Gupo!"/>=Mogta=
 12 'In time the hour of parting comes./Therefore cherish one another now.'/=Warning inscribed on the bell=/
@@ -46,7 +46,7 @@
 45 "Blue water changes on with time./It shifts, it flows, it drifts./Gently singing of the quiet hours,/it is the same as this life of ours."/=Katsumi the Heaven Keeper=
 46 "The yellow earth is harsh at times,/but at times it is kind./Stand on the earth and know its body./Walk upon the earth and know its heart."/=Katsumi the Heaven Keeper=
 47 "The green tree is all blessings./It brings forth life and nurtures living./To pray to the tree, held by the tree,/and so pass our days: that is our life."/=Katsumi the Heaven Keeper=
-48 'The Aries lot, there were twelve in all./To win Virgo's heart for their own,/they all thought of this and that./Aries set out on a journey east.'/=The Stellazio Story=
+48 'Aries and friends were twelve in all./To win Virgo's heart for their own,/they all thought of this and that./Aries set out on a journey east.'/=The Stellazio Story=
 49 'Taurus, he had one idea:/a present of something for Virgo./Over fields and hills, what he found was/the first star shining in the evening sky.'/=The Stellazio Story=
 50 'Gemini thought beside the stream./I'll send her a lovely song from here./I don't know where she might be,/but I hope that it will reach you.'/=The Stellazio Story=
 51 'Cancer, to the cape where Virgo was,/went straight ahead as fast as could be./Soon the sun will sink in the sea./And then will I get to see you?'/=The Stellazio Story=

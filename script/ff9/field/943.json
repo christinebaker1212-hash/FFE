@@ -420,7 +420,7 @@
 {"id": "418", "ja": "シド\n「こうなったら意地でもヒルダを探しに行くのじゃ!", "en": "Cid/\"Now I'm going to go and find Hilda, whatever it takes!\"", "w": 233, "l": 2},
 {"id": "419", "ja": "シド\n「ワシもつれて行け!\n{F8}全員会議室に集めるケロ!", "en": "Cid/\"Take me with you! Gather everyone in the conference room, ribbit!\"", "w": 120, "l": 3},
 {"id": "420", "ja": "{10}\n「あーあ{02:02}……{42}\n{F8}なんてこった{02:02}……{42}", "en": "@Z/\"Oh boy... What a mess...\"", "w": 79, "l": 3},
-{"id": "421", "ja": "文臣オルベルタ\n「皆さまおそろいですかな?", "en": "Minister Olberta/\"Is everyone here? Now, His Highness has something to say...\"", "w": 131, "l": 2},
+{"id": "421", "ja": "文臣オルベルタ\n「皆さまおそろいですかな?", "en": "Minister Olberta/\"Is everyone here?\"", "w": 131, "l": 2},
 {"id": "422", "ja": "文臣オルベルタ\n「それでは殿下よりお話が{02:02}……{42}", "en": "Minister Olberta/\"Now, His Highness has something to say...\"", "w": 140, "l": 2},
 {"id": "423", "ja": "{13}\n「な{02:02}……{42}なんと!\n{F8}今度はカエルのお姿に!?", "en": "@S/\"Wh-What! Now he has the form of a frog!?\"", "w": 121, "l": 3},
 {"id": "424", "ja": "シド\n「なんとかして人間に戻ろうとしたが、\n{F8}失敗してしまったケロ{02:02}……{42}", "en": "Cid/\"I tried to turn back into a human somehow, but it failed, ribbit...\"", "w": 178, "l": 3},

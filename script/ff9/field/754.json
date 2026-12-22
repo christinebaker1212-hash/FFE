@@ -133,7 +133,7 @@
 {"id": "131", "ja": "{5A}バクー\n「もっとも、あまり気にしちゃ\n{F8}いないけどよ、ガハハハハハハ!", "en": "Baku/\"Not that I was all that bothered about it, gahahahahaha!\"", "w": 147, "l": 3},
 {"id": "132", "ja": "{10}\n「ボス!　“あいつ”ってのは、\n{F8}ベアトリクスのことじゃないのか!?", "en": "@Z/\"Boss! Is 'that one' Beatrix!?\"", "w": 161, "l": 3},
 {"id": "133", "ja": "{0C}あっ!", "en": "Ah!", "w": 25, "l": 1},
-{"id": "134", "ja": "{5F:9CFF96000000}ブルツェン(プルート隊No.2)\n「う～ん、どこから手をつけてよいものか\n{F8}すごく迷ってしまいます{02:02}……{42}", "en": "Blutzen (Pluto Squad No.2)/\"Hmmm, I am terribly at a loss as to where to begin...\"", "w": 190, "l": 3},
+{"id": "134", "ja": "{5F:9CFF96000000}ブルツェン(プルート隊No.2)\n「う～ん、どこから手をつけてよいものか\n{F8}すごく迷ってしまいます{02:02}……{42}", "en": "Blutzen (Pluto Squad No.2)/\"Hmmm, I really can't decide where I ought to begin...\"", "w": 190, "l": 3},
 {"id": "135", "ja": "コッヘル(プルート隊No.3)\n「こりゃ、かたづけるのが\n{F8}思ったより大変そうだなあ{02:02}……{42}", "en": "Kochel (Pluto Squad No.3)/\"This looks like it's going to be harder to clean up than I thought...\"", "w": 143, "l": 3},
 {"id": "136", "ja": "{5F:9CFF96000000}バイロイト(プルート隊No.6)\n「はやく塔を建て直して、また毎日、\n{F8}健康のために塔に登りたいなぁ{02:02}……{42}", "en": "Bayreuth (Pluto Squad No.6)/\"I want to rebuild the tower soon, and climb it every day for my health again...\"", "w": 167, "l": 3},
 {"id": "137", "ja": "ラウダ(プルート隊No.4)\n「僕は将来、アレクサンドリア復興記を書こうと\n{F8}思っているんです、みんなを勇気づけるために!!", "en": "Lauda (Pluto Squad No.4)/\"In the future, I'm thinking of writing a Chronicle of the Rebuilding of Alexandria, to give everyone courage!!\"", "w": 228, "l": 3},

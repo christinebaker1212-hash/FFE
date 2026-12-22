@@ -125,7 +125,7 @@
 123 It awakens the power inside you.
 124 A hat of noble lineage, handed down from times of old./0Ice
 125 A hat that lets you move quickly.
-126 A hat handed down from a foreign land./2Fire, Lightning, Water
+126 A hat that came from a foreign land./2Fire, Lightning, Water
 127 A bright red hat./^Fire
 128 A hairpin imbued with magic power./^Water
 129 A crown that gives off a mysterious light./0Wind
@@ -395,7 +395,7 @@
 36 A <rare item> obtained in Lindblum./The autograph of Lowell, the star.
 37 A <rare item> obtained in Lindblum./The costume the star was wearing.
 38 A <rare item> that moogles love.
-39 A <rare item> of unknown use./Obtained at an auction./They say it raises your fighting spirit, supposedly...
+39 A <rare item> of unknown use./Obtained at an auction./It raises your fighting spirit, or so they say...
 40 A <rare item> of unknown use./Obtained at an auction./It seems to be quite old...
 42 A <rare item> of unknown use./Obtained at an auction./It seems to have come through thieves' channels...
 43 A <rare item> of unknown use./Obtained at an auction./It seems to have something to do with Gogo...
