@@ -29,5 +29,6 @@
 {"id": "salamander:title", "ja": "過信", "en": "Overconfidence"},
 {"id": "salamander:quote", "ja": "自分が 何をしたいか/何が出来るのか/今 その答えを出せというのか…", "en": "What do I want to do?/What can I do?/You're telling me/to give the answer/now...?"},
 {"id": "eiko:title", "ja": "孤独", "en": "Solitude"},
-{"id": "eiko:quote", "ja": "大丈夫だなんて思わないで…/一人でいると さみしさが/いっぱいやってくるの…", "en": "Don't go thinking/I'm all right.../When I'm alone,/the loneliness/comes pouring in..."}
+{"id": "eiko:quote", "ja": "大丈夫だなんて思わないで…/一人でいると さみしさが/いっぱいやってくるの…", "en": "Don't go thinking/I'm all right.../When I'm alone,/the loneliness/comes pouring in..."},
+{"id": "wrongdisc", "ja": "正しいディスクが/入っていません", "en": "The correct disc/is not inserted"}
 ]

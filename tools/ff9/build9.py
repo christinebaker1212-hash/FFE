@@ -419,6 +419,7 @@ def files(d):
     T = labels.table(); used = set()                          # small menu labels
     for i, e in d.dirs[0][2].items():
         if e[0] in C: out[0, i] = bytes(C[e[0]])
+        if e[0] == 62: out[0, i] = pics.wrong_disc(out.get((0, i)) or d.file(0, i))
         if e[3] and (y := labels.patch(e[0], out.get((0, i)) or d.file(0, i), T, used, spare)): out[0, i] = bytes(y)
     assert used == set(T), set(T) - used
     x = bytearray(out[1, 21]); o = next(o for o in objects(x) if o[1:3] == (4, 10003)); q = o[3] + 8 + struct.unpack_from('<I', x, o[3] + 8)[0]

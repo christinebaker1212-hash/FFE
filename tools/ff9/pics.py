@@ -124,6 +124,12 @@ def portraits(n, x):
         for i, b in enumerate(KANJI[k][1:]): b = box(l.shape, b); m |= b & grow((l >= KANJI[k][0]) & b, 3 if i else 5)
         out = heal(a, m); c = A[k * 224:k * 224 + 224]; s = np.clip(blur(c, 2, 2) * 1.5, 0, .72)[..., None]; out = out * (1 - s); out = out * (1 - c[..., None]) + 31 * c[..., None]
         t.i = np.where(np.abs(out - a).max(-1) > .01, c15(out) | v & 0x8000, v).astype('<u2'); t.store()
+def wrong_disc(x):
+    """overlay 62: the warning after "please insert this disc" when another disc is in (256 colours, 194 x 168, without a TIM header)"""
+    x = bytearray(x); pal = np.frombuffer(bytes(x[0xC:0x20C]), '<u2'); v = np.frombuffer(bytes(x[0x20C:0x20C + 194 * 168]), 'u1').reshape(168, 194).copy(); r = np.s_[70:107, 38:128]
+    c = rgb(pal); ok = c.max(-1) - c.min(-1) <= 1; ok[1:7] = False; a = asset('wrongdisc')
+    old = v[r]; t = near(pal, np.repeat(a[..., None] * 31, 3, 2), ok); keep = c[old].max(-1) - c[old].min(-1) > 3     # (coloured: the edge of the !!)
+    v[r] = np.where(keep & (a < .05), old, t); x[0x20C:0x20C + v.size] = v.tobytes(); return bytes(x)
 FILES = (40, 41, 42, 43, 60, 1100, 10000, 10002, 10006, 12000, 12001)
 def patch(fid, x):
     x = bytearray(x); n = len(x)

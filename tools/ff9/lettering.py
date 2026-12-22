@@ -49,6 +49,9 @@ def continents():
 def small():
     a = np.zeros((18, 120), 'f4'); print('discard', place(a, T['discard'], 'caladea', 12.5, 60, 13, 'c', sx=.94)); save('discard', np.clip(a * 1.15, 0, 1))
     a = np.zeros((26, 120), 'f4'); print('disc', place(a, T['disc'], 'serif', 17, 1, 17, sx=.8)); save('disc', np.clip(a * 1.3, 0, 1))
+    a = np.zeros((37, 90), 'f4')
+    for i, t in enumerate(T['wrongdisc'].split('/')): print('wrongdisc', place(a, t, 'serif', 14, 45, 13 + 17 * i, 'c', sx=.96))
+    save('wrongdisc', np.clip(a * 1.3, 0, 1))
 #            title: x, baselines, side, size; quote: x, first baseline, side
 CARDS = [('zidane', 12, 34, 'l', 32, 310, 24, 'r'), ('vivi', 310, 32, 'r', 30, 8, 96, 'l'), ('steiner', 10, 32, 'l', 28, 312, 22, 'r'), ('quina', 310, 32, 'r', 30, 8, 24, 'l'),
          ('dagger', 310, 32, 'r', 30, 8, 24, 'l'), ('freya', 12, 34, 'l', 30, 312, 24, 'r'), ('salamander', 312, 32, 'r', 24, 8, 58, 'l'), ('eiko', 10, 34, 'l', 30, 312, 60, 'r')]
