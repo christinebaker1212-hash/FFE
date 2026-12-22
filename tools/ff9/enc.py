@@ -17,14 +17,24 @@ SYM = {'note': 133, 'rarr': 134, 'dia': 137, 'larr': 141, 'uarr': 143, 'heart': 
 EXTRA = ['orn', 'pis', 'omega', 'club', 'clubo', 'r2']            # codes 178...
 EXTRA_SRC = {'orn': '4ebe39ef1bff', 'pis': 'fab98109167e', 'omega': '0c4971c7e941', 'club': '89d434faa6d1',
              'clubo': 'b7300f3765eb', 'r2': 'Ⅱ'}
-NGLYPH = 178 + len(EXTRA)
+LIGS = ['Sa', 'la', 'ma', 'nd', 'er', 'St']     # letter pairs in one glyph: name entry has six places a name
+EXTRA += LIGS; NGLYPH = 178 + len(EXTRA)
 SYM.update({n: 178 + i for i, n in enumerate(EXTRA)})
-ADV = [g['advance'] for g in FONT] + [11, 11, 11, 11, 11, 11]     # EXTRA advances: set by the builder
+ADV = [g['advance'] for g in FONT] + [11] * len(EXTRA)     # EXTRA advances: set by the builder
 SPEED = 2.0            # typing speed-up built into the exe's table (English glyphs per Japanese glyph)
 APOS = {'em', 'cause', 'bout', 's', 'un', 'round', 'rouuund', 'tis', 'twas', 'til', 'neath', 'k', 'n', 'never', 'kinda'}
 VAR = {0x06, 0x0E, 0x40, 0x70} | set(range(0x10, 0x1C))
 NAMES = tr.NAMES
 ICONW = None           # set by icons()
+
+CAP = list(range(80, 100)) + [120, 121, 124]; LOW = list(range(100, 120)) + [122, 123, 125]     # accented letters
+def grid(which):
+    """Name entry pages: 6 rows of 15 (capitals first / small letters first), 4 rows of 15 (as the Japanese)."""
+    c = lambda t: [CODE[x] for x in t]; dig = c("0123456789") + c("-.'&!")
+    if which == 2: return c('ABCDEFGHIJKLMNOPQRSTUVWXYZ    0123456789!?;+-*/%&=•.,:~“”() ')
+    a, b = (c('ABCDEFGHIJKLMNOPQRSTUVWXYZ'), CAP) if which == 0 else (c('abcdefghijklmnopqrstuvwxyz'), LOW)
+    out = a + c("    ") + c(' ' * 15) + b + c(' ' * 7) + dig
+    assert len(out) == 90; return out
 
 def icons(exe):
     """Widths of the button icons, from the tables the drawing code uses (exe without its header)."""
@@ -127,7 +137,8 @@ def fill(ws, W, ind):
 def fixed(line): return any(a[0] == 'c' and a[1] in (0x44, 0x49, 0x4A, 0x71) for a in line)
 
 def wrap(paras, jl, least=3):
-    """paras: [(atoms, indent of its continuation lines)] -> lines, balanced; jl = lines of the Japanese."""
+    """paras: [(atoms, indent of its continuation lines)] -> lines, balanced; jl = lines of the Japanese,
+    least = line count always allowed (3 for speech; menus keep to the Japanese count)"""
     if not paras: return []
     ws = [None if fixed(p) else words(p) for p, _ in paras]
     def run(W): return [[p] if w is None else fill(w, W, i) for (p, i), w in zip(paras, ws)]
@@ -160,7 +171,7 @@ ONE = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]*))?\}')
 class Text:
     """One encoded string: .head (header codes), .body, .w, .lines"""
 
-def encode(ja, en, jl=1, ratio=None):
+def encode(ja, en, jl=1, ratio=None, strict=False):
     jp0 = ja.split('{08}')[0]
     head = tr.HEAD.match(ja); head = head[0] if head else ''
     rest = ja[len(head):]
@@ -217,7 +228,7 @@ def encode(ja, en, jl=1, ratio=None):
             if g and g[0] == ('g', 45) and not ind: ind = ADV[45]; first = 0
             paras.append((l, ind, first))
             if ind and g and (g[-1] == ('g', 127) or ('g', 127) in g): ind = 0
-        W = wrap([([('c', 0x43, bytes([f]))] + l if f and l and not cf else l, i) for (l, i, f), cf in zip(paras, cen)], jl - len(opts), min(3, max(1, 13 - len(opts))))
+        W = wrap([([('c', 0x43, bytes([f]))] + l if f and l and not cf else l, i) for (l, i, f), cf in zip(paras, cen)], jl - len(opts), 1 if strict else min(3, max(1, 13 - len(opts))))
         lines = []
         for k, (ls, (l, i, f), cf) in enumerate(zip(W, paras, cen)):
             for q, x in enumerate(ls):
@@ -234,7 +245,7 @@ def encode(ja, en, jl=1, ratio=None):
             v = b''.join(bytes([a[1]]) + (a[2][1:] if a[1] == 6 else a[2]) for a in x if a[0] == 'c' and a[1] in VAR)
             w = width(x); T_.x = w; ink = max(ink, estw(x))
             if cf and visible(x): body += b'\xF9\x48' + struct.pack('<H', w) + v + b'\xFF'
-            if v or (op and has4F): vlist.append((w | (op << 12 if has4F else 0), v))
+            if v or (op and has4F and op < 16): vlist.append((w | (op << 12 if has4F and op < 16 else 0), v))
             else: fixedw = max(fixedw, w)
             for a in x:
                 if a[0] == 'g': body.append(a[1])

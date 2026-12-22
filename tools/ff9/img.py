@@ -51,7 +51,7 @@ class FF9Disc:
 def db_parse(x, base=0):
     """0xDB container: u8 0xDB, u8 count, u16 0, then count u32 {type<<24 | offset from this word}.
     Each object: u8 type, u8 count, u16 pad, u16 ids[count] (padded to 4), u32 offsets[count+1]
-    (each relative to its own word). Yields (type, id, start, end)."""
+    (each relative to its own word, the last one, the end, to the first word). Yields (type, id, start, end)."""
     if len(x) < base + 4 or x[base] != 0xDB: return
     for k in range(x[base + 1]):
         p = base + 4 + 4 * k
@@ -60,5 +60,5 @@ def db_parse(x, base=0):
         t, c = x[o], x[o + 1]
         ids = struct.unpack_from('<%dH' % c, x, o + 4)
         q = o + 4 + (2 * c + 3) // 4 * 4
-        offs = [(q + 4 * i) + (struct.unpack_from('<I', x, q + 4 * i)[0] & 0xFFFFFF) for i in range(c + 1)]
+        offs = [q + (4 * i if i < c else 0) + (struct.unpack_from('<I', x, q + 4 * i)[0] & 0xFFFFFF) for i in range(c + 1)]
         for i in range(c): yield t, ids[i], offs[i], offs[i + 1]
