@@ -259,7 +259,7 @@ def encode(ja, en, jl=1, ratio=None, strict=False, cap=None):
             if not first: body.append(0xF7)
             first = False
             if op == 1: body += b'\xF9\x08'
-            v = b''.join(bytes([a[1]]) + (a[2][1:] if a[1] == 6 else a[2]) for a in x if a[0] == 'c' and a[1] in VAR)
+            v = b''.join(bytes([a[1]]) + (bytes([a[2][0] << 4 | a[2][1]]) if a[1] == 6 else a[2]) for a in x if a[0] == 'c' and a[1] in VAR)
             w = width(x); T_.x = w; ink = max(ink, estw(x))
             if cf and visible(x): body += b'\xF9\x48' + struct.pack('<H', w) + v + b'\xFF'
             if strict: fixedw = max(fixedw, w)                  # menus: no 0D lists, the code adds the names itself

@@ -129,7 +129,10 @@ class Duck:
         with open('/proc/%d/mem' % pid, 'rb') as f: f.seek(base + (addr & 0x1FFFFF)); return f.read(n)
     def poke(self, addr, data):
         pid, base = self.rambase()
-        with open('/proc/%d/mem' % pid, 'r+b', 0) as f: f.seek(base + (addr & 0x1FFFFF)); f.write(data)
+        try:
+            with open('/proc/%d/mem' % pid, 'r+b', 0) as f: f.seek(base + (addr & 0x1FFFFF)); f.write(data)
+        except OSError:                                          # the page holds compiled code and is write-protected: ask the emulator
+            self.gdb('M%x,%x:%s' % (0x80000000 | addr & 0x1FFFFF, len(data), data.hex())); self.cont()
     def mem(self, addr, n):
         out = b''
         while n > 0:

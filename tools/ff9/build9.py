@@ -281,7 +281,7 @@ def symbols():
 # ---------------------------------------------------------------- executable and overlays
 # groups whose strings live in the resident pool, shared by every overlay; the rest stay in their overlay
 SHARED = {'item', 'keyitem', 'itemhelp', 'abil', 'abilhelp', 'support', 'cmd'}
-MOVED = {'names', 'menu', 'card', 'savedisc', 'debug', 'cardgame', 'poem', 'choco', 'config', 'cardmenu', 'save', 'party', 'nameent'}
+MOVED = {'btltarget', 'names', 'menu', 'card', 'savedisc', 'debug', 'cardgame', 'poem', 'choco', 'config', 'cardmenu', 'save', 'party', 'nameent'}
 
 class Code:
     """A code file with its load address."""
