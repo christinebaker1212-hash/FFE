@@ -677,7 +677,7 @@
 {"id": "675", "ja": "チモモ\n「{15}って人\n{F8}ず～っと釣りしてたけど", "en": "Chimomo/\"That person called @Q was fishing the whole, whole time, but...\"", "w": 109, "l": 3},
 {"id": "676", "ja": "チモモ\n「『みんながいないアル!』\n{F8}『おいていかれたアル!』\n{F8}って言って{02:02}……{42}", "en": "Chimomo/\"then came 'Everybody is gone!' and 'I am left behind!'...\"", "w": 124, "l": 4},
 {"id": "677", "ja": "チモモ\n「『およいで帰るアル!!』\n{F8}って海に飛びこんだきりクポ", "en": "Chimomo/\"and then 'I go home swimming!!' and jumped into the sea, and that was it, kupo.\"", "w": 131, "l": 3},
-{"id": "678", "ja": "{5F:0000C0FF0000}{5B}{11}\n「{02:02}……{42}ここに来てから\n{F8}ず～っと、静かなんだ", "en": "@V/\"...I've been quiet...ever since we came here.\"", "w": 102, "l": 3},
+{"id": "678", "ja": "{5F:0000C0FF0000}{5B}{11}\n「{02:02}……{42}ここに来てから\n{F8}ず～っと、静かなんだ", "en": "@V/\"...It's been quiet...the whole time since we came here.\"", "w": 102, "l": 3},
 {"id": "679", "ja": "{0D:590010FFFFFF}{16}\n「{10}、聞いて欲しいの", "en": "@E/\"@Z, I want you to listen to me.\"", "w": 89, "l": 2},
 {"id": "680", "ja": "{0D:6D0016FFFFFF}{16}\n「おじいさんたちは、{16}が\n{F8}16歳の大人になるまで\n{F8}村をはなれないように、って{02:02}……{42}", "en": "@E/\"Grandpa and the others said that until @E's an adult of 16, I mustn't leave the village...\"", "w": 152, "l": 4},
 {"id": "681", "ja": "{0D:930010FFFFFF}{16}\n「でも、{16}は、\n{F8}{10}たちが行くところに行きたいの!\n{F8}しんけんに考えたの!!", "en": "@E/\"But @E wants to go where you guys are going, @Z! I thought about it seriously!!\"", "w": 147, "l": 4},

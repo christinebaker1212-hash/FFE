@@ -391,7 +391,7 @@
 {"id": "389", "ja": "{58}{10}\n「な、何だい、あらたまって{02:02}……{42}", "en": "@Z/\"Wh-What is it, so formal all of a sudden...\"", "w": 146, "l": 2},
 {"id": "390", "ja": "{5B}{13}\n「アレクサンドリアを無事脱出し、姫さまを\n{F8}トット先生のもとへ送り届けてはくれぬか?", "en": "@S/\"Will you get safely out of Alexandria, and bring the princess to Doctor Tot?\"", "w": 201, "l": 3},
 {"id": "391", "ja": "{5B}{13}\n「トット先生なら、この荒んだアレクサンドリアを\n{F8}救うための良い手立てを考えてくれるはずだ{02:02}……{42}", "en": "@S/\"Doctor Tot will surely think of a good way to save this ravaged Alexandria...\"", "w": 227, "l": 3},
-{"id": "392", "ja": "{58}{10}\n「わかったぜ!\n{F8}その心意気、オレが引き受けた!", "en": "@Z/\"Got it! That spirit of yours, I'll take it on!\"", "w": 149, "l": 3},
+{"id": "392", "ja": "{58}{10}\n「わかったぜ!\n{F8}その心意気、オレが引き受けた!", "en": "@Z/\"Got it! I'll carry that resolve of yours for you!\"", "w": 149, "l": 3},
 {"id": "393", "ja": "{58}{11}\n「ボクも頑張ってみる", "en": "@V/\"I'll try my best, too.\"", "w": 99, "l": 2},
 {"id": "394", "ja": "{5B}{0D:26001011FFFFFF}{13}\n「{10}殿、{11}殿\n{F8}頼りにしているぞ!", "en": "@S/\"Sir @Z, Master @V! I am counting on you!\"", "w": 86, "l": 3},
 {"id": "395", "ja": "{5B}{13}\n「姫さま、さらばです!", "en": "@S/\"Princess, farewell!\"", "w": 102, "l": 2},

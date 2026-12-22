@@ -298,7 +298,7 @@
 {"id": "296", "ja": "{45}おいしいよ～{09}", "en": "They're delicious~", "w": 62, "l": 1},
 {"id": "297", "ja": "{15}\n「大きな街アルな～", "en": "@Q/\"Big city~\"", "w": 92, "l": 2},
 {"id": "298", "ja": "{15}\n「何でこんなに工事しているアルか?", "en": "@Q/\"Why they do so much construction?\"", "w": 174, "l": 2},
-{"id": "299", "ja": "{15}\n「オイシイってことは\n{F8}何か食い物アルか?", "en": "@Q/\"Delicious mean is some food?\"", "w": 97, "l": 3},
+{"id": "299", "ja": "{15}\n「オイシイってことは\n{F8}何か食い物アルか?", "en": "@Q/\"If it is delicious, that mean it is some kind of food?\"", "w": 97, "l": 3},
 {"id": "300", "ja": "ピクルスばあさん\n「おや、いらっしゃい\n{F8}ウチのピクルスはうまいよ", "en": "Granny Pickles/\"Oh, welcome! My pickles are good.\"", "w": 120, "l": 3},
 {"id": "301", "ja": "{15}\n「ナニッ!　それ食い物アルか!", "en": "@Q/\"WHAT! That food!?\"", "w": 139, "l": 2},
 {"id": "302", "ja": "ピクルスばあさん\n「ピクルス知らないのかい?", "en": "Granny Pickles/\"Don't you know what pickles are?\"", "w": 132, "l": 2},
