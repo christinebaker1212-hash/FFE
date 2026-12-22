@@ -304,8 +304,8 @@
 {"id": "302", "ja": "{16}\n「{10}とみんなで\n{F8}“霧”をつくってたモンスターを倒したのよ!\n{F8}霧の大陸ってとこも晴れるんだって!", "en": "@E/\"@Z and all of us beat the monster that was making the \"Mist\"! They say it'll clear up at that Mist Continent place, too!\"", "w": 196, "l": 4},
 {"id": "303", "ja": "{17}\n「{02:02}……{42}“霧”を晴らしただと?", "en": "@A/\"...You cleared away the \"Mist\"?\"", "w": 131, "l": 2},
 {"id": "304", "ja": "{17}\n({02:02}……{42}本当だとしたら、\n{F8}こいつらのどこにそんな力が{02:02}……{42})", "en": "@A/(...If that's true, where do these people get that kind of power...)", "w": 156, "l": 3},
-{"id": "305", "ja": "{0D:680010FFFFFF}{12}\n「{02:02}……{42}{10}、銀色の竜だわ!{0F:01}", "en": "@D/\"...@Z, a silver dragon! @Z, I've seen that dragon before, in Alexandria!\"", "w": 104, "l": 2},
-{"id": "306", "ja": "{0D:630010FFFFFF}{12}\n「{10}、アレクサンドリアで\n{F8}見た竜を見たことがあるわ!", "en": "", "w": 132, "l": 3},
+{"id": "305", "ja": "{0D:680010FFFFFF}{12}\n「{02:02}……{42}{10}、銀色の竜だわ!{0F:01}", "en": "@D/\"...@Z, a silver dragon!\"", "w": 104, "l": 2},
+{"id": "306", "ja": "{0D:630010FFFFFF}{12}\n「{10}、アレクサンドリアで\n{F8}見た竜を見たことがあるわ!", "en": "@D/\"@Z, I've seen that dragon before, in Alexandria!\"", "w": 132, "l": 3},
 {"id": "307", "ja": "{10}\n「{02:02}……{42}ああ、間違いない!\n{F8}あの廃墟のブルメシアの雨の中、\n{F8}あいつは銀の竜にのって飛び去った!", "en": "@Z/\"...Yeah, that's it, all right! In the rain in the ruins of Burmecia, he flew away on a silver dragon!\"", "w": 172, "l": 4},
 {"id": "308", "ja": "{10}\n「クジャだ!\n{F8}竜にのってきやがった!!{0F:01}", "en": "@Z/\"It's Kuja! He came on his dragon!!\"", "w": 112, "l": 3},
 {"id": "309", "ja": "{07:0303}{0C}{10}\n「戦闘に立つメンツは今のままでいいか{02:02}……{42}?\n{F8}{08}　　変える\n{F8}　　メニュー\n{F8}　　変えない", "en": "@Z/\"Is the fighting line-up fine as it is...?\">>Change it/Menu/Leave it", "w": 212, "l": 5}
