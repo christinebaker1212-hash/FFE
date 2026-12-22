@@ -128,7 +128,7 @@
 {"id": "126", "ja": "{5B}{0D:4E0014FFFFFF}{11}\n「{14}のおねえちゃん\n{F8}一緒に行こうよ、ねえ{02:02}……{42}", "en": "@V/\"@F, come with us. Please...\"", "w": 120, "l": 3},
 {"id": "127", "ja": "{5A}{5F:320032000000}{0D:000014FF230011FFFFFF}{14}\n「{11}よ{02:02}……{42}", "en": "@F/\"@V...\"", "w": 35, "l": 2},
 {"id": "128", "ja": "{5A}{5F:320032000000}{14}\n「おぬし恐くはないのか?", "en": "@F/\"Are you not afraid?\"", "w": 121, "l": 2},
-{"id": "129", "ja": "{5A}{5F:320032000000}{14}\n「おぬしがこれから見る現実は、\n{F8}おぬしの生き方に影を落とすやもしれぬぞ?", "en": "@F/\"The reality that you are about to see may cast a shadow over the way you live, you know?\"", "w": 208, "l": 3},
+{"id": "129", "ja": "{5A}{5F:320032000000}{14}\n「おぬしがこれから見る現実は、\n{F8}おぬしの生き方に影を落とすやもしれぬぞ?", "en": "@F/\"The reality that you are about to see may well cast a shadow over the way you live. Do you understand that?\"", "w": 208, "l": 3},
 {"id": "130", "ja": "{5B}{11}\n「う～～～～～ん", "en": "@V/\"Ummmmmm...\"", "w": 82, "l": 2},
 {"id": "131", "ja": "{5B}{11}\n「そうかもしれない{02:02}……{42}\n{F8}だけど{02:02}……{42}、{41:0F}だけど{02:02}……{42}", "en": "@V/\"Maybe it will... But...^0F but...\"", "w": 109, "l": 3},
 {"id": "132", "ja": "{5B}{11}\n「だけどボクは{02:02}……{42}{41:0F}\n{F8}ボクがどんな人間なのかを知りたいんだ", "en": "@V/\"but I...^0F I want to know what kind of person I am.\"", "w": 188, "l": 3},

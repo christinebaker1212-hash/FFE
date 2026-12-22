@@ -52,7 +52,7 @@
 {"id": "50", "ja": "{12}\n「時計が止まってる{02:02}……{42}\n{F8}日付は最近ね{02:02}……{42}わたしが\n{F8}アレクサンドリアを出る1週間前かしら", "en": "@D/\"The clock has stopped... The date is recent... Perhaps a week before I left Alexandria.\"", "w": 174, "l": 4},
 {"id": "51", "ja": "{0D:700012FFFFFF}{10}\n「時計が止まってるな{02:02}……{42}\n{F8}日付は最近{02:02}……{42}オレたちが\n{F8}{12}を誘拐する1週間前{02:02}……{42}", "en": "@Z/\"The clock's stopped... The date's recent... A week before we kidnapped @D...\"", "w": 122, "l": 4},
 {"id": "52", "ja": "{0D:450011FFFFFF}{10}\n「何やってんだ{11}\n{F8}こんなところで{02:02}……{42}?", "en": "@Z/\"What're you doing, @V, in a place like this...?\"", "w": 99, "l": 3},
-{"id": "53", "ja": "{0D:2D0010FFFFFF}{11}\n「あ、{10}{02:02}……{42}\n{F8}よくここがわかったね", "en": "@V/\"Oh, @Z... You did well to find this place.\"", "w": 102, "l": 3},
+{"id": "53", "ja": "{0D:2D0010FFFFFF}{11}\n「あ、{10}{02:02}……{42}\n{F8}よくここがわかったね", "en": "@V/\"Oh, @Z... I'm surprised you knew to look here.\"", "w": 102, "l": 3},
 {"id": "54", "ja": "{10}\n「おまえこそ何でまたこんな\n{F8}へんぴな場所にやってきたんだ?", "en": "@Z/\"You're the one to talk. Why'd you come to such an out-of-the-way place?\"", "w": 158, "l": 3},
 {"id": "55", "ja": "{11}\n「ここ{02:02}……{42}\n{F8}ボクが住んでた所なんだ", "en": "@V/\"This is...the place where I used to live.\"", "w": 116, "l": 3},
 {"id": "56", "ja": "{10}\n「へ?\n{F8}おまえトレノの側に住んでたのか?", "en": "@Z/\"Huh? You used to live right near Treno?\"", "w": 162, "l": 3},

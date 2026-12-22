@@ -222,7 +222,7 @@
 {"id": "220", "ja": "店番\n「なんだ、カード足りないなら、\n{F8}スタジアムに売ってるから買ってきなよ", "en": "Shop Clerk/\"What, you don't have enough cards? They sell them at the stadium, so go and buy some.\"", "w": 179, "l": 3},
 {"id": "221", "ja": "{07:0202}{0C}学者\n「お、カードゲームじゃな?\n{F8}{08}　　はい\n{F8}　　いいえ", "en": "Scholar/\"Oh, a card game, is it?\">>Yes/No", "w": 121, "l": 4},
 {"id": "222", "ja": "学者\n「なんじゃ、カードが足りんではないか", "en": "Scholar/\"What, you haven't got enough cards.\"", "w": 177, "l": 2},
-{"id": "223", "ja": "{0D:8D000E00FFFFFF}学者\n「おお、おぬし!\n{F8}{0E:00}を持ってるおるではないか!?", "en": "Scholar/\"Ohh, you there! If you haven't got {0E:00}!?\"", "w": 141, "l": 3},
+{"id": "223", "ja": "{0D:8D000E00FFFFFF}学者\n「おお、おぬし!\n{F8}{0E:00}を持ってるおるではないか!?", "en": "Scholar/\"Ohh, you there! Why, you have {0E:00}, do you not!?\"", "w": 141, "l": 3},
 {"id": "224", "ja": "{07:0202}{0D:C4004000FFFFFF}{0C}学者\n「{40:00}ギル出すからそれを売ってはくれまいか!\n{F8}{08}　　はい\n{F8}　　いいえ", "en": "Scholar/\"I'll pay {40:00} gil, so won't you sell it to me!\">>Yes/No", "w": 196, "l": 4},
 {"id": "225", "ja": "学者\n「そうか{02:02}……{42}\n{F8}それは残念じゃのう{02:02}……{42}", "en": "Scholar/\"I see... That is a shame...\"", "w": 110, "l": 3},
 {"id": "226", "ja": "学者\n「おお、ありがたい!\n{F8}ずっと探しておったのじゃよ!", "en": "Scholar/\"Ohh, I'm so grateful! I was looking for it all this time!\"", "w": 131, "l": 3},

@@ -491,7 +491,7 @@
 {"id": "489", "ja": "{59}{0D:A10012FFFFFF}{10}\n「{12}が輝く勇気を持ちさえすれば{02:02}……{42}", "en": "@Z/\"If only you have the courage to shine, @D...\"", "w": 161, "l": 2},
 {"id": "490", "ja": "{10}\n「きっといつか輝ける!", "en": "@Z/\"then I'm sure you can shine someday!\"", "w": 103, "l": 2},
 {"id": "491", "ja": "{59}{10}\n「アレクサンドリアが君を必要とする時は必ず来る\n{F8}君がアレクサンドリアを必要とした時に必ず!", "en": "@Z/\"The time will come when Alexandria needs you. When you need Alexandria, it'll come for sure!\"", "w": 226, "l": 3},
-{"id": "492", "ja": "{59}{10}\n「あせらなくてもいいさ!\n{F8}大切なのは輝きたいと願うことなんだよ!", "en": "@Z/\"You don't have to rush! What matters is wishing that you want to shine!\"", "w": 192, "l": 3},
+{"id": "492", "ja": "{59}{10}\n「あせらなくてもいいさ!\n{F8}大切なのは輝きたいと願うことなんだよ!", "en": "@Z/\"You don't have to rush! What matters is wishing to shine!\"", "w": 192, "l": 3},
 {"id": "493", "ja": "{5A}{12}\n「ありがとう{02:02}……{42}", "en": "@D/\"Thank you...\"", "w": 75, "l": 2},
 {"id": "494", "ja": "{5A}{12}\n「わたし、{41:14}あやまらなくちゃ{02:02}……{42}\n{F8}中途半端な気持ちで一緒にいたいなんて言って", "en": "@D/\"I^14 have to say I'm sorry... For saying that I want to be with you when my feelings are only halfway there.\"", "w": 221, "l": 3},
 {"id": "495", "ja": "{59}{10}\n「言葉は中途半端でも、一緒にいたい\n{F8}という気持ちが本当だったらいいさ{02:02}……{42}", "en": "@Z/\"Even if your words are only halfway there, it's fine as long as you really feel that you want to be with us...\"", "w": 183, "l": 3},

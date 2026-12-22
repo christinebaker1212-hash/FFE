@@ -143,7 +143,7 @@
 {"id": "141", "ja": "　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
 {"id": "142", "ja": "{5F:20FF60004000}{13}\n「{02:02}……{42}どうすればよいのだ\n{F8}{02:02}……{42}なんとすればよいのか\n{F8}{02:02}……{42}よもや、このようなことになろうとは", "en": "@S/\"...What should I do? ...What in the world should I do? ...That it should come to this.\"", "w": 189, "l": 4},
 {"id": "143", "ja": "{5F:20FF60004000}{13}\n「姫さまを残して\n{F8}離陸してしまうとは本末転倒!\n{F8}これではブラネ様に申し訳がたたん{02:02}……{42}!", "en": "@S/\"To take off and leave the princess behind is putting the cart before the horse! I cannot face Her Majesty like this...!\"", "w": 191, "l": 4},
-{"id": "144", "ja": "{10}\n「おっさん、なにやってたんだ?\n{F8}乗り遅れるところだったんだぜ!?", "en": "@Z/\"What were you doing, old man? You almost missed the ship!?\"", "w": 159, "l": 3},
+{"id": "144", "ja": "{10}\n「おっさん、なにやってたんだ?\n{F8}乗り遅れるところだったんだぜ!?", "en": "@Z/\"What were you doing, old man? You almost missed the ship, you know!\"", "w": 159, "l": 3},
 {"id": "145", "ja": "{5F:20FF60004000}{13}\n「それは{02:02}……{42}\n{F8}この船の乗組員が{02:02}……{42}", "en": "@S/\"That is... The crew of this ship...\"", "w": 103, "l": 3},
 {"id": "146", "ja": "{5F:20FF60004000}{48:0A00FF}!!", "en": "!!", "w": 10, "l": 1},
 {"id": "147", "ja": "{13}\n「なぜ貴様が!!\n{F8}姫さまはどちらにおられる!?", "en": "@S/\"Why are you here, knave!! Where is the princess!?\"", "w": 136, "l": 3},

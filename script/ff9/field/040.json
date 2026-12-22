@@ -172,7 +172,7 @@
 {"id": "170", "ja": "{10}\n「ちきしょうッ!!", "en": "@Z/\"Damn it!!\"", "w": 72, "l": 2},
 {"id": "171", "ja": "{5A}バクー\n「ケガ人がみんな回復するまで\n{F8}タンタラスはここで待機すんぞ!!", "en": "Baku/\"Until all of the wounded are back on their feet, Tantalus is waitin' right here!!\"", "w": 151, "l": 3},
 {"id": "172", "ja": "{5A}バクー\n「身勝手な行動は許さねえぞっ!!", "en": "Baku/\"I won't have anybody goin' off and doin' as they please!!\"", "w": 156, "l": 2},
-{"id": "173", "ja": "{10}\n「女を見すてるなんて、見そこなったぜ!", "en": "@Z/\"Abandoning a woman, I thought better of you!\"", "w": 187, "l": 2},
+{"id": "173", "ja": "{10}\n「女を見すてるなんて、見そこなったぜ!", "en": "@Z/\"You'd abandon a girl? I thought better of you!\"", "w": 187, "l": 2},
 {"id": "174", "ja": "{5A}バクー\n「オレの答えは変わらんぜ、\n{F8}気に入らねえなら、タンタラスをやめんだな", "en": "Baku/\"My answer ain't gonna change. If you don't like it, then quit Tantalus.\"", "w": 202, "l": 3},
 {"id": "175", "ja": "ブランク\n「薬を飲ませたから、\n{F8}少し休ませりゃよくなるだろう", "en": "Blank/\"I got him to drink the medicine, so he'll be fine once he rests a bit.\"", "w": 138, "l": 3},
 {"id": "176", "ja": "ブランク\n「会いに行ってやったらどうだ、\n{F8}おまえに礼が言いたいんだとさ", "en": "Blank/\"Why don't you go see him? He says he wants to thank you.\"", "w": 149, "l": 3},

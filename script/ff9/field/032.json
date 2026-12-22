@@ -280,7 +280,7 @@
 {"id": "278", "ja": "{5B}道知りのカンスケ\n「そうだド、クロマ族たちは\n{F8}よく{25}南東の森{20}から、ものを交換しに来るド", "en": "Kansuke the Pathfinder/\"Aye, the Blakmaj Tribe often come from the {25}southeast forest{20} to trade things.\"", "w": 191, "l": 3},
 {"id": "279", "ja": "{10}\n「この辺りに住んでいるってのか!?\n{F8}しかも{02:02}……{42}族ってことは、何人も?", "en": "@Z/\"You mean they live around here!? And...if it's a tribe, there's more than one?\"", "w": 166, "l": 3},
 {"id": "280", "ja": "{5B}道知りのカンスケ\n「そうだドも、{25}南東の森{20}は、崖をぐる～っと\n{F8}周り道して、東の方に行ってから入らねばなんねド", "en": "Kansuke the Pathfinder/\"Aye, but to get into the {25}southeast forest{20}, ye must go aaall the way round the cliff an' enter from the east.\"", "w": 232, "l": 3},
-{"id": "281", "ja": "{5B}道知りのカンスケ\n「聞いた話によると『ふくろうの住む森の\n{F8}ふくろうも住まぬほど奥深く』らしいド", "en": "Kansuke the Pathfinder/\"From what I hear, it be 'So deep in the forest where the owls live that even the owls live there not'.\"", "w": 189, "l": 3},
+{"id": "281", "ja": "{5B}道知りのカンスケ\n「聞いた話によると『ふくろうの住む森の\n{F8}ふくろうも住まぬほど奥深く』らしいド", "en": "Kansuke the Pathfinder/\"From what I hear, it be 'Deep in the forest where the owls live, so deep that even the owls dinna live there'.\"", "w": 189, "l": 3},
 {"id": "282", "ja": "{10}\n「どういうことだ{02:02}……{42}?", "en": "@Z/\"What does that mean...?\"", "w": 107, "l": 2},
 {"id": "283", "ja": "{0D:4B0010FFFFFF}{11}\n「ねえ、{10}、ボク、\n{F8}その{25}南東の森{20}に{02:02}……{42}", "en": "@V/\"Hey, @Z, I want to go to that {25}southeast forest{20}...\"", "w": 91, "l": 3},
 {"id": "284", "ja": "{58}{0D:000010FFFFFF}{10}\n「そうだな{02:02}……{42}", "en": "@Z/\"Yeah...\"", "w": 67, "l": 2},

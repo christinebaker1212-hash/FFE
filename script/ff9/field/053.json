@@ -172,7 +172,7 @@
 {"id": "170", "ja": "畑のおばば\n「{02:02}……{42}平気なのかい?\n{F8}ブリ虫を嫌がらないなんて\n{F8}変わってるねぇ{02:02}……{42}", "en": "Field Granny/\"...It doesn't bother you? A girl who doesn't mind buri bugs, now that's odd...\"", "w": 123, "l": 4},
 {"id": "171", "ja": "{12}\n「そうなのですか?\n{F8}あまり見たことがなかったので{02:02}……{42}", "en": "@D/\"Is it? I haven't seen them very often...\"", "w": 162, "l": 3},
 {"id": "172", "ja": "{12}\n(しゃべり方、態度は\n{F8}直した方がいいと言われたから{02:02}……{42})", "en": "@D/(He told me that I should fix the way I talk and the way I act...)", "w": 172, "l": 3},
-{"id": "173", "ja": "{12}\n(ここは嫌がったほうが\n{F8}よいのかもしれないわ)", "en": "@D/(Perhaps I ought to mind it here.)", "w": 112, "l": 3},
+{"id": "173", "ja": "{12}\n(ここは嫌がったほうが\n{F8}よいのかもしれないわ)", "en": "@D/(Perhaps this is where I ought to act disgusted.)", "w": 112, "l": 3},
 {"id": "174", "ja": "(1、{41:0A}2、{41:0A}3)", "en": "(One,^0A two,^0A three.)", "w": 57, "l": 1},
 {"id": "175", "ja": "きゃあ!", "en": "Eeeek!", "w": 35, "l": 1},
 {"id": "176", "ja": "畑のおばば\n「女の子?\n{F8}さぁねぇ、さっき村の方に\n{F8}戻ってったけどねぇ", "en": "Field Granny/\"A girl? Dunno. She went back toward the village just now, though.\"", "w": 118, "l": 4},

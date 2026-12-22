@@ -196,7 +196,7 @@
 {"id": "194", "ja": "{48:1600FF}な?", "en": "See?", "w": 22, "l": 1},
 {"id": "195", "ja": "{14}\n「いや、うらやましい限りじゃ", "en": "@F/\"No, I can only envy it.\"", "w": 135, "l": 2},
 {"id": "196", "ja": "{14}\n「メンツにこだわったあげく\n{F8}祖国の危機に私は{02:02}……{42}", "en": "@F/\"I clung to my pride, and in my homeland's hour of need, I...\"", "w": 128, "l": 3},
-{"id": "197", "ja": "{10}\n「なんだよ、3年前みたいに\n{F8}落ち込むつもりか?\n{F8}そんなヒマはないぜ!?", "en": "@Z/\"What, are you gonna get all gloomy like you did three years ago? We don't have time for that!?\"", "w": 132, "l": 4},
+{"id": "197", "ja": "{10}\n「なんだよ、3年前みたいに\n{F8}落ち込むつもりか?\n{F8}そんなヒマはないぜ!?", "en": "@Z/\"What, are you gonna get all gloomy like you did three years ago? There's no time for that!\"", "w": 132, "l": 4},
 {"id": "198", "ja": "{14}\n「ああ、その通りじゃな!\n{F8}まだ終わりを告げられたわけではない", "en": "@F/\"Ah, you are right! We have not yet been told that it is over.\"", "w": 179, "l": 3},
 {"id": "199", "ja": "{02:02}……{42}どうしたのじゃ?", "en": "...{42}What is the matter?", "w": 97, "l": 1},
 {"id": "200", "ja": "ああ{02:02}……{42}", "en": "Yeah...", "w": 40, "l": 1},
