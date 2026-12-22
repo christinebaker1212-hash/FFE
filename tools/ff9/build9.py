@@ -6,7 +6,7 @@ import hashlib, json, multiprocessing as mp, os, re, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies, pics, tables, titles
+import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies, pics, tables, titles, effects
 from glyphtab import MAIN
 from glyphtab import MAIN
 from xref import refs
@@ -413,6 +413,8 @@ def files(d):
             if e[3] and (y := places.patch(out.get((dr, i)) or d.file(dr, i))): out[dr, i] = y
     for i, e in d.dirs[4][2].items():                         # title cards
         if e[3] and e[0] in titles.FILES: out[4, i] = titles.apply(e[0], out.get((4, i)) or d.file(4, i), objects)
+    for i, e in d.dirs[13][2].items():
+        if e[3] and e[0] in effects.FILES: out[13, i] = effects.apply(e[0], d.file(13, i))
     for i, e in d.dirs[1][2].items():
         if e[0] in (10002, 10006) and (y := places.regions(out.get((1, i)) or d.file(1, i))): out[1, i] = y
     assert max(big)[0] <= 0x2800, max(big)
