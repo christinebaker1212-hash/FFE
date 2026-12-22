@@ -33,13 +33,33 @@ def serve(sock, cue, bios, root, speed='5', disp='77'):
             if hand(i, 364): k('circle', gap=1); return True
             k('start', gap=1.2)
         return False
+    def word(a, v=None):
+        if v is None: return int.from_bytes(d.ram(a, 4), 'little')
+        d.poke(a, v.to_bytes(4, 'little'))
+    def jump(id, kind=1):
+        """From a running field: 1 field, 2 battle, 3 world."""
+        H = 0x8FA50; S = word((word((word(H + 0x8E4) & 0x1FFFFF) + 0xC) & 0x1FFFFF) + 0x14) & 0x1FFFFF
+        d.poke(S + 0xA, id.to_bytes(2, 'little')); d.poke(S + 0x4A, bytes([kind]))
+        if kind != 2: word(0x8F800, word(0x8F800) | 2); return
+        for o, v in ((0x1E, 4), (0, 0x43), (4, 0x3C), (0x14, 0x1919)): d.poke(0xCC6E8 + o, v.to_bytes(2, 'little'))   # as 800B0704
+        d.poke(S + 0x41, b'\0'); word(0x75370, word(0x75370) | 0x4000000)
+    def battle(id):
+        """Any battle scene from a field that lists at least one: rewrites that entry of the map's sector list."""
+        import img as fimg
+        if 'D' not in env: env['D'] = fimg.FF9Disc(cue.replace('.cue', '.bin'))
+        e = next(e for e in env['D'].dirs[5][2].values() if e[0] == id)
+        p = word(0x8FA50 + 0x7E4) & 0x1FFFFF; n = word(p) >> 16
+        for q in range(p + 4, p + 4 + 16 * n, 16):
+            if word(q) >> 24 == 0 and word(q) >> 16 == 0x11:
+                word(q, 0x110000 | id); word(q + 4, e[2]); word(q + 8, e[3])
+        jump(id, 2)
     def k(*names, gap=.35, hold=.06):
         for n in names: d.key(n, hold, gap)
     while d.rambase() is None: time.sleep(.2)
     time.sleep(4)
     for w, n in d.windows():
         if 'Disc' in n: d.xdo('windowfocus', w)
-    env = dict(d=d, img=img, until=until, newgame=newgame, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
+    env = dict(im=im, word=word, jump=jump, battle=battle, d=d, img=img, until=until, newgame=newgame, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
     if os.path.exists(sock): os.unlink(sock)
     s = socket.socket(socket.AF_UNIX); s.bind(sock); s.listen(1)
     while d.p.poll() is None:

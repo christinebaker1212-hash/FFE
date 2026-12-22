@@ -111,6 +111,64 @@ def build_font(x, area):
     for i in range(len(tab), len(tb)): struct.pack_into('<4B', x, T[3] + 12 + 4 * i, *tab[enc.CODE['?']])
     return bytes(x)
 
+ACC = 'AAAAEEEEIIIIOOOOUUUUaaaaeeeeiiiioooouuuuCNcn'          # codes 80-123: acute, grave, circumflex, diaeresis
+def build_battle_font(x):
+    """Directory 1 file 1: the battle screen's own font (character names).  Letters of the English font;
+    accented letters and the pairs of the name entry are put together from them."""
+    ob = list(objects(x)); T = next(o for o in ob if o[1] == 13); M = next(o for o in ob if o[1] == 4 and o[2] == 0)
+    x = bytearray(x); n = struct.unpack_from('<I', x, T[3] + 8)[0]; H = 12
+    E = np.array(Image.open(ASSETS + '/font_en_battle.png')); J = json.load(open(ASSETS + '/font_en_battle.json'))['glyphs']
+    F = np.array(Image.open(ASSETS + '/font_en.png')); FJ = json.load(open(ASSETS + '/font_en.json'))['glyphs']
+    cell = lambda k: E[k // 16 * H:k // 16 * H + H, k % 16 * 16:k % 16 * 16 + 16]
+    low = lambda k: np.array([0, 3, 1, 1], 'u1')[F[k // 16 * 13:k // 16 * 13 + 13, k % 16 * 16:k % 16 * 16 + 16]]   # main font in battle colours
+    G = {k: (cell(k), J[k]['w'] if k != 15 else 0, J[k]['xoff'], J[k]['advance']) for k in range(80)}
+    MARK = [[(1, 2), (2, 1)], [(1, 0), (2, 1)], [(1, 1), (2, 0), (2, 2)], [(2, 0), (2, 2)]]
+    for q, ch in enumerate(ACC):
+        b, w, xo, adv = G[enc.CODE[ch]]; g = b.copy()
+        if ch in 'Cc': m = [(11, 1), (10, 1)] if ch == 'C' else [(11, 1)]
+        else:
+            m = [(1, 0), (1, 1), (2, 2), (1, 3)] if ch in 'Nn' else MARK[q % 4]
+            if ch.isupper(): g = np.vstack([np.zeros((3, 16), 'u1'), b[[1, 2, 4, 5, 7, 8, 9, 10, 11]]])
+            if ch == 'i': g[:4] = 0; g = np.hstack([np.zeros((H, 1), 'u1'), g[:, :15]]); w, adv = 4, 5
+        c = max(0, (w - 3) // 2)
+        for r, k in m: g[r, min(15, c + k)] = 3
+        G[80 + q] = (g, max(w, c + 3), xo, adv)
+    for k, (a, b) in {124: ('O', 'E'), 125: ('s', 's')}.items():
+        g = np.zeros((H, 32), 'u1'); l, w1, _, a1 = G[enc.CODE[a]]; r, w2, _, a2 = G[enc.CODE[b]]
+        o = a1 - 4 if k == 124 else a1 - 1; g[:, :w1] = l[:, :w1]; z = g[:, o:o + w2]; z[r[:, :w2] > 0] = r[:, :w2][r[:, :w2] > 0]; G[k] = (g[:, :16], 15, 0, min(16, o + a2))
+    for k in (126, 172): G[k] = (low(k)[1:], FJ[k]['w'], FJ[k]['xoff'], FJ[k]['advance'])
+    for k in (127, 45): G[k] = G[enc.CODE['”']] if enc.CODE['”'] < 80 else G[45]
+    G[175] = (np.vstack([G[enc.CODE[':']][0][:8], G[enc.CODE[',']][0][8:]]), max(G[enc.CODE[k]][1] for k in ':,'), G[enc.CODE[',']][2], G[enc.CODE[',']][3])
+    for l in enc.LIGS:                                       # St fits in battle letters; the others need the narrow ones
+        c, e = (enc.CODE[z] for z in l); st = l == 'St'; g = np.zeros((H, 32), 'u1')
+        A, B = (G[c], G[e]) if st else [(low(k)[1:], FJ[k]['w'], FJ[k]['xoff'], FJ[k]['advance']) for k in (c, e)]
+        g[:, A[2]:A[2] + A[1]] = A[0][:, :A[1]]; at = A[3] + B[2]; z = g[:, at:at + B[1]]; z[B[0][:, :B[1]] > 0] = B[0][:, :B[1]][B[0][:, :B[1]] > 0]
+        assert not g[:, 15:].any(), l; G[enc.SYM[l]] = (g[:, :16], 15, 0, min(16, A[3] + B[3]))
+    new = np.zeros((120, 256), 'u1'); tab = {}
+    for n_, (k, (g, w, xo, adv)) in enumerate(sorted(G.items())):
+        r, q = divmod(n_, 16); new[r * H:r * H + H, q * 16:q * 16 + 16] = g; tab[k] = (q * 16, r * H, w | xo << 4, (adv - 1) << 4)
+    raw = (new[:, 0::2] | new[:, 1::2] << 4).tobytes(); q = M[3] + 8 + struct.unpack_from('<I', x, M[3] + 8)[0] + 12; x[q:q + len(raw)] = raw
+    for k in range(n): struct.pack_into('<4B', x, T[3] + 12 + 4 * k, *tab.get(k, tab[enc.CODE['?']]))
+    return bytes(x), new
+
+def name_font(x):
+    """The program draws the names of the battle status list itself, from a sheet of 256 cells of 16x16 dots
+    (2 bits; 1 body, 2 soft, 3 outline; 12 rows are used) in file 10001 of directory 1, and a table offset<<4 | width-1
+    at 80010BC0.  Here: the letters of the main font with an outline.  Returns the sheet and the table."""
+    ob = list(objects(x)); T = next(o for o in ob if o[1] == 13); M = next(o for o in ob if o[1] == 4 and o[2] == 0)
+    im = font.tim(bytes(x[M[3]:M[4]]))[0]; out = np.zeros((256, 16, 16), 'u1'); tab = bytearray(b'\x07' * 256)
+    for k in range(178 + len(enc.EXTRA)):
+        u, v, wx, adv = struct.unpack_from('<4B', x, T[3] + 12 + 4 * k); w = min(wx & 15, 14); a = (adv >> 4) + 1
+        if not w: tab[k] = a - 1; continue
+        c = im[v:v + 13, u:u + w]; body = np.zeros((14, 16), 'u1'); body[1:, 1:1 + w] = np.where(c == 1, 1, np.where(c == 2, 2, 0))
+        ink = np.pad(body > 0, 1); ring = np.zeros((14, 16), bool)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1): ring |= ink[1 + dy:15 + dy, 1 + dx:17 + dx]
+        g = np.where(body > 0, body, np.where(ring, 3, 0)); q = np.nonzero(g.any(0))[0]
+        out[k, :12] = g[TOP:TOP + 12]; tab[k] = q[0] << 4 | q[-1] - q[0]
+    f = out.reshape(-1, 4); return (f[:, 0] | f[:, 1] << 2 | f[:, 2] << 4 | f[:, 3] << 6).astype('u1').tobytes(), bytes(tab), out
+TOP = 2
+
 def symbols():
     """Symbols copied from the Japanese area fonts (assets/ff9/symbols.json): name -> (bitmap, advance)."""
     J = json.load(open(ASSETS + '/symbols.json'))
@@ -231,7 +289,7 @@ def one_file(a):
 def files(d):
     """{(dir, index): new contents}, exe"""
     out = {}; enc.icons(d.exe()[0x800:])
-    out[1, 21] = build_font(d.file(1, 21), symbols())
+    out[1, 21] = build_font(d.file(1, 21), symbols()); out[1, 1] = build_battle_font(d.file(1, 1))[0]
     tasks = [(dr, i, e[0], d.file(dr, i)) for dr in (2, 3) for i, e in d.dirs[dr][2].items()]
     for i, r in rows(SCR + '/battle.json').items(): BATTLE.setdefault(int(i.split(':')[0]), {})[i] = r
     tasks += [(5, i, e[0], d.file(5, i)) for i, e in d.dirs[5][2].items()]; big = []
@@ -240,12 +298,14 @@ def files(d):
             LOG.extend(log)
             if y: out[dr, i] = y
             if dr == 5 and y: big.append((used, k, n))
+    assert max(big)[0] <= 0x2800, max(big)
     print('battle files, largest', sorted(big)[-5:], 'grown past their sectors', sum(u > l for u, _, l in big))
-    C = build_code(d, rows(SCR + '/system.json'))
+    C = build_code(d, rows(SCR + '/system.json')); sheet, tab, _ = name_font(out[1, 21])
     for i, e in d.dirs[0][2].items():
         if e[0] in C: out[0, i] = C[e[0]]
-    out[1, 22] = C['m10001']
-    return out, d.exe()[:0x800] + C['exe']
+    x = bytearray(C['m10001']); o = next(o for o in objects(x) if o[1:3] == (0, 20)); assert o[4] - o[3] == len(sheet); x[o[3]:o[4]] = sheet; out[1, 22] = bytes(x)
+    e = bytearray(C['exe']); e[0xBC0:0xBC0 + 227] = tab[:227]
+    return out, d.exe()[:0x800] + bytes(e)
 
 def main(outdir, srcs):
     os.makedirs(outdir, exist_ok=True)
