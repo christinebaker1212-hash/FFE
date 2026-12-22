@@ -850,7 +850,7 @@
 9 1Chance for a first strike!
 10 1Back attack!
 12 0You can't run!
-13 4Annihilated...
+13 4Wiped out...
 14 1Trance!
 15 1Counter!
 16 1Return Magic!
