@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(HERE 
 NAMES = dict(zip('ZVDSFQEA', range(0x10, 0x18)))
 HEAD = re.compile(r'^(?:\{(?!1[0-7]\}|2[0-8]\}|41:|0E:|40:|06:|3[0-9A-D]\}|6[0-7]\}|43:|44:|49:|4A:|4B:|08\}|2F\}|18\}|19\}|1A\}|1B\})[^}]*\})+')
 TAIL = re.compile(r'(?:\{(?:01:..|09|04|46|42|0F:..)\})+$')
+LETTER = '{4B:1B}{44:00}{49:10}{4B:1C}{49:08}{44:00}{4B:1D}{4A:08}{43:04}{02:03}'
 SPK = os.path.join(ROOT, 'speakers.json')
 
 def files(f=None):
@@ -85,6 +86,7 @@ def main():
         for l in sys.stdin.read().split('\n'):
             if not l.strip(): continue
             i, t = re.split('[=|]', l, maxsplit=1); assert i in ja, i
+            t = t.replace('{L}', LETTER).replace('{Q}', '{43:02}{06:0000}/{43:04}"')
             if re.search('[^\\x20-\\x7e]', t): print('?? non-ASCII: ' + l); continue
             for k in set(re.findall(r'\{(?:4[0]|0E|06)[^}]*\}|\{(?:18|19|1A|1B)\}|@.', ja[i])):
                 if k not in expand(ja[i], t): print('?? %s lacks %s' % (i, k))
