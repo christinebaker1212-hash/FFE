@@ -1,0 +1,922 @@
+## names
+0 Zidane
+1 Vivi
+2 Dagger
+3 Steiner
+4 Freya
+5 Quina
+6 Eiko
+7 Salamander
+8 Cina
+9 Marcus
+10 Blank
+11 Beatrix
+## menu
+0 Item
+1 Ability
+2 Equip
+3 Status
+4 Order
+5 Card
+6 Config
+7 Save
+8 Debug
+9 Manage items and key items.
+10 Use a character's action abilities or equip support abilities.
+11 Change a character's equipment.
+12 Check a character's strength and learned abilities.
+13 Change the party's order and front\/back rows.
+14 Check or discard the cards you have.
+15 Change the game system settings.
+16 <This menu will not appear in the finished game.>/Record your progress in the Adventure Log.
+17 <This menu will not appear in the finished game.>/This is debug mode.
+## card
+0 Goblin
+1 Fang
+2 Skeleton
+3 Pudding
+4 Zaghnal
+5 Lizard Man
+6 Zombie
+7 Bomb
+8 Ironite
+9 Sahagin
+10 Yeti
+11 Mimic
+12 Wyerd
+13 Mandragora
+14 Crawler
+15 Sand Scorpion
+16 Nymph
+17 Sand Golem
+18 Zu
+19 Dragonfly
+20 Carrion Worm
+21 Cerberus
+22 Antlion
+23 Sabotender
+24 Gimme Cat
+25 Ragtime Mouse
+26 Hedgehog Pie
+27 Ralvuimahgo
+28 Ochu
+29 Troll
+30 Blazer Beetle
+31 Scare Monster
+32 Zemzelett
+33 Stroper
+34 Dantalian
+35 Grand Dragon
+36 Feather Circle
+37 Hecteyes
+38 Ogre
+39 Armstrong
+40 Ash
+41 Wraith
+42 Gargoyle
+43 Vepal
+44 Grimlock
+45 Tonberry
+46 Ahriman
+47 Garuda
+48 Morbol
+49 Mover
+50 Abaddon
+51 Behemoth
+52 Iron Giant
+53 Shinryu
+54 Ozma
+55 Hades
+56 Holy
+57 Meteor
+58 Flare
+59 Shiva
+60 Ifrit
+61 Ramuh
+62 Atomos
+63 Odin
+64 Leviathan
+65 Bahamut
+66 Ark
+67 Fenrir
+68 Madeen
+69 Alexander
+70 Excalibur II
+71 Ultima Weapon
+72 Masamune
+73 Elixir
+74 Dark Matter
+75 Ribbon
+76 Cat's Paw Racket
+77 Save the Queen
+78 Genji
+79 Mythril Sword
+80 Blue Narcissus
+81 Hilda Garde 3
+82 Invincible
+83 Cargo Ship
+84 Hilda Garde 1
+85 Red Rose
+86 Theater Ship
+87 Viltgance
+88 Chocobo
+89 Fat Chocobo
+90 Mog
+91 Frog
+92 Oglop
+93 Alexandria
+94 Lindblum
+95 Twin Moons
+96 Gargant
+97 Namingway
+98 Boko
+99 Airship
+## item
+0 Hammer
+1 Dagger
+2 Mage Masher
+3 Mythril Dagger
+4 Gladius
+5 Zorlin Shape
+6 Orichalcum
+7 Butterfly Sword
+8 Organix
+9 Exploda
+10 Rune Tooth
+11 Angel Bless
+12 Sargatanas
+13 Masamune
+14 The Tower
+15 Ultima Weapon
+16 Broadsword
+17 Iron Sword
+18 Mythril Sword
+19 Blood Sword
+20 Ice Brand
+21 Coral Sword
+22 Diamond Sword
+23 Flametongue
+24 Rune Blade
+25 Defender
+26 Save the Queen
+27 Ultima Sword
+28 Excalibur
+29 Ragnarok
+30 Excalibur II
+31 Javelin
+32 Mythril Spear
+33 Partisan
+34 Ice Lance
+35 Trident
+36 Heavy Lance
+37 Obelisk
+38 Holy Lance
+39 Lance of Kain
+40 Dragon Whisker
+41 Cat Claws
+42 Poison Knuckles
+43 Mythril Claws
+44 Scissor Fangs
+45 Dragon Claws
+46 Tiger Fangs
+47 Avenger
+48 Kaiser Knuckles
+49 Duel Claws
+50 Rune Claws
+51 Air Racket
+52 Multina Racket
+53 Magic Racket
+54 Mythril Racket
+55 Priest's Racket
+56 Cat's Paw Racket
+57 Rod
+58 Mythril Rod
+59 Stardust Rod
+60 Healing Rod
+61 Asura's Rod
+62 Wizard Rod
+63 Whale Whisker
+64 Golem's Flute
+65 Lamia's Flute
+66 Fairy Fife
+67 Hamelin
+68 Siren's Flute
+69 Angel Flute
+70 Mage's Staff
+71 Flame Staff
+72 Ice Staff
+73 Lightning Staff
+74 Oak Staff
+75 Cypress Pile
+76 Octagon Staff
+77 Sorcerer's Staff
+78 Mace of Zeus
+79 Fork
+80 Needle Fork
+81 Mythril Fork
+82 Silver Fork
+83 Bistro Fork
+84 Gastro Fork
+85 Full Moon Ring
+86 Rising Sun
+87 Wing Edge
+88 Wrist
+89 Leather Wrist
+90 Glass Armlet
+91 Bone Wrist
+92 Mythril Armlet
+93 Magic Armlet
+94 Chimera Armlet
+95 Egoist's Armlet
+96 N'Kai Armlet
+97 Jade Armlet
+98 Thief's Gauntlets
+99 Dragon Wrist
+100 Power Wrist
+101 Bracer
+102 Bronze Gauntlets
+103 Escutcheon
+104 Mythril Gauntlets
+105 Thunder God's Gauntlets
+106 Diamond Gauntlets
+107 Venetia Shield
+108 Guardian Gauntlets
+109 Genji Gauntlets
+110 Aegis Gauntlets
+111 Gauntlets
+112 Leather Hat
+113 Straw Hat
+114 Feathered Hat
+115 Pointed Hat
+116 Headgear
+117 Tricorne
+118 Bandana
+119 Magus Hat
+120 Lamia's Tiara
+121 Shrine-Bearer's Hat
+122 Twisted Headband
+123 Chakra Band
+124 D'Arc Hat
+125 Green Beret
+126 Black Hood
+127 Red Cap
+128 Golden Hairpin
+129 Hypno Crown
+130 Flashing Mage Hat
+131 Adaman Hat
+132 Thief's Hat
+133 Priest's Hat
+134 Golden Skullcap
+135 Circlet
+136 Rubber Helm
+137 Bronze Helm
+138 Iron Helm
+139 Barbuta
+140 Mythril Helm
+141 Gold Helm
+142 Cross Helm
+143 Diamond Helm
+144 Platinum Helm
+145 Caesar Helm
+146 Genji Helm
+147 Grand Helm
+148 Aloha Shirt
+149 Leather Clothes
+150 Silk Clothes
+151 Leather Plate
+152 Bronze Breastplate
+153 Chain Plate
+154 Mythril Vest
+155 Adaman Vest
+156 Magus Clothes
+157 Survival Vest
+158 Brigandine
+159 Judo Uniform
+160 Power Sash
+161 Earth Garb
+162 Fiend's Breastplate
+163 Minerva Bustier
+164 Shinobi Garb
+165 Black Garb
+166 Rubber Conscious
+167 Brave Suit
+168 Cotton Robe
+169 Silk Robe
+170 Magus Robe
+171 Glutton's Robe
+172 White Robe
+173 Black Robe
+174 Robe of Light
+175 Robe of Lords
+176 Tin Armor
+177 Bronze Armor
+178 Linen Cuirass
+179 Chain Mail
+180 Mythril Armor
+181 Plate Mail
+182 Gold Armor
+183 Shield Armor
+184 Demon's Mail
+185 Diamond Armor
+186 Platinum Armor
+187 Carabiniere
+188 Dragon Mail
+189 Genji Armor
+190 Maximilian
+191 Grand Armor
+192 Desert Boots
+193 Magus Shoes
+194 Germinas Boots
+195 Sandals
+196 Feather Boots
+197 Battle Boots
+198 Hermes Shoes
+199 Anklet
+200 Power Belt
+201 Black Belt
+202 Glass Buckle
+203 Madain Ring
+204 Rosetta Ring
+205 Reflect Ring
+206 Coral Ring
+207 Promist Ring
+208 Ring of Rebirth
+209 Guardian Ring
+210 Floating Stone Shard
+211 Floating Stone
+212 Yellow Scarf
+213 Gold Choker
+214 Fairy Studs
+215 Angel Earrings
+216 Pearl Rouge
+217 Plumeria Bracelet
+218 Hair Band
+219 Barrette
+220 Extension
+221 Ribbon
+222 Maiden's Prayer
+223 Ancient Aroma
+224 Garnet
+225 Amethyst
+226 Aquamarine
+227 Diamond
+228 Emerald
+229 Moonstone
+230 Ruby
+231 Peridot
+232 Sapphire
+233 Opal
+234 Topaz
+235 Lapis Lazuli
+236 Potion
+237 Hi-Potion
+238 Ether
+239 Elixir
+240 Phoenix Down
+241 Echo Grass
+242 Gold Needle
+243 Antidote
+244 Eye Drops
+245 Paper Talisman
+246 Vaccine
+247 Panacea
+248 Nuisance Vaccine
+249 Phoenix Feather
+250 Dark Matter
+251 Gysahl Greens
+252 Dead Pepper
+253 Tent
+254 Ore
+255 Empty 255
+## keyitem
+0 Silver Pendant
+2 Earring of Remembrance
+4 Sky Dragon Claw
+5 Desert Star
+6 Play Ticket
+7 Blank's Antidote
+8 Mist Continent Map
+9 World Map
+10 Moogle Pipe
+11 Kupo Nut
+12 Gizamaluke Bell
+14 Holy Bell
+15 Protega Bell
+16 Gate Pass
+17 Platinum Needle
+18 Mysterious Medicine
+19 Beautiful Medicine
+20 Suspicious Medicine
+21 Gulug Stone
+22 Mirror of Earth
+23 Mirror of Water
+24 Mirror of Flame
+25 Mirror of Gales
+26 King of Jump Rope
+27 Athlete Queen
+28 Village Chief's Key
+29 Mocca Coffee
+30 Kiliman Coffee
+31 Burman Coffee
+32 Hunter's Title
+33 Mini-Brahne
+34 Mini-Cid
+35 Mini-Burmecia
+36 Star's Autograph
+37 Moogle Costume
+39 Gryphon Heart
+40 Doga's Arcane Vessel
+41 Unne's Dream Mirror
+42 Rat's Tail
+43 Magic Fingertip
+44 Red Stone Tablet
+45 Blue Stone Tablet
+46 Yellow Stone Tablet
+47 Green Stone Tablet
+48 House of Aries
+49 House of Taurus
+50 House of Gemini
+51 House of Cancer
+52 House of Leo
+53 House of Virgo
+54 House of Libra
+55 House of Scorpio
+56 House of Sagittarius
+57 House of Capricorn
+58 House of Aquarius
+59 House of Pisces
+60 House of Ophiuchus
+61 Chocograph Piece
+67 Proof of Rank S
+68 Silky-Smooth Oil
+69 Strategy Guide
+70 Not a Key Item
+## abil
+0 Empty
+1 Cure
+2 Cura
+3 Curaga
+4 Regen
+5 Raise
+6 Arise
+7 Libra
+8 Poisona
+9 Stona
+10 Esuna
+11 Shell
+12 Protect
+13 Haste
+14 Silence
+15 Minimum
+16 Reflect
+17 Confuse
+18 Berserk
+19 Blind
+20 Levitate
+21 Dispel
+22 Faith
+23 Jewel
+24 Holy
+25 Fire
+26 Fira
+27 Firaga
+28 Sleep
+29 Blizzard
+30 Blizzara
+31 Blizzaga
+32 Slow
+33 Thunder
+34 Thundara
+35 Thundaga
+36 Stop
+37 Poison
+38 Bio
+39 Aspir
+40 Drain
+41 Gravide
+42 Comet
+43 Death
+44 Break
+45 Water
+46 Meteor
+47 Flare
+48 Jihad
+49 Shiva
+51 Ifrit
+53 Ramuh
+55 Atomos
+58 Odin
+60 Leviathan
+62 Bahamut
+64 Ark
+66 Fenrir
+68 Carbuncle
+72 Phoenix
+73 Flames of Rebirth
+74 Madeen
+77 Goblin Punch
+78 Level 5 Death
+79 Level 4 Holy
+80 Level 3 Defless
+81 Death Sentence
+82 Roulette of Death
+83 Aqua Breath
+84 Mighty Guard
+85 Matra Magic
+86 Stinky Breath
+87 Limit Glove
+88 Thousand Needles
+89 Pumpkin Head
+90 Night
+91 Twister
+92 Earth Shake
+93 Angel's Snack
+94 Frog Drop
+95 White Wind
+96 Vanish
+97 Blaze
+98 Mustard Bomb
+99 Magic Hammer
+100 Reraise
+101 Skedaddle
+102 See Through
+103 What's That?
+104 Blade Soul Release
+105 Be a Nuisance
+106 Life Dejon
+107 Lucky Seven
+108 Mark of a Thief
+109 Free Energy
+110 Tidal Flame
+111 Scoop Out
+112 Shift Break
+113 Stellar Circle 5
+114 Meal Twister
+115 Solution 9
+116 Grand Lethal
+117 Dragon Sword
+118 Reise's Wind
+119 Dragon Breath
+120 White Draw
+121 Luna
+122 Six Dragons
+123 Cherry Blossom Frenzy
+124 Dragon's Crest
+125 Chakra
+126 Coin Toss
+127 Small Fry Sweep
+128 Aura
+129 Curse
+130 Resuscitate
+131 Gravide Fist
+132 Pressure Point Fist
+139 Graviga Fist
+141 Sword of Darkness
+142 Difference Sword
+143 Iai Draw
+144 Power Break
+145 Armor Break
+146 Mental Break
+147 Magic Break
+148 Charge
+149 Thunderclap Sword
+150 Stock Break
+151 Climhazzard
+152 Shock
+153 Diamond Dust
+154 Hellfire
+155 Judgment Bolt
+156 Wormhole
+157 Zantetsuken
+158 Tsunami
+159 Megaflare
+160 Dark Destiny
+161 None
+172 Jump
+173 Fida
+174 Medeo
+175 Pholy
+176 Fight
+177 Steal
+179 Guard
+180 Run
+181 Mug
+182 Change
+183 Eat
+184 Cook
+185 Spear
+187 Terra Homing
+188 Charge Up
+190 Throw
+## support
+0 Always Reflect
+1 Always Levitate
+2 Always Haste
+3 Always Regen
+4 Lucky Charm
+5 HP +10%
+6 HP +20%
+7 MP +10%
+8 MP +20%
+9 Heart of Yoichi
+10 Art of Dozing
+11 Ninja's Teachings
+12 MP Attack
+13 Bird Killer
+14 Bug Killer
+15 Stone Killer
+16 Undead Killer
+17 Dragon Killer
+18 Devil Killer
+19 Beast Killer
+20 Man Eater
+21 High Jump
+22 Connoisseur's Touch
+23 Steal Gil Too
+24 Healing Hands
+25 Trigger Added Effects
+26 Gamble Defense
+27 Pharmacist's License
+28 Makarov Pitch
+29 Reflex Zone Mastery
+30 Reflect Piercing
+31 Reflect x2
+32 Non-Elemental Magic
+33 Mental Focus
+34 Half MP Cost
+35 Way of the Full Moon
+36 Counter
+37 Cover
+38 Cover Girls
+39 Eye for an Eye
+40 Neither Hot nor Cold
+41 Vigilance
+42 First Strike Up
+43 Level Up
+44 Ability Up
+45 Gil Up
+46 Gil for Running
+47 Mog's Charm
+48 Art of Wakefulness
+49 Art of Poison Tasting
+50 Art of Clear Sight
+51 Art of Clear Voice
+52 Near-Death HP Recovery
+53 Art of Suppleness
+54 Return Magic
+55 Absorb Used MP
+56 Auto-Potion
+57 Art of Ceaselessness
+58 Art of Clear Mind
+59 Cheer
+60 Zantetsu Damage
+61 Mug
+62 Secrets of Thievery
+63 Empty
+## cmd
+1 Fight
+2 Steal
+3 Jump
+4 Guard
+5 Run
+6 FB
+7 Change
+8 Eat
+9 Cook
+10 Empty
+13 Charge Up
+14 Item
+15 Throw
+16 Summon
+17 White Magic
+18 Phantom Beast
+21 Dbl. White Magic
+22 Black Magic
+23 Dbl. Black Magic
+24 Blue Magic
+25 Secret Skill
+26 Hidden Skill
+27 Dragon Skill
+28 Arcana
+29 Ultimate Skill
+30 Sword Skill
+31 Magic Sword
+32 Holy Sword
+34 Holy White Magic
+35 Magic
+41 Spell
+45 Undecided
+## suphelp
+0 Always under <Reflect> during battle.
+1 Always under <Levitate> during battle.
+2 Always under <Haste> during battle.
+3 Always under <Regen> during battle.
+4 <Reraise> is cast on you automatically in battle.
+5 Raises HP by 10%.
+6 Raises HP by 20%.
+7 Raises MP by 10%.
+8 Raises MP by 20%.
+9 Physical attacks hit more easily.
+10 Lowers the accuracy of enemies' physical attacks.
+11 Attack from the back row just as if you were in the front.
+12 Uses your own MP to raise <Attack>.
+13 Deals great damage to enemies that can fly.
+14 Deals great damage to insect-type enemies.
+15 Deals great damage to enemies made of stone.
+16 Deals great damage to undead-type enemies.
+17 Deals great damage to dragons.
+18 Deals great damage to demons.
+19 Deals great damage to beast-shaped enemies.
+20 Deals great damage to human-shaped enemies.
+21 Jumps higher to raise the power of Jump.
+22 Lets you steal better items.
+23 Steals gil as well when you 'Steal'.
+24 Your attacks restore the target's HP.
+25 'Fight' adds the status effect hidden in your weapon.
+26 Your <Defense> changes at random.
+27 Doubles the effect of medicines.
+28 Raises the power of 'Throw'.
+29 Raises the effect of 'Chakra'.
+30 Your magic ignores <Reflect>.
+31 Doubles the effect of your spells bounced off <Reflect>.
+32 Removes the element from your magic.
+33 Raises the effect of your magic.
+34 Halves the MP you use in battle.
+35 You enter Trance more easily.
+36 Strikes back at whoever attacks you physically.
+37 Takes attacks in place of an ally.
+38 Takes attacks in place of the girls.
+39 Raises the chance that 'Counter' will activate.
+40 Prevents <Freeze> and <Heat>.
+41 Prevents back attacks.
+42 Raises the chance of striking first.
+43 You level up faster.
+44 You learn abilities faster.
+45 You get more gil after battle.
+46 You get gil even if you run from battle.
+47 Mog protects you with an unseen power.
+48 Prevents <Sleep>.
+49 Prevents <Venom> and <Poison>.
+50 Prevents <Blind>.
+51 Prevents <Silence>.
+52 HP recovers automatically when you are attacked while <Near Death>.
+53 Prevents <Petrify> and <Gradual Petrify>.
+54 Returns an enemy's magic straight back at it.
+55 Absorbs the MP spent on magic used by the enemy.
+56 Uses a 'Potion' automatically when you take damage.
+57 Prevents <Stop>.
+58 Prevents <Confuse>.
+59 Raises the power of summoned beasts.
+60 The summoned beast 'Odin' can now deal damage.
+61 Damages the enemy as you 'Steal'.
+62 Raises the chance that 'Steal' will succeed.
+## cmdhelp
+1 Attack with the equipped weapon.
+2 Steal what the target is carrying.
+3 Attack from the air.
+4 Do nothing and protect yourself.
+5 Escape from battle.
+7 Switch between the front and back rows.
+8 Learn an enemy's technique.
+9 A command for use in Trance./Learn an enemy's technique.
+11 A command for use in Trance./Attack from the air.
+13 Charge up to raise <Magic Power>.
+14 Use an item you have.
+15 Throw a weapon you have. Its element and added effect do not apply.
+16 Call forth a summoned beast.
+17 Use recovery and support magic.
+18 A command for use in Trance./Call forth a phantom beast.
+21 A command for use in Trance./Use White Magic twice.
+22 Use attack magic.
+23 A command for use in Trance./Use Black Magic twice.
+24 Use techniques learned from enemies.
+25 Use a thief's skills.
+26 A command for use in Trance./Use a mysterious power.
+27 Use a dragon knight's skills.
+28 Use a monk's skills.
+29 A command for use in Trance./Use a monk's skills.
+30 Perform a skill with a sword.
+31 Attack with magic imbued in a sword. Needs a black mage present.
+35 Spend MP to use magic.
+41 Use the most terrible magic in the world.
+45 Use Undecided.
+## savedisc
+0 Save your story so far?
+1 Yes
+2 No
+3 Saves to the Memory Card.
+4 Go on to the/next disc.
+## debug
+0 Lv
+1 Honolulu Harbor Court
+3 Choose a character.
+4 Choose a character./{49:08}{6B:00}{4A:04}{44:30}{4E}0{44:40}{69}5/{49:04}{6B:01}{4A:04}{44:30}{4E}1{44:40}{69}6/{49:04}{6B:02}{4A:04}{44:30}{4E}2{44:40}{69}7/{49:04}{6B:03}{4A:04}{44:30}{4E}3{44:40}{69}8/{49:04}{6B:04}{4A:04}{44:30}{4E}4{44:40}{69}9
+5 Choose a character./{49:06}{6B:01}{44:52}{6B:02}/{4A:04}{6B:03}{4B:B4}{6B:04}{44:52}{6B:05}{4A:04}
+10 Choose a character.
+11 Choose a character.
+12 Choose a character./Choosing the same character changes the <front\/back row>; another character changes the <order>.
+## btltarget
+0 Fight
+1 Guard
+2 Change
+3 KO
+4 Run.
+5 Single/
+6 Single (Ally)/
+7 Single (Enemy)/
+11 All/
+12 All (Allies)/
+13 All (Enemies)/
+14 Random/
+15 Random (Ally)/
+16 Random (Enemy)/
+17 Everyone/
+18 Self/
+19 <Single>\/Multi{43:02}({4A:01}{64}{65}{49:01})/
+20 <Single>\/Multi (Allies)/
+21 <Single>\/Multi (Enemies)/
+22 Single\/<Multi>{43:02}({4A:01}{64}{65}{49:01})/
+23 Single\/<Multi> (Allies)/
+24 Single\/<Multi> (Enemies)/
+## btlmsg
+1 Fire
+2 Ice
+3 Lightning
+4 Earth
+5 Water
+6 Wind
+7 Holy
+8 Dark
+9 1Chance for a first strike!
+10 1Back attack!
+12 0You can't run!
+13 4Annihilated...
+14 1Trance!
+15 1Counter!
+16 1Return Magic!
+17 1Auto-Potion!
+18 1Couldn't steal anything!
+19 1It isn't carrying anything!
+20 1Stole %!
+21 1Bitten by a 'Silence-Blind-Poison Snake'!
+22 1Became weak against %!
+23 1The combination fell apart!
+24 1Can't eat it unless you weaken it more!
+25 1Learned %!
+26 1Yuck! That taste bad!
+27 1The impact smashes it to pieces!
+28 1Not enough gil!
+29 1Can't cast!
+30 1Not enough MP!
+31 1Can't reach!
+32 1Not enough of that item!
+33 1It can no longer go on living as stone!
+34 1Charge failed!
+35 1Command failed! {12} can't concentrate.
+37 1This not look like something to eat!
+38 1Dropped & gil!
+39 1% was stolen!
+## btlscan
+0 Has a human shape
+1 Has a beast's shape
+2 Demon
+3 Dragon
+4 Undead
+5 Made of stone
+6 Insect
+7 Can fly
+8  is carried
+9 Carrying nothing
+10 {43:10}Level: 
+11 HP: 
+12 {43:10}MP: 
+14 : weak point
+## btlsummon
+0  Sword
+1 Gravitational Object 199
+2 Millennial Decay
+3 Wrath of the Earth
+4 Ruby Light
+5 Emerald Light
+6 Pearl Light
+7 Diamond Glow
+## poem
+0 How did you survive?
+1 I didn't "survive"
+2 I tried to live
+3 And so
+4 I sang
+5 That song
+## result
+0 EXP
+1 AP
+2 Gil gained
+3 gil
+4 Lv
+5 Gain EXP and AP
+6 Gain items and gil
+7 {60}{43:02}button: confirm
+8  learned!
+9 No items gained
+10 All items beyond 99 will be thrown away.
+11  Card

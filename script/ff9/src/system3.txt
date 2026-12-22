@@ -1,0 +1,71 @@
+## keylong
+0 National treasure of Alexandria./The ornament, set with a large/jewel, bears the legitimate/crest of Alexandria.
+1 One of the four pieces of the <jewel>./The ornament in which the jewel/is set bears the legitimate/crest of Alexandria.
+2 A treasure passed down among the/summoners. A precious keepsake of {16}'s./'...the commandment of ...ria, here...'/=Ancient letters on the ornament=
+3 One of the four pieces of the <jewel>./A precious keepsake of {16}'s./'...the commandment of ...ria, here...'/=Ancient letters on the ornament=
+4 One of the four pieces of the <jewel>./"The High Priest says, 'The holy stone's/power far surpasses the dragons''..."/=Olberta, the Star of Wisdom=
+5 One of the four pieces of the <jewel>./"O holy wind that guides the sand.../lead the lost souls unto heaven."/=Clea's Wish=
+6 The most heartrending <love story>, now.../Love Story/<'I Want to Be Your Kitten'/>"Cursed fate, memories that won't fade.../Dream and reality, and life and death."
+7 "Bro's medicines always work great/on anything! They're amazin', bro!/All except the <love potion>... Ah!?/Don't you ever tell Sis about this, bro!"/=Marcus=
+8 "While dreams have no end, neither/does the road. If there is aught/that bars it, it is the 'fear'/within you, and that alone."/=Fratley the Iron Tail=
+9 "And turn that 'fear' into advance./Ye weak, look not back at your tails./Ye brave, let not your whiskers be wet."/=Fratley the Iron Tail=
+10 "That...on yer head... Y'know, that.../...pompom... Wanna touch it..."/=Baku, talking in his sleep=
+11 <"Kupo~, kupupu, kupokupipoo.../Po... Kupo!? Guppii~!!/Fugafuga... Fugafuga... Gupo!"/>=Mogta=
+12 'In time the hour of parting comes./Therefore cherish one another now.'/=Warning inscribed on the bell=/
+13 'All ye hot blood, turn to ice!/If this pain in my breast be not poison.'/=From the notes of Avon=
+14 'The angel's fruit has already ripened./Lay heart on heart and bring them to one.'/=Teaching inscribed on the bell=
+15 'It is in our fated mortality/that we can find the meaning of life.'/=Minwu, who knew his destiny=
+16 'The bearer of this pass is hereby/permitted to travel in the mainland/and its neighboring autonomous regions.'/=Cid Fabool=
+17 "Ya know the place I got this treasure?/It was a place kinda like a sneeze./...That old geezer, y'know, the one/like a pigeon, or like a mouse..."/=Baku, the thieves' boss=
+18 'Sigh of whispergrass...snake's claw.../...light of darkness...venomous cure.../Bathe...the north wind...chant the spell.'/=From the old writings of Matoya=
+19 'Color of water...Unne's dream mirror.../flower of light...holy thunder...blue star's/needle...full moon night...chant...spell...'/=From the old writings of Matoya=
+20 'Root of the mountain...source of the sea.../sahagin...blood...head of a revived beast.../demon's ember...call...dragon...chant the spell.'/=From the old writings of Matoya=
+21 '...As it was hidden where magic has no/effect, I take it for an arcane vessel.../Yet its workings are so very unknown.../...I am unable to determine its nature...'/=Doctor Coral, "Record of Terra"=
+22 '...From its form, I write it as "mirror"./Yet its meaning lies far, far away.../Each holds a different element.../...letters on the back, their meaning...'/=Doctor Coral, "Record of Terra"=
+23 '...I classed its workings with those of/the arcane vessels, but was I right...?/In any case, I judge it to be nothing/the skills of this world could make...'/=Doctor Coral, "Record of Terra"=
+24 '...I learn that it holds a dreadful power!/But if an arcane vessel...no, used to/control something..., or its power.../Ah, I curse the shallowness of my wits.'/=Doctor Coral, "Record of Terra"=
+25 '...Now that I know not where this mirror/is, every fact has vanished into darkness./...Its purpose utterly unknown, all I have/learned is my own incompetence...'/=Doctor Coral, "Record of Terra"=
+26 "When you peel 1000 onions,/you cry just sooo many tears, you do./Even if you jump rope 1000 times,/you cry just sooo many tears, you do."/=The Onion Master=
+27 "I'm only doing what I can/to make my mommy like me./I'm a cheater? Call me that if you want./As long as you're not one, too..."/=Kabao=
+28 "I know the village chief's treasure, meow~./A purr-ticular thing, a meow-velous thing./It's paws-itively amazing and wonder-fur."/=The sleeping cat, talking in its sleep=
+29 "I gaze at the town sinking in the sunset/and savor an aroma that frees the heart./Ahh, I feel the best there is, I reckon..."/=Cina, secret coffee lover=
+30 "Coffy beans, ye see, ye take the/well-aged ones and roast 'em slow./Then they go down nice and soft, and/ye can taste a good, solid richness."/=Morrid of Dali Village=
+31 "...Those beans, they say, gave everyone/who tasted them an unforgettable memory./The pinnacle of coffee beans! This is rare!"/=Auctioneer=
+32 'Led by Cid I, the great King of/Adventure, so shall I, too, set forth./That to which a true hunter must/aspire, it lies in the heavens...'/=Message left by the last holder=
+33 "Th-This is the legendary 'trilogy'!!/It's the work of Gogo, the sculptor/said to have the 'fingers of God'!/And to think, it's that Bra..."/=Shy Lauda=
+34 'Ancient spell, make the body earth./Dark doctrine, make the blood water./Mad god's rite, make the soul flame./Stolen finger, make the life a doll.'/=Spell inscribed on the doll=
+35 "Said to have the highest rarity of all/among collectors, the 'trilogy'./And of the three, boasting matchless/popularity, is this one! It's rare!"/=Auctioneer=
+36 "Lowell Bridges"/-----------------/Born in Treno, raised in Lindblum/A super heartthrob beyond heartthrobs/Known for 'I Wanted to Be a Moogle 2'
+37 "Ooh, not bad, not bad at all.../The seams are nicely hidden, and it's/fine cloth, too. It's big, but my/grandchild would surely... What? For me?"/=Granny of Ilia's=
+39 "The most fearsome thing of all/is that dauntless soul."/=Beatrix=
+40 'That man seeks the arcane,/it is so that he may live./That man gives birth to dreams,/it is because he wished to live.'/=Ancient letters on the vessel=
+41 'Even if the body should die,/the soul will never perish...'/=Ancient letters on the mirror=
+42 "Back when I first got my hands on/this thing, I thought it was a snack/and damn near ate it!!/Gahahahaha!"/=Baku, the thieves' boss=
+43 "But y'know, seems there's nobody knows/who this Gogo fella even was. Did he/just leave his name behind an' vanish?/Or maybe right from the start..."/=Ruby, lady thief=
+44 "Red fire has two faces, holy and demon./'Tis a tool granted by heaven, but/if there be a demon in the heart that/wields it, disaster will split sky and land."/=Katsumi the Heaven Keeper=
+45 "Blue water changes on with time./It shifts, it flows, it drifts./Gently singing of the quiet hours,/it is the same as this life of ours."/=Katsumi the Heaven Keeper=
+46 "The yellow earth is harsh at times,/but at times it is kind./Stand on the earth and know its body./Walk upon the earth and know its heart."/=Katsumi the Heaven Keeper=
+47 "The green tree is all blessings./It brings forth life and nurtures living./To pray to the tree, held by the tree,/and so pass our days: that is our life."/=Katsumi the Heaven Keeper=
+48 'The Aries lot, there were twelve in all./To win Virgo's heart for their own,/they all thought of this and that./Aries set out on a journey east.'/=The Stellazio Story=
+49 'Taurus, he had one idea:/a present of something for Virgo./Over fields and hills, what he found was/the first star shining in the evening sky.'/=The Stellazio Story=
+50 'Gemini thought beside the stream./I'll send her a lovely song from here./I don't know where she might be,/but I hope that it will reach you.'/=The Stellazio Story=
+51 'Cancer, to the cape where Virgo was,/went straight ahead as fast as could be./Soon the sun will sink in the sea./And then will I get to see you?'/=The Stellazio Story=
+52 'Leo waited and waited so long/for the setting sun to sink in the sea./Then along came Cancer. They grappled/and wrestled, and both of them, splash!'/=The Stellazio Story=
+53 'On the cape where the sun sinks in the sea,/Virgo murmured all alone./<I have only a single wish:/to spend this moment with you...>'/=The Stellazio Story=
+54 'Libra always has to be contrary./If the sun goes over that way,/Libra says he's going this way./Will he ever get to meet Virgo?'/=The Stellazio Story=
+55 'Scorpio, he was a scaredy-cat/and always looked at his own shadow./Today he'd turn his back on it!/Up and up the hill he climbed.'/=The Stellazio Story=
+56 'Sagittarius, with the north wind/blowing against his right cheek,/goes through the night to look for Virgo./On his right cheek, the cold sea breeze.'/=The Stellazio Story=
+57 'Capricorn is always in a hurry,/and rushed straight on toward the sun./When the sun climbed to the very top,/he was tired and fell asleep right there.'/=The Stellazio Story=
+58 'Aquarius, who was the last of all,/asked everyone else who had lost./<"Who was it that kissed Virgo?">/'/=The Stellazio Story=
+59 'And this is what Pisces said./<"That one knows how the rest of it goes./Go and ask him, go where he is,/to the one that Virgo chose.">/'/=The Stellazio Story=
+60 'Of yesterday and tomorrow they know not,/but Virgo and Scorpio, they kissed./This sunset now is all they have.'/=Written by Ophiuchus=
+61 'In the heavens there is an exp...sed terr...r./If ye wo...ld stand again...t it,/take this pl...ce written h...re as a cl...e.'/=Cid I, King of Adventure=
+62 'O ye who fear not death,/<one of the m...ny islands scatter...d/in the Salvage ...../>Se...whether it appears h...re or not.'/=Cid I, King of Adventure=
+63 'O fierc... one,/<the Quentis Peninsula, loc...ted in/the southeast of the Out... Contin...t,/>see whethe... it appears here or not.'/=Cid I, King of Adventure=
+64 '...noble one.../<the Alexan......a Plateau,/northeast of the Mist Con...nent,/>see whether it...appears h...re or not.'/=Cid I, King of Adventure=
+65 'O ye whose he...rt burns with dr...ams,/<the cent...r of the sea...of all the la...ds,/>see wheth...r it app...ars here.'/=Cid I, King of Adventure=
+66 'O ye who know caut...on,/<the Forg...tten Continent,/the east of ......ways C...nyon,/>see whether i... appears here or not.'/=Cid I, King of Adventure=
+67 'We recognize the bearer as a/<Rank S>/treasure hunter without equal.'/=Treasure Hunter Guild=
+68 "To find this Silky-Smooth Oil/and get that legendary <'JEWEL SKIN'>,/that was the goal of my journey.../Heh, just kidding, of course."/=Stiltzkin=
+69 "Just getting all 100 kinds, hm? Your/collector's level has a long way to go.../Same card, same arrows? Two or/more of those won't earn you points!"/=Grandmaster I=
+70 Not a key item, and not rare, either.

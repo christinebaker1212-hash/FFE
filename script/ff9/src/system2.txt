@@ -1,0 +1,774 @@
+## itemhelp
+0 A hammer only Cina can use.
+1 A weapon used by thieves.
+2 A weapon originally made for fighting mages./+Silence
+3 A thief's dagger made of mythril.
+4 An easy-to-handle dagger./+Slow
+5 A dagger wildly popular among thieves.
+6 The strongest of all thieves' daggers.
+7 A basic thief's sword./~Silence
+8 A basic thief's sword./~Blind
+9 A sword made by reworking a 'Nuisance Knife'./~Nuisance
+10 Also known as the 'Poison Viper'./~Poison
+11 The soul of an angel dwells within./~Confuse
+12 A sword made by reworking a 'Shard of an Epitaph'./~Petrify
+13 A sword that came from a foreign land./~Death Sentence
+14 Carry it and you will be recognized as a skilled thief./~Minimum
+15 Its tremendous strength has it called 'THE MIGHTIEST WEAPON IN EXISTENCE'./~Sleep
+16 A sword made for combat.
+17 A sword made of iron.
+18 A sword made of mythril.
+19 A sword stained with blood.
+20 A spirit of ice is sealed within./@Ice/+Freeze
+21 A sword made of coral./@Lightning
+22 A sword made of diamond.
+23 A spirit of fire is sealed within./@Fire/+Heat
+24 Runes are carved into it./+Blind
+25 A sword in which a guardian deity dwells./2Ice, Lightning
+26 A longish sword used by holy knights./2Fire
+27 Only a chosen knight can wield it./+Sleep
+28 A holy knight's sword. It is made surprisingly light./@Holy
+29 A knight's sword carved with the letters of the gods./+Slow
+30 Passed down in legend from times of old: 'THE ULTIMATE SWORD, TO BE BORN IN THE NEXT WORLD'./@Holy
+31 A spear used by dragon knights.
+32 A spear made of mythril.
+33 A vividly colored spear, originally made for decoration.
+34 A spear made entirely of ice./@Ice/+Freeze
+35 Also known as the 'Spear of Bewitchment'./+Blind
+36 Uses its weight to deal great damage./+Stop
+37 Hewn from a stone in which magic power dwells./+Petrify
+38 A holy spear./@Holy
+39 A spear handed down from times of old./+Confuse
+40 Made from the whisker of the Dragon King, this weapon is said to 'CLEAVE HEAVEN AND EARTH'.
+41 Claws made for combat.
+42 Knuckles made for combat./+Poison
+43 Claws made of mythril.
+44 The tips of the claws are coated with deadly venom./+Venom
+45 Made from the claws of a dragon./@Water
+46 Claws as long and sharp as fangs.
+47 Fearsome claws that finish a foe with a single blow./+One-Hit Kill
+48 Claws in which the god of wind dwells./@Wind/+Nuisance
+49 A weapon used by a hero of the distant past./+Berserk
+50 The power of darkness brings forth 'DESTRUCTION BEYOND ALL IMAGINING'./+Blind
+51 A racket made for combat. Long range./@Wind
+52 A racket that holds a mysterious power. Long range./@Wind
+53 A racket imbued with magic power. Long range./@Wind/^Holy
+54 A racket made of mythril. Long range./@Wind
+55 A holy racket. Long range./@Wind
+56 The strongest of all rackets. Long range./@Wind
+57 A rod made for combat.
+58 A rod made of mythril.
+59 A rod with a pretty star ornament./2Dark
+60 A rod that can restore the target's HP.
+61 A holy rod./@Holy
+62 A rod made for sorcerers.
+63 Said to be imbued with 'THE MAGIC POWER OF THE WHITE WHALE'.
+64 The power of a golem dwells within.
+65 The power of a lamia dwells within.
+66 Imbued with the magic power of fairies.
+67 A flute that holds a mysterious power.
+68 The power of a siren dwells within.
+69 Said to 'BEWITCH ALL WHO HEAR IT' the moment it is played.
+70 A staff made for black mages.
+71 The power of the god of fire is sealed within./@Fire
+72 The power of the god of ice is sealed within./@Ice
+73 The power of the god of lightning is sealed within./@Lightning
+74 Made from a phantom giant tree./+Slow
+75 It gives off a mysterious light./+Confuse
+76 A staff in which the god of water dwells./+Nuisance/*Water, Wind/^Water
+77 Imbued with powerful magic./+Silence
+78 A staff in which 'THE POWER OF THE GODS DWELLS', said to have been used long ago by a great mage./+Minimum
+79 A combat fork used by the Ku tribe.
+80 A mysterious fork with the opposite effect of a 'Gold Needle'./+Petrify
+81 A fork made of mythril.
+82 A fork made of silver./+Slow
+83 A fork very popular among gourmets./+Sleep
+84 Said to be able to 'PULVERIZE ANYTHING'./+Stop
+85 Spin and 'Throw' it to damage the target./Cannot be used as an 'Item' or equipped.
+86 A more powerful 'Full Moon Ring', made only to 'Throw'./Cannot be used as an 'Item' or equipped.
+87 A more powerful 'Rising Sun', made only to 'Throw'./Cannot be used as an 'Item' or equipped.
+88 An ordinary wristband.
+89 A wristband made of leather. Wearing it fires you up.
+90 An armlet made of glass./2Water
+91 A wristband made of bone./^Earth
+92 An armlet made of mythril.
+93 An armlet imbued with magic power.
+94 Decorated with chimera feathers./0Holy
+95 An armlet made in the world of darkness./0Dark
+96 An armlet worn long ago by a ninja.
+97 An armlet made of jade./^Holy
+98 Gauntlets made for thieves.
+99 A wristband made of dragon bone./2Dark
+100 Wear it and strength wells up within you.
+101 A gambler's favorite wristband./^Wind
+102 Gauntlets made of bronze.
+103 Gauntlets made for combat./2Ice
+104 Gauntlets made of mythril.
+105 The power of the god of thunder dwells within./2Lightning/^Lightning
+106 Gauntlets made of diamond./0Water
+107 Warriors are fond of it.
+108 They ward off all kinds of attacks./2Fire, Ice, Lightning
+109 Genji Series No. 1!/So these are the 'Genji Gauntlets' everyone talks about!
+110 Gauntlets only knights are permitted to wear./0Fire
+111 Armlets worn by swordsmen./2Fire, Earth, Water, Wind
+112 It doesn't seem very well suited to combat...
+113 Powers up that tropical feeling.
+114 It fires you up, strangely enough./^Wind
+115 A hat worn by mages.
+116 Put it on and you'll be popular, too!/2Water
+117 A hat well suited to mages./^Ice
+118 A mysterious bandana that lets you move nimbly.
+119 A hat imbued with magic power./^Holy, Dark
+120 Worn by lamias./2Wind
+121 A hat worn at ceremonies and festivals in Condeya Pata.
+122 Strength wells up within you./^Earth
+123 It awakens the power inside you.
+124 A hat of noble lineage, handed down from times of old./0Ice
+125 A hat that lets you move quickly.
+126 A hat handed down from a foreign land./2Fire, Lightning, Water
+127 A bright red hat./^Fire
+128 A hairpin imbued with magic power./^Water
+129 A crown that gives off a mysterious light./0Wind
+130 A holy hat./^Lightning, Holy
+131 A sturdy hat./0Lightning
+132 A hat made for thieves.
+133 A holy hat.
+134 It boasts a high defense./2Earth/^Water
+135 Protected by the power of magic./0Earth
+136 A helmet for apprentice warriors./2Lightning
+137 A helmet made of bronze./2Water
+138 A helmet made of iron.
+139 A helmet that fires you up.
+140 A helmet made of mythril./^Holy
+141 A helmet made of gold.
+142 A helmet that makes strength well up within you.
+143 A helmet made of diamond.
+144 A helmet made of platinum./2Ice
+145 Imbued with both strength and magic power.
+146 Genji Series No. 2!/So this is the 'Genji Helm' everyone talks about!
+147 The strongest of all helmets.
+149 Clothes made of leather.
+150 Silk burns easily./2Lightning
+151 A breastplate made for combat./2Ice
+152 A breastplate made of bronze.
+153 You brim with strength.
+154 Mythril is woven into it./2Water
+155 Sturdy clothes./2Fire
+156 Clothes imbued with magic power./^Ice
+157 Clothes that brace the spirit.
+158 Clothes that make strength well up within you.
+159 Clothes that came from a foreign land.
+160 Strength wells up within you.
+161 A robe protected by the god of the earth./*Earth/^Earth
+162 Said to have been worn by a fiend./2Dark
+163 Clothes made for women.
+164 It lets you move nimbly./*Dark
+166 Clothes made for women./0Lightning
+167 It is sturdily made./^Fire
+168 An ordinary robe.
+169 A robe made of silk.
+170 A robe made for mages.
+171 Worn by the Ku tribe.
+172 A robe made for those skilled in white magic./^Holy
+173 A robe made for those skilled in black magic./^Dark
+174 A spirit of light is sealed within./^Holy, Dark
+175 The strongest of all robes./0Wind
+176 Armor that looks like a tin toy.
+177 Armor made of bronze./2Wind
+178 Armor imbued with magic power.
+179 Armor woven from chains./2Earth
+180 Armor made of mythril./2Water
+181 Armor that fires you up.
+182 Armor made of gold.
+183 It boasts a superb defense./2Fire, Ice, Lightning
+184 Armor made in the world of darkness./*Dark/^Dark
+185 Armor made of diamond.
+186 Armor made of platinum./0Ice
+187 Protected by a mysterious power.
+188 Armor made from dragon scales.
+189 Genji Series No. 3!/So this is the 'Genji Armor' everyone talks about!
+190 Only knights are allowed to wear it.
+191 The strongest of all armor./2Dark
+192 Boots made for places with poor footing./2Earth
+193 Shoes imbued with magic power.
+194 Put them on and strength wells up within you./^Earth
+196 Boots as light as a feather./*Earth
+197 Boots made for combat.
+198 You walk with a light step.
+199 It fires you up./It is decorated with a four-leaf clover.
+200 Wear it and strength wells up within you.
+201 You become stronger./^Wind
+203 A mysterious ring long treasured as a charm./*Ice
+204 A ring in which the god of fire dwells./*Fire
+205 The power of the 'Reflect' spell dwells in this ring.
+206 It is decorated with coral./*Lightning
+208 A ring in which the power of the phoenix dwells./^Holy
+209 It protects you from all kinds of attacks./2All
+210 'JOIN ME WITH THE OTHER SHARD'/*Holy, Dark
+211 'IT CALLS AND AWAKENS THE PHANTOM BEAST BORN OF DARKNESS'
+212 The yellow scarf everyone longs for. You become stronger.
+213 A mysterious choker imbued with magic power./2Wind/^Dark
+214 Wear them and you are filled with energy./^Wind
+215 Holy earrings made for women./^Holy
+216 The light of the pearls draws out a holy power. For women, by the way./2Holy/^Water
+218 A woman's hair ornament that holds all kinds of effects./^Fire
+219 A woman's hair ornament that holds all kinds of effects./^Ice
+220 A woman's hair ornament that holds all kinds of effects./^Lightning
+221 Mog will always be at your side.../*Water, Wind/2Fire, Ice, Lightning, Holy
+222 It smells wonderful./^Holy
+223 It gives off an eerie light./^Dark
+224 Restores HP./Cannot be used in the field./Can be equipped as an accessory.
+236 Restores 150 HP./Less effective in the field.
+237 Restores 450 HP./Less effective in the field.
+238 Restores 150 MP./Less effective in the field.
+239 Fully restores HP and MP.
+240 Cures <KO>.
+241 Cures <Silence>.
+242 Cures <Petrify> and <Gradual Petrify>.
+243 Cures <Venom> and <Poison>.
+244 Cures <Blind>.
+245 Cures <Zombie>.
+246 Cures <Virus>.
+247 Cures all kinds of abnormal statuses.
+248 Cures <Nuisance>.
+249 Cures <KO>./Cannot be used in the field.
+250 Damages one enemy or ally./Can also be equipped as an accessory.
+251 Cures <Berserk>./Has no effect in the field./Chocobos love it.
+252 Damages one enemy or ally./Give it to a chocobo and...
+253 Restores HP and MP./Ask a save moogle to use it and your whole party recovers.
+254 Restores HP./Cannot be used in the field./It gives off a mysterious light...
+## abilhelp
+1 Restores the HP of one or all enemies or allies.
+4 Gradually restores the HP of one enemy or ally.
+5 Cures <KO>.
+7 Reveals the HP, MP and elemental weakness of one enemy or ally.
+8 Cures <Venom> and <Poison> on one enemy or ally.
+9 Cures <Petrify> and <Gradual Petrify> on one enemy or ally.
+10 Cures all kinds of abnormal statuses on one enemy or ally.
+11 Puts up a barrier that weakens magic attacks around one enemy or ally.
+12 Puts up a barrier that weakens physical attacks around one enemy or ally.
+13 Speeds up the flow of time for one enemy or ally.
+14 Inflicts <Silence> on one or all enemies or allies.
+15 Shrinks one or all enemies or allies.
+16 Puts up a barrier that bounces back magic around one enemy or ally.
+17 Inflicts <Confuse> on one or all enemies or allies.
+18 Inflicts <Berserk> on one or all enemies or allies.
+19 Inflicts <Blind> on one or all enemies or allies.
+20 Makes one or all enemies or allies float in the air.
+21 Erases the effects of all kinds of magic on one enemy or ally.
+22 Raises the physical attack power of one enemy or ally.
+23 Takes 'Ore' out of one enemy.
+24 Deals <Holy> damage to one enemy or ally.
+25 Deals <Fire> damage to one or all enemies or allies.
+28 Inflicts <Sleep> on one or all enemies or allies.
+29 Deals <Ice> damage to one or all enemies or allies.
+32 Slows down the flow of time for one enemy or ally.
+33 Deals <Lightning> damage to one or all enemies or allies.
+36 Stops time for one enemy or ally.
+37 Inflicts <Poison> on one or all enemies or allies.
+38 Deals <non-elemental> damage to one or all enemies or allies and inflicts <Poison>.
+39 Steals MP from one enemy or ally.
+40 Steals HP from one enemy or ally.
+41 Deals damage based on HP to one or all enemies or allies.
+42 Deals <non-elemental> damage to one enemy.
+43 Kills one enemy or ally in a single hit.
+44 Inflicts <Petrify> on one enemy or ally.
+45 Deals <Water> damage to one or all enemies or allies.
+46 Deals <non-elemental> damage to all enemies.
+47 Deals <non-elemental> damage to one enemy or ally.
+48 Deals <Dark> damage to all enemies and allies.
+49 Deals <Ice> damage to all enemies.
+50 Uses Fire Sword on one enemy.
+51 Deals <Fire> damage to all enemies.
+52 Uses Fira Sword on one enemy.
+53 Deals <Lightning> damage to all enemies.
+54 Uses Firaga Sword on one enemy.
+55 Deals damage based on HP to all enemies.
+56 Uses Blizzard Sword on one enemy.
+57 Uses Blizzara Sword on one enemy.
+58 Kills all enemies in a single hit.
+59 Uses Blizzaga Sword on one enemy.
+60 Deals <Water> damage to all enemies.
+61 Uses Thunder Sword on one enemy.
+63 Uses Thundara Sword on one enemy.
+64 Deals <Dark> damage to all enemies.
+65 Uses Thundaga Sword on one enemy.
+66 Deals <Earth> damage to all enemies.
+67 Deals <Wind> damage to all enemies.
+68 Puts <Reflect> on all allies.
+69 Puts <Haste> on all allies.
+70 Puts <Shell> on all allies.
+71 Puts <Vanish> on all allies.
+72 Deals <Fire> damage to all enemies and cures <KO> on all allies.
+74 Deals <Holy> damage to all enemies.
+75 Uses Bio Sword on one enemy.
+76 Uses Water Sword on one enemy.
+78 Kills every enemy whose level is a multiple of 5 in a single hit.
+79 Deals <Holy> damage to every enemy whose level is a multiple of 4.
+80 Lowers the <Defense> of every enemy whose level is a multiple of 3.
+81 Casts <Death Sentence> on one enemy or ally.
+82 Kills someone, enemy or ally, in a single hit.
+84 Puts <Shell> and <Protect> on all allies.
+85 Reduces the HP of one enemy or ally to 1.
+86 Inflicts <Confuse>, <Blind>, <Poison>, <Slow> and <Minimum> on one enemy.
+88 Deals 1000 damage to one enemy.
+89 Damages one enemy or ally by the difference between your max HP and current HP.
+90 Inflicts <Sleep> on all enemies and allies.
+93 Uses a 'Panacea' on all allies.
+94 Deals physical damage based on the number of frogs caught.
+95 Restores the HP of all allies.
+96 Makes one ally invisible.
+97 Inflicts <Freeze> on one enemy.
+98 Inflicts <Heat> on one enemy.
+99 Reduces the MP of one enemy.
+100 Casts 'Raise' when KO'd.
+101 A high chance of escaping from battle.
+102 Reveals the items one enemy is carrying.
+103 Puts you in the first strike state.
+104 Draws out the power hidden in a thief's sword.
+105 Inflicts <Nuisance> on one enemy or ally.
+106 Sacrifice yourself to restore the HP and MP of all allies.
+107 Deals physical damage based on luck.
+108 Deals physical damage to one enemy or ally.
+109 Deals physical damage to one enemy.
+110 Deals physical damage to all enemies.
+117 Damages the HP and MP of one enemy.
+118 Puts <Regen> on all allies.
+119 Lowers the HP of all enemies.
+120 Restores the MP of all allies.
+121 Inflicts <Berserk> on all enemies and allies.
+122 There's no telling what will happen...
+125 Restores the HP and MP of one ally.
+126 Uses gil to deal <non-elemental> damage to one enemy.
+128 Puts <Reraise> and <Regen> on one ally.
+129 Makes one enemy weak against some element.
+130 Cures <KO> on one ally.
+131 Deals damage based on HP to one enemy.
+132 Casts <Death Sentence> on one enemy.
+133 Restores the HP and MP of all allies.
+134 Uses gil to deal <non-elemental> damage to all enemies.
+136 Puts <Reraise> and <Regen> on all allies.
+137 Makes all enemies weak against some element.
+138 Cures <KO> on all allies.
+140 Casts <Death Sentence> on all enemies.
+141 Uses your own HP to deal <Dark> damage to one enemy.
+142 Damages one enemy by the difference between your max HP and current HP.
+143 Kills one enemy in a single hit.
+144 Lowers the <Attack> of one enemy.
+145 Lowers the <Defense> of one enemy.
+146 Lowers the <Magic Defense> of one enemy.
+147 Lowers the <Magic Attack> of one enemy.
+148 All allies 'Fight'.
+149 Deals <Lightning> damage to one enemy.
+189 Uses Flare Sword on one enemy.
+191 Uses Jihad Sword on all enemies.
+173 The most terrible magic in the world.
+## keyhelp
+0 {12}'s <key item>.
+1 {12}'s <key item>./An item tied to the summoned beasts of old.
+2 {16}'s <key item>.
+3 {16}'s <key item>./An item tied to the summoned beasts of old.
+4 Lindblum's <key item>./Obtained in Alexandria./An item tied to the summoned beasts of old.
+5 Cleyra's <key item>./Taken back in Alexandria./An item tied to the summoned beasts of old.
+6 {11}'s <key item>./A ticket that looks very expensive...
+7 A <key item> from Blank./An antidote that removes the seeds of Plant Brain.
+8 A <key item> from Blank./A map that shows your location and place names in the world.
+9 A <key item> from Cid./A map that shows your location and place names in the world.
+10 A <key item> obtained in the Evil Forest./A pretty, ornamented pipe that calls a moogle in the world.
+11 A <key item> obtained in Lindblum./A moogle's favorite food.
+12 A <key item> from Gizamaluke's Grotto./The key to a 'Bell Door'.
+14 A <key item> from Gizamaluke's Grotto./The key to the 'Holy Door'.
+15 A <key item> from Burmecia./The key to the 'Guardian Door'.
+16 A <key item> obtained at the South Gate./A travel pass for Lindblum.
+17 A <key item> obtained in Treno./A magic tool said to be able to cure the petrified Blank.
+18 A <key item> obtained in Lindblum./An ingredient of the secret potion that will break Cid's curse.
+21 A <key item> obtained in Oeilvert./A mysterious item that Kuja wants.
+22 A <key item> obtained in the old castle./An item that is a key to Terra.
+26 A <rare item> obtained in Alexandria./Proof of a champion without equal among jump rope players.
+27 A <rare item> obtained in Alexandria./Go for it, Kabao!/Aim to be the star of Alexandria!
+28 A <rare item> obtained in the village of Dali./The key that guards the village chief's 'key item'.
+29 A <rare item> obtained at Boden Arch./Very tasty coffee beans.
+30 A <rare item> obtained in Madain Sari./Very tasty coffee beans.
+31 A <rare item> obtained in Dali./Very tasty coffee beans.
+32 A <rare item> obtained in Lindblum./Proof of being the most skilled hunter in the kingdom.
+33 A huge craze among the children of Lindblum!/The 'Figure Collection'./Its most popular <rare item>.
+36 A <rare item> obtained in Lindblum./The autograph of Lowell, the star.
+37 A <rare item> obtained in Lindblum./The costume the star was wearing.
+38 A <rare item> that moogles love.
+39 A <rare item> of unknown use./Obtained at an auction./They say it raises your fighting spirit, supposedly...
+40 A <rare item> of unknown use./Obtained at an auction./It seems to be quite old...
+42 A <rare item> of unknown use./Obtained at an auction./It seems to have come through thieves' channels...
+43 A <rare item> of unknown use./Obtained at an auction./It seems to have something to do with Gogo...
+44 A mysterious <rare item> found on the Condeya Pata Mountain Path.
+48 A <rare item> obtained in Dali./One of the Stellazio scattered across the lands.
+49 A <rare item> obtained in Treno./One of the Stellazio scattered across the lands.
+51 A <rare item> obtained in Burmecia./One of the Stellazio scattered across the lands.
+52 A <rare item> obtained in Alexandria./One of the Stellazio scattered across the lands.
+53 A <rare item> obtained in the Black Mage Village./One of the Stellazio scattered across the lands.
+54 A <rare item> obtained in Madain Sari./One of the Stellazio scattered across the lands.
+55 A <rare item> obtained in Quan's Cave./One of the Stellazio scattered across the lands.
+56 A <rare item> obtained in Lindblum./One of the Stellazio scattered across the lands.
+57 A <rare item> obtained in Daguerreo./One of the Stellazio scattered across the lands.
+58 A <rare item> obtained in Ipsen's Old Castle./One of the Stellazio scattered across the lands.
+59 A <rare item> obtained on the Invincible./One of the Stellazio scattered across the lands.
+61 A <rare item> tied to chocobos./The upper left piece of a certain Chocograph.
+62 A <rare item> tied to chocobos./The upper middle piece of a certain Chocograph.
+63 A <rare item> tied to chocobos./The upper right piece of a certain Chocograph.
+64 A <rare item> tied to chocobos./The lower left piece of a certain Chocograph.
+65 A <rare item> tied to chocobos./The lower middle piece of a certain Chocograph.
+66 A <rare item> tied to chocobos./The lower right piece of a certain Chocograph.
+67 A <rare item> obtained in Daguerreo./The Guild ranks treasure hunters by their ability. This is proof of holding its highest rank.
+68 A <rare item> from Ruby./They say it makes you ever so silky-smooth...
+69 You are now invincible./Well done.
+70 Not a Key Item
+## cardgame
+0 Yes
+1 No
+2 Play another match?/{44:30}Yes/{44:30}No
+3  Card obtained
+4  Card was taken
+5 Choose a card
+6 Are you sure?/{44:18}Yes/{44:18}No
+7 0
+8 1
+9 2
+10 3
+11 4
+12 5
+13 6
+14 7
+15 8
+16 9
+17 OK
+18 Cancel
+19 Choose a card
+20 Discard
+21 card(s)
+22 You have more than 100 cards./Choose a card to discard.
+23 Discard Cards
+24 Discard it?/{44:10}Yes/{44:10}No
+25 The match was a draw, so you will play one more game.
+26 You do not have at least 5 cards./The card game will end.
+33 Choose the card to use./{49:04}{3A}{3B}{43:02}to select, {60}{43:02}button to confirm.
+34 Choose where to place the card./{49:04}{60}{43:02}button to confirm./{61}{43:02}button to go back to choosing a card.
+35 Choose the card to battle./{49:04}{60}{43:02}button to confirm.
+36 Choose the 5 cards to use in the game./{49:04}{63}{43:02}button to quit the card game.
+37 Start the game with the cards now chosen.
+38 Choose the cards for the game again.
+39 Choose a card to discard.
+40 End the game and return to the main story.
+41 Play the card game once more.
+42 Discard this card./You now have 100 or more cards, so you must discard one.
+43 Choose the card to discard again./You now have 100 or more cards, so you must discard one.
+44 Choose one card you want.
+45 Quit the card game?/{44:40}Yes/{44:40}No
+46 End the game.
+47 Continue the game.
+48 Choose where to place the card./{49:04}<You cannot place a card here.>/Choose another place./{61}{43:02}button to go back to choosing a card.
+49 Choose the card to battle./{49:04}<There is no card to battle here.>/Choose another place.
+50 Choose the 5 cards to use in the game.
+51 Owned:
+52 card(s)
+## choco
+0 Chocograph
+1 Choose
+2 Cancel
+3 Choose from the Chocographs you have obtained so far.
+4 Cancel the Chocograph that is now set.
+5 /<Not enough ability, kupo!>
+6 Maps owned:
+7 Treasures found:
+8 Ability
+9 Riverside
+10 Between Mountains
+11 Unexplored Land
+12 Beach of Peace
+13 Withered Beach
+14 Freezing Land
+15 Forgotten Shallows
+16 Distant Shallows
+17 Dying Shallows
+18 Overlook Shallows
+19 Small Seashore
+20 Dawn Shallows
+21 Sealed Forest
+22 Green Plateau
+23 Dusk Plateau
+24 Forgotten Plateau
+25 Dusk Ocean
+26 Sea
+27 Cold Inlet
+28 Misty Sea
+29 Outer Island
+30 Outer Island 2
+31 Spirit Island
+32 Forgotten Island
+33 If you can't find this one, I worry about your future, kupo...
+34 Try places you don't normally go, kupo.
+35 You could always leave it alone for a while, kupo.
+36 Do you know how to call a chocobo by now, kupo?
+37 Treasure sleeps on continents other than the 'Mist Continent', too, kupo!
+38 There are other things to ride besides chocobos, kupo.
+39 Treasure isn't always on land, kupo.
+40 It'll feel far away until your chocobo has grown enough, kupo.
+41 Set out from a small sandy beach to look for it, kupo.
+42 Try changing your view with the {67}{43:02}button, kupo.
+43 There's nothing there at aaall, but it's my favorite place, kupo~.
+44 It's a town with lots of rich people, kupo~.
+45 You'll have to cross some pretty high mountains, kupo.
+46 A plateau is a grassy plain on high ground, kupo.
+47 On the 'Forgotten Continent' there's a place where it's always evening, kupo.
+48 The withered plateau is your landmark, kupo.
+49 Peck every corner of the sea, kupo!
+50 You can call a chocobo nearby, kupo.
+51 Who on earth would hide it in a place like this, kupo~?
+52 Just be patient and peck, kupo! Peck, kupo! Peck, kupo!
+53 I shudder to think of getting thrown off, kupo~.
+54 It doesn't look like you can get near it from the sea, kupo...
+55 Try the places you couldn't go before, kupo!
+56 You've made it this far, so you should know, kupo!
+57 It looks awfully suspicious around the 'river' that pours into the sea, kupo...
+58 There's a place that looks like this between the mountains facing the sea in the southwest of the 'Mist Continent', kupo.
+59 I see something like a 'river', kupo. You might have a rough idea where it is, but I get the feeling it's not a place you know very well, kupo.
+60 I've seen a coast just like this near the town where the 'wind' blows wild, kupo.
+61 There was a coast just like this near a place with a big withered forest. Maybe that's the spot, kupo.
+62 It looks like a pretty cold place, kupo...
+63 How about frolicking in ice-cold water, kupo?
+64 I've heard a rumor that there's a looong stretch of shallows somewhere. It might have something to do with that, kupo.
+65 I've heard that treasure was sunk near the peninsula in the south of the 'Outer Continent', kupo.
+66 There are too many little islands around the 'Mist Continent'. I can't tell any of them apart, kupo!
+67 It's a beach on a little island, just perfect for a resort, kupo.
+68 There's a town nearby where the 'night' never ends, kupo...
+69 Where the mountain ranges meet, that's where the sealed 'forest' is, kupo!
+70 There's every chance that treasure sleeps on the 'plateaus', too, and not just in low places, kupo.
+71 The land dyed by the 'sunset' always brings tears to my eyes, kupo!
+72 That long, thin 'peninsula' sort of hints at the place, kupo...
+73 It must be hidden in the deep sea, too, and not just in shallow places, kupo.
+74 If you look verrry closely, there are some shallows, kupo!
+75 It's a complicated inlet, kupo. But the water sure looks cold there, kupo...
+76 There are a few small islands in the sea northeast of the 'Mist Continent'. It might have sunk somewhere around there, kupo.
+77 It's not a very big island, kupo.
+78 It looks like there's a 'desert' nearby, kupo~.
+79 I see a mountain in the middle of the island, kupo.
+80 It's a funny-shaped island, kupo~.
+## abilmenu
+0 Use
+1 Equip
+2 Use an action ability.
+3 Change equipped support abilities, using the character's magic stone power.
+4 {49:02}{4B:9A}{4A:02}{43:01}Cannot be used under <Petrify> or {49:02}{4B:97}{4A:02}{43:01}<Silence>.
+5 <This character cannot use it.>
+6 <It cannot be used here.>
+7 <This character is currently unable to use it.>
+8 <This character cannot use it.>
+9 Choose a character.
+10 Choose a character./{49:04}{3C}{3D}, {64}{65} switch between single and multi.
+11 Current AP
+12 Equipped on
+13 Command
+14 Magic Stone Power
+## equip
+0 Equip
+1 Best
+2 Remove
+3 Change equipment.
+4 Automatically equip the best of the items you have now.
+5 Remove equipment./<Weapons cannot be removed.>
+6 Nothing is equipped.
+## config
+0 {38}{43:02}button to exit
+1 {61}{43:02}button to exit
+2 Sets the sound mode./Use {3C}{3D}{43:02}to switch the setting.
+3 Sets the controller buttons./Use {3C}{3D}{43:02}to switch the setting./Choose 'Custom' and press the {60}{43:02}button to go to the screen for assigning buttons.
+4 Sets cursor memory in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Memory' and the finger cursor's position is remembered even when the window is closed.
+5 Sets how time passes in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Active' and time passes in real time.
+6 Sets how the camera moves in battle./Use {3C}{3D}{43:02}to switch the setting./The camera may move even if you choose 'Fixed'.
+7 Sets who controls the characters in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Custom' and press the {60}{43:02}button to go to the screen for dividing control between two controllers.
+8 Sets your normal way of moving on the field map./Use {3C}{3D}{43:02}to switch the setting./The setting is reversed while you hold down the {61}{43:02}button on the field map.
+9 Sets how fast time passes in battle./Use {3C}{3D}{43:02}to choose from 3 speeds.
+10 Sets how fast messages flow in the field./Use {3C}{3D}{43:02}to choose from 7 speeds.
+11 Sets whether the HERE icon appears on the field map./Use {3C}{3D}{43:02}to switch the setting./Whether you choose 'ON' or 'OFF', the {39}{43:02}button always shows the HERE icon on the field map.
+12 Sets the window color./Use {3C}{3D}{43:02}to switch the setting.
+13 Sets the target window in battle./{49:04}{49:04}{6B:00}{4A:04}{44:40}Switches automatically./{49:04}{6B:01}{4A:04}{44:40}Always displayed.
+14 Sets the vibration of the analog controller./Use {3C}{3D}{43:02}to switch the setting.
+15 <Battle{44:50}>Confirm/<Field Map{44:50}>Confirm\/Talk\/Check/<World Map{44:50}>Confirm\/Board\/Forward
+16 <Battle{44:50}>Cancel/<Field Map{44:50}>Cancel\/Switch movement/<World Map{44:50}>Get off
+17 <Battle{44:50}>Change character/<Field Map{44:50}>Menu/<World Map{44:50}>Menu\/To vehicle map
+18 <Battle{44:50}>Menu OFF/<Field Map{44:50}>Offer a card game/<World Map{44:50}>Call moogle\/Back
+19 <Battle{44:50}>With {65}{43:02}: run/<Field Map{44:50}>Not used/<World Map{44:50}>Look left
+20 <Battle{44:50}>With {64}{43:02}: run/<Field Map{44:50}>Not used/<World Map{44:50}>Look right
+21 <Battle{44:50}>Switch target window/<Field Map{44:50}>Not used/<World Map{44:50}>Lock camera
+22 <Battle{44:50}>Not used/<Field Map{44:50}>Not used/<World Map{44:50}>Switch view
+23 Assign control of each character to controller 1 or controller 2./Use {3C}{3D}{43:02}to switch the setting.
+## cardmenu
+0 Beginner
+1 Fledgling
+2 Player
+3 Squad Leader
+4 Fan
+5 Leader
+6 Coach
+7 Adviser
+8 Director
+9 Dealer
+10 Trader
+11 Commander
+12 Doctor
+13 Professor
+14 Veteran
+15 Freak
+16 Champion
+17 Analyzer
+18 Crack Hand
+19 Expert
+20 Shark
+21 Specialist
+22 Iron Man
+23 Adept
+24 Maestro
+25 King
+26 Master Hand
+27 Authority
+28 Emperor
+29 The Player
+30 Master
+31 The Collector
+32 Are you sure you want to discard this card?
+33 Yes
+34 No
+35 {60}{43:04}Discard one
+36 {64}{65}{44:24}Next card/{60}{44:24}Discard one
+37 Discard the card.
+38 Cancel.
+## itemmenu
+0 Use
+1 Sort
+2 Key Items
+3 Auto
+4 Manual
+5 Use an item.
+6 Rearrange your items.
+7 Look at your key items.
+8 Choose a character.
+9 Rearrange <automatically>.
+10 Rearrange <by hand>.
+11 Kweh!
+## save
+0 Save
+1 Load
+2 Save
+3 Slot 1
+4 Slot 2
+5 Save to the Memory Card in Slot 1.
+6 Save to the Memory Card in Slot 2.
+7 Load from the Memory Card in Slot 1.
+8 Load from the Memory Card in Slot 2.
+9 
+10 No data.
+11 This is not FF9 data.
+12 There is no valid data.
+18 Do not insert or remove the Memory Card in Slot 1 or 2 or the controller, and do not open the disc cover.
+19 This file is unused.
+20 This is another game's file.
+21 The data is damaged.
+22 Choose a slot.
+23 Checking...
+24 Choose a file.
+25 Formatting...
+26 Choose a file.
+27 Accessing...
+28 Saving...
+30 Loading...
+31 Lv
+32 Honolulu Harbor Court
+33 Yes
+34 No
+35 The Memory Card is not formatted./Format it?
+37 The Memory Card will now be formatted.
+38 Formatting the Memory Card will be canceled.
+39 Overwriting will erase the previous data./Overwrite it?
+40 Overwrite the previous data and save to the Memory Card.
+41 Cancel saving.
+42 Formatting the Memory Card...
+43 Formatted.
+44 Saved.
+45 There is no Memory Card in the chosen slot.
+46 The Memory Card check failed.
+47 There are not enough free blocks on the Memory Card./You need 1 free block to save.
+48 There is no FF9 save data.
+49 It is not formatted.
+50 Formatting failed.
+51 Saving the file failed.
+52 Loading the file failed.
+53 The data is damaged.
+54 DISC 1 ~Start
+55 DISC 2 ~Start
+56 DISC 3 ~Start
+57 DISC 4 ~Start
+## nameent
+0 Name Entry
+1 Please decide on a name.
+2 ABC
+3 abc
+4 123
+5 Delete
+6 Done
+7 Default
+8 Switch to capital letters.
+9 Switch to small letters.
+10 Switch to numbers and symbols.
+11 Delete the last letter entered.
+12 Confirm the name.
+13 Go back to the name set from the start.
+14 {60}{44:24}Enter a letter./{61}{44:24}Delete the last letter./{64}{65}{44:24}Change the letter mode./{38}{44:24}Move to 'Done'.
+## party
+0 Form Party
+1 Choose 1 member.
+2 Choose 2 members.
+3 Choose 3 members.
+4 Choose 4 members.
+5 Character 1
+6 Character 2
+7 Character 3
+8 Character 4
+9 Not used
+10 Move from where?
+11 Move to where?
+## shop1
+0 Shop
+1 Shop
+2 Synthesist
+3 Buy
+4 Sell
+5 Leave
+6 Synthesize
+7 Leave
+8 Buy weapons and items.
+9 Sell your belongings.
+10 Leave the shop.
+11 Items are synthesized and turned into new ones for you.
+12 Leave the shop.
+13 Welcome!
+14 Anything else?
+15 What will you buy?
+16 What will you sell?
+17 What will it be?
+18 How many will you buy?
+19 How many will you sell?
+20 How many will you make?
+## shop2
+0 Gil:
+1 Owned:
+2 Equipped:
+3 Decide how many to buy./{60}{44:2C}Confirm/{61}{44:2C}Cancel/{3C}{3D}{44:2C}+-1/{3A}{3B}{44:2C}+-10
+## shop3
+0 Gil:
+1 Owned:
+2 Equipped:
+3 Items needed:
+4 Decide how many to buy./{60}{44:2C}Confirm/{61}{44:2C}Cancel/{3C}{3D}{44:2C}+-1/{3A}{3B}{44:2C}+-10
+## shop4
+0 Gil:
+1 Owned:
+2 Equipped:
+3 Decide how many to sell./{60}{44:2C}Confirm/{61}{44:2C}Cancel/{3C}{3D}{44:2C}+-1/{3A}{3B}{44:2C}+-10
