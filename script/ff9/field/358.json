@@ -303,7 +303,7 @@
 {"id": "301", "ja": "{16}\n「か～くし味に山ブリ虫♪", "en": "@E/\"For the se-cret flavor, a mountain buri bug.{note}\"", "w": 117, "l": 2},
 {"id": "302", "ja": "{0D:00000600FFFFFF}{06:0000}\n「かかったクポ～!", "en": "{06:0000}/\"I've got a bite, kupohhh!\"", "w": 84, "l": 2},
 {"id": "303", "ja": "{0D:00000600FFFFFF}{06:0000}\n「へっ{02:02}……{42}変に重いクポッ!!", "en": "{06:0000}/\"Hrngh...it's weirdly heavy, kupo!!\"", "w": 125, "l": 2},
-{"id": "304", "ja": "{07:0202}{0D:9810FFA0200600FFFFFF}{0C}{16}\n「だいじょうぶっ!?\n{F8}{08}　　逃がして次を待つように言う\n{F8}　　{06:0000}にナベをあずけて手助けに行く", "en": "@E/\"Are you okay!?\">>Tell him to let it go and wait for the next one/Leave the pot to {06:0000} and go help", "w": 92, "l": 4},
+{"id": "304", "ja": "{07:0202}{0D:9810FFA0200600FFFFFF}{0C}{16}\n「だいじょうぶっ!?\n{F8}{08}　　逃がして次を待つように言う\n{F8}　　{06:0000}にナベをあずけて手助けに行く", "en": "@E/\"Are you okay!?\">>Tell him to let it go and wait for the next/Leave the pot to {06:0000} and go help", "w": 92, "l": 4},
 {"id": "305", "ja": "{0D:0C000600FFFFFF}{16}\n「{06:0000}!\n{F8}なんだか変だから、\n{F8}それは逃がして、次を釣って!", "en": "@E/\"{06:0000}! There's something weird, so let that one go and catch the next one!\"", "w": 138, "l": 4},
 {"id": "306", "ja": "{0D:00000600FFFFFF}{06:0000}\n「わかったクポ～", "en": "{06:0000}/\"Okay, kupohhh.\"", "w": 79, "l": 2},
 {"id": "307", "ja": "{16}\n「うんうん、いい匂いがしてきたわ!", "en": "@E/\"Mm-hmm, it's starting to smell good!\"", "w": 166, "l": 2},

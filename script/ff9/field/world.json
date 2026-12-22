@@ -43,7 +43,7 @@
 {"id": "41", "ja": "{51}{0B}{45}{0C}{61}ボタンで中へ入ります", "en": "Enter with the {61} button", "w": 112, "l": 1},
 {"id": "42", "ja": "{55}{07:0303}{0D:5330FFFFFF}{0C}モグオ\n「何かご用クポ?\n{F8}{08}　　セーブ\n{F8}　　テント\n{F8}　　なんでもない{09}", "en": "Mogo/\"Do you need something, kupo?\">>Save/Tent/Never mind", "w": 80, "l": 5},
 {"id": "43", "ja": "{55}{07:0202}{0C}モグオ\n「セーブするクポ?\n{F8}{08}　　セーブする\n{F8}　　セーブしない{09}", "en": "Mogo/\"Will you save, kupo?\">>Save/Don't save", "w": 87, "l": 4},
-{"id": "44", "ja": "{55}{07:0202}{0D:5A004001FFFFFF}{0C}モグオ\n「テントで休むクポ?\n{F8}{48:5A004001FF}(残りテント数={40:01}個)\n{F8}{08}　　休む\n{F8}　　休まない{09}", "en": "Mogo/\"Will you rest in a tent, kupo?/(Tents left = {40:01})\">>Rest/Don't rest", "w": 97, "l": 5},
+{"id": "44", "ja": "{55}{07:0202}{0D:5A004001FFFFFF}{0C}モグオ\n「テントで休むクポ?\n{F8}{48:5A004001FF}(残りテント数={40:01}個)\n{F8}{08}　　休む\n{F8}　　休まない{09}", "en": "Mogo/\"Will you rest in a tent, kupo?/{c}(Tents left = {40:01})\">>Rest/Don't rest", "w": 97, "l": 5},
 {"id": "45", "ja": "{55}{0C}　セーブするクポッ!　{01:14}", "en": "Saving, kupo!", "w": 100, "l": 1},
 {"id": "46", "ja": "{55}{0C}　テントを持ってないクポ～ッ!　{01:1E}", "en": "You don't have any tents, kupohhh!", "w": 150, "l": 1},
 {"id": "47", "ja": "{55}{0C}　知らんクポよ～　{01:1B}", "en": "I don't know about you, kupo~", "w": 88, "l": 1},

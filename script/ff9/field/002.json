@@ -65,7 +65,7 @@
 {"id": "63", "ja": "ブランク\n「だけど、どうも\n{F8}このブリ虫ってのは苦手だぜ", "en": "Blank/\"Gotta say, though, I just can't stand these buri bugs.\"", "w": 132, "l": 3},
 {"id": "64", "ja": "ブランク\n「まあ仕方ないから、\n{F8}我慢するけどよ{02:02}……{42}", "en": "Blank/\"Oh well, can't be helped. I'll grin and bear it...\"", "w": 100, "l": 3},
 {"id": "65", "ja": "{0D:620010FFFFFF}ブランク\n「で、そのあとは、\n{F8}{10}、おまえの出番だぜ!", "en": "Blank/\"And after that, it's your turn, @Z!\"", "w": 98, "l": 3},
-{"id": "66", "ja": "{5F:6AFF00000000}{07:0200}{0D:F910FFFE20FFFFFF}{0C}{0F:00}{10}\n「よし、わかった!\n{F8}{08}　　その隙に、ブラネ女王を誘拐すればいいんだな?\n{F8}　　その隙に、ガーネット姫を誘拐すればいいんだな?", "en": "@Z/\"Okay, got it!\">>While that's going on, I kidnap Queen Brahne, right?/While that's going on, I kidnap Princess Garnet, right?", "w": 82, "l": 4},
+{"id": "66", "ja": "{5F:6AFF00000000}{07:0200}{0D:F910FFFE20FFFFFF}{0C}{0F:00}{10}\n「よし、わかった!\n{F8}{08}　　その隙に、ブラネ女王を誘拐すればいいんだな?\n{F8}　　その隙に、ガーネット姫を誘拐すればいいんだな?", "en": "@Z/\"Okay, got it!\">>Meanwhile, I kidnap Queen Brahne, right?/Meanwhile, I kidnap Princess Garnet, right?", "w": 82, "l": 4},
 {"id": "67", "ja": "{5B}{5F:A8FF0CFE0000}バクー\n「そうだ～、我々が誘拐するのは、\n{F8}この太って醜い～、ブラネ～～～{41:1E}\n{F8}{0F:01}なんでじゃあ!!!", "en": "Baku/\"That's riiight, the one we're gonna kidnap is this fat, ugly ooold Brahneee~~~^1E{0F:01}Why the hell would we!!!\"", "w": 161, "l": 4},
 {"id": "68", "ja": "{5B}{5F:A8FF0CFE0000}バクー\n「そうだ～、我々が誘拐するのは、\n{F8}この太って醜い～、ブラネ～～～{41:1E}{0F:01}\n{F8}", "en": "Baku/\"That's riiight, the one we're gonna kidnap is this fat, ugly ooold Brahneee~~~^1E.{0F:01}\"", "w": 161, "l": 4},
 {"id": "69", "ja": "バクー\n「なんべんやらせるんじゃ!", "en": "Baku/\"How many times're you gonna make me do this!\"", "w": 123, "l": 2},
