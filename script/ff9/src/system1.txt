@@ -118,7 +118,7 @@
 84 Hilda Garde 1
 85 Red Rose
 86 Theater Ship
-87 Viltgance
+87 Wildgans
 88 Chocobo
 89 Fat Chocobo
 90 Mog

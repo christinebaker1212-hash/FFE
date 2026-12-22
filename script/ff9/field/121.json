@@ -32,7 +32,7 @@
 {"id": "30", "ja": "ブランク", "en": "Blank", "w": 37, "l": 1},
 {"id": "31", "ja": "ベアトリクス", "en": "Beatrix", "w": 55, "l": 1},
 {"id": "32", "ja": "　!?　", "en": "!?", "w": 34, "l": 1},
-{"id": "33", "ja": "　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
+{"id": "33", "ja": "　{02:02}……{42}　", "en": "What was I born to do...^14 What in the world did I want to go on to do...^28 Thank you for giving me the time to think about such things", "w": 36, "l": 1},
 {"id": "34", "ja": "{10}\n「本当にだいじょうぶか?\n{F8}ふたりだけで{02:02}……{42}", "en": "@Z/\"Are you really all right? With just the 2 of you...\"", "w": 119, "l": 3},
 {"id": "35", "ja": "{0D:5B0010FFFFFF}{12}\n「ふたりずつにわかれて攻略って\n{F8}言ったのは{10}でしょ?", "en": "@D/\"It was you who said that we should split up in twos and take them on, wasn't it, @Z?\"", "w": 152, "l": 3},
 {"id": "36", "ja": "{59}{5F:000050000000}{0D:69001612FFFFFF}{16}\n「なあに?\n{F8}{16}と{12}が信用できないの?", "en": "@E/\"Whaaat? Don't you trust @E and @D?\"", "w": 105, "l": 3},
