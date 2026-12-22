@@ -396,7 +396,7 @@
 {"id": "394", "ja": "{10}\n「ふたりとも、ブルメシアやアレクサンドリアのために\n{F8}これからしなきゃならないことがあるだろ?", "en": "@Z/\"You two have things that you've got to do from now on, for Burmecia and for Alexandria, don't you?\"", "w": 242, "l": 3},
 {"id": "395", "ja": "{14}\n「それはそうじゃが{02:02}……{42}!", "en": "@F/\"That may be so, but...!\"", "w": 111, "l": 2},
 {"id": "396", "ja": "{45}{10}\n「それに、一度そう思ったら、\n{F8}そう簡単には自分の考え方を{09}", "en": "@Z/\"Besides, once I've made up my mind, I can't so easily go and change the way I think\"", "w": 137, "l": 3},
-{"id": "397", "ja": "{59}{17}\n「『都合よく変えられない性分なんでね』\n{F8}{02:02}……{42}だろ?", "en": "@A/\"'just because it's convenient, that's how I'm made' ...Right?\"", "w": 192, "l": 3},
+{"id": "397", "ja": "{59}{17}\n「『都合よく変えられない性分なんでね』\n{F8}{02:02}……{42}だろ?", "en": "@A/\"'just because it's convenient. That's how I'm made' ...Right?\"", "w": 192, "l": 3},
 {"id": "398", "ja": "{17}\n「ふっ{02:02}……{42}\n{F8}本当におまえはバカなヤツだ", "en": "@A/\"Heh... You really are a fool\"", "w": 133, "l": 3},
 {"id": "399", "ja": "{17}\n「コイツがここまで言ってるんだ\n{F8}もう何を言ってもムダってもんだぜ", "en": "@A/\"If he's going this far, it's a waste of breath to say anything more\"", "w": 165, "l": 3},
 {"id": "400", "ja": "シド\n「何をしておる!\n{F8}早くせんと巻き込まれるぞ!", "en": "Cid/\"What are you doing! If you don't hurry, you'll be caught up in it!\"", "w": 127, "l": 3},
