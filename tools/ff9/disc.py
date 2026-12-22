@@ -48,6 +48,14 @@ def check(path, step=20000):
         bad += list(k[~ok])
     return bad
 
+def lists(x):
+    """Start of every type 0x14 object: u16 0, u16 n, n x {key, sector, sectors, key}, sectors of the IMG."""
+    def walk(base):
+        for t, k, a, b in img.db_parse(x, base):
+            if t == 0x14: yield a
+            elif t == 0x1B: yield from walk(a)
+    return list(walk(0))
+
 def rebuild(src, dst, files, exe):
     d = img.FF9Disc(src); S = 2048
     m = np.memmap(src, 'u1', 'r'); total = len(m) // RAW; m = m.reshape(total, RAW)
@@ -61,6 +69,24 @@ def rebuild(src, dst, files, exe):
     grow.sort(); E = [g[0] for g in grow]; C = np.cumsum([0] + [g[1] for g in grow])
     import bisect
     shift = lambda s: int(C[bisect.bisect_right(E, s)])          # shift of old IMG sector s
+    # precomputed sector lists inside map, battle and model files
+    size = {}
+    for (dr, i), x in files.items(): s, n = d.dirs[dr][2][i][2:]; size[s] = len(data[s][1]) // S
+    starts = {e[2]: e[3] for t, _, F in d.dirs for e in F.values() if e[3]}; fixed = {}
+    for dr, (t, _, F) in enumerate(d.dirs):
+        if t != 2: continue
+        for i, (fid, at, s, n) in F.items():
+            if not n: continue
+            x = data[s][1] if s in data else d.sectors(s, n); y = None
+            for a in lists(x):
+                y = y or bytearray(x)
+                for q in range(struct.unpack_from('<H', x, a + 2)[0]):
+                    key, w, k = struct.unpack_from('<3I', x, a + 4 + 16 * q)
+                    if not w and not k: continue
+                    assert starts[w] == k, (dr, fid, hex(key)); struct.pack_into('<2I', y, a + 8 + 16 * q, w + shift(w), size.get(w, k))
+            if y is None or y == x: continue
+            if s in data: data[s] = (n, bytes(y))
+            else: fixed[s] = [(j, bytes(y[j * S:j * S + S])) for j in range(n) if y[j * S:j * S + S] != x[j * S:j * S + S]]
     img_n = (d.img_size + S - 1) // S; extra = int(C[-1]); L = d.img_lba
     out = np.memmap(dst, 'u1', 'w+', shape=((total + extra) * RAW,)).reshape(total + extra, RAW)
     moves = []; cut = [0] + [L + e for e in E] + [total]
@@ -80,6 +106,8 @@ def rebuild(src, dst, files, exe):
         for j in range(n, k): out[lba + j, 15] = 2; out[lba + j, :12] = np.frombuffer(cd.SYNC, 'u1'); out[lba + j, 12:15] = msf(np.array([lba + j])); out[lba + j, 16:24] = mid
         if k > n: out[lba + n - 1, 16:24] = mid; out[lba + k - 1, 16:24] = sub
         put(lba, x)
+    for s, l in fixed.items():
+        for j, x in l: put(L + s + shift(s) + j, x)
     # FF9.IMG header and directories
     h = bytearray(d.sectors(0, 1)); nd = struct.unpack_from('<I', h, 8)[0]
     for k in range(nd):
