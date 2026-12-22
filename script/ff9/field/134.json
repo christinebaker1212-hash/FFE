@@ -215,7 +215,7 @@
 {"id": "213", "ja": "{5F:800000000000}ラムウ\n「{02:02}……{42}前のあるじを失って\n{F8}この世界をさまようようになってから\n{F8}ずいぶんと時は流れた{02:02}……{42}", "en": "Ramuh/\"...Much time has flowed by since I lost my former master and came to wander this world...\"", "w": 171, "l": 4},
 {"id": "214", "ja": "{5F:800000000000}ラムウ\n「そなたが、我があるじに\n{F8}ふさわしいかどうか、試させてもらおう", "en": "Ramuh/\"Let me test whether you are worthy to be my master.\"", "w": 185, "l": 3},
 {"id": "215", "ja": "我が分身を5人\nこの水と岩の森にしのばせる", "en": "I shall conceal 5 of my other selves in this forest of water and rock.", "w": 133, "l": 2},
-{"id": "216", "ja": "その5人はそれぞれ\n『勇者の物語』の断片を持っている", "en": "Each of those 5 holds a fragment of 'The Story of the Heroes'", "w": 162, "l": 2},
+{"id": "216", "ja": "その5人はそれぞれ\n『勇者の物語』の断片を持っている", "en": "Each of those 5 holds a fragment of 'The Story of the Heroes'.", "w": 162, "l": 2},
 {"id": "217", "ja": "5つの断片を集め\nひとつの物語にまとめるのだ", "en": "Gather the 5 fragments and put them together into one story.", "w": 132, "l": 2},
 {"id": "218", "ja": "満足のゆく\n物語を語ったあかつきには\nそなたの願いに応えよう", "en": "When you have told a story that satisfies me, I shall answer your wish.", "w": 126, "l": 3},
 {"id": "219", "ja": "{12}\n「ごめんなさい\n{F8}先を急がなければいけない時に{02:02}……{42}", "en": "@D/\"I'm sorry, at a time when we have to hurry on...\"", "w": 168, "l": 3},

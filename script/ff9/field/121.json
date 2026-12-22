@@ -106,7 +106,7 @@
 {"id": "104", "ja": "{5B}{17}\n「力の使い道を探すことから逃げて、\n{F8}強い相手を探すことばかりしていた{02:02}……{42}", "en": "@A/\"Running away from looking for a way to use that strength, and doing nothing but look for strong opponents...\"", "w": 183, "l": 3},
 {"id": "105", "ja": "{5B}{5F:0000D8FF0000}{0D:000014FF190017FFFFFF}{14}\n「{17}{02:02}……{42}", "en": "@F/\"@A...\"", "w": 25, "l": 2},
 {"id": "106", "ja": "{5B}{5F:280056FF0000}火のガーディアン\n「貴様{02:02}……{42}何を言っている?", "en": "Fire Guardian/\"What are you...talking about?\"", "w": 130, "l": 2},
-{"id": "107", "ja": "{5B}{5F:0000D8FF0000}{14}\n「そのことの意味はこれから\n{F8}身をもって教えてやろうではないか!", "en": "@F/\"We shall now teach you what that means, by your own body!\"", "w": 173, "l": 3},
+{"id": "107", "ja": "{5B}{5F:0000D8FF0000}{14}\n「そのことの意味はこれから\n{F8}身をもって教えてやろうではないか!", "en": "@F/\"We shall now teach you what that means, and you shall feel it in your own flesh!\"", "w": 173, "l": 3},
 {"id": "108", "ja": "{5B}{5F:280056FF0000}火のガーディアン\n「おもしろい{02:02}……{42}だが\n{F8}後悔させてやろうぞ、そのような口をきいたことを!", "en": "Fire Guardian/\"Interesting... But I shall make you regret that you spoke to me in such a way!\"", "w": 240, "l": 3},
 {"id": "109", "ja": "{45}{02:20}ぬわぁ～～～～～っ!!{01:1E}", "en": "Nuwaaaaah!!", "w": 105, "l": 1},
 {"id": "110", "ja": "{45}{02:20}うわぁ～～～～～っ!!{01:1E}", "en": "Uwaaaaah!!", "w": 104, "l": 1},

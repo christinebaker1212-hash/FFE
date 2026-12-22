@@ -156,7 +156,7 @@
 {"id": "154", "ja": "{5B}{11}\n「え?　でも、ボク{02:02}……{42}", "en": "@V/\"Huh? But I...\"", "w": 106, "l": 2},
 {"id": "155", "ja": "{5A}シド\n「ああ言っとるんじゃ、\n{F8}ここはまかせておくブリ", "en": "Cid/\"You heard what he said. Leave this place to him, buri.\"", "w": 108, "l": 3},
 {"id": "156", "ja": "{5A}{0D:220011FFFFFF}{10}\n「{11}{02:02}……{42}、\n{F8}分かってくれ{02:02}……{42}", "en": "@Z/\"@V...please understand...\"", "w": 78, "l": 3},
-{"id": "157", "ja": "{5A}{10}\n「ひとを助けるのに理由が必要か?\n{F8}ひとが生きるのに理屈が必要か?", "en": "@Z/\"Do you need a reason to help somebody? Do you need logic for a person to live?\"", "w": 165, "l": 3},
+{"id": "157", "ja": "{5A}{10}\n「ひとを助けるのに理由が必要か?\n{F8}ひとが生きるのに理屈が必要か?", "en": "@Z/\"Do you need a reason to help somebody? Do people need logic in order to live?\"", "w": 165, "l": 3},
 {"id": "158", "ja": "{5A}{10}\n「そんなもの必要無いだろ?\n{F8}いまのオレは、そういう気持ちなんだよ!", "en": "@Z/\"You don't need stuff like that, do you? That's how I feel right now!\"", "w": 189, "l": 3},
 {"id": "159", "ja": "{5B}{0D:870010FFAA0016FFFFFF}{11}\n「{10}{02:02}……{42}、{41:08}なんとなく分かったよ\n{F8}きっとおねえちゃんや{16}を助けてね{02:02}……{42}", "en": "@V/\"@Z...^08 I think I sort of understand. Be sure to save her and @E, okay...\"", "w": 170, "l": 3},
 {"id": "160", "ja": "{0D:650012FFFFFF}{10}\n「{12}は、こっちじゃない!", "en": "@Z/\"@D isn't this way!\"", "w": 101, "l": 2},
