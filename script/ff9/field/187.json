@@ -7,7 +7,7 @@
 {"id": "5", "ja": "{5C}{0D:75000E00FFFFFF}{0C}　\n　{0E:00}{24}のカード{20}を手にいれた　\n　", "en": "/Obtained the {0E:00} {24}Card{20}/", "w": 117, "l": 3},
 {"id": "6", "ja": "{5C}{0D:66004000FFFFFF}{0C}　\n　{24}{40:00}ギル{20}を手にいれた　\n　", "en": "/Obtained {24}{40:00} gil{20}/", "w": 102, "l": 3},
 {"id": "7", "ja": "{5C}{0C}　\n　ギルをこれ以上もてない　\n　", "en": "/You cannot carry any more gil./", "w": 134, "l": 3},
-{"id": "8", "ja": "{5C}{0D:71000E00FFFFFF}{0C}　\n　{0E:00}をこれ以上もてない　\n　", "en": "/You cannot carry any more. {0E:00}/", "w": 113, "l": 3},
+{"id": "8", "ja": "{5C}{0D:71000E00FFFFFF}{0C}　\n　{0E:00}をこれ以上もてない　\n　", "en": "/You cannot carry any more {0E:00}./", "w": 113, "l": 3},
 {"id": "9", "ja": "{5C}{0C}　\n　{24}カード{20}をこれ以上もてない　\n　", "en": "/You cannot carry any more {24}cards.{20}/", "w": 139, "l": 3},
 {"id": "10", "ja": "{5C}{0C}　\n　もう何も入っていない　\n　", "en": "/There is nothing left inside./", "w": 124, "l": 3},
 {"id": "11", "ja": "{5C}{0C}　\n　もう何も見つからない　\n　", "en": "/There is nothing left to find./", "w": 124, "l": 3},
