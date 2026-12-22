@@ -532,7 +532,7 @@
 {"id": "530", "ja": "トット\n「なるほど{02:02}……{42}\n{F8}そういうことでしたか{02:02}……{42}\n{F8}女王はもうそこまでの{02:02}……{42}", "en": "Tot/\"I see... So that is how it is... The queen has already gone so far as to...\"", "w": 122, "l": 4},
 {"id": "531", "ja": "トット\n「わかりました、危険かとは思いますが、\n{F8}姫さまをアレクサンドリアまで\n{F8}お送りすることにいたしましょう", "en": "Tot/\"Very well. I think it is dangerous, but I shall see you to Alexandria, Princess.\"", "w": 190, "l": 4},
 {"id": "532", "ja": "{0D:000012FFFFFF}{12}\n「どうやって?", "en": "@D/\"How?\"", "w": 68, "l": 2},
-{"id": "533", "ja": "トット\n「こういう日もくるかと思い、\n{F8}古い機関を改良、保存しておきました", "en": "Tot/\"I thought that a day like this might come, so I improved and preserved an old engine.\"", "w": 175, "l": 3},
+{"id": "533", "ja": "トット\n「こういう日もくるかと思い、\n{F8}古い機関を改良、保存しておきました", "en": "Tot/\"I thought that a day like this might come, so I improved and preserved an old transport line.\"", "w": 175, "l": 3},
 {"id": "534", "ja": "トット\n「こちらです", "en": "Tot/\"This way.\"", "w": 57, "l": 2},
 {"id": "535", "ja": "{13}\n「おお!\n{F8}我らがアレクサンドリアに\n{F8}戻ることができるのですな!?", "en": "@S/\"Ohh! We can return to our Alexandria!?\"", "w": 140, "l": 4},
 {"id": "536", "ja": "マーカス\n「俺も行くっス", "en": "Marcus/\"I'm going, too, bro.\"", "w": 67, "l": 2},
