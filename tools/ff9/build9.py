@@ -6,7 +6,7 @@ import hashlib, json, multiprocessing as mp, os, re, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies
+import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies, pics
 from glyphtab import MAIN
 from xref import refs
 ROOT = os.path.normpath(HERE + '/../..'); SCR = ROOT + '/script/ff9'; ASSETS = ROOT + '/assets/ff9'
@@ -295,10 +295,13 @@ def one_file(a):
     else: name = '%03d' % k if dr == 2 else 'world'; new = text8(old, rows('%s/field/%s.json' % (SCR, name)), name)
     y = splice(x, *o[0], new); return dr, i, k, y, list(LOG), max(b for *_, a, b in objects(y)), len(x)
 
+def picture(a): return a[0], pics.patch(a[1], a[2])
 def files(d):
     """{(dir, index): new contents}, exe"""
     out = {}; enc.icons(d.exe()[0x800:])
-    out[1, 21] = build_font(d.file(1, 21), symbols()); out[1, 1] = build_battle_font(d.file(1, 1))[0]
+    todo = [(i, e[0], d.file(1, i)) for i, e in d.dirs[1][2].items() if e[0] in pics.FILES]; assert len(todo) == len(pics.FILES) - 1   # 10002 or 10006
+    with mp.get_context('fork').Pool() as pool: out.update({(1, i): y for i, y in pool.imap_unordered(picture, todo)})
+    out[1, 21] = build_font(out[1, 21], symbols()); out[1, 1] = build_battle_font(d.file(1, 1))[0]
     tasks = [(dr, i, e[0], d.file(dr, i)) for dr in (2, 3) for i, e in d.dirs[dr][2].items()]
     for i, r in rows(SCR + '/battle.json').items(): BATTLE.setdefault(int(i.split(':')[0]), {})[i] = r
     tasks += [(5, i, e[0], d.file(5, i)) for i, e in d.dirs[5][2].items()]; big = []
