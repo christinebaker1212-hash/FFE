@@ -58,7 +58,7 @@
 24 Gimme Cat
 25 Ragtime Mouse
 26 Hedgehog Pie
-27 Ralvuimahgo
+27 Larva Imago
 28 Ochu
 29 Troll
 30 Blazer Beetle
@@ -74,7 +74,7 @@
 40 Ash
 41 Wraith
 42 Gargoyle
-43 Vepal
+43 Vepar
 44 Grimlock
 45 Tonberry
 46 Ahriman
@@ -123,7 +123,7 @@
 89 Fat Chocobo
 90 Mog
 91 Frog
-92 Oglop
+92 Buri Bug
 93 Alexandria
 94 Lindblum
 95 Twin Moons
@@ -407,7 +407,7 @@
 18 Mysterious Medicine
 19 Beautiful Medicine
 20 Suspicious Medicine
-21 Gulug Stone
+21 Gurgu Stone
 22 Mirror of Earth
 23 Mirror of Water
 24 Mirror of Flame

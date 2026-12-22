@@ -60,12 +60,13 @@ def expand(c, en):
     who, _ = split(c)
     if en.startswith('!!!'): return en[3:]
     if who is None: return en
-    n = '"' + en + '"'
+    a, *b = en.split('>>', 1)
+    n = '"' + a + '"' + ''.join('>>' + x for x in b)
     if who == '': return n
     sp = speakers(); k = who
     m = re.match(r'黒魔道士(\d+)号$', k)
     if m: return 'Black Mage No. %s/%s' % (m[1], n)
-    if not re.sub(r'@.|[!?0-9]', '', who): return who + '/' + n
+    if k == '{06:0000}' or not re.sub(r'@.|[!?0-9]', '', who): return who + '/' + n
     if k not in sp: raise SystemExit('speaker missing: ' + k)
     return sp[k] + '/' + n
 
@@ -84,9 +85,11 @@ def main():
         for l in sys.stdin.read().split('\n'):
             if not l.strip(): continue
             i, t = re.split('[=|]', l, maxsplit=1); assert i in ja, i
-            if re.search('[^\\x20-\\x7e]', t): raise SystemExit('non-ASCII: ' + l)
+            if re.search('[^\\x20-\\x7e]', t): print('?? non-ASCII: ' + l); continue
             for k in set(re.findall(r'\{(?:4[0]|0E|06)[^}]*\}|\{(?:18|19|1A|1B)\}|@.', ja[i])):
                 if k not in expand(ja[i], t): print('?? %s lacks %s' % (i, k))
+            for k in set(re.findall(r'\{(?:0F|46|FE|05|01)[^}]*\}', ja[i])):
+                if ja[i].count(k) != t.count(k): print('?? %s signal %s' % (i, k))
             if len(re.findall(r'\^..', ja[i])) != len(re.findall(r'\^..', t)): print('?? %s pauses' % i)
             if ('>>' in ja[i]) != ('>>' in t) or ('>>' in t and t.split('>>')[1].count('/') != ja[i].split('>>')[1].count('/')): print('?? %s choices' % i)
             new[ja[i]] = expand(ja[i], t)
