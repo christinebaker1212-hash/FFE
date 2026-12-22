@@ -308,7 +308,7 @@
 {"id": "306", "ja": "{0D:620010FFFFFF}{15}\n「{10}、どうしたアルか?\n{F8}さっきから何か変アルよ{02:02}……{42}", "en": "@Q/\"What wrong, @Z? You been strange for a while now...\"", "w": 130, "l": 3},
 {"id": "307", "ja": "{10}\n「ん?　そ、{41:03}そんなことないぜ{02:02}……{42}\n{F8}オレはいつものオレさ{02:02}……{42}", "en": "@Z/\"Hm? N-^03No, I haven't... I'm the same as always...\"", "w": 157, "l": 3},
 {"id": "308", "ja": "{0D:7E0015FF800015FFFFFF}{10}\n「そんなこと言って、{15}だって\n{F8}{15}の師匠と見た目ソックリだぜ", "en": "@Z/\"And anyway, you look exactly like your master, @Q.\"", "w": 128, "l": 3},
-{"id": "309", "ja": "{15}\n「そりゃそうアルよ、\n{F8}クエール師匠とワタシは同じク族アル", "en": "@Q/\"Of course I do. Master Quale and I are same Ku Tribe.\"", "w": 170, "l": 3},
+{"id": "309", "ja": "{15}\n「そりゃそうアルよ、\n{F8}クエール師匠とワタシは同じク族アル", "en": "@Q/\"Of course I do. Master Quale and I are same Qu Tribe.\"", "w": 170, "l": 3},
 {"id": "310", "ja": "{10}\n「だろ?　他の種族から見たら\n{F8}同じ種族の者は似て見えるものさ{02:02}……{42}", "en": "@Z/\"See? To other tribes, people of the same tribe all look alike...\"", "w": 176, "l": 3},
 {"id": "311", "ja": "{15}\n「フムム～{02:02}……{42}\n{F8}そういうものアルかねえ{02:02}……{42}", "en": "@Q/\"Hmmm... So that how it is...\"", "w": 133, "l": 3},
 {"id": "312", "ja": "{0D:000015FFFFFF}{15}\n「フヌ?\n{F8}同じ{02:02}……{42}種族?", "en": "@Q/\"Hm? Same...tribe?\"", "w": 71, "l": 3},

@@ -127,7 +127,7 @@
 {"id": "125", "ja": "{5F:3200CEFF0000}{5A}{16}\n「何か来るわっ!", "en": "@E/\"Something's coming!\"", "w": 75, "l": 2},
 {"id": "126", "ja": "{5F:3200CEFF0000}{5A}{16}\n「このイーファの樹の中って\n{F8}外ではあんまり見かけない\n{F8}モンスターが多いみたい{02:02}……{42}", "en": "@E/\"Inside this Iifa Tree there seem to be a lot of monsters that you don't see much outside...\"", "w": 129, "l": 4},
 {"id": "127", "ja": "{12}\n「もしかして{02:02}……{42}\n{F8}これも“霧”の影響?", "en": "@D/\"Could it be... Is this because of the 'Mist', too?\"", "w": 100, "l": 3},
-{"id": "128", "ja": "{10}\n「わからない{02:02}……{42}けど、\n{F8}魔の森や、ガルガン・ルーも同じように\n{F8}“霧”特有のモンスターがいた{02:02}……{42}", "en": "@Z/\"I don't know... But the Evil Forest and the Gargan Rue were the same. They had monsters that you only get with 'Mist'...\"", "w": 177, "l": 4},
+{"id": "128", "ja": "{10}\n「わからない{02:02}……{42}けど、\n{F8}魔の森や、ガルガン・ルーも同じように\n{F8}“霧”特有のモンスターがいた{02:02}……{42}", "en": "@Z/\"I don't know... But the Evil Forest and the Gargan Roo were the same. They had monsters that you only get with 'Mist'...\"", "w": 177, "l": 4},
 {"id": "129", "ja": "{5F:3200CEFF0000}{5A}{0D:9C0010FFFFFF}{16}\n「でも“霧”が生まれてくるのが\n{F8}イーファの樹なら、どうして{10}たちの\n{F8}大陸の方にだけ出てくるの?", "en": "@E/\"But if it's the Iifa Tree that the 'Mist' comes from, why does it only come out on your continent, @Z?\"", "w": 156, "l": 4},
 {"id": "130", "ja": "{10}\n「たしかに{02:02}……{42}“霧”を運ぶ\n{F8}何らかの方法が必要だよな{02:02}……{42}", "en": "@Z/\"You're right... There'd have to be some way to carry the 'Mist'...\"", "w": 146, "l": 3},
 {"id": "131", "ja": "{12}\n「でもやっぱり何のために{02:02}……{42}?", "en": "@D/\"But then what for...?\"", "w": 151, "l": 2},

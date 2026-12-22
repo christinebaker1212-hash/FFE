@@ -78,7 +78,7 @@
 76 A staff in which the god of water dwells./+Nuisance/*Water, Wind/^Water
 77 Imbued with powerful magic./+Silence
 78 A staff in which 'THE POWER OF THE GODS DWELLS', once used by a great mage, they say./+Minimum
-79 A combat fork used by the Ku tribe.
+79 A combat fork used by the Qu tribe.
 80 A mysterious fork with the opposite effect of a 'Gold Needle'./+Petrify
 81 A fork made of mythril.
 82 A fork made of silver./+Slow
@@ -120,7 +120,7 @@
 118 A mysterious bandana that lets you move nimbly.
 119 A hat imbued with magic power./^Holy, Dark
 120 Worn by lamias./2Wind
-121 A hat worn at ceremonies and festivals in Condeya Pata.
+121 A hat worn at ceremonies and festivals in Conde Petie.
 122 Strength wells up within you./^Earth
 123 It awakens the power inside you.
 124 A hat of noble lineage, handed down from times of old./0Ice
@@ -168,7 +168,7 @@
 168 An ordinary robe.
 169 A robe made of silk.
 170 A robe made for mages.
-171 Worn by the Ku tribe.
+171 Worn by the Qu tribe.
 172 A robe made for those skilled in white magic./^Holy
 173 A robe made for those skilled in black magic./^Dark
 174 A spirit of light is sealed within./^Holy, Dark
@@ -399,7 +399,7 @@
 40 A <rare item> of unknown use./Obtained at an auction./It seems to be quite old...
 42 A <rare item> of unknown use./Obtained at an auction./It seems to have come through thieves' channels...
 43 A <rare item> of unknown use./Obtained at an auction./It seems to have something to do with Gogo...
-44 A mysterious <rare item> found on the Condeya Pata Mountain Path.
+44 A mysterious <rare item> found on the Conde Petie Mountain Path.
 48 A <rare item> obtained in Dali./One of the Stellazio scattered across the lands.
 49 A <rare item> obtained in Treno./One of the Stellazio scattered across the lands.
 51 A <rare item> obtained in Burmecia./One of the Stellazio scattered across the lands.

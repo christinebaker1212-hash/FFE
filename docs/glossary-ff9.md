@@ -80,19 +80,19 @@ and whose English does not.
 | ギザマルークの洞窟 | Gizamaluke's Grotto | |
 | 南ゲート / 北ゲート | South Gate / North Gate | ボーデン Boden, メリダ Merida, ブルメシア, トレノ Arch |
 | 山頂の駅 | Summit Station | |
-| ガルガン・ルー / フォッシル・ルー | Gargan Rue / Fossil Rue | |
+| ガルガン・ルー / フォッシル・ルー | Gargan Roo / Fossil Roo | |
 | ピナックルロックス | Pinnacle Rocks | |
-| コンデヤ・パタ | Condeya Pata | |
+| コンデヤ・パタ | Conde Petie | |
 | 黒魔道士の村 | Black Mage Village | |
 | マダイン・サリ | Madain Sari | 召喚壁 Summoning Wall, 召喚塚 summoning mound |
 | イーファの樹 | Iifa Tree | (イーファの樹の役目) Soul Divider |
 | 聖地 | 'Sanctuary' | dwarves' word |
 | 砂の魔宮 / キエラ砂漠 | Desert Demon Palace / Kiera Desert | |
 | ウイユヴェール / シアウェイズキャニオン | Oeilvert / Shearways Canyon | |
-| エスト・ガザ / グルグ火山 | Esto Gaza / Gurgu Volcano | |
+| エスト・ガザ / グルグ火山 | Esto Gaza / Gulg Volcano | |
 | イプセンの古城 | Ipsen's Old Castle | |
 | ダゲレオ | Daguerreo | |
-| ク族の沼 / クワン洞 | Swamp of the Ku / Quan's Cave | |
+| ク族の沼 / クワン洞 | Swamp of the Qu / Quan's Cave | |
 | サルベージュ諸島 / パームネル | Salvage Archipelago / Palmnel | |
 | 霧の大陸 / 外側の大陸 / 忘れ去られた大陸 / 閉ざされた大陸 | Mist / Outer / Forgotten / Sealed Continent | |
 | 輝く島 | Shining Island | |
@@ -348,7 +348,7 @@ Every name that appears as a speaker line.
 | トット | Tot |
 | モグジロー | Mogjiro |
 | モグタロー | Mogtaro |
-| ク族 | Ku |
+| ク族 | Qu |
 | 車掌 | Conductor |
 | 鉄馬車マニア | Iron Carriage Maniac |
 | コック | Cook |
@@ -853,7 +853,7 @@ Every name that appears as a speaker line.
 | ふしぎな薬 | Mysterious Medicine |
 | きれいな薬 | Beautiful Medicine |
 | あやしい薬 | Suspicious Medicine |
-| グルグストーン | Gurgu Stone |
+| グルグストーン | Gulg Stone |
 | 大地の鏡 | Mirror of Earth |
 | 水面の鏡 | Mirror of Water |
 | 猛火の鏡 | Mirror of Flame |
@@ -2162,7 +2162,7 @@ Every name that appears as a speaker line.
 | ブルメシア | Burmecia |
 | クレイラ | Cleyra |
 | チョコボの森 | Chocobo's Forest |
-| ク族の沼 | Swamp of the Ku |
+| ク族の沼 | Swamp of the Qu |
 | ピナックルロックス | Pinnacle Rocks |
 | リンドブルム地竜の門 | Lindblum Earth Dragon Gate |
 | リンドブルム | Lindblum |
@@ -2171,10 +2171,10 @@ Every name that appears as a speaker line.
 | デザートエンプレス | Desert Empress |
 | モグネット本部 | Mognet Headquarters |
 | 黒魔道士の村 | Black Mage Village |
-| フォッシル・ルー | Fossil Rue |
-| コンデヤ・パタ | Condeya Pata |
+| フォッシル・ルー | Fossil Roo |
+| コンデヤ・パタ | Conde Petie |
 | マダイン・サリ | Madain Sari |
-| コンデヤ・パタ山道 | Condeya Pata Mountain Path |
+| コンデヤ・パタ山道 | Conde Petie Mountain Path |
 | イーファの樹 | Iifa Tree |
 | チョコボの入り江 | Chocobo's Inlet |
 | 風の祠 | Wind Shrine |
@@ -2210,7 +2210,7 @@ Every name that appears as a speaker line.
 | カーゴシップ | Cargo Ship |
 | リンドブルム | Lindblum |
 | リンドブルム城 | Lindblum Castle |
-| ク族の沼 | Swamp of the Ku |
+| ク族の沼 | Swamp of the Qu |
 | ギザマルークの洞窟 | Gizamaluke's Grotto / Gizamaluke |
 | ブルメシア | Burmecia |
 | 南ゲート | South Gate |
@@ -2219,15 +2219,15 @@ Every name that appears as a speaker line.
 | チョコボの森 | Chocobo's Forest / Chocobo Forest |
 | チョコボの夢の中 | Inside a Chocobo's Dream / Chocobo's Dream |
 | トレノ | Treno |
-| ガルガン・ルー | Gargan Rue |
+| ガルガン・ルー | Gargan Roo |
 | クレイラの幹 | Cleyra's Trunk |
 | クレイラの街 | Town of Cleyra |
 | レッドローズ | Red Rose |
-| フォッシル・ルー | Fossil Rue |
+| フォッシル・ルー | Fossil Roo |
 | 黒魔道士の村 | Black Mage Village / Black Mage Vil. |
 | 枯れた森 | Withered Forest |
-| コンデヤ・パタ | Condeya Pata |
-| コンデヤ・パタ山道 | Condeya Pata Mtn. Path / Condeya Mtn. |
+| コンデヤ・パタ | Conde Petie |
+| コンデヤ・パタ山道 | Conde Petie Mtn. Path / Conde Petie Mtn. |
 | マダイン・サリ | Madain Sari |
 | イーファの樹 | Iifa Tree |
 | ブラネフリート | Brahne's Fleet |
@@ -2238,7 +2238,7 @@ Every name that appears as a speaker line.
 | ウイユヴェール | Oeilvert |
 | ヒルダガルデ１号 | Hilda Garde 1 |
 | エスト・ガザ | Esto Gaza |
-| グルグ火山 | Gurgu Volcano |
+| グルグ火山 | Gulg Volcano |
 | イプセンの古城 | Ipsen's Old Castle / Ipsen's Castle |
 | 地脈の祠 | Earth Vein Shrine / Earth Shrine |
 | 水の祠 | Water Shrine |
@@ -2609,7 +2609,7 @@ Every name that appears as a speaker line.
 | オドリューキ海岸 | Odryuki Coast |
 | クェルミエラ海岸 | Quelmiera Coast |
 | ミートマキス氷原 | Meetmakis Ice Field / Meetmakis Ice |
-| グルグ山脈 | Gurgu Mountains |
+| グルグ山脈 | Gulg Mountains |
 | カナーラミスト岬 | Cape Kanaramist |
 | シーテンス氷原 | Citence Ice Field / Citence Ice |
 | ケーズデイル平野 | Casedale Plain |

@@ -98,7 +98,7 @@
 {"id": "96", "ja": "{07:0303}{0D:000010FF5710FF6220FF2F3016FFFFFF}{0C}{10}\n「う～ん{02:02}……{42}\n{F8}{08}　　もう1度つつく\n{F8}　　体当たりしてみる\n{F8}　　{16}に聞く", "en": "@Z/\"Hmmm...\">>Poke it again/Try ramming it/Ask @E", "w": 56, "l": 5},
 {"id": "97", "ja": "むっぐっぐぐぐぐ", "en": "Hmmgh, ggh, ggghh", "w": 79, "l": 1},
 {"id": "98", "ja": "{10}\n「地面掘ってもダメなのか?", "en": "@Z/\"It's no good even if I dig in the ground?\"", "w": 133, "l": 2},
-{"id": "99", "ja": "{10}\n「こりゃ、コンデヤ・パタのやつらが\n{F8}神聖な場所って思うのもムリないな", "en": "@Z/\"I can see why those guys in Condeya Pata think that it's a holy place.\"", "w": 167, "l": 3},
+{"id": "99", "ja": "{10}\n「こりゃ、コンデヤ・パタのやつらが\n{F8}神聖な場所って思うのもムリないな", "en": "@Z/\"I can see why those guys in Conde Petie think that it's a holy place.\"", "w": 167, "l": 3},
 {"id": "100", "ja": "{10}\n「この封印が\n{F8}召喚獣の力でされてるんだって?", "en": "@Z/\"This seal's made with the power of a summoned beast, you said?\"", "w": 155, "l": 3},
 {"id": "101", "ja": "{10}\n「そっか、すごいな\n{F8}{02:02}……{42}で、どうやって解くんだ?", "en": "@Z/\"I see, that's amazing. ...So, how do we undo it?\"", "w": 139, "l": 3},
 {"id": "102", "ja": "{16}\n「召喚獣に『戻ってきて』って\n{F8}お願いするの", "en": "@E/\"I ask the summoned beast to 'please come back'.\"", "w": 134, "l": 3},

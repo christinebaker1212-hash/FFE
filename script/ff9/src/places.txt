@@ -14,7 +14,7 @@
 カーゴシップ = Cargo Ship
 リンドブルム = Lindblum
 リンドブルム城 = Lindblum Castle
-ク族の沼 = Swamp of the Ku
+ク族の沼 = Swamp of the Qu
 ギザマルークの洞窟 = Gizamaluke's Grotto | Gizamaluke
 ブルメシア = Burmecia
 南ゲート = South Gate
@@ -23,15 +23,15 @@
 チョコボの森 = Chocobo's Forest | Chocobo Forest
 チョコボの夢の中 = Inside a Chocobo's Dream | Chocobo's Dream
 トレノ = Treno
-ガルガン・ルー = Gargan Rue
+ガルガン・ルー = Gargan Roo
 クレイラの幹 = Cleyra's Trunk
 クレイラの街 = Town of Cleyra
 レッドローズ = Red Rose
-フォッシル・ルー = Fossil Rue
+フォッシル・ルー = Fossil Roo
 黒魔道士の村 = Black Mage Village | Black Mage Vil.
 枯れた森 = Withered Forest
-コンデヤ・パタ = Condeya Pata
-コンデヤ・パタ山道 = Condeya Pata Mtn. Path | Condeya Mtn.
+コンデヤ・パタ = Conde Petie
+コンデヤ・パタ山道 = Conde Petie Mtn. Path | Conde Petie Mtn.
 マダイン・サリ = Madain Sari
 イーファの樹 = Iifa Tree
 ブラネフリート = Brahne's Fleet
@@ -42,7 +42,7 @@
 ウイユヴェール = Oeilvert
 ヒルダガルデ１号 = Hilda Garde 1
 エスト・ガザ = Esto Gaza
-グルグ火山 = Gurgu Volcano
+グルグ火山 = Gulg Volcano
 イプセンの古城 = Ipsen's Old Castle | Ipsen's Castle
 地脈の祠 = Earth Vein Shrine | Earth Shrine
 水の祠 = Water Shrine
@@ -416,7 +416,7 @@
 オドリューキ海岸 = Odryuki Coast
 クェルミエラ海岸 = Quelmiera Coast
 ミートマキス氷原 = Meetmakis Ice Field | Meetmakis Ice
-グルグ山脈 = Gurgu Mountains
+グルグ山脈 = Gulg Mountains
 カナーラミスト岬 = Cape Kanaramist
 シーテンス氷原 = Citence Ice Field | Citence Ice
 ケーズデイル平野 = Casedale Plain

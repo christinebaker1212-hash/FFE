@@ -407,7 +407,7 @@
 18 Mysterious Medicine
 19 Beautiful Medicine
 20 Suspicious Medicine
-21 Gurgu Stone
+21 Gulg Stone
 22 Mirror of Earth
 23 Mirror of Water
 24 Mirror of Flame
