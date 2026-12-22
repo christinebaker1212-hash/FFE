@@ -110,7 +110,7 @@
 {"id": "108", "ja": "{10}\n「あ、おい{02:02}……{42}\n{F8}ま、待ってくれ!", "en": "@Z/\"Ah, hey... W-Wait!\"", "w": 72, "l": 3},
 {"id": "109", "ja": "謎の少女\n「この先に行けば分かるわ{02:02}……{42}", "en": "Mysterious Girl/\"Go on ahead and you will understand...\"", "w": 141, "l": 2},
 {"id": "110", "ja": "{5F:000064000000}{59}はあ{02:02}……{42}はあ{02:02}……{42}{01:28}", "en": "Haah... Haah...", "w": 80, "l": 1},
-{"id": "111", "ja": "　{02:02}……{42}　", "en": "What was I born to do...^14 What in the world did I want to go on to do...^28 Thank you for giving me the time to think about such things", "w": 36, "l": 1},
+{"id": "111", "ja": "　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
 {"id": "112", "ja": "{5F:000064000000}{59}クジャ\n「ハッ{02:02}……{42}またここに戻ってくるとは\n{F8}不本意極まりないことだが、しかし{02:02}……{42}", "en": "Kuja/\"Hah... To come back here again is most unwelcome, but still...\"", "w": 181, "l": 3},
 {"id": "113", "ja": "{5F:000064000000}{59}クジャ\n「もうすぐだ{02:02}……{42}\n{F8}もうすぐあの力が僕のものになる{02:02}……{42}", "en": "Kuja/\"Soon... Soon that power will be mine...\"", "w": 174, "l": 3},
 {"id": "114", "ja": "{5F:000064000000}{59}{0D:390010FFFFFF}クジャ\n「ク、ククク{02:02}……{42}\n{F8}待っていろガーランド、{41:05}\n{F8}そして{02:02}……{42}{10}!!", "en": "Kuja/\"Ku, kukuku... Just you wait, Garland.^05 And you...@Z!!\"", "w": 104, "l": 4},

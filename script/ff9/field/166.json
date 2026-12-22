@@ -94,7 +94,7 @@
 {"id": "92", "ja": "ブランク", "en": "Blank", "w": 37, "l": 1},
 {"id": "93", "ja": "ベアトリクス", "en": "Beatrix", "w": 55, "l": 1},
 {"id": "94", "ja": "　?????　", "en": "?????", "w": 73, "l": 1},
-{"id": "95", "ja": "　{02:02}……{42}　", "en": "What was I born to do...^14 What in the world did I want to go on to do...^28 Thank you for giving me the time to think about such things", "w": 36, "l": 1},
+{"id": "95", "ja": "　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
 {"id": "96", "ja": "{10}\n「ん?\n{F8}何か落ちてるぞ{02:02}……{42}?", "en": "@Z/\"Hm? Something's lying there...?\"", "w": 103, "l": 3},
 {"id": "97", "ja": "冒険者\n「この地には古くから伝説があってな{02:02}……{42}\n{F8}まあ、よくある話だが、『龍神の御加護』って奴さ", "en": "Adventurer/\"There's an old legend in this land... Well, it's a common enough story, but it's 'the divine protection of the dragon god'\"", "w": 231, "l": 3},
 {"id": "98", "ja": "冒険者\n「龍神の力の集まる地{02:02}……{42}ほら、\n{F8}ポツンとそびえる山の中なのに、水が絶えないだろ?", "en": "Adventurer/\"The land where the dragon god's power gathers... See, it stands all alone in the middle of the mountains, and yet the water never runs dry, right?\"", "w": 248, "l": 3},

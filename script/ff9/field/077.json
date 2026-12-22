@@ -117,7 +117,7 @@
 {"id": "115", "ja": "{5C}{07:0202}{0C}バルコニーに出ますか?\n{08}　　はい\n　　いいえ", "en": "Go out onto the balcony?>>Yes/No", "w": 112, "l": 3},
 {"id": "116", "ja": "{5A}{5F:C800C8000000}ブルメシア兵\n「たのむ{02:02}……{42}", "en": "Burmecian Soldier/\"I beg you...\"", "w": 61, "l": 2},
 {"id": "117", "ja": "{5A}{5F:C800C8000000}ブルメシア兵\n「ベッドの向こうにあるベルを持って\n{F8}王宮まで行き、王を{02:02}……{42}、王を!", "en": "Burmecian Soldier/\"Take the bell on the other side of the bed to the palace, and the king...the king!\"", "w": 168, "l": 3},
-{"id": "118", "ja": "{5A}{5F:C800C8000000}　{02:02}……{42}　", "en": "What was I born to do...^14 What in the world did I want to go on to do...^28 Thank you for giving me the time to think about such things", "w": 36, "l": 1},
+{"id": "118", "ja": "{5A}{5F:C800C8000000}　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
 {"id": "119", "ja": "{07:0202}{0D:6B10FFFFFF}{0C}{10}\n「ここかな……?\n{F8}{08}　　ベッドの下を調べる\n{F8}　　何もしない", "en": "@Z/\"Is it here, I wonder...?\">>Look under the bed/Do nothing", "w": 78, "l": 4},
 {"id": "120", "ja": "{5A}{0D:000014FF230010FFFFFF}{14}\n「{10}よ{02:02}……{42}", "en": "@F/\"@Z...\"", "w": 35, "l": 2},
 {"id": "121", "ja": "{5A}{14}\n「この階段の先は\n{F8}ブルメシアの王宮じゃ", "en": "@F/\"Beyond these stairs is the palace of Burmecia\"", "w": 100, "l": 3},

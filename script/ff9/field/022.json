@@ -152,7 +152,7 @@
 {"id": "150", "ja": "老人ウマエーダ\n「そないイヤな顔せんでもエエがな\n{F8}ワシの話は今しか聞かれへんで", "en": "Old Man Umaeda/\"Ya don't gotta make a face like that. Ya can only hear my story right here an' now\"", "w": 168, "l": 3},
 {"id": "151", "ja": "老人ウマエーダ\n「エエか、人の話聞くっちゅーのも\n{F8}大事なことやねんで、ホンマに", "en": "Old Man Umaeda/\"Listen up, hearin' other folks out is important, too, ya know, it really is\"", "w": 158, "l": 3},
 {"id": "152", "ja": "話の長い老人ウマエーダ\n「アレはワシが27の時やった{02:02}……{42}", "en": "Long-Winded Old Man Umaeda/\"It was back when I was 27...\"", "w": 154, "l": 2},
-{"id": "153", "ja": "{5A}　{02:02}……{42}　", "en": "What was I born to do...^14 What in the world did I want to go on to do...^28 Thank you for giving me the time to think about such things", "w": 36, "l": 1},
+{"id": "153", "ja": "{5A}　{02:02}……{42}　", "en": "", "w": 36, "l": 1},
 {"id": "154", "ja": "話の長い老人ウマエーダ\n「グゥ～{02:02}……{42}グゥ～{02:02}……{42}", "en": "Long-Winded Old Man Umaeda/\"Zzz... Zzz...\"", "w": 114, "l": 2},
 {"id": "155", "ja": "{11}\n「おっきなお城なんだね{02:02}……{42}\n{F8}アレクサンドリア城よりもおおきいかも{02:02}……", "en": "@V/\"What a big castle... It might even be bigger than Alexandria Castle...\"", "w": 194, "l": 3},
 {"id": "156", "ja": "{0D:4F0011FFFFFF}{10}\n「そりゃそうさ、{11}!{41:05}\n{F8}天下のリンドブルム城だからな!", "en": "@Z/\"Well, sure it is, @V!^05 It's the one and only Lindblum Castle, after all!\"", "w": 145, "l": 3},
