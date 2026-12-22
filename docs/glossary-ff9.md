@@ -836,7 +836,7 @@ Every name that appears as a speaker line.
 | Japanese | English |
 |---|---|
 | 銀のペンダント | Silver Pendant |
-| 追憶のイヤリング | Earring of Remembrance |
+| 追憶のイヤリング | Earring of Memories |
 | 天竜の爪 | Sky Dragon Claw |
 | 砂漠の星 | Desert Star |
 | おしばいのチケット | Play Ticket |
@@ -1291,7 +1291,7 @@ Every name that appears as a speaker line.
 | 発見した宝数: | Treasures found: |
 | アビリティ | Ability |
 | 川のほとり | Riverside |
-| 山のはざま | Between Mountains |
+| 山のはざま | Mountain Gap |
 | みかいの地 | Unexplored Land |
 | やすらぎの浜 | Beach of Peace |
 | 枯れた砂浜 | Withered Beach |
@@ -1339,25 +1339,25 @@ Every name that appears as a speaker line.
 | これまでいけなかった場所 をあたってみるクポ! | Try the places you couldn't go before, kupo! |
 | ここまでやってきたんだから わかるはずクポ! | You've made it this far, so you should know, kupo! |
 | 海へとそそがれる『川』の　　 まわりがどうもあやしいクポ… | It looks awfully suspicious around the 'river' that pours into the sea, kupo... |
-| 『霧の大陸』の南西にある、　 海に面した山々のあいまに　　 にたような場所があるクポ | There's a place that looks like this between the mountains facing the sea in the southwest of the 'Mist Continent', kupo. |
-| 『川』らしきものが見えるクポ 大体のけんとうはつくかもしれ ないけど、あまりなじみの無い 場所のような気がするクポ | I see something like a 'river', kupo. You might have a rough idea where it is, but I get the feeling it's not a place you know very well, kupo. |
+| 『霧の大陸』の南西にある、　 海に面した山々のあいまに　　 にたような場所があるクポ | There's a place like this in the coastal mountains southwest on the 'Mist Continent', kupo. |
+| 『川』らしきものが見えるクポ 大体のけんとうはつくかもしれ ないけど、あまりなじみの無い 場所のような気がするクポ | I see a 'river'. You may have a rough idea where, but I bet you hardly know the place, kupo. |
 | 『風』のふきあれる街の近くで 同じような海岸を見かけたこと があるクポ | I've seen a coast just like this near the town where the 'wind' blows wild, kupo. |
-| 大きな枯れ果てた森のひろがる 場所の近くに、そっくりな海岸 があったけど、もしかしたら　 そこかもしれないクポ | There was a coast just like this near a place with a big withered forest. Maybe that's the spot, kupo. |
+| 大きな枯れ果てた森のひろがる 場所の近くに、そっくりな海岸 があったけど、もしかしたら　 そこかもしれないクポ | A coast near a place with a big withered forest looked just like this. Maybe that's it, kupo. |
 | 見たところかなりさむそうな　 ところクポねぇ… | It looks like a pretty cold place, kupo... |
 | こおるように冷たい水と　　　 たわむれるのはいかがクポ? | How about frolicking in ice-cold water, kupo? |
-| 長～くつづく浅瀬が　　　　　 どこかにあるというウワサを　 きいたことあるけど、それと　 かんけいあるかもしれないクポ | I've heard a rumor that there's a looong stretch of shallows somewhere. It might have something to do with that, kupo. |
-| 『外側の大陸』の南にある　　 半島の近くにお宝が沈められて いるというはなしをきいたこと があるクポ | I've heard that treasure was sunk near the peninsula in the south of the 'Outer Continent', kupo. |
+| 長～くつづく浅瀬が　　　　　 どこかにあるというウワサを　 きいたことあるけど、それと　 かんけいあるかもしれないクポ | I've heard rumors of a looong stretch of shallows. Maybe it has to do with that, kupo. |
+| 『外側の大陸』の南にある　　 半島の近くにお宝が沈められて いるというはなしをきいたこと があるクポ | I've heard treasure was sunk near a peninsula in the south of the 'Outer Continent', kupo. |
 | 『霧の大陸』のまわりには　　 たくさんの小島がありすぎて　 どれも見分けがつかないクポ! | There are too many little islands around the 'Mist Continent'. I can't tell any of them apart, kupo! |
 | 小島のビーチで、リゾートには もってこいの場所クポ | It's a beach on a little island, just perfect for a resort, kupo. |
 | 『夜』の終らない街が　　　　 近くにあるクポ… | There's a town nearby where the 'night' never ends, kupo... |
 | つらなる山脈のまじわる場所、 そこに閉ざされた『森』は　　 あるクポ! | Where the mountain ranges meet, that's where the sealed 'forest' is, kupo! |
-| ひくいところばかりではなく、 『高原』にもお宝が眠っている 可能性はじゅうぶんあるクポ | There's every chance that treasure sleeps on the 'plateaus', too, and not just in low places, kupo. |
+| ひくいところばかりではなく、 『高原』にもお宝が眠っている 可能性はじゅうぶんあるクポ | Treasure could well be sleeping on the 'plateaus', too, not just in low places, kupo. |
 | 『夕やけ』にそまった大地が　 目頭を熱くしてやまないクポ! | The land dyed by the 'sunset' always brings tears to my eyes, kupo! |
 | 長ほそくのびた『半島』が　　 なんとな～くその場所を　　　 ほのめかしているクポ… | That long, thin 'peninsula' sort of hints at the place, kupo... |
 | 浅いところばかりでなく、　　 ふかい海にも隠されているに　 ちがいないクポ | It must be hidden in the deep sea, too, and not just in shallow places, kupo. |
 | よ～く見ると　　　　　　　　 浅瀬がすこしあるクポ! | If you look verrry closely, there are some shallows, kupo! |
 | 複雑な入り江になっているクポ それにしても水が冷たそうな　 ところクポ… | It's a complicated inlet, kupo. But the water sure looks cold there, kupo... |
-| 『霧の大陸』の北東の近海に　 小さな島がいくつかあるけれど あのあたりに沈んでいるのかも しれないクポ | There are a few small islands in the sea northeast of the 'Mist Continent'. It might have sunk somewhere around there, kupo. |
+| 『霧の大陸』の北東の近海に　 小さな島がいくつかあるけれど あのあたりに沈んでいるのかも しれないクポ | There are a few small islands off the northeast 'Mist Continent'. It may have sunk there, kupo. |
 | あまり大きな島ではないクポ | It's not a very big island, kupo. |
 | どうやら近くに『砂漠』が　　 あるクポ～ | It looks like there's a 'desert' nearby, kupo~. |
 | 島のまん中に山が見えるクポ | I see a mountain in the middle of the island, kupo. |
@@ -2065,3 +2065,649 @@ Every name that appears as a speaker line.
 | 黒魔道士タイプA | Black Mage Type A |
 | 黒魔道士タイプB | Black Mage Type B |
 | 黒魔道士タイプC | Black Mage Type C |
+
+## Words inserted into messages (`script/ff9/src/tables.txt`)
+
+### Moogles
+| Japanese | English |
+|---|---|
+| ルビィ | Ruby |
+| クポ | Kupo |
+| モッシュ | Mosh |
+| モスコ | Mosco |
+| モンティ | Monty |
+| モグッピ | Moguppi |
+| モイス | Mois |
+| グーモ | Gumo |
+| クモップ | Kumop |
+| モードン | Modon |
+| モック | Mock |
+| モンテ | Monte |
+| モグミ | Mogmi |
+| アトラ | Atla |
+| グリモ | Grimo |
+| ナズナ | Nazuna |
+| モグリッヒ | Mogrich |
+| モチョス | Mochos |
+| モアナ | Moana |
+| モプリ | Mopri |
+| セリノ | Serino |
+| モグノスケ | Mognosuke |
+| モズメ | Mozume |
+| クッポ | Kuppo |
+| モモ | Momo |
+| モグノシン | Mognoshin |
+| スズナ | Suzuna |
+| モッキ | Mocky |
+| モジート | Mojito |
+| モングル | Mongle |
+| ミモザ | Mimosa |
+| モエル | Moel |
+| モラン | Moran |
+| モンド | Mondo |
+| クモーレ | Kumore |
+| モリシア | Moricia |
+| モーロック | Morlock |
+| モゲレオ | Mogeleo |
+| スティルツキン | Stiltzkin |
+| アルテミシオン | Artemicion |
+| モグエンド | Mog End |
+
+### Others
+| Japanese | English |
+|---|---|
+| あ | A |
+| い | B |
+| う | C |
+
+### Frogs
+| Japanese | English |
+|---|---|
+| 子供のカエル | child frog |
+| 大人のカエル(オス) | adult frog (male) |
+| 大人のカエル(メス) | adult frog (female) |
+| 金色のカエル | golden frog |
+
+### Story of the Heroes
+| Japanese | English |
+|---|---|
+| 発端 | Beginning |
+| 協力 | Cooperation |
+| 沈黙 | Silence |
+| 人間 | Humanity |
+| 英雄 | Hero |
+
+### Others
+| Japanese | English |
+|---|---|
+| チモモ | Chimomo |
+| モチャ | Mocha |
+| モーネル | Mornel |
+
+### Places on the world map (pop-ups)
+| Japanese | English |
+|---|---|
+| ダミ～ | Dummy~ |
+| アレクサンドリア港 | Alexandria Harbor |
+| アレクサンドリア | Alexandria |
+| 魔の森 | Evil Forest |
+| 氷の洞窟 | Ice Cavern |
+| クワン洞 | Quan's Cave |
+| トレノ | Treno |
+| 南ゲート | South Gate |
+| 物見山 | Lookout Hill |
+| ダリ | Dali |
+| 北ゲート | North Gate |
+| ギザマルークの洞窟 | Gizamaluke's Grotto |
+| ブルメシア | Burmecia |
+| クレイラ | Cleyra |
+| チョコボの森 | Chocobo's Forest |
+| ク族の沼 | Swamp of the Ku |
+| ピナックルロックス | Pinnacle Rocks |
+| リンドブルム地竜の門 | Lindblum Earth Dragon Gate |
+| リンドブルム | Lindblum |
+| リンドブルム港 | Lindblum Harbor |
+| 地脈の祠 | Earth Vein Shrine |
+| デザートエンプレス | Desert Empress |
+| モグネット本部 | Mognet Headquarters |
+| 黒魔道士の村 | Black Mage Village |
+| フォッシル・ルー | Fossil Rue |
+| コンデヤ・パタ | Condeya Pata |
+| マダイン・サリ | Madain Sari |
+| コンデヤ・パタ山道 | Condeya Pata Mountain Path |
+| イーファの樹 | Iifa Tree |
+| チョコボの入り江 | Chocobo's Inlet |
+| 風の祠 | Wind Shrine |
+| ダゲレオ | Daguerreo |
+| ウイユヴェール | Oeilvert |
+| 1号の着陸場所 | No. 1 Landing Site |
+| 水の祠 | Water Shrine |
+| イプセンの古城 | Ipsen's Old Castle |
+| 輝く島 | Shining Island |
+| エスト・ガザ | Esto Gaza |
+| 火の祠 | Fire Shrine |
+| チョコボの桃源郷 | Chocobo's Paradise |
+| ? | ? |
+| ???? | ???? |
+| 記憶の場所 | Place of Memories |
+| チョコボの空中庭園 | Chocobo's Sky Garden |
+
+## Places and labels
+
+### Places (LOCATION box, save files, memory card)
+| Japanese | English |
+|---|---|
+| ワールドマップ | World Map |
+| 劇場艇プリマビスタ | Theater Ship Prima Vista / Prima Vista |
+| アレクサンドリア城 | Alexandria Castle / Alexandria Cas. |
+| オープニング | Opening |
+| アレクサンドリア | Alexandria |
+| 魔の森 | Evil Forest |
+| 氷の洞窟 | Ice Cavern |
+| ダリの村 | Village of Dali / Dali Village |
+| ダリの地下 | Dali Underground / Under Dali |
+| 物見山 | Lookout Hill |
+| カーゴシップ | Cargo Ship |
+| リンドブルム | Lindblum |
+| リンドブルム城 | Lindblum Castle |
+| ク族の沼 | Swamp of the Ku |
+| ギザマルークの洞窟 | Gizamaluke's Grotto / Gizamaluke |
+| ブルメシア | Burmecia |
+| 南ゲート | South Gate |
+| 北ゲート | North Gate |
+| ピナックルロックス | Pinnacle Rocks |
+| チョコボの森 | Chocobo's Forest / Chocobo Forest |
+| チョコボの夢の中 | Inside a Chocobo's Dream / Chocobo's Dream |
+| トレノ | Treno |
+| ガルガン・ルー | Gargan Rue |
+| クレイラの幹 | Cleyra's Trunk |
+| クレイラの街 | Town of Cleyra |
+| レッドローズ | Red Rose |
+| フォッシル・ルー | Fossil Rue |
+| 黒魔道士の村 | Black Mage Village / Black Mage Vil. |
+| 枯れた森 | Withered Forest |
+| コンデヤ・パタ | Condeya Pata |
+| コンデヤ・パタ山道 | Condeya Pata Mtn. Path / Condeya Mtn. |
+| マダイン・サリ | Madain Sari |
+| イーファの樹 | Iifa Tree |
+| ブラネフリート | Brahne's Fleet |
+| クワン洞 | Quan's Cave |
+| ヒルダガルデ２号 | Hilda Garde 2 |
+| インビンシブル | Invincible |
+| デザートエンプレス | Desert Empress |
+| ウイユヴェール | Oeilvert |
+| ヒルダガルデ１号 | Hilda Garde 1 |
+| エスト・ガザ | Esto Gaza |
+| グルグ火山 | Gurgu Volcano |
+| イプセンの古城 | Ipsen's Old Castle / Ipsen's Castle |
+| 地脈の祠 | Earth Vein Shrine / Earth Shrine |
+| 水の祠 | Water Shrine |
+| 風の祠 | Wind Shrine |
+| テラ | Terra |
+| ブラン・バル | Bran Bal |
+| パンデモニウム | Pandemonium |
+| ダゲレオ | Daguerreo |
+| ヒルダガルデ３号 | Hilda Garde 3 |
+| ブルーナルシス | Blue Narcissus |
+| チョコボの入り江 | Chocobo's Inlet |
+| チョコボの空中庭園 | Chocobo's Sky Garden / Chocobo Garden |
+| チョコボの桃源郷 | Chocobo's Paradise / Chocobo Parad. |
+| モグネット本部 | Mognet Headquarters / Mognet HQ |
+| ヒルダガルデ | Hilda Garde |
+| 記憶の場所 | Place of Memories / Place of Memory |
+| クリスタルワールド | Crystal World |
+| 絶望の丘 | Hill of Despair |
+| ｌａｓｔ | last |
+| エンディング | Ending |
+| 貨物室 | Cargo Room |
+| 会議室 | Conference Room |
+| 通路 | Passage |
+| 演奏席 | Orchestra Pit |
+| 機関室 | Engine Room |
+| 倉庫 | Storeroom |
+| 船内 | Inside the Ship |
+| 観客席 | Audience Seats |
+| 玉座 | Throne |
+| ＦＭＶ用 | For FMV |
+| 大通り | Main Street |
+| 広場 | Square |
+| 店 | Shop |
+| 裏通り | Back Street |
+| 尖塔前 | In Front of the Steeple |
+| 道具屋 | Item Shop |
+| 武器屋 | Weapon Shop |
+| 合成屋 | Synthesis Shop |
+| 宿屋 | Inn |
+| 酒場 | Tavern |
+| 民家 | House |
+| 尖塔 | Steeple |
+| 屋根 | Rooftop |
+| 小劇場 | Little Theater |
+| 警護室 | Guardroom |
+| ホール | Hall |
+| 資料室 | Archives |
+| 迎賓室 | Guest Reception Room |
+| 厨房 | Kitchen |
+| 外観 | Exterior |
+| 左塔 | Left Tower |
+| 操縦室 | Cockpit |
+| 船外 | Outside the Ship |
+| 船室 | Cabin |
+| イベント | Event |
+| 獣道 | Animal Trail |
+| 泉 | Spring |
+| 沼辺 | Swamp's Edge |
+| 川辺 | Riverside |
+| 巣 | Nest |
+| 出口 | Exit |
+| 入口 | Entrance |
+| 氷道 | Ice Path |
+| 氷柱の間 | Icicle Chamber |
+| 氷花の間 | Ice Flower Chamber |
+| 滝 | Waterfall |
+| 滝の上 | Above the Waterfall |
+| 出口の外 | Outside the Exit |
+| 村の通り | Village Street |
+| 宿屋の部屋 | Room at the Inn |
+| 村長の家 | Village Chief's House |
+| 風車小屋１Ｆ | Windmill 1F |
+| 風車小屋２Ｆ | Windmill 2F |
+| 風車小屋前 | In Front of the Windmill |
+| ？？？ | ??? |
+| 奥 | Depths |
+| 卵のある場 | Place of the Eggs |
+| はずれ | Outskirts |
+| 広間 | Great Room |
+| 物置き | Storage Shed |
+| 畑 | Field |
+| ふもと | Foothills |
+| 頂上 | Summit |
+| 小屋 | Hut |
+| 甲板 | Deck |
+| 操舵室 | Wheelhouse |
+| 後部甲板 | Rear Deck |
+| 竜座の門 | Dragon Star Gate |
+| 商業区駅 | Commercial District Station |
+| 商店通り | Shopping Street |
+| 教会通り | Church Street |
+| 教会 | Church |
+| 劇場街駅 | Theater District Station |
+| アトリエ | Atelier |
+| アジト | Hideout |
+| 駅前通り | Station Street |
+| 劇場通り | Theater Street |
+| 劇場 | Theater |
+| 工場通り | Factory Street |
+| 工場区駅 | Factory District Station |
+| 狩猟祭 | Hunting Festival |
+| 大公の間 | Grand Duke's Chamber |
+| リフト | Lift |
+| 地竜の門 | Earth Dragon Gate |
+| 最下層部 | Bottom Level |
+| 港 | Harbor |
+| 水竜の門 | Water Dragon Gate |
+| ハンガー | Hangar |
+| 工場 | Factory |
+| 橋 | Bridge |
+| 駅 | Station |
+| 客室 | Guest Room |
+| 廊下 | Hallway |
+| ドック | Dock |
+| 見張り塔 | Lookout Tower |
+| 動力室 | Power Room |
+| 沿岸 | Shore |
+| 茂み | Thicket |
+| 沼 | Swamp |
+| 師匠の家 | Master's House |
+| 洞窟 | Cave |
+| 契り窟 | Cave of the Pledge |
+| 舞神窟 | Cave of the Dancing God |
+| ゲート | Gate |
+| 市街 | Town |
+| 居住区 | Residential District |
+| 建築家の部屋 | Architect's Room |
+| 建築家の寝室 | Architect's Bedroom |
+| 上級居住区 | Upper Residential District |
+| 宮殿前広場 | Palace Square |
+| 宝物庫 | Treasury |
+| 武器庫 | Armory |
+| 宮殿 | Palace |
+| ボーデンの門 | Boden Gate |
+| ボーデンの門内 | Inside Boden Gate |
+| ボーデン駅 | Boden Station |
+| ダリの門 | Dali Gate |
+| 鉄馬車 | Iron Carriage |
+| ボーデンアーチ | Boden Arch |
+| ブルメシアアーチ | Burmecia Arch |
+| メリダアーチ | Merida Arch |
+| 回想 | Recollection |
+| 地下洞窟 | Underground Cave |
+| アレクサンドリア駅 | Alexandria Station |
+| 山道 | Mountain Path |
+| トレノの門 | Treno Gate |
+| 山頂の駅 | Mountaintop Station |
+| 休憩所 | Rest Area |
+| 線路 | Railway Track |
+| ビショップ家 | Bishop House |
+| カードスタジアム | Card Stadium |
+| ナイト家前 | In Front of Knight House |
+| 回廊 | Corridor |
+| キング家前 | In Front of King House |
+| クイーン家前 | In Front of Queen House |
+| 門 | Gate |
+| オークション会場 | Auction Hall |
+| ナイト家 | Knight House |
+| クイーン家 | Queen House |
+| 雑居区 | Slums |
+| トット家階段 | Tot's House, Stairs |
+| トット家 | Tot's House |
+| ビショップ家前 | In Front of Bishop House |
+| 船着き場 | Landing |
+| 昇降口 | Hatchway |
+| 乗降口 | Boarding Point |
+| 連結変換点 | Junction Switch |
+| トンネル | Tunnel |
+| 終点 | Last Stop |
+| 根もと | Base |
+| 内部 | Inside |
+| つり橋 | Rope Bridge |
+| 砂溜り | Sand Pool |
+| 水車広場 | Water Wheel Plaza |
+| 風車広場 | Windmill Plaza |
+| 展望台 | Lookout |
+| 大聖堂 | Cathedral |
+| デッキ | Deck |
+| キャビン | Cabin |
+| ブリッジ | Bridge |
+| 地下 | Underground |
+| 階段 | Stairs |
+| 礼拝堂 | Chapel |
+| 女王の間 | Queen's Chamber |
+| 王女の間 | Princess's Chamber |
+| 地下牢 | Dungeon |
+| 右塔 | Right Tower |
+| 城内 | Inside the Castle |
+| 穴 | Hole |
+| 道 | Path |
+| 城壁 | Castle Wall |
+| 採掘場 | Mining Site |
+| 池のほとり | Beside the Pond |
+| 墓場 | Graveyard |
+| 屋根の上 | On the Roof |
+| 水車小屋前 | In Front of the Water Mill |
+| 水車小屋 | Water Mill |
+| 林道 | Woodland Path |
+| 行き止まり | Dead End |
+| 露店 | Street Stall |
+| 神社 | Shrine |
+| 崖道 | Cliff Path |
+| 根の道 | Path of Roots |
+| 召喚壁 | Summoning Wall |
+| 憩いの部屋 | Room of Rest |
+| 台所 | Kitchen |
+| 秘密の部屋 | Secret Room |
+| 入り江 | Inlet |
+| 封印 | Seal |
+| 根の内側 | Inner Side of the Roots |
+| 幹 | Trunk |
+| 塚への道 | Path to the Mound |
+| 召喚塚 | Summoning Mound |
+| 銀竜 | Silver Dragon |
+| 海岸 | Seashore |
+| 根の空洞 | Hollow in the Roots |
+| 根の中 | Inside the Roots |
+| 葉 | Leaf |
+| 最下層 | Lowest Level |
+| おはか | Grave |
+| 洞窟内 | Inside the Cave |
+| 釣り場 | Fishing Spot |
+| トレノアーチ | Treno Arch |
+| 昇降室 | Lift Room |
+| 船着場 | Landing |
+| 祭壇 | Altar |
+| ガーランド | Garland |
+| 牢獄 | Prison |
+| 拷問室 | Torture Chamber |
+| 大冒険 | Great Adventure |
+| 主の間 | Master's Chamber |
+| 出入口 | Doorway |
+| ロビー | Lobby |
+| 光の間 | Chamber of Light |
+| 灯の間 | Chamber of Lamps |
+| 吹抜 | Atrium |
+| 書庫 | Library |
+| 影の間 | Chamber of Shadow |
+| 最上部 | Topmost Part |
+| 星の間 | Star Chamber |
+| 船の間 | Ship Chamber |
+| 大ホール | Great Hall |
+| 歴史の間 | History Chamber |
+| 語り部の間 | Storyteller's Chamber |
+| 星々の間 | Chamber of the Stars |
+| 石碑の間 | Stone Tablet Chamber |
+| お店 | Shop |
+| 井戸 | Well |
+| 室内 | Interior |
+| 抽出場 | Extraction Site |
+| 城の入口 | Castle Entrance |
+| 逆さホール | Upside-Down Hall |
+| 小部屋 | Small Room |
+| 逆さ小部屋 | Upside-Down Small Room |
+| 壁画の間 | Mural Chamber |
+| 大剣の間 | Great Sword Chamber |
+| 祠 | Shrine |
+| 丘の上 | On the Hill |
+| 下り道 | Downhill Path |
+| 水辺の飛び石 | Waterside Stepping Stones |
+| 水辺の道 | Waterside Path |
+| 幹周辺・上層 | Around the Trunk, Upper |
+| 幹周辺・下層 | Around the Trunk, Lower |
+| ゲート前 | In Front of the Gate |
+| 集会所 | Meeting Place |
+| 研究所 | Laboratory |
+| 転移ゲート | Transfer Gate |
+| 天文台 | Observatory |
+| 洗脳室 | Brainwashing Room |
+| 起動部 | Activation Unit |
+| 光の橋 | Bridge of Light |
+| 操作室 | Control Room |
+| エレベータ | Elevator |
+| メイズ | Maze |
+| 外部通路 | Outer Passage |
+| 脱出口 | Escape Exit |
+| 中心部 | Center |
+| 右ホール | Right Hall |
+| 左ホール | Left Hall |
+| ２階 | Second Floor |
+| 王座 | Royal Seat |
+| 制御装置 | Control Device |
+| 入口外観 | Entrance Exterior |
+| エントランス | Entrance |
+| 時の階段 | Stairs of Time |
+| 思い出の階段 | Stairs of Remembrance |
+| 忘られぬ記憶 | Unforgettable Memory |
+| 追憶の扉 | Door of Reminiscence |
+| 人々の記憶 | Memory of the People |
+| 時の狭間 | Crevice of Time |
+| 廃墟の記憶 | Memory of the Ruins |
+| 失われた記憶 | Lost Memory |
+| いつか見た過去 | The Past Seen One Day |
+| 星の出会い | Meeting of the Planets |
+| 太古への扉 | Door to Ancient Times |
+| 生まれる者 | One Who Is Born |
+| 原初の海 | Primeval Sea |
+| ゆがむ時間 | Warping Time |
+| ガイアの産声 | Gaia's First Cry |
+| 最上層への階段 | Stairs to the Top Level |
+| 虚空への門 | Gate to the Void |
+| 虚ろなる我 | Hollow Self |
+| 始まりの場所へ | To the Place of Beginnings |
+| ｃｗ＿ｍｂｇ＿ａ | cw_mbg_a |
+| ｃｗ＿ｍｂｇ＿０ | cw_mbg_0 |
+| ｇ３＿ｂｒｇ＿０ | g3_brg_0 |
+| ｒｒ＿ｂｒｇ＿０ | rr_brg_0 |
+| ｃｗ＿ｍｂｇ＿１ | cw_mbg_1 |
+| ｃｗ＿ｍｂｇ＿２ | cw_mbg_2 |
+| ＡＴ | AT |
+| ＡＣ | AC |
+| ＢＵ | BU |
+| ＫＭ | KM |
+| ＬＢ | LB |
+| ＴＲ | TR |
+| ＴＨ | TH |
+| グニータス盆地 | Gunitas Basin |
+| メリダ平原 | Merida Plain |
+| ノールッチ高原 | Norucci Highlands / Norucci Hlds. |
+| ブヤーン高原 | Buyan Highlands |
+| テュハンダ海岸 | Tyuhanda Coast |
+| ノマラニアビーチ | Nomalania Beach |
+| ラチェンタ湿原 | Lacenta Marsh |
+| ユーノラス大平原 | Eunoras Plains |
+| エレノウコースト | Elenou Coast |
+| デインズホース盆地 | Daineshorse Basin / Daineshorse |
+| ベンティーニ高原 | Bentini Highlands / Bentini Hlds. |
+| ボーデン高原 | Boden Highlands |
+| ヴブ砂漠 | Vubu Desert |
+| イージスタンコースト | Aegistan Coast |
+| リンドブルム高原 | Lindblum Highlands / Lindblum Hlds. |
+| キングエディ平原 | King Eddie Plain / King Eddie Pl. |
+| メタローク海岸 | Metaloke Coast |
+| デレクビーチ | Derek Beach |
+| マキキビーチ | Makiki Beach |
+| ランシェーク島 | Lanshake Island |
+| スマ諸島 | Suma Archipelago / Suma Arch. |
+| デドリー岬 | Deadly Cape |
+| アレクサンドリア高原 | Alexandria Highlands / Alexandria Hl. |
+| ザモ盆地 | Zamo Basin |
+| エッジクライコースト | Edgecry Coast |
+| トグルビーチ | Toggle Beach |
+| ポーポス高原 | Popos Highlands |
+| ドナ大平野 | Dona Plains |
+| マグダレンの森 | Magdalene Forest / Magdalene For. |
+| ダイシュノーズ海岸 | Daishnose Coast |
+| ゲカルチ海岸 | Gekalch Coast |
+| コグニーシュ海岸 | Cogniche Coast |
+| ルシル平野 | Lucille Plain |
+| バーニヤノ海岸 | Barniyano Coast |
+| プアレ大平野 | Puare Plains |
+| モツィオール半島 | Motsiol Peninsula / Motsiol Pen. |
+| コルア島 | Corua Island |
+| ファルステッドコースト | Falstead Coast |
+| トシェンガラスタ海岸 | Toshengarasta Coast / Toshengarasta |
+| キエラ砂漠 | Kiera Desert |
+| ピルキラス島 | Pilkiras Island |
+| シアウェイズキャニオン | Shearways Canyon / Shearways Can. |
+| ブレアサパス平野 | Blairsapas Plain / Blairsapas Pl. |
+| ユアンシャオ半島 | Yuanshao Peninsula / Yuanshao Pen. |
+| ハーデリス盆地 | Haderis Basin |
+| ブロウバレー | Blow Valley |
+| エバーラング島 | Everlang Island |
+| ラナール島 | Lanal Island |
+| セイクロブレス島 | Sacrobless Island / Sacrobless Is. |
+| パームネル島 | Palmnel Island |
+| サルベージュ諸島 | Salvage Archipelago / Salvage Arch. |
+| オドリューキ海岸 | Odryuki Coast |
+| クェルミエラ海岸 | Quelmiera Coast |
+| ミートマキス氷原 | Meetmakis Ice Field / Meetmakis Ice |
+| グルグ山脈 | Gurgu Mountains |
+| カナーラミスト岬 | Cape Kanaramist |
+| シーテンス氷原 | Citence Ice Field / Citence Ice |
+| ケーズデイル平野 | Casedale Plain |
+| コミューキレ海岸 | Comukire Coast |
+| リカンマック島 | Licanmac Island |
+| トリクァイキス大平野 | Triquaikis Plains / Triquaikis Pl. |
+| クェンティス半島 | Quentis Peninsula / Quentis Pen. |
+| バイル島 | Bail Island |
+| ファオリバス島 | Faolibas Island |
+
+### Small labels
+| Japanese | English |
+|---|---|
+| @ﾌﾞｷ   : | Weapon/} |
+| @ｱﾀﾏ  : | Head//} |
+| @ｳﾃﾞ   : | Arm//`} |
+| @ｶﾗﾀﾞ  : | Body//} |
+| ｱｸｾｻﾘ: | Accessory} |
+| @ｿｳﾋﾞ: | Equip} |
+| @ｽﾊﾞﾔｻ | Speed |
+| @ﾁｶﾗ | Strength |
+| @ﾏﾘｮｸ | Magic{Power |
+| @ｷﾘｮｸ | Spirit |
+| @ﾌﾞﾂﾘｺｳｹﾞｷ | Phys.Attack |
+| @ﾌﾞﾂﾘﾎﾞｳｷﾞｮ | Phys.Defense |
+| @ﾌﾞﾂﾘｶｲﾋ | Phys.Evasion |
+| @ﾏﾎｳﾎﾞｳｷﾞｮ | Magic{Defense |
+| @ﾏﾎｳｶｲﾋ | Magic{Evasion |
+| @ｺｳｹﾞｷﾘｮｸ | Attack{Power |
+| @ﾎﾞｳｷﾞｮﾘｮｸ | Defense{Power |
+| @ｶｲﾋﾘﾂ | Evasion{Rate |
+| @ﾂｷﾞﾉ | Next |
+| @ﾏﾃﾞ | `in |
+| ｽﾃｰﾀｽ | Status |
+| @ｾｲｼﾞｮｳ | Normal |
+| @ｲｼﾞｮｳ | Abnormal |
+| @ｾｷｶ | Petrify |
+| @ﾓｳﾄﾞｸ | Venom |
+| ｳｲﾙｽ | Virus |
+| @ﾁﾝﾓｸ | Silence |
+| @ｸﾗﾔﾐ | Blind |
+| @ﾒｲﾜｸ | Nuisance |
+| ｿﾞﾝﾋﾞ | Zombie |
+| ﾃﾞｨｽｸｶﾊﾞｰ@ｶﾞﾋﾗｲﾃｲﾏｽ | The{disc{cover{is{open. |
+| ｽｷｯﾌﾟ | Skip |
+| @ﾎﾞｳｷﾞｮ | Guard |
+| ﾁｪﾝｼﾞ | Change |
+| @ｼｮｼﾞｽｳ: | Owned} |
+| @ｼｭﾙｲ: | Types} |
+| ｺﾚｸﾀｰｽﾞﾚﾍﾞﾙ: | Collector |
+| @ﾓｯﾃｲﾙ@ﾁｮｺｸﾞﾗﾌ: | Chocographs |
+| @ﾐﾂｹﾀ@ﾎﾟｲﾝﾄ   : | Points |
+| @ｴﾗﾝﾀﾞ@ﾁｮｺｸﾞﾗﾌ | Chosen{Chocograph |
+| @ﾋﾂﾖｳﾅ@ｱﾋﾞﾘﾃｨ | Needed{Ability |
+| ｻｳﾝﾄﾞ | Sound |
+| ｽﾃﾚｵ | Stereo |
+| ﾓﾉﾗﾙ | Mono |
+| ｺﾝﾄﾛｰﾗ | Controller |
+| ﾉｰﾏﾙ | Normal |
+| ｶｽﾀﾑ | Custom |
+| ｶｰｿﾙ@ｷｵｸ | Cursor{Memory |
+| @ｼｮｷ | Initial |
+| @ｷｵｸ | Memory |
+| ｱｸﾃｨﾌﾞ | Active |
+| ｳｴｲﾄ | Wait |
+| ﾊﾞﾄﾙｶﾒﾗ | Battle{Camera |
+| ｵｰﾄ | Auto |
+| @ｺﾃｲ | Fixed |
+| ｷｬﾗｸﾀ@ｿｳｻ | Character{Control |
+| @ﾂｳｼﾞｮｳｲﾄﾞｳ | Normal{Movement |
+| @ｱﾙｸ | Walk |
+| ﾀﾞｯｼｭ | Dash |
+| ﾊﾞﾄﾙｽﾋﾟｰﾄﾞ | Battle{Speed |
+| ﾌｨｰﾙﾄﾞﾒｯｾｰｼﾞ | Field{Messages |
+| @ｵｿｲ | Slow |
+| @ﾊﾔｲ | Fast |
+| HEREｱｲｺﾝ | HERE Icon |
+| ｳｲﾝﾄﾞｳｶﾗｰ | Window{Color |
+| ｸﾗｼｯｸ | Classic |
+| ﾀｰｹﾞｯﾄｳｲﾝﾄﾞｳ | Target{Window |
+| @ﾂﾈﾆﾋｮｳｼﾞ | Always |
+| ﾊﾞｲﾌﾞﾚｰｼｮﾝ | Vibration |
+| @ｹｯﾃｲ/ﾊﾅｽ/ｼﾗﾍﾞﾙ | Confirm/Talk/Check |
+| ｷｬﾝｾﾙ/ﾀﾞｯｼｭ | Cancel/Dash |
+| ﾒﾆｭｰ | Menu |
+| ｶｰﾄﾞ/ﾓｰｸﾞﾘ@ﾖﾋﾞﾀﾞｼ | Card/Call{Moogle |
+| ｶﾒﾗ@ｶｲﾃﾝ | Turn{Camera |
+| ｶﾒﾗ@ｺﾃｲ | Lock{Camera |
+| @ｼﾃﾝｷﾘｶｴ | Switch{View |
+| ﾌｧｲﾙ00 | File00 |
+| ｽﾛｯﾄ1 | Slot 1 |
+| ｷﾞ   ﾙ: | Gil/` |
+| @ｿｳﾋﾞｽｳ: | Equipped} |
+| @ｺｽｳ: | Quantity} |
+| @ﾈﾀﾞﾝ: | Price} |
+| @ﾆｭｳｼｭ@ｷﾞﾙ | Gil{Obtained |
+| @ｹﾞﾝｻﾞｲﾉ@ｷﾞﾙ | Current{Gil |
+| @ｿｳﾋﾞ@ﾒﾆｭｰ | Equip{Menu |
+| ｱﾋﾞﾘﾃｨﾒﾆｭｰ | Ability{Menu |
+| ﾄﾗﾝｽｹﾞｰｼﾞ | Trance{Gauge |
+| @ﾋﾂﾖｳﾅ@ｱｲﾃﾑ | Needed{Items |
