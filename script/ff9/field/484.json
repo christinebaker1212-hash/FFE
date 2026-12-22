@@ -87,7 +87,7 @@
 {"id": "85", "ja": "マーカス", "en": "Marcus", "w": 38, "l": 1},
 {"id": "86", "ja": "ブランク", "en": "Blank", "w": 37, "l": 1},
 {"id": "87", "ja": "ベアトリクス", "en": "Beatrix", "w": 55, "l": 1},
-{"id": "88", "ja": "{5C}{48:5700FF}{0C}=　　伝言板　　=\n\n　井戸を使う時は、最初に　\n　レバーを下げること!　　\n　　　　　　モグラのスラー\n　", "en": "= Message Board =//When you use the well, first/pull the lever down!//Thra the Mole", "w": 133, "l": 6},
+{"id": "88", "ja": "{5C}{48:5700FF}{0C}=　　伝言板　　=\n\n　井戸を使う時は、最初に　\n　レバーを下げること!　　\n　　　　　　モグラのスラー\n　", "en": "= Message Board =//When you use the well, first/pull the lever down!//Sura the Mole", "w": 133, "l": 6},
 {"id": "89", "ja": "{5C}{48:5700FF}{0C}=　　伝言板　　=\n\n　井戸はレバーを3回操作しないと　\n　動かなかった…　\n　　　　　　　　　　　　モグラのレオ\n　", "en": "= Message Board =//The well didn't move until I'd/worked the lever 3 times...//Leo the Mole", "w": 171, "l": 6},
 {"id": "90", "ja": "{5C}{48:5700FF}{0C}=　　伝言板　　=\n\n　2回目はレバーを下げると　\n　うまくいくそうだ　\n　　　　　　　　モグラのウネ\n　", "en": "= Message Board =//They say it goes well if you pull/the lever down the 2nd time//Une the Mole", "w": 137, "l": 6},
 {"id": "91", "ja": "{5C}{48:5700FF}{0C}=　　伝言板　　=\n\n　最後はレバーを下げるって　\n　みんな知ってた?　\n　　　　　　　　モグラのマエ\n　", "en": "= Message Board =//Did you all know that the last time,/you pull the lever down?//Mae the Mole", "w": 140, "l": 6},
