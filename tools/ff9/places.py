@@ -1,7 +1,7 @@
 """Place names.  Every field and world map holds an event object (type 5) whose header is
   +4  40 bytes: Shift-JIS "area", 0, "^room", 0      (title of the memory card file: "area" only)
   +2C 84 bytes: "area/room" in glyph codes, FF       (menu LOCATION box; save slots show "area")
-Regions of the world map: object 1051 of dir 1 file 10002 (disc 4: 10006), its object 0: 64 times glyph string, FF 00,
+Regions of the world map: object 1051 of dir 1 file 10002 (disc 4: 1054 of 10006), its object 0: 64 times glyph string, FF 00,
 Shift-JIS string, 00; picked by counting the zero bytes (8004AC50).  The English has no room for the second copy: it is
 either empty or a short glyph string, and the card title routine converts it (patches.py).
 English from script/ff9/src/places.txt."""
@@ -60,7 +60,7 @@ def regions(x):
     p = x.find('グニータス盆地'.encode('cp932'))
     if p < 0: return None
     o = b''; n = 0
-    a = next(a for t, k, a, e in leaves(x) if k == 1051 and t == 0); p = q = a + struct.unpack_from('<I', x, a + 4)[0]; end = a + struct.unpack_from('<I', x, a + 8)[0]
+    a = next(a for t, k, a, e in leaves(x) if k in (1051, 1054) and t == 0); p = q = a + struct.unpack_from('<I', x, a + 4)[0]; end = a + struct.unpack_from('<I', x, a + 8)[0]
     while x[q + 0] and n < 64:
         q = x.index(b'\xFF\0', q) + 2; z = x.index(b'\0', q); b = REGION[x[q:z].decode('cp932')]; q = z + 1; n += 1
         g = glyphs(b[0]); c = glyphs(b[1]) if len(b) > 1 else b''; assert 0 not in g + c; o += g + b'\xFF\0' + c + b'\0'

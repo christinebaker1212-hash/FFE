@@ -50,11 +50,14 @@ def icons(exe):
 
 # Names that are too long for their list boxes use a second set of letters, one pixel closer together: two-byte codes FA xx.
 TIGHT = {'item': 87, 'cmd': 70, 'abil': 92, 'support': 92, 'keyitem': 104,
+         **{'choco:%d' % k: 96 for k in range(9, 33)},             # list of the chocograph menu
          'nameent:0': 54, 'party:0': 54, 'choco:0': 54, 'shop1:2': 54, 'shop1:6': 54}          # group -> width that needs them
+BOX = {'choco:%d' % k: (149, 4) for k in range(57, 81)}                  # fixed boxes: width, lines
 def tight_ok(c): return c < 178 and c not in CAP_LOW and (ADV[c] == 7 or c in map(CODE.get, 'inrktfs ') and ADV[c] > 3)
 def tight(b):
     """Encoded plain name -> (bytes in the close letters, width)."""
     out = bytearray(); w = 0
+    if b[:2] == b'\xF9\x43': out += b[:3]; b = b[3:]                 # shifted name
     for c in b.rstrip(b'\xFF'):
         assert c < 0xF7; t = tight_ok(c); out += bytes([0xFA, c]) if t else bytes([c]); w += ADV[c] - t
     return bytes(out) + b'\xFF', w
@@ -94,6 +97,7 @@ def lex(en):
             elif c == "'" and prev in ('', ' ', '(', '[', '“', '-', '~', '.') :
                 rest = en[m.end():]; wd = re.match(r"[A-Za-z]+", rest)
                 if wd and wd[0].lower() not in APOS and "'" in rest: c = '‘'
+                elif prev != '.' and re.match(r'\.\.|\d{3}', rest) and "'" in rest: c = '‘'             # '...text
             if c not in CODE: raise ValueError('no glyph for %r in %r' % (c, en))
             out.append(('g', CODE[c])); prev = c
     return out
@@ -148,14 +152,14 @@ def fill(ws, W, ind):
 
 def fixed(line): return any(a[0] == 'c' and a[1] in (0x44, 0x49, 0x4A, 0x71) for a in line)
 
-def wrap(paras, jl, least=3):
+def wrap(paras, jl, least=3, cap=None):
     """paras: [(atoms, indent of its continuation lines)] -> lines, balanced; jl = lines of the Japanese,
     least = line count always allowed (3 for speech; menus keep to the Japanese count)"""
     if not paras: return []
     ws = [None if fixed(p) else words(p) for p, _ in paras]
     def run(W): return [[p] if w is None else fill(w, W, i) for (p, i), w in zip(paras, ws)]
     goal = max(jl, least)
-    for W in (184, 208, 232, 252, 262):
+    for W in (cap,) if cap else (184, 208, 232, 252, 262):
         L = run(W); n = sum(map(len, L))
         if n <= goal: break
     if n > 13 and n > jl: W = 284; L = run(W)
@@ -183,7 +187,7 @@ ONE = re.compile(r'\{([0-9A-F]{2})(?::([0-9A-F]*))?\}')
 class Text:
     """One encoded string: .head (header codes), .body, .w, .lines"""
 
-def encode(ja, en, jl=1, ratio=None, strict=False):
+def encode(ja, en, jl=1, ratio=None, strict=False, cap=None):
     jp0 = ja.split('{08}')[0]
     head = tr.HEAD.match(ja); head = head[0] if head else ''
     rest = ja[len(head):]
@@ -240,7 +244,7 @@ def encode(ja, en, jl=1, ratio=None, strict=False):
             if g and g[0] == ('g', 45) and not ind: ind = ADV[45]; first = 0
             paras.append((l, ind, first))
             if ind and g and (g[-1] == ('g', 127) or ('g', 127) in g): ind = 0
-        W = wrap([([('c', 0x43, bytes([f]))] + l if f and l and not cf else l, i) for (l, i, f), cf in zip(paras, cen)], jl - len(opts), 1 if strict else min(3, max(1, 13 - len(opts))))
+        W = wrap([([('c', 0x43, bytes([f]))] + l if f and l and not cf else l, i) for (l, i, f), cf in zip(paras, cen)], jl - len(opts), 1 if strict else min(3, max(1, 13 - len(opts))), cap)
         lines = []
         for k, (ls, (l, i, f), cf) in enumerate(zip(W, paras, cen)):
             for q, x in enumerate(ls):
@@ -257,7 +261,8 @@ def encode(ja, en, jl=1, ratio=None, strict=False):
             v = b''.join(bytes([a[1]]) + (a[2][1:] if a[1] == 6 else a[2]) for a in x if a[0] == 'c' and a[1] in VAR)
             w = width(x); T_.x = w; ink = max(ink, estw(x))
             if cf and visible(x): body += b'\xF9\x48' + struct.pack('<H', w) + v + b'\xFF'
-            if v or (op and has4F and op < 16): vlist.append((w | (op << 12 if has4F and op < 16 else 0), v))
+            if strict: fixedw = max(fixedw, w)                  # menus: no 0D lists, the code adds the names itself
+            elif v or (op and has4F and op < 16): vlist.append((w | (op << 12 if has4F and op < 16 else 0), v))
             else: fixedw = max(fixedw, w)
             for a in x:
                 if a[0] == 'g': body.append(a[1])

@@ -108,7 +108,9 @@ def serve(sock, cue, bios, root, speed='5', disp='77'):
             try: exec(src.decode(), env)
             except SystemExit: c.sendall(b'closed'); break
             except Exception: traceback.print_exc(file=out)
-        c.sendall(out.getvalue().encode()); c.close()
+        try: c.sendall(out.getvalue().encode())
+        except OSError: pass                                     # the client gave up waiting
+        c.close()
     d.close(); os.unlink(sock)
 
 if sys.argv[1] == 'serve': serve(*sys.argv[2:])

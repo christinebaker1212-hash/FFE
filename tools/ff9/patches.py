@@ -34,10 +34,25 @@ def apply(F, at):
     word(exe, EXE, 0x80050F70, A.or_('t0', 't7', 't0'), A.j(at)); word(exe, EXE, 0x80050F74, A.sw('t0', 0, 't4'), 0)
     exe.b[at - EXE:at - EXE + len(code)] = code; at += len(code)
 
+    # key item list: names behind the open parchment (176 x 128 at x = word 801F8D48, y 72) are not drawn, so that the
+    # sprite pool has room for its text.  clip = x + 0x2002 while such a name is drawn, else 0
+    clip = at; at += 8
+    lo = (clip & 0xFFFF) - (0x10000 if clip & 0x8000 else 0); hi = (clip + 0x8000) >> 16
+    code, L = A.prog(at, [A.lui('t0', 0x8020), A.lbu('t1', -0x72BC, 't0'), A.lw('t0', -0x72B8, 't0'),
+        lambda pc, L: A.beq('t1', 'zero', pc, L['plain']), A.lui('t1', hi), A.addiu('t0', 't0', 0x2002),
+        A.sw('t0', lo, 't1'), A.sw('ra', lo + 4, 't1'), A.jal(0x8002B7BC), A.nop(),
+        A.lui('t1', hi), A.lw('ra', lo + 4, 't1'), A.sw('zero', lo, 't1'), A.jr('ra'), A.nop(),
+        'plain', A.j(0x8002B7BC), A.nop()])
+    word(F[55], MENU, 0x801F2AB4, A.jal(0x8002B7BC), A.jal(at)); exe.b[at - EXE:at - EXE + len(code)] = code; at += len(code)
+
     # the same in the two routines of the battle windows: 8002B970 and 800292AC
     code, L = A.prog(at, guard('t0', 'a0', 'v0', 2) + [
         lambda pc, L: A.bne('at', 'zero', pc, L['skip']), A.nop(),
-        lambda pc, L: A.beq('t4', 'zero', pc, L['skip']), A.lui('a0', 0x40),
+        A.lui('at', hi), A.lw('v0', lo, 'at'), A.addiu('a0', 't5', 0x2000),
+        lambda pc, L: A.beq('v0', 'zero', pc, L['ok']), A.subu('a0', 'a0', 'v0'),
+        A.sltiu('at', 'a0', 157), lambda pc, L: A.beq('at', 'zero', pc, L['ok']), A.addiu('a0', 'v1', -74),
+        A.sltiu('at', 'a0', 120), lambda pc, L: A.bne('at', 'zero', pc, L['skip']), A.nop(),
+        'ok', lambda pc, L: A.beq('t4', 'zero', pc, L['skip']), A.lui('a0', 0x40),
         A.j(0x8002B9B4), A.ori('a0', 'a0', 0xFFFF),
         'skip', lambda pc, L: A.beq('t7', 'zero', pc, L['ret']), A.addiu('v0', 't6', 1),
         A.sw('v0', 0, 't7'),

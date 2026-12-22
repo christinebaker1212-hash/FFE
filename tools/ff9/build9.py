@@ -67,12 +67,52 @@ def text4(R, ids, limit=None, strict=False):
         rec.append(struct.pack('<HH', 4 * n + seen[b], (t.lines & 15) << 12 | min(t.w, 4095)))
     return struct.pack('<I', n) + b''.join(rec) + bytes(out)
 
+PAPER = 152, 83                                               # room for text on the key item parchment
+def parchment(i, r):
+    """The long key item text: at most 152 px wide and 83 px high.  '/' separates blocks that keep their own lines;
+    the source line (=...=) goes to the right edge.  Longer texts get close-set letters and a smaller line pitch."""
+    blocks = [bytes(enc.encode("一", b, 1, 1, strict=True, cap=9999).body[:-1]) for b in r['en'].strip('/').split('/')]
+    def w(b, close):
+        x = k = 0
+        while k < len(b):
+            if b[k] == 0xF9: assert b[k + 1] in range(0x10, 0x18) or b[k + 1] in range(0x20, 0x2A), (i, b.hex()); x += 44 if b[k + 1] < 0x18 else 0; k += 2
+            else: x += enc.ADV[b[k]] - (close and enc.tight_ok(b[k])); k += 1
+        return x
+    def wrap(b, close, W):
+        out = []; cur = b''
+        for q in b.split(b'\x0F'):
+            z = cur + b'\x0F' + q if cur else q
+            if cur and w(z, close) > W: out.append(cur); cur = q
+            else: cur = z
+        return out + [cur]
+    for close, pitch in ((0, 16), (0, 15), (0, 14), (1, 16), (1, 15), (1, 14), (1, 13), (1, 12)):
+        L = [wrap(b, close, PAPER[0]) for b in blocks]; n = sum(map(len, L))
+        if (n - 1) * pitch + 11 <= PAPER[1]: break
+    else: LOG.append((i, 'parchment', n, 'lines')); 
+    out = bytes([0xF9, 0x4A, 5]) if n > 5 else b''; k = 0; ink = 0   # the longer ones start higher, clear of the ornament
+    for b, ls in zip(blocks, L):
+        W = PAPER[0]                                          # even lines: the narrowest width with this many lines
+        while len(ls) > 1 and W > 60 and len(z := wrap(b, close, W - 1)) == len(ls): W -= 1; ls = z
+        for l in ls:
+            x = w(l, close); ink = max(ink, x)
+            if x > PAPER[0]: LOG.append((i, 'parchment', x, 'px'))
+            if k: out += b'\xF7' + (bytes([0xF9, 0x4A, 16 - pitch]) if pitch < 16 else b'')
+            if b[0] == enc.CODE['='] and k and x < PAPER[0]: out += bytes([0xF9, 0x43, PAPER[0] - x])
+            q = 0
+            while q < len(l):
+                if l[q] == 0xF9: out += l[q:q + 2]; q += 2
+                else: out += bytes([0xFA, l[q]]) if close and enc.tight_ok(l[q]) else l[q:q + 1]; q += 1
+            k += 1
+    t = enc.Text(); t.hdr = []; t.vlist = []; t.body = out + b'\xFF'; t.w = t.ink = ink; t.lines = n; t.close = close, pitch; return t
+
 def one(i, r, strict=True):
     if i in NAMES: r = dict(r, en=NAMES[i])
     if i in GRID:
         t = enc.Text(); t.hdr = []; t.vlist = []; t.body = bytes(enc.grid(GRID[i])) + b'\xFF'; t.w = r['w']; t.lines = 1; return t
     j = max(1, r['l'], r['ja'].count('\n') + 1 if strict else 1)
-    t = enc.encode(r['ja'], r['en'], j, strict=strict); check(i, t, r)
+    if i.startswith('keylong:') and r['en']: return parchment(i, r)
+    cap = enc.BOX.get(i, (None, 99)); t = enc.encode(r['ja'], r['en'], j, strict=strict, cap=cap[0]); check(i, t, r)
+    if cap[0] and (t.ink > cap[0] or t.lines > cap[1]): LOG.append((i, 'box', t.ink, t.lines))
     lim = enc.TIGHT.get(i, enc.TIGHT.get(i.split(':')[0]))
     if lim and t.w > lim:
         t.body, t.w = enc.tight(t.body); t.ink = t.w
@@ -250,18 +290,18 @@ def build_code(d, SY):
     sp = {k: Space(merge(v)) for k, v in cov.items()}
     for k in sp: sp[k].w = F[k].put; [F[k].put(a, bytes(b - a)) for a, b in sp[k].r]
     pool = Space([[code_end + 3 & ~3, RES_END]]); pool.w = exe.put
+    for g in sorted(SHARED):                                  # tables: one copy of the strings, all bases moved
+        base = RES & ~0xFFFF | RES & 0xFFFF
+        for k in range(tabn(stores.GROUPS[g][0])):
+            i = '%s:%d' % (g, k); t = one(i, SY[i]); a = pool.add(enc.header(t) + t.body, RES, RES + 0x8000)   # offsets are read signed (lh)
+            for c in stores.GROUPS[g]: setrec(F, c, k, a - RES, t)
+        for c in {(c[1], c[2]) for c in stores.GROUPS[g]}: repoint(F, c[0], c[1], RES)
     # whole blocks into the resident pool
     for g in sorted(MOVED):
         ids = ['%s:%d' % (g, k) for k in range(stores.GROUPS[g][0][3])]
         x = text4(SY, ids, strict=True); a = pool.r[0][0] + 3 & ~3; pool.r[0][0] = a + len(x); assert pool.r[0][0] <= RES_END
         exe.put(a, x)
         for c in stores.GROUPS[g]: repoint(F, c[1], c[2], a)
-    for g in sorted(SHARED):                                  # tables: one copy of the strings, all bases moved
-        base = RES & ~0xFFFF | RES & 0xFFFF
-        for k in range(tabn(stores.GROUPS[g][0])):
-            i = '%s:%d' % (g, k); t = one(i, SY[i]); a = pool.add(enc.header(t) + t.body, RES, RES_END)
-            for c in stores.GROUPS[g]: setrec(F, c, k, a - RES, t)
-        for c in {(c[1], c[2]) for c in stores.GROUPS[g]}: repoint(F, c[0], c[1], RES)
     rest = [(g, c) for g, cs in stores.GROUPS.items() if g not in SHARED | MOVED for c in cs]
     for n, (g, c) in enumerate(rest):                         # tables: base at the overlay's big free range
         if c[0] == 'tab':
@@ -281,7 +321,8 @@ def build_code(d, SY):
 
 def tabn(c): return c[6]
 def setrec(F, c, k, off, t):
-    q = c[4] + c[5] * k; F[c[3]].u16(q, off)
+    q = c[4] + c[5] * k; assert off < 0x8000, (c, k, hex(off))   # some readers use lh
+    F[c[3]].u16(q, off)
     if c[7]: F[c[3]].u16(q + c[7], (t.lines & 15) << 12 | min(t.w, 4095))
 
 # ---------------------------------------------------------------- one disc

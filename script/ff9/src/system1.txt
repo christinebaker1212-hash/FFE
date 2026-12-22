@@ -390,7 +390,7 @@
 255 Empty 255
 ## keyitem
 0 Silver Pendant
-2 Earring of Remembrance
+2 Earring of Memories
 4 Sky Dragon Claw
 5 Desert Star
 6 Play Ticket

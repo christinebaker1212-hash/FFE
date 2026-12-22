@@ -470,7 +470,7 @@
 51 Owned:
 52 card(s)
 ## choco
-0 Chocograph
+0 {43:FE}Chocograph
 1 Choose
 2 Cancel
 3 Choose from the Chocographs you have obtained so far.
@@ -480,7 +480,7 @@
 7 Treasures found:
 8 Ability
 9 Riverside
-10 Between Mountains
+10 Mountain Gap
 11 Unexplored Land
 12 Beach of Peace
 13 Withered Beach
@@ -528,25 +528,25 @@
 55 Try the places you couldn't go before, kupo!
 56 You've made it this far, so you should know, kupo!
 57 It looks awfully suspicious around the 'river' that pours into the sea, kupo...
-58 There's a place that looks like this between the mountains facing the sea in the southwest of the 'Mist Continent', kupo.
-59 I see something like a 'river', kupo. You might have a rough idea where it is, but I get the feeling it's not a place you know very well, kupo.
+58 There's a place like this in the coastal mountains southwest on the 'Mist Continent', kupo.
+59 I see a 'river'. You may have a rough idea where, but I bet you hardly know the place, kupo.
 60 I've seen a coast just like this near the town where the 'wind' blows wild, kupo.
-61 There was a coast just like this near a place with a big withered forest. Maybe that's the spot, kupo.
+61 A coast near a place with a big withered forest looked just like this. Maybe that's it, kupo.
 62 It looks like a pretty cold place, kupo...
 63 How about frolicking in ice-cold water, kupo?
-64 I've heard a rumor that there's a looong stretch of shallows somewhere. It might have something to do with that, kupo.
-65 I've heard that treasure was sunk near the peninsula in the south of the 'Outer Continent', kupo.
+64 I've heard rumors of a looong stretch of shallows. Maybe it has to do with that, kupo.
+65 I've heard treasure was sunk near a peninsula in the south of the 'Outer Continent', kupo.
 66 There are too many little islands around the 'Mist Continent'. I can't tell any of them apart, kupo!
 67 It's a beach on a little island, just perfect for a resort, kupo.
 68 There's a town nearby where the 'night' never ends, kupo...
 69 Where the mountain ranges meet, that's where the sealed 'forest' is, kupo!
-70 There's every chance that treasure sleeps on the 'plateaus', too, and not just in low places, kupo.
+70 Treasure could well be sleeping on the 'plateaus', too, not just in low places, kupo.
 71 The land dyed by the 'sunset' always brings tears to my eyes, kupo!
 72 That long, thin 'peninsula' sort of hints at the place, kupo...
 73 It must be hidden in the deep sea, too, and not just in shallow places, kupo.
 74 If you look verrry closely, there are some shallows, kupo!
 75 It's a complicated inlet, kupo. But the water sure looks cold there, kupo...
-76 There are a few small islands in the sea northeast of the 'Mist Continent'. It might have sunk somewhere around there, kupo.
+76 There are a few small islands off the northeast 'Mist Continent'. It may have sunk there, kupo.
 77 It's not a very big island, kupo.
 78 It looks like there's a 'desert' nearby, kupo~.
 79 I see a mountain in the middle of the island, kupo.
