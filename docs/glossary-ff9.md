@@ -2227,7 +2227,7 @@ Every name that appears as a speaker line.
 | 黒魔道士の村 | Black Mage Village / Black Mage Vil. |
 | 枯れた森 | Withered Forest |
 | コンデヤ・パタ | Conde Petie |
-| コンデヤ・パタ山道 | Conde Petie Mtn. Path / Conde Petie Mtn. |
+| コンデヤ・パタ山道 | Conde Petie Mtn. Path / Conde Petie Mtn |
 | マダイン・サリ | Madain Sari |
 | イーファの樹 | Iifa Tree |
 | ブラネフリート | Brahne's Fleet |

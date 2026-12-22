@@ -397,7 +397,7 @@ def picture(a): return a[0], pics.patch(a[1], a[2])
 def files(d):
     """{(dir, index): new contents}, exe"""
     out = {}; enc.icons(d.exe()[0x800:])
-    todo = [(i, e[0], d.file(1, i)) for i, e in d.dirs[1][2].items() if e[0] in pics.FILES]; assert len(todo) == len(pics.FILES) - 1   # 10002 or 10006
+    todo = [(i, e[0], d.file(1, i)) for i, e in d.dirs[1][2].items() if e[0] in pics.FILES]; assert set(pics.FILES) - {e for _, e, _ in todo} == ({10002} if 10006 in {e[0] for e in d.dirs[1][2].values()} else {10006, 12100})   # the last disc has other world data and Blackjack
     with mp.get_context('fork').Pool() as pool: out.update({(1, i): y for i, y in pool.imap_unordered(picture, todo)})
     out[1, 21] = build_font(out[1, 21], symbols()); out[1, 1] = build_battle_font(d.file(1, 1))[0]
     tasks = [(dr, i, e[0], d.file(dr, i)) for dr in (2, 3) for i, e in d.dirs[dr][2].items()]

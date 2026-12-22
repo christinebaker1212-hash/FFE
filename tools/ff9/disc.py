@@ -62,7 +62,7 @@ def rebuild(src, dst, files, exe):
     grow = []                                   # (old end sector in the IMG, extra sectors)
     data = {}                                   # old img sector -> new contents, only for changed files
     for (dr, i), x in files.items():
-        t, info, F = d.dirs[dr]; _, _, s, n = F[i]; assert t == 2
+        t, info, F = d.dirs[dr]; _, _, s, n = F[i]; assert t == 2 or len(x) == n * S    # files of a type 3 directory cannot grow
         x = bytes(x) + bytes(-len(x) % S); k = max(n, len(x) // S); x += bytes(k * S - len(x))
         data[s] = (n, x)
         if k > n: grow.append((s + n, k - n))
