@@ -109,13 +109,20 @@ def draw(disc, fonts):
             m = q[box]; z = p[box].copy(); z[m] = best[1][m]; p[box] = z; q[box] = False
         return p[r:-r, r:-r]
     M = face('merienda', 400, 900)
+    def spaced(t, F, w, h, gap):
+        """a word with extra space between the letters (gap = share of the letter height)"""
+        W = 0; H = F.getbbox('E')[3] - F.getbbox('E')[1]; L = []
+        for c in t: b = F.getbbox(c); L.append((W - b[0], c)); W += b[2] - b[0] + int(H * gap)
+        im = Image.new('L', (W - int(H * gap), H + H // 10)); y = -F.getbbox('E')[1] + H // 20
+        for x, c in L: ImageDraw.Draw(im).text((x, y), c, font=F, fill=255)
+        return np.array(im.resize((w, h), Image.LANCZOS)) / 255.
     # the word for 黙: white letters, their glow and their shade
-    for n, W, w, h in (('silence', 112, 98, 74), ('silence2', 128, 112, 84)):
-        a = centred(word('SILENCE', M, w, h), W, W); put(n + '_white', a * 255); g = np.clip(gaussian_filter(a, 3.2) * 1.7, 0, 1); put(n + '_glow', g * (1 - a) * 235)
-    put('silence_shade', 255 * (1 - np.clip(gaussian_filter(centred(word('SILENCE', M, 98, 74), 112, 112), 4.5) * 2.2, 0, 1)))
+    for n, W, w, h in (('silence', 112, 108, 46), ('silence2', 128, 122, 52)):
+        a = centred(spaced('SILENCE', M, w, h, .16), W, W); put(n + '_white', a * 255); g = np.clip(gaussian_filter(a, 1.9) * 1.5, 0, 1); put(n + '_glow', g * (1 - a) * 235)
+    put('silence_shade', 255 * (1 - np.clip(gaussian_filter(centred(spaced('SILENCE', M, 108, 46, .16), 112, 112), 3) * 1.8, 0, 1)))
     # the word cut into stone
     a = old(get(127), 'silence_stone', 127).astype('f4'); m = np.abs(a - 82) < 2; near = sum(np.roll(m, s, (0, 1)) for s in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 3; m = binary_dilation(m & near, iterations=8); m[:40] = m[226:] = False; stone = heal(a, m)
-    w = centred(word('SILENCE', M, 184, 118), 256, 256, 6); hi = np.clip(np.roll(w, (2, 2), (0, 1)) - w, 0, 1); lo = np.clip(np.roll(w, (-3, -3), (0, 1)) - w, 0, 1); s = stone * (1 - lo * .85); s = s * (1 - hi) + 255 * hi; put('silence_stone', s * (1 - w) + 82 * w)
+    w = centred(spaced('SILENCE', M, 196, 84, .16), 256, 256, 6); hi = np.clip(np.roll(w, (2, 2), (0, 1)) - w, 0, 1); lo = np.clip(np.roll(w, (-3, -3), (0, 1)) - w, 0, 1); s = stone * (1 - lo * .85); s = s * (1 - hi) + 255 * hi; put('silence_stone', s * (1 - w) + 82 * w)
     # bubbles
     a = old(get(35), 'bubbles', 35).astype('f4'); c = a.reshape(4, 64, 4, 64).transpose(0, 2, 1, 3).reshape(16, 64, 64); base = np.median(c, 0); o = []
     for k, t in enumerate('R y o ta r o Ta ka ha shi is a ge ni us !'.split()):
