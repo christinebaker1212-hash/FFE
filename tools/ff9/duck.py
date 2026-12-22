@@ -50,6 +50,10 @@ Type = AnalogController
 FastForward = Keyboard/Tab
 FrameStep = Keyboard/F5
 TogglePause = Keyboard/F6
+SaveGlobalState1 = Keyboard/F1
+LoadGlobalState1 = Keyboard/F2
+SaveGlobalState2 = Keyboard/F3
+LoadGlobalState2 = Keyboard/F4
 SwitchToNextDisc = Keyboard/F8
 SwitchToPreviousDisc = Keyboard/F7
 """

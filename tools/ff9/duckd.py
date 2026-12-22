@@ -16,13 +16,30 @@ def serve(sock, cue, bios, root, speed='5', disp='77'):
         w, h = im[0].size; o = Image.new('RGB', (w * cols, h * ((len(im) + cols - 1) // cols)))
         for n, i in enumerate(im): o.paste(i, (n % cols * w, n // cols * h))
         o.save(path); im.clear()
+    def img():
+        d.shot(root + '/_s.png'); return Image.open(root + '/_s.png').convert('RGB').crop((32, 46, 764, 608))
+    def until(f, sec=30, step=.15):
+        t = time.time()
+        while time.time() - t < sec:
+            if f(img()): return True
+            time.sleep(step)
+        return False
+    def newgame():
+        """From the attract loop to a running new game: wait for the title menu, put the hand on NEW GAME."""
+        hand = lambda i, y: sum(sum(i.getpixel((x, yy))) > 500 for x in range(226, 262, 2) for yy in range(y, y + 24, 2)) > 40
+        for _ in range(12):
+            i = img()
+            if hand(i, 408): k('down', hold=.1, gap=.3); continue
+            if hand(i, 364): k('circle', gap=1); return True
+            k('start', gap=1.2)
+        return False
     def k(*names, gap=.35, hold=.06):
         for n in names: d.key(n, hold, gap)
     while d.rambase() is None: time.sleep(.2)
     time.sleep(4)
     for w, n in d.windows():
         if 'Disc' in n: d.xdo('windowfocus', w)
-    env = dict(d=d, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
+    env = dict(d=d, img=img, until=until, newgame=newgame, k=k, snap=snap, sheet=sheet, time=time, sys=sys)
     if os.path.exists(sock): os.unlink(sock)
     s = socket.socket(socket.AF_UNIX); s.bind(sock); s.listen(1)
     while d.p.poll() is None:

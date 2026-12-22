@@ -40,7 +40,7 @@ A preloaded copy of the battle overlay (id 11) lives high in the heap when it fi
 ## Text encoding
 00-F6 glyph; FA-FE xx two-byte glyph (code >= FC00: area font glyph code-FC00, else main glyph
 247+code-FA00); F7 new line; F8 +1 px; FE page break; FF end; F9 cc args control. Argument lengths:
-`tools/ff9/text.py`.
+`tools/ff9/ftext.py`.
 
 | Code | Meaning | Code | Meaning |
 |---|---|---|---|
