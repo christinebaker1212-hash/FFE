@@ -68,7 +68,7 @@ def text4(R, ids, limit=None, strict=False):
     return struct.pack('<I', n) + b''.join(rec) + bytes(out)
 
 PAPER = 152, 83                                               # room for text on the key item parchment
-def parchment(i, r):
+def parchment(i, r, PAPER=PAPER, tries=((0, 16), (0, 15), (0, 14), (1, 16), (1, 15), (1, 14), (1, 13), (1, 12))):
     """The long key item text: at most 152 px wide and 83 px high.  '/' separates blocks that keep their own lines;
     the source line (=...=) goes to the right edge.  Longer texts get close-set letters and a smaller line pitch."""
     blocks = [bytes(enc.encode("一", b, 1, 1, strict=True, cap=9999).body[:-1]) for b in r['en'].strip('/').split('/')]
@@ -85,7 +85,7 @@ def parchment(i, r):
             if cur and w(z, close) > W: out.append(cur); cur = q
             else: cur = z
         return out + [cur]
-    for close, pitch in ((0, 16), (0, 15), (0, 14), (1, 16), (1, 15), (1, 14), (1, 13), (1, 12)):
+    for close, pitch in tries:
         L = [wrap(b, close, PAPER[0]) for b in blocks]; n = sum(map(len, L))
         if (n - 1) * pitch + 11 <= PAPER[1]: break
     else: LOG.append((i, 'parchment', n, 'lines')); 
@@ -105,12 +105,19 @@ def parchment(i, r):
             k += 1
     t = enc.Text(); t.hdr = []; t.vlist = []; t.body = out + b'\xFF'; t.w = t.ink = ink; t.lines = n; t.close = close, pitch; return t
 
+HELP = 156, 43                                                # the help box of the battle screen: three lines
+def battle_help(i, r):
+    n = len(LOG); t = parchment(i, r, HELP, ((0, 16),))       # the Japanese blocks on their own lines if they fit
+    if len(LOG) > n: del LOG[n:]; t = parchment(i, dict(r, en=r['en'].replace('/', ' ')), HELP, ((0, 16), (1, 16)))
+    return t
+
 def one(i, r, strict=True):
     if i in NAMES: r = dict(r, en=NAMES[i])
     if i in GRID:
         t = enc.Text(); t.hdr = []; t.vlist = []; t.body = bytes(enc.grid(GRID[i])) + b'\xFF'; t.w = r['w']; t.lines = 1; return t
     j = max(1, r['l'], r['ja'].count('\n') + 1 if strict else 1)
     if i.startswith('keylong:') and r['en']: return parchment(i, r)
+    if i.split(':')[0] in ('itembtl', 'cmdhelp', 'abilhelp') and r['en']: return battle_help(i, r)
     cap = enc.BOX.get(i, (None, 99)); t = enc.encode(r['ja'], r['en'], j, strict=strict, cap=cap[0]); check(i, t, r)
     if cap[0] and (t.ink > cap[0] or t.lines > cap[1]): LOG.append((i, 'box', t.ink, t.lines))
     lim = enc.TIGHT.get(i, enc.TIGHT.get(i.split(':')[0]))

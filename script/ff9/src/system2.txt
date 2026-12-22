@@ -29,7 +29,7 @@
 27 Only a chosen knight can wield it./+Sleep
 28 A holy knight's sword. It is made surprisingly light./@Holy
 29 A knight's sword carved with the letters of the gods./+Slow
-30 Passed down in legend from times of old: 'THE ULTIMATE SWORD, TO BE BORN IN THE NEXT WORLD'./@Holy
+30 Handed down in legend: 'THE ULTIMATE SWORD, TO BE BORN IN THE NEXT WORLD'./@Holy
 31 A spear used by dragon knights.
 32 A spear made of mythril.
 33 A vividly colored spear, originally made for decoration.
@@ -77,7 +77,7 @@
 75 It gives off a mysterious light./+Confuse
 76 A staff in which the god of water dwells./+Nuisance/*Water, Wind/^Water
 77 Imbued with powerful magic./+Silence
-78 A staff in which 'THE POWER OF THE GODS DWELLS', said to have been used long ago by a great mage./+Minimum
+78 A staff in which 'THE POWER OF THE GODS DWELLS', once used by a great mage, they say./+Minimum
 79 A combat fork used by the Ku tribe.
 80 A mysterious fork with the opposite effect of a 'Gold Needle'./+Petrify
 81 A fork made of mythril.
@@ -452,7 +452,7 @@
 33 Choose the card to use./{49:04}{3A}{3B}{43:02}to select, {60}{43:02}button to confirm.
 34 Choose where to place the card./{49:04}{60}{43:02}button to confirm./{61}{43:02}button to go back to choosing a card.
 35 Choose the card to battle./{49:04}{60}{43:02}button to confirm.
-36 Choose the 5 cards to use in the game./{49:04}{63}{43:02}button to quit the card game.
+36 Choose the 5 cards to use in the game./{49:04}{63}{43:02}button to quit/the card game.
 37 Start the game with the cards now chosen.
 38 Choose the cards for the game again.
 39 Choose a card to discard.
@@ -562,7 +562,7 @@
 7 <This character is currently unable to use it.>
 8 <This character cannot use it.>
 9 Choose a character.
-10 Choose a character./{49:04}{3C}{3D}, {64}{65} switch between single and multi.
+10 Choose a character./{49:04}{3C}{3D}, {64}{65} to switch/between single and multi.
 11 Current AP
 12 Equipped on
 13 Command
@@ -650,8 +650,8 @@
 6 Rearrange your items.
 7 Look at your key items.
 8 Choose a character.
-9 Rearrange <automatically>.
-10 Rearrange <by hand>.
+9 Sort <automatically>.
+10 Sort <by hand>.
 11 Kweh!
 ## save
 0 Save
@@ -667,7 +667,7 @@
 10 No data.
 11 This is not FF9 data.
 12 There is no valid data.
-18 Do not insert or remove the Memory Card in Slot 1 or 2 or the controller, and do not open the disc cover.
+18 Do not insert or remove either/Memory Card or the controller,/and do not open the disc cover.
 19 This file is unused.
 20 This is another game's file.
 21 The data is damaged.

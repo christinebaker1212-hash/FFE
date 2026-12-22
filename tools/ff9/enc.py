@@ -52,7 +52,8 @@ def icons(exe):
 TIGHT = {'item': 87, 'cmd': 70, 'abil': 92, 'support': 92, 'keyitem': 104,
          **{'choco:%d' % k: 96 for k in range(9, 33)},             # list of the chocograph menu
          'nameent:0': 54, 'party:0': 54, 'choco:0': 54, 'shop1:2': 54, 'shop1:6': 54}          # group -> width that needs them
-BOX = {'choco:%d' % k: (149, 4) for k in range(57, 81)}                  # fixed boxes: width, lines
+BOX = {'choco:%d' % k: (149, 4) for k in range(57, 81)}; BOX['save:18'] = 182, 3
+BOX.update({'cardgame:36': (147, 4), 'cardgame:39': (147, 2), 'cardgame:50': (147, 4), 'abilmenu:9': (147, 3), 'abilmenu:10': (147, 4), 'itemmenu:8': (147, 3), 'itemmenu:9': (129, 2), 'itemmenu:10': (129, 2)})   # help boxes confined to half the screen (rectangles given to 800357F8)                  # fixed boxes: width, lines
 def tight_ok(c): return c < 178 and c not in CAP_LOW and (ADV[c] == 7 or c in map(CODE.get, 'inrktfs ') and ADV[c] > 3)
 def tight(b):
     """Encoded plain name -> (bytes in the close letters, width)."""
