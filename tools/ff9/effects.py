@@ -15,15 +15,15 @@ import os, struct, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'ff9', 'pics', 'effects') + os.sep
-# name: (bytes per pixel, x, y, w, h in pixels, files); x and y count from the first word of the picture's first page
+# name: (bytes per pixel, .5 = 4 bits, x, y, w, h in pixels, files); x and y count from the first word of the picture's first page
 ART = {
- 'silence_white': (1, 448, 256, 56, 112, {42: 0}), 'silence_glow': (1, 532, 256, 56, 112, {42: 0}), 'silence_shade': (1, 476, 256, 112, 112, {42: 0}),
- 'silence2_glow': (1, 736, 256, 64, 128, {127: 0}), 'silence2_white': (1, 736, 384, 64, 128, {127: 0}), 'silence_stone': (1, 448, 256, 256, 256, {127: 0}),
+ 'silence_white': (.5, 448, 256, 112, 112, {42: 0}), 'silence_glow': (.5, 532, 256, 112, 112, {42: 0}), 'silence_shade': (1, 476, 256, 112, 112, {42: 0}),
+ 'silence2_glow': (.5, 736, 256, 128, 128, {127: 0}), 'silence2_white': (.5, 736, 384, 128, 128, {127: 0}), 'silence_stone': (1, 448, 256, 256, 256, {127: 0}),
  'bubbles': (1, 448, 256, 256, 256, {35: 0}),
  'target64': (2, 448, 448, 64, 64, {79: 0}), 'target128': (2, 640, 336, 64, 128, {87: 0, 129: 0}), 'trust': (2, 640, 448, 64, 64, {127: 0}),
  'toshie': (2, 576, 448, 64, 64, {134: 0, 143: 0}), 'rie': (2, 512, 448, 64, 64, {251: 1, 378: 0}), 'directions': (2, 736, 448, 64, 64, {381: 8, 447: 2}),
- 'dummy59': (1, 448, 256, 128, 128, {59: 0}), 'dummy179': (1, 448, 256, 128, 256, {179: 0}), 'dummy406': (1, 448, 256, 128, 256, {406: 0}),
- 'dummy186': (1, 576, 256, 240, 256, {186: 0}), 'dummy437': (1, 448, 256, 128, 150, {437: 0}), 'dummy226': (2, 0, 128, 128, 128, {226: 0x40800})}
+ 'dummy59': (1, 448, 256, 128, 128, {59: 0}), 'dummy179': (.5, 448, 256, 256, 256, {179: 0}), 'dummy406': (.5, 448, 256, 256, 256, {406: 0}),
+ 'dummy186': (1, 576, 256, 240, 256, {186: 0}), 'dummy437': (.5, 448, 256, 256, 150, {437: 0}), 'dummy226': (2, 0, 128, 128, 128, {226: 0x40800})}
 FILES = {f for a in ART.values() for f in a[5]}
 
 def part(x, o, n):
@@ -60,10 +60,11 @@ def places(x, where):
     for X, Y, w, h, o in L: at[Y:Y + h, X:X + w] = (o + 2 * np.arange(w * h)).reshape(h, w)
     return at
 def spot(x, name, f):
-    size, X, Y, w, h, F = ART[name]; at = places(x, F[f])[Y:Y + h, X:X + w * size // 2]; assert at.shape == (h, w * size // 2) and (at >= 0).all(), name; return at
+    size, X, Y, w, h, F = ART[name]; at = places(x, F[f])[Y:Y + h, X:X + int(w * size / 2)]; assert at.shape == (h, w * size / 2) and (at >= 0).all(), name; return at
 def words(name):
     a = np.array(Image.open(DIR + name + '.png')).astype('i4')
-    if ART[name][0] == 1: return a[:, ::2] | a[:, 1::2] << 8
+    if ART[name][0] == .5: a = (a + 8) // 17; a = a[:, ::2] | a[:, 1::2] << 4       # the grey pictures hold 17 x the colour number
+    if ART[name][0] < 2: return a[:, ::2] | a[:, 1::2] << 8
     a >>= 3; return a[..., 0] | a[..., 1] << 5 | a[..., 2] << 10
 def apply(f, x):
     x = bytearray(x); done = 0
@@ -76,6 +77,7 @@ def apply(f, x):
 
 def old(x, name, f):
     at = spot(x, name, f); b = np.frombuffer(bytes(x), 'u1'); lo = b[at].astype('i4'); hi = b[at + 1].astype('i4')
+    if ART[name][0] == .5: return np.stack([lo & 15, lo >> 4, hi & 15, hi >> 4], -1).reshape(at.shape[0], -1).astype('u1') * 17
     if ART[name][0] == 1: return np.stack([lo, hi], -1).reshape(at.shape[0], -1).astype('u1')
     c = lo | hi << 8; return (np.stack([c & 31, c >> 5 & 31, c >> 10 & 31], -1) << 3).astype('u1')
 def draw(disc, fonts):
@@ -108,8 +110,8 @@ def draw(disc, fonts):
         return p[r:-r, r:-r]
     M = face('merienda', 400, 900)
     # the word for 黙: white letters, their glow and their shade
-    for n, W, H, w, h in (('silence', 56, 112, 50, 74), ('silence2', 64, 128, 56, 84)):
-        a = centred(word('SILENCE', M, w, h), H, W); put(n + '_white', a * 255); b = centred(word('SILENCE', M, w * 2, h), H, W * 2); g = np.clip(gaussian_filter(b, 3.2) * 1.7, 0, 1); g = g.reshape(H, W, 2).mean(-1); put(n + '_glow', g * (1 - a) * 235)
+    for n, W, w, h in (('silence', 112, 98, 74), ('silence2', 128, 112, 84)):
+        a = centred(word('SILENCE', M, w, h), W, W); put(n + '_white', a * 255); g = np.clip(gaussian_filter(a, 3.2) * 1.7, 0, 1); put(n + '_glow', g * (1 - a) * 235)
     put('silence_shade', 255 * (1 - np.clip(gaussian_filter(centred(word('SILENCE', M, 98, 74), 112, 112), 4.5) * 2.2, 0, 1)))
     # the word cut into stone
     a = old(get(127), 'silence_stone', 127).astype('f4'); m = np.abs(a - 82) < 2; near = sum(np.roll(m, s, (0, 1)) for s in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 3; m = binary_dilation(m & near, iterations=8); m[:40] = m[226:] = False; stone = heal(a, m)
@@ -134,17 +136,16 @@ def draw(disc, fonts):
     put('directions', ink(white, lines((64, 64), [(31, 8, 'Up', 15, 0), (13, 33, 'Left', 14, 0), (49, 33, 'Right', 13, 0), (31, 56, 'Down', 14, 0)]), (0, 0, 0)))
     # "dummy" scrawled over a texture
     a = np.full((128, 128), 0xE4); a[lines((128, 128), [(64, 64, 'dummy', 40, 12)]) > .5] = int(np.median((lambda z: z[z < 0x60])(old(get(59), 'dummy59', 59)))); put('dummy59', a)
-    for f, spots in ((179, ((32, 60, 0, 255), (32, 188, 0, 205))), (406, ((32, 60, 1, 255), (32, 188, 1, 255)))):
-        n = 'dummy%d' % f; a = old(get(f), n, f).astype('f4')
-        for x, y, fat, v in spots:
-            if v < 255: v = int(np.bincount(a[y - 60:y + 60, :50].astype(int).ravel())[100:255].argmax() + 100)
-            z = np.s_[y - 60:y + 60, 0:64]; m = np.zeros(a.shape, bool); m[z] = binary_dilation(a[z] == v, iterations=1) & (gaussian_filter((a[z] == v) * 1., 1.5) > .45); a = np.where(binary_dilation(m, iterations=1), np.roll(a, -64, 1), a); m = lines((128, 256), [(x + 6, y, 'dummy', 24, 70)]) > (.25 if fat else .45); a[m] = v
+    for f, z in ((179, 38), (406, 44)):                       # the right half is the same texture without the writing
+        n = 'dummy%d' % f; a = old(get(f), n, f).astype('f4'); a[:, :128] = a[:, 128:]
+        for y, v in ((64, 255), (192, 204 if f == 179 else 255)):
+            m = lines((256, 256), [(62, y, 'dummy', z, 50)]); m = np.clip(gaussian_filter(m, .8) * 2.2, 0, 1) if f == 406 else m; a = a * (1 - m) + v * m
         put(n, a)
     a = old(get(186), 'dummy186', 186).astype('f4'); v = int(np.bincount(a[100:, :112].astype(int).ravel())[30:60].argmax() + 30)
     for x0, x1 in ((0, 112), (128, 240)):
         z = a[:, x0:x1]; b = gaussian_filter(z, 1.); m = (z == v) & (sum(np.roll(z == v, s, (0, 1)) for s in ((1, 0), (-1, 0), (0, 1), (0, -1))) >= 2); m[:108] = False; z = heal(z, binary_dilation(m, iterations=2)); z[lines((112, 256), [(56, 165, 'dummy', 35, -20)]) > .45] = v; a[:, x0:x1] = z
     put('dummy186', a)
     a = old(get(437), 'dummy437', 437).astype('f4'); a[84:] = 0
-    im = Image.new('L', (1280, 660)); ImageDraw.Draw(im).text((640, 330), 'Dummy~~', font=face('titan-one', 230), fill=255, anchor='mm'); im = im.transform(im.size, Image.AFFINE, (1, .25, -80, 0, 1, 0), Image.BICUBIC); a[84:150] = np.array(im.resize((128, 66), Image.LANCZOS)); put('dummy437', a)
+    im = Image.new('L', (2560, 660)); ImageDraw.Draw(im).text((1200, 330), 'Dummy~~', font=face('titan-one', 460), fill=255, anchor='mm'); im = im.transform(im.size, Image.AFFINE, (1, .25, -80, 0, 1, 0), Image.BICUBIC); a[84:150] = np.array(im.resize((256, 66), Image.LANCZOS)); put('dummy437', a)
     a = old(get(226), 'dummy226', 226).astype('f4'); put('dummy226', ink(np.zeros_like(a) + a[0, 0], gaussian_filter(lines((128, 128), [(64, 62, 'dummy', 42, 15)]), 1), a[91, 53]))
 if __name__ == '__main__' and sys.argv[1:2] == ['draw']: draw(*sys.argv[2:4])
