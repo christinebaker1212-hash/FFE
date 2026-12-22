@@ -3,7 +3,7 @@ the pad, DuckStation's own GDB server for memory and breakpoints, its frame-step
 
   d = Duck(cue, bios_dir, root); d.wait(5); d.tap('start'); d.shot('x.png'); d.mem(0x80010000, 64)
 """
-import os, socket, subprocess, time
+import atexit, os, re, signal, socket, subprocess, time
 
 KEYS = dict(cross='x', circle='c', square='s', triangle='d', start='Return', select='space', up='Up', down='Down',
             left='Left', right='Right', l1='q', r1='w', l2='e', r2='r')
@@ -87,7 +87,8 @@ class Duck:
         cmd += ['--ro-bind', cache, '/etc/ld.so.cache']
         cmd += ['duckstation-qt', '-earlyconsole', '-batch', '-fastboot', *extra, '--', os.path.abspath(cue)]
         self.p = subprocess.Popen(cmd, env=self.env, stdout=self.log, stderr=self.log, start_new_session=True)
-        self.port = port; self.s = None; self.win = None
+        self.port = port; self.s = None; self.rb = None; self.closed = False
+        atexit.register(self.close); signal.signal(signal.SIGTERM, lambda *a: exit(143))
     def xdo(self, *a): return subprocess.run(['xdotool', *map(str, a)], env=self.env, capture_output=True, text=True).stdout.split()
     def windows(self): return [(w, ' '.join(self.xdo('getwindowname', w))) for w in self.xdo('search', '--onlyvisible', '--name', '')]
     def wait(self, sec): time.sleep(sec)
@@ -107,6 +108,24 @@ class Duck:
             if c == b'$': b = b''
             elif c == b'#': self.s.recv(2); self.s.sendall(b'+'); return b.decode()
             elif c != b'+': b += c
+    def rambase(self):
+        """(pid, host address) of the emulated 2 MB RAM, from DuckStation's own log line."""
+        if self.rb is None:
+            m = re.search(rb'RAM is mapped at 0x([0-9a-f]+)', open(self.root + '/run.log', 'rb').read())
+            for pid in filter(str.isdigit, os.listdir('/proc') if m else []):
+                try:
+                    if os.path.basename(os.readlink('/proc/%s/exe' % pid)) == 'duckstation-qt' and \
+                       self.root.encode() in open('/proc/%s/environ' % pid, 'rb').read():
+                        self.rb = (int(pid), int(m.group(1), 16)); break
+                except OSError: pass
+        return self.rb
+    def ram(self, addr=0, n=0x200000):
+        """Read emulated RAM without pausing the machine."""
+        pid, base = self.rambase()
+        with open('/proc/%d/mem' % pid, 'rb') as f: f.seek(base + (addr & 0x1FFFFF)); return f.read(n)
+    def poke(self, addr, data):
+        pid, base = self.rambase()
+        with open('/proc/%d/mem' % pid, 'r+b', 0) as f: f.seek(base + (addr & 0x1FFFFF)); f.write(data)
     def mem(self, addr, n):
         out = b''
         while n > 0:
@@ -117,8 +136,12 @@ class Duck:
     def detach(self):
         if self.s: self.s.close(); self.s = None
     def close(self):
+        if self.closed: return
+        self.closed = True
         self.detach()
         for p in (self.p, self.x):
             try: p.terminate(); p.wait(10)
-            except Exception: p.kill()
+            except Exception:
+                try: os.killpg(p.pid, signal.SIGKILL) if p is self.p else p.kill()
+                except OSError: pass
         self.log.close()
