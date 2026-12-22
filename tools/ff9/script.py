@@ -56,6 +56,30 @@ def save(path, rows):
     with open(path, 'w') as f:
         f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n]\n')
 
+def system(d):
+    """Rows of every executable/overlay store, and the byte ranges they cover."""
+    import stores
+    F = {'exe': d.exe()[0x800:]}
+    for i, e in d.dirs[0][2].items(): F[e[0]] = d.file(0, i)
+    F['m10001'] = d.file(1, 22); rows, cov = [], {}
+    for g, copies in stores.GROUPS.items():
+        first = None
+        for c in copies:
+            r = []; b = F[c[1]]; B = stores.base_of(c[1])
+            for k in range(c[4] if len(c) == 4 + 1 else c[6] if c[0] == 'tab' else c[3]):
+                if c[0] == 'block':
+                    assert struct.unpack_from('<I', b, c[2] - B)[0] == c[3], (g, c)
+                    o, wl = struct.unpack_from('<HH', b, c[2] - B + 4 + 4 * k); p = c[2] - B + 4 + o
+                else:
+                    q = c[4] - stores.base_of(c[3]) + c[5] * k; o = struct.unpack_from('<H', F[c[3]], q)[0]
+                    wl = struct.unpack_from('<H', F[c[3]], q + c[7])[0] if c[7] else 0; p = c[2] - B + o
+                r.append(('%s:%d' % (g, k), text.decode(b, G['battle'], MAIN, p), wl & 4095, wl >> 12))
+                cov.setdefault(c[1], []).append((p + B, text.end(b, p) + B))
+            if first is None: first = r
+            assert [x[1] for x in r] == [x[1] for x in first], (g, c)
+        rows += first
+    return rows, cov, F
+
 def extract(discs):
     seen = {}
     for n, p in enumerate(discs, 1):
@@ -64,6 +88,7 @@ def extract(discs):
             x = d.file(2, i); objs = list(walk(x)); t = [o for _, ty, _, o in objs if ty == 6][0]
             r = [('%d' % k,) + v for k, v in enumerate(rows8(t, area_chars(objs)))]
             key = 'field/%03d' % e[0]; assert seen.setdefault(key, r) == r, key
+        r = [x for x in system(d)[0]]; assert seen.setdefault('system', r) == r
         for i, e in d.dirs[3][2].items():
             objs = list(walk(d.file(3, i))); t = [o for _, ty, _, o in objs if ty == 6][0]
             r = [('%d' % k,) + v for k, v in enumerate(rows8(t, area_chars(objs)))]

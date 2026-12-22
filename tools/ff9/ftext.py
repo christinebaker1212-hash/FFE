@@ -11,7 +11,7 @@ handlers at 0x8004CA40 (draw), 0x8004D3CC (type) and 0x8004E354 (header)."""
 import struct
 
 ARGS = {0x00: 1, 0x01: 1, 0x02: 1, 0x03: 3, 0x06: 2, 0x07: 2, 0x0E: 1, 0x0F: 1, 0x40: 1, 0x41: 1,
-        0x43: 1, 0x44: 1, 0x49: 1, 0x4A: 1, 0x4B: 1, 0x4F: 2, 0x5F: 6, 0x70: 1}
+        0x43: 1, 0x44: 1, 0x49: 1, 0x4A: 1, 0x4B: 1, 0x4F: 2, 0x5F: 6, 0x6B: 1, 0x70: 1}
 LISTARG = {0x06: 1, 0x0E: 1, 0x40: 1, 0x70: 1}     # codes inside the 0D / 48 width lists
 
 def entries(d):
@@ -63,3 +63,9 @@ def decode(b, area, main, p=0):
         elif k == 'page': out.append('{FE}')
         elif k == 'c': out.append('{%02X%s}' % (v[0], ':' + v[1].hex().upper() if v[1] else ''))
     return ''.join(out)
+
+def end(b, p):
+    """Position just after the string at p."""
+    for k, v, at in tokens(b, p): pass
+    if k == 'end': return at + 1
+    return at + 2 + len(v[1])
