@@ -901,8 +901,8 @@
 6 Pearl Light
 7 Diamond Glow
 ## poem
-0 How did you survive?
-1 I didn't "survive"
+0 How were you saved?
+1 I wasn't saved
 2 I tried to live
 3 And so
 4 I sang

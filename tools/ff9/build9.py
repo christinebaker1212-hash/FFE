@@ -6,7 +6,7 @@ import hashlib, json, multiprocessing as mp, os, re, struct, sys
 import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import img, font, ftext, script, stores, enc, disc, patches, places, labels
+import img, font, ftext, script, stores, enc, disc, patches, places, labels, movies
 from glyphtab import MAIN
 from xref import refs
 ROOT = os.path.normpath(HERE + '/../..'); SCR = ROOT + '/script/ff9'; ASSETS = ROOT + '/assets/ff9'
@@ -331,7 +331,7 @@ def main(outdir, srcs):
     os.makedirs(outdir, exist_ok=True)
     for n, p in enumerate(srcs, 1):
         d = img.FF9Disc(p); k = int(d.exe_name[-1]) + 1; f, exe = files(d); dst = '%s/ff9_en_disc%d.bin' % (outdir, k)
-        mv = disc.rebuild(p, dst, f, exe); json.dump(mv, open(dst[:-4] + '.moves.json', 'w'))
+        mv = disc.rebuild(p, dst, f, exe); movies.patch(d, dst, mv); json.dump(mv, open(dst[:-4] + '.moves.json', 'w'))
         open(dst[:-4] + '.cue', 'w').write('FILE "%s" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n' % os.path.basename(dst))
         print('disc', k, dst, 'moved by', mv[-1][1] - mv[-1][0], 'sectors')
         for l in sorted(set(LOG), key=str): print('  !', *l)

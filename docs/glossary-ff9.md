@@ -94,7 +94,7 @@ and whose English does not.
 | ダゲレオ | Daguerreo | |
 | ク族の沼 / クワン洞 | Swamp of the Ku / Quan's Cave | |
 | サルベージュ諸島 / パームネル | Salvage Archipelago / Palmnel | |
-| 霧の大陸 / 外側の大陸 / 忘れ去られた大陸 / 閉ざされた大陸 | Mist / Outer / Forgotten / Closed Continent | |
+| 霧の大陸 / 外側の大陸 / 忘れ去られた大陸 / 閉ざされた大陸 | Mist / Outer / Forgotten / Sealed Continent | |
 | 輝く島 | Shining Island | |
 | 水 / 火 / 土 / 風の祠 | Water / Fire / Earth / Wind Shrine | |
 | テラ / ガイア / ブラン・バル / パンデモニウム | Terra / Gaia / Bran Bal / Pandemonium | |
