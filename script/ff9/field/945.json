@@ -369,7 +369,7 @@
 {"id": "367", "ja": "{10}\n「この{24}デッドペッパー{20}ってなんだ?", "en": "@Z/\"What's this {24}Dead Pepper{20}?\"", "w": 155, "l": 2},
 {"id": "368", "ja": "メネ\n「ちょっと見せてッポ?", "en": "Mene/\"Let me see it for a moment, kupo?\"", "w": 104, "l": 2},
 {"id": "369", "ja": "メネ\n「{02:02}……{42}これは食べると\n{F8}死ぬほど辛いことから、\n{F8}料理に使う香辛料として\n{F8}はるか大昔に重宝されてたものクポ", "en": "Mene/\"...This is so hot that you could die from eating it, so in the distant past it was treasured as a spice to use in cooking, kupo\"", "w": 168, "l": 5},
-{"id": "370", "ja": "メネ\n「でも、“霧”のせいで\n{F8}今はまったく採れなくなった\n{F8}はずなのに{02:02}……{42}", "en": "Mene/\"But because of the \"Mist\", it shouldn't grow at all anymore...\"", "w": 131, "l": 4},
+{"id": "370", "ja": "メネ\n「でも、“霧”のせいで\n{F8}今はまったく採れなくなった\n{F8}はずなのに{02:02}……{42}", "en": "Mene/\"But because of the 'Mist', it shouldn't grow at all anymore...\"", "w": 131, "l": 4},
 {"id": "371", "ja": "メネ\n「ひょっとしたら何かの\n{F8}役に立つかもしれないから\n{F8}持ってるといいクポよ", "en": "Mene/\"It might come in handy for something, so you'd better hang on to it, kupo\"", "w": 126, "l": 4},
 {"id": "372", "ja": "メネ\n「ひょっとすると\n{F8}{24}チョコグラフのかけら{20}が\n{F8}全部そろったクポね!?", "en": "Mene/\"Could it be that you've gathered all of the {24}Chocograph Pieces{20}, kupo!?\"", "w": 107, "l": 4},
 {"id": "373", "ja": "メネ\n「これでひとつの\n{F8}チョコグラフになったクポ～!", "en": "Mene/\"Now they make one Chocograph, kupohhh!\"", "w": 130, "l": 3},
