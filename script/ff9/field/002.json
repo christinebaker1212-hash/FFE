@@ -39,7 +39,7 @@
 {"id": "37", "ja": "{55}\n部屋の中央のロウソクに火をともそう!{09}", "en": "/Light the candle in the middle of the room!", "w": 175, "l": 2},
 {"id": "38", "ja": "{55}\n?マークが出ている時に、{60}ボタンを押すと……{09}", "en": "/When the ? mark is showing, press the {60}button and...", "w": 221, "l": 2},
 {"id": "39", "ja": "{53}　誰だっ!!　{01:14}", "en": "Who's there!!", "w": 59, "l": 1},
-{"id": "40", "ja": "{0C}\n{48:C000FF}　♈♈♈　{25}劇場艇プリマビスタ{20}　♈♈♈　\n\n　　種別{44:50}:　劇場付き豪華飛空艇　　\n　　総トン数{44:50}:　8235t　　\n　　収容乗客数{44:50}:　288名　　\n　　動力{44:50}:　ヴェール・エナジー　　\n　　建造{44:50}:　ゼボルト造船所　　\n　　船籍{44:50}:　リンドブルム　　\n", "en": "/*** {25}Theater Ship Prima Vista{20} ***//Class{44:50}: Luxury airship with theater/Gross tonnage{44:50}: 8235t/Passengers{44:50}: 288/Power{44:50}: Veil Energy/Built by{44:50}: Zebolt Shipyard/Registry{44:50}: Lindblum/", "w": 209, "l": 10},
+{"id": "40", "ja": "{0C}\n{48:C000FF}　♈♈♈　{25}劇場艇プリマビスタ{20}　♈♈♈　\n\n　　種別{44:50}:　劇場付き豪華飛空艇　　\n　　総トン数{44:50}:　8235t　　\n　　収容乗客数{44:50}:　288名　　\n　　動力{44:50}:　ヴェール・エナジー　　\n　　建造{44:50}:　ゼボルト造船所　　\n　　船籍{44:50}:　リンドブルム　　\n", "en": "/*** {25}Theater Ship Prima Vista{20} ***//Class{44:56}: Luxury airship with theater/Gross tonnage{44:56}: 8235t/Passengers{44:56}: 288/Power{44:56}: Veil Energy/Built by{44:56}: Zebolt Shipyard/Registry{44:56}: Lindblum/", "w": 209, "l": 10},
 {"id": "41", "ja": "{0D:4D0010FFFFFF}{10}\n「オレだよ、{10}だよ", "en": "@Z/\"It's me, @Z.\"", "w": 77, "l": 2},
 {"id": "42", "ja": "{53}{0D:280010FFFFFF}ブランク\n「よぉ、{10}!\n{F8}遅かったじゃねえか!", "en": "Blank/\"Hey, @Z! Took you long enough!\"", "w": 98, "l": 3},
 {"id": "43", "ja": "{10}\n「すまん\n{F8}ところで、ボスはもう来てるのか?", "en": "@Z/\"Sorry. So, is the boss here yet?\"", "w": 163, "l": 3},

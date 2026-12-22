@@ -222,7 +222,7 @@ def encode(ja, en, jl=1, ratio=None, strict=False, cap=None):
         ch = split(pg, 'choice'); text = split(ch[0], 'br'); opts = split(ch[1], 'br') if len(ch) > 1 else []
         J = jp[min(pi, len(jp) - 1)].split('{08}')[0]
         jf = ['{48' in l for l in J.split('\n') if re.sub(r'\{(?!1[0-9A-B]|0E|40|06|3|6|2F)[^}]*\}|　', '', l)]
-        vis = [visible(l) for l in text]; nv = sum(vis)
+        vis = [any(a[0] == 'g' or a[0] == 'centre' or a[0] == 'c' and (a[1] in VAR or 0x30 <= a[1] < 0x40 or 0x60 <= a[1] < 0x70 or a[1] == 0x2F) for a in l) for l in text]; nv = sum(vis)     # (picture rows, code 4B, don't count on either side)
         if any(('centre',) in l for l in text): cen = [('centre',) in l for l in text]
         elif not any(jf): cen = [False] * len(text)
         else:
