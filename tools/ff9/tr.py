@@ -58,10 +58,10 @@ def speakers(): return json.load(open(SPK)) if os.path.exists(SPK) else {}
 def expand(c, en):
     """The stored English for compact Japanese c."""
     who, _ = split(c)
+    if en.startswith('!!!'): return en[3:]
     if who is None: return en
     n = '"' + en + '"'
     if who == '': return n
-    if en.startswith('!'): return en[1:]
     sp = speakers(); k = who
     m = re.match(r'黒魔道士(\d+)号$', k)
     if m: return 'Black Mage No. %s/%s' % (m[1], n)
