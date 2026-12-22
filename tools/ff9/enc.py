@@ -28,6 +28,7 @@ NAMES = tr.NAMES
 ICONW = None           # set by icons()
 
 CAP = list(range(80, 100)) + [120, 121, 124]; LOW = list(range(100, 120)) + [122, 123, 125]     # accented letters
+CAP_LOW = set(CAP + LOW)
 def grid(which):
     """Name entry pages: 6 rows of 15 (capitals first / small letters first), 4 rows of 15 (as the Japanese)."""
     c = lambda t: [CODE[x] for x in t]; dig = c("0123456789") + c("-.'&!")
@@ -46,6 +47,17 @@ def icons(exe):
     for c, (a, b, e) in {0x3A: (4, -8, 0), 0x3B: (4, -8, 0), 0x3C: (1, -5, 0), 0x3D: (6, -10, 0)}.items():
         ICONW[c] = a + w({0x3A: 13, 0x3B: 14, 0x3C: 15, 0x3D: 16}[c]) + b + w(12) + 1
     ICONW[0x4B] = [w(n) + 1 for n in range(256)]
+
+# Names that are too long for their list boxes use a second set of letters, one pixel closer together: two-byte codes FA xx.
+TIGHT = {'item': 87, 'cmd': 70, 'abil': 92, 'support': 92, 'keyitem': 104,
+         'nameent:0': 54, 'party:0': 54, 'choco:0': 54, 'shop1:2': 54, 'shop1:6': 54}          # group -> width that needs them
+def tight_ok(c): return c < 178 and c not in CAP_LOW and (ADV[c] == 7 or c in map(CODE.get, 'inrktfs ') and ADV[c] > 3)
+def tight(b):
+    """Encoded plain name -> (bytes in the close letters, width)."""
+    out = bytearray(); w = 0
+    for c in b.rstrip(b'\xFF'):
+        assert c < 0xF7; t = tight_ok(c); out += bytes([0xFA, c]) if t else bytes([c]); w += ADV[c] - t
+    return bytes(out) + b'\xFF', w
 
 def step(c, a, x):
     """x after control code c."""

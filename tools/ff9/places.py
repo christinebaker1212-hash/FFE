@@ -46,7 +46,11 @@ def patch(x):
         room = ja[1].decode('cp932').lstrip('^') if len(ja) > 1 else ''
         assert not any(x[a + 0x48:a + 0x80])
         r = '' if not room else unicodedata.normalize('NFKC', room) if unicodedata.normalize('NFKC', room).isdigit() else ROOM[room]
-        g = glyphs(AREA[area] + ('/' + r if r else '')) + b'\xFF'; c = wide(CARD[area]) + b'\0'; assert len(g) <= 84 and len(c) <= 40
+        g = glyphs(AREA[area] + ('/' + r if r else '')) + b'\xFF'
+        if sum(enc.ADV[c] for c in g[:-1]) > 150:                       # close letters, so that less of the last member's MP is covered
+            m = glyphs(AREA[area] + '/'); t = m + enc.tight(glyphs(r) + b'\xFF')[0]
+            if len(t) <= 84: g = t
+        c = wide(CARD[area]) + b'\0'; assert len(g) <= 84 and len(c) <= 40
         y[a + 4:a + 0x2C] = c.ljust(40, b'\0'); y[a + 0x2C:a + 0x80] = g.ljust(84, b'\0'); n += 1
     return bytes(y) if n else None
 

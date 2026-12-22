@@ -72,7 +72,12 @@ def one(i, r, strict=True):
     if i in GRID:
         t = enc.Text(); t.hdr = []; t.vlist = []; t.body = bytes(enc.grid(GRID[i])) + b'\xFF'; t.w = r['w']; t.lines = 1; return t
     j = max(1, r['l'], r['ja'].count('\n') + 1 if strict else 1)
-    t = enc.encode(r['ja'], r['en'], j, strict=strict); check(i, t, r); return t
+    t = enc.encode(r['ja'], r['en'], j, strict=strict); check(i, t, r)
+    lim = enc.TIGHT.get(i, enc.TIGHT.get(i.split(':')[0]))
+    if lim and t.w > lim:
+        t.body, t.w = enc.tight(t.body); t.ink = t.w
+        if t.w > lim + 1: LOG.append((i, 'name', t.w, r['en']))
+    return t
 
 NAMES = {'names:3': '{St}einer', 'names:7': '{Sa}{la}{ma}{nd}{er}'}          # six glyphs at most
 GRID = {'nameent:15': 0, 'nameent:16': 1, 'nameent:17': 2}
@@ -109,6 +114,7 @@ def build_font(x, area):
     for i, e in enumerate(tab): struct.pack_into('<4B', x, T[3] + 12 + 4 * i, *e)
     blank = (0, 0, 0, 0)
     for i in range(len(tab), len(tb)): struct.pack_into('<4B', x, T[3] + 12 + 4 * i, *tab[enc.CODE['?']])
+    for c in filter(enc.tight_ok, range(178)): u, v, w, a = tab[c]; struct.pack_into('<4B', x, T[3] + 12 + 4 * (247 + c), u, v, w, a - 16)
     return bytes(x)
 
 ACC = 'AAAAEEEEIIIIOOOOUUUUaaaaeeeeiiiioooouuuuCNcn'          # codes 80-123: acute, grave, circumflex, diaeresis
@@ -148,6 +154,7 @@ def build_battle_font(x):
     for n_, (k, (g, w, xo, adv)) in enumerate(sorted(G.items())):
         r, q = divmod(n_, 16); new[r * H:r * H + H, q * 16:q * 16 + 16] = g; tab[k] = (q * 16, r * H, w | xo << 4, (adv - 1) << 4)
     raw = (new[:, 0::2] | new[:, 1::2] << 4).tobytes(); q = M[3] + 8 + struct.unpack_from('<I', x, M[3] + 8)[0] + 12; x[q:q + len(raw)] = raw
+    for c in filter(enc.tight_ok, range(178)): tab[247 + c] = tab.get(c, tab[enc.CODE["?"]])
     for k in range(n): struct.pack_into('<4B', x, T[3] + 12 + 4 * k, *tab.get(k, tab[enc.CODE['?']]))
     return bytes(x), new
 
@@ -268,6 +275,7 @@ def build_code(d, SY):
                 F[f].u16(lo + 4 * k, a - lo); F[f].u16(lo + 4 * k + 2, (t.lines & 15) << 12 | min(t.w, 4095))
             else: a = sp[f].add(enc.header(t) + t.body, c[2], c[2] + 65536); setrec(F, c, k, a - c[2], t)
     print('resident: code to %X, strings free %d' % (code_end, pool.r[0][1] - pool.r[0][0]), {k: sum(b - a for a, b in s.r) for k, s in sp.items()})
+    LOG.append(('resident area', 'free', sum(b - a for a, b in pool.r)))
     def spare(b): a = pool.add(b, RES, RES_END); return a
     return {k: c.b for k, c in F.items()}, spare
 

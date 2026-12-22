@@ -83,7 +83,9 @@ def serve(sock, cue, bios, root, speed='5', disp='77'):
         J = lambda op, t: op << 26 | (t & 0xFFFFFFF) >> 2
         d.poke(0x8D700, struct.pack('<5I', J(3, fn), 0, J(2, at), 0, 0))
         g = d.gdb('g'); d.gdb('Z0,%x,4' % at); d.cont(); d.s.settimeout(20); r = d._reply(); d.s.settimeout(None)
-        g = d.gdb('g'); q = lambda i: g[8 * i:8 * i + 8]; W = lambda v: struct.pack('<I', v).hex()
+        g = d.gdb('g'); n = 0
+        while len(g) < 38 * 8 and n < 6: g = d._reply() if n % 2 else d.gdb('g'); n += 1            # a second stop message may come first
+        q = lambda i: g[8 * i:8 * i + 8]; W = lambda v: struct.pack('<I', v).hex()
         R = [q(i) for i in range(len(g) // 8)]; R[4], R[5], R[37] = W(a0), W(a1), W(0x8008D700)
         out = d.gdb('G' + ''.join(R)); d.gdb('z0,%x,4' % at); d.cont(); return r, q(37), out
     def menu(id, sub=0):

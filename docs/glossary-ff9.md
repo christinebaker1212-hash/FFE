@@ -680,10 +680,10 @@ Every name that appears as a speaker line.
 | ブロンズのこて | Bronze Gauntlets |
 | エスカッション | Escutcheon |
 | ミスリルのこて | Mythril Gauntlets |
-| 雷神のこて | Thunder God's Gauntlets |
+| 雷神のこて | Raijin Gauntlets |
 | ダイヤのこて | Diamond Gauntlets |
 | ベネチアシールド | Venetia Shield |
-| まもりのこて | Guardian Gauntlets |
+| まもりのこて | Guard Gauntlets |
 | 源氏のこて | Genji Gauntlets |
 | イージスのこて | Aegis Gauntlets |
 | ガントレット | Gauntlets |
@@ -696,7 +696,7 @@ Every name that appears as a speaker line.
 | バンダナ | Bandana |
 | 魔術師の帽子 | Magus Hat |
 | ラミアのティアラ | Lamia's Tiara |
-| みこしかつぎ帽子 | Shrine-Bearer's Hat |
+| みこしかつぎ帽子 | Shrine Bearer Hat |
 | ねじりはちまき | Twisted Headband |
 | チャクラバンド | Chakra Band |
 | ダルクハット | D'Arc Hat |
@@ -727,7 +727,7 @@ Every name that appears as a speaker line.
 | 皮の服 | Leather Clothes |
 | シルクの服 | Silk Clothes |
 | レザープレイト | Leather Plate |
-| ブロンズの胸当て | Bronze Breastplate |
+| ブロンズの胸当て | Bronze Cuirass |
 | チェインプレイト | Chain Plate |
 | ミスリルベスト | Mythril Vest |
 | アダマンベスト | Adaman Vest |
@@ -737,7 +737,7 @@ Every name that appears as a speaker line.
 | 柔術道着 | Judo Uniform |
 | 力だすき | Power Sash |
 | 大地の衣 | Earth Garb |
-| 魔人の胸当て | Fiend's Breastplate |
+| 魔人の胸当て | Fiend's Cuirass |
 | ミネルバビスチェ | Minerva Bustier |
 | 忍びの衣 | Shinobi Garb |
 | 黒装束 | Black Garb |
@@ -785,8 +785,8 @@ Every name that appears as a speaker line.
 | プロミストリング | Promist Ring |
 | 転生の指輪 | Ring of Rebirth |
 | まもりの指輪 | Guardian Ring |
-| ふゆう石のかけら | Floating Stone Shard |
-| ふゆう石 | Floating Stone |
+| ふゆう石のかけら | Floatstone Shard |
+| ふゆう石 | Floatstone |
 | 黄色いスカーフ | Yellow Scarf |
 | 金のチョーカー | Gold Choker |
 | 妖精のピアス | Fairy Studs |
@@ -1009,7 +1009,7 @@ Every name that appears as a speaker line.
 | ホワイトドロー | White Draw |
 | ルナ | Luna |
 | 六竜 | Six Dragons |
-| 桜華狂咲 | Cherry Blossom Frenzy |
+| 桜華狂咲 | Sakura Frenzy |
 | 竜の紋章 | Dragon's Crest |
 | チャクラ | Chakra |
 | ぜになげ | Coin Toss |
@@ -1028,7 +1028,7 @@ Every name that appears as a speaker line.
 | メンタルブレイク | Mental Break |
 | マジックブレイク | Magic Break |
 | 突撃 | Charge |
-| 雷鳴剣 | Thunderclap Sword |
+| 雷鳴剣 | Thunderous Sword |
 | ストックブレイク | Stock Break |
 | クライムハザード | Climhazzard |
 | ショック | Shock |
@@ -1083,25 +1083,25 @@ Every name that appears as a speaker line.
 | ビーストキラー | Beast Killer |
 | マンイーター | Man Eater |
 | ハイジャンプ | High Jump |
-| 目利きの手触り | Connoisseur's Touch |
+| 目利きの手触り | Appraiser's Touch |
 | ギルもぬすむ | Steal Gil Too |
 | いやしの | Healing Hands |
-| 追加効果発動 | Trigger Added Effects |
+| 追加効果発動 | Added Effect |
 | ギャンブル防御 | Gamble Defense |
-| 薬剤師の免許 | Pharmacist's License |
+| 薬剤師の免許 | Pharmacy License |
 | マカロフ投法 | Makarov Pitch |
-| 反射区熟知 | Reflex Zone Mastery |
+| 反射区熟知 | Reflex Zone Lore |
 | リフレク貫通 | Reflect Piercing |
 | リフレク倍返し | Reflect x2 |
-| 魔法無属性化 | Non-Elemental Magic |
+| 魔法無属性化 | Elementless Magic |
 | 精神統一 | Mental Focus |
 | 消費MP半減 | Half MP Cost |
-| 満月の心得 | Way of the Full Moon |
+| 満月の心得 | Full Moon Wisdom |
 | カウンター | Counter |
 | かばう | Cover |
 | 女の子をかばう | Cover Girls |
 | 目には目を | Eye for an Eye |
-| 熱せず冷ませず | Neither Hot nor Cold |
+| 熱せず冷ませず | Not Hot, Not Cold |
 | 警戒 | Vigilance |
 | 先制攻撃率アップ | First Strike Up |
 | レベルアップ | Level Up |
@@ -1110,20 +1110,20 @@ Every name that appears as a speaker line.
 | 逃げてもギル | Gil for Running |
 | モグのおまもり | Mog's Charm |
 | 眠らずの術 | Art of Wakefulness |
-| 毒味の術 | Art of Poison Tasting |
+| 毒味の術 | Art of Food Tasting |
 | 暗闇回避の術 | Art of Clear Sight |
 | 沈黙回避の術 | Art of Clear Voice |
-| 瀕死HP回復 | Near-Death HP Recovery |
+| 瀕死HP回復 | Near-Death Heal |
 | 固まらずの術 | Art of Suppleness |
 | 魔法返し | Return Magic |
 | 使用MP吸収 | Absorb Used MP |
 | オートポーション | Auto-Potion |
-| 止まらずの術 | Art of Ceaselessness |
+| 止まらずの術 | Art of Non-Stop |
 | 混乱回避の術 | Art of Clear Mind |
 | おうえん | Cheer |
 | 斬鉄ダメージ | Zantetsu Damage |
 | ぶんどる | Mug |
-| 盗賊の極意 | Secrets of Thievery |
+| 盗賊の極意 | Thief's Secrets |
 | あき | Empty |
 
 ### Battle commands
@@ -1145,9 +1145,9 @@ Every name that appears as a speaker line.
 | 召喚 | Summon |
 | 白魔法 | White Magic |
 | 幻獣 | Phantom Beast |
-| W白魔法 | Dbl. White Magic |
+| W白魔法 | W White Magic |
 | 黒魔法 | Black Magic |
-| W黒魔法 | Dbl. Black Magic |
+| W黒魔法 | W Black Magic |
 | 青魔法 | Blue Magic |
 | 秘技 | Secret Skill |
 | 裏技 | Hidden Skill |
@@ -1157,7 +1157,7 @@ Every name that appears as a speaker line.
 | 剣技 | Sword Skill |
 | 魔法剣 | Magic Sword |
 | 聖剣技 | Holy Sword |
-| 聖白魔法 | Holy White Magic |
+| 聖白魔法 | Sacred White |
 | 魔法 | Magic |
 | まほう | Spell |
 | みてい | Undecided |
@@ -1369,7 +1369,7 @@ Every name that appears as a speaker line.
 | ボタンで終了 | button to exit |
 | サウンドモードの設定をします。 で設定をきりかえられます。 | Sets the sound mode./Use to switch the setting. |
 | コントローラのボタン設定をします。 で設定をきりかえられます。 『カスタム』を選んでボタンをおすと、 ボタンのわりふりを設定する画面にうつります。 | Sets the controller buttons./Use to switch the setting./Choose 'Custom' and press the button to go to the screen for assigning buttons. |
-| バトル中のカーソル記憶の設定をします。 で設定をきりかえられます。 『きおく』を選ぶとウインドウを閉じても 指カーソルの位置を記憶しています。 | Sets cursor memory in battle./Use to switch the setting./Choose 'Memory' and the finger cursor's position is remembered even when the window is closed. |
+| バトル中のカーソル記憶の設定をします。 で設定をきりかえられます。 『きおく』を選ぶとウインドウを閉じても 指カーソルの位置を記憶しています。 | Sets cursor memory in battle./Use to switch the setting./Choose 'Memory' and the finger cursor's/position is kept when the window closes. |
 | バトル中の時間の進み方の設定をします。 で設定をきりかえられます。 『アクティブ』を選ぶとリアルタイムに 時間が進みます。 | Sets how time passes in battle./Use to switch the setting./Choose 'Active' and time passes in real time. |
 | バトル中のカメラの動き方を設定します。 で設定をきりかえられます。 『こてい』を選んでもカメラが動くことが あります。 | Sets how the camera moves in battle./Use to switch the setting./The camera may move even if you choose 'Fixed'. |
 | バトル中のキャラクタの操作を設定します。 で設定をきりかえられます。 『カスタム』を選んでボタンをおすと、 キャラクタの操作を2つのコントローラに わりふる画面にうつります。 | Sets who controls the characters in battle./Use to switch the setting./Choose 'Custom' and press the button to go to the screen for dividing control between two controllers. |
@@ -2049,7 +2049,7 @@ Every name that appears as a speaker line.
 | 防御システムノ、性能ヲ向上シマス | RAISING PERFORMANCE OF DEFENSE SYSTEM |
 | 防御中 | Guarding |
 | 隠れる | Hide |
-| 雷鳴剣 | Thunderclap Sword |
+| 雷鳴剣 | Thunderous Sword |
 | 霧 | Mist |
 | 霧の魔獣 | Mist Demon |
 | 青の衝撃 | Blue Shock |

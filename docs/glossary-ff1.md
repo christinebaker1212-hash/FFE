@@ -77,7 +77,7 @@ The original menu only had room for 4 kana, so several names were clipped; they 
 |---|---|---|
 | すいしょうのめ | Crystal Eye | Matoya's "eye" |
 | めざめのくすり | Waking Medicine | |
-| ふゆうせき | Floating Stone | 浮遊石 |
+| ふゆうせき | Floatstone | 浮遊石 |
 | くうきのみず | Water of Air | 空気の水 |
 | つちのつえ | Staff of Earth | |
 | しゃくじょう | Ringed Staff | 錫杖, a monk's ringed staff |

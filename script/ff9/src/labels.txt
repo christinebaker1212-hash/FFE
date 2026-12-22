@@ -21,7 +21,7 @@
 @ｶｲﾋﾘﾂ = Evasion{Rate
 # "Next [Lv] in"
 @ﾂｷﾞﾉ = Next
-@ﾏﾃﾞ = in
+@ﾏﾃﾞ = `in
 # main menu window beside the characters
 ｽﾃｰﾀｽ = Status
 @ｾｲｼﾞｮｳ = Normal
@@ -75,7 +75,7 @@ HEREｱｲｺﾝ = HERE Icon
 ｳｲﾝﾄﾞｳｶﾗｰ = Window{Color
 ｸﾗｼｯｸ = Classic
 ﾀｰｹﾞｯﾄｳｲﾝﾄﾞｳ = Target{Window
-@ﾂﾈﾆﾋｮｳｼﾞ = Always{Shown
+@ﾂﾈﾆﾋｮｳｼﾞ = Always
 ﾊﾞｲﾌﾞﾚｰｼｮﾝ = Vibration
 # controller screen
 @ｹｯﾃｲ/ﾊﾅｽ/ｼﾗﾍﾞﾙ = Confirm/Talk/Check

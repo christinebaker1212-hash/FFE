@@ -580,7 +580,7 @@
 1 {61}{43:02}button to exit
 2 Sets the sound mode./Use {3C}{3D}{43:02}to switch the setting.
 3 Sets the controller buttons./Use {3C}{3D}{43:02}to switch the setting./Choose 'Custom' and press the {60}{43:02}button to go to the screen for assigning buttons.
-4 Sets cursor memory in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Memory' and the finger cursor's position is remembered even when the window is closed.
+4 Sets cursor memory in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Memory' and the finger cursor's/position is kept when the window closes.
 5 Sets how time passes in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Active' and time passes in real time.
 6 Sets how the camera moves in battle./Use {3C}{3D}{43:02}to switch the setting./The camera may move even if you choose 'Fixed'.
 7 Sets who controls the characters in battle./Use {3C}{3D}{43:02}to switch the setting./Choose 'Custom' and press the {60}{43:02}button to go to the screen for dividing control between two controllers.
@@ -694,7 +694,7 @@
 44 Saved.
 45 There is no Memory Card in the chosen slot.
 46 The Memory Card check failed.
-47 There are not enough free blocks on the Memory Card./You need 1 free block to save.
+47 The Memory Card lacks free blocks./Saving requires 1 free block.
 48 There is no FF9 save data.
 49 It is not formatted.
 50 Formatting failed.

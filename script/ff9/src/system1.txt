@@ -237,10 +237,10 @@
 102 Bronze Gauntlets
 103 Escutcheon
 104 Mythril Gauntlets
-105 Thunder God's Gauntlets
+105 Raijin Gauntlets
 106 Diamond Gauntlets
 107 Venetia Shield
-108 Guardian Gauntlets
+108 Guard Gauntlets
 109 Genji Gauntlets
 110 Aegis Gauntlets
 111 Gauntlets
@@ -253,7 +253,7 @@
 118 Bandana
 119 Magus Hat
 120 Lamia's Tiara
-121 Shrine-Bearer's Hat
+121 Shrine Bearer Hat
 122 Twisted Headband
 123 Chakra Band
 124 D'Arc Hat
@@ -284,7 +284,7 @@
 149 Leather Clothes
 150 Silk Clothes
 151 Leather Plate
-152 Bronze Breastplate
+152 Bronze Cuirass
 153 Chain Plate
 154 Mythril Vest
 155 Adaman Vest
@@ -294,7 +294,7 @@
 159 Judo Uniform
 160 Power Sash
 161 Earth Garb
-162 Fiend's Breastplate
+162 Fiend's Cuirass
 163 Minerva Bustier
 164 Shinobi Garb
 165 Black Garb
@@ -342,8 +342,8 @@
 207 Promist Ring
 208 Ring of Rebirth
 209 Guardian Ring
-210 Floating Stone Shard
-211 Floating Stone
+210 Floatstone Shard
+211 Floatstone
 212 Yellow Scarf
 213 Gold Choker
 214 Fairy Studs
@@ -560,7 +560,7 @@
 120 White Draw
 121 Luna
 122 Six Dragons
-123 Cherry Blossom Frenzy
+123 Sakura Frenzy
 124 Dragon's Crest
 125 Chakra
 126 Coin Toss
@@ -579,7 +579,7 @@
 146 Mental Break
 147 Magic Break
 148 Charge
-149 Thunderclap Sword
+149 Thunderous Sword
 150 Stock Break
 151 Climhazzard
 152 Shock
@@ -631,25 +631,25 @@
 19 Beast Killer
 20 Man Eater
 21 High Jump
-22 Connoisseur's Touch
+22 Appraiser's Touch
 23 Steal Gil Too
 24 Healing Hands
-25 Trigger Added Effects
+25 Added Effect
 26 Gamble Defense
-27 Pharmacist's License
+27 Pharmacy License
 28 Makarov Pitch
-29 Reflex Zone Mastery
+29 Reflex Zone Lore
 30 Reflect Piercing
 31 Reflect x2
-32 Non-Elemental Magic
+32 Elementless Magic
 33 Mental Focus
 34 Half MP Cost
-35 Way of the Full Moon
+35 Full Moon Wisdom
 36 Counter
 37 Cover
 38 Cover Girls
 39 Eye for an Eye
-40 Neither Hot nor Cold
+40 Not Hot, Not Cold
 41 Vigilance
 42 First Strike Up
 43 Level Up
@@ -658,20 +658,20 @@
 46 Gil for Running
 47 Mog's Charm
 48 Art of Wakefulness
-49 Art of Poison Tasting
+49 Art of Food Tasting
 50 Art of Clear Sight
 51 Art of Clear Voice
-52 Near-Death HP Recovery
+52 Near-Death Heal
 53 Art of Suppleness
 54 Return Magic
 55 Absorb Used MP
 56 Auto-Potion
-57 Art of Ceaselessness
+57 Art of Non-Stop
 58 Art of Clear Mind
 59 Cheer
 60 Zantetsu Damage
 61 Mug
-62 Secrets of Thievery
+62 Thief's Secrets
 63 Empty
 ## cmd
 1 Fight
@@ -690,9 +690,9 @@
 16 Summon
 17 White Magic
 18 Phantom Beast
-21 Dbl. White Magic
+21 W White Magic
 22 Black Magic
-23 Dbl. Black Magic
+23 W Black Magic
 24 Blue Magic
 25 Secret Skill
 26 Hidden Skill
@@ -702,7 +702,7 @@
 30 Sword Skill
 31 Magic Sword
 32 Holy Sword
-34 Holy White Magic
+34 Sacred White
 35 Magic
 41 Spell
 45 Undecided

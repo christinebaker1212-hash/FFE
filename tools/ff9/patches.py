@@ -73,6 +73,16 @@ def apply(F, at):
     st = F[56]; word(st, MENU, 0x801EE748, A.andi('v0', 'v1', 3), A.sw('v1', 0x260, 'sp')); word(st, MENU, 0x801EE74C, A.beq('v0', 'zero', 0x801EE74C, 0x801EE7AC), A.j(0x801EE7E0))
     word(st, MENU, 0x801EE750, A.addiu('a0', 'sp', 0x260), A.addu('s1', 'zero', 'zero')); word(st, MENU, 0x801EE8BC, A.addiu('v0', 'sp', 0x260), A.lw('v0', 0x260, 'sp'))
 
+    # COMMAND boxes of the status and ability screens: 70 pixels of text
+    word(st, MENU, 0x801EE7E4, A.addiu('v0', 'zero', 0x42), A.addiu('v0', 'zero', 83)); word(st, MENU, 0x801EE81C, A.addiu('v0', 'v0', 0xE4), A.addiu('v0', 'v0', 213))
+    word(st, MENU, 0x801EE800, A.addiu('v0', 'zero', 0x48), A.addiu('v0', 'zero', 65)); word(st, MENU, 0x801EE80C, A.addiu('s0', 'zero', 6), A.addiu('s0', 'zero', 5))
+    word(st, MENU, 0x801EE8B0, A.addiu('s0', 's0', 15), A.addiu('s0', 's0', 14))                # the experience points stay clear
+    word(st, MENU, 0x801EE88C, A.addiu('a0', 'a0', 12), A.addiu('a0', 'a0', 7)); ab = F[51]
+    word(ab, MENU, 0x801EE830, A.addiu('v0', 'zero', 0x8E), A.addiu('v0', 'zero', 133)); word(ab, MENU, 0x801EE844, A.addiu('v0', 'zero', 0x46), A.addiu('v0', 'zero', 82))
+    word(ab, MENU, 0x801EF2C4, A.addiu('a0', 'a0', 8), A.addiu('a0', 'a0', 7))
+
+    word(F[52], MENU, 0x801F0C60, A.addiu('a0', 'v0', 0x8C), A.addiu('a0', 'v0', 0x92))          # "Slow": right-aligned by its number of letters
+
     # small menu font 8002A018: its own pitch for every character, small letters from tile row 2 (labels.py)
     t = labels.pitches() + bytes([7]) * 128; exe.b[at - EXE:at - EXE + 256] = t; hi = at + 0x8000 >> 16; lo = (at & 0xFFFF) - (at & 0x8000) * 2
     word(exe, EXE, 0x8002A0D4, A.sltiu('v0', 'v0', 26), A.sltiu('v0', 'v0', 30)); word(exe, EXE, 0x8002A0E8, A.addiu('v1', 'v0', -64), A.addiu('v1', 'v0', -32))

@@ -633,13 +633,13 @@
   "id": 105,
   "off": "298C1",
   "ja": "みかづきのうえに　どうくつがみえる‥‥\nそう　かざんよりもっと　きたのほうだ。\nそこに　ふゆうせきが　ねむっている‥‥\nおまえたちのくるのを　まっている。",
-  "en": "I see a cave above the crescent moon...\nYes, further to the north than the volcano.\nThere the Floating Stone lies sleeping...\nIt awaits your coming."
+  "en": "I see a cave above the crescent moon...\nYes, further to the north than the volcano.\nThere the Floatstone lies sleeping...\nIt awaits your coming."
  },
  {
   "id": 106,
   "off": "2990F",
   "ja": "みかづきの　したにある　さばく。\nなにかが　すなのしたから　うかびあがる!\nふゆうせきをつかうのじゃ!!",
-  "en": "The desert below the crescent moon.\nSomething will rise up from beneath the sand!\nUse the Floating Stone!!"
+  "en": "The desert below the crescent moon.\nSomething will rise up from beneath the sand!\nUse the Floatstone!!"
  },
  {
   "id": 107,
@@ -651,7 +651,7 @@
   "id": 108,
   "off": "2997C",
   "ja": "おれは　ふゆうせきを　さがしているんだ。\nふゆうせきがあれば　なんだって　うくんだぜ!",
-  "en": "I'm looking for the Floating Stone.\nWith a Floating Stone, anything at all will float!"
+  "en": "I'm looking for the Floatstone.\nWith a Floatstone, anything at all will float!"
  },
  {
   "id": 109,
@@ -957,7 +957,7 @@
   "id": 159,
   "off": "2A338",
   "ja": "おれは　ふゆうせきを　もう10ねんも\nおいもとめているんだ。どうも　このきたに\nある　どうくつが　あやしいんだがな‥‥さいきん\nかみさんが　うるさくて　たびに　でれないんだよ",
-  "en": "I've been chasing after the Floating Stone for ten\nwhole years now. I've got a feeling the cave\nnorth of here is suspicious... but lately\nthe wife's been nagging me so I can't go traveling"
+  "en": "I've been chasing after the Floatstone for ten\nwhole years now. I've got a feeling the cave\nnorth of here is suspicious... but lately\nthe wife's been nagging me so I can't go traveling"
  },
  {
   "id": 160,
