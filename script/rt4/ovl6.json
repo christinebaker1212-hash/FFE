@@ -823,7 +823,7 @@
  {"id": "80186c28", "ja": "タメ攻撃：", "en": " Turn Charge: ", "slot": 12, "ref": "code"},
  {"id": "80186c34", "ja": "を奪う", "en": " Stolen", "slot": 8, "ref": "code"},
  {"id": "80186cdc", "ja": "\n{C:888}で表示します", "en": "\n{C:888}as the text color.", "slot": 20, "ref": "ptr"},
- {"id": "80186cf0", "ja": "{C:888}名前の文字色は", "en": "{C:888}Names are shown with ", "slot": 20, "ref": "ptr"},
+ {"id": "80186cf0", "ja": "{C:888}名前の文字色は", "en": "{C:888}Names are shown\nwith ", "slot": 20, "ref": "ptr"},
  {"id": "80186d04", "ja": "ＭＹ　ＲＰＧ４", "en": "MY RPG 4", "slot": 16, "ref": "code", "copy": 15},
  {"id": "80186d34", "ja": "新しいシナリオ", "en": "New Scenario", "slot": 16, "ref": "code", "copy": 15},
  {"id": "80186ea0", "ja": "登録されていません", "en": "Not Registered", "slot": 20, "ref": "code", "copy": 19},

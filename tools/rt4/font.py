@@ -21,12 +21,15 @@ def width(s):
     """pixel width of a one-line string as the patched engine draws it (\\t + 3 hex = colour)"""
     global _A
     if _A is None: _A=build()[1]
-    n=i=0
+    n=i=cells=run=0; start=True
     while i<len(s):
         c=s[i]
         if c=='\t': i+=4; continue
         if c=='\x08': i+=2; continue
-        o=ord(c); n+=_A[o-0x20] if 0x20<=o<0x7f else 12; i+=1
+        i+=1
+        if c==' ': n+=_A[0]; cells+=1; run+=1; continue
+        if run>1 or run and start: n=max(n,cells*6)         # runs of spaces keep columns aligned (pos_snap in engine.c)
+        run=0; start=False; h=0x20<=ord(c)<0x7f; n+=_A[ord(c)-0x20] if h else 12; cells+=1 if h else 2
     return n
 if __name__=='__main__':
     import sys

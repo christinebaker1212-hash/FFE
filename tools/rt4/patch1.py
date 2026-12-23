@@ -47,6 +47,7 @@ P={'exe':[
  (0x801985e8,' jal rt_strw'),
 ],
 '3':[
+ (0x8017eab8,' addiu a2,t0,0x6c'),                # Preview caption behind the longer heading
  (0x8017d350,' jal kb_key\n move a0,s2\n j 0x8017d7e4\n lui s3,0x8018'),
  (0x8017dc58,' lw v0,0x14(s2)\n nop\n sll v0,v0,16\n sra v0,v0,26\n sll v0,v0,1\n addu v0,v0,s1\n lbu a1,1(v0)\n lbu a0,0(v0)\n jal kb_putc\n nop\n j 0x8017de00\n nop'),
  (0x8017d95c,' jal kb_del\n nop\n j 0x8017dad0\n nop'),
@@ -77,6 +78,8 @@ P={'exe':[
 ],
 '5':[],
 '6':[
+ (0x80195220,' addiu v1,zero,0xb8'),(0x801a0e98,' addiu a0,zero,0xbe'),   # sample box of the window settings: 16 px to the right
+ (0x80194da4,' addiu a2,a3,0x98'),                # Preview caption behind the longer heading
  # default names of new magic / special moves: strcpy instead of a fixed-size copy
  *[(a,' j rt_defname\n nop') for a in(0x8018a2ac,0x8018a2ec,0x8018a334,0x8018a388,0x8018a3c8)],
  # default words of a new project; keyboard on a long default word

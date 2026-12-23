@@ -71,16 +71,18 @@ def follow(v,p,f):
             if b and '\u3000' in b.decode('cp932').lstrip('\u3000'): return 0
         except UnicodeDecodeError: pass
     return r
+def square(v,p): return 12 if v.w(p)&0x8001f==0x11 else 0      # the game puts a square before these headings
 def cells(v,q):
     """yield (item, slot, ptr word, target, indirect, x, room px) with room = px before something else begins"""
     right=q.w*12+q.pad+2                       # inner width + padding
     for p in q.head:
-        for s,pw,t,ind,x,mx in item_texts(v,p): yield p,s,pw,t,ind,q.pad+x,q.w*12+2-x,mx
+        sq=square(v,p)
+        for s,pw,t,ind,x,mx in item_texts(v,p): yield p,s,pw,t,ind,q.pad+x+(sq if s==1 else 0),q.w*12-(sq if s==1 else -2)-x,mx
     c=r=0
     for k,p in enumerate(q.items):
         f=v.w(p)>>5; col=k//q.rows%q.cols if len(q.items)>q.rows and q.cols>1 else (k//q.rows if q.cols>1 else 0)
         x0=q.ix*12+col*q.cw*12; e1=q.w*12+2-x0 if col==q.cols-1 or q.cols==1 else q.cw*12-2
-        lead=(12 if f&4 else 0)+(12 if f&2 else 0)+(12 if f&0x20 else 0)
+        lead=square(v,p)+(12 if f&4 else 0)+(12 if f&2 else 0)+(12 if f&0x20 else 0)
         two=follow(v,p,f)
         for s,pw,t,ind,x,mx in item_texts(v,p):
             if s==1: yield p,s,pw,t,ind,x0+lead+x,(q.cw*12-3+(min(0,s32(v.w(p+20))>>28)*12 if f&8 and v.w(p+20) else 0) if two else e1)-lead-x,mx
@@ -89,7 +91,7 @@ def cells(v,q):
 # hand-set windows: (module, address) -> changed fields
 WIN={
  # keyboard grids
- ('3',0x80180c94):dict(skip=1),('3',0x80180f90):dict(skip=1),
+ ('3',0x80180c94):dict(only=18),('3',0x80180f90):dict(skip=1),
  # tab rows of the map editors: five entries in three columns of two
  ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
  ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
@@ -97,6 +99,14 @@ WIN={
  ('5',0x801b6c7c):dict(cw=12,w=25,x=4,ok=1,x2={0x801b6c00:-6}),
  # elements and weak elements side by side
  ('1',0x80199c38):dict(cw=6,w=13,ok=1),
+ # event pages: clear of the picture preview on the left
+ ('5',0x801b7fa0):dict(cw=9,w=20,x=64,ok=1),('5',0x801b7fdc):dict(cw=9,w=20,x=64,ok=1),('5',0x801b80e8):dict(cw=9,w=20,x=64,ok=1),('5',0x801b8230):dict(cw=7,w=20,x=64,ok=1),
+ ('5',0x801b8624):dict(cw=6,w=14,ok=1),('5',0x801b6008):dict(cw=8,w=11,ok=1),('5',0x801ba80c):dict(cw=13,w=15,ok=1),
+ # "set to" stands before ON / OFF
+ ('5',0x801ba070):dict(cw=8,w=23,ok=1,x1={0x801ba000:3},x2={0x801ba000:-7}),
+ # values that are filled in at run time
+ ('6',0x801a7e3c):dict(cw=13,w=20,ok=1),('6',0x801a983c):dict(cw=9,w=13,ok=1),('6',0x801a6e24):dict(cw=7,w=13,ok=1),
+ ('3',0x80181838):dict(cw=12,w=24,ok=1),('exe',0x800379bc):dict(cw=10,w=17,ok=1),
  # effect position: names on two lines
  ('6',0x801a3448):dict(cw=5,w=25,rh=2,h=7),
 }
@@ -121,6 +131,7 @@ def fit(v,m,measure,ja,log=None,cols=None):
     for q in W:
         O=WIN.get((m.name,q.a),{})
         if O.get('skip'): continue
+        if 'only' in O: setw(v,q.a+16,v.w(q.a+16)&~31|O['only']); continue
         q0=(q.w,q.cw,q.x); d1=0; T=[]
         over=lambda: [(k,p,s,w-room) for k,p,s,w,room in ((k,p,s,width(v,t,ind),room) for k,(p,s,pw,t,ind,x,room,mx) in enumerate(cells(v,q))) if w and w>room]
         def width(v,t,ind):
@@ -132,6 +143,7 @@ def fit(v,m,measure,ja,log=None,cols=None):
         lim=(316-2*q.pad)//12
         if 'rh' in O: q.rh=O['rh']; q.curh=O['rh']; q.h=O['h']
         if 'cols' in O: q.cols,q.rows,q.h=O['cols'],O['rows'],O['h']
+        for a,n in O.get('x1',{}).items(): setw(v,a+8,v.w(a+8)&0xfffffff|(n&15)<<28)
         for a,n in O.get('x2',{}).items(): setw(v,a+20,v.w(a+20)&0xfffffff|(n&15)<<28)
         if 'cw' in O: d1=O['cw']-q.cw; q.cw=O['cw']
         else:
@@ -158,6 +170,13 @@ def fit(v,m,measure,ja,log=None,cols=None):
             q.x=O.get('x',q.x); g=v.w(q.a+8); setw(v,q.a+8,g&~0xffff|q.x&0xffff)
             if log: log('window %x: x %d -> %d, width %d -> %d, column %d -> %d'%(q.a,q0[2],q.x,q0[0],q.w,q0[1],q.cw))
         for p in q.items: cols[p]=d1
+    # texts that change while the window is open have a fixed share of the code pool (field * 2 codes since the engine
+    # change); English help lines and event commands need up to 47 codes where the Japanese needed 12 to 24
+    seen=set()
+    for q in W:
+        for p in q.items+q.head:
+            for sl,pw,t,ind,x,mx in item_texts(v,p):
+                if ind&1 and 12<=mx<25 and pw not in seen: seen.add(pw); setw(v,pw+4,v.w(pw+4)&~(0xff<<19)|25<<19)
     # numbers written into a gap of the text keep their place in the gap
     for i in range((len(m.d)-m.off)//4-9):
         p=m.base+i*4; t=v.w(p+4); j=ja(t)

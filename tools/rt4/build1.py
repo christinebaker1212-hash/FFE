@@ -93,8 +93,9 @@ def main(src,out,strings=True):
     for k in OVL:
         s,z=tab[int(k)]; assert len(M[k].d)==z; d.write(PCK_LBA+s,bytes(M[k].d))
     if strings:
-        import re,sample1
+        import re,sample1,images1
         tt=re.search(r'term_text\[\]\[20\]=\{(.*?)\};',open(os.path.join(H,'engine.c')).read())[1]; terms={x:bytes((1,i+1)) for i,x in enumerate(re.findall('"(.*?)"',tt))}
+        for k,f in images1.EDIT.items(): t,z=tab[k]; r=f(d.read(PCK_LBA+t,z)); assert len(r)==z; d.write(PCK_LBA+t,r)
         for c,k in sample1.CARDS.items(): s,z=tab[k]; r=sample1.card(c,d.read(PCK_LBA+s,z),terms); assert len(r)==z; d.write(PCK_LBA+s,r)
     n=len(exe.d)//2048; d.write(DUMMY_LBA,bytes(exe.d),sub=1)
     d.dirent('/SLPS_028.61;1',DUMMY_LBA,len(exe.d)); d.dirent('/DUMMY.;1',DUMMY_LBA+n,DUMMY_SIZE-n*2048)
