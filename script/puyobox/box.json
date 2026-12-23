@@ -1,0 +1,752 @@
+[
+ {
+  "id": "help:0",
+  "ja": "ゲームをはじめます。",
+  "en": "Starts the game."
+ },
+ {
+  "id": "help:1",
+  "ja": "フィールドにぷよをセットできま\nす。",
+  "en": "Lets you place Puyos on the field."
+ },
+ {
+  "id": "help:2",
+  "ja": "ぷよの落ちるスピードを変更でき\nます。",
+  "en": "Lets you change how fast\nthe Puyos fall."
+ },
+ {
+  "id": "help:3",
+  "ja": "ぷよの色数を変更できます。",
+  "en": "Lets you change the number of Puyo colors."
+ },
+ {
+  "id": "help:4",
+  "ja": "ルールを変更できます。",
+  "en": "Lets you change the rules."
+ },
+ {
+  "id": "help:5",
+  "ja": "普通のルールです。",
+  "en": "The ordinary rules."
+ },
+ {
+  "id": "help:6",
+  "ja": "おじゃまぷよが固くなります。",
+  "en": "Nuisance Puyos turn hard."
+ },
+ {
+  "id": "help:7",
+  "ja": "おじゃまぷよに得点がつきます。",
+  "en": "Nuisance Puyos are worth points."
+ },
+ {
+  "id": "help:8",
+  "ja": "ぷよが６個くっつかないと\n消えないようになります。",
+  "en": "Puyos don't disappear unless\n6 of them stick together."
+ },
+ {
+  "id": "help:9",
+  "ja": "ぷよが２個くっついただけで\n消えるようになります。",
+  "en": "Puyos disappear when\njust 2 of them stick together."
+ },
+ {
+  "id": "help:10",
+  "ja": "自分でルールを作成できます。",
+  "en": "Lets you make your own rules."
+ },
+ {
+  "id": "help:11",
+  "ja": "対戦数を変更できます。",
+  "en": "Lets you change the number of battles."
+ },
+ {
+  "id": "help:12",
+  "ja": "プレイヤーの数を変更できます。",
+  "en": "Lets you change the number of players."
+ },
+ {
+  "id": "help:13",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:14",
+  "ja": "その他の設定を変更できます。",
+  "en": "Lets you change the other settings."
+ },
+ {
+  "id": "help:15",
+  "ja": "コンピュータの強さを変更できま\nす。",
+  "en": "Lets you change how strong\nthe computer is."
+ },
+ {
+  "id": "help:16",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:17",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:18",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:19",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:20",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:21",
+  "ja": "対戦中に落下する爆弾ぷよの数を\n変更できます。",
+  "en": "Lets you change how many Bomb Puyos\nfall during a battle."
+ },
+ {
+  "id": "help:22",
+  "ja": "対戦メニューに戻ります。",
+  "en": "Returns to the battle menu."
+ },
+ {
+  "id": "help:23",
+  "ja": "降ってくるおじゃまぷよの固さを\n変更できます。",
+  "en": "Lets you change how hard\nthe falling Nuisance Puyos are."
+ },
+ {
+  "id": "help:24",
+  "ja": "ふつうのおじゃまぷよが降ってき\nます。",
+  "en": "Ordinary Nuisance Puyos\nwill fall."
+ },
+ {
+  "id": "help:25",
+  "ja": "降ってくるおじゃまぷよがすべて\n固ぷよになります。",
+  "en": "All the Nuisance Puyos that fall\nwill be Hard Puyos."
+ },
+ {
+  "id": "help:26",
+  "ja": "いちばん上のおじゃまぷよだけが\n固ぷよになります。",
+  "en": "Only the topmost Nuisance Puyos\nwill be Hard Puyos."
+ },
+ {
+  "id": "help:27",
+  "ja": "この時間をすぎるとおじゃまぷよ\nの降る量がふえます。",
+  "en": "Once this much time has passed,\nmore Nuisance Puyos will fall."
+ },
+ {
+  "id": "help:28",
+  "ja": "この数以上の連鎖をしないと攻撃\nできません。",
+  "en": "You can't attack unless you make\na chain of at least this many."
+ },
+ {
+  "id": "help:29",
+  "ja": "この数以上の連鎖をすると自分に\nおじゃまぷよが降ります。",
+  "en": "Make a chain of at least this many\nand Nuisance Puyos fall on you."
+ },
+ {
+  "id": "help:30",
+  "ja": "何個くっつくと消えるかの数を\n設定できます。",
+  "en": "Lets you set how many Puyos\nmust stick together to disappear."
+ },
+ {
+  "id": "help:31",
+  "ja": "おじゃまぷよを１個降らせるのに\n必要な点数を変更できます。",
+  "en": "Lets you change the points needed\nto drop 1 Nuisance Puyo."
+ },
+ {
+  "id": "help:32",
+  "ja": "ページを切り替えます。",
+  "en": "Switches the page."
+ },
+ {
+  "id": "help:33",
+  "ja": "おじゃまぷよを消したときに入る\n得点を設定します。",
+  "en": "Sets the points you get\nfor clearing Nuisance Puyos."
+ },
+ {
+  "id": "help:34",
+  "ja": "全消ししたときに降る\nおじゃまぷよの数を変更できます。",
+  "en": "Lets you change how many Nuisance Puyos\nfall when you make an All Clear."
+ },
+ {
+  "id": "help:35",
+  "ja": "前の対戦で残ったぷよを残すか\nどうかを設定できます。",
+  "en": "Lets you set whether to keep the Puyos\nleft over from the last battle."
+ },
+ {
+  "id": "help:36",
+  "ja": "ぷよの落ちるスピードを変更でき\nます。",
+  "en": "Lets you change how fast\nthe Puyos fall."
+ },
+ {
+  "id": "help:37",
+  "ja": "ルールをノーマルに戻します。",
+  "en": "Returns the rules to normal."
+ },
+ {
+  "id": "help:38",
+  "ja": "ページを切り替えます。",
+  "en": "Switches the page."
+ },
+ {
+  "id": "help:39",
+  "ja": "残ったぷよはすべてクリアされま\nす。",
+  "en": "All leftover Puyos\nare cleared away."
+ },
+ {
+  "id": "help:40",
+  "ja": "残ったぷよはそのまま残り続けま\nす。",
+  "en": "Leftover Puyos\nstay right where they are."
+ },
+ {
+  "id": "help:41",
+  "ja": "残ったぷよがすべておじゃまぷよ\nになります。",
+  "en": "All leftover Puyos\nbecome Nuisance Puyos."
+ },
+ {
+  "id": "help:42",
+  "ja": "ＮＥＸＴ２ぷよを表示するか\nどうかを設定できます。",
+  "en": "Lets you set whether to show\nthe NEXT 2 Puyo."
+ },
+ {
+  "id": "help:43",
+  "ja": "簡単なコースです。\n１０キャラと対戦します。",
+  "en": "The easy course.\nYou battle 10 characters."
+ },
+ {
+  "id": "help:44",
+  "ja": "少し難しいコースです。\n２０キャラと対戦します。",
+  "en": "The slightly hard course.\nYou battle 20 characters."
+ },
+ {
+  "id": "help:45",
+  "ja": "難しいコースです。\n３０キャラと対戦します。",
+  "en": "The hard course.\nYou battle 30 characters."
+ },
+ {
+  "id": "attack:0",
+  "ja": "スラッシュ",
+  "en": "Slash"
+ },
+ {
+  "id": "attack:0 text",
+  "ja": "他のプレイヤーのフィール\nドのぷよをランダムで１段\nおじゃまぷよに変える",
+  "en": "Turns 1 random row of Puyos\non the other players' fields\ninto Nuisance Puyos"
+ },
+ {
+  "id": "attack:1",
+  "ja": "ネオスラッシュ",
+  "en": "Neo Slash"
+ },
+ {
+  "id": "attack:1 text",
+  "ja": "他のプレイヤーのフィール\nドのぷよをランダムで１段\n固ぷよに変える",
+  "en": "Turns 1 random row of Puyos\non the other players' fields\ninto Hard Puyos"
+ },
+ {
+  "id": "attack:2",
+  "ja": "ブレイク",
+  "en": "Break"
+ },
+ {
+  "id": "attack:2 text",
+  "ja": "他のプレイヤーの\nもっともひくい列のぷよを\nおじゃまぷよに変える",
+  "en": "Turns the Puyos in the other\nplayers' lowest column\ninto Nuisance Puyos"
+ },
+ {
+  "id": "attack:3",
+  "ja": "ネオブレイク",
+  "en": "Neo Break"
+ },
+ {
+  "id": "attack:3 text",
+  "ja": "他のプレイヤーの\nもっともたかい列のぷよを\nおじゃまぷよに変える",
+  "en": "Turns the Puyos in the other\nplayers' highest column\ninto Nuisance Puyos"
+ },
+ {
+  "id": "attack:4",
+  "ja": "フリーズ",
+  "en": "Freeze"
+ },
+ {
+  "id": "attack:4 text",
+  "ja": "他のプレイヤーの\nフィールドのおじゃまぷよ\nがすべて固ぷよになる",
+  "en": "All Nuisance Puyos\non the other players' fields\nbecome Hard Puyos"
+ },
+ {
+  "id": "attack:5",
+  "ja": "ソリチュード",
+  "en": "Solitude"
+ },
+ {
+  "id": "attack:5 text",
+  "ja": "他のプレイヤーのフィール\nドのくっついていない色ぷ\nよをおじゃまぷよに変える",
+  "en": "Turns unattached color Puyos\non the other players' fields\ninto Nuisance Puyos"
+ },
+ {
+  "id": "attack:6",
+  "ja": "ピンポイント",
+  "en": "Pinpoint"
+ },
+ {
+  "id": "attack:6 text",
+  "ja": "組ぷよのある列に\nおじゃまぷよを１個\n全プレイヤーに降らせる",
+  "en": "Drops 1 Nuisance Puyo\non every player, in the column\nwhere their Puyo pair is"
+ },
+ {
+  "id": "attack:7",
+  "ja": "ソーラーレイ",
+  "en": "Solar Ray"
+ },
+ {
+  "id": "attack:7 text",
+  "ja": "組ぷよのある列に\n太陽ぷよを１個\n全プレイヤーに降らせる",
+  "en": "Drops 1 Sun Puyo\non every player, in the column\nwhere their Puyo pair is"
+ },
+ {
+  "id": "attack:8",
+  "ja": "ストライク",
+  "en": "Strike"
+ },
+ {
+  "id": "attack:8 text",
+  "ja": "他のプレイヤーの\nフィールドに６個の\nおじゃまぷよをふらせる",
+  "en": "Drops 6 Nuisance Puyos\non the other players' fields"
+ },
+ {
+  "id": "attack:9",
+  "ja": "ダブルストライク",
+  "en": "Double Strike"
+ },
+ {
+  "id": "attack:9 text",
+  "ja": "他のプレイヤーの\nフィールドに１２個の\nおじゃまぷよをふらせる",
+  "en": "Drops 12 Nuisance Puyos\non the other players' fields"
+ },
+ {
+  "id": "attack:10",
+  "ja": "ハードストライク",
+  "en": "Hard Strike"
+ },
+ {
+  "id": "attack:10 text",
+  "ja": "他のプレイヤーの\nフィールドに６個の\n固ぷよをふらせる",
+  "en": "Drops 6 Hard Puyos\non the other players' fields"
+ },
+ {
+  "id": "attack:11",
+  "ja": "テレポート",
+  "en": "Teleport"
+ },
+ {
+  "id": "attack:11 text",
+  "ja": "自分のフィールドの\n上から３段分を　他の\nプレイヤーに送る",
+  "en": "Sends the top 3 rows\nof your field\nto the other players"
+ },
+ {
+  "id": "attack:12",
+  "ja": "トランスファー",
+  "en": "Transfer"
+ },
+ {
+  "id": "attack:12 text",
+  "ja": "色ぷよを上から２段他の\nプレイヤーに送り　その\n上のおじゃまぷよを消す",
+  "en": "Sends the top 2 rows of color\nPuyos to the other players and\nclears the Nuisance above them"
+ },
+ {
+  "id": "attack:13",
+  "ja": "ネオトランスファー",
+  "en": "Neo Transfer"
+ },
+ {
+  "id": "attack:13 text",
+  "ja": "色ぷよを上から４段他の\nプレイヤーに送り　その\n上のおじゃまぷよを消す",
+  "en": "Sends the top 4 rows of color\nPuyos to the other players and\nclears the Nuisance above them"
+ },
+ {
+  "id": "attack:14",
+  "ja": "５秒間　おじゃまぷよ\nの落下をふせぐ",
+  "en": "Barrier"
+ },
+ {
+  "id": "attack:14 text",
+  "ja": "ハイパーバリア",
+  "en": "Keeps Nuisance Puyos\nfrom falling for 5 seconds"
+ },
+ {
+  "id": "attack:15",
+  "ja": "２０秒間　おじゃまぷよ\nの落下をふせぐ",
+  "en": "Hyper Barrier"
+ },
+ {
+  "id": "attack:15 text",
+  "ja": "レジスト",
+  "en": "Keeps Nuisance Puyos\nfrom falling for 20 seconds"
+ },
+ {
+  "id": "attack:16",
+  "ja": "１０ターンの間\nおじゃまぷよが１個ずつ\nしかふらなくなる",
+  "en": "Resist"
+ },
+ {
+  "id": "attack:16 text",
+  "ja": "スプリット",
+  "en": "For 10 turns,\nNuisance Puyos only fall\n1 at a time"
+ },
+ {
+  "id": "attack:17",
+  "ja": "自分のフィールドの\n真ん中２列を消す",
+  "en": "Split"
+ },
+ {
+  "id": "attack:17 text",
+  "ja": "スライス",
+  "en": "Clears the middle 2 columns\nof your field"
+ },
+ {
+  "id": "attack:18",
+  "ja": "自分のフィールドのぷよを\n１段おきに消す",
+  "en": "Slice"
+ },
+ {
+  "id": "attack:18 text",
+  "ja": "ヒーリング",
+  "en": "Clears every other row\nof Puyos on your field"
+ },
+ {
+  "id": "attack:19",
+  "ja": "自分のフィールドの\nおじゃまぷよを\n各列上から５個まで消す",
+  "en": "Healing"
+ },
+ {
+  "id": "attack:19 text",
+  "ja": "スイープ",
+  "en": "Clears up to 5 Nuisance Puyos\nfrom the top of each column\non your field"
+ },
+ {
+  "id": "attack:20",
+  "ja": "自分のフィールドの\nおじゃまぷよをすべて消す",
+  "en": "Sweep"
+ },
+ {
+  "id": "attack:20 text",
+  "ja": "自分のフィールドの\n５段目以上のぷよを\nすべて消す",
+  "en": "Clears all the Nuisance Puyos\non your field"
+ },
+ {
+  "id": "attack:21",
+  "ja": "ワイルドカード",
+  "en": "Cut"
+ },
+ {
+  "id": "attack:21 text",
+  "ja": "自分のフィールドの\nおじゃまぷよをすべて\n色ぷよに変える",
+  "en": "Clears all the Puyos\nin the 5th row and above\non your field"
+ },
+ {
+  "id": "attack:22",
+  "ja": "シンパシー",
+  "en": "Wild Card"
+ },
+ {
+  "id": "attack:22 text",
+  "ja": "自分のフィールドの\nくっついていない色ぷよを\nすべて同じ色に変える",
+  "en": "Turns all the Nuisance Puyos\non your field\ninto color Puyos"
+ },
+ {
+  "id": "attack:23",
+  "ja": "サンダー",
+  "en": "Sympathy"
+ },
+ {
+  "id": "attack:23 text",
+  "ja": "組ぷよのある列のぷよを\nすべて同じ色ぷよに変える",
+  "en": "Turns all unattached color\nPuyos on your field\ninto the same color"
+ },
+ {
+  "id": "attack:24",
+  "ja": "パラレルウェーブ",
+  "en": "Thunder"
+ },
+ {
+  "id": "attack:24 text",
+  "ja": "自分のフィールドのどこか\n２段のぷよをすべて同じ\n色ぷよに変える",
+  "en": "Turns the Puyos in the column\nwhere your Puyo pair is\ninto Puyos of one color"
+ },
+ {
+  "id": "attack:25",
+  "ja": "トリプルウェーブ",
+  "en": "Parallel Wave"
+ },
+ {
+  "id": "attack:25 text",
+  "ja": "自分のフィールドのどこか\n３段のぷよをすべて同じ\n色ぷよに変える",
+  "en": "Turns all the Puyos in 2 rows\nsomewhere on your field\ninto Puyos of one color"
+ },
+ {
+  "id": "attack:26",
+  "ja": "",
+  "en": "Triple Wave"
+ },
+ {
+  "id": "attack:26 text",
+  "ja": "`+\u0005x-\u0005H.\u0005H.\u0005x-\u0005",
+  "en": "Turns all the Puyos in 3 rows\nsomewhere on your field\ninto Puyos of one color"
+ },
+ {
+  "id": "label:16",
+  "ja": "とれーにんぐをはじめる",
+  "en": "Start Training"
+ },
+ {
+  "id": "label:17",
+  "ja": "ぷよの色数",
+  "en": "Puyo Colors"
+ },
+ {
+  "id": "label:18",
+  "ja": "ぷよの落下スピード",
+  "en": "Puyo Fall Speed"
+ },
+ {
+  "id": "label:19",
+  "ja": "その他の設定",
+  "en": "Other Settings"
+ },
+ {
+  "id": "label:20",
+  "ja": "フィールドの状態",
+  "en": "Field State"
+ },
+ {
+  "id": "label:21",
+  "ja": "ゲームをはじめる",
+  "en": "Start Game"
+ },
+ {
+  "id": "label:22",
+  "ja": "ルール",
+  "en": "Rules"
+ },
+ {
+  "id": "label:23",
+  "ja": "対戦数",
+  "en": "Battles"
+ },
+ {
+  "id": "label:24",
+  "ja": "プレイヤー数",
+  "en": "Players"
+ },
+ {
+  "id": "label:25",
+  "ja": "COM",
+  "en": "COM"
+ },
+ {
+  "id": "label:26",
+  "ja": "プレイヤーの",
+  "en": "Players"
+ },
+ {
+  "id": "label:27",
+  "ja": "COMの強さ",
+  "en": "COM Strength"
+ },
+ {
+  "id": "label:28",
+  "ja": "弱い",
+  "en": "Weak",
+  "side": "r"
+ },
+ {
+  "id": "label:29",
+  "ja": "普通",
+  "en": "Normal",
+  "side": "r"
+ },
+ {
+  "id": "label:30",
+  "ja": "強い",
+  "en": "Strong",
+  "side": "r"
+ },
+ {
+  "id": "label:31",
+  "ja": "戻る",
+  "en": "Back"
+ },
+ {
+  "id": "label:32",
+  "ja": "爆弾ぷよの数",
+  "en": "Bomb Puyos"
+ },
+ {
+  "id": "label:35",
+  "ja": "ノーマル",
+  "en": "Normal"
+ },
+ {
+  "id": "label:36",
+  "ja": "かたぷよ",
+  "en": "Hard Puyo"
+ },
+ {
+  "id": "label:37",
+  "ja": "得点ぷよ",
+  "en": "Point Puyo"
+ },
+ {
+  "id": "label:38",
+  "ja": "6個消し",
+  "en": "Clear by 6"
+ },
+ {
+  "id": "label:39",
+  "ja": "2個消し",
+  "en": "Clear by 2"
+ },
+ {
+  "id": "label:40",
+  "ja": "エディット",
+  "en": "Edit"
+ },
+ {
+  "id": "label:45",
+  "ja": "ノーマル",
+  "en": "Normal",
+  "side": "r"
+ },
+ {
+  "id": "label:46",
+  "ja": "固ぷよ",
+  "en": "Hard Puyo",
+  "side": "r"
+ },
+ {
+  "id": "label:47",
+  "ja": "かたふた",
+  "en": "Hard Lid",
+  "side": "r"
+ },
+ {
+  "id": "label:48",
+  "ja": "エディット終了",
+  "en": "End Editing"
+ },
+ {
+  "id": "label:49",
+  "ja": "OFF",
+  "en": "OFF",
+  "side": "r"
+ },
+ {
+  "id": "label:50",
+  "ja": "おじゃまぷよの固さ",
+  "en": "Nuisance Hardness"
+ },
+ {
+  "id": "label:51",
+  "ja": "連鎖しばり",
+  "en": "Chain Rule"
+ },
+ {
+  "id": "label:52",
+  "ja": "逆連鎖しばり",
+  "en": "Reverse Chain Rule"
+ },
+ {
+  "id": "label:53",
+  "ja": "マージンタイム",
+  "en": "Margin Time"
+ },
+ {
+  "id": "label:54",
+  "ja": "ぷよが消える個数",
+  "en": "Puyos to Clear"
+ },
+ {
+  "id": "label:55",
+  "ja": "おじゃまぷよのレート",
+  "en": "Nuisance Puyo Rate"
+ },
+ {
+  "id": "label:56",
+  "ja": "ページ切り替え",
+  "en": "Switch Page"
+ },
+ {
+  "id": "label:57",
+  "ja": "おじゃまぷよの得点",
+  "en": "Nuisance Points"
+ },
+ {
+  "id": "label:58",
+  "ja": "全消し攻撃力",
+  "en": "All Clear Power"
+ },
+ {
+  "id": "label:59",
+  "ja": "フィールドの継続",
+  "en": "Carry Over Field"
+ },
+ {
+  "id": "label:60",
+  "ja": "する",
+  "en": "Yes",
+  "side": "r"
+ },
+ {
+  "id": "label:61",
+  "ja": "しない",
+  "en": "No",
+  "side": "r"
+ },
+ {
+  "id": "label:62",
+  "ja": "おじゃま化",
+  "en": "To Nuisance",
+  "side": "r"
+ },
+ {
+  "id": "label:63",
+  "ja": "NEXT2の表示",
+  "en": "Show NEXT 2"
+ },
+ {
+  "id": "label:64",
+  "ja": "ルールの初期化",
+  "en": "Reset Rules"
+ },
+ {
+  "id": "label:65",
+  "ja": "甘口コース",
+  "en": "Mild Course"
+ },
+ {
+  "id": "label:66",
+  "ja": "中辛コース",
+  "en": "Medium Course"
+ },
+ {
+  "id": "label:67",
+  "ja": "辛口コース",
+  "en": "Spicy Course"
+ },
+ {
+  "id": "label:68",
+  "ja": "？？？？？",
+  "en": "?????"
+ },
+ {
+  "id": "label:69",
+  "ja": "フリー対戦",
+  "en": "Free Battle"
+ }
+]

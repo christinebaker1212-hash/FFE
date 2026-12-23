@@ -193,26 +193,29 @@ def advance(x, ex):
     x.put(va, struct.pack('<I', 0x0c000000 | t >> 2 & 0x3ffffff))
 
 
+def ramfont(x, pix):
+    """letters as 4 bit pixels in free memory of a program: (table of 96 pointers from ' ' on, table of 96 widths); pix(letter) -> values row by row"""
+    ptr = x.alloc(384); adv = x.alloc(96); put = [0] * 96; w = bytearray(96)
+    for c in [' '] + LET:
+        n = ord(c) - 32; w[n] = SPACE if c == ' ' else WID[c]
+        if c == ' ': continue
+        q = pix(c); b = bytearray()
+        for y in range(16): r = q[y * w[n]:(y + 1) * w[n]] + [0]; b += bytes(r[i] | r[i + 1] << 4 for i in range(0, w[n], 2))
+        put[n] = x.alloc(len(b), 1); x.put(put[n], bytes(b))
+    x.put(ptr, struct.pack('<96I', *put)); x.put(adv, bytes(w)); return ptr, adv
+
+
+def outlined(c):
+    """values of one letter: 1 = outline, 2..13 = grey"""
+    w = WID[c]; d = bytearray(32 * 16); draw(d, 32, c, 0, 0); return [d[y * 32 + (x >> 1)] >> (x & 1) * 4 & 15 for y in range(16) for x in range(w)]
+
+
 def demo(x, ex):
     import sigs
     va, mv = DEMO[ex]; p1 = sigs.Prog(bytes(x.d)); i = p1.i(va); e = p1.end(va); calls = [k for k in range(i, e) if p1.W[k] >> 26 == 3 and p1.W[k + 1] >> 26 == 9 or p1.W[k] >> 26 == 3]
-    lab = lambda t: b'MoveImage\0'
-    name = x.d.find(b'MoveImage\0'); li = x.d.find(b'LoadImage\0'); f = {}
-    for nm, o in (('MoveImage', name), ('LoadImage', li)):
-        a = o - 0x800 + x.base; hi = a + 0x8000 >> 16; lo = a & 0xffff
-        c = [k for k in range(len(p1.W) - 6) if p1.W[k] >> 26 == 15 and p1.W[k] & 0xffff == hi and any(p1.W[k + j] >> 26 == 9 and p1.W[k + j] & 0xffff == lo for j in range(1, 5))]
-        assert len(c) >= 1, (nm, c); k = c[0]
-        while not (p1.W[k] >> 16 == 0x27bd and p1.W[k] & 0x8000): k -= 1
-        f[nm] = x.base + 4 * k
+    f = {n: x.symbol(n) for n in ('MoveImage', 'LoadImage')}
     k = [k for k in calls if (p1.W[k] & 0x3ffffff) << 2 | 0x80000000 == f['MoveImage']]; assert len(k) == 1, (ex, k, f)
-    ptr = x.alloc(384); adv = x.alloc(96); put = [0] * 96; w = bytearray(96)
-    for c in [' '] + LET:
-        n = ord(c) - 31; w[n] = SPACE if c == ' ' else WID[c]
-        if c == ' ': continue
-        q = [round(v / 17) for v in G[c][1].tobytes()]; b = bytearray()
-        for y in range(16): r = q[y * w[n]:(y + 1) * w[n]] + [0]; b += bytes(r[i] | r[i + 1] << 4 for i in range(0, w[n], 2))
-        put[n] = x.alloc(len(b), 1); x.put(put[n], bytes(b))
-    x.put(ptr, struct.pack('<96I', *put)); x.put(adv, bytes(w))
+    ptr, adv = ramfont(x, lambda c: [round(v / 17) for v in G[c][1].tobytes()])
     s = x.compile(patch_src('fftext.c'), dict(LoadImage=f['LoadImage'], glyph=ptr, adv=adv)); x.call(x.base + 4 * k[0], s['letter'], f['MoveImage'])
 
 
@@ -231,9 +234,9 @@ def insert(C, key, R, limit):
         assert len(free) > len(use) - (st[5] == 'mcrd'), (key, len(free), len(use))
         for c, i in zip(use, free):
             if st[5] == 'mcrd': P = place(AREA['mcrd']); r = (*P[c], WID[c], 16, 0, 0); code[c] = i | WID[c] << 9
-            else: n = ord(c) - 31; r = (n * 4 & 255, n >> 6, 16, 16, 0, 0); code[c] = i
+            else: n = ord(c) - 32; r = (n * 4 & 255, n >> 6, 16, 16, 0, 0); code[c] = i
             struct.pack_into('<4H2h', F.d, lst + 12 + i * 12, *r)
-        if st[5] != 'mcrd': i = free[len(use)]; struct.pack_into('<4H2h', F.d, lst + 12 + i * 12, 4, 0, 16, 16, 0, 0); code[' '] = i
+        if st[5] != 'mcrd': i = free[len(use)]; struct.pack_into('<4H2h', F.d, lst + 12 + i * 12, 0, 0, 16, 16, 0, 0); code[' '] = i
         q = b[lst + 24:lst + 24 + 127 * 12] if st[5] == 'mcrd' else None
         for ex in ('SLPS_031.14', 'KOUSIKI') if q else ():       # these programs hold a second copy of the list
             x = C.exe(ex); o = C.D.get(x.file).find(q); assert o > 0; x.d[o:o + len(q)] = F.d[lst + 24:lst + 24 + len(q)]

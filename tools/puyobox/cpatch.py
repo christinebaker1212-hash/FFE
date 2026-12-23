@@ -48,6 +48,13 @@ class Exe:
         t = s.alloc(16); s.put(t, struct.pack('<4I', a, b, 0x08000000 | (va + 8 >> 2 & 0x3ffffff), 0))
         s.put(va, struct.pack('<2I', 0x08000000 | (target >> 2 & 0x3ffffff), 0)); return t
 
+    def symbol(s, name):
+        """LoadImage, MoveImage: the library function that names itself in an error message"""
+        a = s.d.find(name.encode() + b'\0') - 0x800 + s.base; hi = a + 0x8000 >> 16; lo = a & 0xffff; W = struct.unpack('<%dI' % (len(s.d) - 0x800 >> 2), s.d[0x800:len(s.d) & ~3])
+        k = next(k for k in range(len(W) - 6) if W[k] >> 26 == 15 and W[k] & 0xffff == hi and any(W[k + j] >> 26 == 9 and W[k + j] & 0xffff == lo for j in range(1, 5)))
+        while W[k] >> 15 != 0x27bd << 1 | 1: k -= 1
+        return s.base + 4 * k
+
     def compile(s, src, syms={}, defs={}):
         """compile and place; returns {symbol: address}.  syms: addresses the source may use as externs"""
         with tempfile.TemporaryDirectory() as d:
