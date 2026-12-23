@@ -92,12 +92,12 @@ def fixedfont(p):
     for ch, c in font.CODE.items(): p.d[b + c * 16:b + c * 16 + 16] = font.glyph16(ch, True)
 def text(p, rom, rows, partial=False):
     """tables in bank 40, messages from bank 42 on"""
-    tab = bytearray(200); data = bytearray(); addr = {}; base = 0x42 * 0x4000
+    info = textenc.Info(rows); tab = bytearray(200); data = bytearray(); addr = {}; base = 0x42 * 0x4000
     for e in rows:
         s = e['en'] if e['id'][:2] >= '04' else ''
         if not s and e['id'][:2] >= '04' and e['ja']:
             assert partial, 'untranslated ' + e['id']; s = '#' + e['id']
-        b = textenc.encode(s, e); o = base + len(data); data += b
+        b = textenc.encode(s, e, info); o = base + len(data); data += b
         for t in [e['id']] + e['same']: addr[t] = o
     last = {}
     for g in range(len(rom.groups)):
