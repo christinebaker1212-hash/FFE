@@ -25,5 +25,6 @@
  {"id": "album.ask", "ja": "プリントする？", "en": "Print it?", "note": "sprites"},
  {"id": "album.do", "ja": "する！", "en": "Do it!", "note": "sprites; A Button"},
  {"id": "album.error", "ja": "プリントエラー＃０１", "en": "Print Error #01", "note": "sprites; #01 to #04"},
- {"id": "album.printing", "ja": "プリント中‥", "en": "Printing", "note": "sprites, animated; the dots and faces are kept"}
+ {"id": "album.printing", "ja": "プリント中‥", "en": "Printing", "note": "sprites, animated; the dots and faces are kept"},
+ {"id": "photo.name", "ja": "クリスティーヌ", "en": "Christine", "max_px": 32, "note": "written under the photograph; 1-px letters in tools/ladx/album.py"}
 ]

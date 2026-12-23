@@ -108,6 +108,7 @@ def patches(jp, put, bank):
     # ---- photo album
     import album
     album.patches(jp, put, en, lambda s: [enc(c, 0, 3) for c in strip([(0, s)], 16)])
+    album.caption(jp, put, en)
     # ---- pictures
     put(0x2F, 0x4900, logo.draw(jp, 1)); put(0x0F, 0x4900, logo.draw(jp, 0))
     for b in (0x2F, 0x0F):

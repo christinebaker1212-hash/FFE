@@ -67,3 +67,21 @@ def patches(jp, put, en, textcells):
     for n, i in enumerate(('album.a', 'album.b')): put(0x35, 0x6B00 + n * 0x100, b''.join(textcells(en(i))))
     for r in (1, 3):
         o = 0x79E0 + r * 20; d = J(0x28, o, 20); put(0x28, o, d.replace(b'\xC9', b'\x7E'))
+TINY = {   # six rows, for the name written under Christine's photograph
+ 'C': '.## #.. #.. #.. #.. .##', 'h': '#.. #.. ##. #.# #.# #.#', 'r': '.. .. ## #. #. #.', 'i': '# . # # # #',
+ 's': '... ... .## #.. ..# ##.', 't': '.#. ### .#. .#. .#. .##', 'n': '... ... ##. #.# #.# #.#', 'e': '... ... .#. ### #.. .##'}
+def caption(jp, put, en):
+    """four tiles 10:5BE0 5CD0 5CE0 5D80 (GBC copy in bank 30), rows 1-6, colour 2"""
+    g = [[3 if y in (0, 7) else 0 for _ in range(32)] for y in range(8)]; x = 1
+    for c in en('photo.name'):
+        r = TINY[c].split()
+        for n, row in enumerate(r):
+            for k, v in enumerate(row):
+                if v == '#': g[1 + n][x + k] = 2
+        x += len(r[0]) + 1
+    assert x <= 33
+    for n, a in enumerate((0x5BE0, 0x5CD0, 0x5CE0, 0x5D80)):
+        d = bytearray()
+        for y in range(8):
+            v = g[y][n * 8:n * 8 + 8]; d += bytes([sum((p & 1) << (7 - i) for i, p in enumerate(v)), sum((p >> 1) << (7 - i) for i, p in enumerate(v))])
+        for b in (0x10, 0x30): put(b, a, bytes(d))

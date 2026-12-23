@@ -742,6 +742,20 @@ NameChar:                  ; the player's name, or "Thief" once something was st
  jr nc, DrawGlyph
  cp $20
  jr z, .sp
+ ld a, [vName]
+ and a
+ jr z, .end
+ ld b, a
+.look:                     ; a blank inside the name is a space
+ inc hl
+ ld a, [hl]
+ and a
+ jr nz, .sp
+ inc b
+ ld a, b
+ cp 6
+ jr nz, .look
+.end:
  xor a                     ; blank cells after the name are not shown
  ld [vName], a
  jp DrawNext
