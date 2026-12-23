@@ -238,6 +238,13 @@ ring_mid:
 section bank 2, b2_end              ; (ring_anim: game.s calls it by far_call; the fixed bank's room)
 ; every 4 game steps the next frame: every ring cell with a slot gets it (through the tile queue)
 b2_step:    call dm_tick                    ; (bgc.s: the demo's end)
+            ld a, [ln_on]                   ; (a palette lent to the rings' colours: still so? objcc.s)
+            and a
+            jr z, .nl
+            ld hl, ln_tick
+            ld a, OBJ2B
+            call far_call
+.nl:
             call bgc_tick                   ; (bgc.s: the level's palette cycles, a step)
 ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring cells looked at:
             inc [hl]                        ;   those with a slot the drawn map uses go on the

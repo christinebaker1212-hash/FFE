@@ -281,6 +281,8 @@ o_pal:      call pal_add
             jp rbank
 o_touch:    call coll_touch
             jp rbank
+pal_ld_r:   call pal_load                   ; (for code in a bank of its own)
+            jp rbank
 o_atkby:    call coll_atkby
             jp rbank
 o_hurt:     call coll_atkhurt
@@ -593,7 +595,9 @@ pb_obj:     ds 2
 pb_list:    ds 110
 sn_ang:     ds 1
 pt_buf:     ds 4
-            ds 4
+ln_on:      ds 1                            ; (objcc.s ln_get) the GBC palette (4-7) lent to the rings' colours; 0 none
+ln_id:      ds 2                            ;   its owners' palette id
+            ds 1
 o_sx:       ds 2
 o_sy:       ds 2
 

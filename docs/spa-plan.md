@@ -1031,7 +1031,11 @@ checked off with what was done.
 8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
 9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.
 
-- (2026-12-14, in progress) Lost rings (ScatterRings / LostRing: objcc.s ls_scatter, lr_init, lr_main; plr.s plr_hit_b .lose
-  keeps the caller's BC / DE / WRAM bank). Parked: lr_init kills each ring at once. With the rings alive, osnap NSI 1 differs
-  from step 259 (Sonic's hurt X / Y speeds change a step after the hit; land_speed's atan runs): something in lr_main
-  (o_land / obj_addspd on the ring) reaches the player. The sampler's ring moved to $D400-$DAFF (it overlapped the sound log).
+- (2026-12-23) Lost rings done (ScatterRings / LostRing: objcc.s ls_scatter, lr_init, lr_main; plr.s plr_hit_b .lose keeps
+  the caller's BC / DE / WRAM bank): one ring for two lost, up to 8, shown every other step as the NGPC's. The fault that
+  had them parked (Sonic's knockback changing) was a plain `call` from bank 254 to o_land in bank 8, which ran Cosmic Casino
+  code; build.py `xbank_check` now stops the build at any call / jump into another ROM bank. osnap NSI 1: identical over
+  400 steps with the hit in them. Their colours: the NGPC has 16 object palettes, we share 4, so the palette of owners
+  who are all off the view is lent to $1B while a scattered ring or its sparkle shows (objcc.s `ln_get` / `ln_tick`,
+  slot bytes' bit 6), and given back when an owner comes near or the last ring goes; test: `test/lnchk.py`.
+  Left: a lag frame at some hits (NSI 1, NSI 2, Last Utopia).

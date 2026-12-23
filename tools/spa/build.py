@@ -1100,6 +1100,28 @@ def bank_check(src):
         raise SystemExit('banked code calls a routine that leaves another bank mapped:\n  ' + '\n  '.join(bad))
 
 
+def xbank_check(src, r):
+    """A call or jump from one switched ROM bank to a label of another lands in whatever code lies there (a ring's
+    o_land ran a bumper): such calls go through far_call. Code copied to RAM maps the target's bank itself."""
+    ram = {'bw_vbl', 'bw_tup', 'bo_rngs', 'bo_pre', 'bo_rwb', 'bo_flip'}        # (bow.s, card.s cram: BOSSB mapped)
+    cur, bad = None, []
+    for ln, l in enumerate(src.split('\n'), 1):
+        l = l.split(';')[0]
+        if re.match(r'\s*section\s', l):
+            cur = None
+            continue
+        m = re.match(r'([A-Za-z_]\w*):', l)
+        if m:
+            cur = r.label_bank.get(m.group(1), cur)
+        m = re.search(r'\b(?:call|jp|jr)\s+(?:n?[zc]\s*,\s*)?([A-Za-z_]\w*)\s*$', l)
+        if m and cur:
+            t = m.group(1)
+            if r.label_bank.get(t) not in (None, 0, cur) and t not in ram:
+                bad.append('line %d: %s (bank %d to %d)' % (ln, l.strip(), cur, r.label_bank[t]))
+    if bad:
+        raise SystemExit('calls into another ROM bank:\n  ' + '\n  '.join(bad))
+
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -1276,6 +1298,7 @@ def main():
     r = asm(src + '\nsection wram, $C000\n', syms=syms)      # (the last RAM section closed for the check)
     ram_check(src)
     bank_check(src)
+    xbank_check(src, r)
     L = r.labels                                    # (the special stage's RAM copies: ss2.s ssc, ss.s ss_rd4 in $C500-$C5FF)
     assert 0xC500 + L['ssc_end'] - L['ssc'] <= 0xC5B0 and 0xC5B0 + L['ss_rd4_end'] - L['ss_rd4'] <= 0xC600, 'SS RAM copies'
     assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \

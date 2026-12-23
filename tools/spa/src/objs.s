@@ -2752,20 +2752,20 @@ pal_mkf:    ld h, d
             ld hl, OBJS + $26
             ld b, NOBJ
 .o:         ld a, [hl]
-            and $7F
+            and $3F
             cp d
             jr nz, .o1
             ld [hl], e
 .o1:        inc l
             ld a, [hl]
-            and $7F
+            and $3F
             cp d
             jr nz, .o2
             ld [hl], e
             call .oc
 .o2:        inc l
             ld a, [hl]
-            and $7F
+            and $3F
             cp d
             jr nz, .o3
             ld [hl], e
@@ -2962,7 +2962,17 @@ ps_off:     push bc
 
 ; pal_near (obj2.s): the nearest palette to pa_id, kept for the same id while the loaded palettes' ids (pal_ids)
 ; are the same (a script switching palettes each few steps, as the Secret Plant boss's shots, searched once)
-pal_nearc:  ld hl, pal_ids                  ; the loaded ids as when the answer was kept?
+pal_nearc:  ld a, [pa_id]                   ; (the rings' colours: a palette lent, objcc.s ln_get)
+            cp $1B
+            jr nz, .nl
+            ld a, [pa_id + 1]
+            and a
+            jr nz, .nl
+            ld hl, ln_get
+            ld a, OBJ2B
+            call far_call
+            ret c
+.nl:        ld hl, pal_ids                  ; the loaded ids as when the answer was kept?
             ld de, pnc_ids
             ld b, 4
 .k:         ld a, [de]

@@ -2640,7 +2640,7 @@ ls_scatter: ld a, [rings]
             ld hl, $88                      ; (Ring Loss)
             jp snd_play
 ; LostRing: radii 8, the ring's script, sort key $1000, palette $1B, 45 steps untouchable, 150 to live
-lr_init:    jp obj_kill                     ; (parked: the live rings still push Sonic off his hurt path, osnap NSI 1 step 259; docs/spa-plan.md)
+lr_init:
             ld e, 8
             ld a, $36
             call os8
@@ -2731,7 +2731,9 @@ lr_main:    ld a, $3A
             ret z
             ld a, $FF
             ret
-.mv:        call o_land                     ; Obj_LandOnFloor: Y speed -(Y) x 3/4
+.mv:        ld hl, o_land                   ; Obj_LandOnFloor (objs.s, bank OBJB): Y speed -(Y) x 3/4
+            ld a, OBJB
+            call far_call
             jr nc, .g
             ld a, $1C
             call og16
@@ -2774,7 +2776,274 @@ lr_main:    ld a, $3A
             ld a, $14
             call ozf
             set 4, [hl]
-.a:         jp o_anim
+.a:         ld a, [sprq_n]                  ; (priority bits 0: the NGPC shows no sprite: no request kept)
+            push af
+            call o_anim
+            ld a, $14
+            call og8
+            and $18
+            pop bc
+            ret nz
+            ld a, b
+            ld [sprq_n], a
+            ret
+
+; ---- the rings' colours (palette $1B: scattered rings, sparkles) with the four object palettes taken: the NGPC has
+; 16, so in a level (no arena: pal_steal's case) a palette none of whose owners is near the view is lent to them:
+; its colours $1B's, its id (pal_ids) and count as they are. The slots' bytes: bit 7 borrowed, bit 6 the lent one.
+; Given back (ln_tick, each step) when an owner comes near the view or no object shows it any more.
+; (objs.s pal_nearc) -> carry and A = $40 | the palette, or none
+ln_get:     ld a, [lim_en]
+            and a
+            ret nz
+            ld a, [ln_on]
+            and a
+            jr nz, .on
+            ldh a, [rSVBK]
+            push af
+            ld a, 4
+            ldh [rSVBK], a
+            ld c, a
+.s:         call ln_chk
+            jr nc, .take
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .s
+            pop af
+            ldh [rSVBK], a
+            and a
+            ret
+.take:      ld a, c
+            ld [ln_on], a
+            call ln_ent                     ; its id kept, the rings' colours in
+            ld a, [de]
+            ld [ln_id], a
+            inc de
+            ld a, [de]
+            ld [ln_id + 1], a
+            dec de
+            ld hl, $1B
+            call pal_ld_r
+            pop af
+            ldh [rSVBK], a
+            ld a, [ln_on]
+.on:        or $40
+            scf
+            ret
+; palette C (4-7) -> DE = its entry in pal_ids
+ln_ent:     ld a, c
+            sub 4
+            ld e, a
+            add a, a
+            add a, e
+            add a, low(pal_ids)
+            ld e, a
+            ld a, high(pal_ids)
+            adc a, 0
+            ld d, a
+            ret
+; an owner of palette C (or an earlier borrower) within 64 px of the view? carry: yes (WRAM 4; BC kept)
+ln_chk:     ld hl, OBJS
+            ld b, NOBJ
+.l:         ld a, [hl+]
+            or [hl]
+            jr z, .n
+            ld a, l
+            and $80
+            or $27
+            ld l, a
+            ld a, [hl+]
+            and $7F
+            cp c
+            jr z, .ow
+            ld a, [hl]
+            and $7F
+            cp c
+            jr nz, .n
+.ow:        push bc
+            ld a, l
+            and $80
+            or $12
+            ld l, a
+            ld a, [cam_x]
+            ld c, a
+            ld a, [cam_x + 1]
+            ld b, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, d                         ; (X under 256: perhaps in screen places)
+            and a
+            jr z, .near
+            call .rel                       ; X - camera + 64: off from 288
+            cp 2
+            jr nc, .off
+            dec a
+            jr nz, .y
+            ld a, e
+            cp $20
+            jr nc, .off
+.y:         ld a, l
+            and $80
+            or $16
+            ld l, a
+            ld a, [cam_y]
+            ld c, a
+            ld a, [cam_y + 1]
+            ld b, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            call .rel                       ; Y: off from 280
+            cp 2
+            jr nc, .off
+            dec a
+            jr nz, .near
+            ld a, e
+            cp $18
+            jr nc, .off
+.near:      pop bc
+            scf
+            ret
+.off:       pop bc
+.n:         ld a, l
+            and $80
+            add a, $80
+            ld l, a
+            jr nc, .k
+            inc h
+.k:         dec b
+            jr nz, .l
+            and a
+            ret
+.rel:       ld a, e                         ; DE - BC + 64 -> DE, A = D
+            sub c
+            ld e, a
+            ld a, d
+            sbc a, b
+            ld d, a
+            ld a, e
+            add a, 64
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld d, a
+            ret
+; each step while one is lent (ring.s b2_step, WRAM 1 mapped)
+ln_tick:    ld a, 4
+            ldh [rSVBK], a
+            ld a, [ln_on]
+            ld c, a
+            ld hl, OBJS                     ; shown by an object?
+            ld b, NOBJ
+.u:         ld a, [hl+]
+            or [hl]
+            jr z, .un
+            ld a, l
+            and $80
+            or $27
+            ld l, a
+            call ln_is
+            jr z, .us
+            inc l
+            call ln_is
+            jr z, .us
+.un:        ld a, l
+            and $80
+            add a, $80
+            ld l, a
+            jr nc, .uk
+            inc h
+.uk:        dec b
+            jr nz, .u
+            call ln_back                    ; (no more)
+            jr .x
+.us:        call ln_ent                     ; its owners' still, none near?
+            ld a, [ln_id]
+            ld l, a
+            ld a, [de]
+            cp l
+            jr nz, .rel
+            inc de
+            ld a, [ln_id + 1]
+            ld l, a
+            ld a, [de]
+            cp l
+            jr nz, .rel
+            call ln_chk
+            jr nc, .x
+.rel:       push bc                         ; given back; its borrowers to another one lent, or the nearest colours
+            call ln_back
+            ld a, $1B
+            ld [pa_id], a
+            xor a
+            ld [pa_id + 1], a
+            ld hl, pal_nearc
+            ld a, OBJB
+            call far_call
+            pop bc
+            or $80
+            ld b, a                         ; (B: their new byte, C: the palette they leave)
+            ld a, 4
+            ldh [rSVBK], a
+            ld hl, OBJS + $26
+.m:         call ln_is
+            jr nz, .m1
+            ld [hl], b
+.m1:        inc l
+            call .one
+            inc l
+            call .one
+            ld a, l
+            add a, $80 - 2
+            ld l, a
+            jr nc, .mk
+            inc h
+.mk:        ld a, h
+            cp high(OBJS + $80 * NOBJ)
+            jr nz, .m
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+.one:       call ln_is
+            ret nz
+            ld [hl], b
+            push bc
+            call ln_ent                     ; (the counts)
+            inc de
+            inc de
+            ld a, [de]
+            and a
+            jr z, .o0
+            dec a
+            ld [de], a
+.o0:        pop bc
+            push bc
+            ld a, b
+            call pal_cnt
+            pop bc
+            ret
+; the byte at HL: a borrower's of the lent palette C? (Z)
+ln_is:      ld a, c
+            or $C0
+            cp [hl]
+            ret
+; the lent palette's own colours again (its id's now); C kept
+ln_back:    push bc
+            call ln_ent
+            xor a
+            ld [ln_on], a
+            ld [pnc_tab + 2], a             ; (pal_nearc's kept answer: colours changed)
+            ld a, [de]
+            ld l, a
+            inc de
+            ld a, [de]
+            ld h, a
+            dec de
+            call pal_ld_r
+            pop bc
+            ret
 
 objcc_end:
 

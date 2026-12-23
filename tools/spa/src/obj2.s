@@ -1447,7 +1447,7 @@ pal_add:    ld [pa_s], a
             ret
 ; a borrower of slot A (bit 7 ignored) counted in the slot's count when it is one of the objects' (4-7); A kept
 pal_cnt:    push af
-            and $7F
+            and $3F
             sub 4
             jr c, .x
             ld c, a
@@ -1509,7 +1509,7 @@ pal_rem:    ld c, a
             ld [hl], $FF
             cp $FF
             ret z
-            and $7F                         ; (owners and borrowers both counted; Sonic's 0-3 never)
+            and $3F                         ; (owners and borrowers both counted; Sonic's 0-3 never)
             sub 4
             ret c
             ld c, a
