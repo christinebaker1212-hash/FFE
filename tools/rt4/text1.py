@@ -93,14 +93,14 @@ def apply(d,M,tab,pool,report=False):
         print('%s: %d strings, %d moved, %d bytes left, pool %d'%(name,len(J),len(move),sum(e-s for s,e in sp.L),len(ext)))
     # menus: every window wide enough for its English
     import layout
-    P=build1.Mod('pool',pool,ext); JA={}; LOG=[]
+    P=build1.Mod('pool',pool,ext); cols={}; LOG=[]
     def measure(b):
         try: t=b.decode('cp932')
         except UnicodeDecodeError: return None
         return max(font.width(x) for x in t.split('\n'))
     for k,m in M.items():
-        mods=[m,P]+([M['exe']] if k!='exe' else [])
-        layout.fit(layout.View(*mods),m,measure,lambda t,k=k:where.get((k,t)) or where.get(('exe',t)),LOG.append)
+        mods=[m,P,M['exe'] if k!='exe' else M['6']]+([M['3']] if k in('exe','5','6') else [])             # windows of the executable show items of overlay 6
+        layout.fit(layout.View(*mods),m,measure,lambda t,k=k:where.get((k if k!='exe' else '6',t)) or where.get(('exe',t)),LOG.append,cols if k in('exe','6') else {})
     for l in LOG: print(l)
     return bytes(P.d)
 if __name__=='__main__':

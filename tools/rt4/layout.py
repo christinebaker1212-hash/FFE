@@ -20,9 +20,9 @@ class View:
         return bytes(m.d[o:e]) if 0<=e-o<600 else None
 def isitem(v,a):
     f=v.w(a)
-    if f is None or f&0x1f>0x13: return False
-    if f>>24<=1: return bool(f>>5&0x7fff or f&0x1f==0x10 or f<0x20)
-    return bool(f>>5&1) and (v.w(a+4) is not None) and (v.mod(v.w(a+4)) is not None) and (v.w(a+8) or 0)&0xffff==0
+    if f is None or f&0x1f>0x13: return False          # bits 5-20 flags, 21-31 number of the help text
+    if not f>>5&1: return bool(f>>5&0xffff or f&0x1f==0x10 or f<0x20)
+    t=v.w(a+4); return t==0 or t is not None and v.mod(t) is not None
 def getlist(v,a):
     out=[]
     while len(out)<400:
@@ -62,6 +62,15 @@ def find(v,m):
         q=window(v,m.base+i*4)
         if q: out.append(q)
     return out
+def follow(v,p,f):
+    """does something come after the item's text in the next column? (a number inside a gap of the text does not count)"""
+    r=f&(8|0x10|0x40|0x100)
+    if r==0x40 and f&1:
+        b=v.text(v.w(p+4)) if v.mod(v.w(p+4)) else None
+        try:
+            if b and '\u3000' in b.decode('cp932').lstrip('\u3000'): return 0
+        except UnicodeDecodeError: pass
+    return r
 def cells(v,q):
     """yield (item, slot, ptr word, target, indirect, x, room px) with room = px before something else begins"""
     right=q.w*12+q.pad+2                       # inner width + padding
@@ -72,13 +81,15 @@ def cells(v,q):
         f=v.w(p)>>5; col=k//q.rows%q.cols if len(q.items)>q.rows and q.cols>1 else (k//q.rows if q.cols>1 else 0)
         x0=q.ix*12+col*q.cw*12; e1=q.w*12+2-x0 if col==q.cols-1 or q.cols==1 else q.cw*12-2
         lead=(12 if f&4 else 0)+(12 if f&2 else 0)+(12 if f&0x20 else 0)
-        two=f&(8|0x10|0x40|0x100)
+        two=follow(v,p,f)
         for s,pw,t,ind,x,mx in item_texts(v,p):
             if s==1: yield p,s,pw,t,ind,x0+lead+x,(q.cw*12-3 if two else e1)-lead-x,mx
             else: yield p,s,pw,t,ind,x0+q.cw*12+x,q.w*12+2-x0-q.cw*12-x if q.cols==1 or col==q.cols-1 else 99,mx
 
 # hand-set windows: (module, address) -> changed fields
 WIN={
+ # keyboard grids
+ ('3',0x80180c94):dict(skip=1),('3',0x80180f90):dict(skip=1),
  # tab rows of the map editors: five entries in three columns of two
  ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
  ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
@@ -87,11 +98,13 @@ WIN={
 }
 def setw(v,a,x):
     m=v.mod(a); m.put(a,struct.pack('<I',x))
-def fit(v,m,measure,ja,log=None):
+def fit(v,m,measure,ja,log=None,cols=None):
     """widen the windows of module m so every text fits. measure(bytes)->px; ja(addr of pointer word)->original text or None"""
-    cols={}
+    if cols is None: cols={}
     for q in find(v,m):
-        O=WIN.get((m.name,q.a),{}); q0=(q.w,q.cw,q.x); d1=0; T=[]
+        O=WIN.get((m.name,q.a),{})
+        if O.get('skip'): continue
+        q0=(q.w,q.cw,q.x); d1=0; T=[]
         over=lambda: [(k,p,s,w-room) for k,p,s,w,room in ((k,p,s,width(v,t,ind),room) for k,(p,s,pw,t,ind,x,room,mx) in enumerate(cells(v,q))) if w and w>room]
         def width(v,t,ind):
             a=(v.w(t) if v.mod(t) else None) if ind else t
@@ -104,13 +117,18 @@ def fit(v,m,measure,ja,log=None):
         if 'cw' in O: d1=O['cw']-q.cw; q.cw=O['cw']
         else:
             for k,p,s,n in over():               # texts followed by something else in their row
-                if s==1 and p in q.items and (v.w(p)>>5&(8|0x10|0x40|0x100) or not last(p)): d1=max(d1,-(-n//12))
+                if s==1 and p in q.items and (follow(v,p,v.w(p)>>5) or not last(p)): d1=max(d1,-(-n//12))
             q.cw+=d1
         if 'w' in O: q.w=O['w']
         else:
-            q.w=max(q.w,min(lim,q.ix+q.cw+1)) if d1 and q.cols==1 and any(v.w(p)>>5&(8|0x10|0x40|0x100) for p in q.items) else q.w
+            q.w=max(q.w,min(lim,q.ix+q.cw+1)) if d1 and q.cols==1 and any(follow(v,p,v.w(p)>>5) for p in q.items) else q.w
             if d1 and q.cols==1: q.w=min(lim,q.w+(q0[0]-q0[1]-(q.w-q.cw) if q.w-q.cw<q0[0]-q0[1] else 0))
             while q.w<lim and over(): q.w+=1
+        while q.cols>1 and q.w>q0[0] and 'cw' not in O and q.cw>4:      # close the gap between columns before growing wider
+            k=(q.w,q.cw); q.cw-=1; q.w=q0[0]
+            while q.w<k[0] and over(): q.w+=1
+            if over() or q.w==k[0]: q.w,q.cw=k; break
+        d1=q.cw-q0[1]
         bad=over()
         if bad and log and not O.get('ok'): log('window %x: %d px too narrow at %d cells, column %d: %s'%(q.a,max(x[3] for x in bad),q.w,q.cw,['%x'%x[1] for x in bad][:4]))
         if (q.w,q.cw)!=q0[:2] or O:
@@ -128,7 +146,10 @@ def fit(v,m,measure,ja,log=None):
         f=v.w(p)>>5; b=v.text(t)
         if not f&0x40 or not f&1: continue
         o=0x1c if f&0x120==0x120 else 0x14; n=v.w(p+o)
-        en=b.decode('cp932'); g0=gap(j); g1=en.index('\u3000')
+        en=b.decode('cp932'); g0=gap(j); g1=en.find('\u3000')
+        if g1<0:
+            if log: log('no gap: item %x %s | %s'%(p,j,en))
+            continue
         off=((n<<11)&0xffffffff)>>22; off-=1024*(off>>9)
         new=off+measure(en[:g1].encode('cp932'))-measure(j[:g0].encode('cp932'))-cols.get(p,0)*12
         assert -512<=new<512; setw(v,p+o,n&~(0x3ff<<11)|(new&0x3ff)<<11)

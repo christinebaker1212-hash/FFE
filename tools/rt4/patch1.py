@@ -15,6 +15,15 @@ P={'exe':[
  # game title in sprite letters, subtitle centred by its pixel width
  (0x80034f7c,' j rt_title\n nop'),
  (0x800352d0,' jal rt_strw2'),
+ # save titles: fields padded with one-byte spaces
+ *[(a,' addiu v1,zero,0x20') for a in(0x80025250,0x80025254,0x800252d4,0x800252d8,0x80035b88,0x80035b8c,0x80035c0c,0x80035c10)],
+ # memory card utility: wider message box, room for longer texts (code buffers), free block count in one-byte digits
+ (0x80020978,' addiu a1,zero,0x2c'),(0x800209c0,' addiu a1,zero,0xa8'),
+ (0x800225d0,' addiu s1,s1,0x220'),(0x800209e4,' addiu a1,zero,0x130'),(0x8002265c,' addiu a2,zero,0x220'),
+ (0x80022b54,' addiu a0,a0,-0x6ef8'),(0x80022b5c,' addiu a2,zero,0x110'),
+ (0x80022240,' addiu v1,v1,0x30\n nop'),(0x8002224c,' nop\n j 0x80022264\n sb v1,13(v0)'),
+ (0x8002225c,' addiu v0,zero,0x20\n sb v0,13(v1)'),
+ (0x8002229c,' addiu v1,v1,0x30\n nop'),(0x800222a8,' nop\n sb v1,14(v0)'),
 ],
 '1':[
  # message lines hold up to 33 codes: line stride 0x11 -> 0x22 codes

@@ -115,7 +115,8 @@ u32 rt_draw(s32 x,s32 y,const u16 *k,u32 *env,u32 maxcols){
                 for(j=k;(e=*j)<0x2f4 && (e=code_ch(e))!=' ' && e<0x100;j++) w+=cadv(e);
                 if((s32)w>max) w=cadv(i);
             }
-            if(q.px && q.px+(s32)w-1>max){ pos_reset(&q); y+=lh; lines++; }
+            X=q.run>1&&q.px<q.cells*6?q.cells*6:q.px;
+            if(q.px && X+(s32)w-1>max){ pos_reset(&q); y+=lh; lines++; }
         }
         word=i>=0x100;
         pos_snap(&q);
