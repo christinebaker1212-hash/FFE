@@ -243,6 +243,12 @@ def insert(C, key, R, limit):
         x = encode(R['%s:%04X' % (key, s)]['en'], code, other)
         if x not in at: at[x] = F.add(x)
         new[base + s] = at[x]
+    if st[5] in ('menu06', 'menu201'):          # a grey palette behind the ones this screen loads
+        t = b.find(struct.pack('<I', base + T[0][0])); L = [m.start() for m in re.finditer(rb'\x33\x10\xc0\x00.\x1f\x1f\x1f', b, re.S) if m.start() < t]; l = L[-1]; n = b[l + 4]
+        p = struct.unpack_from('<I', b, l + 8)[0] - base; F.d[l + 4] = n + 1
+        struct.pack_into('<I', F.d, l + 8, F.add(b[p:p + n * 32] + struct.pack('<16H', 0, *(0x8000 | round(v * 28 / 15) * 0x421 for v in range(1, 16))), 4))
+        q = b.find(b'\x10\x80\x6e\x00\x00\x0c', t) if st[5] == 'menu06' else b.rfind(b'\x10\x80\x6e\x00\x00\x0c', 0, t); assert abs(q - t) < 32
+        struct.pack_into('<H', F.d, q + 4, 0xc00 | n << 4)
     hit = set()
     for o in range(0, len(b) - 3, 4):
         w = struct.unpack_from('<I', b, o)[0]
