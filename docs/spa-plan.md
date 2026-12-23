@@ -246,7 +246,8 @@ the owner's ROM byte for byte.
     CC's big cycles. The waterfall now also shows the sprites behind it through its holes, as the NGPC (the
     holes' colour became colour 0 of its palette).
   - Cost: the cycling colours cannot share a palette entry with equal still ones, so a few cells lose a
-    colour (NSI: the tan line at the waterfall's foot is pale).
+    colour (NSI's tan line at the waterfall's foot now has its own: build.py `LOCAL_PALS`, a palette
+    hardly used near a place, swapped for the place's colours while the camera shows it: bgc.s bgc_tick's end).
   - Not animated yet (too few pixels to win a palette: they stand still in their first state): Secret Plant
     2's green lamp (cycle $124, 462 pixels), Cosmic Casino's red / yellow lamp ($1AA) and two of the three
     colours of its sign ($17D). To do them: tile animation (as the rings) with still colours, or a palette
@@ -314,7 +315,7 @@ and the Sonic Fandom wiki's article (read through its MediaWiki API); every mech
 against the disassembly before it is written. Status: [x] done, [~] partly, [ ] to do.
 - [x] Sonic's moves and physics (spin jump, Sonic spin, spin dash), rings, 100 rings = 1UP, lives,
   star posts, item boxes (Super Ring, Shield, 1UP, Power Sneaker, Invincible Protect) [~ visuals of
-  shield / invincibility / sneakers], ring loss on a hit [ ] (scattered rings), time over at 10 min
+  shield / invincibility / sneakers], ring loss on a hit [x], time over at 10 min
 - [x] Music and sound effects (our driver; title, levels, jingles) [~ objects' sounds]
 - [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
   (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
@@ -1038,4 +1039,5 @@ checked off with what was done.
   400 steps with the hit in them. Their colours: the NGPC has 16 object palettes, we share 4, so the palette of owners
   who are all off the view is lent to $1B while a scattered ring or its sparkle shows (objcc.s `ln_get` / `ln_tick`,
   slot bytes' bit 6), and given back when an owner comes near or the last ring goes; test: `test/lnchk.py`.
-  Left: a lag frame at some hits (NSI 1, NSI 2, Last Utopia).
+  Left: a lag frame at some hits (NSI 1, NSI 2, Last Utopia): steps of 300-315 lines with
+  18 objects and the level scrolling fast, spread over everything (do_anim 22, obj_blk 12, coll_gen 10 lines).

@@ -2667,36 +2667,45 @@ lr_init:
 ; LostRing_Main: gone at the end of its time or off the screen (the camera +- 40); touched once touchable: a ring
 ; (AddRings 1, the sound $9A) and the sparkle; falling at $18 a step, bouncing off the floor at 3/4 of its speed;
 ; shown every other step (+38)
-lr_main:    ld a, $3A
-            call og16
-            dec hl
-            ld d, h
-            ld e, l
-            ld a, $3A
-            call os16
-            ld a, d
-            or e
+lr_main:    ldh a, [oz + 1]                 ; (up to 8 of them a step: straight at the object's bytes)
+            ld h, a
+            ldh a, [oz]
+            or $3A
+            ld l, a
+            ld a, [hl]
+            sub 1
+            ld [hl+], a
+            ld c, a
+            ld a, [hl]
+            sbc a, 0
+            ld [hl], a
+            or c
             jr z, .gone
-            ld a, $12                       ; (GetCameraPos: the step before's camera)
-            call og16
+            ld a, l                         ; (GetCameraPos: the step before's camera)
+            and $80
+            or $12
+            ld l, a
             ld a, [ncam_x]
-            ld e, a
+            ld c, a
             ld a, [ncam_x + 1]
-            ld d, a
+            ld b, a
             call .rel
             cp $F0
             jr nc, .gone
-            ld a, $16
-            call og16
+            ld a, l
+            add a, $16 - $13
+            ld l, a
             ld a, [ncam_y]
-            ld e, a
+            ld c, a
             ld a, [ncam_y + 1]
-            ld d, a
+            ld b, a
             call .rel
             cp $E8
             jr nc, .gone
-            ld a, $39
-            call ozf
+            ld a, l
+            and $80
+            or $39
+            ld l, a
             ld a, [hl]
             and a
             jr z, .t
@@ -2716,22 +2725,30 @@ lr_main:    ld a, $3A
             ld a, 1
             call pal_rem
             jp obj_kill
-; HL - DE + 40 (X / Y on the screen, the original's 16 bits) -> HL; A = its low byte, H must be 0
-.rel:       ld a, l
-            sub e
-            ld l, a
-            ld a, h
-            sbc d
-            ld h, a
-            ld de, $28
-            add hl, de
-            ld a, h
-            and a
-            ld a, l
+; [HL] - BC + 40 (X / Y on the screen): A its low byte, $FF when over 8 bits; HL on by one
+.rel:       ld a, [hl+]
+            sub c
+            ld e, a
+            ld a, [hl]
+            sbc a, b
+            ld d, a
+            ld a, e
+            add a, $28
+            ld e, a
+            ld a, d
+            adc a, 0
+            ld a, e
             ret z
             ld a, $FF
             ret
-.mv:        ld hl, o_land                   ; Obj_LandOnFloor (objs.s, bank OBJB): Y speed -(Y) x 3/4
+.mv:        ldh a, [oz + 1]                 ; Obj_LandOnFloor (objs.s, bank OBJB; falling only): Y speed -(Y) x 3/4
+            ld h, a
+            ldh a, [oz]
+            or $1D
+            ld l, a
+            bit 7, [hl]
+            jr z, .g
+            ld hl, o_land
             ld a, OBJB
             call far_call
             jr nc, .g
@@ -2754,37 +2771,45 @@ lr_main:    ld a, $3A
             ld e, l
             ld a, $1C
             call os16
-.g:         ld a, $1C                       ; gravity: $18 down (Y up)
-            call og16
-            ld de, -$18
-            add hl, de
-            ld d, h
-            ld e, l
-            ld a, $1C
-            call os16
-            call obj_addspd
-            ld a, $14                       ; shown every other step
-            call ozf
+.g:         ldh a, [oz + 1]                 ; gravity: $18 down (Y up)
+            ld h, a
+            ldh a, [oz]
+            or $1C
+            ld l, a
             ld a, [hl]
-            and $E7
+            sub $18
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, 0
             ld [hl], a
-            ld a, $38
-            call ozf
+            call obj_addspd
+            ldh a, [oz + 1]                 ; shown every other step
+            ld h, a
+            ldh a, [oz]
+            or $38
+            ld l, a
             dec [hl]
+            ld b, 0
             jr nz, .a
             ld [hl], 2
-            ld a, $14
-            call ozf
-            set 4, [hl]
-.a:         ld a, [sprq_n]                  ; (priority bits 0: the NGPC shows no sprite: no request kept)
-            push af
-            call o_anim
-            ld a, $14
-            call og8
-            and $18
-            pop bc
-            ret nz
+            ld b, $10
+.a:         ld a, l
+            and $80
+            or $14
+            ld l, a
+            ld a, [hl]
+            and $E7
+            or b
+            ld [hl], a
             ld a, b
+            and a
+            jp nz, o_anim
+            ld a, [sprq_n]                  ; (priority bits 0: the NGPC shows no sprite: the animation's step only,
+            push af                         ;   the requests refused as if the list were full)
+            ld a, SPRQ_MAX
+            ld [sprq_n], a
+            call o_anim
+            pop af
             ld [sprq_n], a
             ret
 
