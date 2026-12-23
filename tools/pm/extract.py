@@ -19,6 +19,9 @@ def cmdlen(d,o,g):
     if b==0x50: return 1
     if b in M: return 1+M[b][1]
     return chars(d,o+1,codes(g))[2]-o
+def codeish(b):
+    """leading commands that are really the end of the code in front of a text"""
+    return b'\xc3\x58' in b or all(x>=0xb for x in b)
 def scan(d,g):
     refs=[set() for _ in range(len(d)//0x4000)]
     for b in range(len(refs)):
@@ -30,6 +33,11 @@ def scan(d,g):
         if not(r and r['kana']>=1): o+=1; continue
         b=o>>14; A=lambda o:(o&0x3fff)|(0x4000 if b else 0)
         end=o+r['len']; c=o; got=None
+        # code in front of a text can look like commands (jp $0F58 = C3 58 0F, then 00): when the
+        # first 00 itself is referenced, the text starts there
+        z=o
+        while d[z] not in(0,0x50) and z<end: z+=cmdlen(d,z,g)
+        if z<end and d[z]==0 and codeish(d[o:z]) and A(z) in refs[b] and stream(d,z,g)['kana']>=1: c=z
         while c<end:
             if A(c) in refs[b]:
                 rr=stream(d,c,g)
@@ -66,8 +74,12 @@ if __name__=='__main__':
             r=rows.setdefault(v['ja'],dict(id=0,ja=v['ja'],en='',where={}))
             r['where'].setdefault(g,[]).append('%x'%o)
     nid=max([r['id'] for r in old.values()],default=0)
+    used=set()
     for ja,r in rows.items():
-        if ja in old: r['id']=old[ja]['id']; r['en']=old[ja]['en']
+        c=[old[p+ja] for p in('','{BCD}{SFX0F}','{SFX0F}','{BCD}','{SFX11}','{SFX0B}','{SFX14}','{SFX10}','{DOTS}','{SFX0F}{DOTS}','{RAM}{BCD}{SFX0F}')
+           if p+ja in old and (not p or p+ja not in rows) and old[p+ja]['id'] not in used]
+        if c: old[ja]=min(c,key=lambda q:q['id'])
+        if ja in old: r['id']=old[ja]['id']; r['en']=old[ja]['en']; used.add(r['id'])
         else: nid+=1; r['id']=nid
     rows=sorted(rows.values(),key=lambda r:r['id'])
     os.makedirs(os.path.dirname(OUT),exist_ok=True)
