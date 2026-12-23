@@ -1,0 +1,3504 @@
+{
+"pokemon": [
+[
+"フシギダネ",
+"Fushigidane"
+],
+[
+"フシギソウ",
+"Fushigisou"
+],
+[
+"フシギバナ",
+"Fushigibana"
+],
+[
+"ヒトカゲ",
+"Hitokage"
+],
+[
+"リザード",
+"Lizard"
+],
+[
+"リザードン",
+"Lizardon"
+],
+[
+"ゼニガメ",
+"Zenigame"
+],
+[
+"カメール",
+"Kameil"
+],
+[
+"カメックス",
+"Kamex"
+],
+[
+"キャタピー",
+"Caterpie"
+],
+[
+"トランセル",
+"Transel"
+],
+[
+"バタフリー",
+"Butterfree"
+],
+[
+"ビードル",
+"Beedle"
+],
+[
+"コクーン",
+"Cocoon"
+],
+[
+"スピアー",
+"Spear"
+],
+[
+"ポッポ",
+"Poppo"
+],
+[
+"ピジョン",
+"Pigeon"
+],
+[
+"ピジョット",
+"Pigeot"
+],
+[
+"コラッタ",
+"Koratta"
+],
+[
+"ラッタ",
+"Ratta"
+],
+[
+"オニスズメ",
+"Onisuzume"
+],
+[
+"オニドリル",
+"Onidrill"
+],
+[
+"アーボ",
+"Arbo"
+],
+[
+"アーボック",
+"Arbok"
+],
+[
+"ピカチュウ",
+"Pikachu"
+],
+[
+"ライチュウ",
+"Raichu"
+],
+[
+"サンド",
+"Sand"
+],
+[
+"サンドパン",
+"Sandpan"
+],
+[
+"ニドラン♀",
+"Nidoran♀"
+],
+[
+"ニドリーナ",
+"Nidorina"
+],
+[
+"ニドクイン",
+"Nidoqueen"
+],
+[
+"ニドラン♂",
+"Nidoran♂"
+],
+[
+"ニドリーノ",
+"Nidorino"
+],
+[
+"ニドキング",
+"Nidoking"
+],
+[
+"ピッピ",
+"Pippi"
+],
+[
+"ピクシー",
+"Pixy"
+],
+[
+"ロコン",
+"Rokon"
+],
+[
+"キュウコン",
+"Kyukon"
+],
+[
+"プリン",
+"Purin"
+],
+[
+"プクリン",
+"Pukurin"
+],
+[
+"ズバット",
+"Zubat"
+],
+[
+"ゴルバット",
+"Golbat"
+],
+[
+"ナゾノクサ",
+"Nazonokusa"
+],
+[
+"クサイハナ",
+"Kusaihana"
+],
+[
+"ラフレシア",
+"Rafflesia"
+],
+[
+"パラス",
+"Paras"
+],
+[
+"パラセクト",
+"Parasect"
+],
+[
+"コンパン",
+"Konpan"
+],
+[
+"モルフォン",
+"Morphon"
+],
+[
+"ディグダ",
+"Digda"
+],
+[
+"ダグトリオ",
+"Dugtrio"
+],
+[
+"ニャース",
+"Nyasu"
+],
+[
+"ぺルシアン",
+"Persian"
+],
+[
+"コダック",
+"Koduck"
+],
+[
+"ゴルダック",
+"Golduck"
+],
+[
+"マンキー",
+"Mankey"
+],
+[
+"オコリザル",
+"Okorizaru"
+],
+[
+"ガーディ",
+"Gardie"
+],
+[
+"ウインディ",
+"Windie"
+],
+[
+"ニョロモ",
+"Nyoromo"
+],
+[
+"ニョロゾ",
+"Nyorozo"
+],
+[
+"ニョロボン",
+"Nyorobon"
+],
+[
+"ケーシィ",
+"Casey"
+],
+[
+"ユンゲラー",
+"Yungeller"
+],
+[
+"フーディン",
+"Hoodin"
+],
+[
+"ワンリキー",
+"Wanriki"
+],
+[
+"ゴーリキー",
+"Goriki"
+],
+[
+"カイリキー",
+"Kairiki"
+],
+[
+"マダツボミ",
+"Madatsubomi"
+],
+[
+"ウツドン",
+"Utsudon"
+],
+[
+"ウツボット",
+"Utsubot"
+],
+[
+"メノクラゲ",
+"Menokurage"
+],
+[
+"ドククラゲ",
+"Dokukurage"
+],
+[
+"イシツブテ",
+"Ishitsubute"
+],
+[
+"ゴローン",
+"Goron"
+],
+[
+"ゴローニャ",
+"Goronya"
+],
+[
+"ポニータ",
+"Ponyta"
+],
+[
+"ギャロップ",
+"Gallop"
+],
+[
+"ヤドン",
+"Yadon"
+],
+[
+"ヤドラン",
+"Yadoran"
+],
+[
+"コイル",
+"Coil"
+],
+[
+"レアコイル",
+"Rarecoil"
+],
+[
+"カモネギ",
+"Kamonegi"
+],
+[
+"ドードー",
+"Dodo"
+],
+[
+"ドードリオ",
+"Dodorio"
+],
+[
+"パウワウ",
+"Powwow"
+],
+[
+"ジュゴン",
+"Dugong"
+],
+[
+"べトべター",
+"Betobeter"
+],
+[
+"べトべトン",
+"Betobeton"
+],
+[
+"シェルダー",
+"Shellder"
+],
+[
+"パルシェン",
+"Parshen"
+],
+[
+"ゴース",
+"Ghos"
+],
+[
+"ゴースト",
+"Ghost"
+],
+[
+"ゲンガー",
+"Gengar"
+],
+[
+"イワーク",
+"Iwark"
+],
+[
+"スリープ",
+"Sleep"
+],
+[
+"スリーパー",
+"Sleeper"
+],
+[
+"クラブ",
+"Crab"
+],
+[
+"キングラー",
+"Kingler"
+],
+[
+"ビリリダマ",
+"Biriridama"
+],
+[
+"マルマイン",
+"Marumine"
+],
+[
+"タマタマ",
+"Tamatama"
+],
+[
+"ナッシー",
+"Nassy"
+],
+[
+"カラカラ",
+"Karakara"
+],
+[
+"ガラガラ",
+"Garagara"
+],
+[
+"サワムラー",
+"Sawamurar"
+],
+[
+"エビワラー",
+"Ebiwarar"
+],
+[
+"べロリンガ",
+"Beroringa"
+],
+[
+"ドガース",
+"Dogas"
+],
+[
+"マタドガス",
+"Matadogas"
+],
+[
+"サイホーン",
+"Saihorn"
+],
+[
+"サイドン",
+"Saidon"
+],
+[
+"ラッキー",
+"Lucky"
+],
+[
+"モンジャラ",
+"Monjara"
+],
+[
+"ガルーラ",
+"Garura"
+],
+[
+"タッツー",
+"Tattsu"
+],
+[
+"シードラ",
+"Seadra"
+],
+[
+"トサキント",
+"Tosakinto"
+],
+[
+"アズマオウ",
+"Azumaou"
+],
+[
+"ヒトデマン",
+"Hitodeman"
+],
+[
+"スターミー",
+"Starmie"
+],
+[
+"バリヤード",
+"Barriyard"
+],
+[
+"ストライク",
+"Strike"
+],
+[
+"ルージュラ",
+"Rougera"
+],
+[
+"エレブー",
+"Eleboo"
+],
+[
+"ブーバー",
+"Boober"
+],
+[
+"カイロス",
+"Kairos"
+],
+[
+"ケンタロス",
+"Kentauros"
+],
+[
+"コイキング",
+"Koiking"
+],
+[
+"ギャラドス",
+"Gyarados"
+],
+[
+"ラプラス",
+"Laplace"
+],
+[
+"メタモン",
+"Metamon"
+],
+[
+"イーブイ",
+"Eevee"
+],
+[
+"シャワーズ",
+"Showers"
+],
+[
+"サンダース",
+"Thunders"
+],
+[
+"ブースター",
+"Booster"
+],
+[
+"ポリゴン",
+"Porygon"
+],
+[
+"オムナイト",
+"Omnite"
+],
+[
+"オムスター",
+"Omstar"
+],
+[
+"カブト",
+"Kabuto"
+],
+[
+"カブトプス",
+"Kabutops"
+],
+[
+"プテラ",
+"Ptera"
+],
+[
+"カビゴン",
+"Kabigon"
+],
+[
+"フリーザー",
+"Freezer"
+],
+[
+"サンダー",
+"Thunder"
+],
+[
+"ファイヤー",
+"Fire"
+],
+[
+"ミニリュウ",
+"Miniryu"
+],
+[
+"ハクリュー",
+"Hakuryu"
+],
+[
+"カイリュー",
+"Kairyu"
+],
+[
+"ミュウツー",
+"Mewtwo"
+],
+[
+"ミュウ",
+"Mew"
+],
+[
+"チコリータ",
+"Chicorita"
+],
+[
+"べイリーフ",
+"Bayleaf"
+],
+[
+"メガニウム",
+"Meganium"
+],
+[
+"ヒノアラシ",
+"Hinoarashi"
+],
+[
+"マグマラシ",
+"Magmarashi"
+],
+[
+"バクフーン",
+"Bakuphoon"
+],
+[
+"ワニノコ",
+"Waninoko"
+],
+[
+"アリゲイツ",
+"Alligates"
+],
+[
+"オーダイル",
+"Ordile"
+],
+[
+"オタチ",
+"Otachi"
+],
+[
+"オオタチ",
+"Ootachi"
+],
+[
+"ホーホー",
+"Hoho"
+],
+[
+"ヨルノズク",
+"Yorunozuku"
+],
+[
+"レディバ",
+"Ledyba"
+],
+[
+"レディアン",
+"Ledian"
+],
+[
+"イトマル",
+"Itomaru"
+],
+[
+"アリアドス",
+"Ariados"
+],
+[
+"クロバット",
+"Crobat"
+],
+[
+"チョンチー",
+"Chonchie"
+],
+[
+"ランターン",
+"Lantern"
+],
+[
+"ピチュー",
+"Pichu"
+],
+[
+"ピィ",
+"Pii"
+],
+[
+"ププリン",
+"Pupurin"
+],
+[
+"トゲピー",
+"Togepi"
+],
+[
+"トゲチック",
+"Togechick"
+],
+[
+"ネイティ",
+"Naty"
+],
+[
+"ネイティオ",
+"Natio"
+],
+[
+"メリープ",
+"Mereep"
+],
+[
+"モココ",
+"Mokoko"
+],
+[
+"デンリュウ",
+"Denryu"
+],
+[
+"キレイハナ",
+"Kireihana"
+],
+[
+"マリル",
+"Maril"
+],
+[
+"マリルリ",
+"Marilli"
+],
+[
+"ウソッキー",
+"Usokkie"
+],
+[
+"ニョロトノ",
+"Nyorotono"
+],
+[
+"ハネッコ",
+"Hanekko"
+],
+[
+"ポポッコ",
+"Popokko"
+],
+[
+"ワタッコ",
+"Watakko"
+],
+[
+"エイパム",
+"Eipam"
+],
+[
+"ヒマナッツ",
+"Himanuts"
+],
+[
+"キマワリ",
+"Kimawari"
+],
+[
+"ヤンヤンマ",
+"Yanyanma"
+],
+[
+"ウパー",
+"Upah"
+],
+[
+"ヌオー",
+"Nuoh"
+],
+[
+"エーフィ",
+"Eifie"
+],
+[
+"ブラッキー",
+"Blacky"
+],
+[
+"ヤミカラス",
+"Yamikarasu"
+],
+[
+"ヤドキング",
+"Yadoking"
+],
+[
+"ムウマ",
+"Muma"
+],
+[
+"アンノーン",
+"Unknown"
+],
+[
+"ソーナンス",
+"Sonansu"
+],
+[
+"キリンリキ",
+"Kirinriki"
+],
+[
+"クヌギダマ",
+"Kunugidama"
+],
+[
+"フォレトス",
+"Foretos"
+],
+[
+"ノコッチ",
+"Nokotchi"
+],
+[
+"グライガー",
+"Gliger"
+],
+[
+"ハガネール",
+"Haganeil"
+],
+[
+"ブルー",
+"Bullu"
+],
+[
+"グランブル",
+"Granbull"
+],
+[
+"ハリーセン",
+"Harysen"
+],
+[
+"ハッサム",
+"Hassam"
+],
+[
+"ツボツボ",
+"Tsubotsubo"
+],
+[
+"へラクロス",
+"Heracros"
+],
+[
+"ニューラ",
+"Nyula"
+],
+[
+"ヒメグマ",
+"Himeguma"
+],
+[
+"リングマ",
+"Ringuma"
+],
+[
+"マグマッグ",
+"Magmag"
+],
+[
+"マグカルゴ",
+"Magcargo"
+],
+[
+"ウリムー",
+"Urimoo"
+],
+[
+"イノムー",
+"Inomoo"
+],
+[
+"サニーゴ",
+"Sunnygo"
+],
+[
+"テッポウオ",
+"Teppouo"
+],
+[
+"オクタン",
+"Octan"
+],
+[
+"デリバード",
+"Delibird"
+],
+[
+"マンタイン",
+"Mantain"
+],
+[
+"エアームド",
+"Airmed"
+],
+[
+"デルビル",
+"Delvil"
+],
+[
+"へルガー",
+"Hellgar"
+],
+[
+"キングドラ",
+"Kingdra"
+],
+[
+"ゴマゾウ",
+"Gomazou"
+],
+[
+"ドンファン",
+"Donfan"
+],
+[
+"ポリゴン2",
+"Porygon2"
+],
+[
+"オドシシ",
+"Odoshishi"
+],
+[
+"ドーブル",
+"Doble"
+],
+[
+"バルキー",
+"Bulky"
+],
+[
+"カポエラー",
+"Kapoerer"
+],
+[
+"ムチュール",
+"Muchul"
+],
+[
+"エレキッド",
+"Elekid"
+],
+[
+"ブビィ",
+"Buby"
+],
+[
+"ミルタンク",
+"Miltank"
+],
+[
+"ハピナス",
+"Happinas"
+],
+[
+"ライコウ",
+"Raikou"
+],
+[
+"エンテイ",
+"Entei"
+],
+[
+"スイクン",
+"Suikun"
+],
+[
+"ヨーギラス",
+"Yogiras"
+],
+[
+"サナギラス",
+"Sanagiras"
+],
+[
+"バンギラス",
+"Bangiras"
+],
+[
+"ルギア",
+"Lugia"
+],
+[
+"ホウオウ",
+"Houou"
+],
+[
+"セレビィ",
+"Celebi"
+],
+[
+"けつばん",
+"Missing No."
+]
+],
+"moves": [
+[
+"はたく",
+"Slap"
+],
+[
+"からてチョップ",
+"Karate Chop"
+],
+[
+"おうふくビンタ",
+"Two-Way Slap"
+],
+[
+"れんぞくパンチ",
+"Flurry Punch"
+],
+[
+"メガトンパンチ",
+"Megaton Punch"
+],
+[
+"ネコにこばん",
+"Coins to a Cat"
+],
+[
+"ほのおのパンチ",
+"Fire Punch"
+],
+[
+"れいとうパンチ",
+"Freeze Punch"
+],
+[
+"かみなリパンチ",
+"Lightning Punch"
+],
+[
+"ひっかく",
+"Scratch"
+],
+[
+"はさむ",
+"Pinch"
+],
+[
+"ハサミギロチン",
+"Pincer Guillotine"
+],
+[
+"かまいたち",
+"Cutting Wind"
+],
+[
+"つるぎのまい",
+"Sword Dance"
+],
+[
+"いあいぎリ",
+"Iai Slash"
+],
+[
+"かぜおこし",
+"Raise Wind"
+],
+[
+"つばさでうつ",
+"Wing Strike"
+],
+[
+"ふきとばし",
+"Blow Away"
+],
+[
+"そらをとぶ",
+"Fly"
+],
+[
+"しめつける",
+"Squeeze"
+],
+[
+"たたきつける",
+"Slam"
+],
+[
+"つるのムチ",
+"Vine Whip"
+],
+[
+"ふみつけ",
+"Stomp"
+],
+[
+"にどげリ",
+"Double Kick"
+],
+[
+"メガトンキック",
+"Megaton Kick"
+],
+[
+"とびげリ",
+"Jump Kick"
+],
+[
+"まわしげリ",
+"Roundhouse Kick"
+],
+[
+"すなかけ",
+"Sand Throw"
+],
+[
+"ずつき",
+"Headbutt"
+],
+[
+"つのでつく",
+"Horn Thrust"
+],
+[
+"みだれづき",
+"Wild Thrusts"
+],
+[
+"つのドリル",
+"Horn Drill"
+],
+[
+"たいあたリ",
+"Tackle"
+],
+[
+"のしかかリ",
+"Body Press"
+],
+[
+"まきつく",
+"Wrap Around"
+],
+[
+"とっしん",
+"Rush"
+],
+[
+"あばれる",
+"Rampage"
+],
+[
+"すてみタックル",
+"Reckless Tackle"
+],
+[
+"しっぽをふる",
+"Tail Wag"
+],
+[
+"どくばリ",
+"Poison Needle"
+],
+[
+"ダブルニードル",
+"Double Needle"
+],
+[
+"ミサイルばリ",
+"Missile Needle"
+],
+[
+"にらみつける",
+"Glare"
+],
+[
+"かみつく",
+"Bite"
+],
+[
+"なきごえ",
+"Cry"
+],
+[
+"ほえる",
+"Roar"
+],
+[
+"うたう",
+"Sing"
+],
+[
+"ちょうおんぱ",
+"Ultrasound"
+],
+[
+"ソニックブーム",
+"Sonic Boom"
+],
+[
+"かなしばリ",
+"Spellbind"
+],
+[
+"ようかいえき",
+"Dissolving Acid"
+],
+[
+"ひのこ",
+"Embers"
+],
+[
+"かえんほうしゃ",
+"Flamethrower"
+],
+[
+"しろいきリ",
+"White Mist"
+],
+[
+"みずでっぽう",
+"Water Gun"
+],
+[
+"ハイドロポンプ",
+"Hydro Pump"
+],
+[
+"なみのリ",
+"Surf"
+],
+[
+"れいとうビーム",
+"Freeze Beam"
+],
+[
+"ふぶき",
+"Blizzard"
+],
+[
+"サイケこうせん",
+"Psychedelic Ray"
+],
+[
+"バブルこうせん",
+"Bubble Ray"
+],
+[
+"オーロラビーム",
+"Aurora Beam"
+],
+[
+"はかいこうせん",
+"Destruction Ray"
+],
+[
+"つつく",
+"Peck"
+],
+[
+"ドリルくちばし",
+"Drill Beak"
+],
+[
+"じごくぐるま",
+"Hell Wheel"
+],
+[
+"けたぐリ",
+"Ankle Kick"
+],
+[
+"カウンター",
+"Counter"
+],
+[
+"ちきゅうなげ",
+"Earth Throw"
+],
+[
+"かいリき",
+"Mighty Strength"
+],
+[
+"すいとる",
+"Absorb"
+],
+[
+"メガドレイン",
+"Mega Drain"
+],
+[
+"やどリぎのタネ",
+"Mistletoe Seed"
+],
+[
+"せいちょう",
+"Growth"
+],
+[
+"はっぱカッター",
+"Leaf Cutter"
+],
+[
+"ソーラービーム",
+"Solar Beam"
+],
+[
+"どくのこな",
+"Poison Powder"
+],
+[
+"しびれごな",
+"Numbing Powder"
+],
+[
+"ねむリごな",
+"Sleep Powder"
+],
+[
+"はなびらのまい",
+"Petal Dance"
+],
+[
+"いとをはく",
+"Spew Thread"
+],
+[
+"リゅうのいかリ",
+"Dragon's Rage"
+],
+[
+"ほのおのうず",
+"Flame Vortex"
+],
+[
+"でんきショック",
+"Electric Shock"
+],
+[
+"10まんボルト",
+"100000 Volts"
+],
+[
+"でんじは",
+"Electro Wave"
+],
+[
+"かみなリ",
+"Lightning"
+],
+[
+"いわおとし",
+"Rock Drop"
+],
+[
+"じしん",
+"Earthquake"
+],
+[
+"じわれ",
+"Fissure"
+],
+[
+"あなをほる",
+"Dig"
+],
+[
+"どくどく",
+"Toxic"
+],
+[
+"ねんリき",
+"Telekinesis"
+],
+[
+"サイコキネシス",
+"Psychokinesis"
+],
+[
+"さいみんじゅつ",
+"Hypnosis"
+],
+[
+"ヨガのポーズ",
+"Yoga Pose"
+],
+[
+"こうそくいどう",
+"Rapid Movement"
+],
+[
+"でんこうせっか",
+"Lightning Speed"
+],
+[
+"いかリ",
+"Rage"
+],
+[
+"テレポート",
+"Teleport"
+],
+[
+"ナイトへッド",
+"Night Head"
+],
+[
+"ものまね",
+"Mimic"
+],
+[
+"いやなおと",
+"Nasty Noise"
+],
+[
+"かげぶんしん",
+"Shadow Clones"
+],
+[
+"じこさいせい",
+"Self-Renewal"
+],
+[
+"かたくなる",
+"Harden"
+],
+[
+"ちいさくなる",
+"Shrink"
+],
+[
+"えんまく",
+"Smokescreen"
+],
+[
+"あやしいひかリ",
+"Eerie Light"
+],
+[
+"からにこもる",
+"Hide in Shell"
+],
+[
+"まるくなる",
+"Curl Up"
+],
+[
+"バリアー",
+"Barrier"
+],
+[
+"ひかリのかべ",
+"Wall of Light"
+],
+[
+"くろいきリ",
+"Black Mist"
+],
+[
+"リフレクター",
+"Reflector"
+],
+[
+"きあいだめ",
+"Psych Up"
+],
+[
+"がまん",
+"Bear It"
+],
+[
+"ゆびをふる",
+"Finger Wag"
+],
+[
+"オウムがえし",
+"Parroting"
+],
+[
+"じばく",
+"Self-Destruct"
+],
+[
+"タマゴばくだん",
+"Egg Bomb"
+],
+[
+"したでなめる",
+"Tongue Lick"
+],
+[
+"スモッグ",
+"Smog"
+],
+[
+"へドロこうげき",
+"Sludge Attack"
+],
+[
+"ホネこんぼう",
+"Bone Club"
+],
+[
+"だいもんじ",
+"Daimonji"
+],
+[
+"たきのぼリ",
+"Waterfall Climb"
+],
+[
+"からではさむ",
+"Shell Clamp"
+],
+[
+"スピードスター",
+"Speed Star"
+],
+[
+"ロケットずつき",
+"Rocket Headbutt"
+],
+[
+"とげキャノン",
+"Spike Cannon"
+],
+[
+"からみつく",
+"Entangle"
+],
+[
+"ドわすれ",
+"Memory Lapse"
+],
+[
+"スプーンまげ",
+"Spoon Bend"
+],
+[
+"タマゴうみ",
+"Lay Egg"
+],
+[
+"とびひざげリ",
+"Flying Knee"
+],
+[
+"へびにらみ",
+"Snake Stare"
+],
+[
+"ゆめくい",
+"Dream Eating"
+],
+[
+"どくガス",
+"Poison Gas"
+],
+[
+"たまなげ",
+"Ball Throw"
+],
+[
+"きゅうけつ",
+"Blood Suck"
+],
+[
+"あくまのキッス",
+"Devil's Kiss"
+],
+[
+"ゴッドバード",
+"God Bird"
+],
+[
+"へんしん",
+"Transform"
+],
+[
+"あわ",
+"Bubbles"
+],
+[
+"ピヨピヨパンチ",
+"Dizzy Punch"
+],
+[
+"キノコのほうし",
+"Mushroom Spores"
+],
+[
+"フラッシュ",
+"Flash"
+],
+[
+"サイコウェーブ",
+"Psycho Wave"
+],
+[
+"はねる",
+"Flop"
+],
+[
+"とける",
+"Melt"
+],
+[
+"クラブハンマー",
+"Crab Hammer"
+],
+[
+"だいばくはつ",
+"Huge Explosion"
+],
+[
+"みだれひっかき",
+"Wild Scratches"
+],
+[
+"ホネブーメラン",
+"Bone Boomerang"
+],
+[
+"ねむる",
+"Slumber"
+],
+[
+"いわなだれ",
+"Rock Avalanche"
+],
+[
+"ひっさつまえば",
+"Killer Incisors"
+],
+[
+"かくばる",
+"Go Angular"
+],
+[
+"テクスチャー",
+"Texture"
+],
+[
+"トライアタック",
+"Tri Attack"
+],
+[
+"いかリのまえば",
+"Raging Incisors"
+],
+[
+"きリさく",
+"Slash"
+],
+[
+"みがわリ",
+"Substitute"
+],
+[
+"わるあがき",
+"Futile Struggle"
+],
+[
+"スケッチ",
+"Sketch"
+],
+[
+"トリプルキック",
+"Triple Kick"
+],
+[
+"どろぼう",
+"Thief"
+],
+[
+"クモのす",
+"Spider Web"
+],
+[
+"こころのめ",
+"Mind's Eye"
+],
+[
+"あくむ",
+"Nightmare"
+],
+[
+"かえんぐるま",
+"Flame Wheel"
+],
+[
+"いびき",
+"Snore"
+],
+[
+"のろい",
+"Curse"
+],
+[
+"じたばた",
+"Flail"
+],
+[
+"テクスチャー2",
+"Texture 2"
+],
+[
+"エアロブラスト",
+"Aeroblast"
+],
+[
+"わたほうし",
+"Cotton Spores"
+],
+[
+"きしかいせい",
+"Resurgence"
+],
+[
+"うらみ",
+"Grudge"
+],
+[
+"こなゆき",
+"Powder Snow"
+],
+[
+"まもる",
+"Protect"
+],
+[
+"マッハパンチ",
+"Mach Punch"
+],
+[
+"こわいかお",
+"Scary Face"
+],
+[
+"だましうち",
+"Sneak Attack"
+],
+[
+"てんしのキッス",
+"Angel's Kiss"
+],
+[
+"はらだいこ",
+"Belly Drum"
+],
+[
+"へドロばくだん",
+"Sludge Bomb"
+],
+[
+"どろかけ",
+"Mud Throw"
+],
+[
+"オクタンほう",
+"Octan Cannon"
+],
+[
+"まきびし",
+"Caltrops"
+],
+[
+"でんじほう",
+"Electro Cannon"
+],
+[
+"みやぶる",
+"See Through"
+],
+[
+"みちづれ",
+"Take You With Me"
+],
+[
+"ほろびのうた",
+"Song of Ruin"
+],
+[
+"こごえるかぜ",
+"Freezing Wind"
+],
+[
+"みきリ",
+"Anticipate"
+],
+[
+"ボーンラッシュ",
+"Bone Rush"
+],
+[
+"ロックオン",
+"Lock On"
+],
+[
+"げきリん",
+"Wrath"
+],
+[
+"すなあらし",
+"Sandstorm"
+],
+[
+"ギガドレイン",
+"Giga Drain"
+],
+[
+"こらえる",
+"Hold Out"
+],
+[
+"あまえる",
+"Act Spoiled"
+],
+[
+"ころがる",
+"Roll"
+],
+[
+"みねうち",
+"Blunt-Edge Strike"
+],
+[
+"いばる",
+"Swagger"
+],
+[
+"ミルクのみ",
+"Drink Milk"
+],
+[
+"スパーク",
+"Spark"
+],
+[
+"れんぞくぎリ",
+"Flurry Cut"
+],
+[
+"はがねのつばさ",
+"Steel Wings"
+],
+[
+"くろいまなざし",
+"Black Gaze"
+],
+[
+"メロメロ",
+"Lovestruck"
+],
+[
+"ねごと",
+"Sleep Talk"
+],
+[
+"いやしのすず",
+"Healing Bell"
+],
+[
+"おんがえし",
+"Repay Kindness"
+],
+[
+"プレゼント",
+"Present"
+],
+[
+"やつあたリ",
+"Vent Anger"
+],
+[
+"しんぴのまもリ",
+"Mystic Protection"
+],
+[
+"いたみわけ",
+"Share the Pain"
+],
+[
+"せいなるほのお",
+"Sacred Fire"
+],
+[
+"マグニチュード",
+"Magnitude"
+],
+[
+"ばくれつパンチ",
+"Explosive Punch"
+],
+[
+"メガホーン",
+"Mega Horn"
+],
+[
+"リゅうのいぶき",
+"Dragon's Breath"
+],
+[
+"バトンタッチ",
+"Baton Touch"
+],
+[
+"アンコール",
+"Encore"
+],
+[
+"おいうち",
+"Pursue"
+],
+[
+"こうそくスピン",
+"High-Speed Spin"
+],
+[
+"あまいかおリ",
+"Sweet Scent"
+],
+[
+"アイアンテール",
+"Iron Tail"
+],
+[
+"メタルクロー",
+"Metal Claw"
+],
+[
+"あてみなげ",
+"Atemi Throw"
+],
+[
+"あさのひざし",
+"Morning Sunlight"
+],
+[
+"こうごうせい",
+"Photosynthesis"
+],
+[
+"つきのひかリ",
+"Moonlight"
+],
+[
+"めざめるパワー",
+"Awakening Power"
+],
+[
+"クロスチョップ",
+"Cross Chop"
+],
+[
+"たつまき",
+"Tornado"
+],
+[
+"あまごい",
+"Pray for Rain"
+],
+[
+"にほんばれ",
+"Cloudless Sky"
+],
+[
+"かみくだく",
+"Crunch"
+],
+[
+"ミラーコート",
+"Mirror Coat"
+],
+[
+"じこあんじ",
+"Autosuggestion"
+],
+[
+"しんそく",
+"Godspeed"
+],
+[
+"げんしのちから",
+"Primeval Power"
+],
+[
+"シャドーボール",
+"Shadow Ball"
+],
+[
+"みらいよち",
+"Precognition"
+],
+[
+"いわくだき",
+"Rock Crush"
+],
+[
+"うずしお",
+"Whirlpool"
+],
+[
+"ふくろだたき",
+"Gang Beating"
+]
+],
+"items": [
+[
+"マスターボール",
+"Master Ball"
+],
+[
+"ハイパーボール",
+"Hyper Ball"
+],
+[
+"スーパーボール",
+"Super Ball"
+],
+[
+"モンスターボール",
+"Monster Ball"
+],
+[
+"タウンマップ",
+"Town Map"
+],
+[
+"じてんしゃ",
+"Bicycle"
+],
+[
+"?????",
+"?????"
+],
+[
+"サファリボール",
+"Safari Ball"
+],
+[
+"ポケモンずかん",
+"Pokémon Encyclopedia"
+],
+[
+"つきのいし",
+"Moon Stone"
+],
+[
+"どくけし",
+"Antidote"
+],
+[
+"やけどなおし",
+"Burn Cure"
+],
+[
+"こおリなおし",
+"Freeze Cure"
+],
+[
+"ねむけざまし",
+"Wake-Up Aid"
+],
+[
+"まひなおし",
+"Paralysis Cure"
+],
+[
+"かいふくのくすリ",
+"Recovery Medicine"
+],
+[
+"まんたんのくすリ",
+"Full-Up Medicine"
+],
+[
+"すごいキズぐすリ",
+"Great Wound Salve"
+],
+[
+"いいキズぐすリ",
+"Good Wound Salve"
+],
+[
+"キズぐすリ",
+"Wound Salve"
+],
+[
+"グレーバッジ",
+"Gray Badge"
+],
+[
+"ブルーバッジ",
+"Blue Badge"
+],
+[
+"オレンジバッジ",
+"Orange Badge"
+],
+[
+"レインボーバッジ",
+"Rainbow Badge"
+],
+[
+"ピンクバッジ",
+"Pink Badge"
+],
+[
+"ゴールドバッジ",
+"Gold Badge"
+],
+[
+"クリムゾンバッジ",
+"Crimson Badge"
+],
+[
+"グリーンバッジ",
+"Green Badge"
+],
+[
+"あなぬけのヒモ",
+"Escape Rope"
+],
+[
+"むしよけスプレー",
+"Bug Spray"
+],
+[
+"ひみつのコハク",
+"Secret Amber"
+],
+[
+"ほのおのいし",
+"Fire Stone"
+],
+[
+"かみなリのいし",
+"Lightning Stone"
+],
+[
+"みずのいし",
+"Water Stone"
+],
+[
+"マックスアップ",
+"Max Up"
+],
+[
+"タウリン",
+"Taurine"
+],
+[
+"ブロムへキシン",
+"Bromhexine"
+],
+[
+"インドメタシン",
+"Indomethacin"
+],
+[
+"リゾチウム",
+"Lysotium"
+],
+[
+"ふしぎなアメ",
+"Mystery Candy"
+],
+[
+"こうらのカセキ",
+"Carapace Fossil"
+],
+[
+"かいのカセキ",
+"Seashell Fossil"
+],
+[
+"ひみつのカギ",
+"Secret Key"
+],
+[
+"ひきかえけん",
+"Exchange Voucher"
+],
+[
+"ヨクアタール",
+"Hitwell"
+],
+[
+"リーフのいし",
+"Leaf Stone"
+],
+[
+"カードキー",
+"Card Key"
+],
+[
+"きんのたま",
+"Golden Ball"
+],
+[
+"ポイントアップ",
+"Point Up"
+],
+[
+"ピッピにんぎょう",
+"Pippi Doll"
+],
+[
+"なんでもなおし",
+"Cure-All"
+],
+[
+"げんきのかけら",
+"Energy Shard"
+],
+[
+"げんきのかたまリ",
+"Energy Chunk"
+],
+[
+"エフェクトガード",
+"Effect Guard"
+],
+[
+"シルバースプレー",
+"Silver Spray"
+],
+[
+"ゴールドスプレー",
+"Gold Spray"
+],
+[
+"クリティカッター",
+"Criticutter"
+],
+[
+"コイン",
+"Coin"
+],
+[
+"おいしいみず",
+"Tasty Water"
+],
+[
+"サイコソーダ",
+"Psycho Soda"
+],
+[
+"ミックスオレ",
+"Mix au Lait"
+],
+[
+"ふねのチケット",
+"Ship Ticket"
+],
+[
+"きんのいれば",
+"Gold False Teeth"
+],
+[
+"プラスパワー",
+"Plus Power"
+],
+[
+"ディフェンダー",
+"Defender"
+],
+[
+"スピーダー",
+"Speeder"
+],
+[
+"スぺシャルアップ",
+"Special Up"
+],
+[
+"コインケース",
+"Coin Case"
+],
+[
+"おとどけもの",
+"Parcel"
+],
+[
+"ダウジングマシン",
+"Dowsing Machine"
+],
+[
+"シルフスコープ",
+"Silph Scope"
+],
+[
+"ポケモンのふえ",
+"Pokémon Flute"
+],
+[
+"エレべータのカギ",
+"Elevator Key"
+],
+[
+"がくしゅうそうち",
+"Learning Device"
+],
+[
+"ボロのつリざお",
+"Shabby Rod"
+],
+[
+"いいつリざお",
+"Good Rod"
+],
+[
+"すごいつリざお",
+"Great Rod"
+],
+[
+"ピーピーエイド",
+"PP Aid"
+],
+[
+"ピーピーリカバー",
+"PP Recover"
+],
+[
+"ピーピーエイダー",
+"PP Aider"
+],
+[
+"ピーピーマックス",
+"PP Max"
+],
+[
+"ちか2かい",
+"B2F"
+],
+[
+"ちか1かい",
+"B1F"
+],
+[
+"1かい",
+"1F"
+],
+[
+"2かい",
+"2F"
+],
+[
+"3かい",
+"3F"
+],
+[
+"4かい",
+"4F"
+],
+[
+"5かい",
+"5F"
+],
+[
+"6かい",
+"6F"
+],
+[
+"7かい",
+"7F"
+],
+[
+"8かい",
+"8F"
+],
+[
+"9かい",
+"9F"
+],
+[
+"10かい",
+"10F"
+],
+[
+"11かい",
+"11F"
+],
+[
+"ちか4かい",
+"B4F"
+],
+[
+"かみなリバッヂ",
+"Lightning Badge"
+],
+[
+"かいがらバッヂ",
+"Seashell Badge"
+],
+[
+"おじぞうバッヂ",
+"Jizo Badge"
+],
+[
+"ひかリのこな",
+"Bright Powder"
+],
+[
+"カビチュウ",
+"Kabichu"
+],
+[
+"ラッキーパンチ",
+"Lucky Punch"
+],
+[
+"メタルパウダー",
+"Metal Powder"
+],
+[
+"ぎんのはっぱ",
+"Silver Leaf"
+],
+[
+"あかいウロコ",
+"Red Scale"
+],
+[
+"ひでんのくすリ",
+"Secret Medicine"
+],
+[
+"ふしぎなタマゴ",
+"Mysterious Egg"
+],
+[
+"ぎんいろのはね",
+"Silver Feather"
+],
+[
+"モーモーミルク",
+"Moo-Moo Milk"
+],
+[
+"せんせいのツメ",
+"First-Strike Claw"
+],
+[
+"どくけしのみ",
+"Antidote Berry"
+],
+[
+"きんのはっぱ",
+"Gold Leaf"
+],
+[
+"やわらかいすな",
+"Soft Sand"
+],
+[
+"するどいくちばし",
+"Sharp Beak"
+],
+[
+"まひなおしのみ",
+"Paralysis Berry"
+],
+[
+"やけたきのみ",
+"Burnt Berry"
+],
+[
+"こおったきのみ",
+"Frozen Berry"
+],
+[
+"どくバリ",
+"Poison Needle"
+],
+[
+"おうじゃのしるし",
+"King's Mark"
+],
+[
+"にがいきのみ",
+"Bitter Berry"
+],
+[
+"はっかのみ",
+"Mint Berry"
+],
+[
+"あかぼんぐリ",
+"Red Bonguri"
+],
+[
+"ちいさなキノコ",
+"Small Mushroom"
+],
+[
+"おおきなキノコ",
+"Big Mushroom"
+],
+[
+"ぎんのこな",
+"Silver Powder"
+],
+[
+"あおぼんぐリ",
+"Blue Bonguri"
+],
+[
+"おまもリこばん",
+"Amulet Koban"
+],
+[
+"きぼんぐリ",
+"Yellow Bonguri"
+],
+[
+"みどぼんぐリ",
+"Green Bonguri"
+],
+[
+"きよめのおふだ",
+"Cleansing Charm"
+],
+[
+"しんぴのしずく",
+"Mystic Drop"
+],
+[
+"まがったスプーン",
+"Bent Spoon"
+],
+[
+"しろぼんぐリ",
+"White Bonguri"
+],
+[
+"くろおび",
+"Black Belt"
+],
+[
+"くろぼんぐリ",
+"Black Bonguri"
+],
+[
+"ももぼんぐリ",
+"Pink Bonguri"
+],
+[
+"くろいメガネ",
+"Black Glasses"
+],
+[
+"おいしいシッポ",
+"Tasty Tail"
+],
+[
+"ピンクのリボン",
+"Pink Ribbon"
+],
+[
+"ながねぎ",
+"Long Leek"
+],
+[
+"けむリだま",
+"Smoke Ball"
+],
+[
+"とけないこおリ",
+"Unmelting Ice"
+],
+[
+"じしゃく",
+"Magnet"
+],
+[
+"きせきのみ",
+"Miracle Berry"
+],
+[
+"しんじゅ",
+"Pearl"
+],
+[
+"おおきなしんじゅ",
+"Big Pearl"
+],
+[
+"かわらずのいし",
+"Unchanging Stone"
+],
+[
+"のろいのおふだ",
+"Cursed Charm"
+],
+[
+"いかリまんじゅう",
+"Rage Manju"
+],
+[
+"きせきのタネ",
+"Miracle Seed"
+],
+[
+"ふといホネ",
+"Thick Bone"
+],
+[
+"きあいのハチマキ",
+"Spirit Headband"
+],
+[
+"ちからのこな",
+"Power Powder"
+],
+[
+"ちからのねっこ",
+"Power Root"
+],
+[
+"ばんのうごな",
+"Cure-All Powder"
+],
+[
+"ふっかつそう",
+"Revival Herb"
+],
+[
+"かたいいし",
+"Hard Stone"
+],
+[
+"しあわせタマゴ",
+"Happiness Egg"
+],
+[
+"きかいのぶひん",
+"Machine Part"
+],
+[
+"おとしもの",
+"Lost Item"
+],
+[
+"ほしのすな",
+"Star Sand"
+],
+[
+"ほしのかけら",
+"Star Shard"
+],
+[
+"ちかのカギ",
+"Basement Key"
+],
+[
+"ていきけん",
+"Commuter Pass"
+],
+[
+"もくたん",
+"Charcoal"
+],
+[
+"きのみジュース",
+"Berry Juice"
+],
+[
+"ピントレンズ",
+"Focus Lens"
+],
+[
+"メタルコート",
+"Metal Coat"
+],
+[
+"リゅうのキバ",
+"Dragon Fang"
+],
+[
+"たべのこし",
+"Leftovers"
+],
+[
+"ふしぎなきのみ",
+"Mysterious Berry"
+],
+[
+"リゅうのウロコ",
+"Dragon Scale"
+],
+[
+"はかいのいでんし",
+"Destruction Gene"
+],
+[
+"せいなるはい",
+"Sacred Ash"
+],
+[
+"へビーボール",
+"Heavy Ball"
+],
+[
+"はながらメール",
+"Floral Mail"
+],
+[
+"レべルボール",
+"Level Ball"
+],
+[
+"ルアーボール",
+"Lure Ball"
+],
+[
+"スピードボール",
+"Speed Ball"
+],
+[
+"でんきだま",
+"Electric Orb"
+],
+[
+"フレンドボール",
+"Friend Ball"
+],
+[
+"ムーンボール",
+"Moon Ball"
+],
+[
+"ラブラブボール",
+"Love Love Ball"
+],
+[
+"きのはこ",
+"Wooden Box"
+],
+[
+"きリのはこ",
+"Paulownia Box"
+],
+[
+"たいようのいし",
+"Sun Stone"
+],
+[
+"みずたまリボン",
+"Polka-Dot Ribbon"
+],
+[
+"アップグレード",
+"Upgrade"
+],
+[
+"きのみ",
+"Berry"
+],
+[
+"おうごんのみ",
+"Golden Berry"
+],
+[
+"ゼニガメじょうろ",
+"Zenigame Sprinkler"
+],
+[
+"パークボール",
+"Park Ball"
+],
+[
+"にじいろのはね",
+"Rainbow Feather"
+],
+[
+"かわらのかけら",
+"Roof Tile Shard"
+],
+[
+"なみのリメール",
+"Surf Mail"
+],
+[
+"みずいろメール",
+"Light Blue Mail"
+],
+[
+"にがおえメール",
+"Portrait Mail"
+],
+[
+"ラブリーメール",
+"Lovely Mail"
+],
+[
+"ブイブイメール",
+"Vui-Vui Mail"
+],
+[
+"へんしんメール",
+"Transform Mail"
+],
+[
+"あおぞらメール",
+"Blue Sky Mail"
+],
+[
+"おんぷメール",
+"Music Note Mail"
+],
+[
+"まぼろしメール",
+"Mirage Mail"
+],
+[
+"とうめいなスズ",
+"Clear Bell"
+],
+[
+"ジーエスボール",
+"GS Ball"
+],
+[
+"ブルーカード",
+"Blue Card"
+],
+[
+"タマゴけん",
+"Egg Ticket"
+],
+[
+"?",
+"?"
+]
+],
+"classes": [
+[
+"たんパンこぞう",
+"Shorts Kid"
+],
+[
+"むしとリのしょうねん",
+"Bug-Catching Boy"
+],
+[
+"ミニスカート",
+"Miniskirt"
+],
+[
+"ふなのリ",
+"Sailor"
+],
+[
+"ボーイスカウト",
+"Boy Scout"
+],
+[
+"ガールスカウト",
+"Girl Scout"
+],
+[
+"かいじゅうマニア",
+"Kaiju Maniac"
+],
+[
+"リかけいのおとこ",
+"Science Guy"
+],
+[
+"やまおとこ",
+"Mountain Man"
+],
+[
+"ぼうそうぞく",
+"Biker Gang"
+],
+[
+"かじばどろぼう",
+"Fire Looter"
+],
+[
+"でんきやのオヤジ",
+"Old Electrician"
+],
+[
+"ジプシージャグラー",
+"Gypsy Juggler"
+],
+[
+"つリびと",
+"Fisherman"
+],
+[
+"かいパンやろう",
+"Swim Trunks Guy"
+],
+[
+"スキンへッズ",
+"Skinhead"
+],
+[
+"ギャンブラー",
+"Gambler"
+],
+[
+"おとなのおねえさん",
+"Grown-Up Lady"
+],
+[
+"サイキッカー",
+"Psychic"
+],
+[
+"でんきグループ",
+"Electric Group"
+],
+[
+"もうじゅうつかい",
+"Beast Tamer"
+],
+[
+"とリつかい",
+"Bird Tamer"
+],
+[
+"からておう",
+"Karate King"
+],
+[
+"ライバル1",
+"Rival 1"
+],
+[
+"オーキドせんせい",
+"Professor Okido"
+],
+[
+"シルフのチーフ",
+"Silph Chief"
+],
+[
+"はぐれけんきゅういん",
+"Stray Researcher"
+],
+[
+"サカキ",
+"Sakaki"
+],
+[
+"ロケットだんいん",
+"Rocket Gangster"
+],
+[
+"エリートトレーナー",
+"Elite Trainer"
+],
+[
+"シバ",
+"Shiba"
+],
+[
+"タケシ",
+"Takeshi"
+],
+[
+"カスミ",
+"Kasumi"
+],
+[
+"マチス",
+"Matis"
+],
+[
+"エリカ",
+"Erika"
+],
+[
+"キョウ",
+"Kyo"
+],
+[
+"カツラ",
+"Katsura"
+],
+[
+"ナツメ",
+"Natsume"
+],
+[
+"ジェントルマン",
+"Gentleman"
+],
+[
+"ライバル2",
+"Rival 2"
+],
+[
+"ライバル3",
+"Rival 3"
+],
+[
+"カンナ",
+"Kanna"
+],
+[
+"きとうし",
+"Exorcist"
+],
+[
+"キクコ",
+"Kikuko"
+],
+[
+"ワタル",
+"Wataru"
+]
+],
+"types": [
+[
+"ノーマル",
+"Normal"
+],
+[
+"ほのお",
+"Fire"
+],
+[
+"みず",
+"Water"
+],
+[
+"くさ",
+"Grass"
+],
+[
+"でんき",
+"Electric"
+],
+[
+"こおリ",
+"Ice"
+],
+[
+"かくとう",
+"Fighting"
+],
+[
+"どく",
+"Poison"
+],
+[
+"じめん",
+"Ground"
+],
+[
+"ひこう",
+"Flying"
+],
+[
+"エスパー",
+"Esper"
+],
+[
+"むし",
+"Bug"
+],
+[
+"いわ",
+"Rock"
+],
+[
+"ゴースト",
+"Ghost"
+],
+[
+"ドラゴン",
+"Dragon"
+],
+[
+"あく",
+"Evil"
+],
+[
+"はがね",
+"Steel"
+],
+[
+"とリ",
+"Bird"
+],
+[
+"???",
+"???"
+]
+],
+"places": [
+[
+"ワカバ",
+"Wakaba"
+],
+[
+"ヨシノ",
+"Yoshino"
+],
+[
+"キキョウ",
+"Kikyo"
+],
+[
+"ヒワダ",
+"Hiwada"
+],
+[
+"コガネ",
+"Kogane"
+],
+[
+"エンジュ",
+"Enju"
+],
+[
+"アサギ",
+"Asagi"
+],
+[
+"タンバ",
+"Tanba"
+],
+[
+"チョウジ",
+"Choji"
+],
+[
+"フスべ",
+"Fusube"
+],
+[
+"マサラ",
+"Masara"
+],
+[
+"トキワ",
+"Tokiwa"
+],
+[
+"ニビ",
+"Nibi"
+],
+[
+"ハナダ",
+"Hanada"
+],
+[
+"シオン",
+"Shion"
+],
+[
+"クチバ",
+"Kuchiba"
+],
+[
+"タマムシ",
+"Tamamushi"
+],
+[
+"ヤマブキ",
+"Yamabuki"
+],
+[
+"セキチク",
+"Sekichiku"
+],
+[
+"グレンじま",
+"Guren Island"
+],
+[
+"セキエイこうげん",
+"Sekiei Plateau"
+],
+[
+"カントー",
+"Kanto"
+],
+[
+"ジョウト",
+"Joto"
+],
+[
+"チャンピオンロード",
+"Champion Road"
+],
+[
+"おつきみやま",
+"Mt. Otsukimi"
+],
+[
+"イワヤマトンネル",
+"Iwayama Tunnel"
+],
+[
+"シルフカンパニー",
+"Silph Company"
+],
+[
+"サファリゾーン",
+"Safari Zone"
+],
+[
+"ふたごじま",
+"Twin Islands"
+],
+[
+"ポケモンやしき",
+"Pokémon Mansion"
+],
+[
+"ハナダのどうくつ",
+"Hanada Cave"
+],
+[
+"トキワのもリ",
+"Tokiwa Forest"
+],
+[
+"ディグダのあな",
+"Digda's Hole"
+],
+[
+"ポケモンタワー",
+"Pokémon Tower"
+],
+[
+"いかリのみずうみ",
+"Lake of Rage"
+],
+[
+"シロガネやま",
+"Mt. Shirogane"
+],
+[
+"マダツボミのとう",
+"Madatsubomi Tower"
+],
+[
+"アルフのいせき",
+"Ruins of Alph"
+],
+[
+"つながリのどうくつ",
+"Connecting Cave"
+],
+[
+"ヤドンのいど",
+"Yadon Well"
+],
+[
+"ラジオとう",
+"Radio Tower"
+],
+[
+"はつでんしょ",
+"Power Plant"
+],
+[
+"しぜんこうえん",
+"Nature Park"
+],
+[
+"スズのとう",
+"Bell Tower"
+],
+[
+"アサギのとうだい",
+"Asagi Lighthouse"
+],
+[
+"うずまきじま",
+"Whirl Islands"
+],
+[
+"スリバチやま",
+"Mt. Suribachi"
+],
+[
+"リゅうのあな",
+"Dragon's Den"
+],
+[
+"こおリのぬけみち",
+"Ice Passage"
+],
+[
+"オバケやしき",
+"Haunted House"
+],
+[
+"くらやみのほらあな",
+"Dark Cavern"
+],
+[
+"ウバメのもリ",
+"Ubame Forest"
+],
+[
+"やけたとう",
+"Burned Tower"
+],
+[
+"こうそくせん",
+"High-Speed Ship"
+],
+[
+"トージョウのたき",
+"Tojo Falls"
+],
+[
+"ちかつうろ",
+"Underground Passage"
+],
+[
+"スぺシャル",
+"Special"
+],
+[
+"シオンラジオとう",
+"Shion Radio Tower"
+],
+[
+"N ばん どうろ",
+"Route N"
+],
+[
+"N ばん すいどう",
+"Sea Route N"
+]
+],
+"people": [
+[
+"レッド",
+"Red"
+],
+[
+"グリーン",
+"Green"
+],
+[
+"ブルー",
+"Blue"
+],
+[
+"サトシ",
+"Satoshi"
+],
+[
+"シゲル",
+"Shigeru"
+],
+[
+"オーキド",
+"Okido (Professor)"
+],
+[
+"ナナミ",
+"Nanami"
+],
+[
+"マサキ",
+"Masaki"
+],
+[
+"フジ",
+"Fuji"
+],
+[
+"サカキ",
+"Sakaki"
+],
+[
+"タケシ",
+"Takeshi"
+],
+[
+"カスミ",
+"Kasumi"
+],
+[
+"マチス",
+"Matis (Lieutenant)"
+],
+[
+"エリカ",
+"Erika"
+],
+[
+"キョウ",
+"Kyo"
+],
+[
+"ナツメ",
+"Natsume"
+],
+[
+"カツラ",
+"Katsura"
+],
+[
+"カンナ",
+"Kanna"
+],
+[
+"シバ",
+"Shiba"
+],
+[
+"キクコ",
+"Kikuko"
+],
+[
+"ワタル",
+"Wataru"
+],
+[
+"ウツギ",
+"Utsugi (Professor)"
+],
+[
+"ハヤト",
+"Hayato"
+],
+[
+"ツクシ",
+"Tsukushi"
+],
+[
+"アカネ",
+"Akane"
+],
+[
+"マツバ",
+"Matsuba"
+],
+[
+"ミカン",
+"Mikan"
+],
+[
+"シジマ",
+"Shijima"
+],
+[
+"ヤナギ",
+"Yanagi"
+],
+[
+"イブキ",
+"Ibuki"
+],
+[
+"イツキ",
+"Itsuki"
+],
+[
+"カリン",
+"Karin"
+],
+[
+"アンズ",
+"Anzu"
+],
+[
+"クルミ",
+"Kurumi"
+],
+[
+"ガンテツ",
+"Gantetsu"
+],
+[
+"ミナキ",
+"Minaki"
+],
+[
+"ロケットだん",
+"Rocket Gang"
+],
+[
+"シルフ",
+"Silph"
+]
+]
+}
