@@ -6,6 +6,7 @@
 むじんはつでんしょ=Unmanned Power Plant
 みさき　の　こや=Cape Cottage
 サントアンヌごう=Saint Anne
+サント・アンヌごう=Saint Anne
 リーグほんぶ=League Headquarters
 ロケットだんアジト=Rocket Gang Hideout
 シルフほんしゃビル=Silph Head Office

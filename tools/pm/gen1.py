@@ -117,7 +117,7 @@ class Gen1(build.Build):
                 if g!='red' or 1: s.replace(o,'people','other name')
         # Pokémon that are traded in houses
         if g=='blue': o,st,n=0x72033,7,4
-        elif g=='yellow': o,st,n=0x71bc7-0,8,5
+        elif g=='yellow': o,st,n=0x71b77,8,5
         else: o,st,n=0x72043,8,5
         for i in range(10):
             p=o+st*i+3; ja=T.chars(d[p:p+n]+b'\x50',0,s.C)[0]; t=s.token('people',s.en('people',ja)); s.put(p,(t+b'\x50'*n)[:n],'nickname')
@@ -128,11 +128,6 @@ class Gen1(build.Build):
         blob=s.menu(en); t=(s.ref2(blob,cU) if room>=4 else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
     def menus(s):
-        for r in json.load(open(PM('menus.json'))):
-            for h in r['where'].get(s.game,[]):
-                o=int(h,16); ja,e=s.jstr(o); en=r['en']
-                if all(i in s.owner for i in range(o,e)): continue
-                s.menuat(o,e-o,en if en!='_' else ' ')
         # yes/no and the other small choices
         t=s.yesno(); tr={'はい/いいえ':'Yes/No','きた/にし':'North/West','みなみ/ひがし':'South/East','きた/ひがし':'North/East','こうかん/やめる':'Trade/Quit','あずける/やめる':'Leave/Quit','いいえ/はい':'No/Yes'}
         w={0:(5,3),1:(6,3),2:(6,3),3:(5,3),4:(6,3),5:(6,3),6:(6,4),7:(5,3)}
@@ -141,6 +136,11 @@ class Gen1(build.Build):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
             if i in(1,2,4,5,6): s.put(q+1,b'\5','width')
+        for r in json.load(open(PM('menus.json'))):
+            for h in r['where'].get(s.game,[]):
+                o=int(h,16); ja,e=s.jstr(o); en=r['en']
+                if any(i in s.owner for i in range(o,e)): continue
+                s.menuat(o,e-o,en if en!='_' else ' ')
     def dex(s):
         """entries of the encyclopedia: category, height, weight, text"""
         import apply_dex
@@ -162,7 +162,7 @@ class Gen1(build.Build):
                 new+=s.ref2(s.menu('~'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
             assert len(new)<=q2-p,(i,hex(p)); s.put(p,new+bytes(q2-p-len(new)),'dex'); s.free(p+len(new),q2-p-len(new)); n+=1
         s.log.append('%d encyclopedia entries'%n)
-        a=s.find(0x10,0x4335,14); a=0x40000-0x4000+s.w16(a+4); s.heightat=a
+        a=s.find(0x10,0x4335,30); a=0x40000-0x4000+s.w16(a+4); s.heightat=a
         e=s.src.index(b'\x50',a)+1; s.menuat(a,e-a,'Height ???m~Weight~______???kg')
     KEYS=['ABCDEFGHI','JKLMNOPQR','STUVWXYZ ','012345678','9.,\'"-?!&','()/:;♂♀é']
     def keyboards(s):
@@ -244,5 +244,5 @@ class Gen1(build.Build):
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):
-        o=s.find(0,0x36b8,8); i=s.src.index(b'\x11\x00\x88',o); a=s.w16(i-2); s.fonto=4*0x4000+a-0x4000
-        assert s.src[s.fonto:s.fonto+4]!=b''; return s.src[s.fonto:s.fonto+1024]
+        m=re.search(rb'(?s)\xf0\x40\xcb\x7f\x20.\x21(..)\x11\x00\x88\x01\x00\x04\x3e(.)',s.src[:0x4000]); a=m[1][0]|m[1][1]<<8
+        s.fonto=m[2][0]*0x4000+a-0x4000; return s.src[s.fonto:s.fonto+1024]
