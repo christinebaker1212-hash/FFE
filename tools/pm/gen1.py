@@ -174,6 +174,12 @@ class Gen1(build.Build):
         o=[x for x in s.lookfor('グリーン',0,None) if s.jstr(s.jstr(x)[1])[0]=='クリムゾン']; assert len(o)==1; o=o[0]
         for i in range(7): o=s.replace(o,'words','badge',B[s.jstr(o)[0]])
         s.log.append('%d words for abilities'%n)
+    def halltime(s):
+        """The page of the Hall of Fame has no `ret` behind its last call: the original runs on into the
+        letters of プレイじかん, which end with a C9 by chance.  A real `ret` goes in front of the words."""
+        o=[x for x in s.lookfor('プレイじかん',0,None) if s.src[x-3]==0xcd and s.src[x-5]==0x0e]; assert len(o)==1; o=o[0]
+        a=o&0x3fff|0x4000; base=o&~0x3fff; i=[k for k in range(base,o) if s.src[k:k+3]==bytes([0x11,a&255,a>>8])]; assert len(i)==1
+        s.put(i[0]+1,bytes([a+1&255,a+1>>8]),'hall of fame'); s.put(o,b'\xc9','hall of fame'); s.menuat(o+1,s.jstr(o)[1]-o-1,'Play Time')
     def diploma(s):
         o=s.src.find(bytes.fromhex('70bce2b32ce2b37050'))
         if o>=0:                                  # Yellow has a picture there
@@ -279,7 +285,7 @@ class Gen1(build.Build):
             i,_=s.jz(c); s.put(i,bytes([L['Hook']&255,L['Hook']>>8]),'word code')
         return
     def patches(s):
-        s.home(); s.names(); s.credits(); s.diploma(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.names(); s.credits(); s.diploma(); s.halltime(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
