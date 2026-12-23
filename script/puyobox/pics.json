@@ -288,7 +288,7 @@
  {
   "id": "MOPT:h_rot",
   "ja": "ぷよを回す方向を変更できます。",
-  "en": "You can change which way the Puyos turn."
+  "en": "You can change the way Puyos turn."
  },
  {
   "id": "MOPT:h_sound",
@@ -624,5 +624,140 @@
   "id": "P2_OP13:tsu",
   "ja": "通",
   "en": "TSU"
+ },
+ {
+  "id": "P2_OP1:courage",
+  "ja": "勇気と愛気",
+  "en": "Courage and Love"
+ },
+ {
+  "id": "P2_INFO1:controls",
+  "ja": "きほんそうさのひみつ",
+  "en": "Secrets of Basic Controls"
+ },
+ {
+  "id": "P2_INFO1:over",
+  "ja": "げーむおーばーのひみつ",
+  "en": "Secrets of the Game Over"
+ },
+ {
+  "id": "P2_INFO1:chain",
+  "ja": "れんさこうげきのひみつ",
+  "en": "Secrets of Chain Attacks"
+ },
+ {
+  "id": "P2_INFO1:nuisance",
+  "ja": "おじゃまぷよのひみつ",
+  "en": "Secrets of Nuisance Puyos"
+ },
+ {
+  "id": "P2_INFO1:offset",
+  "ja": "そうさいのひみつ",
+  "en": "Secrets of Offsetting"
+ },
+ {
+  "id": "P2_INFO1:clear",
+  "ja": "ぜんけしのひみつ",
+  "en": "Secrets of the All Clear"
+ },
+ {
+  "id": "P2_INFO1:turn",
+  "ja": "クイックターンのひみつ",
+  "en": "Secrets of the Quick Turn"
+ },
+ {
+  "id": "P2_INFO1:this",
+  "ja": "コレ",
+  "en": "This"
+ },
+ {
+  "id": "P2_INFO1:here",
+  "ja": "ここ",
+  "en": "Here"
+ },
+ {
+  "id": "P2_INFO3:clear",
+  "ja": "全消し",
+  "en": "All Clear"
+ },
+ {
+  "id": "OVER:continue",
+  "ja": "コンティニューするかい？",
+  "en": "Want to continue?"
+ },
+ {
+  "id": "P2_END10:moo",
+  "ja": "MOO仁井谷",
+  "en": "MOO NIITANI"
+ },
+ {
+  "id": "P2_END10:jemini",
+  "ja": "じぇみに広野",
+  "en": "JEMINI HIRONO"
+ },
+ {
+  "id": "P2_END10:akiyama",
+  "ja": "秋山泰俊",
+  "en": "YASUTOSHI AKIYAMA"
+ },
+ {
+  "id": "P2_END10:aya",
+  "ja": "SRIU.S.AYA",
+  "en": "SRIU.S.AYA"
+ },
+ {
+  "id": "P2_END10:matsushima",
+  "ja": "松島剛史(LMS MUSIC)",
+  "en": "TSUYOSHI MATSUSHIMA (LMS MUSIC)"
+ },
+ {
+  "id": "P2_END10:bam",
+  "ja": "BA.M(LMS MUSIC)",
+  "en": "BA.M (LMS MUSIC)"
+ },
+ {
+  "id": "P2_END10:kido",
+  "ja": "木戸福三郎",
+  "en": "FUKUSABURO KIDO"
+ },
+ {
+  "id": "P2_END10:shime",
+  "ja": "〆張鶴",
+  "en": "SHIMEHARITSURU"
+ },
+ {
+  "id": "P2_END10:kitade",
+  "ja": "北出和彦",
+  "en": "KAZUHIKO KITADE"
+ },
+ {
+  "id": "P2_END10:morita",
+  "ja": "森田健吾(24)",
+  "en": "KENGO MORITA (24)"
+ },
+ {
+  "id": "P2_END15:top",
+  "ja": "てっぺん",
+  "en": "The Top"
+ },
+ {
+  "id": "P2_END15:spit",
+  "ja": "ぺっ",
+  "en": "Ptoo!"
+ },
+ {
+  "id": "P2_END15:end",
+  "ja": "おしまい",
+  "en": "The End"
+ },
+ {
+  "id": "P2_END16:aim",
+  "ja": "めざせ!頂上",
+  "en": "Aim for the summit!"
+ },
+ {
+  "id": "P2_END16:satan",
+  "ja": "サタン様",
+  "en": "Lord Satan"
  }
 ]

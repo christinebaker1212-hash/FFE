@@ -3,7 +3,7 @@
 import sys, importlib
 import disc
 from common import Ctx
-MODULES = 'pics quest manzai fftext cast box'.split()
+MODULES = 'pics quest manzai fftext scenes cast box'.split()
 
 
 def build(src, dst, mods=MODULES, boot=None):

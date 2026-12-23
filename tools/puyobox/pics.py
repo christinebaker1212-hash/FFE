@@ -365,6 +365,116 @@ def p2_op13(a, S):
     z[area(4.4) > .5] = 1; k = area(3.4) > .5; z[k] = g[k]; z[area(1.2) > .5] = 13; k = area(0); z[k > .35] = 12; z[k > .7] = 11; a[48:120, :88] = z; return a
 
 
+def hires(w, h, items):
+    """letters as a mask SS times as large: (text, font, size, centre x, centre y, angle, squeeze)"""
+    K = L.SS; o = np.zeros((h * K, w * K), bool)
+    for t, font, size, cx, cy, ang, sq in items:
+        f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), round(size * K)); n = int(f.getlength(t)) + 8 * K; im = L.Image.new('L', (n, h * K * 2), 0); L.ImageDraw.Draw(im).text((n / 2, h * K), t, font=f, fill=255, anchor='mm')
+        im = im.resize((round(n * sq), im.height), L.Image.LANCZOS).rotate(ang, L.Image.BICUBIC, expand=True); b = L.Image.new('L', (w * K, h * K), 0); b.paste(im, (round(cx * K - im.width / 2), round(cy * K - im.height / 2)), im); o |= np.asarray(b) > 127
+    return o
+
+
+def cover(m, r=0):
+    """share of every pixel inside the mask grown by r pixels"""
+    K = L.SS; h, w = m.shape; return (L.dilate(m, r * K) if r > 0 else m).reshape(h // K, K, w // K, K).mean((1, 3))
+
+
+def mono(a, text, x, y, w, h, fill, font='roboto-condensed-700', size=15, dy=0, gap=0):
+    """a centred line in one colour, no background; gap = extra pixels between the letters"""
+    f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), size); im = L.Image.new('1', (w, h), 0); d = L.ImageDraw.Draw(im); d.fontmode = '1'; n = sum(f.getlength(c) + gap for c in text) - gap if gap else f.getlength(text); assert n <= w, (text, n, w); X = round((w - n) / 2)
+    if gap:
+        for c in text: d.text((round(X), h // 2 + dy), c, font=f, fill=1, anchor='lm'); X += f.getlength(c) + gap
+    else: d.text((X, h // 2 + dy), text, font=f, fill=1, anchor='lm')
+    a[y:y + h, x:x + w][np.asarray(im)] = fill
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_OP1', 128)
+def p2_op1(a, S):
+    a[151:172, 74:240] = 15; mono(a, T('P2_OP1:courage'), 74, 151, 166, 21, 0, 'roboto-condensed-500', 18, 0, 1.5); return a
+
+
+TINY = {'T': '11111 00100 00100 00100 00100 00100 00100', 'H': '1001 1001 1001 1111 1001 1001 1001', 'h': '1000 1000 1110 1001 1001 1001 1001', 'i': '1 0 1 1 1 1 1',
+        's': '000 000 011 100 010 001 110', 'e': '0000 0000 0110 1001 1111 1000 0111', 'r': '000 000 101 110 100 100 100'}
+
+
+def tiny(a, text, x, y, fill):
+    for c in text:
+        g = np.array([[int(v) for v in r] for r in TINY[c].split()], bool); a[y:y + 7, x:x + g.shape[1]][g] = fill; x += g.shape[1] + 1
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_INFO1', 128)
+def p2_info1(a, S):
+    """titles of the secrets, and the two words beside the arrows (the second in a sprite that sheets() widens)"""
+    a[136:248, :176] = 0; a[192:216, 224:248] = 0
+    for i, k in enumerate('controls over chain nuisance offset clear turn'.split()): mono(a, T('P2_INFO1:' + k), 0, 136 + 16 * i, 176, 16, 2, size=16, dy=0)
+    tiny(a, T('P2_INFO1:this'), 228, 196, 1); tiny(a, T('P2_INFO1:here'), 226, 208, 1); return a
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_INFO3', 60)
+def p2_info3(a, S):
+    m = hires(72, 24, [(T('P2_INFO3:clear'), 'baloo-2-800', 20, 36, 12, 0, .88)]); z = np.zeros((24, 72), 'u1'); z[cover(m, 1.3) > .4] = 1; k = cover(m) > .5; z[k] = np.where(np.arange(24)[:, None] < 12, 10, 9).repeat(72, 1)[k]; a[56:80, :72] = z; return a
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_OVER4', 96)
+def p2_over4(a, S): word(a, 'OVER:continue', 0, 0, 192, 16, 15, 1, 16, dy=0); return a
+
+
+@pic('PUYO1/PP1_GRP.VDD', 'P1_OVER3', 128)
+def p1_over3(a, S): word(a, 'OVER:continue', 0, 168, 192, 16, 15, 1, 16, dy=0); return a
+
+
+# names in the credits of Puyo Puyo Tsu: sprite -> (key, u, v, width); the table at 0x80010f58 centres them
+CREDITS = {6: ('moo', 0, 64, 80), 7: ('jemini', 80, 64, 96), 8: ('akiyama', 0, 80, 132), 9: ('aya', 180, 64, 72), 10: ('matsushima', 0, 96, 236), 11: ('bam', 0, 112, 116), 12: ('kido', 120, 112, 118), 13: ('shime', 144, 144, 112), 14: ('kitade', 136, 80, 112), 15: ('morita', 0, 128, 148)}
+CREDIT_TABLE = 0x80010f58
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_END10', 128)
+def p2_end10(a, S):
+    face = a[128:144, 218:240].copy(); a[64:144] = 0; a[144:160, 144:] = 0
+    for k, u, v, w in CREDITS.values():
+        mono(a, T('P2_END10:' + k), u, v, w - (24 if k == 'morita' else 0), 16, 15, 'roboto-condensed-500', 15)
+        if k == 'morita': a[v:v + 16, u + w - 22:u + w] = face
+    return a
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_END15', 128)
+def p2_end15(a, S):
+    def wipe(x, y, w, h, vals):
+        q = a[y:y + h, x:x + w]; m = np.isin(q, vals); m |= L.grow(m, 1.5) & (q == 1); q[m] = 0
+    wipe(108, 12, 76, 28, (4, 13, 7, 8)); wipe(66, 187, 110, 30, (4, 8)); wipe(151, 116, 96, 68, (10, 11, 12, 15))
+    def put(m, rings, fill, shine=None):
+        for r, v in rings: a[cover(m, r) > .5] = v
+        a[cover(m) > .5] = fill
+        if shine is not None:
+            K = L.SS; e = ~L.dilate(~m, 1.7 * K); f = e & ~np.roll(np.roll(e, int(1.3 * K), 0), int(.8 * K), 1); a[cover(f) > .5] = shine
+    put(hires(256, 224, [(T('P2_END15:top'), 'baloo-2-800', 24, 145, 26, 0, .95)]), ((2, 1), (1, 4)), 13)
+    put(hires(256, 224, [(T('P2_END15:spit'), 'baloo-2-800', 46, 201, 149, 14, .9)]), ((2.6, 1), (1.6, 12), (.8, 11)), 10, 15)
+    put(hires(256, 224, [(T('P2_END15:end'), 'baloo-2-800', 34, 120, 203, 0, .95)]), ((2, 1), (1, 8)), 4)
+    return a
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_END16', 128)
+def p2_end16(a, S):
+    """the banner is two sprites of 160 x 128 side by side, over a corner of the tower"""
+    b = np.concatenate([a[:128, :160], a[128:256, :160]], 1); m = np.isin(b, (13, 14)); m |= L.grow(m, 1.5) & (b == 1); q = b.copy(); b[m] = 7; b[:104] = 7; b[:, :300] = 7; keep = b != 7
+    m = hires(320, 128, [(T('P2_END16:aim'), 'baloo-2-800', 40, 153, 42, 6, .8), (T('P2_END16:satan'), 'baloo-2-800', 46, 200, 96, 3, .92)]); K = L.SS; s = np.zeros_like(m)
+    for i in range(0, 5): s |= np.roll(np.roll(L.dilate(m, K), i * K, 0), i * K, 1)
+    z = b.copy(); z[cover(s) > .5] = 14; z[cover(m, 1.1) > .5] = 1; z[cover(m) > .5] = 13; z[keep] = b[keep]; a[:128, :160] = z[:, :160]; a[128:256, :160] = z[:, 160:]; return a
+
+
+def sheets(C):
+    """sprite rectangles in the scene file of the opening that change with their pictures"""
+    A = C.arc('PUYO2/PP2_SEQ.VDD'); s = bytearray(A.get('PP2_TTL')); x = C.exe('PUYO2')
+    def rect(sheet, n, old, new): o = sheet + 12 + n * 12; assert struct.unpack_from('<4H', s, o) == old, (hex(sheet), n, struct.unpack_from('<4H', s, o)); struct.pack_into('<4H2h', s, o, *new)
+    rect(0x17a8, 26, (224, 208, 16, 8), (224, 208, 24, 8, 4, 0)); rect(0x1a44, 1, (0, 56, 56, 24), (0, 56, 72, 24, 8, 0))
+    old = [struct.unpack_from('<4H', s, 0x3aa8 + 12 + 12 * i) for i in range(17)]; t = x.off(CREDIT_TABLE)
+    for n, (k, u, v, w) in CREDITS.items(): rect(0x3aa8, n, old[n], (u, v, w, 16, 0, 0))
+    for i in range(17):
+        n = x.d[t + i * 3]
+        if n in CREDITS: x.d[t + i * 3 + 1] = 160 - CREDITS[n][3] // 2
+    A.set('PP2_TTL', s)
+
+
 def build(C, only=None):
     TEXT.update({r['id']: r for r in rows('pics')}); S = Source(C); done = {}; src = {}
     for arc, name, stride, bpp, fn in PICS:
@@ -378,5 +488,5 @@ def build(C, only=None):
             if h not in done:
                 name, stride, bpp, fn = src[h]; n = len(o) // stride * stride; r = fn(L.unpack(o, stride, bpp), S); done[h] = L.pack(np.asarray(r), bpp) + o[n:]; assert len(done[h]) == len(o)
             A.set(i, done[h])
-    if not only: widen(C)
+    if not only: widen(C); sheets(C)
     return done
