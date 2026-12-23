@@ -16,7 +16,8 @@ P={'exe':[
 ],
 '1':[
  # message lines hold up to 33 codes: line stride 0x11 -> 0x22 codes
- *[(a,' sll %s,%s,2'%(r,r)) for a,r in((0x80180050,'s0'),(0x801807d8,'s0'),(0x80180a00,'s0'))],
+ *[(a,' sll %s,%s,2'%(r,r)) for a,r in((0x80180050,'s0'),(0x801807d8,'s0'),(0x80180a00,'s0'),
+   (0x80181798,'a0'),(0x80181958,'a1'),(0x801819a8,'a0'),(0x80181a58,'a1'),(0x80181ab0,'a0'),(0x80182400,'a2'))],
  (0x80180080,' addiu a2,zero,0x44'),(0x801807ec,' addiu a2,zero,0x44'),(0x80180a14,' addiu a2,zero,0x44'),
  (0x801808b0,' addiu a1,a1,0x88'),(0x80180cac,' addiu a1,a1,0x88'),
  (0x80182dd4,' j rt_split\n nop'),

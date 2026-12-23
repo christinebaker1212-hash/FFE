@@ -364,3 +364,43 @@ void rt_battle_box(u8 *s){
     *(u32*)(w+0x34)=0; *(u32*)(w+0x38)=0;
     ((void(*)(void*,u32))0x8001660c)(w,0);
 }
+
+/* ---- game title in big sprite letters (0x80034f7c) ----
+   Three 24x24 fonts; title_met holds left edge and advance of each of the 100 cells per font. */
+extern const u8 title_met[];
+#define TITLE ((const u8*)R32(0x800e9814))
+static s32 title_cell(u32 hi,u32 lo){
+    u32 i,n=0; const u8 *t;
+    for(i=0;i<20;i++) for(t=(const u8*)((u32*)0x8006adec)[i];*t;t+=2,n++) if(t[0]==hi&&t[1]==lo) return n;
+    return -1;
+}
+static const u8 *title_step(const u8 *s,s32 *cell,s32 *adv){
+    u32 c=*s,h,l; const u8 *m;
+    if(LEAD(c)){ h=c; l=s[1]; s+=2; } else { if(c==' '){ *cell=-1; *adv=8; return s+1; } l=rt_asc2sj(c); h=l>>8; l&=0xff; s++; }
+    *cell=title_cell(h,l); m=title_met+(R32((u32)TITLE+0x50)>>12&3)%3*200+*cell*2;
+    *adv=*cell<0?17:m[1]; return s;
+}
+static s32 title_width(const u8 *s,const u8 *e){ s32 c,a,w=0; while(s<e){ s=title_step(s,&c,&a); w+=a; } return w; }
+void rt_title(u32 env){
+    const u8 *s=TITLE,*e=s+STRLEN(s),*b=0,*p; u32 pos=R32((u32)s+0x50)>>18&3,n=0,line; s32 W=SCRW,H=SCRH,y,c,a,best=0x7fff; s16 xy[2],uv[2];
+    s32 x;
+    y=(pos==1?H/2:pos==2?H-0x28:0x28)-0x1b;
+    if(title_width(s,e)>W-8){                       /* two lines, broken at the space nearest the middle */
+        for(p=s;p<e;p+=LEAD(*p)?2:1) if(*p==' '){ x=title_width(s,p)-title_width(p+1,e); if(x<0) x=-x; if(x<best) best=x,b=p; }
+    }
+    if(b) y-=pos==1?12:pos==2?24:0;
+    for(line=0;line<(b?2u:1u);line++){
+        const u8 *q=line?b+1:s,*z=line||!b?e:b;
+        x=(W-title_width(q,z))/2;
+        while(q<z){
+            q=title_step(q,&c,&a);
+            if(c>=0){
+                const u8 *m=title_met+(R32((u32)s+0x50)>>12&3)%3*200+c*2;
+                xy[0]=x-m[0]; xy[1]=y; uv[0]=c%10*24; uv[1]=c/10*24;
+                ((void(*)(u32,s32,s16*,s16*))0x80034990)(env,n,xy,uv);
+            }
+            n++; x+=a;
+        }
+        y+=24;
+    }
+}
