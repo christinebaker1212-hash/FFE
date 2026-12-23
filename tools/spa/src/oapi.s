@@ -596,8 +596,8 @@ pb_list:    ds 110
 sn_ang:     ds 1
 pt_buf:     ds 4
 ln_on:      ds 1                            ; (objcc.s ln_get) the GBC palette (4-7) lent to the rings' colours; 0 none
-ln_id:      ds 2                            ;   its owners' palette id
-            ds 1
+ln_id:      ds 2                            ;   its owners' palette id; bit 15: the power-up's colours ($9B), not the rings' ($1B)
+pw_on:      ds 1                            ; (objcc.s pw_main) the power-up object is there
 o_sx:       ds 2
 o_sy:       ds 2
 

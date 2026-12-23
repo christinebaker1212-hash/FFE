@@ -669,14 +669,14 @@ m_item:     cp 2
             ret nz
             ld hl, P_FL                     ; shield (its object: the Shield sound)
             set 5, [hl]
-            ld hl, $8C
-            jp snd_play
+            jp pw_new
 .inv:       ld a, low(600)                  ; invincible 600 frames (its stars: the theme)
             ld [P_INV], a
             ld a, high(600)
             ld [P_INV + 1], a
             ld hl, P_FL
             set 6, [hl]
+            call pw_new
             jp play_inv
 .shoe:      ld a, 40
             ld [P_SHOES], a
@@ -684,6 +684,28 @@ m_item:     cp 2
             jp snd_play
 .ring:      ld hl, 10
             jp add_rings
+
+; the shield's / stars' object (objcc.s pw_main), once (the NGPC's stands beside the pool and waits)
+pw_new:     xor a                           ; (the item's icon takes the power-up's palette in its own one's place for its
+            call pal_rem                    ;   last 30 steps: with all four taken the power-up has its colours at once,
+            ld a, 1                         ;   sharing them)
+            call pal_rem
+            ld hl, $9B
+            ld a, 1
+            call o_pal
+            ld hl, $9B
+            xor a
+            call o_pal
+            ld a, [pw_on]
+            and a
+            ret nz
+            ld hl, pw_main
+            ld a, OBJ2B
+            call obj_new
+            ret c
+            ld a, 1
+            ld [pw_on], a
+            ret
 
 ; ---- Obj01 / 02: spikes (Obj01_Load; drawn in the level's art). Entry +6: the size (1-8 pairs),
 ; +7: solid (0 no, 1 both sides, 2 left, 3 right); structure +10: the mirror flags
@@ -2926,9 +2948,9 @@ ps_off:     push bc
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            ld a, [cam_y]
+            ld a, [scam_y]                  ; (object Ys count upwards: the camera's so, too)
             ld c, a
-            ld a, [cam_y + 1]
+            ld a, [scam_y + 1]
             ld b, a
             call .rel                       ; Y: off from 280
             cp 2
@@ -2962,10 +2984,12 @@ ps_off:     push bc
 
 ; pal_near (obj2.s): the nearest palette to pa_id, kept for the same id while the loaded palettes' ids (pal_ids)
 ; are the same (a script switching palettes each few steps, as the Secret Plant boss's shots, searched once)
-pal_nearc:  ld a, [pa_id]                   ; (the rings' colours: a palette lent, objcc.s ln_get)
-            cp $1B
+pal_nearc:  ld a, [pa_id]                   ; (the rings' colours: a palette lent, objcc.s ln_get;
+            cp $1B                          ;   and the power-up's, $9B)
+            jr z, .ln
+            cp $9B
             jr nz, .nl
-            ld a, [pa_id + 1]
+.ln:        ld a, [pa_id + 1]
             and a
             jr nz, .nl
             ld hl, ln_get

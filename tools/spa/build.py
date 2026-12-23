@@ -396,11 +396,13 @@ def level_banks(rom, index, bank0, hb):
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
     cf = os.path.join(cdir, '%02d_%s.pkl' % (index, h.hexdigest()[:16]))
     if os.path.exists(cf):
-        rel, info, n, start = pickle.load(open(cf, 'rb'))
+        rel, info, n, start, loc = pickle.load(open(cf, 'rb'))
+        LOCAL.update(loc)                           # (the assembler's constants of its local palette)
     else:
         rel, info, n, start = _level_banks(rom, index, 0)
+        loc = dict(LOCAL) if index in LOCAL_PALS else {}
         os.makedirs(cdir, exist_ok=True)
-        pickle.dump((rel, info, n, start), open(cf, 'wb'))
+        pickle.dump((rel, info, n, start, loc), open(cf, 'wb'))
     banks = {}
     nb = sum(1 for k in rel if k >= 1000)
     h0 = rel[0]

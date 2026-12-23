@@ -1892,8 +1892,19 @@ plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the
 .u:         ld hl, P_HURT
             ld a, [hl]
             and a
-            ret z
+            jr z, .bk
             dec [hl]
+.bk:        dec hl                          ; (sub_39C3FD) P_BLK: counted down, its bit 0 into the sprite flags' bit 1:
+            ld a, [hl]                      ;   not shown (spr.s spr_build)
+            and a
+            jr z, .b0
+            dec a
+            ld [hl], a
+.b0:        ld hl, P_SF
+            res 1, [hl]
+            rrca
+            ret nc
+            set 1, [hl]
             ret
 
 ; ---- hit boxes
@@ -3453,12 +3464,14 @@ p_float:    call sup_chk                    ; (Super Sonic: the jump pressed aga
             ld [hl], a
             ld a, [P_INV + 1]
             and a
-            jr nz, .nh
+            jr nz, .iv
             ld a, [P_INV]
             cp 60
-            jr nc, .nh
+            jr nc, .iv
             ld a, 60
             ld [P_INV], a
+.iv:        ld a, [P_INV]
+            ld [P_BLK], a
 .nh:        call land_speed
             call ride_chk
             ld hl, p_walk

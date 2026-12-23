@@ -159,6 +159,9 @@ spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's fr
             ld a, [ss_go]                   ; (the special stage's ring touched: not drawn, ss.s)
             and a
             jr nz, .hide
+            ld a, [P_SF]                    ; (blinking: plr.s plr_tail)
+            bit 1, a
+            jr nz, .hide
             ld a, [spr_n]
             and a
             jr z, .hide

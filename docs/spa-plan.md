@@ -963,7 +963,7 @@ checked off with what was done.
    the Puzzle Room's Build / View / Initialize still come back to their menu: item 5.)
 5. [ ] Every "later" / unfinished item, level by level from NSI 1: the single-step comparison's tabled items
    (object pool, SP 2's straight Spiny shot, the death a step early), water (SP 2, AR), the objects still to port,
-   ring scatter, shield / invincibility / shoes visuals, the title's load (8 frames for 2), the card's Sonic after a
+   ring scatter [x], shield / invincibility visuals [x] (the shoes have none), the title's load (8 frames for 2), the card's Sonic after a
    reload, the last lag in bomb bends, the SEGA voice, the intro, saves / CONTINUE / options kept, the rooms (Trial,
    Puzzle Build / View / Initialize, Ranking), the Game Option's SPECIAL STAGE.
 6. [x] A playable Super Sonic. The NGPC game has Super Sonic only in Chaotic Space (flying) and in the scene before it
@@ -1041,3 +1041,11 @@ checked off with what was done.
   slot bytes' bit 6), and given back when an owner comes near or the last ring goes; test: `test/lnchk.py`.
   Left: a lag frame at some hits (NSI 1, NSI 2, Last Utopia): steps of 300-315 lines with
   18 objects and the level scrolling fast, spread over everything (do_anim 22, obj_blk 12, coll_gen 10 lines).
+- (2026-12-23) The shield's and the invincibility's pictures (PowerUp_Init .. PowerUp_Star: objcc.s pw_main, made by the
+  monitor, gone with the power): the shield's bubble and Sonic, or nine stars round three points of his trail and Sonic,
+  shown in turn, a step each, as the NGPC's (its byte_674F, the player's +47: `P_BLK`; also his blinking for 60 steps
+  after a hit's landing, which was missing). Same steps and colours as the original's. Their palette $9B: the icon of
+  the item takes it over in its last 30 steps, and it can be lent as the rings' is (`ln_get`), asked for again every 8
+  steps. Super Sonic shows neither. Found with it, fixed: "an owner near the view" (ln_chk, pal_steal's ps_off) took the
+  camera's Y downwards where objects count upwards, so a palette could be lent away from an object on screen; and the
+  local palette's constants were lost when a level came from the build's cache (NSI 1's rings on blue after 8 s).

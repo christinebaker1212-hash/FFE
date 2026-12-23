@@ -2813,9 +2813,9 @@ lr_main:    ldh a, [oz + 1]                 ; (up to 8 of them a step: straight 
             ld [sprq_n], a
             ret
 
-; ---- the rings' colours (palette $1B: scattered rings, sparkles) with the four object palettes taken: the NGPC has
+; ---- the rings' colours (palette $1B: scattered rings, sparkles; or the power-up's, $9B) with the four object palettes taken: the NGPC has
 ; 16, so in a level (no arena: pal_steal's case) a palette none of whose owners is near the view is lent to them:
-; its colours $1B's, its id (pal_ids) and count as they are. The slots' bytes: bit 7 borrowed, bit 6 the lent one.
+; its colours theirs, its id (pal_ids) and count as they are. The slots' bytes: bit 7 borrowed, bit 6 the lent one.
 ; Given back (ln_tick, each step) when an owner comes near the view or no object shows it any more.
 ; (objs.s pal_nearc) -> carry and A = $40 | the palette, or none
 ln_get:     ld a, [lim_en]
@@ -2823,8 +2823,16 @@ ln_get:     ld a, [lim_en]
             ret nz
             ld a, [ln_on]
             and a
-            jr nz, .on
-            ldh a, [rSVBK]
+            jr z, .no
+            call ln_col                     ; (one at a time: these colours, or none)
+            ld c, a
+            ld a, [pa_id]
+            cp c
+            ld a, [ln_on]
+            jr z, .on
+            and a
+            ret
+.no:        ldh a, [rSVBK]
             push af
             ld a, 4
             ldh [rSVBK], a
@@ -2845,16 +2853,26 @@ ln_get:     ld a, [lim_en]
             ld a, [de]
             ld [ln_id], a
             inc de
+            ld a, [pa_id]
+            ld l, a
+            and $80
+            ld h, a
             ld a, [de]
+            or h
             ld [ln_id + 1], a
             dec de
-            ld hl, $1B
+            ld h, 0
             call pal_ld_r
             pop af
             ldh [rSVBK], a
             ld a, [ln_on]
 .on:        or $40
             scf
+            ret
+; the lent colours' palette id -> A
+ln_col:     ld a, [ln_id + 1]
+            and $80
+            or $1B
             ret
 ; palette C (4-7) -> DE = its entry in pal_ids
 ln_ent:     ld a, c
@@ -2868,7 +2886,7 @@ ln_ent:     ld a, c
             adc a, 0
             ld d, a
             ret
-; an owner of palette C (or an earlier borrower) within 64 px of the view? carry: yes (WRAM 4; BC kept)
+; an owner of palette C (or an earlier borrower) within 40 px of the view? carry: yes (WRAM 4; BC kept)
 ln_chk:     ld hl, OBJS
             ld b, NOBJ
 .l:         ld a, [hl+]
@@ -2901,32 +2919,28 @@ ln_chk:     ld hl, OBJS
             ld a, d                         ; (X under 256: perhaps in screen places)
             and a
             jr z, .near
-            call .rel                       ; X - camera + 64: off from 288
-            cp 2
-            jr nc, .off
-            dec a
-            jr nz, .y
+            call .rel                       ; X - camera + 40: off from 240
+            and a
+            jr nz, .off
             ld a, e
-            cp $20
+            cp 240
             jr nc, .off
-.y:         ld a, l
+            ld a, l
             and $80
             or $16
             ld l, a
-            ld a, [cam_y]
+            ld a, [scam_y]
             ld c, a
-            ld a, [cam_y + 1]
+            ld a, [scam_y + 1]
             ld b, a
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            call .rel                       ; Y: off from 280
-            cp 2
-            jr nc, .off
-            dec a
-            jr nz, .near
+            call .rel                       ; Y: off from 232
+            and a
+            jr nz, .off
             ld a, e
-            cp $18
+            cp 232
             jr nc, .off
 .near:      pop bc
             scf
@@ -2942,14 +2956,14 @@ ln_chk:     ld hl, OBJS
             jr nz, .l
             and a
             ret
-.rel:       ld a, e                         ; DE - BC + 64 -> DE, A = D
+.rel:       ld a, e                         ; DE - BC + 40 -> DE, A = D
             sub c
             ld e, a
             ld a, d
             sbc a, b
             ld d, a
             ld a, e
-            add a, 64
+            add a, 40
             ld e, a
             ld a, d
             adc a, 0
@@ -2992,6 +3006,7 @@ ln_tick:    ld a, 4
             jr nz, .rel
             inc de
             ld a, [ln_id + 1]
+            and $7F
             ld l, a
             ld a, [de]
             cp l
@@ -3000,7 +3015,7 @@ ln_tick:    ld a, 4
             jr nc, .x
 .rel:       push bc                         ; given back; its borrowers to another one lent, or the nearest colours
             call ln_back
-            ld a, $1B
+            call ln_col
             ld [pa_id], a
             xor a
             ld [pa_id + 1], a
@@ -3069,6 +3084,299 @@ ln_back:    push bc
             call pal_ld_r
             pop bc
             ret
+
+; ---- the power-up (PowerUp_Init, PowerUp_Invinc, PowerUp_InvLoop): with the shield its bubble at the player, every
+; other step (he is shown in the steps between: P_BLK); invincible, nine stars in threes round three points of his
+; trail (now, 2 and 4 steps back), circling at 12 px, every other step. Gone with both (the NGPC's waits on).
+; +0D the stars' frame, +10 their angle, +38..+47 the trail, +32 its oldest point, +48 the mode (1 shield, 2 stars),
+; +47 the shield's toggle
+PWANI      = $39C1F6                ; AniScr_39C1F6
+pw_x       = $DFF2                  ; (the boss scratch BO_T, within this object's run) a trail point on the screen
+pw_y       = $DFF4
+pw_main:    ldh a, [oz + 1]
+            ld h, a
+            ldh a, [oz]
+            or $48
+            ld l, a                         ; HL: the mode
+            ld a, [SUP_ON]                  ; (Super Sonic: neither shown)
+            and a
+            jr z, .n
+            ld [hl], 0
+            ret
+.n:         ld a, [P_FL]
+            bit 6, a
+            jp nz, .inv
+            bit 5, a
+            jr nz, .sh
+            xor a                           ; neither: gone
+            ld [pw_on], a
+            cp [hl]
+            jr z, .g
+            ld [P_BLK], a
+.g:         call pal_rem
+            jp obj_kill
+; the shield
+.sh:        call .rt
+            ld a, [hl]
+            dec a
+            jr z, .sm
+            ld [hl], 1
+            ld hl, $8C                      ; (Shield)
+            call snd_play
+            call pw_pal
+            ld hl, PWANI & $FFFF
+            ld b, PWANI >> 16
+            call o_script
+            ld e, 1
+            ld a, $47
+            call os8
+.sm:        call pw_at
+            ld a, $47
+            call ozf
+            ld a, [hl]
+            xor $11
+            ld [hl], a
+            ld b, a
+            xor $11                         ; (the NGPC's runs before the player, here after him: the value it would
+            ld [P_BLK], a                   ;   give him in his next step)
+            bit 0, b
+            ret nz
+            jp o_anim
+; its palette borrowed (none was free): asked for again every 8 steps (HL kept)
+.rt:        ld a, [g_timer]
+            and 7
+            ret nz
+            ld a, [hl]
+            and a
+            ret z
+            push hl
+            ld a, $27
+            call ozf
+            ld a, [hl]
+            and $C0
+            cp $80
+            call z, pw_pl
+            pop hl
+            ret
+; the stars
+.inv:       call .rt
+            ld a, [hl]
+            cp 2
+            jr z, .im
+            ld [hl], 2
+            call pw_pal
+            ld e, 0
+            ld a, $10
+            call os8
+            ld a, $0D
+            call os8
+            ld a, $38                       ; the trail: all at the player
+            call ozf
+            ld b, 4
+.it:        call pw_pp
+            dec b
+            jr nz, .it
+.im:        ld a, $44                       ; the oldest point -> +32, the others on by one, his place first
+            call ozf
+            ld d, h
+            ld a, l
+            and $80
+            or $32
+            ld e, a
+            ld b, 4
+.c1:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .c1
+            dec l                           ; (+47 <- +43 ... +3C <- +38)
+            ld a, l
+            sub 4
+            ld e, a
+            ld b, 12
+.c2:        ld a, [de]
+            ld [hl-], a
+            dec e
+            dec b
+            jr nz, .c2
+            ld a, l
+            and $80
+            or $38
+            ld l, a
+            call pw_pp
+            call pw_at
+            ld a, [P_INV]                   ; (counted down already: the NGPC's next step's)
+            ld [P_BLK], a
+            rrca
+            ret nc
+            ld a, $10
+            call ozf
+            ld a, [hl]
+            add a, 4
+            ld [hl], a
+            ld c, a                         ; C the angle, B the frame
+            ld a, l
+            sub $10 - $0D
+            ld l, a
+            ld a, [hl]
+            add a, 4
+            ld [hl], a
+            ld b, a
+            ld a, $38
+            call .th
+            ld a, b
+            add a, 4
+            ld b, a
+            ld a, c
+            add a, $1C
+            ld c, a
+            ld a, $40
+            call .th
+            ld a, b
+            add a, 4
+            ld b, a
+            ld a, c
+            add a, $1C
+            ld c, a
+            ld a, $32
+; PowerUp_3Stars round the point at +A (BC kept): its screen place -> pw_x, pw_y
+.th:        push bc
+            call ozf
+            ld a, [scam_x]
+            ld e, a
+            ld a, [hl+]
+            sub e
+            ld [pw_x], a
+            ld a, [scam_x + 1]
+            ld e, a
+            ld a, [hl+]
+            sbc a, e
+            ld [pw_x + 1], a
+            ld a, [scam_y]
+            add a, 151
+            ld e, a
+            ld a, [scam_y + 1]
+            adc a, 0
+            ld d, a
+            ld a, e
+            sub [hl]
+            ld [pw_y], a
+            inc hl
+            ld a, d
+            sbc a, [hl]
+            ld [pw_y + 1], a
+            call .star
+            ld a, b
+            add a, 4
+            ld b, a
+            ld a, c
+            add a, $55
+            ld c, a
+            call .star
+            ld a, b
+            add a, 4
+            ld b, a
+            ld a, c
+            add a, $AA - $55
+            ld c, a
+            call .star
+            pop bc
+            ret
+; PowerUp_Star: angle C, frame B (BC kept)
+.star:      push bc
+            ld a, c
+            ld de, $C00
+            call o_sine                     ; H: cos x 12, D: sin x 12
+            ld c, h                         ; BC: cos x 12, 16 bits
+            ld a, h
+            rla
+            sbc a, a
+            ld b, a
+            ld hl, pw_x
+            ld a, [hl+]
+            add a, c
+            ld [o_sx], a
+            ld a, [hl+]
+            adc a, b
+            ld [o_sx + 1], a
+            ld a, d                         ; BC: sin x 12; Y: up is less
+            ld c, a
+            rla
+            sbc a, a
+            ld b, a
+            ld a, [hl+]                     ; (pw_y after pw_x)
+            sub c
+            ld [o_sy], a
+            ld a, [hl]
+            sbc a, b
+            ld [o_sy + 1], a
+            pop bc
+            push bc
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, b
+            and $0C
+            srl a
+            add a, low(.fr)
+            ld l, a
+            ld a, high(.fr)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, $27
+            call ozf
+            ld a, [hl]
+            and 7
+            ld c, a
+            ld a, $10
+            call o_putspr
+            pop bc
+            ret
+.fr:        dw $2914, $291E, $2924, $291E   ; off_39CF92: Spr_01A9, 01AA, 01AB, 01AA
+; the palette $9B, the sprite flags, the player's sort key
+pw_pal:     call pw_pl
+            ld e, $10
+            ld a, $14
+            call os8
+            ld de, $2000
+            ld a, $0E
+            jp os16
+pw_pl:      xor a
+            call pal_rem
+            ld hl, $9B
+            xor a
+            jp o_pal
+; the player's X, Y at HL (HL on by 4)
+pw_pp:      ld a, [P_X]
+            ld [hl+], a
+            ld a, [P_X + 1]
+            ld [hl+], a
+            ld a, [P_Y]
+            ld [hl+], a
+            ld a, [P_Y + 1]
+            ld [hl+], a
+            ret
+; the object at the player, and its move for the picture between (also in the steps nothing is drawn)
+pw_at:      ld a, $12
+            call ozf
+            ld a, [P_X]
+            ld [hl+], a
+            ld a, [P_X + 1]
+            ld [hl+], a
+            inc l
+            inc l
+            ld a, [P_Y]
+            ld [hl+], a
+            ld a, [P_Y + 1]
+            ld [hl], a
+            call o_scr
+            ld a, [o_sx]
+            ld d, a
+            ld a, [o_sy]
+            ld e, a
+            jp o_hd
 
 objcc_end:
 

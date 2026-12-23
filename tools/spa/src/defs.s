@@ -32,6 +32,7 @@ P_40       = PL + $40              ; the platform stood on (object address) and 
 P_42       = PL + $42
 P_44       = PL + $44
 P_SHOES    = PL + $46
+P_BLK      = PL + $47              ; steps he is shown every other step (a hit's end; the power-up's: objcc.s pw_main)
 P_HURT     = PL + $48
 P_MOVE     = PL + $49              ; 0 normal, 1 standing, 2 / 3 balancing, 4 pushing, 6 skidding
 P_FRM      = PL + $4A

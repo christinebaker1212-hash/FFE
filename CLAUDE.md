@@ -325,6 +325,10 @@ work remaining, scope and plan. Commit and push it with the work.
   the turning frames take only his facing. The push-box checks moved to bank 254 (bank 0 room).
   Item 3: the sprite overlay does not fit (the NSI fight uses 39 sprites, all 8 object palettes); instead NSI's colour 0
   follows the arena row by row and stale row classes (a row past the map counted) fixed: no more blue / grey blocks.
+  Then (2026-12-23, item 5): the scattered rings, NSI 1's strip at the waterfall's foot (a palette swapped by the camera),
+  the shield's bubble and the invincibility's stars, Sonic's blinking after a hit: as the NGPC's, step for step. A palette
+  can be lent (rings, power-ups) while none of its owners is near the view. build.py stops at a jump from one ROM bank
+  into another (xbank_check). Next in item 5: water (SP 2, AR), then the objects still to port.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 
