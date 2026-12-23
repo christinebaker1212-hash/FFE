@@ -5,3 +5,6 @@ roms/
 build/
 __pycache__/
 *.pyc
+*.bin
+*.cue
+*.img
