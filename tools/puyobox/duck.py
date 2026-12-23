@@ -159,6 +159,7 @@ class Duck:
                 try:
                     if os.path.basename(os.readlink('/proc/%s/exe' % pid)) == 'duckstation-qt' and \
                        b'HOME=' + self.root.encode() + b'\0' in open('/proc/%s/environ' % pid, 'rb').read():
+                        with open('/proc/%s/mem' % pid, 'rb') as f: f.seek(int(m.group(1), 16)); f.read(4)        # not one that is just closing
                         self.rb = (int(pid), int(m.group(1), 16)); break
                 except OSError: pass
         return self.rb
@@ -204,4 +205,9 @@ class Duck:
             except Exception:
                 try: os.killpg(p.pid, signal.SIGKILL) if p is self.p else p.kill()
                 except OSError: pass
+        for pid in filter(str.isdigit, os.listdir('/proc')):     # the sandbox may leave the emulator itself running
+            try:
+                if os.path.basename(os.readlink('/proc/%s/exe' % pid)) == 'duckstation-qt' and \
+                   b'HOME=' + self.root.encode() + b'\0' in open('/proc/%s/environ' % pid, 'rb').read(): os.kill(int(pid), signal.SIGKILL)
+            except OSError: pass
         self.log.close()

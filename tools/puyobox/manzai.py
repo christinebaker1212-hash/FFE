@@ -121,8 +121,8 @@ def patch(C, ex):
     A = C.arc(SEQ[ex][0]); G = C.arc(GRP[ex]); grey = b'\0\0' + b''.join(struct.pack('<H', 0x8000 | v * 0x421) for v in [round(k * 31 / 15) for k in range(1, 16)])
     for i, n, b in scenes(ex, A):
         F = Fit(b, BASE[ex], max(len(b), 0x2c58)); O = list(ops(b, BASE[ex])); assert b[0x1f8:0x218] == b'\0\0' + b'\0\x80' * 15, n
-        F.d[0x1f8:0x218] = grey; k = b.find(b[0x198:0x1f8], 0x200)          # palette 3 is unused; most scenes load a second copy of the table
-        if k > 0: assert b[k + 0x60:k + 0x80] == b[0x1f8:0x218], n; F.d[k + 0x60:k + 0x80] = grey
+        F.d[0x1f8:0x218] = grey; k = b.find(b[0x1f8:0x218], 0x398)          # palette 3 is unused filler; the scenes load a second table later
+        t = b.find(b[0x198:0x1f8], 0x200); assert k % 4 == 0 and (t < 0 or k == t + 0x60), n; F.d[k:k + 0x20] = grey
         F.d[RECTS:RECTS + 960] = b''.join(struct.pack('<6h', *r) for r in R)
         for o, op, arg, p in O:
             if op == 0xe1: e = b.index(b'ee', p) + 4; F.d[p:e] = b'\x82\xa0' + b'e' * 4 + bytes(e - p - 6); F.gap(p + 8, e - p - 8)

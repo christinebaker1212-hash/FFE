@@ -9,7 +9,9 @@ def serve(sock, cue, bios, root, speed='1', disp='77'):
     from PIL import Image
     d = duck.Duck(cue, bios, root, speed=float(speed), disp=int(disp), port=2300 + int(disp)); im = []; env = {}
     def img():
-        d.shot(root + '/_s.png'); return Image.open(root + '/_s.png').convert('RGB')
+        for n in range(8):
+            try: d.shot(root + '/_s.png'); return Image.open(root + '/_s.png').convert('RGB')
+            except OSError: time.sleep(.1)
     def snap(scale=.5, box=(32, 46, 764, 608)):
         i = img().crop(box); im.append(i.resize((int(i.width * scale), int(i.height * scale))))
     def sheet(path, cols=4):
