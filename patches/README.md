@@ -12,3 +12,21 @@ Work-in-progress builds; see the commit log for what each contains.
 The results are MMC5 (mapper 5) ROMs: the FF I・II cartridge is split into two standalone
 games, and FF III is moved to MMC5 for the room the English needs (1 MB). Use an emulator
 with MMC5 support (Mesen, FCEUX, Nestopia, puNES...).
+
+## RPG Maker 4 (PlayStation, two discs)
+
+| Patch | Apply to (SHA-1 of the .bin) | Result (SHA-1 of the .bin) |
+|---|---|---|
+| `rt4_disc1_en.bps` | `RPG Tkool 4 (Japan) (Disc 1).bin` `56223104e92b6251f0e2f470bf22cbb8ba649481` | RPG Maker 4 (English), disc 1 `c1fa610c9789c89c7057b9ba1c2c3eaf7cfb393b` |
+| `rt4_disc2_en.bps` | `RPG Tkool 4 (Japan) (Disc 2) (Character Tkool).bin` `499ac1c2fdac7522fe5e88bd8da258fe4a312e9b` | RPG Maker 4 (English), disc 2, Character Maker `00faaacc29c0a0a88e2e63da59cd2e8b58c047ee` |
+
+The patches are for the `.bin` files (single track, MODE2/2352). Apply with a BPS patcher or
+`python3 tools/rt4/bpsbig.py apply SOURCE.bin PATCH.bps OUT.bin`. The `.cue` has to have the same name as its `.bin`:
+
+```
+FILE "RPG Maker 4 (English) (Disc 1).bin" BINARY
+  TRACK 01 MODE2/2352
+    INDEX 01 00:00:00
+```
+
+Start from a memory card or a fresh boot: save states of the Japanese disc hold the old program and must not be used.

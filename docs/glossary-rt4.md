@@ -63,7 +63,7 @@ CCP, BT, HP, MP, AP, NEXT and G are written in Latin letters in the Japanese and
 Elements: 火 Fire, 水 Water, 風 Wind, 土 Soil, 雷 Thunder, 光 Light, 闇 Darkness, 天 Heaven, 地 Earth, 魔 Demon,
 属性なし No Element, 無属性 Non-Elemental (effects also have 炎 Flame and 氷 Ice).
 States: 毒 Poison, 沈黙 Silence, 混乱 Confusion, 眠り Sleep, マヒ Paralysis, 石化 Petrification, 死亡 Death, 呪い Curse.
-Signs in town pictures: 武 WEAPON, 防 ARMOR, 宿 INN.
+Lettering in pictures: 武 WEAPON, 防 ARMOR, 宿 INN (town signs) · 警告1 / 警告2 WARNING 1 / 2, 制裁 PUNISHMENT (a monster).
 
 ## Character Maker (disc 2)
 ペン先 Pen Point · 明度 Brightness · 彩度 Saturation · 色相 Hue · 減色 Color Reduction · バックレイヤー Back Layer ·
@@ -81,6 +81,7 @@ Partial Image Data, Pen Point Data, Palette Data.
 - アイスバ－ン is the German *Eisbahn* ("icy road"), next to ファイアウォ－ル and サンダ－バ－スト.
 - ポイズンキュ－ブ, サイレントモ－フ, スリ－プドロ－: katakana English kept as English (Poison Cube, Silent Morph, Sleep Draw).
 - 蘇生樹のタネ Revive-Tree Seed; 混乱緩和湯 Confusion Relief (a hot-water medicine).
+- 担当者 is the Speaker of a message, but the Person of a staff entry (役割 Role / 担当者 Person).
 - 見破る / 調査 are two commands: See Through / Investigate.
 - `■`, `◆`, `⇒`, button signs and the size tags Ｓ－ Ｍ－ Ｌ－ ＬＬ stay as in the Japanese.
 - The name keyboard keeps its hiragana, katakana and kanji pages and the kana-to-kanji dictionary, because games made
