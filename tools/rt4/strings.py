@@ -45,7 +45,7 @@ def inline_copy(d,base,pc):
 def dec(b):
     try: t=b.decode('cp932')
     except Exception: return None
-    if not all(c in '\n\t\b\a\u3000' or c.isprintable() or '\ue03f'<=c<='\ue04e' for c in t) or re.search('[\uff61-\uff9f]',t): return None
+    if not all(c in '\n\t\b\a\u3000' or c.isprintable() or '\ue03f'<=c<='\ue04e' for c in re.sub('~o[\x01-\x06\x0e-\x1f]','',t)) or re.search('[\uff61-\uff9f]',t): return None
     try: return t if t.encode('cp932')==b else None
     except Exception: return None
 def scan(d,base,lo,hi):
@@ -75,5 +75,7 @@ def scan(d,base,lo,hi):
         if a not in out: out[a]=(s,slot(a,len(s)),[])
     return [(a,)+out[a] for a in sorted(out)]
 GAIJI=re.compile('[\ue03f-\ue04e]')                       # the game's own glyphs, codes F080-F08F
-def show(t): return re.sub('\t(...)',r'{C:\1}',GAIJI.sub(lambda m:'{G:%s}'%m[0].encode('cp932').hex(),t)).replace('\x08','{L}').replace('\a','{BEL}')
-def unshow(t): return re.sub(r'\{C:(...)\}','\t\\1',re.sub(r'\{G:(....)\}',lambda m:bytes.fromhex(m[1]).decode('cp932'),t)).replace('{L}','\x08').replace('{BEL}','\a')
+def show(t): return re.sub('~o([\x01-\x06\x0e-\x1f])',lambda m:'{O:%02x}'%ord(m[1]),_show(t))    # {O:nn} = disc 2 button field nn
+def _show(t): return re.sub('\t(...)',r'{C:\1}',GAIJI.sub(lambda m:'{G:%s}'%m[0].encode('cp932').hex(),t)).replace('\x08','{L}').replace('\a','{BEL}')
+def unshow(t): return _unshow(re.sub(r'\{O:(..)\}',lambda m:'~o'+chr(int(m[1],16)),t))
+def _unshow(t): return re.sub(r'\{C:(...)\}','\t\\1',re.sub(r'\{G:(....)\}',lambda m:bytes.fromhex(m[1]).decode('cp932'),t)).replace('{L}','\x08').replace('{BEL}','\a')

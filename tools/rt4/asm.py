@@ -10,6 +10,36 @@ def title_met():
     """left edge and advance of the 100 cells of the three title fonts"""
     return TITLE_MET
 TITLE_MET=b''
+_by=lambda n,b: '.globl %s\n.align 2\n%s:\n'%(n,n)+''.join('.byte %s\n'%','.join(map(str,b[i:i+16])) for i in range(0,len(b),16))
+def engine2(base,data,extra=b''):
+    """disc 2: compile engine2.c + {label: bytes} at base -> (blob, symbols)"""
+    here=os.path.dirname(os.path.abspath(__file__)); t=tempfile.mkdtemp(); f=lambda n: os.path.join(t,n)
+    sh(P+'gcc',*CF,'-Wall','-c',os.path.join(here,'engine2.c'),'-o',f('e.o'))
+    open(f('d.s'),'w').write('''.set noreorder
+.set noat
+.text
+.globl rt2_text_in
+rt2_text_in:
+ addiu $sp,$sp,-0x28
+ sw $ra,0x24($sp)
+ sw $a0,0x10($sp)
+ sw $a1,0x14($sp)
+ sw $a2,0x18($sp)
+ jal rt2_begin
+ sw $a3,0x1c($sp)
+ lw $ra,0x24($sp)
+ lw $a0,0x10($sp)
+ lw $a1,0x14($sp)
+ lw $a2,0x18($sp)
+ lw $a3,0x1c($sp)
+ addiu $sp,$sp,0x28
+ lui $v0,0x800b
+ j 0x8008cf28
+ lw $v0,-0xf14($v0)
+.data
+'''+''.join(_by(k,v) for k,v in data.items())+_by('pool',extra)+'.align 2\n')
+    sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))
+    return _link(base,f)
 def engine(base,font_cells,font_adv,extra=b''):
     """compile engine.c + data at base -> (blob, symbols). extra = resident string pool, label `pool`"""
     here=os.path.dirname(os.path.abspath(__file__)); t=tempfile.mkdtemp(); f=lambda n: os.path.join(t,n)
@@ -126,6 +156,8 @@ rt_caphook:
 .data
 '''+by('title_met',title_met())+by('font_cells',font_cells)+by('font_adv',bytes(font_adv))+by('pool',extra)+'.align 2\n')
     sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))
+    return _link(base,f)
+def _link(base,f):
     open(f('l.ld'),'w').write('SECTIONS{ . = 0x%x; .all : { *(.text*) *(.rodata*) *(.data*) } _bss = . ; .bss : { *(.bss*) *(COMMON) } _end = . ; /DISCARD/ : { *(.reginfo) *(.MIPS*) *(.pdr) *(.comment) *(.gnu*) *(.note*) } }'%base)
     sh(P+'ld','-T',f('l.ld'),f('e.o'),f('d.o'),'-o',f('e.elf'))
     sh(P+'objcopy','-O','binary','-j','.all',f('e.elf'),f('e.bin'))

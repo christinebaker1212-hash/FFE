@@ -6,9 +6,10 @@ H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import strings,font
 SCR=os.path.join(H,'..','..','script','rt4')
 # strings that double as work buffers: (module, address) -> bytes that must stay writable there
-CAP={('5',0x801b503c):48,('5',0x801b4fdc):40,('5',0x801b4ff3):40,('5',0x801b8018):32,('5',0x801b802c):32,('5',0x801b73c0):40,('5',0x801b73e0):40}
+CAP={('5',0x801b503c):48,('5',0x801b4fdc):40,('5',0x801b4ff3):40,('5',0x801b8018):32,('5',0x801b802c):32,('5',0x801b73c0):40,('5',0x801b73e0):40,
+     ('disc2',0x8001ae90):20}
 # inline copies replaced by a strcpy patch, so the length no longer matters
-FREE={('1',0x80170484),('6',0x801861ec),('6',0x801861f8),('6',0x80186204),('6',0x80186210),('6',0x8018621c)}
+FREE={('disc2',0x80019e98),('1',0x80170484),('6',0x801861ec),('6',0x801861f8),('6',0x80186204),('6',0x80186210),('6',0x8018621c)}
 # arrays of work buffers that move as a whole: module -> [(first address, stride, count, new stride)]
 ARRAY={'6':[(0x801a82dc,21,8,32)]}
 def enc(s):
@@ -39,7 +40,7 @@ def apply(d,M,tab,pool,report=False):
         if not cap: share[b]=a
         return a
     for k,m in M.items():
-        name='exe' if k=='exe' else 'ovl'+k; base=m.base; dd=bytes(m.d[m.off:]); R=strings.refs(dd,base)
+        name=k if k in('exe','disc2') else 'ovl'+k; base=m.base; dd=bytes(m.d[m.off:]); R=strings.refs(dd,base)
         lui={}                                     # lui address -> targets built from it
         for t,L in R.items():
             for x in L:
@@ -91,6 +92,7 @@ def apply(d,M,tab,pool,report=False):
         for s,e in sp.L:
             if e>s: m.put(s,bytes(e-s))
         print('%s: %d strings, %d moved, %d bytes left, pool %d'%(name,len(J),len(move),sum(e-s for s,e in sp.L),len(ext)))
+    if 'disc2' in M: return bytes(ext)
     # menus: every window wide enough for its English
     import layout
     P=build1.Mod('pool',pool,ext); cols={}; LOG=[]

@@ -28,6 +28,31 @@ def load(src):
     M={'exe':exe}
     for k,b in OVL.items(): s,z=tab[int(k)]; M[k]=Mod(k,b,d.read(PCK_LBA+s,z))
     return d,M,tab
+def STUB(src,dst,n,entry):
+    """copy the blob to its place, flush the instruction cache, start the game"""
+    return '''
+ lui a0,%d
+ addiu a0,a0,%d
+ lui a1,%d
+ addiu a1,a1,%d
+ li a2,%d
+1: lw v0,0(a0)
+ addiu a0,a0,4
+ sw v0,0(a1)
+ addiu a2,a2,-1
+ bne a2,zero,1b
+ addiu a1,a1,4
+ li t1,0x44
+ li t2,0xa0
+ addiu sp,sp,-32
+ sw ra,16(sp)
+ jalr t2
+ nop
+ lw ra,16(sp)
+ addiu sp,sp,32
+ j 0x%x
+ nop
+'''%((src+0x8000)>>16,((src+0x8000)&0xffff)-0x8000,(dst+0x8000)>>16,((dst+0x8000)&0xffff)-0x8000,(n+3)//4,entry)
 def title_met(d,tab):
     """left edge and advance of the 100 24x24 letters in each of the three title fonts (members 21-23)"""
     out=bytearray()
@@ -56,29 +81,7 @@ def main(src,out,strings=True):
         lo,hi=CODE.get(k,(m.base,m.base+(len(m.d)&~3)))
         b=asm.check_sites(ow(k),lo,(hi-lo)//4,[(a,n,[m.u32(a+i) for i in range(0,n,4)]) for q,a,n in changed if q==k]); assert not b,(k,b)
     # loader: the blob rides behind the executable, inside its bss, and is moved before the C runtime clears it
-    stub=asm.assemble([(EXE_END,'''
- lui a0,%d
- addiu a0,a0,%d
- lui a1,%d
- addiu a1,a1,%d
- li a2,%d
-1: lw v0,0(a0)
- addiu a0,a0,4
- sw v0,0(a1)
- addiu a2,a2,-1
- bne a2,zero,1b
- addiu a1,a1,4
- li t1,0x44
- li t2,0xa0
- addiu sp,sp,-32
- sw ra,16(sp)
- jalr t2
- nop
- lw ra,16(sp)
- addiu sp,sp,32
- j 0x%x
- nop
-'''%((EXE_END+0x80+0x8000)>>16,((EXE_END+0x80+0x8000)&0xffff)-0x8000,(BLOB+0x8000)>>16,((BLOB+0x8000)&0xffff)-0x8000,(len(blob)+3)//4,ENTRY),)],{})[0][1]
+    stub=asm.assemble([(EXE_END,STUB(EXE_END+0x80,BLOB,len(blob),ENTRY))],{})[0][1]
     assert len(stub)<=0x80
     exe=M['exe']; exe.d+=stub.ljust(0x80,b'\0')+blob; exe.d+=bytes(-len(exe.d)%2048)
     struct.pack_into('<I',exe.d,0x10,EXE_END); struct.pack_into('<I',exe.d,0x1c,len(exe.d)-0x800)
