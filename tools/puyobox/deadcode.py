@@ -39,13 +39,22 @@ def scan(exe):
         if first <= t < last:
             b = root(seg(t)); a = root(seg(f)) if first <= f < last else None
             if a != b: out.setdefault(b, set()).add(a)
+    # code that a library copies elsewhere (into the kernel): lui/addiu start, lui/addiu end right behind each other
+    kept = []
+    for i in range(first, last - 3):
+        a, b, c, d = W[i:i + 4]
+        if a >> 26 == c >> 26 == 15 and b >> 26 == d >> 26 == 9 and b >> 21 & 31 == a >> 16 & 31 and d >> 21 & 31 == c >> 16 & 31:
+            v = lambda h, l: ((h & 0xffff) << 16) + ((l & 0xffff) ^ 0x8000) - 0x8000
+            p, q = v(a, b), v(c, d)
+            if base + 4 * first <= p < q < min(p + 0x800, base + 4 * last): kept.append((p, q))
     dead = []
     for k in range(len(cuts) - 1):
         if root(k) not in out and root(k) not in live:
             s, e = cuts[k], cuts[k + 1]
+            if any(base + 4 * s < q and p < base + 4 * e for p, q in kept): continue
             if dead and dead[-1][1] == base + 4 * s: dead[-1][1] = base + 4 * e
             else: dead.append([base + 4 * s, base + 4 * e])
-    return [(a, b - a) for a, b in dead]
+    return [(a, b - a) for a, b in dead if b - a >= 32]
 
 
 if __name__ == '__main__':

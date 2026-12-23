@@ -1,0 +1,1622 @@
+[
+ {
+  "id": "8001077C",
+  "ja": "ぷよぷよＢＯＸ　システム",
+  "en": "ＰＵＹＯ　ＰＵＹＯ　ＢＯＸ　Ｓｙｓｔｅｍ",
+  "room": 28
+ },
+ {
+  "id": "80010798",
+  "ja": "ぷよぷよＢＯＸ　公式戦データ",
+  "en": "ＰＵＹＯ　ＰＵＹＯ　ＢＯＸ　Ｏｆｆｉｃｉａｌ　Ｍａｔｃｈ　Ｄａｔａ",
+  "room": 32
+ },
+ {
+  "id": "80010BA0",
+  "ja": "０１２３４５６７８９",
+  "en": "０１２３４５６７８９",
+  "room": 24
+ },
+ {
+  "id": "80010BB8",
+  "ja": "プランバーの村",
+  "en": "Plumber Village",
+  "room": 16
+ },
+ {
+  "id": "80010BC8",
+  "ja": "チェリベルの町",
+  "en": "Cherrybell Town",
+  "room": 16
+ },
+ {
+  "id": "80010BD8",
+  "ja": "セブンリースの村",
+  "en": "Sevenwreath Village",
+  "room": 20
+ },
+ {
+  "id": "80010BEC",
+  "ja": "パキスタの店",
+  "en": "Pakista's Shop",
+  "room": 16
+ },
+ {
+  "id": "80010BFC",
+  "ja": "パララの店",
+  "en": "Parara's Shop",
+  "room": 12
+ },
+ {
+  "id": "80010C08",
+  "ja": "さそりまんの店",
+  "en": "Sasoriman's Shop",
+  "room": 16
+ },
+ {
+  "id": "80010C18",
+  "ja": "　　メモリーカードをチェックしてるよ",
+  "en": "　　Checking the memory card",
+  "room": 40
+ },
+ {
+  "id": "80010C40",
+  "ja": "　　メモリーカードやコントローラを",
+  "en": "　　Don't remove or insert the",
+  "room": 36
+ },
+ {
+  "id": "80010C64",
+  "ja": "　　ぬきさし　しないでね",
+  "en": "　　memory card or controller",
+  "room": 28
+ },
+ {
+  "id": "80010C80",
+  "ja": "　　どれをロードする？",
+  "en": "　　Which one will you load?",
+  "room": 24
+ },
+ {
+  "id": "80010C98",
+  "ja": "レベル　",
+  "en": "Level　",
+  "room": 12
+ },
+ {
+  "id": "80010CA4",
+  "ja": "データがないよ",
+  "en": "No data",
+  "room": 16
+ },
+ {
+  "id": "80010CB4",
+  "ja": "　　データがないよ",
+  "en": "　　There's no data",
+  "room": 20
+ },
+ {
+  "id": "80010CC8",
+  "ja": "　　ロードしてるよ",
+  "en": "　　Loading",
+  "room": 20
+ },
+ {
+  "id": "80010CDC",
+  "ja": "　　メモリカードへのアクセスに",
+  "en": "　　Couldn't access",
+  "room": 32
+ },
+ {
+  "id": "80010CFC",
+  "ja": "　　しっぱいしたよ",
+  "en": "　　the memory card",
+  "room": 20
+ },
+ {
+  "id": "80010D10",
+  "ja": "　　ロードに　しっぱいしたよ",
+  "en": "　　The load failed",
+  "room": 32
+ },
+ {
+  "id": "80010D30",
+  "ja": "　　メモリーカードが　スロット　１　に",
+  "en": "　　There's no memory card",
+  "room": 40
+ },
+ {
+  "id": "80010D58",
+  "ja": "　　ささってないよ",
+  "en": "　　in slot 1",
+  "room": 20
+ },
+ {
+  "id": "80010D6C",
+  "ja": "　　メモリーカードが　さっきとちがうよ",
+  "en": "　　This isn't the same memory card",
+  "room": 40
+ },
+ {
+  "id": "80010D94",
+  "ja": "　　フォーマットされてないよ",
+  "en": "　　It isn't formatted",
+  "room": 32
+ },
+ {
+  "id": "80010DB4",
+  "ja": "　　まだロードをつづける？",
+  "en": "　　Keep trying to load?",
+  "room": 28
+ },
+ {
+  "id": "80010DD0",
+  "ja": "　　ぷよぷよＢＯＸのデータがないよ",
+  "en": "　　There's no Puyo Puyo BOX data",
+  "room": 36
+ },
+ {
+  "id": "80010DF4",
+  "ja": "　　どこにセーブする？",
+  "en": "　　Where will you save?",
+  "room": 24
+ },
+ {
+  "id": "80010E0C",
+  "ja": "　　そうすると",
+  "en": "　　If you do, the data for",
+  "room": 16
+ },
+ {
+  "id": "80010E1C",
+  "ja": "　　レベル　",
+  "en": "　　Level　",
+  "room": 16
+ },
+ {
+  "id": "80010E2C",
+  "ja": "　　のデータが消えちゃうけど",
+  "en": "　　will be erased.",
+  "room": 32
+ },
+ {
+  "id": "80010E4C",
+  "ja": "　　いいかな？",
+  "en": "　　Is that okay?",
+  "room": 16
+ },
+ {
+  "id": "80010E5C",
+  "ja": "　　セーブしてるよ",
+  "en": "　　Saving",
+  "room": 20
+ },
+ {
+  "id": "80010E70",
+  "ja": "　　セーブしたよ",
+  "en": "　　Saved",
+  "room": 20
+ },
+ {
+  "id": "80010E84",
+  "ja": "　　セーブに　しっぱいしたよ",
+  "en": "　　The save failed",
+  "room": 32
+ },
+ {
+  "id": "80010EA4",
+  "ja": "　　あきブロックが　たりないよ",
+  "en": "　　There aren't enough free blocks",
+  "room": 32
+ },
+ {
+  "id": "80010EC4",
+  "ja": "　　セーブには　１　ブロックいるよ",
+  "en": "　　You need 1 block to save",
+  "room": 36
+ },
+ {
+  "id": "80010EE8",
+  "ja": "　　まだセーブをつづける？",
+  "en": "　　Keep trying to save?",
+  "room": 28
+ },
+ {
+  "id": "80010F04",
+  "ja": "　　フォーマットする？",
+  "en": "　　Format it?",
+  "room": 24
+ },
+ {
+  "id": "80010F1C",
+  "ja": "　　フォーマットしてるよ",
+  "en": "　　Formatting",
+  "room": 28
+ },
+ {
+  "id": "80010F38",
+  "ja": "　　フォーマットしたよ",
+  "en": "　　Formatted",
+  "room": 24
+ },
+ {
+  "id": "80010F50",
+  "ja": "　　フォーマットにしっぱいしたよ",
+  "en": "　　The format failed",
+  "room": 36
+ },
+ {
+  "id": "80010F74",
+  "ja": "　　ぷよぷよＢＯＸのデータを",
+  "en": "　　Create new",
+  "room": 32
+ },
+ {
+  "id": "80010F94",
+  "ja": "　　あたらしく　つくるよ？",
+  "en": "　　Puyo Puyo BOX data?",
+  "room": 28
+ },
+ {
+  "id": "80010FB0",
+  "ja": "装備しないよ",
+  "en": "Don't equip",
+  "room": 16
+ },
+ {
+  "id": "80010FC0",
+  "ja": "すばやさ",
+  "en": "Speed",
+  "room": 12
+ },
+ {
+  "id": "80010FCC",
+  "ja": "ぞくせい",
+  "en": "Element",
+  "room": 12
+ },
+ {
+  "id": "80010FD8",
+  "ja": "装備をはずすよ",
+  "en": "Take it off",
+  "room": 16
+ },
+ {
+  "id": "80010FE8",
+  "ja": "持ち物がいっぱいではずせないよ",
+  "en": "Too full to take it off",
+  "room": 32
+ },
+ {
+  "id": "80011008",
+  "ja": "おわるよ",
+  "en": "Done",
+  "room": 12
+ },
+ {
+  "id": "80011014",
+  "ja": "　　　　　特技",
+  "en": "　　　　　Skills",
+  "room": 16
+ },
+ {
+  "id": "80011024",
+  "ja": "装備してないよ",
+  "en": "Nothing equipped",
+  "room": 16
+ },
+ {
+  "id": "80011034",
+  "ja": "特技の装備を　おわるよ",
+  "en": "Done equipping skills",
+  "room": 24
+ },
+ {
+  "id": "8001104C",
+  "ja": "だいじなもの",
+  "en": "Key Items",
+  "room": 16
+ },
+ {
+  "id": "8001105C",
+  "ja": "バラバラの杖",
+  "en": "Smithereens Staff",
+  "room": 16
+ },
+ {
+  "id": "8001106C",
+  "ja": "オラオラの杖",
+  "en": "Take-That Staff",
+  "room": 16
+ },
+ {
+  "id": "8001107C",
+  "ja": "ふつうの杖",
+  "en": "Ordinary Staff",
+  "room": 12
+ },
+ {
+  "id": "80011088",
+  "ja": "コンニャクブーツ",
+  "en": "Konjac Boots",
+  "room": 20
+ },
+ {
+  "id": "8001109C",
+  "ja": "かいりきグローブ",
+  "en": "Mighty Gloves",
+  "room": 20
+ },
+ {
+  "id": "800110B0",
+  "ja": "たいせんバッジ",
+  "en": "Versus Badge",
+  "room": 16
+ },
+ {
+  "id": "800110C0",
+  "ja": "アツーイお茶",
+  "en": "Steaming HOT Tea",
+  "room": 16
+ },
+ {
+  "id": "800110D0",
+  "ja": "みみせん",
+  "en": "Earplugs",
+  "room": 12
+ },
+ {
+  "id": "800110DC",
+  "ja": "　アルル・ナジャ",
+  "en": "　Arle Nadja",
+  "room": 20
+ },
+ {
+  "id": "800110F0",
+  "ja": "　　あと",
+  "en": "　　Next",
+  "room": 12
+ },
+ {
+  "id": "800110FC",
+  "ja": "じかん　　　　",
+  "en": "Time　　　　",
+  "room": 16
+ },
+ {
+  "id": "8001110C",
+  "ja": "装備　１",
+  "en": "Equip　1",
+  "room": 12
+ },
+ {
+  "id": "80011118",
+  "ja": "装備　２",
+  "en": "Equip　2",
+  "room": 12
+ },
+ {
+  "id": "80011124",
+  "ja": "装備　３",
+  "en": "Equip　3",
+  "room": 12
+ },
+ {
+  "id": "80011130",
+  "ja": "ぷよＢＯＸメニューに　もどるよ",
+  "en": "Return to the Puyo BOX menu",
+  "room": 32
+ },
+ {
+  "id": "80011150",
+  "ja": "ほんとに　もどっていい？",
+  "en": "Really go back?",
+  "room": 28
+ },
+ {
+  "id": "8001116C",
+  "ja": "ステータス",
+  "en": "Status",
+  "room": 12
+ },
+ {
+  "id": "80011178",
+  "ja": "を　すてるよ",
+  "en": " will be thrown away",
+  "room": 16
+ },
+ {
+  "id": "80011188",
+  "ja": "ほんとに　いいの？",
+  "en": "Are you sure?",
+  "room": 20
+ },
+ {
+  "id": "8001119C",
+  "ja": "これを売っていい？",
+  "en": "Sell this?",
+  "room": 20
+ },
+ {
+  "id": "800111B0",
+  "ja": "これを買っていい？",
+  "en": "Buy this?",
+  "room": 20
+ },
+ {
+  "id": "800111C4",
+  "ja": "ぞくせい　　",
+  "en": "Element　　",
+  "room": 16
+ },
+ {
+  "id": "800111D4",
+  "ja": "　１　ど使うと　なくなるよ",
+  "en": "　Gone after 1 use",
+  "room": 28
+ },
+ {
+  "id": "800111F0",
+  "ja": "　回　使えるよ",
+  "en": "　",
+  "room": 16
+ },
+ {
+  "id": "80011200",
+  "ja": "持ち物がいっぱいだよ",
+  "en": "You can't carry any more",
+  "room": 24
+ },
+ {
+  "id": "80011218",
+  "ja": "何も持っていません",
+  "en": "You have nothing",
+  "room": 20
+ },
+ {
+  "id": "8001190C",
+  "ja": "　　アルルは",
+  "en": "　　Arle used the　",
+  "room": 16
+ },
+ {
+  "id": "8001191C",
+  "ja": "　　使った！！",
+  "en": "　",
+  "room": 16
+ },
+ {
+  "id": "8001192C",
+  "ja": "　　しかし、何もおこらなかった！！",
+  "en": "　　But nothing happened!!",
+  "room": 36
+ },
+ {
+  "id": "80011950",
+  "ja": "　　アルルの攻撃力が　",
+  "en": "　　Arle's Attack　",
+  "room": 24
+ },
+ {
+  "id": "80011968",
+  "ja": "　上がった！！",
+  "en": "　went up!!",
+  "room": 16
+ },
+ {
+  "id": "80011978",
+  "ja": "　　アルルの防御力が　",
+  "en": "　　Arle's Defense　",
+  "room": 24
+ },
+ {
+  "id": "80011990",
+  "ja": "　　アルルのすばやさが　",
+  "en": "　　Arle's Speed　",
+  "room": 28
+ },
+ {
+  "id": "800119AC",
+  "ja": "　　アルルのすがたが",
+  "en": "　　Enemies can no longer",
+  "room": 24
+ },
+ {
+  "id": "800119C4",
+  "ja": "　　敵からみえなくなった！",
+  "en": "　　see Arle!",
+  "room": 28
+ },
+ {
+  "id": "80011B24",
+  "ja": "アルル　攻撃力　　　　",
+  "en": "Arle　Attack　　　　",
+  "room": 24
+ },
+ {
+  "id": "80011B3C",
+  "ja": "アルル　防御力　　　　",
+  "en": "Arle　Defense　　　",
+  "room": 24
+ },
+ {
+  "id": "80011B54",
+  "ja": "アルル　すばやさ　　",
+  "en": "Arle　Speed　　　　　",
+  "room": 24
+ },
+ {
+  "id": "80011B6C",
+  "ja": "敵　攻撃力　　　　",
+  "en": "Enemy　Attack　　　",
+  "room": 20
+ },
+ {
+  "id": "80011B80",
+  "ja": "敵　防御力　　　　",
+  "en": "Enemy　Defense　　",
+  "room": 20
+ },
+ {
+  "id": "80011B94",
+  "ja": "敵　すばやさ　　",
+  "en": "Enemy　Speed　　　　",
+  "room": 20
+ },
+ {
+  "id": "80011BA8",
+  "ja": "敵　しこう　　",
+  "en": "Enemy　AI　　　",
+  "room": 16
+ },
+ {
+  "id": "80011BB8",
+  "ja": "ぷよ１　スケＴ",
+  "en": "Puyo1　Skel T",
+  "room": 16
+ },
+ {
+  "id": "80011BC8",
+  "ja": "ぷよ１　ナス",
+  "en": "Puyo1　Nasu",
+  "room": 16
+ },
+ {
+  "id": "80011BD8",
+  "ja": "ぷよ１　マミー",
+  "en": "Puyo1　Mummy",
+  "room": 16
+ },
+ {
+  "id": "80011BE8",
+  "ja": "ぷよ１　ドラコ",
+  "en": "Puyo1　Draco",
+  "room": 16
+ },
+ {
+  "id": "80011BF8",
+  "ja": "ぷよ１　たら",
+  "en": "Puyo1　Tara",
+  "room": 16
+ },
+ {
+  "id": "80011C08",
+  "ja": "ぷよ１　スキヤポデス",
+  "en": "Puyo1　Sukiyapodes",
+  "room": 24
+ },
+ {
+  "id": "80011C20",
+  "ja": "ぷよ１　ハーピー",
+  "en": "Puyo1　Harpy",
+  "room": 20
+ },
+ {
+  "id": "80011C34",
+  "ja": "ぷよ１　さそりまん",
+  "en": "Puyo1　Sasoriman",
+  "room": 20
+ },
+ {
+  "id": "80011C48",
+  "ja": "ぷよ１　パノッティ",
+  "en": "Puyo1　Panotty",
+  "room": 20
+ },
+ {
+  "id": "80011C5C",
+  "ja": "ぷよ１　ゾンビ",
+  "en": "Puyo1　Zombie",
+  "room": 16
+ },
+ {
+  "id": "80011C6C",
+  "ja": "ぷよ１　ウィッチ",
+  "en": "Puyo1　Witch",
+  "room": 20
+ },
+ {
+  "id": "80011C80",
+  "ja": "ぷよ１　ぞう大魔王",
+  "en": "Puyo1　Zoh Daimaoh",
+  "room": 20
+ },
+ {
+  "id": "80011C94",
+  "ja": "ぷよ１　シェゾ",
+  "en": "Puyo1　Schezo",
+  "room": 16
+ },
+ {
+  "id": "80011CA4",
+  "ja": "ぷよ１　ミノ",
+  "en": "Puyo1　Mino",
+  "room": 16
+ },
+ {
+  "id": "80011CB4",
+  "ja": "ぷよ１　ルルー",
+  "en": "Puyo1　Rulue",
+  "room": 16
+ },
+ {
+  "id": "80011CC4",
+  "ja": "ぷよ１　サタン",
+  "en": "Puyo1　Satan",
+  "room": 16
+ },
+ {
+  "id": "80011CD4",
+  "ja": "ぷよ２　スケＴ",
+  "en": "Puyo2　Skel T",
+  "room": 16
+ },
+ {
+  "id": "80011CE4",
+  "ja": "ウィスプ",
+  "en": "Wisp",
+  "room": 12
+ },
+ {
+  "id": "80011CF0",
+  "ja": "ぷよ２　スキヤポデス",
+  "en": "Puyo2　Sukiyapodes",
+  "room": 24
+ },
+ {
+  "id": "80011D08",
+  "ja": "バンシー",
+  "en": "Banshee",
+  "room": 12
+ },
+ {
+  "id": "80011D14",
+  "ja": "バロメッツ",
+  "en": "Baromett",
+  "room": 12
+ },
+ {
+  "id": "80011D20",
+  "ja": "ぷよ２　パノッティ",
+  "en": "Puyo2　Panotty",
+  "room": 20
+ },
+ {
+  "id": "80011D34",
+  "ja": "ケットシー",
+  "en": "Cait Sith",
+  "room": 12
+ },
+ {
+  "id": "80011D40",
+  "ja": "ぷよ２　マミー",
+  "en": "Puyo2　Mummy",
+  "room": 16
+ },
+ {
+  "id": "80011D50",
+  "ja": "アウルベア",
+  "en": "Owlbear",
+  "room": 12
+ },
+ {
+  "id": "80011D5C",
+  "ja": "ぷよ２　さそりまん",
+  "en": "Puyo2　Sasoriman",
+  "room": 20
+ },
+ {
+  "id": "80011D70",
+  "ja": "サムライモール",
+  "en": "Samurai Mole",
+  "room": 16
+ },
+ {
+  "id": "80011D80",
+  "ja": "ぷよ２　ハーピー",
+  "en": "Puyo2　Harpy",
+  "room": 20
+ },
+ {
+  "id": "80011D94",
+  "ja": "ぷよ２　ナス",
+  "en": "Puyo2　Nasu",
+  "room": 16
+ },
+ {
+  "id": "80011DA4",
+  "ja": "ぷよ２　ゾンビ",
+  "en": "Puyo2　Zombie",
+  "room": 16
+ },
+ {
+  "id": "80011DB4",
+  "ja": "ぷよ２　たら",
+  "en": "Puyo2　Tara",
+  "room": 16
+ },
+ {
+  "id": "80011DC4",
+  "ja": "ぷよ２　ウィッチ",
+  "en": "Puyo2　Witch",
+  "room": 20
+ },
+ {
+  "id": "80011DD8",
+  "ja": "パキスタ",
+  "en": "Pakista",
+  "room": 12
+ },
+ {
+  "id": "80011DE4",
+  "ja": "ドラゴン",
+  "en": "Dragon",
+  "room": 12
+ },
+ {
+  "id": "80011DF0",
+  "ja": "ぷよ２　ミノ",
+  "en": "Puyo2　Mino",
+  "room": 16
+ },
+ {
+  "id": "80011E00",
+  "ja": "ぷよ２　ドラコ",
+  "en": "Puyo2　Draco",
+  "room": 16
+ },
+ {
+  "id": "80011E10",
+  "ja": "ぷよ２　ぞう大魔王",
+  "en": "Puyo2　Zoh Daimaoh",
+  "room": 20
+ },
+ {
+  "id": "80011E24",
+  "ja": "ぷよ２　シェゾ",
+  "en": "Puyo2　Schezo",
+  "room": 16
+ },
+ {
+  "id": "80011E34",
+  "ja": "ぷよ２　ルルー",
+  "en": "Puyo2　Rulue",
+  "room": 16
+ },
+ {
+  "id": "80011E44",
+  "ja": "ぷよ２　サタン",
+  "en": "Puyo2　Satan",
+  "room": 16
+ },
+ {
+  "id": "80011E54",
+  "ja": "マスクド",
+  "en": "Masked",
+  "room": 12
+ },
+ {
+  "id": "80011E60",
+  "ja": "おおかみ",
+  "en": "Wolf",
+  "room": 12
+ },
+ {
+  "id": "80011E6C",
+  "ja": "スキュラ",
+  "en": "Skylla",
+  "room": 12
+ },
+ {
+  "id": "80011E78",
+  "ja": "インキュバス",
+  "en": "Incubus",
+  "room": 16
+ },
+ {
+  "id": "80011E88",
+  "ja": "コカトリス",
+  "en": "Cockatrice",
+  "room": 12
+ },
+ {
+  "id": "80011E94",
+  "ja": "いろ　　",
+  "en": "Color　",
+  "room": 12
+ },
+ {
+  "id": "80011EA0",
+  "ja": "　しょく",
+  "en": "　colors",
+  "room": 12
+ },
+ {
+  "id": "80011EAC",
+  "ja": "てきばんごう　　　　",
+  "en": "Enemy Number　　　　",
+  "room": 24
+ },
+ {
+  "id": "80012210",
+  "ja": "Ｇを手に入れた!!",
+  "en": " G!!",
+  "room": 20
+ },
+ {
+  "id": "80012224",
+  "ja": "を手に入れた!!",
+  "en": "!!",
+  "room": 16
+ },
+ {
+  "id": "80012234",
+  "ja": "しかし　持ち物がいっぱいで持てない。",
+  "en": "But she can't carry any more.",
+  "room": 40
+ },
+ {
+  "id": "8001225C",
+  "ja": "何か　すてますか？",
+  "en": "Throw something away?",
+  "room": 20
+ },
+ {
+  "id": "80012270",
+  "ja": "アルルは、",
+  "en": "　　Arle gave up on the　",
+  "room": 12
+ },
+ {
+  "id": "8001227C",
+  "ja": "あきらめた",
+  "en": "　",
+  "room": 12
+ },
+ {
+  "id": "80012288",
+  "ja": "　　このトビラを　あけるには",
+  "en": "　　To open this door,",
+  "room": 32
+ },
+ {
+  "id": "800122A8",
+  "ja": "　　カギが　ひつようだ",
+  "en": "　　you need a key",
+  "room": 24
+ },
+ {
+  "id": "800122C0",
+  "ja": "　　ごうかなカギが　ひつようだ",
+  "en": "　　you need a fancy key",
+  "room": 32
+ },
+ {
+  "id": "800122E0",
+  "ja": "　　いまもっている　杖なら",
+  "en": "　　The staff you have now",
+  "room": 28
+ },
+ {
+  "id": "800122FC",
+  "ja": "　　こわせそうだ",
+  "en": "　　could probably break it",
+  "room": 20
+ },
+ {
+  "id": "80012310",
+  "ja": "　　もっと　いい杖なら",
+  "en": "　　A better staff",
+  "room": 24
+ },
+ {
+  "id": "80012328",
+  "ja": "　　こわすことが　できそうだ",
+  "en": "　　could probably break this",
+  "room": 32
+ },
+ {
+  "id": "80012348",
+  "ja": "　　なにか　しかけが　ありそうだ",
+  "en": "　　There seems to be some trick to it",
+  "room": 36
+ },
+ {
+  "id": "8001236C",
+  "ja": "プランバーの村",
+  "en": "Plumber Village",
+  "room": 16
+ },
+ {
+  "id": "8001237C",
+  "ja": "スケＴの洞くつ",
+  "en": "Skel T's Cave",
+  "room": 16
+ },
+ {
+  "id": "8001238C",
+  "ja": "となり町への橋",
+  "en": "Bridge to the Next Town",
+  "room": 16
+ },
+ {
+  "id": "8001239C",
+  "ja": "チェリベルの町",
+  "en": "Cherrybell Town",
+  "room": 16
+ },
+ {
+  "id": "800123AC",
+  "ja": "しあわせの塔",
+  "en": "Tower of Happiness",
+  "room": 16
+ },
+ {
+  "id": "800123BC",
+  "ja": "ハーピーの森",
+  "en": "Harpy's Forest",
+  "room": 16
+ },
+ {
+  "id": "800123CC",
+  "ja": "峠の洞くつ",
+  "en": "Mountain Pass Cave",
+  "room": 12
+ },
+ {
+  "id": "800123D8",
+  "ja": "セブンリースの村",
+  "en": "Sevenwreath Village",
+  "room": 20
+ },
+ {
+  "id": "800123EC",
+  "ja": "ぞう大魔王の遺跡",
+  "en": "Zoh Daimaoh's Ruins",
+  "room": 20
+ },
+ {
+  "id": "80012400",
+  "ja": "パキスタの店",
+  "en": "Pakista's Shop",
+  "room": 16
+ },
+ {
+  "id": "80012410",
+  "ja": "パララの店",
+  "en": "Parara's Shop",
+  "room": 12
+ },
+ {
+  "id": "8001241C",
+  "ja": "さそりまんの店",
+  "en": "Sasoriman's Shop",
+  "room": 16
+ },
+ {
+  "id": "80084F1C",
+  "ja": "ドラコ",
+  "en": "Draco",
+  "room": 8
+ },
+ {
+  "id": "80085034",
+  "ja": "スケルトンＴ",
+  "en": "Skeleton T",
+  "room": 16
+ },
+ {
+  "id": "80085150",
+  "ja": "アウルベア",
+  "en": "Owlbear",
+  "room": 12
+ },
+ {
+  "id": "8008526C",
+  "ja": "ハーピー",
+  "en": "Harpy",
+  "room": 12
+ },
+ {
+  "id": "80085384",
+  "ja": "セリリ",
+  "en": "Seriri",
+  "room": 8
+ },
+ {
+  "id": "8008549C",
+  "ja": "すけとうだら",
+  "en": "Suketoudara",
+  "room": 16
+ },
+ {
+  "id": "800855B8",
+  "ja": "トリオ・ザ・バンシー",
+  "en": "Trio the Banshee",
+  "room": 24
+ },
+ {
+  "id": "800856DC",
+  "ja": "ぞう大魔王",
+  "en": "Zoh Daimaoh",
+  "room": 12
+ },
+ {
+  "id": "800857F8",
+  "ja": "ミノタウロス",
+  "en": "Minotaur",
+  "room": 16
+ },
+ {
+  "id": "80085914",
+  "ja": "ルルー",
+  "en": "Rulue",
+  "room": 8
+ },
+ {
+  "id": "80085A2C",
+  "ja": "サタン",
+  "en": "Satan",
+  "room": 8
+ },
+ {
+  "id": "80085B44",
+  "ja": "ミニゾンビ",
+  "en": "Mini Zombie",
+  "room": 12
+ },
+ {
+  "id": "80085C60",
+  "ja": "ウィル・オー・ウィスプ",
+  "en": "Will O' the Wisp",
+  "room": 24
+ },
+ {
+  "id": "80085D88",
+  "ja": "ナスグレイブ",
+  "en": "Nasu Grave",
+  "room": 16
+ },
+ {
+  "id": "80085EA4",
+  "ja": "サムライモール",
+  "en": "Samurai Mole",
+  "room": 16
+ },
+ {
+  "id": "80085FC4",
+  "ja": "マミー",
+  "en": "Mummy",
+  "room": 8
+ },
+ {
+  "id": "800860DC",
+  "ja": "バロメッツ",
+  "en": "Baromett",
+  "room": 12
+ },
+ {
+  "id": "800861F8",
+  "ja": "ふたごのケットシー",
+  "en": "Twin Cait Siths",
+  "room": 20
+ },
+ {
+  "id": "8008631C",
+  "ja": "おおかみおとこ",
+  "en": "Lycanthrope",
+  "room": 16
+ },
+ {
+  "id": "8008643C",
+  "ja": "アーちゃん",
+  "en": "Archan",
+  "room": 12
+ },
+ {
+  "id": "80086558",
+  "ja": "スキヤポデス",
+  "en": "Sukiyapodes",
+  "room": 16
+ },
+ {
+  "id": "80086674",
+  "ja": "やきナスグレイブ",
+  "en": "Fried Nasu Grave",
+  "room": 20
+ },
+ {
+  "id": "80086794",
+  "ja": "ハニービー",
+  "en": "Honey Bee",
+  "room": 12
+ },
+ {
+  "id": "800868B0",
+  "ja": "コドモドラゴン",
+  "en": "Kodomo Dragon",
+  "room": 16
+ },
+ {
+  "id": "800869D0",
+  "ja": "グレイウルフ",
+  "en": "Gray Wolf",
+  "room": 16
+ },
+ {
+  "id": "80086AEC",
+  "ja": "ゾンビ",
+  "en": "Zombie",
+  "room": 8
+ },
+ {
+  "id": "80086C04",
+  "ja": "スキュラ",
+  "en": "Skylla",
+  "room": 12
+ },
+ {
+  "id": "80086D1C",
+  "ja": "バーニングソウル",
+  "en": "Burning Soul",
+  "room": 20
+ },
+ {
+  "id": "80086E3C",
+  "ja": "のみ",
+  "en": "Nomi",
+  "room": 8
+ },
+ {
+  "id": "80086F50",
+  "ja": "ウッドハンター",
+  "en": "Wood Hunter",
+  "room": 16
+ },
+ {
+  "id": "80087070",
+  "ja": "つじぎりモール",
+  "en": "Slasher Mole",
+  "room": 16
+ },
+ {
+  "id": "80087190",
+  "ja": "コカトリス",
+  "en": "Cockatrice",
+  "room": 12
+ },
+ {
+  "id": "800872AC",
+  "ja": "まもの",
+  "en": "Mamono",
+  "room": 8
+ },
+ {
+  "id": "800873C4",
+  "ja": "ドラゴン",
+  "en": "Dragon",
+  "room": 12
+ },
+ {
+  "id": "800874DC",
+  "ja": "シェゾ",
+  "en": "Schezo",
+  "room": 8
+ },
+ {
+  "id": "800875F4",
+  "ja": "キキーモラ",
+  "en": "Kikimora",
+  "room": 12
+ },
+ {
+  "id": "80087710",
+  "ja": "ちょっぷん",
+  "en": "Chopun",
+  "room": 12
+ },
+ {
+  "id": "8008782C",
+  "ja": "ドラコ",
+  "en": "Draco",
+  "room": 8
+ },
+ {
+  "id": "80087944",
+  "ja": "カーバンクル",
+  "en": "Carbuncle",
+  "room": 16
+ },
+ {
+  "id": "80087A60",
+  "ja": "インキュバス",
+  "en": "Incubus",
+  "room": 16
+ },
+ {
+  "id": "80087B7C",
+  "ja": "パノッティ",
+  "en": "Panotty",
+  "room": 12
+ },
+ {
+  "id": "80087C98",
+  "ja": "ウィッチ",
+  "en": "Witch",
+  "room": 12
+ },
+ {
+  "id": "80087DB0",
+  "ja": "ラグナス",
+  "en": "Lagnus",
+  "room": 12
+ },
+ {
+  "id": "80087EC8",
+  "ja": "ミニゾンビ",
+  "en": "Mini Zombie",
+  "room": 12
+ },
+ {
+  "id": "80087FE4",
+  "ja": "ぞう大魔王",
+  "en": "Zoh Daimaoh",
+  "room": 12
+ },
+ {
+  "id": "80088100",
+  "ja": "ももも",
+  "en": "Momomo",
+  "room": 8
+ },
+ {
+  "id": "80088218",
+  "ja": "のほほ",
+  "en": "Nohoho",
+  "room": 8
+ },
+ {
+  "id": "80088330",
+  "ja": "パキスタ",
+  "en": "Pakista",
+  "room": 12
+ },
+ {
+  "id": "80088448",
+  "ja": "パララ",
+  "en": "Parara",
+  "room": 8
+ },
+ {
+  "id": "80088560",
+  "ja": "ふふふ",
+  "en": "Fufufu",
+  "room": 8
+ },
+ {
+  "id": "80088678",
+  "ja": "さそりまん",
+  "en": "Sasoriman",
+  "room": 12
+ },
+ {
+  "id": "80088794",
+  "ja": "サキュバス",
+  "en": "Succubus",
+  "room": 12
+ },
+ {
+  "id": "800888B0",
+  "ja": "ドッペルアルル",
+  "en": "Doppel Arle",
+  "room": 16
+ },
+ {
+  "id": "800889D0",
+  "ja": "マスクドサタン",
+  "en": "Masked Satan",
+  "room": 16
+ },
+ {
+  "id": "80088AF0",
+  "ja": "アルル",
+  "en": "Arle",
+  "room": 8
+ },
+ {
+  "id": "80088C08",
+  "ja": "チコ",
+  "en": "Chico",
+  "room": 8
+ },
+ {
+  "id": "80088D1C",
+  "ja": "ドラゴン４",
+  "en": "Dragon 4",
+  "room": 12
+ },
+ {
+  "id": "80088E38",
+  "ja": "メロウ",
+  "en": "Merrow",
+  "room": 8
+ },
+ {
+  "id": "80088F50",
+  "ja": "むほほ",
+  "en": "Muhoho",
+  "room": 8
+ },
+ {
+  "id": "800BE080",
+  "ja": "／",
+  "en": "／",
+  "room": 4
+ },
+ {
+  "id": "800BE084",
+  "ja": "　",
+  "en": "　",
+  "room": 4
+ },
+ {
+  "id": "800BE088",
+  "ja": "北の川",
+  "en": "North River",
+  "room": 8
+ },
+ {
+  "id": "800BE090",
+  "ja": "：",
+  "en": "：",
+  "room": 4
+ },
+ {
+  "id": "800BE094",
+  "ja": "　　",
+  "en": "　　",
+  "room": 8
+ },
+ {
+  "id": "800BE09C",
+  "ja": "回復",
+  "en": "Heal",
+  "room": 8
+ },
+ {
+  "id": "800BE0A4",
+  "ja": "セーブ",
+  "en": "Save",
+  "room": 8
+ },
+ {
+  "id": "800BE0AC",
+  "ja": "攻撃力",
+  "en": "Attack",
+  "room": 8
+ },
+ {
+  "id": "800BE0B4",
+  "ja": "防御力",
+  "en": "Defense",
+  "room": 8
+ },
+ {
+  "id": "800BE0BC",
+  "ja": "装備１",
+  "en": "Equip 1",
+  "room": 8
+ },
+ {
+  "id": "800BE0C4",
+  "ja": "装備２",
+  "en": "Equip 2",
+  "room": 8
+ },
+ {
+  "id": "800BE0CC",
+  "ja": "装備３",
+  "en": "Equip 3",
+  "room": 8
+ },
+ {
+  "id": "800BE0D4",
+  "ja": "（",
+  "en": "（",
+  "room": 4
+ },
+ {
+  "id": "800BE0D8",
+  "ja": "）",
+  "en": "）",
+  "room": 4
+ },
+ {
+  "id": "800BE0DC",
+  "ja": "経験値",
+  "en": "EXP",
+  "room": 8
+ },
+ {
+  "id": "800BE0E4",
+  "ja": "お金",
+  "en": "Money",
+  "room": 8
+ },
+ {
+  "id": "800BE0EC",
+  "ja": "Ｇ",
+  "en": " G",
+  "room": 4
+ },
+ {
+  "id": "800BE0F0",
+  "ja": "メダル",
+  "en": "Medals",
+  "room": 8
+ },
+ {
+  "id": "800BE0F8",
+  "ja": "はい",
+  "en": "Yes",
+  "room": 8
+ },
+ {
+  "id": "800BE100",
+  "ja": "いいえ",
+  "en": "No",
+  "room": 8
+ },
+ {
+  "id": "800BE108",
+  "ja": "装備",
+  "en": "Equip",
+  "room": 8
+ },
+ {
+  "id": "800BE110",
+  "ja": "道具",
+  "en": "Items",
+  "room": 8
+ },
+ {
+  "id": "800BE118",
+  "ja": "ロード",
+  "en": "Load",
+  "room": 8
+ },
+ {
+  "id": "800BE120",
+  "ja": "もどる",
+  "en": "Back",
+  "room": 8
+ },
+ {
+  "id": "800BE128",
+  "ja": "つかう",
+  "en": "Use",
+  "room": 8
+ },
+ {
+  "id": "800BE130",
+  "ja": "すてる",
+  "en": "Discard",
+  "room": 8
+ },
+ {
+  "id": "800BE138",
+  "ja": "あと　",
+  "en": "Uses left:　",
+  "room": 8
+ },
+ {
+  "id": "800BE140",
+  "ja": "買う",
+  "en": "Buy",
+  "room": 8
+ },
+ {
+  "id": "800BE148",
+  "ja": "売る",
+  "en": "Sell",
+  "room": 8
+ },
+ {
+  "id": "800BE150",
+  "ja": "　買う",
+  "en": "　Buy",
+  "room": 8
+ },
+ {
+  "id": "800BE158",
+  "ja": "　売る",
+  "en": "　Sell",
+  "room": 8
+ },
+ {
+  "id": "800BE1F0",
+  "ja": "を",
+  "en": "!!",
+  "room": 4
+ },
+ {
+  "id": "800BE1F4",
+  "ja": "　　　",
+  "en": "　　　",
+  "room": 8
+ },
+ {
+  "id": "800BE1FC",
+  "ja": "のみ",
+  "en": "Nomi",
+  "room": 8
+ },
+ {
+  "id": "800BE204",
+  "ja": "ももも",
+  "en": "Momomo",
+  "room": 8
+ },
+ {
+  "id": "800BE20C",
+  "ja": "セリリ",
+  "en": "Seriri",
+  "room": 8
+ },
+ {
+  "id": "800BE214",
+  "ja": "のほほ",
+  "en": "Nohoho",
+  "room": 8
+ },
+ {
+  "id": "800BE21C",
+  "ja": "ふふふ",
+  "en": "Fufufu",
+  "room": 8
+ },
+ {
+  "id": "800BE224",
+  "ja": "パララ",
+  "en": "Parara",
+  "room": 8
+ },
+ {
+  "id": "800BE22C",
+  "ja": "まもの",
+  "en": "Mamono",
+  "room": 8
+ },
+ {
+  "id": "800BE234",
+  "ja": "　　",
+  "en": "　　Got　",
+  "room": 8
+ },
+ {
+  "id": "800BE23C",
+  "ja": "北の川",
+  "en": "North River",
+  "room": 8
+ }
+]

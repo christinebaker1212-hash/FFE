@@ -158,7 +158,7 @@ class Duck:
             for pid in filter(str.isdigit, os.listdir('/proc') if m else []):
                 try:
                     if os.path.basename(os.readlink('/proc/%s/exe' % pid)) == 'duckstation-qt' and \
-                       self.root.encode() in open('/proc/%s/environ' % pid, 'rb').read():
+                       b'HOME=' + self.root.encode() + b'\0' in open('/proc/%s/environ' % pid, 'rb').read():
                         self.rb = (int(pid), int(m.group(1), 16)); break
                 except OSError: pass
         return self.rb

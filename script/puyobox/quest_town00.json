@@ -2,551 +2,551 @@
  {
   "id": "TOWN00:06B0",
   "ja": "{17:0200}{spd:0}\n　　アルルはカンバンをしらべた!!\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle examined the signboard!!\n{key}{clr}"
  },
  {
   "id": "TOWN00:06F4",
   "ja": "{spd:4}\n　　　　　　　　　　プランバーの村{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:4}\n　　　　　　　　　　　Plumber Village{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:073C",
   "ja": "{spd:0}　　・・・しかし　こっちは　うらがわ\n　　かいてある　じ　が　よめない!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　...But this is the back side. The writing\n　　on it can't be read!!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:07FC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}となりの町へ　おそうじしに\n　　　　行かなければ　いけませんのに、\n　　　　こわそうなかたが\n　　　　道をふさいでいますの{key}{clr}{spd:0}　＊「{spd:4}でも、そこのラグナスポストに\n　　　　おねがいを　いれておいたので{key}{clr}{spd:0}　＊「{spd:4}ラグナスさんが\n　　　　すぐに　何とかしてくれると\n　　　　おもいますわ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}I have to go to the next town to do\n　　　　some cleaning, but a scary-looking\n　　　　person is blocking the road.\"{key}{clr}{spd:0}　*: \"{spd:4}However, I have put a request in the\n　　　　Lagnus Post over there.\"{key}{clr}{spd:0}　*: \"{spd:4}I am sure Mr. Lagnus will do\n　　　　something about it right away.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0964",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あなたも\n　　　　こまったことがあったら\n　　　　そこのラグナスポストに\n　　　　いれておくと　いいですわ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}You, too, should put a letter in the\n　　　　Lagnus Post over there if ever you\n　　　　are in trouble.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0A04",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}剣を持ったかたが\n　　　　いなくなりましたわ\n{key}{clr}{spd:0}　＊「{spd:4}きっとラグナスさんが\n　　　　やっつけてくれたのですね。\n　　　　さすがは勇者さまですわ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}The person with the sword is gone.\"{key}{clr}{spd:0}　*: \"{spd:4}Mr. Lagnus must have beaten him\n　　　　for me. That is a hero for you.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0AD4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}村のそばに　みえる塔も\n　　　　おそうじしてこようかしら\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Perhaps I shall go and clean the\n　　　　tower you can see near the village,\n　　　　too.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0B4C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あら、あなた\n　　　　バッジをつけていますわね{key}{clr}{spd:0}　＊「{spd:4}このわたしと　ぷよぷよで\n　　　　勝負するというのかしら？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0100}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Oh my, you are wearing a badge, I\n　　　　see.\"{key}{clr}{spd:0}　*: \"{spd:4}Do you mean to challenge me, of all\n　　　　people, to a match of Puyo Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0100}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:0C20",
   "ja": "{clr}{spd:0}　＊「{spd:4}なんだ、\n　　　　ちがうんですの？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}　*: \"{spd:4}Oh. You did not mean that, then?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0C74",
   "ja": "{clr}{spd:0}　＊「{spd:4}負けませんわよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}　*: \"{spd:4}I shall not lose.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0CFC",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}・・・・・・あなたの\n　　　　キタナイかっこうが　きになって\n　　　　負けてしまいましたわ{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なによ！\n　　　　負けおしみ？\n　　　　みっともないよっ！{key}{clr}{spd:0}　＊「{spd:4}まあ、なんて\n　　　　げひん　なのかしら{key}{clr}{spd:0}　＊「{spd:4}これをつけて\n　　　　もうすこし　おしとやかに\n　　　　したほうが　いいかもしれませんわね\n{key}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}　*: \"{spd:4}......Your filthy clothes distracted\n　　　　me, and so I ended up losing.\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}What's that?! Being a sore loser?\n　　　　That's just pathetic!\"{key}{clr}{spd:0}　*: \"{spd:4}My, my, how very vulgar.\"{key}{clr}{spd:0}　*: \"{spd:4}Perhaps you should put this on and\n　　　　carry yourself a little more\n　　　　gracefully.\"{key}{17:f100}"
  },
  {
   "id": "TOWN00:0EDC",
   "ja": "{spd:0}　　よけいなおせわだけど\n　　まあいいや、もらっとこう{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　That's none of your business, but oh\n　　well, might as well take it.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0F44",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}また　ぷよぷよで\n　　　　勝負するというのかしら？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0100}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Do you mean to challenge me to a\n　　　　match of Puyo Puyo again?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0100}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:0FD0",
   "ja": "{clr}{spd:0}　＊「{spd:4}負けませんわよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}　*: \"{spd:4}I shall not lose.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1044",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}くやし～ですわ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Ooh, how vexing!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:10B4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}おや、アルルちゃん！\n　　　　ウキウキしてどこへ行くのですか？\n{key}{clr}{spd:0}アルル「{spd:4}うん！\n　　　　メダルをさがしに行くんだよ\n{key}{clr}{spd:0}　＊「{spd:4}？・・・メダル？{key}\n　　　　アルルちゃんが　さがしているものと\n　　　　おなじメダルかどうかは\n　　　　わからないですけど{key}{clr}{spd:0}　＊「{spd:4}このまえ、\n　　　　スケルトンＴさんが\n　　　　なにか　メダルをひろって\n　　　　よろこんでましたよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Why, Arle-chan! Where are you off to\n　　　　in such high spirits?\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! I'm off to look for medals!\"{key}{clr}{spd:0}　*: \"{spd:4}? ...Medals?{key} I can't say whether it's\n　　　　the same kind of medal you're\n　　　　looking for, Arle-chan, but...\"{key}{clr}{spd:0}　*: \"{spd:4}The other day, Skeleton T picked up\n　　　　some medal or other and was happy\n　　　　about it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1274",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}スケルトンＴさんなら\n　　　　村から　みなみにある\n　　　　洞くつに　すんでますよ\n{key}{clr}{spd:0}　＊「{spd:4}でもおいら、\n　　　　あの洞くつはムシあつくて\n　　　　お茶のニオイがキツイから\n　　　　入りたくないんですよ\n{key}{clr}{spd:0}　＊「{spd:4}アルルちゃんも\n　　　　そう思いますよね？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}If it's Skeleton T you want, he lives\n　　　　in the cave south of the village.\"{key}{clr}{spd:0}　*: \"{spd:4}But me, I don't want to go in, 'cause\n　　　　that cave is hot and stuffy and\n　　　　stinks of tea.\"{key}{clr}{spd:0}　*: \"{spd:4}You think so too, don't you, Arle-\n　　　　chan?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:13C8",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}きょうも\n　　　　いいてんきですねぇ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Lovely weather again today, isn't it?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1454",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ひゃっほう！\n　　　　ここからとびおりてみてぇな・・\n{key}{clr}{spd:0}　＊「{spd:4}うーん・・・でも、\n　　　　とびおりたらイタイんだろうなぁ\n{key}{clr}{spd:0}　＊「{spd:4}ちっくしょう！\n　　　　コンニャクブーツでもあれば\n　　　　とびおりられるんだろうな・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Yahoo! Man, I wanna jump down from\n　　　　here...\"{key}{clr}{spd:0}　*: \"{spd:4}Hmmm... But it'd hurt if I jumped,\n　　　　wouldn't it...\"{key}{clr}{spd:0}　*: \"{spd:4}Dammit! If only I had some Konjac\n　　　　Boots or something, I bet I could\n　　　　jump...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:157C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}いいブーツをはいてるなぁ\n　　　　うらやましいぜ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Those are some nice boots you're\n　　　　wearing. Man, I'm jealous.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:15EC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ひゃっほう！\n　　　　お前もバッジをつけているな！\n{key}{clr}{spd:0}　＊「{spd:4}どうだ　ここはひとつ\n　　　　ぷよぷよで勝負してみねぇか!!??{key}\n　　　　おれに勝てたら\n　　　　すばらしいモノをやるぜ！\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Yahoo! So you're wearing a badge\n　　　　too!\"{key}{clr}{spd:0}　*: \"{spd:4}How 'bout it, wanna have a match of\n　　　　Puyo Puyo with me!!??{key} If you can\n　　　　beat me, I'll give you something\n　　　　wonderful!\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:1708",
   "ja": "{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1724",
   "ja": "{clr}{spd:0}　＊「{spd:4}それじゃいくぜ!!!!{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}　*: \"{spd:4}All right, here goes!!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:17B0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やった～！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}くっそ～\n　　　　やっぱり負けたか・・・{key}\n　　　　おれにもコンニャクブーツが\n　　　　あればなぁ\n{key}{clr}{spd:0}　＊「{spd:4}やくそくどおり\n　　　　この　すばらしいモノを\n　　　　おまえにやるぜ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}　*: \"{spd:4}Aw, damn! So I lost after all...{key} If only\n　　　　I had some Konjac Boots too...\"{key}{clr}{spd:0}　*: \"{spd:4}Just like I promised, I'll give you this\n　　　　wonderful thing.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:18EC",
   "ja": "{spd:0}　　こんなのいらないけど\n　　お店で売れば\n　　ちょっとはお金になるかな\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　I don't want this thing, but maybe it'll\n　　fetch a little money if I sell it at a\n　　shop.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:195C",
   "ja": "{17:0200}　＊「{spd:4}おれの宝物なんだから\n　　　　だいじにしろよ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　*: \"{spd:4}That's my treasure, so take good\n　　　　care of it!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:19C8",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}・・・お、おれの宝物を\n　　　　すてやがった・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}...Y-You threw away my treasure...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1A30",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}もういちど　ぷよぷよしないか？\n　　　　こんどは負けねぇぞ\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Wanna play Puyo Puyo one more\n　　　　time? I won't lose this time.\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:1AC4",
   "ja": "{clr}{spd:0}　＊「{spd:4}それじゃいくぜ!!!!{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}　*: \"{spd:4}All right, here goes!!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1B54",
   "ja": "{1B:00010800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}{18:0100}やった～！{18:0000}{wait:16}ボクの勝ちだ～！！{key}{clr}{spd:0}ドラコ「{spd:4}{18:0200}くやしぃ～！！！！{key}{clr}{18:0000}{spd:0}アルル「{spd:4}へっへ～ん！\n{wait:16}　　　　ぷよぷよ勝負でボクに勝とうなんて\n　　　　１００ねん　はやいよ!!!!{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00010800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}{18:0100}Yaaay!{18:0000}{wait:16} I win!!\"{key}{clr}{spd:0}Draco: \"{spd:4}{18:0200}No faaair!!!!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Heh-heeen!{wait:16}\n　　　　You're a hundred years too early to\n　　　　think you can beat me at a game of\n　　　　Puyo Puyo!!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1C64",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}おめでとーナラ～\n　　　　この特製ぷよまんは\n　　　　アルルちゃんのものナラ～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}Congratulations, nara~ This\n　　　　special Puyo Manju goes to Arle-\n　　　　chan, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1CEC",
   "ja": "{17:0200}{spd:0}　　アルルはさいごの　１　個の\n　　特製ぷよまん　を手に入れた！{key}{clr}　　きじ　も　アンコ　も特製で\n　　食べたら　ほっぺが落ちちゃいそうだ{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle got the very last special Puyo\n　　Manju!{key}{clr}　　The dough and the bean paste are both\n　　special. It looks so good, your cheeks\n　　might fall off when you eat it.{key}{clr}"
  },
  {
   "id": "TOWN00:1DA0",
   "ja": "{spd:0}アルル「{spd:4}カレーの具にしても\n　　　　おいしそうだね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}It looks like it'd be good in curry,\n　　　　too.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1E1C",
   "ja": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ふう、やれやれ{spd:16}・・・{key}{clr}",
-  "en": ""
+  "en": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Phew, good grief{spd:16}...\"{key}{clr}"
  },
  {
   "id": "TOWN00:1E70",
   "ja": "{spd:0}アルル「{spd:4}それじゃ、\n{wait:30}　　　　ぷよまんも買えたし\n　　　　かえろうか、カーくん！{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐーぅ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}Well then,{wait:30}\n　　　　we bought our Puyo Manju, so shall\n　　　　we go home, Kaa-kun?\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1F18",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}ちょっと　まつナラ～っ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}Just a moment, nara~!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1F68",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なぁに？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}What is it?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1FBC",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}さっきのバトルは\n　　　　すごかったナラ～\n　　　　おじさん　シビレちゃったナラ～{key}{clr}{17:f100}{1B:00010800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}That battle just now was\n　　　　amazing, nara~ It sent tingles right\n　　　　through this old guy, nara~\"{key}{clr}{17:f100}{1B:00010800d8ff}"
  },
  {
   "id": "TOWN00:2044",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}へへへ、{wait:16}そお？{key}\n　　　　やっぱり、ボクって　つよいかなぁ？{key}{clr}{spd:0}ぬぬぬ？「{spd:4}そんな　おじょうちゃんには\n　　　　このメダルをあげるナラ～\n　　　　家宝にするナラ～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Heh-heh-heh,{wait:16} you think so?{key}\n　　　　I guess I really am strong, huh?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To a young lady like you, I'll\n　　　　give this medal, nara~ Make it a\n　　　　family heirloom, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2124",
   "ja": "{17:0200}{spd:0}　　アルルは　しょうりのきねんに\n　　ぷよぷよメダルをもらった！{key}\n　　食べものではないので\n　　あまりうれしくないかも{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle received a Puyo Puyo Medal in\n　　memory of her victory!{key}\n　　It isn't food, so maybe she's not all\n　　that happy about it.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:21D0",
   "ja": "{1B:00012800d8ff}{wait:30}{17:0200}{spd:0}ドラコ「{spd:4}{18:0100}やった～！\n{18:0000}{wait:16}　　　　あたしの勝ちね！！{key}{clr}{spd:0}アルル「{spd:4}{18:0200}そんなぁ～{key}{clr}{18:0000}{spd:0}ドラコ「{spd:4}やっぱり、\n{wait:16}　　　　かわいいほうが\n　　　　ぷよぷよでも強いってことだね！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00012800d8ff}{wait:30}{17:0200}{spd:0}Draco: \"{spd:4}{18:0100}Yaaay!{18:0000}{wait:16}\n　　　　I win!!\"{key}{clr}{spd:0}Arle: \"{spd:4}{18:0200}No waaay!\"{key}{clr}{18:0000}{spd:0}Draco: \"{spd:4}See,{wait:16}\n　　　　this just goes to show that the cuter\n　　　　one is better at Puyo Puyo, too!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:22E0",
   "ja": "{17:0200}{spd:0}　　ドラコはさいごの　１　個の\n　　特製ぷよまん　を手に入れた！{key}{clr}　　よほどおなかが　すいていたのか\n　　ヨダレで　ふくがベトベトだ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Draco got the very last special Puyo\n　　Manju!{key}{clr}　　She must have been really hungry: her\n　　clothes are soaked with drool.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:23B4",
   "ja": "{17:0200}{spd:0}アルル「{spd:16}・・・{spd:4}あ～あ\n{wait:30}　　　　特製ぷよまん　食べたかったよ～{key}{clr}{spd:0}ぬぬぬ？「{spd:4}ザンネンだったナラ～！{key}\n　　　　なかないでほしいナラ～{key}\n　　　　どんな　ひとにも\n　　　　にがてなものはあるナラ～{key}{clr}{spd:0}ぬぬぬ？「{spd:4}たとえ　ぷよぷよが\n{18:0200}　　　　ものすご～く下手{18:0000}でも、\n　　　　いきていれば\n　　　　きっと、いいことがあるナラ～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:16}...{spd:4}Awww...{wait:30}\n　　　　I wanted to eat that special Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Nununu?: \"{spd:4}What a shame, nara~!{key}\n　　　　Don't cry, nara~{key}\n　　　　Everybody has something they're bad\n　　　　at, nara~\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Even if you're {18:0200}reeeally, really\n　　　　terrible {18:0000}at Puyo Puyo, as long as you\n　　　　live, something good is sure to\n　　　　happen, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2540",
   "ja": "{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}うるさいなあ！！\n　　　　そこまでいわなくてもいいじゃない！{key}{clr}{spd:0}ぬぬぬ？「{spd:16}・・・{spd:4}怒っちゃったのナラ～？\n　　　　ワルかったナラ～{key}{clr}{spd:0}ぬぬぬ？「{spd:4}このメダルをあげるナラ～\n　　　　これでキゲンを　なおすナラ～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Oh, shut up!! You didn't have to go\n　　　　that far!\"{key}{clr}{spd:0}Nununu?: \"{spd:16}...{spd:4}Did I make you angry,\n　　　　nara~? My bad, nara~\"{key}{clr}{spd:0}Nununu?: \"{spd:4}I'll give you this medal, nara~\n　　　　Cheer up with this, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2660",
   "ja": "{17:0200}{spd:0}　　アルルは　ぷよぷよメダルをもらった！{key}\n　　こども　あつかいされたみたいで\n　　ちょっとフクザツな気持ちだ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle received a Puyo Puyo Medal!{key} She\n　　feels a little conflicted about it, as if\n　　she'd been treated like a child.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:26FC",
   "ja": "{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}こんなのいらないよ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}なんてことを言うんナラ！！\n　　　　このメダルにはこんな\n　　　　いいつたえがあるナラ",
-  "en": ""
+  "en": "{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}I don't want this thing.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}What a thing to say, nara!!\n　　　　There's a legend about this medal,\n　　　　and it goes like this, nara"
  },
  {
   "id": "TOWN00:27AC",
   "ja": "{spd:16}・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:16}...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:27D8",
   "ja": "{spd:0}{19:0100}{18:0400}{07:1000f000}{14:00000000}はるかむかし・・・{wait:96}{14:00000000}魔王が　ふしぎな指輪をつかい・・・{wait:96}{14:00000000}せかいじゅうのしあわせを{wait:96}{14:00000000}ひとりじめしていた・・・{wait:192}{14:00000000}そのため　せかいには魔物がはびこり{wait:96}{14:00000000}町は　ひのうみへとかわっていった・・・{wait:192}{14:00000000}そのころ　ある村から　１　人の{wait:96}{14:00000000}カッコイイ魔導師が{wait:96}{14:00000000}カッコよく　あらわれた・・・{wait:192}{14:00000000}カッコイイ魔導師は{wait:96}{14:00000000}魔王を　カッコよく　たおし{wait:96}{14:00000000}カッコイイ　ワザで　ふしぎな指輪を{wait:96}{14:00000000}カッコよく　こなごなにした・・・{wait:192}{14:00000000}そして　カッコイイ魔導師は、{wait:96}{14:00000000}その指輪のかけらを{wait:96}{14:00000000}塔に　カッコよく　ふういんし{wait:96}{14:00000000}塔のカギを　６　つのメダルへと{wait:96}{14:00000000}カッコよく　かえて、　せかいじゅうに{wait:96}{14:00000000}カッコよく　かくした・・・{wait:192}{14:00000000}それから　カッコイイ魔導師は{wait:96}{14:00000000}おんなのこにモテモテで{wait:96}{14:00000000}キャーキャー言われちゃったりして・・・{wait:960}{18:0000}{19:0000}{clr}",
-  "en": ""
+  "en": "{spd:0}{19:0100}{18:0400}{07:1000f000}{14:00000000}Long, long ago...{wait:96}{14:00000000}a demon king used a mysterious ring...{wait:96}{14:00000000}and kept all the happiness{wait:96}{14:00000000}in the world to himself...{wait:192}{14:00000000}Because of it, monsters overran the world{wait:96}{14:00000000}and towns turned into seas of fire...{wait:192}{14:00000000}Around that time, from a certain village,{wait:96}{14:00000000}one super-cool sorcerer{wait:96}{14:00000000}super-coolly appeared...{wait:192}{14:00000000}The super-cool sorcerer{wait:96}{14:00000000}super-coolly defeated the demon king{wait:96}{14:00000000}and with a super-cool move, he{wait:96}{14:00000000}super-coolly smashed the ring to bits...{wait:192}{14:00000000}Then the super-cool sorcerer{wait:96}{14:00000000}took the fragments of that ring and{wait:96}{14:00000000}super-coolly sealed them in a tower,{wait:96}{14:00000000}super-coolly changed the tower's key{wait:96}{14:00000000}into six medals, and super-coolly{wait:96}{14:00000000}hid them all over the world...{wait:192}{14:00000000}And after that, the super-cool sorcerer{wait:96}{14:00000000}was a huge hit with the girls,{wait:96}{14:00000000}who all went \"Eeek! Eeek!\" over him...{wait:960}{18:0000}{19:0000}{clr}"
  },
  {
   "id": "TOWN00:2B54",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}キャーキャー\n　　　　言われちゃったりして・・・{key}{clr}{spd:0}ぬぬぬ？「{spd:4}もう眠れないヨルが\n　　　　つづいたりなんか・・・\n　　　　ウハハハハ・・・{key}{clr}{17:f100}{1B:00030800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}\"Eeek! Eeek!\" they'd all go...\"{key}{clr}{spd:0}Nununu?: \"{spd:4}And then night after sleepless\n　　　　night would follow, and...\n　　　　Uwahahaha...\"{key}{clr}{17:f100}{1B:00030800d8ff}"
  },
  {
   "id": "TOWN00:2C20",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ちょっと、ちょっと、\n　　　　もしも～し！{key}{clr}{17:f100}{1B:020038026002}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, hey! Hellooo!\"{key}{clr}{17:f100}{1B:020038026002}"
  },
  {
   "id": "TOWN00:2C80",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}・・・！！{18:0300}ゴホンッ\n{18:0000}　　　　村から見える塔があるナラ？{key}\n　　　　ようするに、あの塔に行けば\n　　　　シアワセになれるという話ナラ{key}{clr}{spd:0}アルル「{spd:4}それがこのメダルと\n　　　　どうカンケイがあるの？{key}{clr}{spd:0}ぬぬぬ？「{spd:4}その塔に入るには\n　　　　６つのメダルが　ひつよう\n　　　　ということナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}キミにあげたメダルが\n　　　　その６つのうちの１つナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}はやく６つ全てあつめて\n　　　　わがきさき・・・{spd:1}{18:0300}ゴホンッ\n{18:0000}{spd:2}　　　　シアワセになるのだ！{spd:8}・・・{spd:4}ナラ！{key}{clr}{spd:0}アルル「{spd:4}なんだかわからないけど、\n　　　　メダルを６つあつめて\n　　　　塔にいけばいいんだよね！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}...!!{18:0300} AHEM!{18:0000}\n　　　　You can see a tower from here,\n　　　　nara?{key}\n　　　　The story goes that you'll be happy if\n　　　　you go there, nara.\"{key}{clr}{spd:0}Arle: \"{spd:4}And what's that got to do with this\n　　　　medal?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To get into that tower, you\n　　　　need six medals, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}The medal I gave you is one of\n　　　　those six, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Hurry and gather all six, and\n　　　　become my que...{spd:1}{18:0300} AHEM!{18:0000}{spd:2}\n　　　　...become happy!{spd:8}...{spd:4}nara!\"{key}{clr}{spd:0}Arle: \"{spd:4}I don't really get it, but we just\n　　　　have to collect six medals and go to\n　　　　the tower, right?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2F48",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}なんだかおもしろそうだね、\n　　　　カーくん！{key}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}This sounds kinda fun, doesn't it,\n　　　　Kaa-kun?\"{key}"
  },
  {
   "id": "TOWN00:2F9C",
   "ja": "{spd:0}{clr}カーバンクル「{spd:4}ぐぐーっ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Carbuncle: \"{spd:4}Gu-guuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2FEC",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}よーし、メダルさがしの\n　　　　たびに　しゅっぱつだ～！！{key}{clr}{spd:0}カーバンクル「{spd:4}ぐっぐぐーっ！！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}All right, we're off on a journey to\n　　　　find the medals!!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guu-gu-guuu!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3088",
   "ja": "{17:0200}{spd:0}アルル「{spd:16}・・・{spd:4}っと、その前に・・・\n{wait:30}　　　　なんだか　おなかが\n　　　　すいちゃったね、カーくん{key}{clr}{spd:0}アルル「{spd:4}おうちに　かえって\n　　　　カレーでも食べよう！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:16}...{spd:4}Oh, but before that...{wait:30}\n　　　　I'm kinda getting hungry, aren't you,\n　　　　Kaa-kun?\"{key}{clr}{spd:0}Arle: \"{spd:4}Let's go back home and eat some\n　　　　curry!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:31F0",
   "ja": "{19:0100}{07:30004000}{14:00000000}{spd:8}こうして、アルルは\n\n\n{wait:30}メダルさがしの　ぼうけんへと\n\n\n{wait:30}たびだつ　ことにしたのでした\n{wait:240}{07:40007000}{14:00000000}{clr}そして　つぎの日・・・\n{wait:180}{clr}{19:0000}",
-  "en": ""
+  "en": "{19:0100}{07:30004000}{14:00000000}{spd:8}And so Arle set out\n\n\n{wait:30}on an adventure to find\n\n\n{wait:30}the medals...\n{wait:240}{07:40007000}{14:00000000}{clr}And the next day...\n{wait:180}{clr}{19:0000}"
  },
  {
   "id": "TOWN00:32B4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}よーし、\n{wait:30}　　　　メダルをあつめて\n　　　　塔を　めざすぞ！{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐーっ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}All right!{wait:30}\n　　　　Let's collect the medals and head for\n　　　　the tower!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:33CC",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:16}・・・{spd:4}{1B:01050800d8ff}{18:0100}っきしょー！！！\n{18:0000}{wait:30}　　　　おぼえてろぉーー！！！{key}{clr}{spd:0}ドラコ「{spd:4}せっかく、あさから\n　　　　ならんでたのに～！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Draco: \"{spd:16}...{spd:4}{1B:01050800d8ff}{18:0100}Damn iiit!!!{18:0000}{wait:30}\n　　　　I'll get you for thiiis!!!\"{key}{clr}{spd:0}Draco: \"{spd:4}And I'd been lined up here since\n　　　　this morning, tooo!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3490",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:4}つぎは　ぜったい\n　　　　負けないからねっ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Draco: \"{spd:4}Next time I'm definitely not gonna\n　　　　lose!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:350C",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:4}食べ物のウラミは\n　　　　おそろしいのだーー！！{key}\n",
-  "en": ""
+  "en": "{17:0200}{spd:0}Draco: \"{spd:4}There's nothing scarier than a\n　　　　grudge over food!!{key}\n"
  },
  {
   "id": "TOWN00:35B0",
   "ja": "{spd:8}　　　　ワハハハハハ・・・",
-  "en": ""
+  "en": "{spd:8}　　　　Wahahahahaha...\""
  },
  {
   "id": "TOWN00:35DC",
   "ja": "{clr}{17:f100}{00:00000000}",
-  "en": ""
+  "en": "{clr}{17:f100}{00:00000000}"
  },
  {
   "id": "TOWN00:3630",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:4}それじゃ、\n{wait:30}　　　　この特製ぷよまんは\n　　　　もらっていくわよ！{key}{clr}{spd:0}アルル「{spd:4}{18:0200}ボクが　買おうと\n　　　　おもってたのにぃ～！{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Draco: \"{spd:4}Well then,{wait:30}\n　　　　I'll be taking this special Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Arle: \"{spd:4}{18:0200}But I wanted to buy thaaat!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN00:36F4",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:4}へっへっ～んだ！\n　　　　負けたヤツがわるいのさ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Draco: \"{spd:4}Heh-heeen! It's the loser's own\n　　　　fault!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3774",
   "ja": "{1B:01060800d8ff}{wait:30}{17:0200}{spd:0}ドラコ「{spd:4}はやく　かえって\n　　　　食ーべよっと！！{key}\n",
-  "en": ""
+  "en": "{1B:01060800d8ff}{wait:30}{17:0200}{spd:0}Draco: \"{spd:4}I'm gonna hurry home and eeeat\n　　　　it!!{key}\n"
  },
  {
   "id": "TOWN00:37E4",
   "ja": "　　　　じゃあねぇ～～！！",
-  "en": ""
+  "en": "　　　　See yaaa!!\""
  },
  {
   "id": "TOWN00:380C",
   "ja": "{clr}{17:f100}{00:00000000}",
-  "en": ""
+  "en": "{clr}{17:f100}{00:00000000}"
  },
  {
   "id": "TOWN00:3904",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}ここはお店なの～\n　　　　なんか買っていってほしいの～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}This is a shop, it is~ I want\n　　　　you to buy something, I do~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3970",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}またくるの～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}Come again, you will~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:39CC",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}ももも～\n　　　　ちょっと　ヒマなの～\n{key}{clr}{spd:0}ももも「{spd:4}だから　ぷよぷよで\n　　　　勝負してみたいの～\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}Momomo~ I'm kinda bored, I\n　　　　am~\"{key}{clr}{spd:0}Momomo: \"{spd:4}So I wanna have a match of\n　　　　Puyo Puyo, I do~\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:3A94",
   "ja": "{clr}{spd:0}ももも「{spd:4}それじゃそろそろ\n　　　　しごとをするの～\n　　　　あそんでちゃダメなの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Then it's about time I got to\n　　　　work, it is~ No playing around, no~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3B14",
   "ja": "{clr}{spd:0}ももも「{spd:4}ん～\n　　　　ぜったい負けないの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not\n　　　　gonna lose, I'm not~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3BB4",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}まけちゃったの～\n　　　　これをあげるから\n　　　　うけとってほしいの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}I lost, I did~ I'll give you this,\n　　　　so I want you to take it, I do~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3C44",
   "ja": "{spd:0}　　シールに　へんぴん　とかいてある\n　　よくみると　キズがついているね\n{key}　　でも　つかえるから気にしないよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　The sticker on it says \"Returned\n　　Goods\". Look closely, and it's\n　　scratched.{key} But I can still use it, so I\n　　don't mind.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3CE8",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}また　ぷよぷよで\n　　　　勝負してほしいの～\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}I want you to have a match of\n　　　　Puyo Puyo with me again, I do~\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:3D70",
   "ja": "{clr}{spd:0}ももも「{spd:4}またきてなの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Come again, you will~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3DB4",
   "ja": "{clr}{spd:0}ももも「{spd:4}ん～\n　　　　ぜったい負けないの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not\n　　　　gonna lose, I'm not~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3E4C",
   "ja": "{17:0200}{spd:0}ももも「{spd:4}またあそんでほしいの～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Momomo: \"{spd:4}I want you to play with me\n　　　　again, I do~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3FBC",
   "ja": "{17:0200}{spd:0}\n　　アルルはタンスをしらべた!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle searched the dresser!!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4038",
   "ja": "{17:0200}{spd:0}\n　　アルルはタンスをしらべた!!\n{key}　　・・・とくに何もみつからなかった\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle searched the dresser!!{key}\n　　...She didn't find anything in particular.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:40F4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねぇカーくん！\n　　　　ぷよぷよで勝負してみない？\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐー？{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, Kaa-kun! Wanna have a match\n　　　　of Puyo Puyo?\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guu?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:41A4",
   "ja": "{clr}{spd:0}アルル「{spd:4}そうだね\n　　　　はやく塔へ　いかないとね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}You're right. We've gotta get to the\n　　　　tower soon.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:420C",
   "ja": "{clr}{spd:0}アルル「{spd:4}じゃあ　いくよ！\n　　　　カーくん！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Okay, here I come! Kaa-kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:42B8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やった～！\n　　　　ボクの勝ちだね!!\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐーっ\n{key}{clr}{spd:0}アルル「{spd:4}どうしたの？カーくん\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐっぐー\n{key}{clr}{spd:0}アルル「{spd:4}・・・!!!!\n　　　　えっ!!??これくれるの？\n　　　　ありがと～！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu!\"{key}{clr}{spd:0}Arle: \"{spd:4}What is it, Kaa-kun?\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guggu-guu!\"{key}{clr}{spd:0}Arle: \"{spd:4}...!!!! Huh!!?? You're giving me this?\n　　　　Thank youuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:43F0",
   "ja": "{spd:0}　　でも、カーくんったら\n　　いったいどこに持っていたのかな\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　But where in the world was Kaa-kun\n　　keeping that?{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4468",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねぇカーくん\n　　　　ぷよぷよで勝負しよ！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐー？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, Kaa-kun, let's have a match of\n　　　　Puyo Puyo!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guu?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:4514",
   "ja": "{clr}{spd:0}アルル「{spd:4}じゃあ　いくよ！\n　　　　カーくん！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Okay, here I come! Kaa-kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:45B8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}また　やろうね！\n　　　　カーくん！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Let's play again sometime! Kaa-\n　　　　kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4718",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}・・・{18:0300}ふわぁああ\n{18:0000}　　　　なんだかねむくて\n　　　　しょうがないでござるよ・・\n{key}{clr}{spd:0}　＊「{spd:4}こんなときには\n　　　　アツーイお茶でもあれば\n　　　　めがさめるのでござるが・・・\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}...{18:0300}Fwaaaah.{18:0000}\n　　　　For some reason I am dreadfully\n　　　　sleepy, that I am...\"{key}{clr}{spd:0}　*: \"{spd:4}At such times, a cup of steaming\n　　　　HOT tea would wake me right up,\n　　　　that it would, but...\"{key}{clr}"
  },
  {
   "id": "TOWN00:480C",
   "ja": "{17:f100}",
-  "en": ""
+  "en": "{17:f100}"
  },
  {
   "id": "TOWN00:4828",
   "ja": "{spd:0}\n　　アツーイお茶を　のませますか？{key}\n{06:0100}{17:0400}{15}はい\nいいえ\n{16:0100}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{spd:0}\nHave them drink the Steaming HOT Tea?{key}\n{06:0100}{17:0400}{15}Yes\nNo\n{16:0100}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:4898",
   "ja": "{clr}{spd:0}アルル「{spd:4}そんなに眠いのなら\n　　　　これでも　のんでみなよ{key}{clr}{spd:0}　＊「{spd:4}かたじけないでござる\n{spd:16}　　　　・・・・・・{key}{clr}{spd:0}　＊「{spd:4}{10:1820}{18:0100}あつっ！！{key}{clr}{18:0000}{10:0000}{clr}{spd:0}　＊「{spd:4}しまった！！\n　　　　せっしゃ、ネコジタでござった！\n　　　　む・・・むねんでござる{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}If you're that sleepy, try drinking\n　　　　some of this.\"{key}{clr}{spd:0}　*: \"{spd:4}I am much obliged, that I am.{spd:16}\n　　　　......\"{key}{clr}{spd:0}　*: \"{spd:4}{10:1820}{18:0100}HOOOT!!\"{key}{clr}{18:0000}{10:0000}{clr}{spd:0}　*: \"{spd:4}Curses!! I have a cat's tongue, that I\n　　　　do! A... A mortifying end, that it\n　　　　is...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:49E0",
   "ja": "{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{17:f100}"
  },
  {
   "id": "TOWN00:49FC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}アツーイお茶のおかげで\n　　　　したを　やけどしたでござる{key}{clr}{spd:0}　＊「{spd:4}が、そのおかげで\n　　　　めも　さめたでござる{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}Thanks to that steaming hot tea, I\n　　　　burned my tongue, that I did.\"{key}{clr}{spd:0}　*: \"{spd:4}And yet, thanks to it, I am also wide\n　　　　awake, that I am.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4AC4",
   "ja": "{17:0200}{spd:0}\n　　アルルはタンスをしらべた!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle searched the dresser!!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4B40",
   "ja": "{17:0200}{spd:0}\n　　アルルはタンスをしらべた!!\n{key}　　・・・とくに何もみつからなかった\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle searched the dresser!!{key}\n　　...She didn't find anything in particular.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4BC0",
   "ja": "{17:0200}{spd:0}　　アルルはラグナスポストをのぞいた!!{key}\n　　中にメールがあります\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle peeked into the Lagnus Post!!{key}\n　　There is mail inside.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4C24",
   "ja": "{06:0100}{07:10002000}{08:08000000}{15}おそうじのじゃま\n{1C:0000}眠気たいじ\n{1C:0100}",
-  "en": ""
+  "en": "{06:0100}{07:10002000}{08:08000000}{15}Cleaning Hindered\n{1C:0000}Slay the Sleepiness\n{1C:0100}"
  },
  {
   "id": "TOWN00:4C74",
   "ja": "ヨダレ\n{1C:0200}ダイレクトメール\n{1C:0300}",
-  "en": ""
+  "en": "Drool\n{1C:0200}Direct Mail\n{1C:0300}"
  },
  {
   "id": "TOWN00:4CAC",
   "ja": "ハチミツをかえせ\n{1C:0400}",
-  "en": ""
+  "en": "Return My Honey!\n{1C:0400}"
  },
  {
   "id": "TOWN00:4CD8",
   "ja": "てがみにゃん\n{1C:0500}",
-  "en": ""
+  "en": "A Letter, Meow\n{1C:0500}"
  },
  {
   "id": "TOWN00:4D04",
   "ja": "おチューシャ\n{1C:0600}",
-  "en": ""
+  "en": "A Cha-Shot\n{1C:0600}"
  },
  {
   "id": "TOWN00:4D20",
   "ja": "{17:0100}{1D:0107}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0100}{1D:0107}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN00:4D60",
   "ja": "{17:0200}{spd:4}　　橋のおそうじをしたいのに\n　　剣を持った　きたならしい男が\n　　じゃまをしてこまるの\n　　　　　　　　　　　～キキーモラ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　I want to clean the bridge, but a filthy\n　　man with a sword is in my way, and\n　　I'm at a loss.\n　　　　　　　　　　　　　　　　　　　　　　　~Kikimora~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4E04",
   "ja": "{17:0200}{spd:4}　　せっしゃの眠気を\n　　たいじしてもらいたいでござる。\n　　おぬしにできるかの！？\n　　　　　　　　　～サムライモール～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　I would have thee slay my sleepiness,\n　　that I would. Art thou up to the task?!\n　　　　　　　　　　　　　　　　　　　~Samurai Mole~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4EA4",
   "ja": "{17:0200}{spd:4}　　橋で寝ていた人がヨダレをたっぷり\n　　つけて行ったの。\n　　なかなかおちなくて大変だわ\n　　　　　　　　　　　～キキーモラ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Someone who was sleeping on the\n　　bridge left it covered in drool. It just\n　　won't come off, and it's a real chore.\n　　　　　　　　　　　　　　　　　　　　　　　~Kikimora~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4F4C",
   "ja": "{17:0200}{spd:4}　　買い物するならウチにきてぇな。\n　　べんきょうさせてもらいまっせーっ\n　\n　　　　　　　　　　　～さそりまん～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　If yer goin' shoppin', come on over to\n　　my place. I'll cut ya a real good deeeal!\n　　　　　　　　　　　　　　　　　　　　　　~Sasoriman~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4FE4",
   "ja": "{17:0200}{spd:4}　　ハチミツがぬすまれたぞ！\n　　なんとかして　とりかえしてこい！\n　\n　　　　　　　　　　　～アウルベア～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　My honey has been stolen! Do\n　　something and get it back for me!\n\n　　　　　　　　　　　　　　　　　　　　　　　　~Owlbear~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:5078",
   "ja": "{17:0200}{spd:4}　　にゃにゃにゃん　にゃにゃにゃん\n　　あそんでほしいにゃん\n　　あそんでほしいにゃん！\n　　　　　　　～ふたごのケットシー～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Meow-meow-meow, meow-meow-\n　　meow. Come play with us, meow.\n　　Come play with us, meow!\n　　　　　　　　　　　　　　~The Twin Cait Siths~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:511C",
   "ja": "{17:0200}{spd:4}　　ラーメンに入っているのは\n　　チャーシューでござる\n　\n　　　　　　　　　　　～ハニービー～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　What they put in ramen is cha-shu,\n　　that it is.\n\n　　　　　　　　　　　　　　　　　　　　　~Honey Bee~{key}{clr}{17:f100}"
  }
 ]

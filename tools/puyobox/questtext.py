@@ -61,12 +61,13 @@ def encode_ja(s):
     return out
 
 
-def messages(b):
+def messages(b, o=0):
     """every message: VM opcode 0x21 followed by the text itself"""
-    o = 0; R = []
+    R = []
     while o < len(b) - 8:
         if b[o:o + 4] == b'\x21\0\0\0' and (b[o + 5] == 0xff or 0x81 <= b[o + 4] <= 0x9f):
-            s, e = decode(b, o + 4)
+            try: s, e = decode(b, o + 4)
+            except (UnicodeDecodeError, KeyError, struct.error): o += 4; continue
             assert encode_ja(s) == b[o + 4:o + 4 + len(encode_ja(s))], hex(o)
             R.append((o + 4, e, s)); o = e
         else: o += 4
@@ -114,5 +115,7 @@ if __name__ == '__main__':
         b = open('%s/%03d_%s.SEQ.bin' % (root, i, n), 'rb').read()
         merge('%s/quest_%s.json' % (out, n.lower()),
               [{'id': '%s:%04X' % (n, o), 'ja': s, 'en': ''} for o, e, s in messages(b)])
+    b = open(sys.argv[3], 'rb').read(); A = 0x80010000 - 0x800
+    merge(out + '/quest_exe.json', [{'id': 'EXE:%08X' % (o + A), 'ja': s, 'en': ''} for o, e, s in messages(b, 0x70000)])
     b = open(root + '/013_ITEM_DAT.SEQ.bin', 'rb').read()
     merge(out + '/quest_items.json', [{'id': 'ITEM:%03d:%s' % (i, k), 'ja': s, 'en': ''} for i, k, q, s in items(b)])

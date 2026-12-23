@@ -13,7 +13,7 @@ class Exe:
     def __init__(s, data, name=''):
         s.d = bytearray(data); s.name = name; s.base, s.size = struct.unpack_from('<II', data, 24)
         s.free = sorted([a, n] for a, n in deadcode.scan(data)); s.total = sum(n for _, n in s.free)
-        for a, n in s.free: s.d[s.off(a):s.off(a) + n] = b'\x0d\0\0\0' * (n // 4)      # break: a wrong guess shows at once
+        for a, n in s.free: s.d[s.off(a):s.off(a) + n] = (b'\xff\xff\0\x10' + bytes(4)) * (n // 8) + bytes(n % 8)      # endless loop: a wrong guess hangs at its own address
     def off(s, va):
         assert s.base <= va < s.base + s.size, hex(va); return va - s.base + 0x800
     def word(s, va): return struct.unpack_from('<I', s.d, s.off(va))[0]

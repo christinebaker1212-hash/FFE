@@ -2,1111 +2,1111 @@
  {
   "id": "ITEM:000:name",
   "ja": "アイテム０",
-  "en": ""
+  "en": "Item 0"
  },
  {
   "id": "ITEM:000:desc",
   "ja": "{spd:0}{clr}アイテム０\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Item 0\n{1A:00000000}"
  },
  {
   "id": "ITEM:001:name",
   "ja": "アイテム０",
-  "en": ""
+  "en": "Item 0"
  },
  {
   "id": "ITEM:001:desc",
   "ja": "{spd:0}{clr}アイテム０\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Item 0\n{1A:00000000}"
  },
  {
   "id": "ITEM:002:name",
   "ja": "カギ",
-  "en": ""
+  "en": "Key"
  },
  {
   "id": "ITEM:002:desc",
   "ja": "{spd:0}{clr}　　これでカギのかかった\n　　トビラがひらくぞ！\n　　でも、１回つかうとなくなるよ{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　This opens a locked door!\n　　But once you use it, it's gone.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:003:name",
   "ja": "ごうかなカギ",
-  "en": ""
+  "en": "Fancy Key"
  },
  {
   "id": "ITEM:003:desc",
   "ja": "{spd:0}{clr}　　これでがんじょうな\n　　トビラがひらくぞ！{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　This opens a sturdy door!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:004:name",
   "ja": "ハートのうつわ",
-  "en": ""
+  "en": "Heart Vessel"
  },
  {
   "id": "ITEM:004:desc",
   "ja": "{spd:0}{clr}　　やったね！\n　　これでハートが　１　つふえたよ！！{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　You did it!\n　　Now you've got 1 more heart!!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:005:name",
   "ja": "ぷよまん",
-  "en": ""
+  "en": "Puyo Manju"
  },
  {
   "id": "ITEM:005:desc",
   "ja": "{spd:0}{clr}ハートが１つ回復するよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Restores 1 heart\n{1A:00000000}"
  },
  {
   "id": "ITEM:006:name",
   "ja": "特製ぷよまん",
-  "en": ""
+  "en": "Special Puyo Manju"
  },
  {
   "id": "ITEM:006:desc",
   "ja": "{spd:0}{clr}ハートがぜんぶ回復するよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Restores all your hearts\n{1A:00000000}"
  },
  {
   "id": "ITEM:007:name",
   "ja": "みかくしのこな",
-  "en": ""
+  "en": "Hiding Powder"
  },
  {
   "id": "ITEM:007:desc",
   "ja": "{spd:0}{clr}すこしのあいだ　敵に\n見つからなくなるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Keeps enemies from finding you for a\nlittle while\n{1A:00000000}"
  },
  {
   "id": "ITEM:008:name",
   "ja": "ひとっとびの本",
-  "en": ""
+  "en": "One-Leap Book"
  },
  {
   "id": "ITEM:008:desc",
   "ja": "{spd:0}いちどいったばしょへ　いどうできるよ\nでも、町やダンジョンでは　つかえないよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Takes you to a place you've been to\nbefore,\nbut can't be used in towns or dungeons\n{1A:00000000}"
  },
  {
   "id": "ITEM:009:name",
   "ja": "だっしゅつの本",
-  "en": ""
+  "en": "Escape Book"
  },
  {
   "id": "ITEM:009:desc",
   "ja": "{spd:0}ダンジョンからだっしゅつできるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Lets you escape from a dungeon\n{1A:00000000}"
  },
  {
   "id": "ITEM:010:name",
   "ja": "テツワンそう",
-  "en": ""
+  "en": "Iron-Arm Herb"
  },
  {
   "id": "ITEM:010:desc",
   "ja": "{spd:0}{clr}攻撃力がすこしあがるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Raises Attack a little\n{1A:00000000}"
  },
  {
   "id": "ITEM:011:name",
   "ja": "テッペキそう",
-  "en": ""
+  "en": "Iron-Wall Herb"
  },
  {
   "id": "ITEM:011:desc",
   "ja": "{spd:0}{clr}防御力がすこしあがるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Raises Defense a little\n{1A:00000000}"
  },
  {
   "id": "ITEM:012:name",
   "ja": "イダテンそう",
-  "en": ""
+  "en": "Swift-Runner Herb"
  },
  {
   "id": "ITEM:012:desc",
   "ja": "{spd:0}{clr}すばやさがすこしあがるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Raises Speed a little\n{1A:00000000}"
  },
  {
   "id": "ITEM:013:name",
   "ja": "ぷよメダル",
-  "en": ""
+  "en": "Puyo Medal"
  },
  {
   "id": "ITEM:013:desc",
   "ja": "{spd:0}{clr}ぷよメダル\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Puyo Medal\n{1A:00000000}"
  },
  {
   "id": "ITEM:014:name",
   "ja": "ティーメダル",
-  "en": ""
+  "en": "Tea Medal"
  },
  {
   "id": "ITEM:014:desc",
   "ja": "{spd:0}{clr}　　せんべいか何かと　まちがえたのか、\n　　はがた　がついている{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　It has teeth marks on it. Did\nsomebody mistake it for a rice\ncracker or something?{key}{1A:00000000}"
  },
  {
   "id": "ITEM:015:name",
   "ja": "メロディメダル",
-  "en": ""
+  "en": "Melody Medal"
  },
  {
   "id": "ITEM:015:desc",
   "ja": "{spd:0}{clr}　ハーピーの歌声のためか、\n　すこしヒビが入っているようにみえる{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　Maybe it's because of Harpy's\nsinging: it looks slightly cracked.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:016:name",
   "ja": "ウオーターメダル",
-  "en": ""
+  "en": "Water Medal"
  },
  {
   "id": "ITEM:016:desc",
   "ja": "{spd:0}{clr}　　こんどは本物みたいだ！\n　　これはセリリに\n　　かえさなければいけないね{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　This time it looks like the real thing!\nWe'll have to give it back to Seriri.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:017:name",
   "ja": "ハートメダル",
-  "en": ""
+  "en": "Heart Medal"
  },
  {
   "id": "ITEM:017:desc",
   "ja": "{spd:0}{clr}　　だいじに　にぎっていたためか、\n　　すこしアブラっぽい気がする{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　Maybe it's because it was clutched\nso lovingly: it feels a bit greasy.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:018:name",
   "ja": "ソードメダル",
-  "en": ""
+  "en": "Sword Medal"
  },
  {
   "id": "ITEM:018:desc",
   "ja": "{spd:0}{clr}　　とてもたいせつにしているのか、\n　　２０センチほどの　白い　ぬのに\n　　くるまれていた{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　It must be something treasured: it\nwas wrapped in a piece of white cloth,\nabout 20 centimeters long.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:019:name",
   "ja": "コンニャクブーツ",
-  "en": ""
+  "en": "Konjac Boots"
  },
  {
   "id": "ITEM:019:desc",
   "ja": "{spd:0}{clr}　　ちょっとナマグサいのが\n　　気になるけど、\n　　高いところから落ちても\n　　ヘイキになったよ{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　The slightly fishy smell bothers me,\nbut now I'm fine even if I fall from high\nplaces.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:020:name",
   "ja": "かいりきグローブ",
-  "en": ""
+  "en": "Mighty Gloves"
  },
  {
   "id": "ITEM:020:desc",
   "ja": "{spd:0}{clr}　　グングンちからがわいてくる。\n　　これでじゃまな物も動かせそうだ！{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　I can feel the power welling up. With\nthese, I can move things that are in the\nway, too!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:021:name",
   "ja": "オラオラのつえ",
-  "en": ""
+  "en": "Take-That Staff"
  },
  {
   "id": "ITEM:021:desc",
   "ja": "{spd:0}{clr}　　これでカタイものも\n　　こわせるようになったぞ！\n　　ボタンを　おしっぱなしにして\n　　タメてみよう{key}{clr}　　・・・ハチミツがついていて、\n　　ちょっとベトベトしている{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　Now I can break hard things, too!\nLet's hold down the button and charge\nit up.{key}{clr}　　...It's got honey on it, so it's a little\nsticky.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:022:name",
   "ja": "バラバラのつえ",
-  "en": ""
+  "en": "Smithereens Staff"
  },
  {
   "id": "ITEM:022:desc",
   "ja": "{spd:0}{clr}　　これでもっとガンジョウなものも\n　　こわせるようになったぞ！\n{key}{clr}　　それにしても\n　　あくしゅみなバラのマークが\n　　ちょっと気になる・・・{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　Now I can break even sturdier\nthings!{key}{clr}　　Still, that tasteless rose emblem\nkinda bothers me...{key}{1A:00000000}"
  },
  {
   "id": "ITEM:023:name",
   "ja": "アツーイお茶",
-  "en": ""
+  "en": "Steaming HOT Tea"
  },
  {
   "id": "ITEM:023:desc",
   "ja": "{spd:0}{clr}　　よく見るととてもにがそうだ。\n　　これをのんだら\n　　２、３日は　眠れないだろう{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　On closer look, it seems really bitter.\nDrink this and you won't sleep for two\nor three days.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:024:name",
   "ja": "みみせん",
-  "en": ""
+  "en": "Earplugs"
  },
  {
   "id": "ITEM:024:desc",
   "ja": "{spd:0}{clr}　　これでうるさい声もだいじょうぶ。\n　　２人分あるからカーくんも\n　　あんしんだね！{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　With these, noisy voices are no\nproblem. There are enough for two, so\nKaa-kun's safe as well!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:025:name",
   "ja": "ウオーターメダル",
-  "en": ""
+  "en": "Water Medal"
  },
  {
   "id": "ITEM:025:desc",
   "ja": "{spd:0}{clr}ウオーターメダル{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}Water Medal{key}{1A:00000000}"
  },
  {
   "id": "ITEM:026:name",
   "ja": "めだま",
-  "en": ""
+  "en": "Eyeball"
  },
  {
   "id": "ITEM:026:desc",
   "ja": "{spd:0}{clr}　　なまあたたかくて\n　　なんだか気持ちワルいよ～{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　It's lukewarm and kinda grooooss...{key}{1A:00000000}"
  },
  {
   "id": "ITEM:027:name",
   "ja": "たいせんバッジ",
-  "en": ""
+  "en": "Versus Badge"
  },
  {
   "id": "ITEM:027:desc",
   "ja": "{spd:0}{clr}　　はなす　と同じように、□ボタンで\n　　いろんな人と　たいせんしよう！！{key}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}{clr}　　Just like when you Talk, press the □\nbutton and have matches with all kinds\nof people!!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:032:name",
   "ja": "くさった剣",
-  "en": ""
+  "en": "Rotten Sword"
  },
  {
   "id": "ITEM:032:desc",
   "ja": "{spd:0}くさってボロボロの剣\n攻　{0C:0400}　　２{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A rotten, tattered sword\nATK　{0C:0400}　　２{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:033:name",
   "ja": "おもちゃの剣",
-  "en": ""
+  "en": "Toy Sword"
  },
  {
   "id": "ITEM:033:desc",
   "ja": "{spd:0}おもちゃみたいな剣\n攻　{0C:0400}　　７{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword that looks like a toy\nATK　{0C:0400}　　７{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:034:name",
   "ja": "プラスチックの剣",
-  "en": ""
+  "en": "Plastic Sword"
  },
  {
   "id": "ITEM:034:desc",
   "ja": "{spd:0}プラスチック製の剣\n攻　{0C:0400}　１１{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword made of plastic\nATK　{0C:0400}　１１{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:035:name",
   "ja": "愛のムチ",
-  "en": ""
+  "en": "Whip of Love"
  },
  {
   "id": "ITEM:035:desc",
   "ja": "{spd:0}愛の力のこもったムチ\n攻　{0C:0400}　１４{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　　６\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A whip filled with the power of love\nATK　{0C:0400}　１４{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　　６\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:036:name",
   "ja": "ブーメラン",
-  "en": ""
+  "en": "Boomerang"
  },
  {
   "id": "ITEM:036:desc",
   "ja": "{spd:0}回転しながら攻撃できる\n攻　{0C:0400}　１６{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Spins around as it attacks\nATK　{0C:0400}　１６{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:037:name",
   "ja": "とんがった剣",
-  "en": ""
+  "en": "Pointy Sword"
  },
  {
   "id": "ITEM:037:desc",
   "ja": "{spd:0}先のとんがった剣\n攻　{0C:0400}　２０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword with a pointy tip\nATK　{0C:0400}　２０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:038:name",
   "ja": "お手製ハリセン",
-  "en": ""
+  "en": "Handmade Harisen"
  },
  {
   "id": "ITEM:038:desc",
   "ja": "{spd:0}すばやいツッコミができる\n攻　{0C:0400}　２２{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　　４\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A paper fan for quick comebacks\nATK　{0C:0400}　２２{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　　４\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:039:name",
   "ja": "先われスプーン",
-  "en": ""
+  "en": "Spork"
  },
  {
   "id": "ITEM:039:desc",
   "ja": "{spd:0}先が３つにわれたスプーン\n攻　{0C:0400}　　４{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　　４\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A spoon with its tip split in three\nATK　{0C:0400}　　４{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　　４\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:040:name",
   "ja": "ギザギザの剣",
-  "en": ""
+  "en": "Jagged Sword"
  },
  {
   "id": "ITEM:040:desc",
   "ja": "{spd:0}ギザギザもようの剣\n攻　{0C:0400}　２８{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword with a jagged pattern\nATK　{0C:0400}　２８{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:041:name",
   "ja": "くぎバット",
-  "en": ""
+  "en": "Nail Bat"
  },
  {
   "id": "ITEM:041:desc",
   "ja": "{spd:0}くぎのささったバット\n攻　{0C:0400}　２６{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A bat with nails stuck in it\nATK　{0C:0400}　２６{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:042:name",
   "ja": "タンスのカド",
-  "en": ""
+  "en": "Dresser Corner"
  },
  {
   "id": "ITEM:042:desc",
   "ja": "{spd:0}ぶつかるといたい\n攻　{0C:0400}　３０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0200}　　５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Hurts when you bump into it\nATK　{0C:0400}　３０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0200}　　５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:043:name",
   "ja": "ナックルパンチ",
-  "en": ""
+  "en": "Knuckle Punch"
  },
  {
   "id": "ITEM:043:desc",
   "ja": "{spd:0}固いこぶしのパンチ\n攻　{0C:0400}　３８{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　　２\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A punch with a hard fist\nATK　{0C:0400}　３８{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　　２\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:044:name",
   "ja": "カッコイイ剣",
-  "en": ""
+  "en": "Cool Sword"
  },
  {
   "id": "ITEM:044:desc",
   "ja": "{spd:0}みためのカッコイイ剣\n攻　{0C:0400}　４０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword that looks cool\nATK　{0C:0400}　４０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:045:name",
   "ja": "特製の剣",
-  "en": ""
+  "en": "Special Sword"
  },
  {
   "id": "ITEM:045:desc",
   "ja": "{spd:0}使えばちがいのわかる剣\n攻　{0C:0400}　４５{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Use it and you can tell the difference\nATK　{0C:0400}　４５{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:046:name",
   "ja": "大きな剣",
-  "en": ""
+  "en": "Big Sword"
  },
  {
   "id": "ITEM:046:desc",
   "ja": "{spd:0}大きくておもい剣\n攻　{0C:0400}　５５{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0200}　１０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A big and heavy sword\nATK　{0C:0400}　５５{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0200}　１０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:047:name",
   "ja": "いいかんじの剣",
-  "en": ""
+  "en": "Pretty Nice Sword"
  },
  {
   "id": "ITEM:047:desc",
   "ja": "{spd:0}経験値がおおくもらえる剣\n攻　{0C:0400}　３９{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword that earns you lots of EXP\nATK　{0C:0400}　３９{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:048:name",
   "ja": "泣きむしパンチ",
-  "en": ""
+  "en": "Crybaby Punch"
  },
  {
   "id": "ITEM:048:desc",
   "ja": "{spd:0}うでをふりまわして攻撃\n攻　{0C:0400}　　７{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　　９\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Flail your arms around to attack\nATK　{0C:0400}　　７{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　　９\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:049:name",
   "ja": "怒りのハンマー",
-  "en": ""
+  "en": "Hammer of Anger"
  },
  {
   "id": "ITEM:049:desc",
   "ja": "{spd:0}怒りのこもったハンマー\n攻　{0C:0400}　７０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0200}　２０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A hammer filled with anger\nATK　{0C:0400}　７０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0200}　２０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:050:name",
   "ja": "金持ちの剣",
-  "en": ""
+  "en": "Rich Man's Sword"
  },
  {
   "id": "ITEM:050:desc",
   "ja": "{spd:0}金持ちになれる剣\n攻　{0C:0400}　２５{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword that makes you rich\nATK　{0C:0400}　２５{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:051:name",
   "ja": "ブランドの剣",
-  "en": ""
+  "en": "Designer Sword"
  },
  {
   "id": "ITEM:051:desc",
   "ja": "{spd:0}ブランド製の剣\n攻　{0C:0400}　８５{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword with a designer label\nATK　{0C:0400}　８５{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:052:name",
   "ja": "王様の剣",
-  "en": ""
+  "en": "King's Sword"
  },
  {
   "id": "ITEM:052:desc",
   "ja": "{spd:0}王様の使っていた剣\n攻　{0C:0400}１００{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword that a king used\nATK　{0C:0400}１００{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:053:name",
   "ja": "ぷよぷよの剣",
-  "en": ""
+  "en": "Puyo Puyo Sword"
  },
  {
   "id": "ITEM:053:desc",
   "ja": "{spd:0}ぷよマスターがもつという剣\n攻　{0C:0400}１３０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword a Puyo Master is said to own\nATK　{0C:0400}１３０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:054:name",
   "ja": "勇者の剣",
-  "en": ""
+  "en": "Hero's Sword"
  },
  {
   "id": "ITEM:054:desc",
   "ja": "{spd:0}勇者が使っていたという剣\n攻　{0C:0400}１６０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A sword a hero is said to have used\nATK　{0C:0400}１６０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:064:name",
   "ja": "パジャマ",
-  "en": ""
+  "en": "Pajamas"
  },
  {
   "id": "ITEM:064:desc",
   "ja": "{spd:0}寝ごこちはバツグン\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　４{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Outstandingly comfy to sleep in\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　４{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:065:name",
   "ja": "ぬののシャツ",
-  "en": ""
+  "en": "Cloth Shirt"
  },
  {
   "id": "ITEM:065:desc",
   "ja": "{spd:0}ぬのでできたシャツ\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　６{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shirt made of cloth\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　６{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:066:name",
   "ja": "おしゃれなシャツ",
-  "en": ""
+  "en": "Stylish Shirt"
  },
  {
   "id": "ITEM:066:desc",
   "ja": "{spd:0}おしゃれなデザインのシャツ\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　８{0C:0000}　　速　　{0C:0400}　　５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shirt with a stylish design\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　８{0C:0000}　　SPD　{0C:0400}　　５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:067:name",
   "ja": "ダンディーガウン",
-  "en": ""
+  "en": "Dandy Gown"
  },
  {
   "id": "ITEM:067:desc",
   "ja": "{spd:0}ダンディーにみえるガウン\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　９{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A gown that makes you look dandy\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　９{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:068:name",
   "ja": "かわいいドレス",
-  "en": ""
+  "en": "Cute Dress"
  },
  {
   "id": "ITEM:068:desc",
   "ja": "{spd:0}かわいいデザインのドレス\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　１１{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A dress with a cute design\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　１１{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:069:name",
   "ja": "かわいい鎧",
-  "en": ""
+  "en": "Cute Armor"
  },
  {
   "id": "ITEM:069:desc",
   "ja": "{spd:0}かわいいデザインの鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　１４{0C:0000}　　速　　{0C:0200}　　２\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor with a cute design\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　１４{0C:0000}　　SPD　{0C:0200}　　２\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:070:name",
   "ja": "ダイエットスーツ",
-  "en": ""
+  "en": "Diet Suit"
  },
  {
   "id": "ITEM:070:desc",
   "ja": "{spd:0}きているだけでやせるスーツ\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　８{0C:0000}　　速　　{0C:0400}　１０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A suit that slims you as you wear it\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　８{0C:0000}　　SPD　{0C:0400}　１０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:071:name",
   "ja": "ロングコート",
-  "en": ""
+  "en": "Long Coat"
  },
  {
   "id": "ITEM:071:desc",
   "ja": "{spd:0}たけのながいコート\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　２２{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A coat with a long hem\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　２２{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:072:name",
   "ja": "ぬぎにくい鎧",
-  "en": ""
+  "en": "Clingy Armor"
  },
  {
   "id": "ITEM:072:desc",
   "ja": "{spd:0}すごくぬぎにくい鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　２５{0C:0000}　　速　　{0C:0200}　　８\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor that's terribly hard to take off\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　２５{0C:0000}　　SPD　{0C:0200}　　８\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:073:name",
   "ja": "せいなるエプロン",
-  "en": ""
+  "en": "Holy Apron"
  },
  {
   "id": "ITEM:073:desc",
   "ja": "{spd:0}白くかがやくエプロン\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　２８{0C:0000}　　速　　{0C:0400}　　５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}An apron that shines white\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　２８{0C:0000}　　SPD　{0C:0400}　　５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:074:name",
   "ja": "ぶかぶかの鎧",
-  "en": ""
+  "en": "Baggy Armor"
  },
  {
   "id": "ITEM:074:desc",
   "ja": "{spd:0}大きくてぶかぶかの鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３０{0C:0000}　　速　　{0C:0200}　１５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Big, baggy armor\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３０{0C:0000}　　SPD　{0C:0200}　１５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:075:name",
   "ja": "イカスハラマキ",
-  "en": ""
+  "en": "Groovy Belly Band"
  },
  {
   "id": "ITEM:075:desc",
   "ja": "{spd:0}これで寝びえもあんしん\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３２{0C:0000}　　速　　{0C:0200}　１２\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}No more catching a chill in your sleep\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３２{0C:0000}　　SPD　{0C:0200}　１２\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:076:name",
   "ja": "よそいきのローブ",
-  "en": ""
+  "en": "Sunday-Best Robe"
  },
  {
   "id": "ITEM:076:desc",
   "ja": "{spd:0}よそいきのおしゃれなローブ\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３３{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A stylish robe for going out\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３３{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:077:name",
   "ja": "カッコイイ鎧",
-  "en": ""
+  "en": "Cool Armor"
  },
  {
   "id": "ITEM:077:desc",
   "ja": "{spd:0}みためのカッコイイ鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３５{0C:0000}　　速　　{0C:0200}　１５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor that looks cool\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３５{0C:0000}　　SPD　{0C:0200}　１５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:078:name",
   "ja": "連鎖の鎧",
-  "en": ""
+  "en": "Chain Armor"
  },
  {
   "id": "ITEM:078:desc",
   "ja": "{spd:0}ＮＥＸＴ２ぷよが見える鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３８{0C:0000}　　速　　{0C:0200}　２０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor that shows the NEXT 2 Puyo\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３８{0C:0000}　　SPD　{0C:0200}　２０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:079:name",
   "ja": "スケスケスーツ",
-  "en": ""
+  "en": "See-Through Suit"
  },
  {
   "id": "ITEM:079:desc",
   "ja": "{spd:0}スケスケでまる見えのスーツ\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　１０{0C:0000}　　速　　{0C:0400}　　８\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A see-through suit that hides nothing\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　１０{0C:0000}　　SPD　{0C:0400}　　８\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:080:name",
   "ja": "ルーズソックス",
-  "en": ""
+  "en": "Loose Socks"
  },
  {
   "id": "ITEM:080:desc",
   "ja": "{spd:0}コギャルのはいてるくつした\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　２{0C:0000}　　速　　{0C:0400}　３０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}The socks that kogals wear\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　２{0C:0000}　　SPD　{0C:0400}　３０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:081:name",
   "ja": "ブランドの鎧",
-  "en": ""
+  "en": "Designer Armor"
  },
  {
   "id": "ITEM:081:desc",
   "ja": "{spd:0}ブランド製の鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　４５{0C:0000}　　速　　{0C:0200}　１８\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor with a designer label\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　４５{0C:0000}　　SPD　{0C:0200}　１８\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:082:name",
   "ja": "トゲトゲの鎧",
-  "en": ""
+  "en": "Spiky Armor"
  },
  {
   "id": "ITEM:082:desc",
   "ja": "{spd:0}トゲトゲした鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　５５{0C:0000}　　速　　{0C:0200}　１５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor covered in spikes\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　５５{0C:0000}　　SPD　{0C:0200}　１５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:083:name",
   "ja": "ぷよぷよの鎧",
-  "en": ""
+  "en": "Puyo Puyo Armor"
  },
  {
   "id": "ITEM:083:desc",
   "ja": "{spd:0}ぷよマスターがもつという鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　７０{0C:0000}　　速　　{0C:0200}　１０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor a Puyo Master is said to own\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　７０{0C:0000}　　SPD　{0C:0200}　１０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:084:name",
   "ja": "勇者の鎧",
-  "en": ""
+  "en": "Hero's Armor"
  },
  {
   "id": "ITEM:084:desc",
   "ja": "{spd:0}勇者がつかっていたという鎧\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　９５{0C:0000}　　速　　{0C:0200}　２０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Armor a hero is said to have used\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　９５{0C:0000}　　SPD　{0C:0200}　２０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:085:name",
   "ja": "ハデなふく",
-  "en": ""
+  "en": "Flashy Clothes"
  },
  {
   "id": "ITEM:085:desc",
   "ja": "{spd:0}めだつので敵がよってくる\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　１０{0C:0000}　　速　　{0C:0400}　１５\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}It stands out and draws in enemies\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　１０{0C:0000}　　SPD　{0C:0400}　１５\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:096:name",
   "ja": "さびた盾",
-  "en": ""
+  "en": "Rusty Shield"
  },
  {
   "id": "ITEM:096:desc",
   "ja": "{spd:0}さびてボロボロの盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　４{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A rusty, tattered shield\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　４{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:097:name",
   "ja": "うずまきの盾",
-  "en": ""
+  "en": "Spiral Shield"
  },
  {
   "id": "ITEM:097:desc",
   "ja": "{spd:0}うずまきもようの盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　　７{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield with a spiral pattern\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　　７{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:098:name",
   "ja": "ガラスの盾",
-  "en": ""
+  "en": "Glass Shield"
  },
  {
   "id": "ITEM:098:desc",
   "ja": "{spd:0}ガラスごしにむこうが見える盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　１６{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield of glass you can see through\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　１６{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:099:name",
   "ja": "ブランドの盾",
-  "en": ""
+  "en": "Designer Shield"
  },
  {
   "id": "ITEM:099:desc",
   "ja": "{spd:0}ブランド製の盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　３０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield with a designer label\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　３０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:100:name",
   "ja": "ネコの盾",
-  "en": ""
+  "en": "Cat Shield"
  },
  {
   "id": "ITEM:100:desc",
   "ja": "{spd:0}ネコのかたちの盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　４０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield in the shape of a cat\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　４０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:101:name",
   "ja": "ガッツの盾",
-  "en": ""
+  "en": "Guts Shield"
  },
  {
   "id": "ITEM:101:desc",
   "ja": "{spd:0}もつとガッツのわいてくる盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　５０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield that fills you with guts\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　５０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:102:name",
   "ja": "ぷよぷよの盾",
-  "en": ""
+  "en": "Puyo Puyo Shield"
  },
  {
   "id": "ITEM:102:desc",
   "ja": "{spd:0}ぷよマスターがもつという盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　５５{0C:0000}　　速　　{0C:0400}　１０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield a Puyo Master is said to own\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　５５{0C:0000}　　SPD　{0C:0400}　１０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:103:name",
   "ja": "勇者の盾",
-  "en": ""
+  "en": "Hero's Shield"
  },
  {
   "id": "ITEM:103:desc",
   "ja": "{spd:0}勇者が使っていたという盾\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0400}　６５{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A shield a hero is said to have used\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0400}　６５{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:112:name",
   "ja": "くるんリング",
-  "en": ""
+  "en": "Twirl Ring"
  },
  {
   "id": "ITEM:112:desc",
   "ja": "{spd:0}ぷよが回せる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that lets you rotate Puyos\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:113:name",
   "ja": "みえ～るリング",
-  "en": ""
+  "en": "Seeee-It Ring"
  },
  {
   "id": "ITEM:113:desc",
   "ja": "{spd:0}ＮＥＸＴぷよが見える指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that shows you the NEXT Puyo\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:114:name",
   "ja": "ラビットリング",
-  "en": ""
+  "en": "Rabbit Ring"
  },
  {
   "id": "ITEM:114:desc",
   "ja": "{spd:0}すこしすばやくなる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　１０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that makes you a little faster\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　１０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:115:name",
   "ja": "うちけしリング",
-  "en": ""
+  "en": "Negate Ring"
  },
  {
   "id": "ITEM:115:desc",
   "ja": "{spd:0}相殺ができる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that lets you offset\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:116:name",
   "ja": "クイックリング",
-  "en": ""
+  "en": "Quick Ring"
  },
  {
   "id": "ITEM:116:desc",
   "ja": "{spd:0}クイックターンができる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that lets you do a Quick Turn\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:117:name",
   "ja": "ぷよ１の指輪",
-  "en": ""
+  "en": "Puyo 1 Ring"
  },
  {
   "id": "ITEM:117:desc",
   "ja": "{spd:0}回転とＮＥＸＴぷよがセットになった指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Rotation and NEXT Puyo in one set\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:118:name",
   "ja": "はやぶさリング",
-  "en": ""
+  "en": "Falcon Ring"
  },
  {
   "id": "ITEM:118:desc",
   "ja": "{spd:0}そこそこすばやくなる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　２０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that makes you fairly fast\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　２０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:119:name",
   "ja": "つぎみえリング",
-  "en": ""
+  "en": "Look-Ahead Ring"
  },
  {
   "id": "ITEM:119:desc",
   "ja": "{spd:0}ＮＥＸＴ２ぷよが見える指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that shows the NEXT 2 Puyo\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:120:name",
   "ja": "全消しリング",
-  "en": ""
+  "en": "All Clear Ring"
  },
  {
   "id": "ITEM:120:desc",
   "ja": "{spd:0}全消しができる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that lets you do an All Clear\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:121:name",
   "ja": "マッハリング",
-  "en": ""
+  "en": "Mach Ring"
  },
  {
   "id": "ITEM:121:desc",
   "ja": "{spd:0}かなりすばやくなる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0400}　４０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that makes you a lot faster\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0400}　４０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:122:name",
   "ja": "怒りの指輪",
-  "en": ""
+  "en": "Ring of Anger"
  },
  {
   "id": "ITEM:122:desc",
   "ja": "{spd:0}怒りのパワーがやどる指輪\n攻　{0C:0400}　２０{0C:0000}　　防　{0C:0400}　２０{0C:0000}　　速　　{0C:0400}　２０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring holding the power of anger\nATK　{0C:0400}　２０{0C:0000}　　DEF　{0C:0400}　２０{0C:0000}　　SPD　{0C:0400}　２０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:123:name",
   "ja": "ぐるぐるリング",
-  "en": ""
+  "en": "Roundabout Ring"
  },
  {
   "id": "ITEM:123:desc",
   "ja": "{spd:0}回転・クイックターンができる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring for rotation and Quick Turns\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:124:name",
   "ja": "みえみえリング",
-  "en": ""
+  "en": "Plain-to-See Ring"
  },
  {
   "id": "ITEM:124:desc",
   "ja": "{spd:0}ＮＥＸＴ１・２ぷよが見える指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that shows NEXT 1 and 2 Puyo\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:125:name",
   "ja": "スッキリリング",
-  "en": ""
+  "en": "Clean Slate Ring"
  },
  {
   "id": "ITEM:125:desc",
   "ja": "{spd:0}相殺・全消しができる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring for offsetting and All Clears\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:126:name",
   "ja": "ぷよ通の指輪",
-  "en": ""
+  "en": "Puyo Tsu Ring"
  },
  {
   "id": "ITEM:126:desc",
   "ja": "{spd:0}いろんなこうかがセットになった指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring with many effects in one set\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:127:name",
   "ja": "お茶の指輪",
-  "en": ""
+  "en": "Tea Ring"
  },
  {
   "id": "ITEM:127:desc",
   "ja": "{spd:0}回転が使えない指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that won't let you rotate\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:128:name",
   "ja": "もうもくリング",
-  "en": ""
+  "en": "Blind Ring"
  },
  {
   "id": "ITEM:128:desc",
   "ja": "{spd:0}ＮＥＸＴぷよが見えない指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that hides the NEXT Puyo\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:129:name",
   "ja": "あいうちリング",
-  "en": ""
+  "en": "Mutual Hit Ring"
  },
  {
   "id": "ITEM:129:desc",
   "ja": "{spd:0}相殺が使えない指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that won't let you offset\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:130:name",
   "ja": "王様の指輪",
-  "en": ""
+  "en": "King's Ring"
  },
  {
   "id": "ITEM:130:desc",
   "ja": "{spd:0}全消しだけが使えない指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that only bars All Clears\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:131:name",
   "ja": "マスターリング",
-  "en": ""
+  "en": "Master Ring"
  },
  {
   "id": "ITEM:131:desc",
   "ja": "{spd:0}ぷよマスターがもつという指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring a Puyo Master is said to own\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:132:name",
   "ja": "バラの指輪",
-  "en": ""
+  "en": "Rose Ring"
  },
  {
   "id": "ITEM:132:desc",
   "ja": "{spd:0}バラのもようがはいった指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring engraved with a rose pattern\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:133:name",
   "ja": "ニコニコリング",
-  "en": ""
+  "en": "Smiley Ring"
  },
  {
   "id": "ITEM:133:desc",
   "ja": "{spd:0}自分のぷよの色を２色にする指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Makes your Puyos come in 2 colors\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:134:name",
   "ja": "かんたんリング",
-  "en": ""
+  "en": "Easy Ring"
  },
  {
   "id": "ITEM:134:desc",
   "ja": "{spd:0}自分のぷよの色を３色にする指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Makes your Puyos come in 3 colors\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:135:name",
   "ja": "いろいろリング",
-  "en": ""
+  "en": "Assorted Ring"
  },
  {
   "id": "ITEM:135:desc",
   "ja": "{spd:0}自分のぷよの色を５色にする指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Makes your Puyos come in 5 colors\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:136:name",
   "ja": "とくてんリング",
-  "en": ""
+  "en": "Score Ring"
  },
  {
   "id": "ITEM:136:desc",
   "ja": "{spd:0}自分に降るぷよが得点ぷよになる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Puyos falling on you are Point Puyos\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:137:name",
   "ja": "カチコチリング",
-  "en": ""
+  "en": "Rock-Hard Ring"
  },
  {
   "id": "ITEM:137:desc",
   "ja": "{spd:0}自分に降るぷよが固ぷよになる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Puyos falling on you are Hard Puyos\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:138:name",
   "ja": "ガリベンリング",
-  "en": ""
+  "en": "Bookworm Ring"
  },
  {
   "id": "ITEM:138:desc",
   "ja": "{spd:0}経験値がたくさんもらえる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that gets you lots of EXP\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:139:name",
   "ja": "ブルジョアリング",
-  "en": ""
+  "en": "Bourgeois Ring"
  },
  {
   "id": "ITEM:139:desc",
   "ja": "{spd:0}お金がたくさんもらえる指輪\n攻　{0C:0000}　　０{0C:0000}　　防　{0C:0000}　　０{0C:0000}　　速　　{0C:0000}　　０\n{0C:0000}{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}A ring that gets you lots of money\nATK　{0C:0000}　　０{0C:0000}　　DEF　{0C:0000}　　０{0C:0000}　　SPD　{0C:0000}　　０\n{0C:0000}{1A:00000000}"
  },
  {
   "id": "ITEM:144:name",
   "ja": "ひとっとびの辞書",
-  "en": ""
+  "en": "One-Leap Lexicon"
  },
  {
   "id": "ITEM:144:desc",
   "ja": "{spd:0}いちどいったばしょへ　いどうできるよ\nでも、町やダンジョンでは　つかえないよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Takes you to a place you've been to\nbefore,\nbut can't be used in towns or dungeons\n{1A:00000000}"
  },
  {
   "id": "ITEM:152:name",
   "ja": "だっしゅつの辞書",
-  "en": ""
+  "en": "Escape Lexicon"
  },
  {
   "id": "ITEM:152:desc",
   "ja": "{spd:0}ダンジョンからだっしゅつできるよ\n{1A:00000000}",
-  "en": ""
+  "en": "{spd:0}Lets you escape from a dungeon\n{1A:00000000}"
  }
 ]

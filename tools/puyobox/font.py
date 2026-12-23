@@ -5,10 +5,14 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ass
 ASCII = ''.join(chr(c) for c in range(0x21, 0x7f))
 
 
-def glyphs(name, size, height, base, chars=ASCII, gap=1, maxw=99, bold=0, stretch=1):
+def glyphs(name, size, height, base, chars=ASCII, gap=1, maxw=99, bold=0, metric=False):
     """{char: (advance, L-mode image of advance x height)}: ink starts at column 0, `gap` empty columns behind it"""
     F = ImageFont.truetype(os.path.join(HERE, name + '.ttf'), size); G = {}
     for c in chars:
+        if metric:                              # the font's own advance, rounded; ink is never cut
+            im = Image.new('L', (size * 3, height), 0); ImageDraw.Draw(im).text((size, base), c, font=F, fill=255, anchor='ls', stroke_width=bold)
+            a, _, b, _ = im.point(lambda v: 255 if v > 70 else 0).getbbox(); w = max(round(F.getlength(c)), b - a); x0 = min(max(size, b - w), a); assert w <= maxw
+            G[c] = (w, im.crop((x0, 0, x0 + w, height))); continue
         im = Image.new('L', (size * 3, height), 0); d = ImageDraw.Draw(im); d.text((size, base), c, font=F, fill=255, anchor='ls', stroke_width=bold)
         a, _, b, _ = im.point(lambda v: 255 if v > 40 else 0).getbbox(); w = b - a + gap
         assert w <= maxw, (c, w); G[c] = (w, im.crop((a, 0, a + w, height)))

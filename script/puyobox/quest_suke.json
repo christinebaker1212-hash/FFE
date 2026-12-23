@@ -2,81 +2,81 @@
  {
   "id": "SUKE:0308",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なんだろ、このニオイ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}I wonder what that smell is...\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:035C",
   "ja": "{17:0200}{spd:0}カーバンクル「{spd:4}ぐ～～？{key}{clr}{spd:0}アルル「{spd:4}お茶{spd:16}・・・{spd:4}かな？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Carbuncle: \"{spd:4}Guuu??\"{key}{clr}{spd:0}Arle: \"{spd:4}Tea{spd:16}...{spd:4} maybe?\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:03E8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}なんだかあやしいね、\n　　　　カーくん{key}\n　　　　しらべてみよっ！{key}{clr}{spd:0}カーバンクル「{spd:4}ぐー！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Something's fishy here, Kaa-kun.{key}\n　　　　Let's look into it!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guu!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:060C",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}うわ～～{key}\n　　　お茶のニオイが\n　　　プンプンするね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Uwaaah.{key}\n　　　　This place reeks of tea!\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0774",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ねぇねぇ、\n　　　　ちょっと、ききたいことが\n　　　　あるんだけど・・・{key}\n　　　　メダルがどこにあるか知らない？\n{key}{clr}{spd:0}スケルトンＴ「{spd:4}・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hey, hey, there's something I'd\n　　　　like to ask you...{key}\n　　　　You wouldn't know where a medal\n　　　　is, would you?\"{key}{clr}{spd:0}Skeleton T: \"{spd:4}...\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0868",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}このあたりにありそうな\n　　　　気がするんだけど・・・\n{key}{clr}{spd:0}スケルトンＴ「{spd:4}・・・・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I have a feeling there might be\n　　　　one around here somewhere...\"{key}{clr}{spd:0}Skeleton T: \"{spd:4}......\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0900",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんなかんじの\n　　　　メダルなんだけど{spd:16}・・・\n{spd:4}　　　　知らない？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}It's a medal that looks something\n　　　　like this{spd:16}...{spd:4}\n　　　　You haven't seen it?\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0984",
   "ja": "{17:0200}{spd:0}スケルトンＴ「{spd:4}・・・・・・・・・\n{key}{clr}{spd:0}アルル「{spd:16}・・・{spd:4}そのうしろの宝箱が\n　　　　すっごくあやしいんだけど・・・\n{wait:30}　　　　どこにあるかおしえてくれない？？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Skeleton T: \"{spd:4}.........\"{key}{clr}{spd:0}Arle: \"{spd:16}...{spd:4} That treasure chest behind\n　　　　you looks awfully suspicious...\n{wait:30}　　　　Won't you tell me where it is??\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0A54",
   "ja": "{17:0200}{spd:0}スケルトンＴ「{spd:4}・・・・・・・・・・・\n　　　　・・・・・・・・・・・・・・・・\n　　　　・・・・・・・・・・・・・・・・\n　　　　・・・・・・・・・・・・・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Skeleton T: \"{spd:4}............ .......... .......... ..........\n　　　　.......... .......... .......... .......... ..........\n　　　　.......... .......... ..........\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0B1C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}キミの・・・　　　\n{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Is that your...\n{clr}"
  },
  {
   "id": "SUKE:0B60",
   "ja": "{1B:0105f8ffe0ff}{spd:0}スケルトンＴ「\n{spd:4}{10:1820}{18:0100}　　おちゃーーっ!!!!!!!!\n{key}{18:0000}{10:0000}{clr}{spd:0}スケルトンＴ「{spd:4}{18:0100}うるさいぞっ！\n　　　　メダルだか何だか知らないが\n　　　　お茶はしずかにたしなむものだ!!!!\n{key}{clr}{18:0000}{1B:00050800d8ff}{spd:0}アルル「{spd:4}はなしながら\n　　　　のんだっていいじゃない！{key}{clr}{spd:0}アルル「{spd:4}それに　あんた\n　　　　ホネのくせに　お茶なんか\n　　　　のまないでよね！！{key}{clr}{spd:0}アルル「{spd:4}どうせ　ぜんぶ\n　　　　こぼれちゃうんだからさ！！{key}{clr}{1B:0105f8ffe0ff}{spd:0}スケルトンＴ「{spd:4}あーうるさい！！\n　　　　こうなったら\n　　　　お茶のこころをおしえてやるわ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0105f8ffe0ff}{spd:0}Skeleton T: \"{spd:4}{10:1820}{18:0100}\n　　TEAAAAAA!!!!!!\"{key}{18:0000}{10:0000}{clr}{spd:0}Skeleton T: \"{spd:4}{18:0100}Pipe down! I don't know\n　　　　about any medal or whatever, but\n　　　　tea is a thing to be savored in\n　　　　silence!!!!\"{key}{clr}{18:0000}{1B:00050800d8ff}{spd:0}Arle: \"{spd:4}What's wrong with talking while\n　　　　you drink?!\"{key}{clr}{spd:0}Arle: \"{spd:4}Besides, you're nothing but\n　　　　bones! Don't go drinking tea!!\"{key}{clr}{spd:0}Arle: \"{spd:4}It's all just going to spill right\n　　　　through you anyway!!\"{key}{clr}{1B:0105f8ffe0ff}{spd:0}Skeleton T: \"{spd:4}Aaah, shut up!! That does\n　　　　it! I'll teach you the very soul of\n　　　　tea!\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0E18",
   "ja": "{1B:00050800d8ff}{17:0200}{spd:0}アルル「{spd:4}こんどは　ぜったい負けないよ！！\n{key}{clr}{1B:0105f8ffe0ff}{spd:0}スケルトンＴ「{spd:4}あーうるさい！！\n　　　　でがらしにしてやろうぞ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00050800d8ff}{17:0200}{spd:0}Arle: \"{spd:4}This time I'm definitely not gonna\n　　　　lose!!\"{key}{clr}{1B:0105f8ffe0ff}{spd:0}Skeleton T: \"{spd:4}Aaah, shut up!! I'll steep\n　　　　you till there's no flavor left!\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0EC8",
   "ja": "{17:0200}{spd:0}スケルトンＴ「{spd:0}おぼえてろよーー{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Skeleton T: \"{spd:0}I'll get you for thiiis!\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0F0C",
   "ja": "{1B:00070800d8ff}",
-  "en": ""
+  "en": "{1B:00070800d8ff}"
  },
  {
   "id": "SUKE:0F24",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}あれ？　何かおちてるよ・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Huh? There's something lying\n　　　　here...\"{key}{clr}{17:f100}"
  },
  {
   "id": "SUKE:0F80",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こぼさないよう\n　　　　気をつけなきゃね！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I've gotta be careful not to spill\n　　　　it!\"{key}{clr}{17:f100}"
  }
 ]
