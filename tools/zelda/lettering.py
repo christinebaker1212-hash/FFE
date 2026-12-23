@@ -91,7 +91,7 @@ def sign(data, w, en):
     if isinstance(en, tuple):
         for i, s in enumerate(en): small(out, s, (W - swidth(s)) // 2, 1 + 7 * i, 3)
     else:
-        lo, hi = 11 if w == 5 and en != 'Name' else 2, W - 1; mid = (min(ink) + max(ink) + 1) / 2
+        lo, hi = 10 if w == 5 and en != 'Name' or w == 12 and max(rows, default=0) < 3 and rows else 2, W - 1; mid = (min(ink) + max(ink) + 1) / 2
         gap = 2 if bigfont.width(en, 2) <= (hi - lo) * .9 and w > 5 else 1
         sp = 3 if bigfont.width(en, gap) <= hi - lo else 2
         n = bigfont.width(en, gap, sp); assert n <= hi - lo, (en, n, hi - lo)

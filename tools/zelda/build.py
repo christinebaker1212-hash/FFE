@@ -184,20 +184,21 @@ def nocolour(p, st):
     from lettering import small, swidth
     (o1, b1, m1, a1, d1, v1, n1), (o2, b2, m2, a2, d2, v2, n2) = gfx.headers(p.jp, True)[0]
     t = bytearray(st.get(b1, a1, m1, n1)); mp = bytearray(st.get(b2, a2, m2, n2)); assert d1 == 0x9000 and n1 <= 0x40
-    X0, Y0, W, H = 3, 3, 14, 4; pos = [(c, r) for r in range(H) for c in range(W)]
+    X0, Y0, W, H = 3, 2, 14, 4; pos = [(c, r) for r in range(H) for c in range(W)]
     px = lettering.topx(b''.join(bytes(t[mp[(Y0 + r) * 32 + X0 + c] * 16:][:16]) for c, r in pos), pos)
-    for (x, y), c in px.items():                     # the ornaments are light, the letters dark
-        if c >= 2 and 12 <= x < 100 or c == 3: px[x, y] = 0
-    for y, s in ((1, 'The Legend of Zelda:'), (11, 'Mysterious Fruit'), (21, '~ Chapter of Time and Space ~' if p.name == 'ages' else '~ Chapter of the Earth ~')):
-        bold = swidth(s, True) <= 104; small(px, s, (W * 8 - swidth(s, bold)) // 2, y + 1, 3, bold)
+    for x, y in px:                                  # the ornaments only just reach in from the sides
+        if 5 <= x < 107 or px[x, y] == 3 or 8 <= y < 21 and 2 <= x < 110: px[x, y] = 0
+    for y, s in ((1, 'The Legend of Zelda:'), (11, 'Mysterious Fruit'), (21, 'Chapter of Time and Space' if p.name == 'ages' else '~ Chapter of the Earth ~')):
+        bold = swidth(s, True) <= 104; x = (W * 8 - swidth(s, bold)) // 2; tight = swidth(s) > 106
+        for k in s.split(' '): small(px, k, x + 2 * tight, y + 1, 3, bold); x += swidth(k + ' ', bold) + 1 - tight
     t = t.ljust(0x400, b'\0') + lettering.frompx(px, pos)
     for i, (c, r) in enumerate(pos): mp[(Y0 + r) * 32 + X0 + c] = 0x40 + i
     st.replace(b1, a1, bytes(t))
-    for r in range(9, 17):
+    for r in range(8, 16):
         for c in range(1, 19): mp[r * 32 + c] = 0
     for l in range(4):
         for c in range(14):
-            for k in (0, 1): mp[(9 + l * 2 + k) * 32 + 3 + c] = 0x80 + (l * 14 + c) * 2 + k
+            for k in (0, 1): mp[(8 + l * 2 + k) * 32 + 3 + c] = 0x80 + (l * 14 + c) * 2 + k
     st.replace(b2, a2, bytes(mp))
 def finish(p):
     p.d[0x148] = 6                                      # 2 MB
