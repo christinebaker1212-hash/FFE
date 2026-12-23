@@ -96,7 +96,7 @@ def sign(data, w, en):
         sp = 3 if bigfont.width(en, gap) <= hi - lo else 2
         n = bigfont.width(en, gap, sp); assert n <= hi - lo, (en, n, hi - lo)
         x = max(lo, min(hi - n, round(mid - n / 2)))
-        bigfont.draw(out, en, x, 3 if not any(c in 'gpy,' for c in en) else 2, 3, gap, sp)
+        bigfont.draw(out, en, x, 4 if lo == 10 else 3 if not any(c in 'gpy,' for c in en) else 2, 3, gap, sp)
     _cache[k] = frompx(out, pos); return _cache[k]
 def _clean(data, px, W, keep):
     """clean() with its result kept in the temporary directory (it is slow)"""

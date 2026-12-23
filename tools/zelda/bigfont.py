@@ -49,16 +49,21 @@ G = {}
 for l in _G.strip().split('\n'):
     c, t, r = l.split(' ', 2); r = r.split('|'); assert len(set(map(len, r))) == 1 and int(t) + len(r) <= 13, c
     G[c] = (int(t), r)
-def width(s, gap=1, space=3): return sum(space if c == ' ' else len(G[c][1][0]) + gap for c in s) - gap
+def _adv(s, i, gap, space):
+    """step after the i-th letter; closer before an apostrophe and after a comma"""
+    c = s[i]
+    if c == ' ': return space - (i > 0 and s[i - 1] == ',')
+    return len(G[c][1][0]) + gap - (s[i + 1:i + 2] == "'")
+def width(s, gap=1, space=3): return sum(_adv(s, i, gap, space) for i in range(len(s))) - gap
 def draw(px, s, x, y, colour=3, gap=1, space=3):
     """px[(x,y)] = colour"""
-    for c in s:
-        if c == ' ': x += space; continue
+    for k, c in enumerate(s):
+        if c == ' ': x += _adv(s, k, gap, space); continue
         t, r = G[c]
         for j, row in enumerate(r):
             for i, p in enumerate(row):
                 if p == '#': px[x + i, y + t + j] = colour
-        x += len(r[0]) + gap
+        x += _adv(s, k, gap, space)
     return x
 # five-row capitals for the title and the season signs
 _C = r"""
@@ -102,7 +107,7 @@ NARROW = {l[0]: l[2:].split('|') for l in _N.strip().split('\n')}
 def mini(s, f, space=2):
     """-> set of (x, y) of a line of five-row capitals, width"""
     o = set(); x = 0
-    for c in s:
+    for k, c in enumerate(s):
         if c == ' ': x += space; continue
         o |= {(x + i, j) for j, r in enumerate(f[c]) for i, p in enumerate(r) if p == '#'}; x += len(f[c][0]) + 1
     return o, x - 1

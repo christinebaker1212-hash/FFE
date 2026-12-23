@@ -258,7 +258,8 @@ class Info:
     def colour(s, e): return 0
     def callw_for(s, e):
         def f(p):
-            if p >= 0xFC: return {}.get((e['id'], p), 0)
+            if p >= 0xFC:                       # chosen by the game: Repair's lines name one of three items
+                return max(sum(WIDTH[c] for c in s.by[i]['en']) for i in ('5C12', '5C13', '5C14')) if p == 0xFF and e['id'][:2] == '5C' and '5C14' in s.by else 0
             r = s.by.get('%s%02X' % (e['id'][:2], p)); t = (r and r['en'] or '').split(STOP)[-1].split('\n')[-1]
             if not t: return 0
             return min(LINE, sum(WIDTH.get(c, 0) for c in JTOK.sub('', t)))
