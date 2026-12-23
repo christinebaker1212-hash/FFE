@@ -584,5 +584,45 @@
   "id": "G_MESS:20",
   "ja": "なんなんだろうね？",
   "en": "this tournament, anyway?"
+ },
+ {
+  "id": "G_FACE:spicy",
+  "ja": "辛口コース",
+  "en": "Spicy Course"
+ },
+ {
+  "id": "G_FACE:medium",
+  "ja": "中辛コース",
+  "en": "Medium Course"
+ },
+ {
+  "id": "G_FACE:mild",
+  "ja": "甘口コース",
+  "en": "Mild Course"
+ },
+ {
+  "id": "G_FACE:start1",
+  "ja": "すたーと",
+  "en": "Start"
+ },
+ {
+  "id": "G_FACE:start2",
+  "ja": "スタート",
+  "en": "START"
+ },
+ {
+  "id": "P1_OP4:logo",
+  "ja": "ぷよ",
+  "en": "PUYO"
+ },
+ {
+  "id": "P2_OP13:logo",
+  "ja": "ぷよ",
+  "en": "PUYO"
+ },
+ {
+  "id": "P2_OP13:tsu",
+  "ja": "通",
+  "en": "TSU"
  }
 ]

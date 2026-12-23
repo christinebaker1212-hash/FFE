@@ -322,6 +322,49 @@ def g_mess(a, S):
     return a
 
 
+@pic('GOCHA1/TUU_GRP.VDD', 'G_FACE', 188)
+def g_face(a, S):
+    """beside the faces of the tournament: the plates of the three courses and the word "start" in two spellings"""
+    for i, k in enumerate(('spicy', 'medium', 'mild')): ramp(a, T('G_FACE:' + k), 267, 4 + 32 * i, 99, 21, [2, 2, 4, 5, 7, 9, 9], 'baloo-2-800', 15, 1)
+    for k, y in (('start1', 96), ('start2', 136)): a[y:y + 40, 256:336] = L.draw(a[y:y + 40, 256:336].copy(), T('G_FACE:' + k), 'baloo-2-800', style=(0, [6, 2, 10, 3], [int(11 + 4 * min(1, max(0, (j - 8) / 10 if j < 18 else (34 - j) / 14)) + .5) for j in range(40)]), tall=1.1)
+    return a
+
+
+def red(p): return np.array([r | g << 5 | b << 10 for r, g, b in p], 'u2')
+
+
+def gloss(a, items, w, h, P16, font='baloo-2-800', bold=.012, fat=5.0, sl=None):
+    """glossy letters (letter, x0, x1, y0, y1) on an empty 16 colour picture of w x h"""
+    K = L.SS; m = np.zeros((h * K, w * K), bool)
+    for c, x0, x1, y0, y1 in items: L.glyph(m, c, font, x0, x1, y0, y1, bold)
+    P = L.Paint(a, P16); a[:h, :w] = 0; P.c[:h, :w] = 0; down = lambda q: q.reshape(h, K, w, K, -1).mean((1, 3)); c = L.jelly(m, fat=fat, dark=(140, 0, 0), body=(222, 6, 16), light=(236, 90, 110))
+    ink = down(m.astype(float))[..., 0]; col = down(c * m[..., None]) / np.maximum(ink, 1e-6)[..., None]; A = np.zeros(a.shape); C = np.zeros(a.shape + (3,))
+    rim = down(L.dilate(m, 1.1 * K).astype(float))[..., 0]; A[:h, :w] = rim; C[:h, :w] = np.array([100, 0, 0]) * rim[..., None]; P.put((C, A), hard=True)
+    A[:h, :w] = ink; C[:h, :w] = col * ink[..., None]; P.put((C, A), hard=True); return P
+
+
+P1RED = red([(0, 0, 0), (0, 0, 0), (12, 0, 0), (16, 0, 0), (20, 0, 0), (24, 0, 0), (24, 0, 0), (28, 0, 0), (28, 0, 4), (28, 4, 4), (28, 8, 8), (28, 12, 12), (28, 20, 16), (28, 24, 24), (20, 24, 24), (28, 28, 28)])
+P2RED = red([(0, 0, 0), (1, 1, 1), (12, 0, 0), (16, 0, 0), (20, 0, 0), (24, 0, 0), (28, 0, 0), (28, 0, 4), (28, 0, 8), (28, 4, 12), (28, 8, 12), (28, 12, 16), (28, 16, 24), (28, 24, 24), (20, 24, 24), (28, 28, 28)])
+
+
+@pic('PUYO1/PP1_GRP.VDD', 'P1_OP4', 128)
+def p1_op4(a, S):
+    """title of Puyo Puyo: the word twice, 128 x 56 each; the program puts a small Puyo at (40..72, 0..24) of each (the ring of the Japanese letter)"""
+    t = T('P1_OP4:logo'); assert len(t) == 4; I = [(c, x0 + d, x1 + d, y0, 53) for d in (0, 128) for c, x0, x1, y0 in zip(t, (3, 38, 67, 94), (36, 70, 97, 125), (3, 24, 3, 11))]
+    P = gloss(a, I, 256, 56, P1RED); P.ok = np.array([i for i in P.ok if i != 14]); return P.done()
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'P2_OP13', 120)
+def p2_op13(a, S):
+    """title of Puyo Puyo Tsu: two halves of the word, 56 x 48 each (a small Puyo sits at (32..64, 0..24) of the first), and the emblem"""
+    t = T('P2_OP13:logo'); I = [(c, x0, x1, y0, 46) for c, x0, x1, y0 in zip(t, (2, 30, 57, 83), (30, 55, 84, 110), (3, 23, 3, 11))]
+    P = gloss(a, I, 112, 48, P2RED, fat=4.0); P.ok = np.array([i for i in P.ok if i != 14]); P.done()
+    K = L.SS; w, h = 88, 72; m = np.zeros((h * K, w * K), bool)
+    for c, x0, x1 in zip(T('P2_OP13:tsu'), (5, 31, 56), (31, 55, 82)): L.glyph(m, c, 'baloo-2-800', x0, x1, 7, 65, .02)
+    area = lambda r: (L.dilate(m, r * K) if r else m).reshape(h, K, w, K).mean((1, 3)); z = np.zeros((h, w), 'u1'); y, x = np.mgrid[:h, :w]; g = 2 + np.round(7 * (.5 + .5 * np.cos(2 * np.pi * (x / w * 1.4 + y / h * .9 - .1)))).astype(int)
+    z[area(4.4) > .5] = 1; k = area(3.4) > .5; z[k] = g[k]; z[area(1.2) > .5] = 13; k = area(0); z[k > .35] = 12; z[k > .7] = 11; a[48:120, :88] = z; return a
+
+
 def build(C, only=None):
     TEXT.update({r['id']: r for r in rows('pics')}); S = Source(C); done = {}; src = {}
     for arc, name, stride, bpp, fn in PICS:
