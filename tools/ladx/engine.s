@@ -47,6 +47,7 @@ vGSet   = $C108          ; GB: tile set of that row (0 $D0-$DF, 1 $E0-$EF)
 vGTyped = $C3C3          ; GB: rows typed since the last wait
 vSteps  = $C3C3          ; GBC: 8 px steps of the page turn
 gRing   = $DC40          ; GB: two tiles being composed (GBC palette buffer, unused on GB)
+gOut    = $DC60          ; GB: the same, ready for VBlank
 
  section bank 0, $2318
 Dialog0:
@@ -983,29 +984,32 @@ Shift:
  ret
 
 ; ---- GB / SGB: send the one or two tiles under the letter, and their map cells
-GBUpload:
- ld hl, wReq+1
+GBUpload:                  ; tiles by our own fast copy (vCnt of them), cells by a request
  ld a, [vPen]
  srl a
  srl a
  srl a
+ ld [vCol], a
+ ld hl, gOut
  call GBTile
+ ld a, [vGSet]
+ ld [vRow], a
+ ld a, 1
+ ld [vCnt], a
  ld c, 0
  ld a, [vPen]
  and 7
  jr z, .cells              ; at most 8 wide, so one tile
- ld a, [vPen]
- srl a
- srl a
- srl a
+ ld a, [vCol]
  inc a
  cp 16
  jr nc, .cells
  call GBTile
+ ld a, 2
+ ld [vCnt], a
  ld c, 1
 .cells:
  push bc
- push hl
  ld a, [vGRow]
  add a, a
  inc a
@@ -1016,8 +1020,8 @@ GBUpload:
  srl a
  add a, 2
  call BoxAddr
- pop hl
  pop bc
+ ld hl, wReq+1
  ld [hl], d
  inc hl
  ld [hl], e
@@ -1041,17 +1045,7 @@ GBUpload:
 .end:
  ld [hl], 0
  ret
-GBTile:                    ; request for tile column a
- ld c, a
- ld a, [vGSet]
- add a, $8D
- ld [hl+], a
- ld a, c
- swap a
- ld [hl+], a
- ld a, $0F
- ld [hl+], a
- ld a, c
+GBTile:                    ; tile column a of the composing ring to hl
  and 1
  swap a
  add a, low(gRing)
@@ -1064,7 +1058,6 @@ GBTile:                    ; request for tile column a
  ld [hl+], a
  dec b
  jr nz, .l
- ld [hl], 0
  ret
 GBAdvance:                 ; c = old pen, b = new pen: clear the tiles the pen has left behind
  ld a, b
@@ -1234,6 +1227,9 @@ StChoice:
 
 ; ---- V-blank side (GBC)
 VUpload:
+ ldh a, [hCGB]
+ and a
+ jr z, GBFast
  ld a, 1
  ldh [$FF4F], a
  ld a, [vCol]
@@ -1279,6 +1275,70 @@ VUpload:
  ldh [$FF70], a
  ld [vCnt], a
  ld [vRows], a
+ ret
+GBFast:                    ; 100 cycles a tile; the game's own request code takes 260
+ ld a, [vRow]
+ add a, $8D
+ ld d, a
+ ld a, [vCol]
+ swap a
+ ld e, a
+ ld hl, gOut
+ ld a, [vCnt]
+ ld b, a
+.t:
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ ld a, [hl+]
+ ld [de], a
+ inc de
+ dec b
+ jr nz, .t
+ xor a
+ ld [vCnt], a
  ret
 VScroll:                   ; the page moves up one tile: five steps clear the box
  ld a, 1

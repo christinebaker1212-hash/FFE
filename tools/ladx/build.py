@@ -56,6 +56,16 @@ def build(jp, partial=False, over={}):
     # ---- menus and pictures
     import menus
     assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
+    # ---- the old Japanese text, no longer read by anything: blank
+    import extract
+    used = set()
+    for i in range(extract.COUNT):
+        b, a, t = extract.raw(jp, i); used.update(range(off(b, a), off(b, a) + len(t)))
+    used = sorted(used); start = used[0]
+    for k, o in enumerate(used):
+        if k + 1 == len(used) or used[k + 1] != o + 1:
+            b, a = start >> 14, (start & 0x3FFF) + 0x4000; put(b, a, bytes(o + 1 - start))
+            if k + 1 < len(used): start = used[k + 1]
     # ---- header
     rom[0x148] = 6
     x = 0

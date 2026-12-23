@@ -10,6 +10,9 @@ ROM images are **not** included and must never be committed. The patches target:
 |---|---|---|
 | Final Fantasy I・II (Japan) | `Final Fantasy I, II (Japan).nes` | `4b22c2c88fc71eacf270ea51ef218944bb4c536a` |
 | Final Fantasy III (Japan) | `Final Fantasy III (Japan).nes` | `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` |
+| Zelda no Densetsu: Yume o Miru Shima DX (Japan, Rev 2) | `.gbc`, 1 MB, no header | `5fdffae3caef63a9fb295bcbd38f923190254e01` |
+
+The Game Boy Color game *Zelda no Densetsu: Yume o Miru Shima DX* is translated by the same rules.
 
 ## Translation rules (set by the project owner — binding)
 
@@ -32,6 +35,8 @@ ROM images are **not** included and must never be committed. The patches target:
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
+  - `ladx/` — Yume o Miru Shima DX: extractor, SM83 assembler / disassembler, font, English text
+    engine, build and check scripts
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

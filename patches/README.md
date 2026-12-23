@@ -12,3 +12,7 @@ Work-in-progress builds; see the commit log for what each contains.
 The results are MMC5 (mapper 5) ROMs: the FF I・II cartridge is split into two standalone
 games, and FF III is moved to MMC5 for the room the English needs (1 MB). Use an emulator
 with MMC5 support (Mesen, FCEUX, Nestopia, puNES...).
+
+| Patch | Apply to (SHA-1) | Result (SHA-1) |
+|---|---|---|
+| `ladx_en.bps` | `Zelda no Densetsu - Yume o Miru Shima DX (Japan) (Rev 2) (SGB Enhanced) (GB Compatible).gbc` `5fdffae3caef63a9fb295bcbd38f923190254e01` | The Legend of Zelda: Dreaming Island DX (English, 2 MB) `26988e4b6c41a18dada4b5caa6396ba11f23832d` |
