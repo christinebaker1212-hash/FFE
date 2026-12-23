@@ -53,6 +53,9 @@ def build(jp, partial=False, over={}):
     lo8 = lambda n: bytes([L[n] & 255, L[n] >> 8])
     put(0, 0x0490, b'\xCD' + lo8('VHook') + b'\0\0', bytes.fromhex('fa9fc1e67f'))
     put(0, 0x04AE, lo8('VScrollA'), b'\x16\x27'); put(0, 0x04C4, lo8('VScrollB'), b'\x6A\x27')
+    # ---- menus and pictures
+    import menus
+    assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
     # ---- header
     rom[0x148] = 6
     x = 0

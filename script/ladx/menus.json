@@ -1,0 +1,21 @@
+[
+ {"id": "file.names", "ja": "なまえを", "en": "Names:", "max_px": 32, "note": "heading of the two choices"},
+ {"id": "file.erase", "ja": "けす", "en": "Erase", "max_px": 22},
+ {"id": "file.copy", "ja": "うつす", "en": "Copy", "max_px": 24},
+ {"id": "erase.who", "ja": "だれを　けす？", "en": "Erase who", "max_px": 43, "note": "the ? is the coloured tile of the game"},
+ {"id": "cancel", "ja": "やっぱりやめる", "en": "Never mind", "max_px": 56},
+ {"id": "copy.who", "ja": "だれを　どこに　うつす？", "en": "Copy who to where", "max_px": 83, "note": "the ? is the coloured tile of the game"},
+ {"id": "copy.from", "ja": "・だれを・", "en": "-Who-", "max_px": 40},
+ {"id": "copy.to", "ja": "・どこに・", "en": "-Where-", "max_px": 40},
+ {"id": "save.keep", "ja": "やっぱりつづける", "en": "Continue after all", "max_px": 77, "note": "save menu"},
+ {"id": "save.quit", "ja": "セーブしておわる", "en": "Save and quit", "max_px": 61, "note": "save menu and game over"},
+ {"id": "save.continue", "ja": "セーブしてつづける", "en": "Save and continue", "max_px": 77, "note": "game over"},
+ {"id": "save.nosave", "ja": "セーブしないでつづける", "en": "Continue without saving", "max_px": 101, "note": "game over"},
+ {"id": "name.zelda", "ja": "ゼルダ", "en": "Zelda", "max_chars": 5, "note": "secret name on the file screen: other music"},
+ {"id": "name.totak", "ja": "とたけけ", "en": "Totak", "max_chars": 5, "note": "secret name on the file screen: other music; five letters fit"},
+ {"id": "name.debug", "ja": "えすばはら", "en": "Esbah", "max_chars": 5, "note": "name of the debug save (five letters fit; Esbahara)"},
+ {"id": "sign.who", "ja": "だれでする?", "en": "Who'll / play?", "max_px": 40, "note": "picture, tools/ladx/signs.py"},
+ {"id": "sign.name", "ja": "名前をきめよう", "en": "Choose / a name", "max_px": 40, "note": "picture, tools/ladx/signs.py"},
+ {"id": "title.1", "ja": "ゼルダの伝説", "en": "THE LEGEND OF / ZELDA", "max_px": 128, "note": "picture, tools/ladx/logo.py"},
+ {"id": "title.2", "ja": "夢をみる島", "en": "Dreaming Island", "max_px": 74, "note": "picture, tools/ladx/logo.py"}
+]
