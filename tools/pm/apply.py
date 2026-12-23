@@ -24,7 +24,7 @@ def names(s,loc):
     s=SPRE.sub(lambda m: LOC[('pokemon',m[1])] if loc else m[1],s)
     return re.sub(r'\[([^\]]+)\]',lambda m: LOC[('moves',m[1])] if loc else m[1],s)
 TOK=re.compile(r'\{[A-Z0-9]+\}|<[A-Z]+>')
-ALLOWED=re.compile(r"^[A-Za-z0-9é .,!?'\"\-:;()/%&+*♂♀¥×|\\_~\n]*$")
+ALLOWED=re.compile(r"^[A-Za-z0-9é .,!?'\"\-:;()/%&+*♂♀¥×|\\_~^\n]*$")
 W={'<PLAYER>':7,'<RIVAL>':7,'<PLAYERKUN>':7,'<USER>':17,'<TARGET>':17,'<ENEMY>':17,'<MOM>':7,'<RED>':7,'<GREEN>':7}
 def width(w):
     n=0
@@ -35,7 +35,7 @@ def width(w):
 def wrap(par,w=18):
     """lines of one page (the run-time wrap does the same with the real name lengths)"""
     out=[]
-    for seg in re.split(r'[/\\]',par):
+    for seg in re.split(r'[/\\^]',par):
         cur=0;line=''
         for word in seg.split(' '):
             for part in re.findall(r'[^-]*-+(?=[A-Za-z])|[^-]+$|[^-]*-+$|[^-]+-+(?=[^A-Za-z])|.+',word) or ['']:
@@ -55,6 +55,8 @@ def complete(ja,en):
     """add the end marker and the silent commands of the Japanese"""
     m=ENDS.search(ja); end=m[1] if m else ''; body=ja[:m.start()] if m else ja
     have=[t for t in TOK.findall(en) if silent(t)]
+    lead=re.match(r'\{(BUF|DAY)\}(?!$)',body)          # byte in front of the text that looks like a command: kept as it is
+    if lead and lead[0] not in en: en=lead[0]+en
     pre='';post=''
     for m in TOK.finditer(body):
         if silent(m[0]) and m[0] not in have:
@@ -76,7 +78,7 @@ def check(ja,en):
     for m in re.findall(r'\[([^\]]+)\]',en):
         if m not in MVE: P.append('unknown move '+m)
     plain=TOK.sub('',e)
-    if not ALLOWED.match(plain): P.append('chars %r'%sorted(set(re.sub(r"[A-Za-z0-9é .,!?'\"\-:;()/%&+*♂♀¥×|\\]",'',plain))))
+    if not ALLOWED.match(plain): P.append('chars %r'%sorted(set(re.sub(r"[A-Za-z0-9é .,!?'\"\-:;()/%&+*♂♀¥×|\\^]",'',plain))))
     return P
 def capacity(ja,en):
     """pages whose English needs more rows than the Japanese page shows"""

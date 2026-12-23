@@ -18,7 +18,7 @@
 2808=You can register an item in your rucksack to the Handy Button.
 2809=Announcement: "Ding-dong!|Time is up!"
 2810=Announcement: "The Bug-Catching Contest is over!"
-2811=And now! The number 1 champion of this Contest is{PAUSE}...|$2, who caught a $1!
+2811=And now! The number 1 champion of this Contest is{PAUSE}{DOTS}|$2, who caught a $1!
 2812=|The score was %1 points!
 2813=Number 2 is $2, who caught a $1!
 2814=Number 3 is $2, who caught a $1!
