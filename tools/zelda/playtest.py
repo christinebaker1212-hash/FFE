@@ -69,6 +69,7 @@ def same(l, m):
 def run(g, st, rom, tid):
     exp, opts, _ = lines(rom, tid); g.load(st)
     for i in range(5): g.wram[0x602 + i] = NAME[i]; g.wram[0x609 + i] = CHILD[i]
+    g.wram[0x60E] = 0
     g.show(tid); g.run(3); seen = []; idle = 0; last = None; t = 0; press = 0; bad = []
     def take():
         ls, y = boxlines(g.img())
@@ -81,6 +82,7 @@ def run(g, st, rom, tid):
     for m in seen:                                  # nothing on the box that is not in the message
         if m.any() and not any(same(l, m) for l in exp): bad.append('drawn but not expected: line %d' % (next(i for i, x in enumerate(seen) if x is m) + 1)); break
     miss = [l.txt for l in exp if not any(same(l, m) for m in seen)]
+    if opts and not miss: bad = [b for b in bad if not b.startswith('drawn')]      # the choice arrow
     if miss: bad.append('not seen: ' + ' / '.join(miss[:3]) + (' (+%d)' % (len(miss) - 3) if len(miss) > 3 else ''))
     return bad, seen, exp, press
 if __name__ == '__main__':

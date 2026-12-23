@@ -37,7 +37,7 @@ def units(s, st, callw):
     i = 0
     while i < len(toks):
         t = toks[i]
-        if t[0] == 't' and t[1] == 9 and pal(t[2]) != pal(st[0]) and 0 < i < len(toks) - 1 and toks[i - 1][0] in ('ch', 'd'):
+        if t[0] == 't' and t[1] == 9 and pal(t[2]) != pal(st[0]) and 0 < i < len(toks) - 1 and (toks[i - 1][0] in ('ch', 'd') or toks[i - 1][0] == 't' and toks[i - 1][1] == 0x0A):
             j = i + 1
             while j < len(toks) and (toks[j][0] == 'd' or toks[j][0] == 'ch' and (toks[j][1] in '.,!?;:)"\'-~' or toks[j][1] == 's' and toks[j - 1] == ('ch', "'"))): j += 1
             if j > i + 1: toks[i:j] = toks[i + 1:j] + [t]; i = j - 1; continue

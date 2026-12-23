@@ -12133,7 +12133,7 @@
   "same": [],
   "off": "7C22B",
   "ja": "{0C:22}{0E:C3}おれいに　{07:09}",
-  "en": "{0C:22}{0E:C3}As thanks, {07:09}"
+  "en": "{0C:22}{0E:C3}As thanks,\n{07:09}"
  },
  {
   "id": "2403",
@@ -12604,7 +12604,7 @@
   "same": [],
   "off": "7CA70",
   "ja": "{0E:C5}{0A:00}!　なんで\nこんなトコロに　いるんだな?\n{09:01}バナナ{09:00}をとられそうになったり\n{0A:00}に　またあえたり・・・\nイロイロと　いそがしいんだな",
-  "en": "{0E:C5}{0A:00}! Why are you in a place like this, yup? They almost take my {09:01}Banana{09:00}, then I get to meet you again... It's a busy day, yup."
+  "en": "{0E:C5}{0A:00}! Why are you in a place like this, yup? They almost take my {09:01}Banana{09:00}, then I get to meet {0A:00} again... It's a busy day, yup."
  },
  {
   "id": "2615",
@@ -17607,7 +17607,7 @@
   "same": [],
   "off": "81F39",
   "ja": "{0E:C6}まいどッピ!\nこのへんをウロウロしていた\nめざわりなクマがいなくなって\nせいせいしたッピ\nこれで　きもちよく\nショーバイはじめられるッピ\nさっそく　{07:0A}",
-  "en": "{0E:C6}Thank you, pi! That eyesore of a bear who was prowling around here is gone, and it's such a relief, pi! Now I can open for business in peace, pi! So, right away, {07:0A}"
+  "en": "{0E:C6}Thank you, pi! That eyesore of a bear who was prowling around here is gone, and it's such a relief, pi! Now I can open for business in peace, pi! So, right away...\n{07:0A}"
  },
  {
   "id": "4903",

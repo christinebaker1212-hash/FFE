@@ -9164,14 +9164,14 @@
   "same": [],
   "off": "7D49F",
   "ja": "{0C:22}どうして　ココにいるのー!?\nわたし　ずっとずっと　ずぅ~っと\nあいたかったのよ♥\nねえ・・・おぼえてる?\nなんびゃく年まえだったかしら?\n{0A:00}さまが　してくれた\nや・く・そ・く♥",
-  "en": "{0C:22}What are you doing here!? I've been longing to see you for ever and ever and eeever ♥\nSay... Do you remember? How many hundreds of years ago was it? You made me\na p-r-o-m-i-s-e ♥"
+  "en": "{0C:22}What are you doing here!? I've been longing to see you for ever and ever and eeever ♥\nSay... Do you remember? How many hundreds of years ago was it? You made me a p-r-o-m-i-s-e, dear {0A:00} ♥"
  },
  {
   "id": "0945",
   "same": [],
   "off": "7D4EB",
   "ja": "{0C:22}　「オレが大きくなったら\n　　おヨメさんにしてやるぜ」\nって　{0A:00}さま\nそう　いってくれたわよね♥\nそれが　なんびゃく年まっても\n{0A:00}さま　きてくれないし{0C:18}\nでも・・・",
-  "en": "{0C:22}\"When I'm all grown up, I'll make you my bride!\" So you told me, dear {0A:00} ♥\nBut hundreds of years went by, and still you didn't come...{0C:18}\nBut..."
+  "en": "{0C:22}\"When I'm all grown up, I'll make you my bride!\" So you told me, dear {0A:00} ♥\nBut hundreds of years went by, and still dear {0A:00} didn't come...{0C:18}\nBut..."
  },
  {
   "id": "0946",
@@ -9255,14 +9255,14 @@
   "same": [],
   "off": "7D7AA",
   "ja": "{0C:22}おかえりなさい　{0A:00}さま!\nついに　{09:03}ベラン{09:00}をたおしたのね!\nわたし　{0A:00}さまのこと\nちゃんと　しんじていたんだから♥\nきっと　わたしのところに\nかえってきてくれる・・・って♥",
-  "en": "{0C:22}Welcome back, dear {0A:00}! You defeated {09:03}Belan{09:00} at last! I really did believe in you, you know ♥ I knew that you'd come back to me... ♥"
+  "en": "{0C:22}Welcome back, dear {0A:00}! You defeated {09:03}Belan{09:00} at last! I really did believe in you, dear {0A:00} ♥ I knew that you'd come back to me... ♥"
  },
  {
   "id": "0952",
   "same": [],
   "off": "7D7E3",
   "ja": "{0C:22}おかえりなさい　{0A:00}さま!\nこれで　世界はへいわなのね!\nわたし　{0A:00}さまのこと\nちゃんと　しんじていたんだから♥\nそして　きっと　わたしのところに\nかえってきてくれる・・・って♥",
-  "en": "{0C:22}Welcome back, dear {0A:00}! Now the world is at peace! I really did believe in you, you know ♥ And I knew that you'd come back to me... ♥"
+  "en": "{0C:22}Welcome back, dear {0A:00}! Now the world is at peace! I really did believe in you, dear {0A:00} ♥ And I knew that you'd come back to me... ♥"
  },
  {
   "id": "0953",
@@ -9315,7 +9315,7 @@
   ],
   "off": "7D936",
   "ja": "{0C:22}{0A:00}さま!{0C:18}\n{0A:00}さまは\n8つの{09:01}時空のことわり{09:00}をあつめ\n{09:01}時空のことわり{09:00}を知る\n勇者となったわ{0C:18}\nそのおかげで　わたしの中の時も\nただしいながれを　とりもどし\nわすれていたすべてを\nおもいだせたわ!\n{0C:22}わたしは　時のみこ{09:03}ネール{09:00}を\n見まもる　まもりがみなのです\nそして　もうひとつは\nこの{09:01}マカの実{09:00}のやくめ・・・\nこの実は　{09:01}時空のことわり{09:00}を知る\n勇者だけがつかえるの\n{09:01}時空のことわり{09:00}を知る勇者とは\n時がたっても　けっして\nゆらぐことのない真実をさとった者\n{0A:00}さまが　つかえば\nきっと　{09:03}ベラン{09:00}を　たおせます!\nさあ　うけとってください!",
-  "en": "{0C:22}Dear {0A:00}!{0C:18}\nYou have gathered the eight {09:01}Laws of Time and Space{09:00} and become a hero who knows them.{0C:18}\nThanks to that, the time inside me flows as it should again, and I've remembered all I had forgotten!\n{0C:22}I am the guardian deity who watches over {09:03}Nayru{09:00}, the Oracle of Time. And I have one more role: this {09:01}Maka Fruit{09:00}... Only a hero who knows the {09:01}Laws of Time and Space{09:00} can use it. Such a hero has grasped the truth that never wavers, however much time goes by. If you use it, I know you can defeat {09:03}Belan{09:00}! Now, please take it!"
+  "en": "{0C:22}Dear {0A:00}!{0C:18}\nDear {0A:00}, you have gathered the eight {09:01}Laws of Time and Space{09:00} and become a hero who knows them.{0C:18}\nThanks to that, the time inside me flows as it should again, and I've remembered all I had forgotten!\n{0C:22}I am the guardian deity who watches over {09:03}Nayru{09:00}, the Oracle of Time. And I have one more role: this {09:01}Maka Fruit{09:00}... Only a hero who knows the {09:01}Laws of Time and Space{09:00} can use it. Such a hero has grasped a truth that no passing of time can shake. If you use it, dear {0A:00}, I know you can defeat {09:03}Belan{09:00}! Now, please take it!"
  },
  {
   "id": "095B",
@@ -9627,7 +9627,7 @@
   ],
   "off": "7E021",
   "ja": "{0A:00}さま!　いまね\nわたしも　ビックリしてるんだけど\n{0A:00}さまって　ゴロンぞくの\nいいつたえに　でてきてるのよ\nでね　どんなハナシかっていうと\nむかし　ゴロンぞくのいちだいじに\nカッコよく　あらわれて\nゴロンの　ピンチをすくったって\nいうのよ\nこれって　どういうことかしら?",
-  "en": "Dear {0A:00}! You know, I'm just as surprised as you are, but you're in a legend of the Gorons! And do you know how it goes? Long ago, in the Gorons' darkest hour, you made a dashing entrance and saved them all, they say! Now what could that mean?"
+  "en": "Dear {0A:00}! You know, I'm just as surprised as you are, but dear {0A:00}, you're in a legend of the Gorons! And do you know how it goes? Long ago, in the Gorons' darkest hour, you made a dashing entrance and saved them all, they say! Now what could that mean?"
  },
  {
   "id": "09B7",
@@ -12935,7 +12935,7 @@
   "same": [],
   "off": "81781",
   "ja": "{0E:C4}ウィ!　そとに出られたウィ\nうれしいウィ!\nオマエ　また　たすけてくれたウィ\nなまえ　おしえるウィ!{0C:18}\n{0A:00}?　ヘンなまえウィ{0C:18}\nまあいいウィ　{0A:00}とオレ\nきょうからトモダチだウィ{0C:18}\nウィ?　{0A:00}の　その{09:01}ふえ{09:00}\nおもしろいウィ　気に入ったウィ!\n{07:3F}",
-  "en": "{0E:C4}Oui! I got outside, oui! I'm so happy, oui! You saved me again, oui! Tell me your name, oui!{0C:18}\n{0A:00}? That's a funny name, oui.{0C:18}\nOh well, oui. From today, {0A:00} and I are friends, oui!{0C:18}\nOui? That {09:01}Flute{09:00} of yours is fun, oui! I like it, oui!\n{07:3F}"
+  "en": "{0E:C4}Oui! I got outside, oui! I'm so happy, oui! You saved me again, oui! Tell me your name, oui!{0C:18}\n{0A:00}? That's a funny name, oui.{0C:18}\nOh well, oui. From today, {0A:00} and I are friends, oui!{0C:18}\nOui? {0A:00}, that {09:01}Flute{09:00} of yours is fun, oui! I like it, oui!\n{07:3F}"
  },
  {
   "id": "153E",
