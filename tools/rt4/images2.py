@@ -2,7 +2,7 @@
  DATA.NPK 3   title logo キャラクターツクール, ten pieces that drop in one after the other -> CHARACTER MAKER
               (C H AR AC TE R / M A KE R; the same bounce animation, ANM_TTL.APK gets the new cut-outs)
  DATA.NPK 5   blurred title picture behind the main menu, with the same logo
- DATA.NPK 33  pose names of the copy screen, two columns of 116 dots"""
+ DATA.NPK 33  pose names of the copy screen, two columns of 112 dots (4 unused between them)"""
 import os,sys,struct,math
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import npk,font
@@ -133,15 +133,17 @@ def poses(d):
     for col,L in((0,LEFT),(116,RIGHT)):
         for r,t in enumerate(L):
             cells,adv=f1; w=sum(adv[ord(c)-32] for c in t)-1
-            if w>112: cells,adv=f2; w=sum(adv[ord(c)-32] for c in t)-1
-            assert w<=114 and all(adv[ord(c)-32] for c in t),(t,w); x=col+max(1,56-w//2)
+            if w>110:
+                cells,adv=f2; adv=list(adv); w=sum(adv[ord(c)-32] for c in t)-1
+                if w>110: adv[0]=2; adv[ord('/')-32]=3; w=sum(adv[ord(c)-32] for c in t)-1      # tighter gaps, 2-dot slash
+            assert w<=110 and all(adv[ord(c)-32] for c in t),(t,w); x=col+max(1,56-w//2)
             for c in t:
                 k=ord(c)-32
                 for y in range(11):
                     b=cells[k*22+y*2]<<8|cells[k*22+y*2+1]
+                    if adv[k]==3 and c=='/': b=0 if not b else 1<<(14 if y<5 else 15)
                     for i in range(16):
-                        if b>>(15-i)&1:
-                            P[r*16+3+y][x+i]=0
+                        if b>>(15-i)&1: P[r*16+3+y][x+i]=0
                 x+=adv[k]
     for y in range(224):
         for x in range(W):
