@@ -3,265 +3,265 @@
   "id": "000",
   "addr": "1C:4C2A",
   "ja": "ちょーっと、まったあ！\nこっちさ、くるだよ。{END}",
-  "en": ""
+  "en": "Hooold on there!\nC'mon over this way, ya hear?{END}"
  },
  {
   "id": "001",
   "addr": "1C:4C45",
   "ja": "あっ！きがついたのね！よかった。\nもうダメかとおもった・・・・・{PAGE}こわいユメを、みていたみたい・・\nひどく、うなされていたよ。{PAGE}・・・　・・・えっ？　ゼルダ？？\nちがうわ。　わたしは、マリン。{PAGE}いしきが、はっきりしてないのね\nここは、コホリントじまよ。{PAGE}{END}",
-  "en": ""
+  "en": "Oh! You're awake! What a\nrelief. I thought you\nweren't going to make it...{PAGE}You seemed to be having\na scary dream... You were\nmoaning something awful.{PAGE}... ...Huh? Zelda??\nNo, I'm not her.\nMy name is Marin.{PAGE}Your head hasn't cleared yet,\nhas it? This is Koholint Island.{PAGE}{END}"
  },
  {
   "id": "002",
   "addr": "1C:4CC6",
   "ja": "みちにそって、ミナミにあるけば\nあなたの、ながれついた、はまべよ{PAGE}ただ、あなたが　しまにきてから\nかいぶつたちが、このあたりにも{PAGE}ウロウロするようになったの。\nきをつけていってね。{PAGE}{END}",
-  "en": ""
+  "en": "If you follow the path south,\nyou'll come to the beach\nwhere you washed ashore.{PAGE}But ever since you came\nto the island, monsters\nhave started to prowl{PAGE}around this area, too.\nBe careful out there, okay?{PAGE}{END}"
  },
  {
   "id": "003",
   "addr": "1C:4D27",
   "ja": "あっ！{NAME}タリンはもりへ\nキノコとりに、でかけちゃったの{PAGE}わたしは、うたうのが　だいすき！\nきいて！「かぜのさかな」のうたよ{PAGE}{END}",
-  "en": ""
+  "en": "Oh, {NAME}! Tarin's\ngone off to the forest\nto pick mushrooms.{PAGE}I just looove to sing!\nListen! It's the song of\nthe \"Fish of the Wind\"!{PAGE}{END}"
  },
  {
   "id": "004",
   "addr": "1C:4D68",
   "ja": "あれ？　すてきなフエみつけたのね\nわたしのうたにあわせてふいてみて{PAGE}{END}",
-  "en": ""
+  "en": "Oh? What a lovely flute\nyou've found! Try playing\nit along with my song!{PAGE}{END}"
  },
  {
   "id": "005",
   "addr": "1C:4D89",
   "ja": "やっぱりわたしは、うたがすき！\n{NAME}は、なにがすき？{END}",
-  "en": ""
+  "en": "I really do love singing!\nWhat do you love, {NAME}?{END}"
  },
  {
   "id": "006",
   "addr": "1C:4DA7",
   "ja": "{NAME}　タリンは、おうちで\nおひるねしてるの。{PAGE}わたしは、うたをうたうわ！\nそう「かぜのさかな」の　うたよ。{PAGE}{END}",
-  "en": ""
+  "en": "{NAME}, Tarin is at\nhome, taking a nap.{PAGE}I'm going to sing my\nsong! Yes, the song of\nthe \"Fish of the Wind\".{PAGE}{END}"
  },
  {
   "id": "007",
   "addr": "1C:4DE8",
   "ja": "ムムッ！カギが、かかっているぞ！\nボスのカギで、あけられるはずだ。{PAGE}{END}",
-  "en": ""
+  "en": "Hmmm! It's locked!\nThe Boss Key should open it.{PAGE}{END}"
  },
  {
   "id": "008",
   "addr": "1C:4E09",
   "ja": "ちからのかけらを、みつけた！\nなんだか　ちからがわいてきた！{END}",
-  "en": ""
+  "en": "You found a Piece of Power!\nSomehow you can feel the\nstrength welling up in you!{END}"
  },
  {
   "id": "009",
   "addr": "1C:4E29",
   "ja": "おうおう、それはネボケタケじゃ！\n３びょうでイイもんつくってやろう{PAGE}{END}",
-  "en": ""
+  "en": "Oho, a Drowsy Mushroom!\nThree seconds and I'll make\nsomethin' good o' that for ye!{PAGE}{END}"
  },
  {
   "id": "00A",
   "addr": "1C:4E4A",
   "ja": "ふうーっ、キノコかじったら、\nタヌキになった　ユメをみてただ。{PAGE}なにをやったか、おぼえてねえだが\nなんだか、たのしかっただよ。{PAGE}{END}",
-  "en": ""
+  "en": "Phewww! Had a bite o'\nmushroom, an' dreamed\nI was a raccoon.{PAGE}Can't recall what I got up to,\nbut it sure was fun somehow!{PAGE}{END}"
  },
  {
   "id": "00B",
   "addr": "1C:4E8B",
   "ja": "おらは、もうすこしやすんでから\nうちへ　かえることにするだ。{END}",
-  "en": ""
+  "en": "I'm gonna rest up a bit more,\nand then I'll head on home.{END}"
  },
  {
   "id": "00C",
   "addr": "1C:4EAA",
   "ja": "トローリトロリ　もりのキノコで\nまほうのこな　トローリトロリ{END}",
-  "en": ""
+  "en": "Simmer, simmer, mushrooms\nof the forest... Magic\nPowder, simmer, simmer...{END}"
  },
  {
   "id": "00D",
   "addr": "1C:4EC9",
   "ja": "オラは、いたずらタヌキだ・・・・\nコナっぽいものが、きらいだーよ。{PAGE}{END}",
-  "en": ""
+  "en": "I'm a mischievous raccoon,\nI am... An' I can't stand\nnothin' powdery!{PAGE}{END}"
  },
  {
   "id": "00E",
   "addr": "1C:4EEA",
   "ja": "キノコをかかげた！　ほうじゅんな\nかほりが、あたりにひろがる・・・{PAGE}{END}",
-  "en": ""
+  "en": "You held up the mushroom!\nA mellow fragrance\ndrifts all around...{PAGE}{END}"
  },
  {
   "id": "00F",
   "addr": "1C:4F0B",
   "ja": "キノコをひろった！　ほうじゅんな\nかほりが、はなのおくにひろがる。{PAGE}{END}",
-  "en": ""
+  "en": "You picked up a mushroom!\nIts mellow fragrance spreads\ndeep inside your nose.{PAGE}{END}"
  },
  {
   "id": "010",
   "addr": "1C:4F2C",
   "ja": "ウーン　わからんことは、うるりら\nじいさんに　デンワするとえーだよ{PAGE}・・・　グー　　グー　　グー{END}",
-  "en": ""
+  "en": "Hmmm... If there's\nsomethin' ya don't know,\njust phone Grandpa Ururira.{PAGE}... Zzz... Zzz... Zzz...{END}"
  },
  {
   "id": "011",
   "addr": "1C:4F5B",
   "ja": "ウーン　おら、つかれただ。\nすこしねるだ・・・　グー　グー{END}",
-  "en": ""
+  "en": "Hmmm... I'm plumb tuckered\nout. Gonna sleep a bit...\nZzz... Zzz...{END}"
  },
  {
   "id": "012",
   "addr": "1C:4F7B",
   "ja": "フイーーッ！　ビックリしたなあ！\nでも、いいこと　おしえてあげるよ{PAGE}ダンジョンのかべを　ケンで\nツンツンしてごらん。{PAGE}おとがちがうところは、バクダンで\nこわせるんだよ！　きがついてた？{PAGE}{END}",
-  "en": ""
+  "en": "Whewww! You startled me!\nBut I'll tell you\nsomething good anyway!{PAGE}Try going poke, poke at the\ndungeon walls with your sword.{PAGE}Where it sounds different,\nyou can break through with\na bomb! Had you noticed?{PAGE}{END}"
  },
  {
   "id": "013",
   "addr": "1C:4FDC",
   "ja": "「かぜのさかな」のうたを\nおしえてもらった！{PAGE}マリンのうたごえが\nここちよく　みみにのこる。{PAGE}{END}",
-  "en": ""
+  "en": "You learned the song of\nthe \"Fish of the Wind\"!{PAGE}Marin's singing voice lingers\npleasantly in your ears.{PAGE}{END}"
  },
  {
   "id": "014",
   "addr": "1C:501D",
   "ja": "このうた、わすれないように\nときどき　うたってね！{END}",
-  "en": ""
+  "en": "Sing this song every\nnow and then so you\ndon't forget it, okay?{END}"
  },
  {
   "id": "015",
   "addr": "1C:5039",
   "ja": "えーっ！　ちゃんとおぼえてね！\nわたしのすきな　うたなんだから{END}",
-  "en": ""
+  "en": "Whaaat!? You have to\nlearn it properly! It's my\nfavorite song, after all!{END}"
  },
  {
   "id": "016",
   "addr": "1C:5059",
   "ja": "どう？　ハートにしみるうたでしょ\nちゃんと　おぼえた？{PAGE}　　　　うん　　　ちっとも{ASK}",
-  "en": ""
+  "en": "Well? Doesn't that song\njust touch your heart?\nDid you learn it properly?{PAGE}{1}Yes{2}Not at all{ASK}"
  },
  {
   "id": "017",
   "addr": "1C:5087",
   "ja": "わたし、きまぐれトレーシー！\nげんきになるヒミツ　うってるの。{PAGE}{END}",
-  "en": ""
+  "en": "I'm Tracy, Tracy the Fickle!\nI sell a secret that'll\nperk you right up!{PAGE}{END}"
  },
  {
   "id": "018",
   "addr": "1C:50A8",
   "ja": "　２８ルピーで　ヒミツする？\n　　　　する　　　しない{ASK}",
-  "en": ""
+  "en": "28 Rupees for a little secret?\n{1}Yes, do it{2}No{ASK}"
  },
  {
   "id": "019",
   "addr": "1C:50C5",
   "ja": "　４２ルピーで　ヒミツする？\n　　　　する　　　しない{ASK}",
-  "en": ""
+  "en": "42 Rupees for a little secret?\n{1}Yes, do it{2}No{ASK}"
  },
  {
   "id": "01A",
   "addr": "1C:50E2",
   "ja": "　ヌリ　ヌリ　ども　ありがとっ！\nヒミツのくすり　ぬっておいたわ！{PAGE}ハートが０になったらきくわよ。\nまた、よってらしてねえん・・・{END}",
-  "en": ""
+  "en": "Rub, rub... Thank youuu!\nThere, I've rubbed on\nsome of my secret medicine!{PAGE}It'll kick in when your\nhearts reach 0. Do\ndrop in again, hmmm?{END}"
  },
  {
   "id": "01B",
   "addr": "1C:5122",
   "ja": "ちょっとー！　アンタ、カネが\nたりないわよん。でなおしといで！{PAGE}{END}",
-  "en": ""
+  "en": "Hey, wait a minute! You're\nshort on cash, honey. Come\nback when you've got it!{PAGE}{END}"
  },
  {
   "id": "01C",
   "addr": "1C:5143",
   "ja": "　・・・　・・・　・・・\nでも、あんたには　うらない！{END}",
-  "en": ""
+  "en": "... ... ...\nEven so, I won't sell to you!{END}"
  },
  {
   "id": "01D",
   "addr": "1C:5162",
   "ja": "なにさ、せっかくげんきがでるって\nいってるのに・・・いくじなしっ！{PAGE}{END}",
-  "en": ""
+  "en": "What's this? And here I\nam telling you it'll perk\nyou right up... Coward!{PAGE}{END}"
  },
  {
   "id": "01E",
   "addr": "1C:5183",
   "ja": "・・・・・アンタ、かわいいから\n７ルピーに　オマケしちゃうわあん{PAGE}{END}",
-  "en": ""
+  "en": ".....You know, you're so\ncute that I'll cut it down to\n7 Rupees, just for youuu!{PAGE}{END}"
  },
  {
   "id": "01F",
   "addr": "1C:51A4",
   "ja": "やった！　マリンを　おかりした！\n　　　　チャ、チャンス！？{END}",
-  "en": ""
+  "en": "Yes! You've got Marin on loan!\n{X:4}C-could this be your chance!?{END}"
  },
  {
   "id": "020",
   "addr": "1C:51C2",
   "ja": "コーン　コンコン　カキクケコーン\n{END}",
-  "en": ""
+  "en": "Yip, yip-yip! Yippity-yap!\n{END}"
  },
  {
   "id": "021",
   "addr": "1C:51D3",
   "ja": "イッシッシッシッ　ふしぎのもりで\nポンポコポコリン　まようだべー！{PAGE}{END}",
-  "en": ""
+  "en": "Hee-hee-hee-hee! Pom-poko-\npoko-rin! Yer gonna lose yer\nway in the wondrous woods!{PAGE}{END}"
  },
  {
   "id": "022",
   "addr": "1C:51F4",
   "ja": "バウバウッ　　　バウバウッ\n{END}",
-  "en": ""
+  "en": "Bow-WOWF! Bow-WOWF!\n{END}"
  },
  {
   "id": "023",
   "addr": "1C:5205",
   "ja": "キャン　キャン　キャン　キャン\n{END}",
-  "en": ""
+  "en": "Yap! Yap! Yap! Yap!\n{END}"
  },
  {
   "id": "024",
   "addr": "1C:5216",
   "ja": "きずとつかれを　いやしましょう。\nすこしのあいだ、めをとじて・・{END}",
-  "en": ""
+  "en": "I shall heal your wounds\nand weariness. Close your\neyes for just a while...{END}"
  },
  {
   "id": "025",
   "addr": "1C:5236",
   "ja": "よくも、おれさまの　かわいい\nてしたを、やりやがったな！{PAGE}あとで　ほえづらかくなよ！\nおぼえてやがれっ！　けっ　ぺっ！{PAGE}{END}",
-  "en": ""
+  "en": "How dare you do that to\nmy sweet little underlings!{PAGE}You'll be bawling about this\nlater! I won't forget it,\ndamn you! Hmph! Ptooey!{PAGE}{END}"
  },
  {
   "id": "026",
   "addr": "1C:5277",
   "ja": "へーい　　そこの、オチビさん\nおれさまと、しょうぶするきか？{PAGE}よし　じょうとうでい　やろうども\nたたんじまいな！　ぺっ！{END}",
-  "en": ""
+  "en": "Heyyy, you there, shorty. You\nlookin' to pick a fight with me?{PAGE}Fine! Bring it on!\nBeat 'em to a pulp,\nboys! Ptooey!{END}"
  },
  {
   "id": "027",
   "addr": "1C:52B4",
   "ja": "あっしが、４つごのおやじ\nそのなもパパールっていうっスよ！{PAGE}いずれ、やまでそうなんするっスよ\nそのときゃあ、たのむっスよ！{END}",
-  "en": ""
+  "en": "I'm the dad o' the\nquadruplets, ya know,\nand Papaal's the name!{PAGE}One o' these days I'm gonna\nget lost in the mountains, ya\nknow. Countin' on ya then!{END}"
  },
  {
   "id": "028",
   "addr": "1C:52F3",
   "ja": "キャーーーッ！　わって！わって！\nどんどん　ブチこわしてっ！！{PAGE}\nえっ？　なに？　どうかしたの？{END}",
-  "en": ""
+  "en": "Eeeeeek! Smash 'em! Smash 'em!\nGo on, keep on breaking 'em!!{PAGE}Huh? What? Is\nsomething wrong?{END}"
  },
  {
   "id": "029",
   "addr": "1C:5333",
   "ja": "おっと、そいつをかってもムダだぜ\nまだまだべんきょうが、たりねえな{PAGE}{END}",
-  "en": ""
+  "en": "Whoa there! No use buyin'\nthat one, pal. You've still\ngot a lot to learn!{PAGE}{END}"
  },
  {
   "id": "02A",
   "addr": "1C:5354",
   "ja": "げんきのかたまりを　てにいれた。\nドックンドックン　ハートまんたん{PAGE}{END}",
-  "en": ""
+  "en": "You got a Lump of Energy!\nBa-dump, ba-dump!\nYour hearts are full!{PAGE}{END}"
  },
  {
   "id": "02B",
   "addr": "1C:5375",
   "ja": "ゆみ　や　セット　９８０ルピー\n　　　　かう　　　たかすぎるよ！{PAGE}{ASK}",
-  "en": ""
+  "en": "Bow and arrow\nset, 980 Rupees.\n{1}Buy it{2}Way too much!{PAGE}{ASK}"
  },
  {
   "id": "02C",
@@ -273,67 +273,67 @@
   "id": "02D",
   "addr": "1C:5396",
   "ja": "　や　１０ぽん　　１０ルピー\n　　　　かう　　　いらないよ{ASK}",
-  "en": ""
+  "en": "10 arrows, 10 Rupees.\n{1}Buy them{2}No need{ASK}"
  },
  {
   "id": "02E",
   "addr": "1C:53B5",
   "ja": "いらっしゃい！　ほしいしなもんは\nここへ、もってきてくだせえ。{PAGE}{END}",
-  "en": ""
+  "en": "Welcome! If there's\nsomethin' you want, just\nbring it over here to me.{PAGE}{END}"
  },
  {
   "id": "02F",
   "addr": "1C:53D6",
   "ja": "おおーっと！そいつはいけねえや！\nちゃんとカネはらってくだせえ。{END}",
-  "en": ""
+  "en": "Whoooa! Now that won't do!\nKindly pay for that proper-like.{END}"
  },
  {
   "id": "030",
   "addr": "1C:53F6",
   "ja": "いかしたスコップ　２００ルピー\n　　　　かう　　　いらないよ{ASK}",
-  "en": ""
+  "en": "A real cool shovel, 200 Rupees.\n{1}Buy it{2}No need{ASK}"
  },
  {
   "id": "031",
   "addr": "1C:5415",
   "ja": "ハート　３こ　１０ルピー\n　　　　かう　　　かわないよ！{ASK}",
-  "en": ""
+  "en": "3 hearts, 10 Rupees.\n{1}Buy them{2}Not buying!{ASK}"
  },
  {
   "id": "032",
   "addr": "1C:5435",
   "ja": "タテ　２０ルピーなまえもいれます\n　　　　かう　　　かわないよ{ASK}",
-  "en": ""
+  "en": "Shield, 20 Rupees. We'll\nput your name on it, too.\n{1}Buy it{2}Not buying{ASK}"
  },
  {
   "id": "033",
   "addr": "1C:5454",
   "ja": "バクダン　１０コ　　　１０ルピー\n　　　　かう　　　かわないよ{ASK}",
-  "en": ""
+  "en": "10 bombs, 10 Rupees.\n{1}Buy them{2}Not buying{ASK}"
  },
  {
   "id": "034",
   "addr": "1C:5473",
   "ja": "おおっと、カネがたりないんじゃあ\nしかたねー。でなおしておくんな！{PAGE}{END}",
-  "en": ""
+  "en": "Whoa, short on cash, are\nya? Nothin' for it, then.\nCome back another time!{PAGE}{END}"
  },
  {
   "id": "035",
   "addr": "1C:5494",
   "ja": "ありがとうございやした！\nまた　よってくだせえ。{END}",
-  "en": ""
+  "en": "Thank you kindly!\nDo drop by again.{END}"
  },
  {
   "id": "036",
   "addr": "1C:54B0",
   "ja": "　　　　　なんとっ！？\nただでものをてにいれてしまった！{PAGE}　　・・・　・・・　・・ん？？{END}",
-  "en": ""
+  "en": "{X:39}What's this!?\nYou went and got\nit for nothing!{PAGE}... ... ..Huh??{END}"
  },
  {
   "id": "037",
   "addr": "1C:54E0",
   "ja": "あれほど、ちゃんとカネはらえって\nいったのに・・・　　しかたがない{PAGE}しんでもらう！{END}",
-  "en": ""
+  "en": "And after I told you so many\ntimes to pay up proper-like...\nThere's no helpin' it, then.{PAGE}Now you die!{END}"
  },
  {
   "id": "038",
@@ -345,13 +345,13 @@
   "id": "039",
   "addr": "1C:5508",
   "ja": "オオッ？おしろのもんがひらいた！\nこれで、かえりは　ラクチンだっ！{PAGE}{END}",
-  "en": ""
+  "en": "Ohhh? The castle\ngate has opened!\nNow the way back's a cinch!{PAGE}{END}"
  },
  {
   "id": "03A",
   "addr": "1C:5529",
   "ja": "はやりのゲーム　１かい１０ルピー\n　　　　やる　　　やめとく{ASK}",
-  "en": ""
+  "en": "The latest game!\n10 Rupees a go.\n{1}Play{2}I'll pass{ASK}"
  },
  {
   "id": "03B",
@@ -363,217 +363,217 @@
   "id": "03C",
   "addr": "1C:5547",
   "ja": "ボタンをおしてクレーンをうごかす\n・・あとは、そのタイミングだけ！{PAGE}さあ、ボタンのまえへ、いっとくれ\nガンバってね！{END}",
-  "en": ""
+  "en": "Press the buttons to\nmove the crane. ..After\nthat, it's all in the timing!{PAGE}Go on, step up to the\nbuttons. Good luck!{END}"
  },
  {
   "id": "03D",
   "addr": "1C:557F",
   "ja": "タテをてにいれた！\nうらになまえを　かいておこー！{END}",
-  "en": ""
+  "en": "You got a Shield! Better\nwrite your name on the back!{END}"
  },
  {
   "id": "03E",
   "addr": "1C:559F",
   "ja": "もいちどやってみちゃーどうだい？\n　　　　やる　　　もうやめる{ASK}",
-  "en": ""
+  "en": "How about giving\nit another go?\n{1}Play{2}I'm done{ASK}"
  },
  {
   "id": "03F",
   "addr": "1C:55BE",
   "ja": "まっ、がんばっておくんな！\n　{END}",
-  "en": ""
+  "en": "Well, give it your best shot!\n{END}"
  },
  {
   "id": "040",
   "addr": "1C:55D0",
   "ja": "もう　きょうは、みせじまいだよ\nまた、あそびにきてちょーだい！{END}",
-  "en": ""
+  "en": "We're closing up shop for\ntoday! Do come and play again!{END}"
  },
  {
   "id": "041",
   "addr": "1C:55F0",
   "ja": "まほうのこなをとった！\nいろんなものに　フリフリしよう！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Magic Powder!\nShake, shake it on\nall sorts of things!{PAGE}{END}"
  },
  {
   "id": "042",
   "addr": "1C:5611",
   "ja": "３０ルピーをとった！\nこれであと　３かいは、できるよ。{PAGE}{END}",
-  "en": ""
+  "en": "You got 30 Rupees!\nNow you can play\nabout 3 more times.{PAGE}{END}"
  },
  {
   "id": "043",
   "addr": "1C:5632",
   "ja": "・・・　ゴホゴホ　ゴホゴホ　・・\n{PAGE}・・・　こな　かけないで　・・・\n{PAGE}・・・　たたるよっ！　ゴホ　・・\n{PAGE}{END}",
-  "en": ""
+  "en": "... Koff koff! Koff koff! ...\n{PAGE}... Don't sprinkle that\npowder on me! ...\n{PAGE}... I'll put a curse\non you! Koff! ...\n{PAGE}{END}"
  },
  {
   "id": "044",
   "addr": "1C:5693",
   "ja": "ヨッシーだっ！　このごろいろんな\nゲームで、みかけるなー。{END}",
-  "en": ""
+  "en": "It's Yoshi! You see\nthis fellow in all sorts\nof games these days.{END}"
  },
  {
   "id": "045",
   "addr": "1C:56B0",
   "ja": "つりはどうかね？　１０ルピーだよ\n　　　　します　　けっこうです{ASK}",
-  "en": ""
+  "en": "Care to do some\nfishing? It's 10 Rupees.\n{1}I'll fish{2}No, thank you{ASK}"
  },
  {
   "id": "046",
   "addr": "1C:56D0",
   "ja": "もっと　じょうねつをもたないと\nだめだよ！{END}",
-  "en": ""
+  "en": "You've got to put\nmore passion into it!{END}"
  },
  {
   "id": "047",
   "addr": "1C:56E6",
   "ja": "そうか・・・では　{ICON:EE}　キーの\n{LEFT}{RIGHT}　でポイントがかわるから{PAGE}あとはボタンを　れんしゃしなさい\nガンバルのだよ！{END}",
-  "en": ""
+  "en": "I see... Well then, {LEFT}{RIGHT}\non the {ICON:EE} Pad changes\nwhere you cast.{PAGE}After that, hammer\naway at the buttons!\nGive it all you've got!{END}"
  },
  {
   "id": "048",
   "addr": "1C:571F",
   "ja": "まだ、するかね？\n　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "Will you go again?\n{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "049",
   "addr": "1C:573F",
   "ja": "あらら、いとがきれちゃったよ！\nまたするかね？{PAGE}　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "Dear, dear, your line's\ngone and snapped!\nWill you go again?{PAGE}{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "04A",
   "addr": "1C:576F",
   "ja": "おっ　これはでかい！　よろしい\nしょうきん２０ルピーあげよう！{PAGE}またするかね？\n　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "Ohh, now this one's big!\nSplendid! Here, I'll give\nyou a prize of 20 Rupees!{PAGE}Will you go again?\n{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "04B",
   "addr": "1C:57AF",
   "ja": "もう、さかなはいないよ。\nつぎは、うみでどうかね？{PAGE}　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "There are no more fish left.\nHow about the sea next time?{PAGE}{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "04C",
   "addr": "1C:57DF",
   "ja": "いやー、やっぱりそれはむりだよ。\n　　では、ごきげんよう！{END}",
-  "en": ""
+  "en": "Nooo, that's simply not\npossible after all. Well\nthen, good day to you!{END}"
  },
  {
   "id": "04D",
   "addr": "1C:57FC",
   "ja": "もっと、おおきいのをつらないと\nだめだよ。しょうきん５ルピーだな{PAGE}　　またするかね？\n　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "You'll have to land a\nbigger one than that!\nYour prize is 5 Rupees.{PAGE}{X:28}Will you go again?\n{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "04E",
   "addr": "1C:583C",
   "ja": "おかねが　ないのかね？\nおかねがたまったら、またきなさい{PAGE}{END}",
-  "en": ""
+  "en": "Haven't you any money?\nCome again once\nyou've saved some up.{PAGE}{END}"
  },
  {
   "id": "04F",
   "addr": "1C:585D",
   "ja": "ハートのかけらをてにいれた！\n{PAGE}サブがめんでセレクトボタンを\nおせば　かくにんできるよ！{END}",
-  "en": ""
+  "en": "You got a Piece of Heart!\n{PAGE}Press SELECT on the\nsubscreen to check\nhow many you have!{END}"
  },
  {
   "id": "050",
   "addr": "1C:589B",
   "ja": "ハートのかけらが　４つそろった！\nハートのうつわが　１つふえた！{END}",
-  "en": ""
+  "en": "You have 4 Pieces of Heart!\nYou gained 1 Heart Container!{END}"
  },
  {
   "id": "051",
   "addr": "1C:58BB",
   "ja": "まっさおな、こおりだ！・・・・\nおおっ？　つ、つめたいぞ！！{END}",
-  "en": ""
+  "en": "It's ice, blue as can be!....\nOhh? C-cold!!{END}"
  },
  {
   "id": "052",
   "addr": "1C:58DA",
   "ja": "ウヒョヒョヒョッ！　このつぼが\nあるかぎり、ふじみでごじゃるよ！{PAGE}{END}",
-  "en": ""
+  "en": "Oo-hyo-hyo-hyo! So\nlong as this jar exists,\nimmortal am I, forsooth!{PAGE}{END}"
  },
  {
   "id": "053",
   "addr": "1C:58FB",
   "ja": "なんてことを　するでごじゃるか\nワシャもうゆるさんでごじゃるよ！{PAGE}{END}",
-  "en": ""
+  "en": "What a thing thou hast done,\nforsooth! No longer shall I\nforgive thee, forsooth!{PAGE}{END}"
  },
  {
   "id": "054",
   "addr": "1C:591C",
   "ja": "やあ、{NAME}　おきただか？\nおらは、タリン。きぶんはどーだ？{PAGE}ん？！どーしてなまえがわかるのか\nふしぎだってか・・・？{PAGE}タテのうらにかいてある、なまえを\nみただよ。　ほーら、このタテだ！{PAGE}{END}",
-  "en": ""
+  "en": "Hey there, {NAME}.\nYa awake?\nI'm Tarin. How're ya feelin'?{PAGE}Hm?! Ya think it's strange\nhow I know yer name...?{PAGE}I saw the name written\non the back o' yer shield.\nLook here, this shield!{PAGE}{END}"
  },
  {
   "id": "055",
   "addr": "1C:597D",
   "ja": "そうそう、はまべにはほかにも\nうちあげられたものが、あっただよ{PAGE}もし　さがしに　いくなら、\nかいぶつに　きをつけるだよ。{PAGE}{NAME}が、しまにきてから\nウロつくように　なっただ。{END}",
-  "en": ""
+  "en": "Oh yeah, there was some\nother stuff washed up\non the beach, too.{PAGE}If ya go lookin' for it,\nwatch out for the monsters.{PAGE}They've been prowlin'\naround ever since ya came\nto the island, {NAME}.{END}"
  },
  {
   "id": "056",
   "addr": "1C:59DB",
   "ja": "　レベル１\n　　　テールのほらあな{END}",
-  "en": ""
+  "en": "{X:8}Level 1\n{X:90}Tail Cave{END}"
  },
  {
   "id": "057",
   "addr": "1C:59F7",
   "ja": "　レベル２\n　　　　つぼのどうくつ{END}",
-  "en": ""
+  "en": "{X:8}Level 2\n{X:82}Jar Cavern{END}"
  },
  {
   "id": "058",
   "addr": "1C:5A13",
   "ja": "　レベル３\n　　　　カギのあなぐら{END}",
-  "en": ""
+  "en": "{X:8}Level 3\n{X:88}Key Cellar{END}"
  },
  {
   "id": "059",
   "addr": "1C:5A2F",
   "ja": "　レベル４\n　　アングラーのたきつぼ{END}",
-  "en": ""
+  "en": "{X:8}Level 4\n{X:33}Angler's Waterfall Basin{END}"
  },
  {
   "id": "05A",
   "addr": "1C:5A4C",
   "ja": "　レベル５\n　　　　ナマズのおおぐち{END}",
-  "en": ""
+  "en": "{X:8}Level 5\n{X:40}Catfish's Great Mouth{END}"
  },
  {
   "id": "05B",
   "addr": "1C:5A69",
   "ja": "　レベル６\n　　　　かおのしんでん{END}",
-  "en": ""
+  "en": "{X:8}Level 6\n{X:49}Temple of the Face{END}"
  },
  {
   "id": "05C",
   "addr": "1C:5A85",
   "ja": "　レベル７\n　　　　オオワシのとう{END}",
-  "en": ""
+  "en": "{X:8}Level 7\n{X:23}Tower of the Great Eagle{END}"
  },
  {
   "id": "05D",
   "addr": "1C:5AA1",
   "ja": "　レベル８\n　　　　　　カメイワ{END}",
-  "en": ""
+  "en": "{X:8}Level 8\n{X:82}Turtle Rock{END}"
  },
  {
   "id": "05E",
   "addr": "1C:5ABC",
   "ja": "　　　　せいなるタマゴ{END}",
-  "en": ""
+  "en": "{X:41}Sacred Egg{END}"
  },
  {
   "id": "05F",
   "addr": "1C:5AC8",
   "ja": "　　　　　　つりばし\n{END}",
-  "en": ""
+  "en": "{X:27}Suspension Bridge\n{END}"
  },
  {
   "id": "060",
@@ -585,373 +585,373 @@
   "id": "061",
   "addr": "1C:5AD9",
   "ja": "　　バナナうり　セールのいえ\n{END}",
-  "en": ""
+  "en": "{X:36}House of Sale\n{X:28}the Banana Seller{END}"
  },
  {
   "id": "062",
   "addr": "1C:5AEA",
   "ja": "　　　　アナボコばたけ\n{END}",
-  "en": ""
+  "en": "{X:37}Field of Holes{END}"
  },
  {
   "id": "063",
   "addr": "1C:5AFB",
   "ja": "　　　　　いりえのいえ\n{END}",
-  "en": ""
+  "en": "{X:25}House on the Cove{END}"
  },
  {
   "id": "064",
   "addr": "1C:5B0C",
   "ja": "　　　いまはやりのゲーム{END}",
-  "en": ""
+  "en": "{X:16}The Latest Game Craze{END}"
  },
  {
   "id": "065",
   "addr": "1C:5B19",
   "ja": "　　　むらのどうぐやさん{END}",
-  "en": ""
+  "en": "{X:29}Village Tool Shop{END}"
  },
  {
   "id": "066",
   "addr": "1C:5B26",
   "ja": "　　　マリンとタリンのいえ{END}",
-  "en": ""
+  "en": "{X:15}Marin and Tarin's House{END}"
  },
  {
   "id": "067",
   "addr": "1C:5B34",
   "ja": "　　　まほうのこなをつくる\n　　　　　　おばあさん{END}",
-  "en": ""
+  "en": "{X:24}The Old Woman Who\n{X:23}Makes Magic Powder{END}"
  },
  {
   "id": "068",
   "addr": "1C:5B50",
   "ja": "　　　　ヤーナ　さばく{END}",
-  "en": ""
+  "en": "{X:37}Yarna Desert{END}"
  },
  {
   "id": "069",
   "addr": "1C:5B5C",
   "ja": "　　　　ウクク　そうげん{END}",
-  "en": ""
+  "en": "{X:32}Ukuku Grassland{END}"
  },
  {
   "id": "06A",
   "addr": "1C:5B69",
   "ja": "　　　　　ふしぎのもり{END}",
-  "en": ""
+  "en": "{X:27}Mysterious Forest{END}"
  },
  {
   "id": "06B",
   "addr": "1C:5B75",
   "ja": "　　　　タマランチ　やま{END}",
-  "en": ""
+  "en": "{X:28}Mount Tamaranch{END}"
  },
  {
   "id": "06C",
   "addr": "1C:5B82",
   "ja": "　　　タルタル　さんみゃく{END}",
-  "en": ""
+  "en": "{X:28}Tartar Mountains{END}"
  },
  {
   "id": "06D",
   "addr": "1C:5B90",
   "ja": "　　　　カンバンのめいろ{END}",
-  "en": ""
+  "en": "{X:35}Signpost Maze{END}"
  },
  {
   "id": "06E",
   "addr": "1C:5B9D",
   "ja": "　　　　　メーベのむら{END}",
-  "en": ""
+  "en": "{X:39}Mabe Village{END}"
  },
  {
   "id": "06F",
   "addr": "1C:5BA9",
   "ja": "　　　　　どうぶつむら{END}",
-  "en": ""
+  "en": "{X:37}Animal Village{END}"
  },
  {
   "id": "070",
   "addr": "1C:5BB5",
   "ja": "　　　　　　　ぼち{END}",
-  "en": ""
+  "en": "{X:42}Graveyard{END}"
  },
  {
   "id": "071",
   "addr": "1C:5BBF",
   "ja": "　　　きゅうりゅうすべり{END}",
-  "en": ""
+  "en": "{X:41}Rapids Ride{END}"
  },
  {
   "id": "072",
   "addr": "1C:5BCC",
   "ja": "　　　コホリント　へいげん{END}",
-  "en": ""
+  "en": "{X:37}Koholint Plain{END}"
  },
  {
   "id": "073",
   "addr": "1C:5BDA",
   "ja": "　　　トロンボ　かいがん{END}",
-  "en": ""
+  "en": "{X:36}Trombo Coast{END}"
  },
  {
   "id": "074",
   "addr": "1C:5BE7",
   "ja": "　　　　マーサのいりえ{END}",
-  "en": ""
+  "en": "{X:35}Martha's Cove{END}"
  },
  {
   "id": "075",
   "addr": "1C:5BF3",
   "ja": "　　　　いりえのひがし{END}",
-  "en": ""
+  "en": "{X:29}East of the Cove{END}"
  },
  {
   "id": "076",
   "addr": "1C:5BFF",
   "ja": "　　　　ゴポンガのぬま{END}",
-  "en": ""
+  "en": "{X:32}Goponga Swamp{END}"
  },
  {
   "id": "077",
   "addr": "1C:5C0B",
   "ja": "　　　　かおのしんでん{END}",
-  "en": ""
+  "en": "{X:24}Temple of the Face{END}"
  },
  {
   "id": "078",
   "addr": "1C:5C17",
   "ja": "　　　　カナレットのしろ{END}",
-  "en": ""
+  "en": "{X:35}Canalet Castle{END}"
  },
  {
   "id": "079",
   "addr": "1C:5C24",
   "ja": "　　　　タルタル　こうち{END}",
-  "en": ""
+  "en": "{X:30}Tartar Highlands{END}"
  },
  {
   "id": "07A",
   "addr": "1C:5C31",
   "ja": "　　　　タバールのはやし{END}",
-  "en": ""
+  "en": "{X:39}Tabal Woods{END}"
  },
  {
   "id": "07B",
   "addr": "1C:5C3E",
   "ja": "　　　　　むらのみなみ{END}",
-  "en": ""
+  "en": "{X:23}South of the Village{END}"
  },
  {
   "id": "07C",
   "addr": "1C:5C4A",
   "ja": "　　　　　つりぼり{END}",
-  "en": ""
+  "en": "{X:39}Fishing Pond{END}"
  },
  {
   "id": "07D",
   "addr": "1C:5C54",
   "ja": "　　マダムニャンニャンのいえ\n　　　ワンワンにちゅうい！{PAGE}{END}",
-  "en": ""
+  "en": "{X:9}Madam Meow-Meow's House\n{X:22}Beware of Bow-Wow!{PAGE}{END}"
  },
  {
   "id": "07E",
   "addr": "1C:5C75",
   "ja": "　　うるりらじいさんのいえ{END}",
-  "en": ""
+  "en": "{X:15}Grandpa Ururira's House{END}"
  },
  {
   "id": "07F",
   "addr": "1C:5C83",
   "ja": "　　　　へんなおじさん\n　　　　　ライトのいえ{END}",
-  "en": ""
+  "en": "{X:10}House of the Odd Old Man,\n{X:51}Wright{END}"
  },
  {
   "id": "080",
   "addr": "1C:5C9F",
   "ja": "　　　きまぐれトレーシーの\n　　　　　くすりやさん{END}",
-  "en": ""
+  "en": "{X:28}Tracy the Fickle's\n{X:44}Drugstore{END}"
  },
  {
   "id": "081",
   "addr": "1C:5CBB",
   "ja": "　　　　　４つごのいえ{END}",
-  "en": ""
+  "en": "{X:12}House of the Quadruplets{END}"
  },
  {
   "id": "082",
   "addr": "1C:5CC7",
   "ja": "　　　　　ユメのほこら{END}",
-  "en": ""
+  "en": "{X:37}Dream Shrine{END}"
  },
  {
   "id": "083",
   "addr": "1C:5CD3",
   "ja": "　　　　でんわボックス\n　　{DOWN}　カンバンのめいろ{END}",
-  "en": ""
+  "en": "{X:29}Telephone Booth\n{X:22}{DOWN}  Signpost Maze{END}"
  },
  {
   "id": "084",
   "addr": "1C:5CF0",
   "ja": "　　　　かいがらのやかた{END}",
-  "en": ""
+  "en": "{X:30}Seashell Mansion{END}"
  },
  {
   "id": "085",
   "addr": "1C:5CFD",
   "ja": "　　　リチャードのべっそう{END}",
-  "en": ""
+  "en": "{X:36}Richard's Villa{END}"
  },
  {
   "id": "086",
   "addr": "1C:5D0B",
   "ja": "　　　　　ニワトリごや{END}",
-  "en": ""
+  "en": "{X:38}Chicken Coop{END}"
  },
  {
   "id": "087",
   "addr": "1C:5D17",
   "ja": "　　　　むらのとしょかん{END}",
-  "en": ""
+  "en": "{X:34}Village Library{END}"
  },
  {
   "id": "088",
   "addr": "1C:5D24",
   "ja": "　　　　　　いかだや　　　{END}",
-  "en": ""
+  "en": "{X:44}Raft Shop{END}"
  },
  {
   "id": "089",
   "addr": "1C:5D32",
   "ja": "　　　　　ワープのあな{END}",
-  "en": ""
+  "en": "{X:44}Warp Hole{END}"
  },
  {
   "id": "08A",
   "addr": "1C:5D3E",
   "ja": "ムムッ！かなり、ヒビワレてる？\nなんとかすれば、こわせそうだぞ！{PAGE}{END}",
-  "en": ""
+  "en": "Hmmm! Isn't this cracked\npretty badly? Looks like it\ncould be broken somehow!{PAGE}{END}"
  },
  {
   "id": "08B",
   "addr": "1C:5D5F",
   "ja": "ムッ？えたいのしれないカタマリだ\nいっきにつっこめば　こわせるかも{PAGE}{END}",
-  "en": ""
+  "en": "Hm? A lump of who knows what.\nCharge right into it\nand it might break...{PAGE}{END}"
  },
  {
   "id": "08C",
   "addr": "1C:5D80",
   "ja": "ん？このブロック　カギあながある\nカギをもって　またこよう！！{PAGE}{END}",
-  "en": ""
+  "en": "Hm? This block has a keyhole.\nCome back with a key!!{PAGE}{END}"
  },
  {
   "id": "08D",
   "addr": "1C:5DA1",
   "ja": "ウッ！！　こいつは　おもいぞ！\nすでじゃ　ムリみたいだ・・・{PAGE}{END}",
-  "en": ""
+  "en": "Ungh!! This thing's heavy!\nLooks like bare\nhands won't do it...{PAGE}{END}"
  },
  {
   "id": "08E",
   "addr": "1C:5DC2",
   "ja": "オカリナだ！　し、しかし・・・・\nまだキョクを　おぼえてなかった。{PAGE}{END}",
-  "en": ""
+  "en": "An ocarina! B-but...\nYou haven't learned\nany tunes yet.{PAGE}{END}"
  },
  {
   "id": "08F",
   "addr": "1C:5DE3",
   "ja": "ダメーーッ！　ニワトリさんが\nかわいそうじゃない！　モオッ！{END}",
-  "en": ""
+  "en": "Nooo! Those poor chickens!\nWhat a thing to do! Honestly!{END}"
  },
  {
   "id": "090",
   "addr": "1C:5E03",
   "ja": "パワーブレスレットを　みつけた！\nこれで、ツボやいわが　かつげるぞ{PAGE}{END}",
-  "en": ""
+  "en": "You found the Power Bracelet!\nNow you can lift\npots and rocks!{PAGE}{END}"
  },
  {
   "id": "091",
   "addr": "1C:5E24",
   "ja": "タテが、もどってきた！　ボタンを\nおしてるあいだ、テキをはじけるよ{PAGE}{END}",
-  "en": ""
+  "en": "Your Shield came back to\nyou! While you hold the\nbutton, it repels enemies.{PAGE}{END}"
  },
  {
   "id": "092",
   "addr": "1C:5E45",
   "ja": "ヒャッホウ！　いきかえるぜっ！\nそれじゃ、おまえにおしえてやろう{PAGE}すなにのみこまれて　おちるとこ。\nあそこで、バクダンつかってみな。{PAGE}かべのむこうに　なにかがあるぜ！\nじゃあなっ！　　ポキポキポキッ！{PAGE}{END}",
-  "en": ""
+  "en": "Yahoo! I'm alive again!\nAll right then, let me\ntell you something.{PAGE}The place where you get\nswallowed by sand and drop\ndown. Try using a bomb there.{PAGE}There's something on the\nother side of that wall!\nSee ya! Snap-snap-crackle!{PAGE}{END}"
  },
  {
   "id": "093",
   "addr": "1C:5EA6",
   "ja": "フックショットをてにいれた！\nボヨヨーンと　のばしてつかおう！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Hookshot!\nStretch it out, boyoyoing!{PAGE}{END}"
  },
  {
   "id": "094",
   "addr": "1C:5EC7",
   "ja": "マジックロッドを　てにいれた！\nもやせ！もやせ！やきつくせ！！{END}",
-  "en": ""
+  "en": "You got the Magic Rod!\nBurn! Burn! Burn\nit all to ashes!!{END}"
  },
  {
   "id": "095",
   "addr": "1C:5EE7",
   "ja": "ペガサスのくつをてにいれた！\nボタンをおしつづけるとダッシュだ{PAGE}{END}",
-  "en": ""
+  "en": "You got the Pegasus Boots!\nKeep holding the\nbutton to dash.{PAGE}{END}"
  },
  {
   "id": "096",
   "addr": "1C:5F08",
   "ja": "オカリナを　てにいれた！\nいろんなきょくが　ふけるといいな{PAGE}{END}",
-  "en": ""
+  "en": "You got the Ocarina!\nIt'd be nice to play all\nsorts of tunes on it.{PAGE}{END}"
  },
  {
   "id": "097",
   "addr": "1C:5F29",
   "ja": "ロックちょうのハネをてにいれた！\nなんだか、からだがかるくなる。{END}",
-  "en": ""
+  "en": "You got the Roc\nBird's Feather!\nSomehow your body feels light.{END}"
  },
  {
   "id": "098",
   "addr": "1C:5F49",
   "ja": "スコップをてにいれた！　ほろう！\nつちをほるよろこびをあじわおう。{PAGE}{END}",
-  "en": ""
+  "en": "You got the Shovel!\nLet's dig! Savor the joy\nof digging up the earth.{PAGE}{END}"
  },
  {
   "id": "099",
   "addr": "1C:5F6A",
   "ja": "まほうのこなを　てにいれた！\nいろんなものに　ふりかけてみよう{PAGE}{END}",
-  "en": ""
+  "en": "You got the Magic Powder!\nTry sprinkling it on\nall sorts of things!{PAGE}{END}"
  },
  {
   "id": "09A",
   "addr": "1C:5F8B",
   "ja": "バクダンを　てにいれた！\nドーンといこう、ドーンと！{END}",
-  "en": ""
+  "en": "You got the Bombs!\nLet's go with a\nbang, with a bang!{END}"
  },
  {
   "id": "09B",
   "addr": "1C:5FA9",
   "ja": "なくしたけんを　てにいれた！\nなまえいりだから　まちがいない！{PAGE}{END}",
-  "en": ""
+  "en": "You got your lost sword!\nYour name is on it,\nso there's no mistake!{PAGE}{END}"
  },
  {
   "id": "09C",
   "addr": "1C:5FCA",
   "ja": "アングラーのみずかきだっ！\nＢボタンをおせば　もぐれるぞっ！{PAGE}{END}",
-  "en": ""
+  "en": "It's the Angler's Flippers!\nPress the B Button\nand you can dive!{PAGE}{END}"
  },
  {
   "id": "09D",
   "addr": "1C:5FEB",
   "ja": "なんと！　これは、ふしぎなメガネ\n「みとおしレンズ」だーっ！{PAGE}いままでみえなかったアレやコレが\nみえるようになるぞっ！！{PAGE}{END}",
-  "en": ""
+  "en": "What's this!? These\nstrange glasses are...\nthe \"See-Through Lens\"!{PAGE}Now you'll be able to\nsee this and that you\nnever could before!!{PAGE}{END}"
  },
  {
   "id": "09E",
   "addr": "1C:602C",
   "ja": "あたらしいけんを　てにいれたっ！\nさっそく、なまえをかいておこう！{PAGE}{END}",
-  "en": ""
+  "en": "You got a new sword!\nBetter write your\nname on it right away!{PAGE}{END}"
  },
  {
   "id": "09F",
@@ -963,151 +963,151 @@
   "id": "0A0",
   "addr": "1C:604D",
   "ja": "なんと？これはヒミツのくすりだ！\nヌリ　ヌリ・・・じぶんでぬった。{PAGE}{END}",
-  "en": ""
+  "en": "What's this? It's the secret\nmedicine! Rub, rub... You\nrubbed it on yourself.{PAGE}{END}"
  },
  {
   "id": "0A1",
   "addr": "1C:606E",
   "ja": "テールのカギを　てにいれた！\nこれで、テールのとびらがひらく！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Tail Key!\nNow the door of\nthe Tail will open!{PAGE}{END}"
  },
  {
   "id": "0A2",
   "addr": "1C:608F",
   "ja": "スライムのかぎを　てにいれた！\nウククそうげんのいりぐちへゆこう{PAGE}{END}",
-  "en": ""
+  "en": "You got the Slime Key!\nHead for the entrance\nto Ukuku Grassland!{PAGE}{END}"
  },
  {
   "id": "0A3",
   "addr": "1C:60B0",
   "ja": "アングラーのかぎを　てにいれた！\n{END}",
-  "en": ""
+  "en": "You got the Angler Key!{END}"
  },
  {
   "id": "0A4",
   "addr": "1C:60C1",
   "ja": "フェイスのかぎを　てにいれた！{END}",
-  "en": ""
+  "en": "You got the Face Key!{END}"
  },
  {
   "id": "0A5",
   "addr": "1C:60D1",
   "ja": "バードのかぎを　てにいれた！\nチームワークのしょうりだっ！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Bird Key!\nA victory for teamwork!{PAGE}{END}"
  },
  {
   "id": "0A6",
   "addr": "1C:60F2",
   "ja": "やっと　ちずをみつけた！\nスタートボタンで　みよう！{END}",
-  "en": ""
+  "en": "At last, you found the map!\nLook at it with the\nSTART button!{END}"
  },
  {
   "id": "0A7",
   "addr": "1C:6110",
   "ja": "コンパスを　てにいれた！\nボスとたからのばしょがわかるぞ！{PAGE}さらにっ！　カギのあるへやを\nおとでしらせる　しんきのうつき！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Compass! It\nshows where the boss\nand the treasure are!{PAGE}And there's more! A brand-\nnew feature: a sound tells you\nwhen a room has a key in it!{PAGE}{END}"
  },
  {
   "id": "0A8",
   "addr": "1C:6151",
   "ja": "せきぞうのくちばしを　みつけた！\nフクロウのせきぞうをさがそう。{END}",
-  "en": ""
+  "en": "You found the Stone Beak!\nGo look for an owl statue.{END}"
  },
  {
   "id": "0A9",
   "addr": "1C:6171",
   "ja": "ボスのかぎをてにいれた！\nボスのへやのとびらをあけられるぞ{PAGE}{END}",
-  "en": ""
+  "en": "You got the Boss Key!\nIt can open the door\nto the boss's room!{PAGE}{END}"
  },
  {
   "id": "0AA",
   "addr": "1C:6192",
   "ja": "ちいさなカギを　てにいれた！\nカギのかかった、とびらがひらくぞ{PAGE}{END}",
-  "en": ""
+  "en": "You got a Small Key!\nIt'll open a locked door!{PAGE}{END}"
  },
  {
   "id": "0AB",
   "addr": "1C:61B3",
   "ja": "２０ルピー　てにいれた！\nちょっとうれしい。{END}",
-  "en": ""
+  "en": "You got 20 Rupees!\nA little happy.{END}"
  },
  {
   "id": "0AC",
   "addr": "1C:61CD",
   "ja": "５０ルピー　てにいれた！\nわりとうれしい。{END}",
-  "en": ""
+  "en": "You got 50 Rupees!\nFairly happy.{END}"
  },
  {
   "id": "0AD",
   "addr": "1C:61E6",
   "ja": "１００ルピー　てにいれた！\nかなりうれしい。{END}",
-  "en": ""
+  "en": "You got 100 Rupees!\nPretty happy.{END}"
  },
  {
   "id": "0AE",
   "addr": "1C:61FF",
   "ja": "２００ルピー　てにいれた！\nすごくうれしい！{END}",
-  "en": ""
+  "en": "You got 200 Rupees!\nReally happy!{END}"
  },
  {
   "id": "0AF",
   "addr": "1C:6218",
   "ja": "あんまりしつこいと　オジサンて\nなまえつけちゃうわよっ！　モウ！{PAGE}{END}",
-  "en": ""
+  "en": "Keep pestering me like that\nand I'll give you a new\nname: \"Old Man\"! Honestly!{PAGE}{END}"
  },
  {
   "id": "0B0",
   "addr": "1C:6239",
   "ja": "ンガフフ！！　ンガフフ！！\nヨソモノ！　ジャマモノ！{END}",
-  "en": ""
+  "en": "Ngah-foo-foo!! Ngah-foo-foo!!\nOUTSIDER! INTERLOPER!{END}"
  },
  {
   "id": "0B1",
   "addr": "1C:6256",
   "ja": "プヨヨーン！　　プヨヨーン！\nボクッチャン　ドコデッチョー！{END}",
-  "en": ""
+  "en": "Bloyoyoing! Bloyoyoing!\nWHERE IS WIDDLE ME!{END}"
  },
  {
   "id": "0B2",
   "addr": "1C:6276",
   "ja": "ガボボン！　ゴバベバッ　ゴボン！\nエザ　エザ　ギダ！　ギダ！{END}",
-  "en": ""
+  "en": "Gabublub! Gobubbub, blub!\nVOOD! VOOD! ID'S\nHERE! ID'S HERE!{END}"
  },
  {
   "id": "0B3",
   "addr": "1C:6294",
   "ja": "オメーか「かぜのさかな」を\nおこしにきた、よそもんは・・・・{PAGE}キシシシシッ！　キシシシシッ！\n　　　　　くっちゃる！！{END}",
-  "en": ""
+  "en": "So yer the outsider\nwho's come to wake the\n\"Fish of the Wind\"...{PAGE}Kee-shi-shi-shi-shi!\nKee-shi-shi-shi-shi!\n{X:59}I'll gobble ya up!!{END}"
  },
  {
   "id": "0B4",
   "addr": "1C:62D1",
   "ja": "ウヒョヒョ！　こんどのあいては\nワシでごじゃるよ！ウヒョヒョ！{END}",
-  "en": ""
+  "en": "Oo-hyo-hyo! This time\nI am thine opponent,\nforsooth! Oo-hyo-hyo!{END}"
  },
  {
   "id": "0B5",
   "addr": "1C:62F1",
   "ja": "シエーーーーッ！　くっくっくっ\nくやしいーーっ！！{PAGE}オッオメー　まだ、このしまが\nどんなとこか、わかってねーな？{PAGE}キシシシッ！　おひとよしなヤツ！\n　　キッシッシッ　シッ　シッ{PAGE}　　　・　・　・　・　・{END}",
-  "en": ""
+  "en": "Graaaaaagh! Kuh-kuh-kuh!\nDamn it aaaall!!{PAGE}Y-you... You still ain't got\na clue what kinda place\nthis island is, do ya?{PAGE}Kee-shi-shi! What\na trustin' fool!\n{X:16}Kee-shi-shi-shi! Shi! Shi!{PAGE}{X:47}.  .  .  .  .{END}"
  },
  {
   "id": "0B6",
   "addr": "1C:635E",
   "ja": "ヒント！　オイラ　{ICON:DB}{ICON:DB}{ICON:DB}{ICON:DB}が\nニガテでやんすよ！{PAGE}ヒィェッヒェッ！　おもわずクチが\nすべっちまいやしたよ。　ヒェッ！{PAGE}{END}",
-  "en": ""
+  "en": "Here's a hint! {ICON:DB}{ICON:DB}{ICON:DB}{ICON:DB} is\nwhat I can't stand, guv!{PAGE}Hyeh-hyeh-hyeh! Me tongue\nwent and slipped, it did. Hyeh!{PAGE}{END}"
  },
  {
   "id": "0B7",
   "addr": "1C:639F",
   "ja": "アヒーッ！　またまたクチが\nすべっちまいそーでやんす！{PAGE}「かぜのさかな」がおきちまったら\nみーんな、きえちまうんでげすよ！{PAGE}しまのものは、みーんな、ほんと。\nヒィェッ！　ヒィェッ！{END}",
-  "en": ""
+  "en": "Aheee! Me tongue's about\nto slip all over again, guv!{PAGE}If the \"Fish of the Wind\"\never wakes up, everybody's\ngonna vanish, y'see!{PAGE}Everything on the island,\nevery last one. It's true.\nHyeh-hyeh! Hyeh-hyeh!{END}"
  },
  {
   "id": "0B8",
   "addr": "1C:63FB",
   "ja": "ま、まけたぜ・・・へへっ\nまっシロに、もえつきちまった・・{PAGE}だがよ、オメエも　きえるのさ。\n「かぜのさかな」がおきちまえばな{PAGE}オメエも、オレさまとおなじ、\nヤツのユメ・だ・か・ら・・な・・{PAGE}{END}",
-  "en": ""
+  "en": "Y-you beat me... Heheh...\nI've burned right down\nto pure white ash...{PAGE}But you know, you'll vanish,\ntoo, once that \"Fish of the\nWind\" wakes up.{PAGE}You're the same as me,\njust a part... of... his...\ndream... you... see...{PAGE}{END}"
  },
  {
   "id": "0B9",
@@ -1119,13 +1119,13 @@
   "id": "0BA",
   "addr": "1C:645C",
   "ja": "ぺっ！　ぺっ！\nこんどこそ　ようしゃしねえぜ！{PAGE}４つにたたんで、ハナかんでやら！\nいくぜ！　ちっこいの！！{PAGE}{END}",
-  "en": ""
+  "en": "Ptooey! Ptooey!\nThis time I'm showin' no mercy!{PAGE}I'll fold you in four and\nblow my nose on you!\nHere I come, pipsqueak!!{PAGE}{END}"
  },
  {
   "id": "0BB",
   "addr": "1C:649D",
   "ja": "ブオッ！　ブオッ！　ブオッ！\nここまでだ！　ムシケラめ！！！{PAGE}「セイレーンのがっき」は、\nキサマには、つかわせん！　　{END}",
-  "en": ""
+  "en": "Bwohh! Bwohh! Bwohh!\nThis is as far as\nyou go, you worm!!!{PAGE}I will not let you use the\n\"Instruments of the Sirens\"!{END}"
  },
  {
   "id": "0BC",
@@ -1137,13 +1137,13 @@
   "id": "0BD",
   "addr": "1C:64DC",
   "ja": "な、なぜだ！キサマがこなければ\nなにも、かわらぬものを・・・{PAGE}「かぜのさかな」は、キサマには\nおこすことは　できぬっ！{PAGE}わすれるなよ・・・　ここが\nユメのなかだということをな・・・{PAGE}{END}",
-  "en": ""
+  "en": "W-why...! Had you not\ncome, nothing need\never have changed...{PAGE}You cannot wake the\n\"Fish of the Wind\"!{PAGE}Do not forget... that this\nplace is inside a dream...{PAGE}{END}"
  },
  {
   "id": "0BE",
   "addr": "1C:653D",
   "ja": "ホホウ！ふしぎのもりに、ようこそ\nめざめをつげし、ゆうしゃどの{PAGE}このしまは、コホリントという\nちずにはけっして、のらぬしまぢゃ{PAGE}ぼうやのせかいと、ちとちがう\nことわりで　なりたっておる。{PAGE}しまからでるのは、むりぢゃのう。\nコホリントじまを、おさめるカミ{PAGE}「かぜのさかな」がねむるかぎり\nそとへのみちは、ひらかれぬ。{PAGE}・・ところで、むらのミナミの\n「テールのほらあな」は、みたか？{PAGE}このもりにある　カギをもって\n「テールのほらあな」にいくがよい{PAGE}「かぜのさかな」は、みておるぞ\n　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "Ho-hoo! Welcome to the\nMysterious Forest, O hero\nwho heralds the awakening!{PAGE}This island is called Koholint.\n'Tis an island that shall\nnever appear on any map.{PAGE}It abides by laws\nsomewhat different from\nthose of your world, lad.{PAGE}Leaving this island is quite\nimpossible, I fear. The god who\nreigns over Koholint Island...{PAGE}So long as the \"Fish of\nthe Wind\" sleeps, the way\nout shall never open.{PAGE}..By the by, have you\nseen the \"Tail Cave\"\nsouth of the village?{PAGE}Take the key that lies\nin this forest and go\nto the \"Tail Cave\".{PAGE}The \"Fish of the\nWind\" is watching you.\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0BF",
@@ -1161,85 +1161,85 @@
   "id": "0C1",
   "addr": "1C:663E",
   "ja": "　ホッ！　そのカギをもって\n「テールのほらあな」にいくがよい{PAGE}そのおくにねむる　がっきを\nみつけだしてみよ！{PAGE}「かぜのさかな」は、まっておるぞ\n　　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "   Hoo! Take that key and\ngo to the \"Tail Cave\".{PAGE}Seek out the instrument\nthat sleeps in its depths!{PAGE}The \"Fish of the\nWind\" is waiting.\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0C2",
   "addr": "1C:669F",
   "ja": "　　ホッホウ！　ホッホウ！\nそれこそ「セイレーンのがっき」！{PAGE}やはり　ぼうやは、ほんものぢゃ！\nかさなるぶれいを、ゆるされよ・・{PAGE}そのがっきは、「かぜのさかな」を\nおこすちからを、もっておる。{PAGE}がっきは、ぜんぶで　８つある。\n８つ　すべてあつめるのぢゃ。{PAGE}ワシは、ぼうやの　ゆくべきみちを\nしめさんがため、つかわされたもの{PAGE}キタにある「ゴポンガのぬま」に\nいきなされ。　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nThat is indeed an\n\"Instrument of the Sirens\"!{PAGE}So you are the true one\nafter all, lad! Forgive\nmy many discourtesies...{PAGE}That instrument holds\nthe power to wake\nthe \"Fish of the Wind\".{PAGE}There are 8 instruments in all.\nYou must gather all 8 of them.{PAGE}I am one who was sent\nto show you, lad, the\npath you must travel.{PAGE}Go now to the \"Goponga\nSwamp\" in the north.\n{X:93}Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0C3",
   "addr": "1C:6760",
   "ja": "　　　ホッホウ！　ホッホウ！\nぶっそうなヤツを、つれとるのう。{PAGE}つぎなる「セイレーンのがっき」は\n「ゴポンガのぬま」ぢゃぞ。{PAGE}　わすれなさるなよ。\n　　　　ホッホウ！　ホッホウ！{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nA dangerous fellow you've\ngot there with you.{PAGE}The next \"Instrument\nof the Sirens\" is in\nthe \"Goponga Swamp\".{PAGE}{X:8}Do not forget it.\n{X:54}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0C4",
   "addr": "1C:67C0",
   "ja": "ホッホウ！「かぜのさかな」は\nこのうえの、タマゴのなかで{PAGE}いつ　おわるともわからぬ\nながい　ユメを、みつづけておる。{PAGE}８つのがっきを、タマゴのまえで\nかなでた、そのときこそ{PAGE}「かぜのさかな」はユメからさめる\nそれが、しまをでる、ただひとつの{PAGE}ほうほうぢゃて・・・\n　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "Hoo-hoo! Up above here, inside\nthe egg, the \"Fish of the Wind\"{PAGE}goes on dreaming a\nlong dream, with no\ntelling when it shall end.{PAGE}When the 8 instruments\nare played before the\negg, only then{PAGE}shall the \"Fish of the Wind\"\nawaken from the dream. And\nthat is the one and only{PAGE}way to leave the island...\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0C5",
   "addr": "1C:6861",
   "ja": "ホホウ！「セイレーンのがっき」は\nいくつ　あつめられたかな？{PAGE}８つのがっきを、かなでるとき\n「かぜのさかな」はめざめるのぢゃ{PAGE}そのときこそ、ぼうやは\nこのしまを、でることになろう。{PAGE}ヤーナさばくにいきなされ。\nすなにすむ、くろきマモノが、{PAGE}ゆくみちの、てがかりとなろう。\n　　　ホッホウ！　ホッホウ！{END}",
-  "en": ""
+  "en": "Ho-hoo! How many\n\"Instruments of the Sirens\"\nhave you gathered?{PAGE}When the 8 instruments\nare played, the \"Fish of\nthe Wind\" shall awaken.{PAGE}And when that time comes,\nlad, you shall leave this island.{PAGE}Go to the Yarna Desert.\nThe black monster that\nlives in the sand{PAGE}shall be a clue to\nthe path ahead.\n{X:54}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0C6",
   "addr": "1C:6900",
   "ja": "　　　ホッホウ！　ホッホウ！\nそのカギは、たきを　のぼりゆく{PAGE}さかなを、あらわしておるのう。\nホッ！やまのたきへむかうのぢゃ！{PAGE}みずが、のぼりつめたなら\nあとは、とびおりるだけぢゃて・・{PAGE}　　　ホッホウ！　ホッホウ！　{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nThat key bears the shape\nof a fish climbing up{PAGE}a waterfall, I see. Hoo! Make\nfor the falls in the mountains!{PAGE}Once the water has risen\nto the very top, all that\nis left is to leap down...{PAGE}{X:27}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0C7",
   "addr": "1C:6970",
   "ja": "ホッホウ！　ここの、すぐ\nキタとミナミに、しんでんがある。{PAGE}まずは、ミナミにむかいなされ。\n「かぜのさかな」と、ゆかりのある{PAGE}あれはてた、こだいのイセキぢゃ。\nそこで、なにをみるのかのう・・{PAGE}　　ホッホウ！　ホッホウ！\n{END}",
-  "en": ""
+  "en": "Hoo-hoo! Just north\nand just south of here,\nthere are temples.{PAGE}First, head for the south.\n'Tis a ruin of ancient\ntimes, fallen to waste,{PAGE}with ties to the \"Fish of\nthe Wind\". What, I wonder,\nshall you see there...{PAGE}{X:27}Hoo-hoo! Hoo-hoo!\n{END}"
  },
  {
   "id": "0C8",
   "addr": "1C:69E1",
   "ja": "・・・このなかにある　セキバンは\nいにしえより、つたわるもの。{PAGE}このしまが「かぜのさかな」の\nユメのなかにあると、しるしておる{PAGE}ゆめか、うつつかなど、だれにも\nたしかめることはできんぢゃろう。{PAGE}タカラのハコは、あけてみなければ\nなかみを　しることができんように{PAGE}ユメも、おきてみるまでは\nユメと、わからんものぢゃ・・・{PAGE}ほんとうのことを、しるものは\n「かぜのさかな」だけなのぢゃよ。{PAGE}・・・しんじるみちを、いきなされ\n　いずれ、こたえはみえてこよう。{PAGE}　　　ホッホウ！　ホッホウ！\n{END}",
-  "en": ""
+  "en": "...The stone tablet\nwithin has been handed\ndown from ancient times.{PAGE}It records that this\nisland is inside the dream\nof the \"Fish of the Wind\".{PAGE}Whether it be dream or\nreality, there is no one\nwho can make certain of it.{PAGE}Just as you cannot know\nwhat is in a treasure\nchest until you open it,{PAGE}a dream, too, cannot be known\nfor a dream until you wake...{PAGE}The only one who knows the\ntruth is the \"Fish of the Wind\".{PAGE}...Walk the path that you\nbelieve in. In time, the\nanswer shall come into view.{PAGE}{X:27}Hoo-hoo! Hoo-hoo!\n{END}"
  },
  {
   "id": "0C9",
   "addr": "1C:6AD2",
   "ja": "マモノたちは「かぜのさかな」の\nめざめを、おそれておる。{PAGE}マモノのちからは　げんじつぢゃ。\nいずれ、しまじゅうをしはいし{PAGE}じゃまなものを、けすぢゃろう。\nそれも、じかんのもんだいぢゃ・・{PAGE}やまのとうへ、むかいなされ！\nトリのごとく、はばたいてな・・{PAGE}　　ホッホウ！　ホッホウ！　　{END}",
-  "en": ""
+  "en": "The monsters fear\nthe awakening of the\n\"Fish of the Wind\".{PAGE}The monsters' power is\nreal. In time they shall\nrule the whole island{PAGE}and wipe out all who\nstand in their way. 'Tis\nonly a matter of time...{PAGE}Head for the tower in the\nmountains! With beating\nwings, like a bird...{PAGE}{X:27}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0CA",
   "addr": "1C:6B62",
   "ja": "ホッホウ！　これより　みちのりは\nさらに　けわしくなるぢゃろう。{PAGE}のこりは　わずか・・ヒガシとニシ\n　このやまの　りょうよくにある。{PAGE}まず　ヒガシのとうをめざすのぢゃ\n・・すべて　ぼうやにかかっておる{PAGE}「かぜのさかな」の　めざめは、\nちかづいておるぞ。　ホッホウ！{END}",
-  "en": ""
+  "en": "Hoo-hoo! From here on, the\nroad shall grow steeper still.{PAGE}Only a few remain... They lie\nin the east and the west, on\neither wing of this mountain.{PAGE}Make first for the\ntower in the east. ..It\nall rests upon you, lad.{PAGE}The awakening of the \"Fish of\nthe Wind\" draws near. Hoo-hoo!{END}"
  },
  {
   "id": "0CB",
   "addr": "1C:6BE2",
   "ja": "　　　ホッホウ！　ホッホウ！\nごぶさたぢゃったのう　ぼうや。{PAGE}マーサのいりえの、ふかみより\n「ナマズのおおぐち」にはいられよ{PAGE}「かぜのさかな」は、ぼうやが\nちかづくにつれ、めざめにむかう{PAGE}あゆみ　つづけなされ・・・\n　　ホッホウ！　ホッホウ！　{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nIt has been quite\nsome time, lad.{PAGE}From the depths of\nMartha's Cove, enter the\n\"Catfish's Great Mouth\".{PAGE}The closer you come, lad,\nthe nearer the \"Fish of\nthe Wind\" draws to waking.{PAGE}Keep on walking...\n{X:54}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0CC",
   "addr": "1C:6C61",
   "ja": "・・・あのむすめ、タマゴのまえで\nめざめのうたを　うたったのぢゃ{PAGE}「かぜのさかな」のうたは、\nめざめをつげるうた・・・・{PAGE}まさかマリンは「かぜのさかな」を\nおこそうと・・・{PAGE}ホッホウ！　つぎなるがっきは\nニシのやまの「カメイワ」ぢゃ！！{PAGE}カメのかたちをした　いわに\nいぶきを、ふきこみ{PAGE}おそれず　ゆうきをしめすのぢゃ！\n「かぜのさかな」は　まっておるぞ{PAGE}{END}",
-  "en": ""
+  "en": "...That girl sang the Song of\nAwakening before the egg.{PAGE}The song of the \"Fish of\nthe Wind\" is the song that\nheralds the awakening...{PAGE}Can it be that Marin meant to\nwake the \"Fish of the Wind\"...{PAGE}Hoo-hoo! The next instrument\nis at \"Turtle Rock\", in the\nmountains of the west!!{PAGE}Breathe life into the rock that\nhas the shape of a turtle,{PAGE}and show your courage\nwithout fear! The \"Fish\nof the Wind\" is waiting.{PAGE}{END}"
  },
  {
   "id": "0CD",
   "addr": "1C:6D22",
   "ja": "ホッホウ！　「かぜのさかな」は\nタマゴのなかで、まっておる。{PAGE}さあ！カラのなかにはいるのじゃ！\n　　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "Hoo-hoo! The \"Fish of the\nWind\" is waiting inside the egg.{PAGE}Now! Enter into the shell!\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0CE",
   "addr": "1C:6D63",
   "ja": "　　　ホッホウ！　ホッホウ！\n{PAGE}ぼうや・・・いや{NAME}どの！\nよくぞ、あくむにうちかった！{PAGE}その、ちえ　ちから　ゆうきは、\nまこと、ゆうしゃの　あかしぢゃ！{PAGE}　・・・・　・・・・　・・・・\n　・・・・　・・・・　・・・・{PAGE}わしは「かぜのさかな」の\nこころの、ひとつなのぢゃ。{PAGE}「かぜのさかな」が、ねむるあいだ\nユメのせかいを　まもることが{PAGE}わしの　やくめぢゃった。\n・・・ぢゃが、あるとき{PAGE}ユメのさけめから　あくむがめばえ\nしまを、むしばみだしたのぢゃ。{PAGE}・・・そこへ、めざめのししゃ\nつまり{NAME}どのが、こられた{PAGE}わしは、しんじておった。おぬしは\nあくむに　まけることのない{PAGE}つよい、ゆうきのもちぬしぢゃとな\n　　ホッホウ！　ホッホウ！{PAGE}ありがとう{NAME}どの・・・\nこれで、わしのやくめは　おわった{PAGE}「かぜのさかな」にかえるとしよう\nさらばぢゃ！　　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\n{PAGE}Lad... nay, Sir {NAME}!\nWell have you triumphed\nover the Nightmares!{PAGE}That wisdom, that strength,\nthat courage: truly they\nare the proof of a hero!{PAGE}{X:39}....   ....   ....\n{X:39}....   ....   ....{PAGE}I am one part of the heart\nof the \"Fish of the Wind\".{PAGE}To guard the world of\ndreams while the \"Fish\nof the Wind\" slept:{PAGE}that was the duty given to me.\n...But there came a time{PAGE}when Nightmares sprang from\na rift in the dream and began\nto eat away at the island.{PAGE}...And then came the herald\nof the awakening. That is\nto say, you, Sir {NAME}.{PAGE}I believed in you. I knew\nyou for one of mighty\ncourage, who would{PAGE}never lose to the Nightmares.\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}Thank you, Sir {NAME}... With\nthis, my duty is at an end.{PAGE}I shall now return to\nthe \"Fish of the Wind\".\nFarewell! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0CF",
@@ -1251,13 +1251,13 @@
   "id": "0D0",
   "addr": "1C:6F04",
   "ja": "　・・・・　・・・・　・・・・\n・・わたしは、かぜのさかな・・・{PAGE}・・・ねむりについて、いったい\nどれくらいときがたったのか・・・{PAGE}・・・はじめ、わたしは・・・\nタマゴのユメを、みていた・・・{PAGE}やがて、タマゴのまわりに　しまが\nでき、ひとや、どうぶつが、うまれ{PAGE}・・・せかいが　うまれた・・・\n{PAGE}　・・・・　・・・・　・・・・\n　・・・・　・・・・　・・・・{PAGE}だが、ユメは　さめるもの\nそれが、しぜんのさだめなのだ。{PAGE}わたしが、めざめると、\nコホリントじまはきえるだろう{PAGE}しかし、このしまの　おもいでは\nげんじつとして、こころにのこる。{PAGE}そして・・・キミはいつか\nこのしまを　おもいだすだろう。{PAGE}この　おもいでこそ、ほんとうの\nユメのせかいでは、ないだろうか{PAGE}　・・・・　・・・・　・・・・\nありがとう　{NAME}・・・・{PAGE}　　　　ときはみちた！\n　　　ともにめざめよう！！{PAGE}{END}",
-  "en": ""
+  "en": "{X:39}....   ....   ....\n..I am the Fish of the Wind...{PAGE}...How much time can have\ngone by since I fell asleep...{PAGE}...In the beginning, I...\nwas dreaming of an egg...{PAGE}By and by, an island formed\naround the egg, and people\nand animals were born...{PAGE}...a world was born...\n{PAGE}{X:39}....   ....   ....\n{X:39}....   ....   ....{PAGE}But a dream is a thing\none wakes from. That\nis the way of nature.{PAGE}When I awaken, Koholint\nIsland will surely vanish.{PAGE}Yet the memories of this\nisland will stay in our\nhearts as something real.{PAGE}And one day... you will\nsurely remember this island.{PAGE}Is it not these very\nmemories that are the\ntrue world of dreams?{PAGE}{X:39}....   ....   ....\nThank you, {NAME}...{PAGE}{X:25}The time has come!\n{X:13}Let us awaken together!!{PAGE}{END}"
  },
  {
   "id": "0D1",
   "addr": "1C:70A5",
   "ja": "　　さあ！　かなでるのだ！\n　　　　めざめのうたを！{PAGE}{END}",
-  "en": ""
+  "en": "{X:40}Now! Play it!\n{X:15}The Song of Awakening!{PAGE}{END}"
  },
  {
   "id": "0D2",
@@ -1269,7 +1269,7 @@
   "id": "0D3",
   "addr": "1C:70C6",
   "ja": "　　　　にんぎょぞう{END}",
-  "en": ""
+  "en": "{X:32}Mermaid Statue{END}"
  },
  {
   "id": "0D4",
@@ -1287,7 +1287,7 @@
   "id": "0D6",
   "addr": "1C:70D1",
   "ja": "・・・・・・{NAME}よ\nよくぞ　あくむに　うちかった！{PAGE}　　　　あがってきなさい。{END}",
-  "en": ""
+  "en": "......{NAME}.\nWell have you triumphed\nover the Nightmares!{PAGE}{X:33}Come up to me.{END}"
  },
  {
   "id": "0D7",
@@ -1299,115 +1299,115 @@
   "id": "0D8",
   "addr": "1C:70FF",
   "ja": "なっ！　なにみてるザンス！\nショゲーーッ！　もっもしやっ？{PAGE}「みとおしレンズ」ザンスね？！\nヤメテーッ！　ミーをみるのはっ！{PAGE}{END}",
-  "en": ""
+  "en": "Zut! What iz ze monsieur\nstaring at! Sheeeeesh!\nC-could it be?{PAGE}Zat iz ze \"See-Through\nLens\", non?! Stooop!\nDo not look at moi!{PAGE}{END}"
  },
  {
   "id": "0D9",
   "addr": "1C:7140",
   "ja": "　　ホッホウ！　ホッホウ！\nぼうやが、そのつるぎの　あるじか{PAGE}ホホウ　なるほど　なるほど\nマモノどもが　あばれだすわけぢゃ{PAGE}「かぜのさかな」のめざめをつげる\nししゃが　あらわれたのぢゃからな{PAGE}「かぜのさかな」を、おこさねば\nそのししゃは、しまからでれぬとか{PAGE}ホッ！　むらの　キタにある\nふしぎのもりまで　くるがよい。{PAGE}まっておるぞ・・・\n　　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": ""
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nSo the owner of that\nsword is you, lad?{PAGE}Ho-hoo... I see, I see. Small\nwonder that the monsters\nhave begun to run wild,{PAGE}for the herald who announces\nthe awakening of the \"Fish of\nthe Wind\" has appeared.{PAGE}Unless he wakes the \"Fish of\nthe Wind\", that herald cannot\nleave the island, they say.{PAGE}Hoo! Come to the\nMysterious Forest, to\nthe north of the village.{PAGE}I shall be waiting for you...\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0DA",
   "addr": "1C:7201",
   "ja": "　　　ウゴゴ！ウゴゴ！\nジャマゲジッ！　メザワリゲジッ！{PAGE}{END}",
-  "en": ""
+  "en": "{X:26}Oogogoh! Oogogoh!\nIN MY WAY, CREEPY-CRAWL!\nEYESORE, CREEPY-CRAWL!{PAGE}{END}"
  },
  {
   "id": "0DB",
   "addr": "1C:7222",
   "ja": "ゲロゲロ！ボーカルの　マムーだ！\nあんた、ミュージックの　イロハも{PAGE}しらねえツラだな。　チッチッチッ\nフエもって　でなおしてきなっ！{END}",
-  "en": ""
+  "en": "Ribbit ribbit! Mamu, on vocals!\nBy the look of that mug,{PAGE}you don't know the ABCs of\nmusic. Tsk tsk tsk. Come back\nwhen you've got a flute!{END}"
  },
  {
   "id": "0DC",
   "addr": "1C:7262",
   "ja": "ゲロゲロ。ボーカルの　マムーだ！\nここらじゃ　しらないヤツはいねえ{PAGE}オレっちの　たましいの　うたを\nききたいのかい？　チッチッチッ{PAGE}オレっちバンドは、やすいしごとは\nおことわりだぜ　ベイビー！{PAGE}まあ、１きょく\n３００ルピーって　とこだな。{PAGE}どうすんだ？\n　　　　はらう　　さいなら{ASK}",
-  "en": ""
+  "en": "Ribbit ribbit. Mamu, on vocals!\nThere's nobody 'round these\nparts who don't know me.{PAGE}You wanna hear the\nsong of my soul, do ya?\nTsk tsk tsk.{PAGE}My band don't take\ncheap gigs, baby!{PAGE}Well, let's see. For one\nsong, call it 300 Rupees.{PAGE}So what'll it be?\n{1}Pay up{2}So long{ASK}"
  },
  {
   "id": "0DD",
   "addr": "1C:7300",
   "ja": "センキュウ！！ありがとおっ！！！\nゲロッゲーーーロ！！{PAGE}{END}",
-  "en": ""
+  "en": "Sank yooou!! Thank youuu!!!\nRibbit-riiiiibbit!!{PAGE}{END}"
  },
  {
   "id": "0DE",
   "addr": "1C:7321",
   "ja": "わりいな。　オレっちバンドは\nボランティアは　しねえんだ。{PAGE}{END}",
-  "en": ""
+  "en": "Sorry, pal. My band don't\ndo no volunteer work.{PAGE}{END}"
  },
  {
   "id": "0DF",
   "addr": "1C:7342",
   "ja": "「カエルのソウル」をおぼえた！\nたましいを　ゆさぶる　うただぜ！{PAGE}こいつのネイロで、いのちのない\nものに　たましいをいれよう！！{PAGE}{END}",
-  "en": ""
+  "en": "You learned the \"Soul\nof the Frog\"! It's a song\nthat shakes the soul!{PAGE}Let its sound put a soul into\nthings that have no life!!{PAGE}{END}"
  },
  {
   "id": "0E0",
   "addr": "1C:7383",
   "ja": "このうたを　うたやあ　たましい\nビンビンだぜ！　ニーチャン。{PAGE}{END}",
-  "en": ""
+  "en": "Play this song an' your\nsoul'll be buzzin', brother!{PAGE}{END}"
  },
  {
   "id": "0E1",
   "addr": "1C:73A4",
   "ja": "ヤイッ！こぞう、よくもオレサマを\nめざめさせてくれたなっ！{PAGE}・・・どうもありがとう\nおれいをしてやる、かくごしやがれ{PAGE}・・・よろしいですか？\n{END}",
-  "en": ""
+  "en": "Hey! Kid! How dare you\ngo and wake me up!{PAGE}...Thank you very much.\nI'll pay you back for that, so\nyou'd better brace yourself!{PAGE}...If that's quite\nall right with you?\n{END}"
  },
  {
   "id": "0E2",
   "addr": "1C:73F5",
   "ja": "じゃあ、まほうのこなをもっと\nもてるように　してやる！イヒヒッ{PAGE}よろしいですか？\n　　　　いいぞ　　かんべんして！{PAGE}{ASK}",
-  "en": ""
+  "en": "Then I'll make you able\nto carry more Magic\nPowder! Eee-hee-hee!{PAGE}Is that all right with you?\n{1}Go ahead{2}Spare me!{PAGE}{ASK}"
  },
  {
   "id": "0E3",
   "addr": "1C:7436",
   "ja": "じゃあ、バクダンをもっと\nもてるように　してやる！イヒヒッ{PAGE}よろしいですか？\n　　　　いいぞ　　かんべんして！{PAGE}{ASK}",
-  "en": ""
+  "en": "Then I'll make you\nable to carry more\nBombs! Eee-hee-hee!{PAGE}Is that all right with you?\n{1}Go ahead{2}Spare me!{PAGE}{ASK}"
  },
  {
   "id": "0E4",
   "addr": "1C:7477",
   "ja": "じゃあ、や　をもっともっと\nもてるように　してやる！イヒヒッ{PAGE}よろしいですか？\n　　　　いいぞ　　かんべんして！{PAGE}{ASK}",
-  "en": ""
+  "en": "Then I'll make you able\nto carry more and more\nArrows! Eee-hee-hee!{PAGE}Is that all right with you?\n{1}Go ahead{2}Spare me!{PAGE}{ASK}"
  },
  {
   "id": "0E5",
   "addr": "1C:74B8",
   "ja": "イヒヒッ！ざまあみやがれ！\nもてるかずが、ふえてしまったぞ！{PAGE}じゃあ、ゲンキでね・・・\nまた、あおうぞっ！{END}",
-  "en": ""
+  "en": "Eee-hee-hee! Serves\nyou right! Now you can\ncarry more than before!{PAGE}Well then, take care of\nyourself... Let's meet again!{END}"
  },
  {
   "id": "0E6",
   "addr": "1C:74F2",
   "ja": "？？　カベに　えがほってある。\n・・・くらくて、よくみえない。{PAGE}{END}",
-  "en": ""
+  "en": "?? There are pictures\ncarved into the wall. ...It's\ntoo dark to see them well.{PAGE}{END}"
  },
  {
   "id": "0E7",
   "addr": "1C:7513",
   "ja": "「コレニ　フレシ　モノニツグ\n　コホリントハ　シマニ　アラズ{PAGE}　ソラ　ウミ　ヤマ　ヒト　マモノ\n　ミナ　スベテ　ツクリモノナリ{PAGE}　カゼノサカナノ　ミテイル\n　ユメ　ノ　セカイ　ナリ{PAGE}　カゼノサカナ　メザメル　トキ\n　コホリントハ　アワ　ト　ナル{PAGE}　ワレ　ナガレツキシ　モノニ\n　シンジツ　ヲ　ツタエル」{PAGE}？？　つくりもの・・・・？\n{END}",
-  "en": ""
+  "en": "\"TO ALL WHO TOUCH\nTHIS, I DECLARE:\nKOHOLINT IS NO ISLAND.{PAGE}SKY, SEA, MOUNTAIN, MAN,\nMONSTER: EVERY ONE OF\nTHEM IS A THING MADE UP.{PAGE}THIS IS THE WORLD OF\nA DREAM SEEN BY THE\nFISH OF THE WIND.{PAGE}WHEN THE FISH OF THE\nWIND AWAKENS, KOHOLINT\nSHALL TURN TO FOAM.{PAGE}TO THE ONE WASHED ASHORE,\nI IMPART THE TRUTH.\"{PAGE}?? A thing made up....?\n{END}"
  },
  {
   "id": "0E8",
   "addr": "1C:75C4",
   "ja": "「おうごんのはっぱ」をみつけた！\nスタートボタンでかくにんしよう！{PAGE}{END}",
-  "en": ""
+  "en": "You found a \"Golden\nLeaf\"! Check it with\nthe START button!{PAGE}{END}"
  },
  {
   "id": "0E9",
   "addr": "1C:75E5",
   "ja": "つ、つ、ついに、さいごの１まいを\nてにいれちゃったぜーーっ！・・・{PAGE}じゃ、とりあえずリチャードのとこ\nもっていって、カギのこと　きこう{PAGE}{END}",
-  "en": ""
+  "en": "A-a-at last, you've got hold\nof the very last leaf!!...{PAGE}So for now, take them\nto Richard and ask him\nabout the key.{PAGE}{END}"
  },
  {
   "id": "0EA",
   "addr": "1C:7626",
   "ja": "まもりのきのみを　てにいれた！\nテキからのダメージをはんげんする{PAGE}{END}",
-  "en": ""
+  "en": "You got the Nut of Protection!\nIt halves the damage you\ntake from enemies.{PAGE}{END}"
  },
  {
   "id": "0EB",
@@ -1425,649 +1425,649 @@
   "id": "0ED",
   "addr": "1C:7647",
   "ja": "かがみのたてを　てにいれた！\nふせげなかったビームもはねかえせ{PAGE}{END}",
-  "en": ""
+  "en": "You got the Mirror Shield!\nIt throws back even beams\nyou couldn't block before!{PAGE}{END}"
  },
  {
   "id": "0EE",
   "addr": "1C:7668",
   "ja": "パワフルブレスレットをてにいれた\nこんどは、ゾウだってかつげるぞ！{PAGE}{END}",
-  "en": ""
+  "en": "You got the Powerful\nBracelet! Now you could\neven lift an elephant!{PAGE}{END}"
  },
  {
   "id": "0EF",
   "addr": "1C:7689",
   "ja": "ヒミツのカイがらをてにいれた！\nたくさんあつめていいものもらおう{PAGE}{END}",
-  "en": ""
+  "en": "You got a Secret Seashell!\nCollect lots of them and\nget something good!{PAGE}{END}"
  },
  {
   "id": "0F0",
   "addr": "1C:76AA",
   "ja": "１００ルピーでイカダにのるかい？\n　　　　のる　　　いやだ{ASK}",
-  "en": ""
+  "en": "Want to ride the\nraft for 100 Rupees?\n{1}Ride{2}No way{ASK}"
  },
  {
   "id": "0F1",
   "addr": "1C:76C7",
   "ja": "よし！　おもてに　だしといたから\nぞんぶんに　たのしんでチョーダイ{PAGE}{END}",
-  "en": ""
+  "en": "All right! It's waiting for\nyou out front, so enjoy it\nto your heart's content!{PAGE}{END}"
  },
  {
   "id": "0F2",
   "addr": "1C:76E8",
   "ja": "　　　　しんでんのたき{END}",
-  "en": ""
+  "en": "{X:39}Temple Falls{END}"
  },
  {
   "id": "0F3",
   "addr": "1C:76F4",
   "ja": "　　　　しんでんのみなみ{END}",
-  "en": ""
+  "en": "{X:22}South of the Temple{END}"
  },
  {
   "id": "0F4",
   "addr": "1C:7701",
   "ja": "　　　どうぶつむらいりぐち{END}",
-  "en": ""
+  "en": "{X:17}Animal Village Entrance{END}"
  },
  {
   "id": "0F5",
   "addr": "1C:770F",
   "ja": "われらは、あくむのなかより\nうまれ　いでしもの・・・・{PAGE}ユメという　とざされた　せかいに\nちつじょを　きずくがため、{PAGE}「かぜのさかな」に、えいえんの\nねむりを　あたえた・・・・{PAGE}これで、めざめによって　しまが\nきえてしまうことはない。{PAGE}われわれこそ、カミなのだ！\n・・・・・・・・・・・・・・・・{PAGE}・・・だが、おまえは、きた・・・\nわれらの　じゃまをしになっ！{PAGE}クックックッ。　おまえには、\nわれらを　たおすことは　できぬ！{PAGE}　　　　　いくぞ！！\n{PAGE}{END}",
-  "en": ""
+  "en": "We are beings who were born\nforth from a nightmare...{PAGE}To build order in the closed\nworld that is called a dream,{PAGE}we bestowed eternal sleep\nupon the \"Fish of the Wind\"...{PAGE}Now the island will\nnever vanish because\nof its awakening.{PAGE}It is we who are the gods!\n................{PAGE}...But then, you came...\nto get in our way!{PAGE}Kuk-kuk-kuk. You\ncannot defeat us!{PAGE}{X:34}Here we come!!\n{PAGE}{END}"
  },
  {
   "id": "0F6",
   "addr": "1C:7810",
   "ja": "きえてしまう・・・こわれてしまう\nわれらのしまが　われらのせかいが{PAGE}・・わ・れ・ら・の・し・ま・・・\n{PAGE}・・・・わ・・・れ・・・ら・・・\n{PAGE}・　・　・　・　・　・　・　・\n{PAGE}{END}",
-  "en": ""
+  "en": "It vanishes... It crumbles...\nOur island... Our world...{PAGE}..O.. u.. r... i.. s.. l.. a.. n.. d...\n{PAGE}.... O ... u ... r ...\n{PAGE}.  .  .  .  .  .  .  .\n{PAGE}{END}"
  },
  {
   "id": "0F7",
   "addr": "1C:7891",
   "ja": "キャーーッ！　ねえねえ{NAME}\nやっていい！？　やっていい！？{PAGE}どうしよう？\n　　　　いいよ　　ダーメ！{PAGE}{ASK}",
-  "en": ""
+  "en": "Eeeeek! Hey, hey, {NAME}!\nCan I try it!? Can I try it!?{PAGE}What will you do?\n{1}Okay{2}No way!{PAGE}{ASK}"
  },
  {
   "id": "0F8",
   "addr": "1C:78D2",
   "ja": "やりたい！　やりたい！！\n　　　　いいよ　　しょうがねえな{PAGE}{ASK}",
-  "en": ""
+  "en": "I wanna try! I wanna try!!\n{1}Okay{2}Oh, all right{PAGE}{ASK}"
  },
  {
   "id": "0F9",
   "addr": "1C:78F3",
   "ja": "いいウデ　してんじゃねーか。\nオメーさては・・・プロだなっ！？{PAGE}プロは　おことわりだよっ！！\nけーーんなっ！！　　ケッ！{PAGE}{END}",
-  "en": ""
+  "en": "You've got a real good\narm there. Don't tell\nme, pal... you're a pro!?{PAGE}We don't serve pros here!!\nGet ouuutta here!! Tch!{PAGE}{END}"
  },
  {
   "id": "0FA",
   "addr": "1C:7934",
   "ja": "　　　　　イヤーン！\n　　　　　　　　　　　　　　　{END}",
-  "en": ""
+  "en": "{X:40}Eeek, don't!\n{END}"
  },
  {
   "id": "0FB",
   "addr": "1C:7954",
   "ja": "　　　　　カバーン！\n{PAGE}{END}",
-  "en": ""
+  "en": "{X:24}Don't be hippo-silly!\n{PAGE}{END}"
  },
  {
   "id": "0FC",
   "addr": "1C:7975",
   "ja": "これは、タンスではありません\nえっ？　しってるって？　あっそう{PAGE}{END}",
-  "en": ""
+  "en": "This is not a dresser.\nHuh? You knew that? Oh, right.{PAGE}{END}"
  },
  {
   "id": "0FD",
   "addr": "1C:7996",
   "ja": "{NAME}はタンスをしらべた。\n{PAGE}ウーン　なかなか　いいタンスだ。\n{END}",
-  "en": ""
+  "en": "{NAME} searched the dresser.\n{PAGE}Hmmm, it's quite a fine dresser.\n{END}"
  },
  {
   "id": "0FE",
   "addr": "1C:79C7",
   "ja": "ほれっ　できあがりじゃ！\nかいすうに、きをつけてつかえよ。{PAGE}まずは、このへやのどれかに\nふりかけてごらん・・・。{END}",
-  "en": ""
+  "en": "There, it's done!\nMind how many\ntimes ye use it, now.{PAGE}First, try sprinkling\nsome on one of the\nthings in this room...{END}"
  },
  {
   "id": "0FF",
   "addr": "1C:7A04",
   "ja": "てい！　ひとのタンスをかってに\n・・・そんなことどこでおぼえただ{PAGE}{END}",
-  "en": ""
+  "en": "Hey! Openin' folks' dressers\nwithout askin'... Where'd\nya learn a thing like that?{PAGE}{END}"
  },
  {
   "id": "100",
   "addr": "1D:4000",
   "ja": "「まんげつのバイオリン」だっ！{END}",
-  "en": ""
+  "en": "It's the \"Violin of\nthe Full Moon\"!{END}"
  },
  {
   "id": "101",
   "addr": "1D:4010",
   "ja": "「まきがいのホルン」をみつけた！\n{END}",
-  "en": ""
+  "en": "You found the \"Horn\nof the Spiral Shell\"!{END}"
  },
  {
   "id": "102",
   "addr": "1D:4021",
   "ja": "「うみゆりのベル」をてにいれた！\n{END}",
-  "en": ""
+  "en": "You got the \"Bell\nof the Sea Lily\"!{END}"
  },
  {
   "id": "103",
   "addr": "1D:4032",
   "ja": "「しおさいのハープ」をみつけた！\n{END}",
-  "en": ""
+  "en": "You found the \"Harp\nof the Roaring Tide\"!{END}"
  },
  {
   "id": "104",
   "addr": "1D:4043",
   "ja": "「あらしのマリンバ」をみつけた！\n{END}",
-  "en": ""
+  "en": "You found the\n\"Marimba of the Storm\"!{END}"
  },
  {
   "id": "105",
   "addr": "1D:4054",
   "ja": "「さんごのトライアングル」だっ！\n{END}",
-  "en": ""
+  "en": "It's the \"Triangle of Coral\"!{END}"
  },
  {
   "id": "106",
   "addr": "1D:4065",
   "ja": "「ゆうなぎのオルガン」をみつけた\n{END}",
-  "en": ""
+  "en": "You found the \"Organ\nof the Evening Calm\"!{END}"
  },
  {
   "id": "107",
   "addr": "1D:4076",
   "ja": "「えんらいのドラム」をみつけた！\n{END}",
-  "en": ""
+  "en": "You found the \"Drum\nof Distant Thunder\"!{END}"
  },
  {
   "id": "108",
   "addr": "1D:4087",
   "ja": "しゃしんスキスキしゃしんやさん！\nうるりらさんが　きになるのかい？{PAGE}{END}",
-  "en": ""
+  "en": "I'm the photo-loving, photo-\nloving photographer! Curious\nabout old Ururira, are you?{PAGE}{END}"
  },
  {
   "id": "109",
   "addr": "1D:40A8",
   "ja": "だいめい「げきしゃ！{NAME}は\nうるりらの　ヒミツを　みた！」{END}",
-  "en": ""
+  "en": "Title: \"Shock Shot! {NAME}\nSaw Ururira's Secret!\"{END}"
  },
  {
   "id": "10A",
   "addr": "1D:40C8",
   "ja": "それじゃ　みつかるまえに\n{NAME}もにげろよ！じゃっ{END}",
-  "en": ""
+  "en": "Well then, you run for it too,\n{NAME}, before we're caught!\nBye now!{END}"
  },
  {
   "id": "10B",
   "addr": "1D:40E7",
   "ja": "それじゃ、げんぞうしときますから\nできたしゃしんも　みにきてね！{END}",
-  "en": ""
+  "en": "Okay, I'll get it developed,\nso come and see the\nfinished photo, too!{END}"
  },
  {
   "id": "10C",
   "addr": "1D:4107",
   "ja": "しゃしんスキスキしゃしんやさん！\nしゃしん　とらせて！{PAGE}　　　　とって　　ヤダ！{ASK}",
-  "en": ""
+  "en": "I'm the photo-loving,\nphoto-loving photographer!\nLet me take your photo!{PAGE}{1}Go ahead{2}No way!{ASK}"
  },
  {
   "id": "10D",
   "addr": "1D:4134",
   "ja": "じゃ、おくにいって！マクのまえ！\n{END}",
-  "en": ""
+  "en": "Right, then go to the back!\nStand in front of the curtain!{END}"
  },
  {
   "id": "10E",
   "addr": "1D:4145",
   "ja": "まだ　とってないよ・・・\nさつえいは、マクのまえだよ！{PAGE}{END}",
-  "en": ""
+  "en": "I haven't taken it\nyet... Photos are taken\nin front of the curtain!{PAGE}{END}"
  },
  {
   "id": "10F",
   "addr": "1D:4166",
   "ja": "だいめい「ゆうしゃ、ここにたつ」\n　　　　　はい、チーズ！{PAGE}{END}",
-  "en": ""
+  "en": "Title: \"Here Stands a Hero\"\n{X:57}Okay, say cheese!{PAGE}{END}"
  },
  {
   "id": "110",
   "addr": "1D:4187",
   "ja": "くちばしのない　せきぞうがなにか\nをいっている。・・・ききとれない{PAGE}{END}",
-  "en": ""
+  "en": "A statue without a beak\nis saying something.\n...You can't make it out.{PAGE}{END}"
  },
  {
   "id": "111",
   "addr": "1D:41A8",
   "ja": "はこのなかみは、おれさまがいただ\nいた！ほしけりゃつかまえてみな！{PAGE}　　　マスタースタルフォン　{ICON:DC}{END}",
-  "en": ""
+  "en": "What was in this chest is\nall mine now! If you want\nit, try and catch me!{PAGE}{X:24}Master Stalfos  {ICON:DC}{END}"
  },
  {
   "id": "112",
   "addr": "1D:41D8",
   "ja": "ゲッ！　みつかっちまった！\nしつこいヤローだぜ！{END}",
-  "en": ""
+  "en": "Yikes! You found me!\nYou just don't know\nwhen to quit, do you!{END}"
  },
  {
   "id": "113",
   "addr": "1D:41F3",
   "ja": "チークショーッ！　かなわねーや！\nここはひとまず、たいさんするぜ！{PAGE}{END}",
-  "en": ""
+  "en": "Daaaamn it! I'm no\nmatch for you! For now\nI'm beating a retreat!{PAGE}{END}"
  },
  {
   "id": "114",
   "addr": "1D:4214",
   "ja": "ゲゲッ！またきやがった！\nホントにあきらめのわるいヤローだ{PAGE}そのせいかく、おれさまがなおして\nやるぜーっ！{END}",
-  "en": ""
+  "en": "Yiiikes! You again! You\nreally don't know how\nto give up, do you!{PAGE}I'll cure you of\nthat habit, I will!{END}"
  },
  {
   "id": "115",
   "addr": "1D:424B",
   "ja": "　ココホレ　バウッ！　バウッ！{END}",
-  "en": ""
+  "en": "{X:12}DIG HERE! WOOF! WOOF!{END}"
  },
  {
   "id": "116",
   "addr": "1D:425B",
   "ja": "にんぎょのウロコを　カケてる\nところに　はめこんだ！{PAGE}{END}",
-  "en": ""
+  "en": "You fitted the mermaid's\nscale into the spot\nwhere one was missing!{PAGE}{END}"
  },
  {
   "id": "117",
   "addr": "1D:427C",
   "ja": "・・・　つりをするときと　・・・\nカッコつけるときは・・・アップ{PAGE}もっと・・・まわりを・・・よく\nみなくちゃ　だめだよ！　アップ{END}",
-  "en": ""
+  "en": "... When you're fishing...\n... and when you want\nto look cool... it's up.{PAGE}You've got to... take a\nbetter look... around you! Up.{END}"
  },
  {
   "id": "118",
   "addr": "1D:42BC",
   "ja": "にいちゃん！セーブがしたいときは\nぜんぶのボタンをどうじにおすんだ{PAGE}でも、おいらこどもだから、なんの\nことやら、さっぱりわかんないや。{PAGE}{END}",
-  "en": ""
+  "en": "Hey, mister! When you want\nto save, you push all the\nbuttons at the same time.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
  },
  {
   "id": "119",
   "addr": "1D:42FD",
   "ja": "セーブごのさいスタートは、さいご\nにくぐった、でいりぐちらしいけど{PAGE}でも、おいらこどもだから、なんの\nことやら、さっぱりわかんないや。{PAGE}{END}",
-  "en": ""
+  "en": "After a save, you start\nagain at the last doorway\nyou went through, they say.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
  },
  {
   "id": "11A",
   "addr": "1D:433E",
   "ja": "このしまの、ちずをみるときはね\nセレクトボタンをおすんだってさ。{PAGE}でも、おいらこどもだから、なんの\nことやら、さっぱりわかんないや。{PAGE}{END}",
-  "en": ""
+  "en": "When you want to look at the\nmap of this island, they say\nyou push the SELECT button.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
  },
  {
   "id": "11B",
   "addr": "1D:437F",
   "ja": "ハートがなくなりそうなときは、\nいえやどうくつに、はいるといいよ{PAGE}でも、おいらこどもだから、なんの\nことやら、さっぱりわかんないや。{PAGE}{END}",
-  "en": ""
+  "en": "When your hearts are\nalmost gone, it's good to\ngo into a house or a cave.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
  },
  {
   "id": "11C",
   "addr": "1D:43C0",
   "ja": "ねえ、にいちゃん。マリンのこと\nどう　おもってるのさあ？{PAGE}でも、おいらこどもだからさっぱり\nわからんことにしとくよ。{END}",
-  "en": ""
+  "en": "Hey, mister. So what do\nyou think of Marin, huh?{PAGE}But I'm just a kid, so let's\nsay I haven't got a clue.{END}"
  },
  {
   "id": "11D",
   "addr": "1D:43FD",
   "ja": "にいちゃんは、どっからきたの？\n・・・しまのそとっ？！{PAGE}「そと」ってなあに？\nおいら、かんがえたこともねえや。{PAGE}{END}",
-  "en": ""
+  "en": "Where'd you come\nfrom, mister?\n...Outside the island?!{PAGE}What's \"outside\"?\nI've never even\nthought about it.{PAGE}{END}"
  },
  {
   "id": "11E",
   "addr": "1D:443E",
   "ja": "タマランチやまのせいなるたまご。\n「かぜのさかな」はそのなかで、{PAGE}ねむってるんだってさ。　なぜ？\nおいらも、そんなことしらないよ。{PAGE}{END}",
-  "en": ""
+  "en": "The Sacred Egg on Mount\nTamaranch. The \"Fish of\nthe Wind\" is sleeping{PAGE}inside of it, they say. Why?\nHow should I know?{PAGE}{END}"
  },
  {
   "id": "11F",
   "addr": "1D:447F",
   "ja": "えっ？　おいらたちは、いつから\nこのしまにすんでるかって・・・？{PAGE}「いつ」ってなんだろ？\nそんなこと、わかんねえや。{END}",
-  "en": ""
+  "en": "Huh? Since when have we\nbeen living on this island...?{PAGE}What does \"when\" mean?\nI haven't got a clue.{END}"
  },
  {
   "id": "120",
   "addr": "1D:44BD",
   "ja": "マリンは　いつもすなはまへいって\nひとりで　うみをみてるんだ。{PAGE}なんでかな・・おいらこどもだから\nわかんないや。　{END}",
-  "en": ""
+  "en": "Marin's always going to\nthe beach and looking\nout at the sea all alone.{PAGE}I wonder why.. I'm just a\nkid, so I haven't got a clue.{END}"
  },
  {
   "id": "121",
   "addr": "1D:44F6",
   "ja": "　ヒュー！ヒュー！ヒュー！\nネエネエ　ふたりでどこいくの？{PAGE}おいら　こどもだから、わかんない\nことにしとくよ。{END}",
-  "en": ""
+  "en": "{X:8}Woo! Woo! Woooo!\nHey, hey, where are you\ntwo off to together?{PAGE}I'm just a kid, so let's\nsay I haven't got a clue.{END}"
  },
  {
   "id": "122",
   "addr": "1D:452F",
   "ja": "　ネエ　ネエ　にいちやん！\nそこの　ユメのほこら　なんだけど{PAGE}なかに{ICON:DB}{ICON:DB}{ICON:DB}が　あるんだけどサァ\n　　・・・　・・・　・・・{PAGE}おいらこどもだから　これいじょう\nいわないことにするよ。{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}Hey, hey, mister!\nAbout that Dream\nShrine over there...{PAGE}Inside it there's\n{ICON:DB}{ICON:DB}{ICON:DB}, you know...\n{X:8}...   ...   ...{PAGE}I'm just a kid, so I'll make sure\nnot to say any more than that.{PAGE}{END}"
  },
  {
   "id": "123",
   "addr": "1D:4590",
   "ja": "あれっ？　マリンちゃん　いないね\n・・・　どうしたんだろ？{PAGE}{END}",
-  "en": ""
+  "en": "Huh? Marin's not\nhere... I wonder what's\nhappened to her?{PAGE}{END}"
  },
  {
   "id": "124",
   "addr": "1D:45B1",
   "ja": "これは、スゴイおおものだ！\nちょうどいい！　しゃしんやさん、{PAGE}わしらを　１まいとってくれ！さあ\n{NAME}も　ポーズをとるのだ！{PAGE}{END}",
-  "en": ""
+  "en": "This is one whopper of a catch!\nPerfect timing!\nHey, photographer!{PAGE}Take one of us! Come\non, {NAME}, you\nstrike a pose, too!{PAGE}{END}"
  },
  {
   "id": "125",
   "addr": "1D:45F2",
   "ja": "また、おおものがつれそうだと、\nプロのカンが、つげている。{END}",
-  "en": ""
+  "en": "My professional instinct\ntells me I'm about to\nland another big one.{END}"
  },
  {
   "id": "126",
   "addr": "1D:4610",
   "ja": "イイことおしえてやるから\nオレのこと、ダレにもヒミツだゼ！{PAGE}トロンボかいがんの　ドウクツに\nいってみな！{PAGE}オレとおなじく、みとおしレンズが\nないと　みえないヤツが　いるゼ！{PAGE}{END}",
-  "en": ""
+  "en": "I'll let you in on something\ngood, so keep me a secret\nfrom everybody, okay!{PAGE}Try going to the cave\non the Trombo Coast!{PAGE}There's a guy there who can't\nbe seen without the See-\nThrough Lens, just like me!{PAGE}{END}"
  },
  {
   "id": "127",
   "addr": "1D:4671",
   "ja": "アラ、ざんねんだねエ・・・{END}",
-  "en": ""
+  "en": "Oh my, what a shame...{END}"
  },
  {
   "id": "128",
   "addr": "1D:467F",
   "ja": "まあ、ありがとう！やさしいねえ。\nそうだ、かわりにこれを　あげよう{PAGE}{END}",
-  "en": ""
+  "en": "Why, thank you! You're\nso kind. I know, I'll\ngive you this in return.{PAGE}{END}"
  },
  {
   "id": "129",
   "addr": "1D:46A0",
   "ja": "{ICON:E0}　とリボン　{ICON:E1}　をこうかんした\nこれも、こうかんできるかも・・？{PAGE}{END}",
-  "en": ""
+  "en": "You traded {ICON:E0} for a\nRibbon {ICON:E1}! Maybe you\ncan trade this, too..?{PAGE}{END}"
  },
  {
   "id": "12A",
   "addr": "1D:46C1",
   "ja": "おんなじかおが、よっつもあると\nあたしでも、まよっちゃうよ。{PAGE}ところで、このこが、ヨッシーの\nにんぎょうを、ほしがってねー。{PAGE}むらの　ゲームやに　あるんだけど\nむずかしくて、とれないんだよ。{END}",
-  "en": ""
+  "en": "With four of the same face,\neven I get them mixed up.{PAGE}By the way, this one here\nreally wants a Yoshi doll.{PAGE}They've got one at the\nvillage game shop, but it's\nso hard that we can't win it.{END}"
  },
  {
   "id": "12B",
   "addr": "1D:4721",
   "ja": "アラ、その　{ICON:E0}　をこのこに\nプレゼントしてくれるのかい？{PAGE}　　　　いいよ　　やだよーん{ASK}",
-  "en": ""
+  "en": "Oh my, that {ICON:E0}... Would\nyou give it to this\nchild as a present?{PAGE}{1}Okay{2}Not a chance{ASK}"
  },
  {
   "id": "12C",
   "addr": "1D:4750",
   "ja": "おんなじかおが、よっつもあると\nあたしでも、まよっちゃうよ。{END}",
-  "en": ""
+  "en": "With four of the same face,\neven I get them mixed up.{END}"
  },
  {
   "id": "12D",
   "addr": "1D:476F",
   "ja": "アッ！　コラコラ　だめでしょー。\nワンワンなんか　つれてきちゃ。{PAGE}ボカァ、そういうヤバンなどうぶつ\nすきになれないんだよなー。{PAGE}ソイツのいないときに、またあおう\nじゃ、さよならー。{END}",
-  "en": ""
+  "en": "Ah! Now, now, that\nwon't do! You mustn't\nbring a Bow-Wow here.{PAGE}I just can't bring myself\nto like savage animals\nlike that, you see.{PAGE}Let's meet again when\nthat thing isn't\naround. Well, goodbye.{END}"
  },
  {
   "id": "12E",
   "addr": "1D:47C9",
   "ja": "なるほど、あのユーレイさんが\nどうなったか　きになるんだね。{PAGE}{NAME}のおかげで、きっと\nユーレイさんも　しあわせだよ！{PAGE}しゃしんを、とってあげるから\nニッコリわらってね！{PAGE}{END}",
-  "en": ""
+  "en": "I see. You're wondering\nwhat became of that\nghost, aren't you?{PAGE}Thanks to you,\n{NAME}, I'm sure the\nghost is happy now, too!{PAGE}I'll take a photo for you,\nso give me a big smile!{PAGE}{END}"
  },
  {
   "id": "12F",
   "addr": "1D:482A",
   "ja": "ホーホッホッホッ　ワンワンのこと\nとっても、かんしゃしてるざます。{PAGE}ほんと、しんせつなぼうやざますわ\nおれいは、これざます。{PAGE}　　　　ぶちゆっ！！\n{PAGE}・・・マダムニャンニャンから\nおれいを　もらった・・・{PAGE}・・・　・・・　・・・　・・・\n・・・　ラ、ラッキー！{END}",
-  "en": ""
+  "en": "Oh ho-ho-ho-ho! I am ever\nso grateful to you about\nmy Bow-Wow, darling.{PAGE}Such a truly kind boy,\nI do declare. This is\nyour reward, darling.{PAGE}{X:42}SMOOOOCH!!\n{PAGE}...You received a reward\nfrom Madam Meow-Meow...{PAGE}...   ...   ...   ...\n...   L-lucky you!{END}"
  },
  {
   "id": "130",
   "addr": "1D:48C6",
   "ja": "ホーホッホッ　うちのワンワンは、\nけなみがじまんざますのよ　ホッ{END}",
-  "en": ""
+  "en": "Oh ho-ho-ho! My Bow-\nWow's coat is my pride\nand joy, darling! Oh ho!{END}"
  },
  {
   "id": "131",
   "addr": "1D:48E6",
   "ja": "たいへんざんす　たーいへんざんす\nうちのワンワンが、モッ　モッ{PAGE}モリブリンに、さらわれたざます！\nおお、だれかワンワンをたすけてー{PAGE}{END}",
-  "en": ""
+  "en": "Disaster, darling, disaaaster!\nMy Bow-Wow has been c-c-c...{PAGE}carried off by Moriblins,\ndarling! Oh, won't somebody\nsave my Bow-Wow!{PAGE}{END}"
  },
  {
   "id": "132",
   "addr": "1D:4927",
   "ja": "マァ、よーくうちのワンワンつれて\nきてくださったざます！うれしいわ{PAGE}あーら！　ついでに　おさんぽまで\nしていただけるんざますかあ・・・{PAGE}たあすかるざますわあ。\nそれじゃ、おねがいするざますっ！{PAGE}{END}",
-  "en": ""
+  "en": "My, how very good of you\nto bring my Bow-Wow back\nto me, darling! I'm so happy!{PAGE}Why, and while you're\nat it, you'll take him\nfor a walk as well...?{PAGE}What a heeelp you are, darling.\nWell then, do be so kind!{PAGE}{END}"
  },
  {
   "id": "133",
   "addr": "1D:4988",
   "ja": "ぼくは、ブンツウがしゅみの\nナイスなおじさん　ライトです！{PAGE}でも、いちどもへんじが　かえって\nこないのです。　かなしいなー。{END}",
-  "en": ""
+  "en": "I'm Wright, a nice\nmiddle-aged gent whose\nhobby is being a pen pal!{PAGE}But not once have I\nhad a reply. How saaad.{END}"
  },
  {
   "id": "134",
   "addr": "1D:49C8",
   "ja": "なっ、なんとぶんつうのおへんじを\nもってきてくれたんですか！！{PAGE}うっ、うれしーーーーっ！！\nあっ！しかもブロマイドつきだー！{PAGE}{END}",
-  "en": ""
+  "en": "W-what! You've brought\nme a reply from a pen pal!!{PAGE}I-I'm so haaaappy!!\nAh! And there's a pin-\nup photo with it, too!{PAGE}{END}"
  },
  {
   "id": "135",
   "addr": "1D:4A09",
   "ja": "ウーーン　なんとうつくしい！\n・・・あっ、おれいをしなくては！{PAGE}でも、ホウキくらいしかないんです\nこれで、よろしいですか？{PAGE}　　　　いいよ　　いやだ{ASK}",
-  "en": ""
+  "en": "Hmmm, how beautiful she is!\n...Ah, I must give\nyou a reward!{PAGE}But I've got nothing\nexcept this broom.\nWould this be all right?{PAGE}{1}Okay{2}No way{ASK}"
  },
  {
   "id": "136",
   "addr": "1D:4A56",
   "ja": "おれいにホウキ　{ICON:E8}　をもらった！\nしかし、あのブロマイドは・・・・{PAGE}{END}",
-  "en": ""
+  "en": "You got a Broom\n{ICON:E8} as a reward!\nBut that pin-up photo...{PAGE}{END}"
  },
  {
   "id": "137",
   "addr": "1D:4A77",
   "ja": "おねがいです！　ホウキ　{ICON:E8}　を\nうけとってください！{PAGE}　　　　わかった　だーめ{ASK}",
-  "en": ""
+  "en": "I beg of you! Please\ntake this Broom {ICON:E8}!{PAGE}{1}All right{2}Nooope{ASK}"
  },
  {
   "id": "138",
   "addr": "1D:4AA4",
   "ja": "いやあ、ぶんつうって　ほんとーに\nいいもんですよ！{END}",
-  "en": ""
+  "en": "My, being a pen pal is\nreeeally a wonderful thing!{END}"
  },
  {
   "id": "139",
   "addr": "1D:4ABD",
   "ja": "やあ、いまクリスチーヌに\nてがみを　かいてるところですよ。{PAGE}{END}",
-  "en": ""
+  "en": "Hello, I'm just writing\na letter to Christine.{PAGE}{END}"
  },
  {
   "id": "13A",
   "addr": "1D:4ADE",
   "ja": "やあ、ボカァこうみえてもオシロに\nすんでたことも、あるんだけどさ。{PAGE}けらいにマモノが、とりついたんで\nにげてきちゃったんだよなあ・・・{PAGE}ところできみは、ウククそうげんの\nいりぐちのカギがほしいんでしょ？{PAGE}ボカァしらないわけじゃないんだが\n・・・　ねえ、とりひきしようよ。{PAGE}にげだすとき　オシロにおいてきた\n「おうごんのはっぱ」を{PAGE}マモノから　とりかえしてほしい！\n　　　　わかった　いやだ{ASK}",
-  "en": ""
+  "en": "Hello. You wouldn't think it\nto look at me, but I once\nlived in a castle, you know.{PAGE}But monsters took possession\nof my servants, so I ran\naway from there, you see...{PAGE}By the way, you'd like the\nkey to the entrance of Ukuku\nGrassland, wouldn't you?{PAGE}It's not that I know nothing of\nit, but... say, let's make a deal.{PAGE}The \"Golden Leaves\"\nthat I left behind at the\ncastle when I ran away:{PAGE}I want you to take them\nback from the monsters!\n{1}All right{2}No way{ASK}"
  },
  {
   "id": "13B",
   "addr": "1D:4B9B",
   "ja": "いやあ、かんげきだなあ！\nじつは「はっぱ」は、５まいなんだ{PAGE}あっ、もどってくるまえにスコップ\nかっといてねー。じゃ、よろしくー{PAGE}{END}",
-  "en": ""
+  "en": "My, I'm deeply moved!\nThe fact is, there are\n5 of those \"Leaves\".{PAGE}Ah, and before you come\nback, buy a shovel, will you?\nWell then, I'm counting on you!{PAGE}{END}"
  },
  {
   "id": "13C",
   "addr": "1D:4BDC",
   "ja": "ボカァきみのような　いくじなしは\nかおもみたくないよ！　シッシッ{END}",
-  "en": ""
+  "en": "I don't even want to look\nat the face of a coward\nlike you! Shoo, shoo!{END}"
  },
  {
   "id": "13D",
   "addr": "1D:4BFC",
   "ja": "ウーーーン　トレビアーン！\nはっぱがすべて、そろったんだね！{PAGE}さあ、このきばこをうごかしたまえ\nボクからの　おれいのしるしだよ！{PAGE}{END}",
-  "en": ""
+  "en": "Ooooh! Tres bieeen!\nYou've gathered every\none of the leaves!{PAGE}Now, go on and move\nthis wooden box. It's\na token of my thanks!{PAGE}{END}"
  },
  {
   "id": "13E",
   "addr": "1D:4C3D",
   "ja": "きみのおかげで　はっぱももどって\nボカァ　しあわせだなあー！{END}",
-  "en": ""
+  "en": "Thanks to you, my\nleaves are back, and\noh, am I a happy man!{END}"
  },
  {
   "id": "13F",
   "addr": "1D:4C5B",
   "ja": "ボンジュール　{NAME}\nあいと　せいぎと、それから・・・{PAGE}ボクのしあわせのために、はっぱを\nすべて、そろえてくれたまえ！{END}",
-  "en": ""
+  "en": "Bonjour, {NAME}.\nFor the sake of love,\nand justice, and also...{PAGE}for the sake of my happiness,\ndo gather all of the leaves!{END}"
  },
  {
   "id": "140",
   "addr": "1D:4C9A",
   "ja": "うむ・・　・・・　・・・　・・・\nなんというか・・・　・・・{PAGE}デンワ・・・　デンワしてくれ・・\n・・・　・・・　そとからな・・・{PAGE}・・・・・・・・・・・・・・・・\nどうやら、うるりらじいさんは、{PAGE}とても、むくちなひとのようです。\n{END}",
-  "en": ""
+  "en": "Umm..  ...  ...  ...\nHow should I put it...  ...  ...{PAGE}Phone... Phone me..\n...  ...From outside...{PAGE}................\nIt would seem that\nGrandpa Ururira{PAGE}is a man of very few words.\n{END}"
  },
  {
   "id": "141",
   "addr": "1D:4D0B",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}ハロー！　うるりらじいさんじゃ\nしまのことなら　わしにおまかせ！{PAGE}まよったら、わたしにデンワしてく\nださい、どぞよろしく・・ガチャ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Hello! Grandpa Ururira\nhere! For anything about\nthe island, leave it to me!{PAGE}If ye get lost, give me a\ncall. At yer service... Click!\"{PAGE}{END}"
  },
  {
   "id": "142",
   "addr": "1D:4D6C",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}ハロー！　うるりらじいさんじゃ\nふむ、モリブリンのほとんどが{PAGE}もりにすんでいるんじゃが、たまに\nタルタルこうちのどうくつにもおる{PAGE}・・・　なにかのやくにたつかな？\nうるりらーーー　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Hello! Grandpa Ururira here!\nHmm, most of the Moriblins{PAGE}live in the forest, but now\nand then ye'll find some in the\ncaves of the Tartar Highlands.{PAGE}... Will that be of any use\nto ye? Ururiraaa! Click!\"{END}"
  },
  {
   "id": "143",
   "addr": "1D:4DEA",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}ハロー！　うるりらじいさんじゃ\nゴポンガぬまに　さいとるハナ・・{PAGE}これが、ワンワンの　だいこうぶつ\nと、いうはなしじゃ。{PAGE}さんぽするなら、よってみちゃあ\nどうだい？　うるりらー　ガチャ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Hello! Grandpa Ururira here!\nThe flowers that bloom\nin the Goponga Swamp..{PAGE}Bow-Wows just love to\neat 'em, or so I hear.{PAGE}If ye go for a walk,\nwhy not stop by there?\nUruriraaa! Click!\"{PAGE}{END}"
  },
  {
   "id": "144",
   "addr": "1D:4E6B",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}わしじゃ、うるりらじいさんじゃ！\nこのしまのみんなには、あったか？{PAGE}むらのナントウ　アナボコばたけに\nリチャードというおとこがおる・・{PAGE}いちど、あってみてはどうかね？\nでは、うるりらー　ガチャッ！　」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}It's me, Grandpa Ururira!\nHave ye met everybody\non the island?{PAGE}Southeast of the village, in\nthe Field of Holes, there's\na man called Richard...{PAGE}How about goin' to\nsee him sometime?\nWell then, Ururiraaa! Click!\"{PAGE}{END}"
  },
  {
   "id": "145",
   "addr": "1D:4EEC",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}わしじゃ、うるりらじいさんじゃっ\nところでバナナは、いらんかのう？{PAGE}もういちど、むらのひととはなして\nみるといいじゃろう・・・{PAGE}　うるりらー　　　ガチャ！　」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}It's me, Grandpa Ururira!\nBy the by, could\nye use a banana?{PAGE}Ye'd do well to talk\nwith the folks in the\nvillage once more...{PAGE}{X:8}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "146",
   "addr": "1D:4F5C",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}ハロー！　うるりらじいさんじゃ\nむらには　としょかんがある・・・{PAGE}どうしていいか　わからんときは\nそこで　いろいろしらべなさい{PAGE}では・・・　うるりらー　ガチャ」\n{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Hello! Grandpa Ururira here!\nThere's a library\nin the village...{PAGE}When ye don't know\nwhat to do, go and\nlook things up there.{PAGE}Well then... Ururiraaa! Click!\"\n{END}"
  },
  {
   "id": "147",
   "addr": "1D:4FCD",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　フム、「はっぱ」\nが、５まいそろわんとな・・・？{PAGE}よくわからんが　・・・カラス・・\nおしろのカラスが　あやしいのう{PAGE}すこしおどかしてみてはどうかな？\nうるりらーー　　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Hmm, so\nye haven't got all 5\nof the \"Leaves\"...?{PAGE}I can't rightly say, but...\ncrows.. The castle's crow\nlooks fishy to me.{PAGE}Why not try givin' it a bit of\na scare? Ururiraaa! Click!\"{END}"
  },
  {
   "id": "148",
   "addr": "1D:504B",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　スコップ・・・\nスコップは、かったかな？{PAGE}あちこち　ほると　なにかある\nかもしれんぞ。　　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. A shovel...\nHave ye bought\nyerself a shovel?{PAGE}Dig here an' there and ye may\nwell turn somethin' up. Click!\"{END}"
  },
  {
   "id": "149",
   "addr": "1D:50AA",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　ウククそうげんの\nカギのあなぐらに　いくにカギる！{PAGE}・・・べつに　シャレじゃないぞ\n・・・・・・・・ガチャッ！」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Goin' to\nthe Key Cellar in Ukuku\nGrassland is the key!{PAGE}...That wasn't meant\nas a pun, mind ye.\n.........Click!\"{END}"
  },
  {
   "id": "14A",
   "addr": "1D:5109",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　しまの、\nナントウにある　ヤーナさばくに{PAGE}「アングラーのカギ」というものが\nあるそうじゃよ。{PAGE}わしのヒントも　だいぶロコツに\nなってきたのー　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. In the\nYarna Desert, in the\nsoutheast of the island,{PAGE}there's a thing called the\n\"Angler Key\", they say.{PAGE}My hints are gettin'\nto be pretty blunt,\naren't they? Click!\"{END}"
  },
  {
   "id": "14B",
   "addr": "1D:5187",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　へんな　オバケに\nトリつかれたとな？　そうじゃのう{PAGE}そいつの　いきたいところに\nつれていって　やったらどうかな？{PAGE}　　うるりらー　　ガチャッ！」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Some odd\nghost is hauntin' ye, is\nit? Well now, let's see...{PAGE}Why not take it to the\nplace it wants to go?{PAGE}{X:16}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "14C",
   "addr": "1D:51F7",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。いりえで　ナマズが\nおおぐちを、あけておるのう・・・{PAGE}およいで　いってみてはどうかな\n　　うるりらー　　ガチャッ！」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. In the cove\nthere's a catfish with its\nmouth wide open...{PAGE}Why not try swimmin' out to it?\n{X:16}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "14D",
   "addr": "1D:5257",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。カオのしんでんには\nいってみたかい？{PAGE}どうぶつむらの　キタにある\nとてもためになる　イセキじゃよ{PAGE}　　うるりらー　　　ガチャッ！」\n{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Have ye been to\nthe Temple of the Face yet?{PAGE}It's a most instructive ruin,\nto the north of Animal Village.{PAGE}{X:16}Ururiraaa!  Click!\"\n{END}"
  },
  {
   "id": "14E",
   "addr": "1D:52C8",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　メーベのむらの\nそらとぶニワトリをしってるかな？{PAGE}むかしは　あれをかついで\nパタパタそらを　とんだもんじゃ。{PAGE}いまも　かざみどりのしたに\nうまっておるそうじゃよ。{PAGE}やくに　たったかな？\n　　うるりらー　　　ガチャッ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Do ye\nknow of the flyin'\nchicken of Mabe Village?{PAGE}In the old days we'd hold it\nover our heads and go flap-\nflappin' through the sky.{PAGE}Even now it lies buried under\nthe weathercock, so they say.{PAGE}Was that any use to ye?\n{X:16}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "14F",
   "addr": "1D:5369",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　カメイワの\nあたまがジャマかのう？{PAGE}いのちをふきこめば、うごくかも\nしれんぞ。　　ほんと、ほんと{PAGE}やくにたったかな？\n　うるりらー　　ガチャッ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Is the head\nof Turtle Rock in yer way?{PAGE}Breathe life into it and it\njust might move. True, true.{PAGE}Was that any use to ye?\n{X:8}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "150",
   "addr": "1D:53EA",
   "ja": "・・・ぬま・・・ハナさく　ぬまに\nあらたな　みちが　つづいている{PAGE}{END}",
-  "en": ""
+  "en": "...Swamp... In the swamp\nwhere flowers bloom, a\nnew path leads on.{PAGE}{END}"
  },
  {
   "id": "151",
   "addr": "1D:540B",
   "ja": "・・・そうげん・・・そうげん\nそうげんが、まっている・・・　{END}",
-  "en": ""
+  "en": "...Grassland... Grassland...\nThe grassland is waiting...{END}"
  },
  {
   "id": "152",
   "addr": "1D:542B",
   "ja": "・・・タキ・・・タキのなかに・・\nかくされている・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "...Waterfall... Inside the\nwaterfall.. It lies hidden...{PAGE}{END}"
  },
  {
   "id": "153",
   "addr": "1D:544C",
   "ja": "・・・いりえ・・いりえのなかにも\nおまえのゆくみちは　つづいてる{PAGE}{END}",
-  "en": ""
+  "en": "...Cove... In the cove,\ntoo, your path leads on.{PAGE}{END}"
  },
  {
   "id": "154",
   "addr": "1D:546D",
   "ja": "・・・しんでん・・・しんでんに\nしまのヒミツがある・・・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "...Temple... In the temple lies\nthe secret of the island...{PAGE}{END}"
  },
  {
   "id": "155",
   "addr": "1D:548E",
   "ja": "・・・やま・・・・・やまのうえで\nおまえを　よんでる・・・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "...Mountain... On top of\nthe mountain, something\nis calling you...{PAGE}{END}"
  },
  {
   "id": "156",
   "addr": "1D:54AF",
   "ja": "・・・フエ・・・フエのねが\nおまえを　みちびく・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "...Flute... The sound of\nthe flute will guide you...{PAGE}{END}"
  },
  {
   "id": "157",
   "addr": "1D:54D0",
   "ja": "・・・ときは　みちた・・・\nせいなるタマゴが　よんでいる・・{PAGE}{END}",
-  "en": ""
+  "en": "...The time has come...\nThe Sacred Egg is calling...{PAGE}{END}"
  },
  {
   "id": "158",
   "addr": "1D:54F1",
   "ja": "オヤオヤ　じゃあ、あんたが\nこのしま　そうじしてくれるのかい{PAGE}{END}",
-  "en": ""
+  "en": "Well, well! So are you\ngoing to tidy up this\nisland for me, then?{PAGE}{END}"
  },
  {
   "id": "159",
@@ -2079,421 +2079,421 @@
   "id": "15A",
   "addr": "1D:5512",
   "ja": "イヤッホー！　あたしゃげんきだよ\nあんたもげんきでやっとるかー！{END}",
-  "en": ""
+  "en": "Yahooo! I'm full of beans!\nHow about you, are you\nkeeping full of beans, tooo!{END}"
  },
  {
   "id": "15B",
   "addr": "1D:5532",
   "ja": "イヤッホー！　あたしゃげんきだよ\nでも、ちょいとはりきりすぎたかね{PAGE}とうとう　ほうきもボロボロに\nこわれてなくなっちゃったよ！{END}",
-  "en": ""
+  "en": "Yahooo! I'm full of\nbeans! But maybe I went\nat it a wee bit too hard.{PAGE}My broom's finally worn to bits,\nand now it's gone for good!{END}"
  },
  {
   "id": "15C",
   "addr": "1D:5571",
   "ja": "イヤッホー！　　イヤッホー！\nあたらしい　ホウキかい？{PAGE}わるいね　あたしにくれるんだろ？\n　　　　そだよ　　やだよ{ASK}",
-  "en": ""
+  "en": "Yahooo! Yahooo!\nIs that a new broom?{PAGE}Much obliged! It's\nfor me, isn't it?\n{1}That's right{2}No, it isn't{ASK}"
  },
  {
   "id": "15D",
   "addr": "1D:55AE",
   "ja": "それじゃおれいに、かわでひろった\nつりばりでも　あげようかねえ。{END}",
-  "en": ""
+  "en": "Well then, maybe I'll give you\nthis fishhook I picked up in\nthe river, by way of thanks.{END}"
  },
  {
   "id": "15E",
   "addr": "1D:55CE",
   "ja": "{ICON:E8}　とつりばり　{ICON:E9}　をこうかん\nした！こんどは、なんになるだろう{PAGE}{END}",
-  "en": ""
+  "en": "You traded {ICON:E8} for a Fishhook\n{ICON:E9}! What will it turn into next?{PAGE}{END}"
  },
  {
   "id": "15F",
   "addr": "1D:55EF",
   "ja": "イヤッホー！！　おニューのホウキ\nなかなかいいよ！{END}",
-  "en": ""
+  "en": "Yahooo!! This brand-new\nbroom's a real good one!{END}"
  },
  {
   "id": "160",
   "addr": "1D:5608",
   "ja": "ナンダーッ！このワンワンやろう！\nしょうぶだ！！　ウキキッキーッ！{PAGE}{END}",
-  "en": ""
+  "en": "What the hell! You\nBow-Wow bastard!\nIt's a fight!! Ookee-kee-kee!{PAGE}{END}"
  },
  {
   "id": "161",
   "addr": "1D:5629",
   "ja": "チキータ　チキータ　サルキッキ\nおなかがすいたよ　サルキッキ！{END}",
-  "en": ""
+  "en": "Chiquita, Chiquita, monkey-kee!\nI'm so hungry, monkey-kee!{END}"
  },
  {
   "id": "162",
   "addr": "1D:5649",
   "ja": "{ICON:E3}　だ　{ICON:E3}　だ、ウッキッキッ！\nみんなあつまれ、おれいをするぞー{PAGE}{END}",
-  "en": ""
+  "en": "{ICON:E3}! It's {ICON:E3}! Ook-kee-kee!\nEverybody gather 'round,\nit's time to say thanks!{PAGE}{END}"
  },
  {
   "id": "163",
   "addr": "1D:566A",
   "ja": "おサルのはしの　できあがり！\nでは、さらばだ！　ウキキッキー！{PAGE}{END}",
-  "en": ""
+  "en": "One monkey bridge, all done!\nWell then, farewell!\nOokee-kee-keee!{PAGE}{END}"
  },
  {
   "id": "164",
   "addr": "1D:568B",
   "ja": "おサルがのこしていった、ぼうきれ\nをひろった・・・もらっとこう。{END}",
-  "en": ""
+  "en": "You picked up a Stick the\nmonkeys left behind...\nMight as well keep it.{END}"
  },
  {
   "id": "165",
   "addr": "1D:56AB",
   "ja": "{ICON:E3}　だ　{ICON:E3}　だ、ウッキッキッ！\nそいつを　オイラにくれないか？{PAGE}　　　　うん　　　いやだ{ASK}",
-  "en": ""
+  "en": "{ICON:E3}! It's {ICON:E3}! Ook-kee-kee!\nWon't you give that to me?{PAGE}{1}Sure{2}No way{ASK}"
  },
  {
   "id": "166",
   "addr": "1D:56D8",
   "ja": "おとめのへやを、おとずれるときの\nエチケット、ごぞんじないの？{PAGE}おはなくらい、いただければ\nおはなしするきにもなるんですけど{PAGE}そう、ハイビスカスがすきですの\nわたくしのばあい・・・　・・・{END}",
-  "en": ""
+  "en": "Do you not know the\netiquette for calling at\na young lady's room?{PAGE}If I were to receive at\nleast a flower, I might\nfeel inclined to talk, but...{PAGE}Yes, I am fond of hibiscus.\nIn my own case... ...{END}"
  },
  {
   "id": "167",
   "addr": "1D:5738",
   "ja": "あら、わたくしにその　{ICON:E7}　を\nくださるの？　どうもありがとう。{PAGE}あのー・・・とってもしんしてきな\nあなたに　おねがいがございますの{PAGE}きいてくださいます？\n　　　　ええ　　　いいえ{ASK}",
-  "en": ""
+  "en": "Oh my, would you give\nthat {ICON:E7} to me? Thank\nyou ever so much.{PAGE}Um... You seem such a very\ngentlemanly person, and I\nhave a favor to ask of you.{PAGE}Would you hear me out?\n{1}Yes{2}No{ASK}"
  },
  {
   "id": "168",
   "addr": "1D:5795",
   "ja": "もりのはずれの　ライトさまに\nてがみを　とどけていただきたいの{PAGE}よろしく　おねがいいたしますわ！\n{END}",
-  "en": ""
+  "en": "I should like you to deliver\na letter to Master Wright,\nat the edge of the forest.{PAGE}I would be most\ngrateful to you!\n{END}"
  },
  {
   "id": "169",
   "addr": "1D:57C6",
   "ja": "・・・そうなの。わたくしあなたは\nいいかただと　おもいましたのに。{PAGE}{END}",
-  "en": ""
+  "en": "...Is that so. And here\nI had thought you to\nbe a kind person.{PAGE}{END}"
  },
  {
   "id": "16A",
   "addr": "1D:57E7",
   "ja": "{ICON:E7}　がヤギのてがみ　{ICON:ED}　になった\n・・・・なんか・・・すごいぞ！{END}",
-  "en": ""
+  "en": "{ICON:E7} turned into the goat's\nletter {ICON:ED}! ....Somehow...\nthat's amazing!{END}"
  },
  {
   "id": "16B",
   "addr": "1D:5807",
   "ja": "わたくし、おいしそうな　かみだと\nたとえライトさんの　おてがみでも{PAGE}たべてしまうことが、ありますの\n・・・おはずかしい・・・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "When the paper looks\ndelicious, even if it be a\nletter from Mister Wright...{PAGE}I sometimes eat it right up.\n...I am so ashamed...{PAGE}{END}"
  },
  {
   "id": "16C",
   "addr": "1D:5848",
   "ja": "ワンワンを　きゅうしゅつした！\nちかくでみると、やっぱりコワイ。{PAGE}{END}",
-  "en": ""
+  "en": "You rescued Bow-Wow! Up\nclose, he really is scary.{PAGE}{END}"
  },
  {
   "id": "16D",
   "addr": "1D:5869",
   "ja": "なんと、ニワトリがよみがえった！\nなんだか、よろこんでるみたいだ。{PAGE}{END}",
-  "en": ""
+  "en": "What's this! The chicken\nhas come back to life! It\nlooks happy somehow.{PAGE}{END}"
  },
  {
   "id": "16E",
   "addr": "1D:588A",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}・・・うるりらじゃ・・・フゥ\n・・・ばあさんが、どうぶつむらに{PAGE}いっておるので　さみしいんじゃ。\nそうじがおわったら、はやくかえる{PAGE}ように　つたえてくれんかのう・・\nうるりらー・・・　　ガチャッ！」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}...Ururira here... Haah...\n...The old woman's off at{PAGE}Animal Village, so I'm\nlonely. Could ye tell\nher to come home soon{PAGE}when she's done\nwith the cleanin'...\nUruriraaa... Click!\"{PAGE}{END}"
  },
  {
   "id": "16F",
   "addr": "1D:590B",
   "ja": "ヤッホーばあさんがいない？！\n　・・・　・・・　ナゾはとけた！{PAGE}うるりらじいさんの　な　にかけて\nどうぶつむらにいるよ！{PAGE}・・・・　ほんとは、おいら\nでんわで　きいたんだけどね・・・{PAGE}{END}",
-  "en": ""
+  "en": "Grandma Yahoo is gone?!\n... ... I've solved the mystery!{PAGE}I swear on Grandpa Ururira's\nname: she's in Animal Village!{PAGE}.... Actually, I just\nheard it on the phone...{PAGE}{END}"
  },
  {
   "id": "170",
   "addr": "1D:596C",
   "ja": "いやあ、やくそくどうり　パパール\nそうなんしたっスよっ！{PAGE}ハラがへって、うごけないっスよ。\nなんか、くいもんくれないっスか？{PAGE}　　　　いいとも　ダメ！{ASK}",
-  "en": ""
+  "en": "Hey there! Just like I\npromised, Papaal went and got\nlost in the mountains, ya know!{PAGE}I'm so hungry I can't\nmove, ya know. Could ya\ngive me some kinda grub?{PAGE}{1}Sure thing{2}No!{ASK}"
  },
  {
   "id": "171",
   "addr": "1D:59B9",
   "ja": "あんた、つめたいひとっスね・・・\n{END}",
-  "en": ""
+  "en": "You're one cold\nperson, ya know...\n{END}"
  },
  {
   "id": "172",
   "addr": "1D:59CA",
   "ja": "こりゃ、うまそうな　{ICON:E6}　だ！！\nそれじゃ　{ICON:E6}　をいっただきやース{PAGE}{END}",
-  "en": ""
+  "en": "Hey, now that's a tasty-\nlookin' {ICON:E6}!! Well then, I'll\njust dig right into this {ICON:E6}!{PAGE}{END}"
  },
  {
   "id": "173",
   "addr": "1D:59EB",
   "ja": "おっ、そうだ！　おれいといっちゃ\nなんなんスけど・・・・・・・・・{PAGE}こいつ　{ICON:E7}　をさしあげるっスよ。\nハイビスカスってハナでさあ。　{END}",
-  "en": ""
+  "en": "Oh yeah, that's right!\nIt ain't much of a\nthank-you, but.........{PAGE}I'm givin' ya this {ICON:E7}, ya know.\nIt's a flower called a hibiscus.{END}"
  },
  {
   "id": "174",
   "addr": "1D:5A2B",
   "ja": "{ICON:E6}　とハイビスカス　{ICON:E7}　を\nこうかんした！{END}",
-  "en": ""
+  "en": "You traded {ICON:E6}\nfor a Hibiscus {ICON:E7}!{END}"
  },
  {
   "id": "175",
   "addr": "1D:5A43",
   "ja": "うまいっスよ　うまいっスよ！\nちからでるっすよ！{END}",
-  "en": ""
+  "en": "It's delicious! Delicious, ya\nknow! I can feel my strength\ncomin' back, ya know!{END}"
  },
  {
   "id": "176",
   "addr": "1D:5A5D",
   "ja": "いやあ、このあいだは\nどうもっス。{END}",
-  "en": ""
+  "en": "Hey, thanks a lot for\nthe other day, ya know.{END}"
  },
  {
   "id": "177",
   "addr": "1D:5A74",
   "ja": "いやあ、やくそくどうり　パパール\nそうなんしたっスよっ！{PAGE}ハラがへって、うごけないっスよ。\nなんか、くいもんくれないっスか？{PAGE}　　　　あげない　ダメ！{ASK}",
-  "en": ""
+  "en": "Hey there! Just like I\npromised, Papaal went and got\nlost in the mountains, ya know!{PAGE}I'm so hungry I can't\nmove, ya know. Could ya\ngive me some kinda grub?{PAGE}{1}Not giving{2}No!{ASK}"
  },
  {
   "id": "178",
   "addr": "1D:5AC1",
   "ja": "あんた、おむかいさん　そりゃあ\nたいへんだったんだよー！{PAGE}あたしゃ、おそうじくらいしか\nしてあげられないけどねえ・・・{END}",
-  "en": ""
+  "en": "Oh, you! The folks across\nthe way have had a\ndreadful time of it!{PAGE}All I can do for them is a\nlittle cleaning, but still...{END}"
  },
  {
   "id": "179",
   "addr": "1D:5B01",
   "ja": "・・・だれもいない　やかたに・・\n・・・こえがひびく・・・{PAGE}「ワタシは　カイがらのやかたに\n　やどりしもの・・・{PAGE}　ヤミの　チカラに　いどむものを\n　まっていた・・・{PAGE}　・・・しまに　かくされた\n　ヒミツのカイがらを　あつめよ！{PAGE}　あつめしカイがらをもちて、\n　ゲートを　くぐるが　よい・・・{PAGE}　しかくあるものに　ひかりの\n　チカラもつ　けんをあたえる！」{PAGE}よしっ、たくさん　カイがらを\nあつめて、ゲートをくぐってみよう{PAGE}{END}",
-  "en": ""
+  "en": "...In the empty mansion...\n...a voice echoes...{PAGE}\"I am the one who dwells\nwithin the Seashell Mansion...{PAGE}I have been waiting for\none who would defy the\npower of darkness...{PAGE}...Gather the Secret Seashells\nthat lie hidden on the island!{PAGE}Bearing the shells you\nhave gathered, pass\nthrough the gate...{PAGE}To one who is worthy, I\nshall give a sword that\nholds the power of light!\"{PAGE}All right, let's gather\nlots of seashells and\npass through the gate!{PAGE}{END}"
  },
  {
   "id": "17A",
   "addr": "1D:5BE2",
   "ja": "　・・・はんのうが　ない・・・\nカイがらが　たりないようだ・・・{PAGE}{END}",
-  "en": ""
+  "en": "   ...There is no\nresponse... It seems there\naren't enough shells...{PAGE}{END}"
  },
  {
   "id": "17B",
   "addr": "1D:5C03",
   "ja": "「・・これで・・・ようやく・・・\n　ワタシの　やくめも　おわった」{PAGE}{END}",
-  "en": ""
+  "en": "\"..With this... at long last...\nmy duty, too, has\ncome to an end.\"{PAGE}{END}"
  },
  {
   "id": "17C",
   "addr": "1D:5C24",
   "ja": "ねえねえ、タルタルこうちには、\nしゃしんやがあるんだって。{PAGE}にいちゃん、しってる？\nわかいひとの、いまのはやりは{PAGE}キレイなじぶんを　しゃしんに\nのこすことなんだってさ。{PAGE}おいら、わかいけど、なんのこと\nやら、さっぱりわかんないや。{END}",
-  "en": ""
+  "en": "Hey, hey, they say\nthere's a photo shop in\nthe Tartar Highlands.{PAGE}Did you know, mister? The\nthing that's all the rage\nwith young folks now{PAGE}is having beautiful photos of\nthemselves to keep, they say.{PAGE}I'm young, too, but I\nhaven't got a clue what\nany of that means.{END}"
  },
  {
   "id": "17D",
   "addr": "1D:5CA3",
   "ja": "　　　　　しゃしんや\n　　きねんしゃしん　とります{END}",
-  "en": ""
+  "en": "{X:41}Photo Shop\n{X:5}Souvenir Photos Taken Here{END}"
  },
  {
   "id": "17E",
   "addr": "1D:5CC2",
   "ja": "うむ、それでいい。テキのなかにも\nへんかするやつが　いるかもしれん{PAGE}なくなったら、もりで　キノコを\nとってくるがいい。{PAGE}あたらしく　つくってやろう・・・\n{END}",
-  "en": ""
+  "en": "Aye, that'll do nicely. Even\namong yer enemies there\nmay be some that change.{PAGE}When ye run out, go and pick\na mushroom in the forest.{PAGE}I'll brew ye up some more...{END}"
  },
  {
   "id": "17F",
   "addr": "1D:5D13",
   "ja": "・・・！　　うごけないでごじゃる\nでもだいじょうぶでごじゃる。{PAGE}そんな　なまくらな　けんでは、\nこのつぼは　こわせないでごじゃる{PAGE}ここの　かべのほうが、\nよっぽど、かたいでごじゃる。{END}",
-  "en": ""
+  "en": "...! I cannot move, forsooth!\nBut 'tis no matter, forsooth.{PAGE}With so dull a sword,\nthou canst not break\nthis jar, forsooth.{PAGE}The walls of this place are\nharder by far, forsooth.{END}"
  },
  {
   "id": "180",
   "addr": "1D:5D72",
   "ja": "わたし、オシャレがだーいすき！\nピチピチボデイのキャンキャンよ！{PAGE}アーア・・・なんか、カワイイ\nアクセサリーが、ほしいなあー。{END}",
-  "en": ""
+  "en": "I just looove dressing\nup! I'm Yip-Yip, with\nthe fresh young bod!{PAGE}Aaah... I sure would like some\nkind of cute accessory...{END}"
  },
  {
   "id": "181",
   "addr": "1D:5DB2",
   "ja": "わたし、オシャレがだーいすき！\nピチピチボデイのキャンキャンよ！{PAGE}イヤーンその　{ICON:E1}　メチャカワイイ\nドッグフードと、とりかえてよね！{PAGE}　　　　わかった　いやだ{ASK}",
-  "en": ""
+  "en": "I just looove dressing\nup! I'm Yip-Yip, with\nthe fresh young bod!{PAGE}Eeek, that {ICON:E1} is sooo\ncute! Trade it for\nmy dog food, okay!{PAGE}{1}All right{2}No way{ASK}"
  },
  {
   "id": "182",
   "addr": "1D:5DFF",
   "ja": "{ICON:E1}　とドッグフード　{ICON:E2}　を\nとりかえた！ビーフがたっぷりだ！{PAGE}{END}",
-  "en": ""
+  "en": "You traded {ICON:E1} for Dog Food\n{ICON:E2}! There's plenty of beef in it!{PAGE}{END}"
  },
  {
   "id": "183",
   "addr": "1D:5E20",
   "ja": "ラッキー！　ありがとう。\nじゃっ、　{ICON:E2}　とこうかんねっ！{END}",
-  "en": ""
+  "en": "Lucky me! Thank you!\nOkay, I'm trading you {ICON:E2} for it!{END}"
  },
  {
   "id": "184",
   "addr": "1D:5E40",
   "ja": "エッエーーーーーッ！！\nしんじらんなあい！もうサイテー！{PAGE}{END}",
-  "en": ""
+  "en": "Whaaaaaat!!\nI don't belieeeve it!\nYou're just the worst!{PAGE}{END}"
  },
  {
   "id": "185",
   "addr": "1D:5E61",
   "ja": "ボク、マンボウのこども\nなまえは、マンボためごろう！{PAGE}あんたフエもってる？\n　　　　あるよ　　もってない{ASK}",
-  "en": ""
+  "en": "I'm a baby ocean sunfish, and\nmy name is Mambo Tamegoro!{PAGE}Hey, have you got a flute?\n{1}I have{2}I haven't{ASK}"
  },
  {
   "id": "186",
   "addr": "1D:5EA0",
   "ja": "あ、そう・・・・・・・・・・・・\nブク　ブク　ブク{END}",
-  "en": ""
+  "en": "Oh, I see............\nBlub blub blub{END}"
  },
  {
   "id": "187",
   "addr": "1D:5EB9",
   "ja": "じゃ、１きょく　おしえてあげる！\n{END}",
-  "en": ""
+  "en": "Okay, I'll teach you a tune!\n{END}"
  },
  {
   "id": "188",
   "addr": "1D:5ECA",
   "ja": "マンボウのマンボをおぼえた。\nみずのそとへでたら、ふいてみよう{PAGE}{END}",
-  "en": ""
+  "en": "You learned the \"Sunfish\nMambo\". Try playing it once\nyou're out of the water!{PAGE}{END}"
  },
  {
   "id": "189",
   "addr": "1D:5EEB",
   "ja": "ボク、マンボウのこども\nなまえは、マンボためごろう！{PAGE}ボクのきょくを　ふけば\nマンボガいけへ、ワープできるよ！{PAGE}ダンジョン　のなかでも\nふいてみてよね。　　　うーっ！{END}",
-  "en": ""
+  "en": "I'm a baby ocean sunfish, and\nmy name is Mambo Tamegoro!{PAGE}Play my tune, and you\ncan warp to Mambo Pond!{PAGE}Try playing it even when\nyou're inside a dungeon.\n{X:107}Oooh!{END}"
  },
  {
   "id": "18A",
   "addr": "1D:5F4B",
   "ja": "あ、　がっきないの・・・そう・・\nブク　ブク　ブク{END}",
-  "en": ""
+  "en": "Oh, you haven't got\nan instrument... I see..\nBlub blub blub{END}"
  },
  {
   "id": "18B",
   "addr": "1D:5F64",
   "ja": "さーいきんのコケコッコどもは\nこんじょうが、なってねえだよ。{PAGE}オラが、むかし　かっとったヤツは\nパータパタそらを　とんだだよ！{PAGE}いや、ほんと　うそじゃねえだよ。\nほれ、トートートー　トートーッ{END}",
-  "en": ""
+  "en": "The cock-a-doodles nowadays\nain't got no grit to 'em!{PAGE}The one I kept way back\nwhen went a-flap-flappin'\nthrough the skyyy!{PAGE}Naw, it's true. I ain't\nlyin'. Here, chick-chick-\nchick! Chick-chiiick!{END}"
  },
  {
   "id": "18C",
   "addr": "1D:5FC4",
   "ja": "あんれまあー、そのコケコッコは\nほんとに、とんでるでねえだか・・{PAGE}い、いやあオラのいったとうりだべ\nうん、そのコッコかついでみるだよ{PAGE}{END}",
-  "en": ""
+  "en": "Well, I'll beee! That\nthere cock-a-doodle's\nflyin' for real, ain't it...{PAGE}S-see, it's just like I told ya.\nYep, try holdin' that there\ncocky up over yer head!{PAGE}{END}"
  },
  {
   "id": "18D",
   "addr": "1D:6005",
   "ja": "いや、やっぱし　そらとぶコッコが\nいちばんいいだよ！{END}",
-  "en": ""
+  "en": "Yep, there ain't nothin'\nbeats a flyin' cocky!{END}"
  },
  {
   "id": "18E",
   "addr": "1D:601F",
   "ja": "　　　　そらとぶニワトリ\n　　　　　ここにねむる　　　　{END}",
-  "en": ""
+  "en": "{X:26}The Flying Chicken\n{X:40}Sleeps Here{END}"
  },
  {
   "id": "18F",
   "addr": "1D:603F",
   "ja": "もしかして、それは　にんぎょの\nウロコじゃ　ないザンスか！{PAGE}ミーは、この　えを　かいてるから\nちょっと、てが　はなせないザンス{PAGE}ミーの　かわりに、にんぎょぞうを\nかんせい　させて　ほしいザンス。{PAGE}{END}",
-  "en": ""
+  "en": "Could zat perhaps be\nze scale of ze mermaid!{PAGE}Moi, I am busy painting\nzis picture, and I cannot\nget away for a moment.{PAGE}In place of moi, I want you\nto complete ze Mermaid\nStatue, s'il vous plait.{PAGE}{END}"
  },
  {
   "id": "190",
   "addr": "1D:60A0",
   "ja": "ヌッ、なにやつ！あやしいこぞうだ\nみなのもの、であえっ！であえー！{PAGE}{END}",
-  "en": ""
+  "en": "Hrm, who goes there! A shady\nbrat! Men, to arms! To arms!{PAGE}{END}"
  },
  {
   "id": "191",
   "addr": "1D:60C1",
   "ja": "エエイ、ワンワンをねらってきたか\nさてはおぬし、ワンワンのあるじ、{PAGE}マダムニャンニャンの　はなった\nしかくであろう、かえりうちじゃ！{PAGE}{END}",
-  "en": ""
+  "en": "Zounds, so thou art after\nthe Bow-Wow! Then thou\nmust be the assassin sent{PAGE}by its mistress, Madam\nMeow-Meow. We'll cut\nthee down instead!{PAGE}{END}"
  },
  {
   "id": "192",
   "addr": "1D:6102",
   "ja": "あっ、{NAME}　わたしね、よく\nこのむらにも、うたいにきてるの！{PAGE}みんな「かぜのさかな」のうたが\nいちばんの　おきにいりみたいね。{PAGE}{NAME}は、なにがすきかしら？\n{END}",
-  "en": ""
+  "en": "Oh, {NAME}! You know,\nI often come to this\nvillage, too, to sing!{PAGE}The song of the \"Fish\nof the Wind\" seems to\nbe everyone's favorite.{PAGE}Which do you like\nbest, {NAME}?\n{END}"
  },
  {
   "id": "193",
   "addr": "1D:6153",
   "ja": "「かぜのさかな」のうた\nぜったい　わすれないでね！{PAGE}それから、わたしのことも・・・\n{END}",
-  "en": ""
+  "en": "Never, ever forget the song\nof the \"Fish of the Wind\"!{PAGE}And don't forget me, either...\n{END}"
  },
  {
   "id": "194",
   "addr": "1D:6184",
   "ja": "さっきは、ありがと・・・・\n{NAME}すっごくカッコよかった{PAGE}わたし「かぜのさかな」に\nおねがいしてたの・・・・{PAGE}えっ？　どんな　おねがいかって？\nそれは・・・・だーめ、ヒミツ！{END}",
-  "en": ""
+  "en": "Thank you for before... You\nwere so very cool, {NAME}.{PAGE}You know, I was making a wish\nto the \"Fish of the Wind\"...{PAGE}Huh? What kind of wish?\nThat's... Nooope, it's a secret!{END}"
  },
  {
   "id": "195",
   "addr": "1D:61E4",
   "ja": "{NAME}　いつか　このしま\nでてっちゃうんだよね・・・・{PAGE}なんとなく・・わかるの・・・\n{NAME}が　いっちゃうこと。{PAGE}・・わたしのこと、わすれないでね\nわすれたら、しょうちしないから！{PAGE}{END}",
-  "en": ""
+  "en": "{NAME}, someday\nyou're going to leave\nthis island, aren't you...{PAGE}Somehow... I just know\nit... That you'll be\ngoing away, {NAME}.{PAGE}..Don't forget me, okay?\nIf you do forget, I'll\nnever forgive you!{PAGE}{END}"
  },
  {
   "id": "196",
   "addr": "1D:6245",
   "ja": "・・・・・・・・・・・・・・・・\nうっとり、うたにききほれている。{PAGE}{END}",
-  "en": ""
+  "en": "................\nEveryone is listening to\nthe song, entranced.{PAGE}{END}"
  },
  {
   "id": "197",
   "addr": "1D:6266",
   "ja": "「かぜのさかな」のうたは\nめざめの　うたなんだって。{PAGE}もし、かみさまが　おきたら・・・\nわたしの　ねがいきいてくれるかな{PAGE}{END}",
-  "en": ""
+  "en": "They say the song of\nthe \"Fish of the Wind\"\nis a song of awakening.{PAGE}If the god should wake up... I\nwonder if he'll grant my wish.{PAGE}{END}"
  },
  {
   "id": "198",
   "addr": "1D:62A7",
   "ja": "えっ？　なかに　はいるの？\nわたし、ここでまってる・・・{PAGE}きをつけてネ{NAME}・・・\n{END}",
-  "en": ""
+  "en": "Huh? You're going inside?\nI'll wait for you here...{PAGE}Take care, {NAME}...\n{END}"
  },
  {
   "id": "199",
   "addr": "1D:62D8",
   "ja": "　　　　　あーーっ！\n・・・　あーあ、イケナイんだあ！{PAGE}{END}",
-  "en": ""
+  "en": "{X:48}Aaaaah!\n...Ohhh, you're in\ntrooouble now!{PAGE}{END}"
  },
  {
   "id": "19A",
   "addr": "1D:62F9",
   "ja": "これは、わたしからのサービス、\nほーら、ハート　まんタンよおん！{PAGE}{END}",
-  "en": ""
+  "en": "This one's on me, a little\nspecial service. There, your\nhearts are all fuuull, hmm?{PAGE}{END}"
  },
  {
   "id": "19B",
   "addr": "1D:631A",
   "ja": "ミーが、ゆうめいなゲイジュツカ\nシュール・ドナピッチ　ザンス！{PAGE}いりえの、にんぎょぞうも\nミーの　じしんさくザンス。{PAGE}・・・じつはあのぞう　ワケアリで\nみかんせいなんザンス　ホッホッ！{PAGE}ミーのゲイジュツはムズカシすぎて\nアンタには、むりザンスね・・・・{PAGE}{END}",
-  "en": ""
+  "en": "Moi, I am ze famous\nartist, Surreal Donapitch!{PAGE}Ze Mermaid Statue in ze cove\nis also a proud work of moi.{PAGE}...In truth, for certain\nreasons, zat statue is\nunfinished. Ho-ho!{PAGE}Ze art of moi, it is too difficult\nfor one like you, non....{PAGE}{END}"
  },
  {
   "id": "19C",
   "addr": "1D:639B",
   "ja": "　「かなしみのにんぎょぞう」\n　　　　　　シュールさく{PAGE}\n？・・ウロコが１まい　かけてる。{PAGE}{END}",
-  "en": ""
+  "en": "{X:6}\"Mermaid Statue of Sorrow\"\n{X:86}By Surreal{PAGE}? ..One scale is missing.{PAGE}{END}"
  },
  {
   "id": "19D",
   "addr": "1D:63DC",
   "ja": "　　　　かいがらのやかた{END}",
-  "en": ""
+  "en": "{X:30}Seashell Mansion{END}"
  },
  {
   "id": "19E",
   "addr": "1D:63E9",
   "ja": "　{RIGHT}　ヤーナさばく　いりぐち{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Yarna Desert Entrance{END}"
  },
  {
   "id": "19F",
   "addr": "1D:63F8",
   "ja": "　　　　　ふしぎのもり\n　ほんのちょっと、ふしぎです{PAGE}{END}",
-  "en": ""
+  "en": "{X:27}Mysterious Forest\n{X:11}Just a wee bit mysterious{PAGE}{END}"
  },
  {
   "id": "1A0",
@@ -2505,187 +2505,187 @@
   "id": "1A1",
   "addr": "1D:6419",
   "ja": "あなたも　チャレンジ！\nイカダで、きゅうりゅうくだり{PAGE}　じむしょへ　どうぞ{END}",
-  "en": ""
+  "en": "You, too, take the challenge!\nRide the rapids on a raft!{PAGE}{X:12}Please come to the office{END}"
  },
  {
   "id": "1A2",
   "addr": "1D:6444",
   "ja": "　ひがし{RIGHT}　ウククそうげん\n　ずっとひがし　どうぶつむら{END}",
-  "en": ""
+  "en": "{X:8}East {RIGHT}  Ukuku Grassland\n{X:8}Far East  Animal Village{END}"
  },
  {
   "id": "1A3",
   "addr": "1D:6463",
   "ja": "　　　　タマランチ　やま　　　{END}",
-  "en": ""
+  "en": "{X:28}Mount Tamaranch{END}"
  },
  {
   "id": "1A4",
   "addr": "1D:6473",
   "ja": "　{RIGHT}　　　テールのほらあな\n　{DOWN}　　　トロンボ　かいがん{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Tail Cave\n{X:8}{DOWN}  Trombo Coast{END}"
  },
  {
   "id": "1A5",
   "addr": "1D:6492",
   "ja": "　{RIGHT}　　　ゴポンガのぬま\n　{DOWN}　　　ふしぎの　もり{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Goponga Swamp\n{X:8}{DOWN}  Mysterious Forest{END}"
  },
  {
   "id": "1A6",
   "addr": "1D:64AF",
   "ja": "ヒビワレゆかに　ちゅうい！\nおもたいひとは　のらないように！{PAGE}{END}",
-  "en": ""
+  "en": "Beware of the cracked floor!\nHeavy persons, please\ndo not step on it!{PAGE}{END}"
  },
  {
   "id": "1A7",
   "addr": "1D:64D0",
   "ja": "　　　　でんわボックス\n{END}",
-  "en": ""
+  "en": "{X:29}Telephone Booth\n{END}"
  },
  {
   "id": "1A8",
   "addr": "1D:64E1",
   "ja": "　　　　　　キケン！\nワンワンいがい　たちいりきんし！{PAGE}{END}",
-  "en": ""
+  "en": "{X:48}DANGER!\n{X:0}No Entry except for Bow-Wows!{PAGE}{END}"
  },
  {
   "id": "1A9",
   "addr": "1D:6502",
   "ja": "　{DOWN}　の　ほうこうへすすめ{END}",
-  "en": ""
+  "en": "{X:8}Go in the direction of {DOWN}{END}"
  },
  {
   "id": "1AA",
   "addr": "1D:6510",
   "ja": "　{UP}　の　ほうこうへすすめ{END}",
-  "en": ""
+  "en": "{X:8}Go in the direction of {UP}{END}"
  },
  {
   "id": "1AB",
   "addr": "1D:651E",
   "ja": "　{RIGHT}　の　ほうこうへすすめ{END}",
-  "en": ""
+  "en": "{X:8}Go in the direction of {RIGHT}{END}"
  },
  {
   "id": "1AC",
   "addr": "1D:652C",
   "ja": "　{LEFT}　の　ほうこうへすすめ{END}",
-  "en": ""
+  "en": "{X:8}Go in the direction of {LEFT}{END}"
  },
  {
   "id": "1AD",
   "addr": "1D:653A",
   "ja": "　　もういちど　さいしょから\n　　　やりなおし！{END}",
-  "en": ""
+  "en": "{X:25}Do it all over again\n{X:13}from the very beginning!{END}"
  },
  {
   "id": "1AE",
   "addr": "1D:6554",
   "ja": "おみごと！これで　クリア　です！\nごほうびはあちら　{RIGHT}{PAGE}おたのしみに！　{END}",
-  "en": ""
+  "en": "Splendid! That's it, you've\ncleared the maze! Your\nreward is over there {RIGHT}{PAGE}Look forward to it!{END}"
  },
  {
   "id": "1AF",
   "addr": "1D:657D",
   "ja": "じゅんぎょうのため　たびにでます\n　　　　　　　　　　　マムー{PAGE}{END}",
-  "en": ""
+  "en": "We are off on the road\non a concert tour.\n{X:107}Mamu{PAGE}{END}"
  },
  {
   "id": "1B0",
   "addr": "1D:659E",
   "ja": "　{RIGHT}　　きまぐれトレーシーのいえ\n　{DOWN}　　マンボガいけ{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Tracy the Fickle's House\n{X:8}{DOWN}  Mambo Pond{PAGE}{END}"
  },
  {
   "id": "1B1",
   "addr": "1D:65BF",
   "ja": "　{RIGHT}　どうぶつむら\n　{DOWN}　マーサのいりえ{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Animal Village\n{X:8}{DOWN}  Martha's Cove{PAGE}{END}"
  },
  {
   "id": "1B2",
   "addr": "1D:65E0",
   "ja": "　{RIGHT}　どうぶつむら　にようこそ！\n{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Welcome to Animal\n{X:8}    Village!{END}"
  },
  {
   "id": "1B3",
   "addr": "1D:65F1",
   "ja": "　{RIGHT}　ぼち\n　{DOWN}　ウクク　そうげん{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Graveyard\n{X:8}{DOWN}  Ukuku Grassland{PAGE}{END}"
  },
  {
   "id": "1B4",
   "addr": "1D:6612",
   "ja": "　　このへん　タルタルこうち\n　　{RIGHT}　しゃしんや　すぐそば{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}Tartar Highlands Hereabouts\n{X:8}{RIGHT}  Photo Shop Close By{PAGE}{END}"
  },
  {
   "id": "1B5",
   "addr": "1D:6633",
   "ja": "　{RIGHT}　タマランチやま\n　{LEFT}　ゴポンガのぬま{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}{RIGHT}  Mount Tamaranch\n{X:8}{LEFT}  Goponga Swamp{PAGE}{END}"
  },
  {
   "id": "1B6",
   "addr": "1D:6654",
   "ja": "カミのタマゴにあいにゆけ\nねいろに　カミはこたえよう{PAGE}{END}",
-  "en": ""
+  "en": "Go and see the egg of the god.\nTo your tones the\ngod shall answer.{PAGE}{END}"
  },
  {
   "id": "1B7",
   "addr": "1D:6675",
   "ja": "「かぜのさかな」はさかなにあらず\nかぜをよぶが　とりにもあらず{PAGE}{END}",
-  "en": ""
+  "en": "The \"Fish of the Wind\"\nis no fish. It calls the\nwind, but it is no bird.{PAGE}{END}"
  },
  {
   "id": "1B8",
   "addr": "1D:6696",
   "ja": "　　　あしもとに　ヒミツあり{END}",
-  "en": ""
+  "en": "{X:15}A Secret Lies Underfoot{END}"
  },
  {
   "id": "1B9",
   "addr": "1D:66A5",
   "ja": "　　　あしもとに　ヒミツあり{END}",
-  "en": ""
+  "en": "{X:15}A Secret Lies Underfoot{END}"
  },
  {
   "id": "1BA",
   "addr": "1D:66B4",
   "ja": "　　　このあたり　ヒミツあり{END}",
-  "en": ""
+  "en": "{X:10}A Secret Lies Around Here{END}"
  },
  {
   "id": "1BB",
   "addr": "1D:66C3",
   "ja": "　　　ハシのした　ヒミツあり{END}",
-  "en": ""
+  "en": "{X:24}A Secret Lies Under\n{X:43}the Bridge{END}"
  },
  {
   "id": "1BC",
   "addr": "1D:66D2",
   "ja": "　　　このあたり　ヒミツなし{END}",
-  "en": ""
+  "en": "{X:8}No Secret Lies Around Here{END}"
  },
  {
   "id": "1BD",
   "addr": "1D:66E1",
   "ja": "「かぜのさかな」のめざめ　なくば\nゆうしゃは　しまのつちになる{PAGE}{END}",
-  "en": ""
+  "en": "Should the \"Fish of the Wind\"\nnot wake, the hero shall\nbecome the soil of the isle.{PAGE}{END}"
  },
  {
   "id": "1BE",
   "addr": "1D:6702",
   "ja": "ユメがさめたら　アワになる\nマモノもみんな　アワになる{PAGE}だからマモノは　じゃまをする\nめざめのししゃの　じゃまをする{END}",
-  "en": ""
+  "en": "When the dream ends, it\nturns to foam. The monsters,\ntoo, all turn to foam.{PAGE}That is why the monsters\nhinder, hinder the herald\nof the awakening.{END}"
  },
  {
   "id": "1BF",
   "addr": "1D:6742",
   "ja": "おっ？　{NAME}\nいいものもってるだな。{PAGE}うんまいハチミツわけてやるから\nそのぼうきれ　かしてほしーだよ。{PAGE}　　　　いいよ　　だーめ{ASK}",
-  "en": ""
+  "en": "Oh? {NAME}! That's a\ngood thing ya got there.{PAGE}I'll share some real tasty\nhoney with ya, so how about\nlendin' me that there stick?{PAGE}{1}Sure{2}Nooope{ASK}"
  },
  {
   "id": "1C0",
@@ -2697,25 +2697,25 @@
   "id": "1C1",
   "addr": "1D:678F",
   "ja": "　{ICON:E4}　が\nハチのす　{ICON:E5}　になった。{PAGE}？？　なんかよくわからないけど\n　とりあえず　もらっておこう！{END}",
-  "en": ""
+  "en": "{ICON:E4} turned into\na Beehive {ICON:E5}!{PAGE}?? You don't really get it,\nbut you might as well take it!{END}"
  },
  {
   "id": "1C2",
   "addr": "1D:67CF",
   "ja": "うーん　{NAME}いけずだーよ。\n{END}",
-  "en": ""
+  "en": "Awww, {NAME}, you're\na meanie, ya are.\n{END}"
  },
  {
   "id": "1C3",
   "addr": "1D:67E0",
   "ja": "　　　　ウニ　ちゅうい！\n　　すでで　さわらないように！{END}",
-  "en": ""
+  "en": "{X:17}Beware of Sea Urchins!\n{X:26}Do not touch them\n{X:19}with your bare hands!{END}"
  },
  {
   "id": "1C4",
   "addr": "1D:6800",
   "ja": "はらがへったで、はまべでバナナを\nもらってきただよ　モグモグ{PAGE}{NAME}もほしかったら\nもらってくると　ええだよ・・・・{PAGE}{END}",
-  "en": ""
+  "en": "I was hungry, so I went\nan' got some bananas at\nthe beach. Munch munch.{PAGE}If ya want some, too,\n{NAME}, ya oughta\ngo an' get ya some...{PAGE}{END}"
  },
  {
   "id": "1C5",
@@ -2727,445 +2727,445 @@
   "id": "1C6",
   "addr": "1D:6841",
   "ja": "ワシは、ここのかんりにんの\nセールっちゅうもんや！{PAGE}ワシは、めずらしい「カンヅメ」を\nあつめるのが　しゅみなんやけど{PAGE}おとうとは、どこぞでゲイジュツカ\nをやっとるらしいんや。{PAGE}うまいもん、くうてたほうが、\nエエと　おもうんやけどなあ・・・{PAGE}{END}",
-  "en": ""
+  "en": "I'm da caretaker o' dis place.\nDa name's Sale, see!{PAGE}My hobby's collectin'\nrare \"canned goods\".{PAGE}I got a brudder who's off\nbein' an artist someplace\nor udder, so I hear.{PAGE}Me, I figure you're better\noff eatin' somethin' good,\nbut whaddya gonna do...{PAGE}{END}"
  },
  {
   "id": "1C7",
   "addr": "1D:68C2",
   "ja": "なんや、それ、！　カ、カンヅメ\nもってるんちゃうのっ！？{PAGE}おねがいや。　そのカンヅメ　{ICON:E2}\nわしにちょーだい！　おねがいや！{PAGE}どうする？\n　　　　ええよ　　いやや{ASK}",
-  "en": ""
+  "en": "Hey, what's dat! C-canned\nfood! Ain't dat canned\nfood ya got dere!?{PAGE}I'm beggin' ya. Dat can {ICON:E2},\ngimme it, will ya! I'm beggin' ya!{PAGE}Whaddya say?\n{1}Sure thing{2}No way{ASK}"
  },
  {
   "id": "1C8",
   "addr": "1D:691F",
   "ja": "おおきに、ありがとうっ！\nほな、いただきまーすっ！{PAGE}{END}",
-  "en": ""
+  "en": "Tanks a million, pal!\nWell den, down da hatch!{PAGE}{END}"
  },
  {
   "id": "1C9",
   "addr": "1D:6940",
   "ja": "ほな、しゃーないなあ・・・・・・\nまた、きがかわったらいうてや。{END}",
-  "en": ""
+  "en": "Ah well, dat's how it goes......\nIf ya change your\nmind, lemme know.{END}"
  },
  {
   "id": "1CA",
   "addr": "1D:6960",
   "ja": "モグ　モグ　モグ・・・・・・・・\nこりゃ、うまいわ！！{PAGE}ほな、おれいにバナナをあげるな。\nいや、ほんま、おいしかったわ！{END}",
-  "en": ""
+  "en": "Munch munch munch........\nBoy, is dis good!!{PAGE}Okay, I'll give ya some\nbananas for it. Man oh\nman, dat was delicious!{END}"
  },
  {
   "id": "1CB",
   "addr": "1D:69A0",
   "ja": "　{ICON:E2}　をあげたらバナナ　{ICON:E3}　を\nもらった！{PAGE}なんか、ごっつ　ええかんじ！{END}",
-  "en": ""
+  "en": "You gave away {ICON:E2} and\ngot some Bananas {ICON:E3}!{PAGE}Dis feels real good, somehow!{END}"
  },
  {
   "id": "1CC",
   "addr": "1D:69CF",
   "ja": "どーも、ごちそうさんでした！{END}",
-  "en": ""
+  "en": "Hey, tanks for da swell meal!{END}"
  },
  {
   "id": "1CD",
   "addr": "1D:69DE",
   "ja": "まいど、おにいちゃん！　あんた\nきゅうりゅうすべりしたことある？{PAGE}タルタルこうちのヒガシのはずれに\nあるわ、いっぺんいってみいな。{END}",
-  "en": ""
+  "en": "Hiya, pal! Say, you ever\nbeen on da Rapids Ride?{PAGE}It's at da east edge o'\nda Tartar Highlands. Go\ngive it a try sometime.{END}"
  },
  {
   "id": "1CE",
   "addr": "1D:6A1E",
   "ja": "りょうりの　ざいりょうが\nたりねえや。　こんちきしょう！{PAGE}ハチミツがありゃー、べらぼうに\nうまくなるんだゼ。{END}",
-  "en": ""
+  "en": "I'm short on ingredients for\nmy cookin'. Damn it all to hell!{PAGE}If I just had some honey,\nit'd taste so damn good\nyou wouldn't believe it.{END}"
  },
  {
   "id": "1CF",
   "addr": "1D:6A58",
   "ja": "ハイホー！　おめえさん、そいつあ\nひょっとすると　{ICON:E5}　じゃねえか？{PAGE}ちょうど、ハチミツきらしてんだ！\nパイナップルとこうかんしねえか？{PAGE}　　　　いいよ　　やだ{ASK}",
-  "en": ""
+  "en": "Heigh-ho! Say there, friend,\nthat wouldn't happen to be\na {ICON:E5}, would it?{PAGE}I'm fresh out of honey\nright now! How'd you like to\ntrade it for a pineapple?{PAGE}{1}Sure{2}No{ASK}"
  },
  {
   "id": "1D0",
   "addr": "1D:6AA4",
   "ja": "　{ICON:E5}　を\nパイナップル　{ICON:E6}　ととりかえた！{PAGE}すっぱーいけど　おいしい！\nおいしーけど　すっぱい！{END}",
-  "en": ""
+  "en": "You traded {ICON:E5}\nfor a Pineapple {ICON:E6}!{PAGE}It's sooour, but it's delicious!\nIt's deliciooous, but it's sour!{END}"
  },
  {
   "id": "1D1",
   "addr": "1D:6AE1",
   "ja": "キショーッ！　　おしいゼ。\nめったにねえ　チンミなのによう。{PAGE}{END}",
-  "en": ""
+  "en": "Damn! What a waste. And it's\na real rare delicacy, too.{PAGE}{END}"
  },
  {
   "id": "1D2",
   "addr": "1D:6B02",
   "ja": "オウ！オウ！　ヤーナさばくね\nしってるぜ。このむらの　ミナミに{PAGE}いりぐちが　あるんだがな、\nへんなヤツが　みちをふさいでんだ{PAGE}・・・あいつは　いちどねちまうと\nずーーーーっと！うごかねーしな。{PAGE}そっ！　マリンちゃんつれてきな！\nあのコのうたで　おこしちまえよ！{PAGE}ビックリ！　とびおきるぜ　きっと\n　　　へっへっへっ！　　{END}",
-  "en": ""
+  "en": "Oh! Oh! The Yarna\nDesert, eh? I know it.\nThere's a way in south of{PAGE}this village, but there's some\nweird guy blockin' the road.{PAGE}...Once that guy's\nfallen asleep, he won't\nbudge for aaaages!{PAGE}That's it! Bring Marin here!\nWake him up with\na song from her!{PAGE}What a shock! He'll jump\nout of his skin, I bet!\n{X:38}Heh heh heh!{END}"
  },
  {
   "id": "1D3",
   "addr": "1D:6B9F",
   "ja": "おいらのユメは、メーベのむらに\nチェーンてんを　だすことなんだ。{PAGE}{END}",
-  "en": ""
+  "en": "My dream is to open a branch\nof my shop in Mabe Village.{PAGE}{END}"
  },
  {
   "id": "1D4",
   "addr": "1D:6BC0",
   "ja": "ハイホー！！！　マリンちゃん\nいらっしゃあい。{PAGE}・・・・・・・・おっと？　イケネ\nアンタもいたのか　スマンスマン。{PAGE}{END}",
-  "en": ""
+  "en": "Heigh-ho!!! Marin, honey!\nWelcome, welcome!{PAGE}........Whoops! My mistake.\nYou're here, too,\nhuh? Sorry, sorry.{PAGE}{END}"
  },
  {
   "id": "1D5",
   "addr": "1D:6C01",
   "ja": "あら、{NAME}\nここがよくわかったわね。{PAGE}すこし　わたしとおはなししない？\n　　　　いいよ　　しない{ASK}",
-  "en": ""
+  "en": "Oh, {NAME}! You did\nwell to know I'd be here.{PAGE}Won't you talk with\nme a little while?\n{1}Okay{2}No{ASK}"
  },
  {
   "id": "1D6",
   "addr": "1D:6C3E",
   "ja": "そう、わたし　もうちょっとだけ\nここで　うみをみてるわ。{END}",
-  "en": ""
+  "en": "I see. Then I'll stay\nhere and look at the\nsea just a little longer.{END}"
  },
  {
   "id": "1D7",
   "addr": "1D:6C5B",
   "ja": "　　はまべにいってます\n　　　　　　　　　　マリン　{ICON:DE}{PAGE}{END}",
-  "en": ""
+  "en": "{X:8}I've gone to the beach.\n{X:76}Marin {ICON:DE}{PAGE}{END}"
  },
  {
   "id": "1D8",
   "addr": "1D:6C7C",
   "ja": "このヤシのみは、いったい\nどこからくるのかな・・・・{PAGE}うみのむこうには、なにもないって\nタリンはいってたけれど・・・{PAGE}きっと、なにかがあるって\nわたし　しんじてるの！{PAGE}　・・・・　・・・・　・・・・\n{PAGE}{NAME}を、みつけたとき\nわたしドキドキしたわ。{PAGE}このひとは、うみのむこうから\nなにかを、つげにきたんだって{PAGE}{END}",
-  "en": ""
+  "en": "I wonder where in the world\nthese coconuts come from...{PAGE}Tarin says there's nothing\nat all beyond the sea, but...{PAGE}I believe that there's\nsurely something out there!{PAGE}{X:39}....   ....   ....\n{PAGE}When I found you, {NAME},\nmy heart was pounding.{PAGE}I thought, this person has\ncome from beyond the sea\nto tell us something.{PAGE}{END}"
  },
  {
   "id": "1D9",
   "addr": "1D:6D3D",
   "ja": "　・・・・　・・・・　・・・・\n{PAGE}わたしが、カモメだったら・・・・\nずっと、とおくへ、とんでいくのに{PAGE}いろんなところへ　いって、\nいろんなひとたちと　うたうの{PAGE}「かぜのさかな」に、いのれば\nわたしのおねがい　かなうのかしら{PAGE}{END}",
-  "en": ""
+  "en": "{X:39}....   ....   ....\n{PAGE}If I were a seagull...\nI'd fly far, far away.{PAGE}I'd go to all sorts of\nplaces and sing with\nall sorts of people.{PAGE}If I pray to the \"Fish of\nthe Wind\", I wonder if\nmy wish will come true.{PAGE}{END}"
  },
  {
   "id": "1DA",
   "addr": "1D:6DBE",
   "ja": "ねえ{NAME}ちゃんときいてる？\n　　　　うん　　　ぜんぜん{ASK}",
-  "en": ""
+  "en": "Hey, {NAME}, are\nyou really listening?\n{1}Yes{2}Not at all{ASK}"
  },
  {
   "id": "1DB",
   "addr": "1D:6DDC",
   "ja": "いつか、{NAME}のふるさとに\nいってみたいな・・・・・・{PAGE}なあんてね！　　フフフ・・・{END}",
-  "en": ""
+  "en": "Someday I'd like to go and see\nyour hometown, {NAME}...{PAGE}Just kidding!\nHee hee hee...{END}"
  },
  {
   "id": "1DC",
   "addr": "1D:6E0B",
   "ja": "え？　セイウチさんが？？\n・・・　いいわ、いっしょにいく！{PAGE}{END}",
-  "en": ""
+  "en": "What? Mister Walrus...??\n... Okay, I'll come with you!{PAGE}{END}"
  },
  {
   "id": "1DD",
   "addr": "1D:6E2C",
   "ja": "うーん　うーん　・・・・\nハチはもう　こりごりだあよ。{PAGE}{END}",
-  "en": ""
+  "en": "Ohhh... Ohhh....\nI've had it up to\nhere with bees.{PAGE}{END}"
  },
  {
   "id": "1DE",
   "addr": "1D:6E4D",
   "ja": "モウ！うわのそらなんだからあ・・\nこんどは、ちゃんときいてね。{PAGE}{END}",
-  "en": ""
+  "en": "Honestly! Your head's in\nthe clouds.. This time,\nlisten properly, okay?{PAGE}{END}"
  },
  {
   "id": "1DF",
   "addr": "1D:6E6E",
   "ja": "１ぴきでも　いきのこっていれば\nそれで　じゅうぶんだぜ！　ぺっ！{PAGE}いくらでも　なかまを　よんで\nこれるしな！いくぜ！オチビさん！{PAGE}{END}",
-  "en": ""
+  "en": "As long as even one\nof us is left alive,\nthat's plenty! Ptooey!{PAGE}We can call in as many pals as\nwe like! Here we come, shorty!{PAGE}{END}"
  },
  {
   "id": "1E0",
   "addr": "1D:6EAF",
   "ja": "・・・・オウ・・・・オウ・・・・\n・・・・　{ICON:DE}　・・・　{ICON:DE}　・・・{PAGE}{END}",
-  "en": ""
+  "en": "....Ow....Ow....\n....  {ICON:DE}  ...  {ICON:DE}  ...{PAGE}{END}"
  },
  {
   "id": "1E1",
   "addr": "1D:6ED0",
   "ja": "あら？　いけないセイウチさんね。\nちょっとビックリさせちゃおうか？{PAGE}　　　　うん　　　やめとこう{ASK}",
-  "en": ""
+  "en": "Oh? What a naughty\nwalrus. Shall we give\nhim a little surprise?{PAGE}{1}Yes{2}Let's not{ASK}"
  },
  {
   "id": "1E2",
   "addr": "1D:6EFF",
   "ja": "アハハハッ！　ねおきの　いいコね\n{END}",
-  "en": ""
+  "en": "Ahahaha! What a good boy\nyou are, waking up so nicely!\n{END}"
  },
  {
   "id": "1E3",
   "addr": "1D:6F10",
   "ja": "あれっ？　わたしをよんでる・・・\nきっと、いつものアレね・・フフフ{PAGE}{END}",
-  "en": ""
+  "en": "Oh? He's calling for me...\nIt must be the usual\nthing.. Hee hee!{PAGE}{END}"
  },
  {
   "id": "1E4",
   "addr": "1D:6F31",
   "ja": "そうね。　かわいそうだから\nそっと、ねかせてあげようね。{END}",
-  "en": ""
+  "en": "You're right. I'd feel sorry\nfor him, so let's leave him\nto sleep in peace.{END}"
  },
  {
   "id": "1E5",
   "addr": "1D:6F50",
   "ja": "わたし、どうぶつむらへいってるわ\n{NAME}も、きっとよってね！{PAGE}{END}",
-  "en": ""
+  "en": "I'll be over in Animal\nVillage. {NAME}, you\nbe sure to drop by, too!{PAGE}{END}"
  },
  {
   "id": "1E6",
   "addr": "1D:6F71",
   "ja": "オウッ！　　　オウッ！\n　{ICON:DE}　{ICON:DE}　！　{ICON:DE}　{ICON:DE}　！{PAGE}・・・・・　{ICON:DD}　？？\n{END}",
-  "en": ""
+  "en": "Ow! Ow!\n{X:8}{ICON:DE}  {ICON:DE}  !  {ICON:DE}  {ICON:DE}  !{PAGE}.....  {ICON:DD}  ??\n{END}"
  },
  {
   "id": "1E7",
   "addr": "1D:6FA2",
   "ja": "いやあ、まいったよ。　サカナに\nハリを、とられてしまってね・・・{PAGE}いとだけ、たらしておるんだが\nやっぱりなにも　つれんようだよ。{PAGE}{END}",
-  "en": ""
+  "en": "My, I'm in a real fix.\nThe fish have gone\nand taken my hook...{PAGE}I'm dangling nothing but\nthe line, but it seems I\ncan't catch a thing after all.{PAGE}{END}"
  },
  {
   "id": "1E8",
   "addr": "1D:6FE3",
   "ja": "おお！　きみのもっているのは\nつりばりでは、ないかね？{PAGE}それを　わたしに、くれんかね？\nなにかつれたらこうかんでどうだ？{PAGE}　　　　うん　　　いや{ASK}",
-  "en": ""
+  "en": "Ohh! That thing you have\nthere, might it be a fishhook?{PAGE}Won't you give it to me?\nWhat say you trade it\nfor whatever I catch?{PAGE}{1}Yes{2}No{ASK}"
  },
  {
   "id": "1E9",
   "addr": "1D:702F",
   "ja": "では、プロのわざというやつを\nしかと　みていなさい！{END}",
-  "en": ""
+  "en": "Now then, watch closely, and\nyou shall see the skill of a pro!{END}"
  },
  {
   "id": "1EA",
   "addr": "1D:704B",
   "ja": "もっと、やさしさを　もたないと\nだめだよ！{END}",
-  "en": ""
+  "en": "You've got to have\nmore kindness in you!{END}"
  },
  {
   "id": "1EB",
   "addr": "1D:7061",
   "ja": "おっ！　　これはでかいぞ！\nでかいっ、でかいぞ！{PAGE}　　　　　そりゃー！！\n{PAGE}{END}",
-  "en": ""
+  "en": "Ohh! This one's big!\nIt's big! It's biiig!{PAGE}{X:37}Heeeave-ho!!\n{PAGE}{END}"
  },
  {
   "id": "1EC",
   "addr": "1D:70A2",
   "ja": "{ICON:E9}　が　ピンクのブラジャー　{ICON:EA}\nになってしまった！ラ、ラッキー！{PAGE}{END}",
-  "en": ""
+  "en": "{ICON:E9} has turned into a pink\nbrassiere {ICON:EA}! L-lucky you!{PAGE}{END}"
  },
  {
   "id": "1ED",
   "addr": "1D:70C3",
   "ja": "つぎは　なにがつれるか\nほんとうにたのしみだよ！{END}",
-  "en": ""
+  "en": "I'm really looking forward to\nseeing what I'll catch next!{END}"
  },
  {
   "id": "1EE",
   "addr": "1D:70E0",
   "ja": "うちのひと・・・やくそくどおり、\nそうなんしたみたいだよ。{PAGE}だれか、たべものをもって\nたすけにいってくれないかねー。{END}",
-  "en": ""
+  "en": "It seems my husband... has\ngone and got himself lost in\nthe mountains, as promised.{PAGE}Won't somebody take him some\nfood and go to his rescue...{END}"
  },
  {
   "id": "1EF",
   "addr": "1D:7120",
   "ja": "ウォ、バレちまった。\nチッ、みとおしレンズか・・・{PAGE}オレは、ほかのヤツラとちがって\nシズカにくらしたいだけなのにナ。{PAGE}{END}",
-  "en": ""
+  "en": "Whoa, you found me out.\nTch, the See-\nThrough Lens, huh...{PAGE}I'm not like the others. All I\nwant is to live quietly, y'know.{PAGE}{END}"
  },
  {
   "id": "1F0",
   "addr": "1D:7161",
   "ja": "いりえで　およいでたら　みずぎを\nなみに、さらわれちゃったの・・・{PAGE}みつけてくれたらねー、わたしの\n{ICON:DB}{ICON:DB}{ICON:DB}　あ・げ・る！{END}",
-  "en": ""
+  "en": "I was swimming in the\ncove, and the waves\ncarried off my swimsuit...{PAGE}If you find it for me, I'll...\ngive... you... my {ICON:DB}{ICON:DB}{ICON:DB}!{END}"
  },
  {
   "id": "1F1",
   "addr": "1D:719C",
   "ja": "キャーッ！　エッチ！　エッチー！\n{END}",
-  "en": ""
+  "en": "Eeeeek! Pervert! Perveeert!\n{END}"
  },
  {
   "id": "1F2",
   "addr": "1D:71AD",
   "ja": "あーっ！それ、わたしのみずぎよ！\nねえねえ、かえして！かえしてよ！{PAGE}そしたら、わたしのからだから\n１まいウロコをとらせてあげるから{PAGE}　　　　かえす！　やだよ{ASK}",
-  "en": ""
+  "en": "Aaaah! That's my swimsuit!\nHey, come on, give it\nback! Give it baaack!{PAGE}If you do, I'll let you take\none scale from my body...{PAGE}{1}Give back!{2}No way{ASK}"
  },
  {
   "id": "1F3",
   "addr": "1D:71FA",
   "ja": "あ、あん、１まいだけよん！{END}",
-  "en": ""
+  "en": "Ah, ahn, just one, okaaay!{END}"
  },
  {
   "id": "1F4",
   "addr": "1D:7208",
   "ja": "クスン、クスン　いじわるーっ！{END}",
-  "en": ""
+  "en": "Sniff, sniff... You meanieee!{END}"
  },
  {
   "id": "1F5",
   "addr": "1D:7218",
   "ja": "{ICON:EA}　をかえして、にんぎょのウロコ\n{ICON:EB}　を１まいとらせてもらった！{PAGE}ちくしょう！　うれしいぞっ！{END}",
-  "en": ""
+  "en": "You gave back {ICON:EA} and got to\ntake one Mermaid's Scale {ICON:EB}!{PAGE}Damn! I'm so happy!{END}"
  },
  {
   "id": "1F6",
   "addr": "1D:7247",
   "ja": "じゃ、とるよ！　・・・・だいめい\n「きょうふ！ワタシはみた！？」{END}",
-  "en": ""
+  "en": "Okay, I'm taking it! ....Title:\n\"Horror! What Did I See!?\"{END}"
  },
  {
   "id": "1F7",
   "addr": "1D:7267",
   "ja": "まえに、エッチなゲイジュツカに\nモデルをたのまれたことがあったわ{PAGE}そういえば、アイツもわたしの\nウロコをほしがってたわねえ{PAGE}やっぱり、「みとおしレンズ」の\nウワサ　ほんとなのかしら・・・{END}",
-  "en": ""
+  "en": "A pervy artist once asked me\nto be his model, you know.{PAGE}Come to think of it, that guy\nwanted one of my scales, too.{PAGE}Could the rumors about\na \"See-Through Lens\"\nbe true after all...?{END}"
  },
  {
   "id": "1F8",
   "addr": "1D:72C7",
   "ja": "しゃしんスキスキしゃしんやさん！\nなんと？！ゾーラがいえのなかに！{PAGE}ほっほー、これはめずらしい。\nこれは、しゃしんをとらなくては！{PAGE}さーさ、とりますよー　　だいめい\n「はっけん！{NAME}ゾーラ」！{PAGE}{END}",
-  "en": ""
+  "en": "I'm the photo-loving,\nphoto-loving photographer!\nWhat!? A Zora in the house!{PAGE}Ho-hooo, now this is a\nrare one. I simply must\ntake a photo of this!{PAGE}Okay, okay, here we go! Title:\n\"Discovery! {NAME} Zora\"!{PAGE}{END}"
  },
  {
   "id": "1F9",
   "addr": "1D:7328",
   "ja": "　　　リチャードのべっそう\n{END}",
-  "en": ""
+  "en": "{X:36}Richard's Villa\n{END}"
  },
  {
   "id": "1FA",
   "addr": "1D:7339",
   "ja": "　　　カナレットのしろまで\n　　　あと　１０ぷん　{RIGHT}　{UP}{PAGE}{END}",
-  "en": ""
+  "en": "{X:35}Canalet Castle\n{X:14}10 Minutes Ahead  {RIGHT}  {UP}{PAGE}{END}"
  },
  {
   "id": "1FB",
   "addr": "1D:735A",
   "ja": "　　　カナレットのしろまで\n　　　　あと　５ふん　{RIGHT}{PAGE}{END}",
-  "en": ""
+  "en": "{X:35}Canalet Castle\n{X:23}5 Minutes Ahead  {RIGHT}{PAGE}{END}"
  },
  {
   "id": "1FC",
   "addr": "1D:737B",
   "ja": "　　　カナレットのしろまで\n　　　　あと　５０ぽ　{UP}{PAGE}{END}",
-  "en": ""
+  "en": "{X:35}Canalet Castle\n{X:25}50 Paces Ahead  {UP}{PAGE}{END}"
  },
  {
   "id": "1FD",
   "addr": "1D:739C",
   "ja": "「トウルルル・トウルルル・・\nツルルル・・ツル　　　ガチャッ{PAGE}はーーい　バケットマウスです。\nまいど。・・ええっと　　プチッ{PAGE}ブー　ブー　ブー　ブー」　？？？\nばんごうを、まちがえたみたいだ{PAGE}{END}",
-  "en": ""
+  "en": "\"Brrring, brrring..\nBrrring.. brrr    Clack!{PAGE}Hellooo, Bucket Mouse\nhere. Always a\npleasure. ..Ummm    Click{PAGE}Beep beep beep beep\"\n??? It looks like you\ngot the wrong number.{PAGE}{END}"
  },
  {
   "id": "1FE",
   "addr": "1D:73FD",
   "ja": "おっ！これは、でかい！　　しかも\nハートのかけらを　もっていた！{PAGE}さらに、しょうきん２０ルピーだ！\nまたするかね？{PAGE}　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "Ohh! This one's big! And it was\ncarrying a Piece of Heart, too!{PAGE}On top of that, here's\na prize of 20 Rupees!\nWill you go again?{PAGE}{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "1FF",
   "addr": "1D:744D",
   "ja": "おっ！これは、でかい！　　しかも\nハートのかけらを　もっていた！{PAGE}これで、うつわが１コふえた！\nさらに、しょうきん２０ルピーだ！{PAGE}またするかね？\n　　　　もちろん　けっこうです{ASK}",
-  "en": ""
+  "en": "Ohh! This one's big! And it was\ncarrying a Piece of Heart, too!{PAGE}You've gained 1 Heart\nContainer! On top of that,\nhere's a prize of 20 Rupees!{PAGE}Will you go again?\n{1}Of course{2}No, thank you{ASK}"
  },
  {
   "id": "200",
   "addr": "14:5931",
   "ja": "　　　「タテのつかいかた」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:20}\"How to Use a Shield\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "201",
   "addr": "14:595F",
   "ja": "タテをもっているほうの　ボタンを\nおしつづければ、そのあいだ{PAGE}テキのこうげきをふせいだり、\nテキをはじいたりできます。{PAGE}さらに、ビームもふせげる\n「かがみのタテ」があるそうです。{PAGE}{END}",
-  "en": ""
+  "en": "If you keep holding the\nbutton for the shield, then\nfor as long as you do so,{PAGE}you can block enemies'\nattacks and repel enemies.{PAGE}There is also said to be\na \"Mirror Shield\", which\ncan even block beams.{PAGE}{END}"
  },
  {
   "id": "202",
   "addr": "14:59C0",
   "ja": "「アイテムのセレクトほうほう」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:19}\"How to Select Items\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "203",
   "addr": "14:59EE",
   "ja": "サブがめんで、Ａ　Ｂ　それぞれの\nボタンに、すきなアイテムを{PAGE}せんたくすることが、できます。\nたとえば、ケンは　もたないで{PAGE}たたかうことも　できるわけです。\nいろいろ、おためしあれ！{END}",
-  "en": ""
+  "en": "On the subscreen, you\ncan select any item\nyou like for each of{PAGE}the A and B Buttons.\nFor example, you could\ngo without a sword{PAGE}and still fight. Please give\nall sorts of things a try!{END}"
  },
  {
   "id": "204",
   "addr": "14:5A4B",
   "ja": "　　「マップがめんとメモ」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:4}\"The Map Screen and Memos\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "205",
   "addr": "14:5A79",
   "ja": "セレクトボタンをおすと、しまの\nちずをみることが、できます。{PAGE}くろくなって　みえないところは、\nまだ、いってないところです。{PAGE}カーソルをあわせて　Ａ　ボタンを\nおせば、ちめいや　フクロウの{PAGE}メッセージなどをよむことができ、\nメモをとらなくてもよいわけです。{PAGE}ううーーん　べんり！{END}",
-  "en": ""
+  "en": "Press the SELECT\nbutton and you can see\nthe map of the island.{PAGE}The places that are black\nand can't be seen are places\nyou haven't been to yet.{PAGE}Move the cursor and\npress the A Button, and\nyou can read place names,{PAGE}the owl's messages and\nmore, so there's no\nneed to take memos.{PAGE}Hmmmmm, how handy!{END}"
  },
  {
   "id": "206",
   "addr": "14:5B04",
   "ja": "　「ひでん！　かいてんぎり」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:6}\"Secret Art! The Spin Slash\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "207",
   "addr": "14:5B32",
   "ja": "あるいちぞくの　ち　をひくもの\nだけにつたわる、ひけんがある。{PAGE}ケンを　もっているほうのボタンを\nおしつづけ、チカラをためろ！{PAGE}たまったら、ボタンをはなすのだ！\nはたして、あなたには、できるか？{PAGE}{END}",
-  "en": ""
+  "en": "There is a secret sword art\nhanded down only to those\nof a certain bloodline.{PAGE}Keep holding the button\nfor the sword, and build\nup your power!{PAGE}Once it has built up, let\ngo of the button! But\nwill you be able to do it?{PAGE}{END}"
  },
  {
   "id": "208",
   "addr": "14:5B93",
   "ja": "　　　「ワープのほうそく」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:17}\"The Laws of Warping\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "209",
   "addr": "14:5BC1",
   "ja": "このしまには、「ワープのあな」\nというものが、あります。{PAGE}このあなにとびこめば、ほかの\nあなへワープすることができます。{PAGE}ワープしたばしょのあなに、とびこ\nめば、つぎのあなにワープします。{PAGE}ただし、１どもみたことのない\nあなには、ワープできません！{PAGE}{END}",
-  "en": ""
+  "en": "On this island, there are\nthings called \"Warp Holes\".{PAGE}Jump into one of these\nholes and you can\nwarp to another hole.{PAGE}Jump into the hole at the\nplace you warped to, and you\nwarp on to the next hole.{PAGE}However, you cannot warp to\na hole you have never seen!{PAGE}{END}"
  },
  {
   "id": "20A",
   "addr": "14:5C42",
   "ja": "　　「バクダンは　かつげる」\nこのほんを　よもうかな？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:16}\"Bombs Can Be Carried\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "20B",
   "addr": "14:5C70",
   "ja": "おいた　バクダンは　もういちど\nボタンをおせば、かつげるのです。{PAGE}かついだバクダンは、さらにボタン\nをおして、なげられます！{PAGE}　　　　　しってた？{END}",
-  "en": ""
+  "en": "If you press the button\nonce more, you can pick up\na bomb you have set down.{PAGE}And if you press the button\nyet again, you can throw\nthe bomb you're carrying!{PAGE}{X:35}Did you know?{END}"
  },
  {
   "id": "20C",
   "addr": "14:5CBB",
   "ja": "　　「コホリントじまのちず」\nカーソルをうごかし　Ａ　ボタンを{PAGE}おせば、ちめいがしらべられます。\n{PAGE}このちずを　みようかな？\n　　　　みる　　　みない{ASK}",
-  "en": ""
+  "en": "{X:14}\"Map of Koholint Island\"\nMove the cursor and\npress the A Button{PAGE}to look up place names.\n{PAGE}Shall I look at this map?\n{1}Look{2}Don't look{ASK}"
  },
  {
   "id": "20D",
   "addr": "14:5D18",
   "ja": "　　　「ヒミツのほん？！」\nこのほんよみたい・・・？{PAGE}　　　　うん！　　べ、べつに{ASK}",
-  "en": ""
+  "en": "{X:23}\"The Secret Book?!\"\nYou want to read this book...?{PAGE}{1}Yes!{2}N-not really{ASK}"
  },
  {
   "id": "20E",
   "addr": "14:5D47",
   "ja": "おおっと！　こ、これはっ！\n・・・・・・・・・・・・・・・・{PAGE}・・・・・・・・・・・・・・・・\nこのほんは、「みとおしレンズ」{PAGE}が、なければ　よめません。\n　　　ゴメンね！{END}",
-  "en": ""
+  "en": "Whoa! Th-this is...!\n................{PAGE}................\nThis book cannot\nbe read without{PAGE}the \"See-Through Lens\".\n{X:52}Sorry!{END}"
  },
  {
   "id": "20F",
   "addr": "14:5DA0",
   "ja": "・・・おはか・・つれてって・・・\n{PAGE}・・・ボクの・・・おはか・・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "...Grave.. Take me...\n{PAGE}...To my... grave....\n{PAGE}{END}"
  },
  {
   "id": "210",
@@ -3177,37 +3177,37 @@
   "id": "211",
   "addr": "14:5DE1",
   "ja": "・・・おうち・・・つれてって・・\n{PAGE}・・いりえの・・・おうち・・・\n　　　　　　　　　　　　　　　{END}",
-  "en": ""
+  "en": "...Home... Take me..\n{PAGE}..The house... on the cove...\n{END}"
  },
  {
   "id": "212",
   "addr": "14:5E21",
   "ja": "・・・いや！・・そこ・・いや・・\n{PAGE}{END}",
-  "en": ""
+  "en": "...No!.. There.. no..\n{PAGE}{END}"
  },
  {
   "id": "213",
   "addr": "14:5E42",
   "ja": "・・・・ここ！・・はいって・・・\n{PAGE}・・・ボクのうち・・・・・・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "....Here!.. Go in...\n{PAGE}...My house...\n{PAGE}{END}"
  },
  {
   "id": "214",
   "addr": "14:5E83",
   "ja": "・・・・・なつかしい・・・・・・\n{PAGE}・・・・・かわってない・・・・・\n{PAGE}・・・・ウッウッウッウッ・・・・\n{PAGE}{END}",
-  "en": ""
+  "en": ".....So many memories......\n{PAGE}.....It hasn't changed.....\n{PAGE}....Sob... sob... sob....\n{PAGE}{END}"
  },
  {
   "id": "215",
   "addr": "14:5EE4",
   "ja": "・・・・もう・・・いい・・・・・\n{PAGE}・・・おはか・・・かえる・・・・\n{PAGE}・・・おはか・・つれてって・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "....That's... enough.....\n{PAGE}...Grave... Go back....\n{PAGE}...Grave.. Take me...\n{PAGE}{END}"
  },
  {
   "id": "216",
   "addr": "14:5F45",
   "ja": "・・・・・・ありがと・・・・・・\n{PAGE}・・・・ボクの　うちの・・・・・\n{PAGE}・・・・ツボ・・・しらべて・・・\n{PAGE}・・・・・バイ　バイ・・・・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "......Thank you......\n{PAGE}....In my house.....\n{PAGE}....The pot... look in it...\n{PAGE}.....Bye... bye.....\n{PAGE}{END}"
  },
  {
   "id": "217",
@@ -3237,19 +3237,19 @@
   "id": "21B",
   "addr": "14:60B6",
   "ja": "・・・おそかったね。　　もう\nかえってこないかとおもった・・・{PAGE}{END}",
-  "en": ""
+  "en": "...You were so long. I thought\nyou were never coming back...{PAGE}{END}"
  },
  {
   "id": "21C",
   "addr": "14:60D7",
   "ja": "キャーーーっ！！　すごいケガッ！\nもうっ！　ムチャしちゃだめ！　{END}",
-  "en": ""
+  "en": "Eeeeeek!! You're badly hurt!\nHonestly! You mustn't\nbe so reckless!{END}"
  },
  {
   "id": "21D",
   "addr": "14:60F7",
   "ja": "あっ！　おかえり{NAME}\nケガしなかった？{END}",
-  "en": ""
+  "en": "Oh! Welcome back, {NAME}.\nYou didn't get hurt, did you?{END}"
  },
  {
   "id": "21E",
@@ -3261,7 +3261,7 @@
   "id": "21F",
   "addr": "14:6151",
   "ja": "あっ！　にいちゃん、たいへん！\nたいへんだよー！　あのねあのね{PAGE}そうなんだよ！　たいへんなんだよ\nモリブリンが、　むらにやって・・{PAGE}あのね、もりブりンが、たくさん\nはいってきたんだ！　そいでね・・{PAGE}そうなんだよ！　すぐそこのいえに\nあつまってき・・だからね、あのね{PAGE}ワンワンのいるいえでね、なんか、\nやっ　そうそう　そうなんだよ！{PAGE}モリぶりンのやつなんと　あのね\nだからね、あのね・・・・・・・・{PAGE}\n{PAGE}じぶんで、たしかめたほうが\nはやそうである。{END}",
-  "en": ""
+  "en": "Hey! Mister, it's terrible!\nIt's terribllle! You\nknow, you know{PAGE}that's right! It's terrible, it\nis! Moriblins came to the villa..{PAGE}you know, a lot of Moribbins\ncame in! And then, you know..{PAGE}that's right! They all got\ntogether at the house right\nover there.. so, you know,{PAGE}it's the house where\nBow-Wow is, and, like, y-\nyeah, right, that's right!{PAGE}Those Morriblins, well,\nwhat they did, you\nknow, so, you know......{PAGE}\n{PAGE}It would seem quicker to\ngo and see for yourself.{END}"
  },
  {
   "id": "220",
@@ -3273,91 +3273,91 @@
   "id": "221",
   "addr": "14:624A",
   "ja": "はまべで、いーもんひろったよ・・\nＢボタンのアイテムととりかえよう{PAGE}　　　　いいよ　　やだね　　{ASK}",
-  "en": ""
+  "en": "I found something real good\non the beach.. Trade me for\nthe item on your B Button!{PAGE}{1}Okay{2}No way{ASK}"
  },
  {
   "id": "222",
   "addr": "14:6279",
   "ja": "じゃあ、こうかんだ！\nいらなくなったら　またきてネ{PAGE}{END}",
-  "en": ""
+  "en": "Okay, it's a trade!\nCome back if you don't\nneed it anymore, okay?{PAGE}{END}"
  },
  {
   "id": "223",
   "addr": "14:629A",
   "ja": "あ、そう・・・{END}",
-  "en": ""
+  "en": "Oh, I see...{END}"
  },
  {
   "id": "224",
   "addr": "14:62A2",
   "ja": "てもちのアイテムと　こうかんで\nブーメランを　てにいれた！{PAGE}{END}",
-  "en": ""
+  "en": "You traded the item you\nhad and got the Boomerang!{PAGE}{END}"
  },
  {
   "id": "225",
   "addr": "14:62C3",
   "ja": "ブーメラン　かえしてちょーだい。\nこうかんした、アイテムかえすから{PAGE}　　　　いいよ　　やだね{ASK}",
-  "en": ""
+  "en": "Give me back the Boomerang,\npleeease. I'll give you back\nthe item you traded.{PAGE}{1}Okay{2}No way{ASK}"
  },
  {
   "id": "226",
   "addr": "14:62F0",
   "ja": "アイテムが、かえってきた！\nブーメランは、おかえしした。{END}",
-  "en": ""
+  "en": "Your item came back to you!\nYou returned the Boomerang.{END}"
  },
  {
   "id": "227",
   "addr": "14:630F",
   "ja": "あっ！・・・そのアイテムは　ダメ\nほかのにしてチョーダイ。{PAGE}{END}",
-  "en": ""
+  "en": "Ah!... That item's no good.\nPick a different one, pleeease.{PAGE}{END}"
  },
  {
   "id": "228",
   "addr": "14:6330",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　フム、「はっぱ」\nが、５まいそろわんとな・・・？{PAGE}うーむ・・・　テキの　へいしが\nもっておるのかも　しれんのう。{PAGE}　　うるりらー　　ガチャッ！」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Hmm, so\nye haven't got all 5\nof the \"Leaves\"...?{PAGE}Hmmm... It may be that\nthe enemy soldiers are\ncarryin' them.{PAGE}{X:16}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "229",
   "addr": "14:63A0",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　フム、「はっぱ」\nが、５まいそろわんとな・・・？{PAGE}そうじゃのう・・あやしいところに\nバクダンをおいてみてはどうじゃ。{PAGE}やくに　たったかな？\n　　うるりらー　　　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Hmm, so\nye haven't got all 5\nof the \"Leaves\"...?{PAGE}Let me see.. Why not\ntry settin' a bomb\nwherever looks fishy?{PAGE}Was that any use to ye?\n{X:16}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "22A",
   "addr": "14:6420",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　フム、「はっぱ」\nが、５まいそろわんとな・・・？{PAGE}よくわからんが　・・・カラス・・\nおしろのカラスが　あやしいのう{PAGE}うるりらーー　　ガチャッ」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Hmm, so\nye haven't got all 5\nof the \"Leaves\"...?{PAGE}I can't rightly say, but...\ncrows.. The castle's crow\nlooks fishy to me.{PAGE}Ururiraaa!  Click!\"{END}"
  },
  {
   "id": "22B",
   "addr": "14:648E",
   "ja": "　「でんせつの　{NAME}！」\nこのアルバムをみる？{PAGE}　　　　みる　　　みない{ASK}",
-  "en": ""
+  "en": "{X:9}\"The Legendary {NAME}!\"\nLook at this album?{PAGE}{1}Look{2}Don't look{ASK}"
  },
  {
   "id": "22C",
   "addr": "14:64BB",
   "ja": "どのしゃしんが　みたい？\n{ICON:EE}キーで　しゃしんを　えらんで{PAGE}Ａボタンでけってい！\nＢボタンでキャンセルだよ。{PAGE}{END}",
-  "en": ""
+  "en": "Which photo do you\nwant to see? Choose a\nphoto with the {ICON:EE} Pad.{PAGE}The A Button picks it!\nThe B Button cancels.{PAGE}{END}"
  },
  {
   "id": "22D",
   "addr": "14:64FC",
   "ja": "このさき　オオワシのとう　あり\nちゅうい！このあたり　カギなし{END}",
-  "en": ""
+  "en": "Ahead: Tower of\nthe Great Eagle\nAttention! No Key Around Here{END}"
  },
  {
   "id": "22E",
   "addr": "14:651C",
   "ja": "あ、{NAME}、しゃしんスキスキ\nしゃしんやさん　だよ！{PAGE}ショボイおしろ　だけど、\n１まい　とるかい？{END}",
-  "en": ""
+  "en": "Oh, {NAME}, it's the\nphoto-loving, photo-\nloving photographer!{PAGE}It's a shabby little castle, but\nshall I take a photo for you?{END}"
  },
  {
   "id": "22F",
   "addr": "14:6556",
   "ja": "ムッ、こんなところにカギあなが？\n「テールのカギあな」とかいてある{PAGE}{END}",
-  "en": ""
+  "en": "Hm, a keyhole in a place\nlike this? \"Keyhole of\nthe Tail\", it says.{PAGE}{END}"
  },
  {
   "id": "230",
@@ -3369,301 +3369,301 @@
   "id": "231",
   "addr": "14:6577",
   "ja": "ムッ、こんなところにカギあなが？\n「スライムのカギあな」だってさ。{PAGE}{END}",
-  "en": ""
+  "en": "Hm, a keyhole in a place\nlike this? It says it's the\n\"Keyhole of the Slime\".{PAGE}{END}"
  },
  {
   "id": "232",
   "addr": "14:6598",
   "ja": "ムッ、こんなところにカギあなが？\n「アングラーのカギあな」だってさ{PAGE}{END}",
-  "en": ""
+  "en": "Hm, a keyhole in a place\nlike this? It says it's the\n\"Keyhole of the Angler\".{PAGE}{END}"
  },
  {
   "id": "233",
   "addr": "14:65B9",
   "ja": "ムッ、こんなところにカギあなが？\n「バードのカギあな」とかいてある{PAGE}{END}",
-  "en": ""
+  "en": "Hm, a keyhole in a place\nlike this? \"Keyhole of\nthe Bird\", it says.{PAGE}{END}"
  },
  {
   "id": "234",
   "addr": "14:65DA",
   "ja": "ムッ、こんなところにカギあなが？\n「フェイスのカギあな」だってさ。{PAGE}{END}",
-  "en": ""
+  "en": "Hm, a keyhole in a place\nlike this? It says it's the\n\"Keyhole of the Face\".{PAGE}{END}"
  },
  {
   "id": "235",
   "addr": "14:65FB",
   "ja": "　　だあれかあーーーーーー！　{END}",
-  "en": ""
+  "en": "{X:20}Somebodyyyyyyyyyy!{END}"
  },
  {
   "id": "236",
   "addr": "14:660B",
   "ja": "あっ！{NAME}！　マモノたちが\nイジワルして、こんなところに・・{PAGE}・・・　・・・　どうしよう。\nこわくて　うごけないよう・・・・{PAGE}{END}",
-  "en": ""
+  "en": "Oh! {NAME}! The\nmonsters were being\nmean, and here I am...{PAGE}...  ...  What am I going to do?\nI'm so scared I can't move....{PAGE}{END}"
  },
  {
   "id": "237",
   "addr": "14:664C",
   "ja": "　　　　　キャッ！\n　・・・　・・・　ビックリした！{PAGE}{NAME}　ありがとう！{END}",
-  "en": ""
+  "en": "{X:54}Eeek!\n...  ...  You startled me!{PAGE}Thank you, {NAME}!{END}"
  },
  {
   "id": "238",
   "addr": "14:6679",
   "ja": "・・・・・・・・・・・・・・・・\n{PAGE}・・・・・・・・・・あのね・・・\n{PAGE}・・・　{NAME}　あのね・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "................\n{PAGE}..........You know...\n{PAGE}...  {NAME}, you know...\n{PAGE}{END}"
  },
  {
   "id": "239",
   "addr": "14:66DA",
   "ja": "・・・・・・・・わたし・・・・・\n{PAGE}・・・・・・・・わたし・・・・・\n{PAGE}{END}",
-  "en": ""
+  "en": "........I.....\n{PAGE}........I.....\n{PAGE}{END}"
  },
  {
   "id": "23A",
   "addr": "14:671B",
   "ja": "　　　　あっ！　タリン！？？\n・・・・・・・・・・・・・・・・{PAGE}・・・ゴメン・・なんでもない・・\n{PAGE}わたし・・・・もういくね。\n　{END}",
-  "en": ""
+  "en": "{X:40}Oh! Tarin!??\n................{PAGE}...I'm sorry.. It's nothing...\n{PAGE}I... I'll be going now.\n{END}"
  },
  {
   "id": "23B",
   "addr": "14:676D",
   "ja": "　　　　　マリーン！！！！\n{PAGE}{END}",
-  "en": ""
+  "en": "{X:45}Mariiiiin!!!!\n{PAGE}{END}"
  },
  {
   "id": "23C",
   "addr": "14:678E",
   "ja": "キミたち、このボクのオシロに\nみとれているのかい？{PAGE}じつは、このオシロのもん\nおかね　かかってんだよねー！{PAGE}いや　しかし、ボクの　このゆうき\nキネンをのこすに　あたいするね！{PAGE}よし、１まいとることをゆるすぞ！\n{END}",
-  "en": ""
+  "en": "Ah, are you two entranced\nby this castle of mine?{PAGE}To tell the truth, the\ngate of this castle cost a\npretty penny, you know!{PAGE}Why, but this courage\nof mine is worthy of\nleaving a memento!{PAGE}Very well, I permit you\nto take one photo!\n{END}"
  },
  {
   "id": "23D",
   "addr": "14:67FF",
   "ja": "おっ、マリンと{NAME}\nなにやってるだ？・・しゃしんか！{PAGE}しゃしんはみんなでとるもんだよ！\nおらも、まぜてほしいだよ。{END}",
-  "en": ""
+  "en": "Oh, Marin an' {NAME}!\nWhat're ya up to? ..A photo!{PAGE}A photo's somethin'\neverybody oughta be\nin! Lemme join in, too.{END}"
  },
  {
   "id": "23E",
   "addr": "14:683D",
   "ja": "これで、しゃしん　とるだよ！\nよし、じゅんびは　いいだか？{PAGE}ニッコリ　わらうだよー\n{PAGE}　　　　はい、キノコ！{END}",
-  "en": ""
+  "en": "Now we can take the photo!\nAll right, is everybody ready?{PAGE}Biiig smiles now!\n{PAGE}{X:30}Say \"mushroom\"!{END}"
  },
  {
   "id": "23F",
   "addr": "14:6889",
   "ja": "よし、しゃしんも　とったことだし\nおら、もとのいちに　もどるだよ。{PAGE}{END}",
-  "en": ""
+  "en": "All right, now that the\nphoto's took, I'll go on\nback to where I was.{PAGE}{END}"
  },
  {
   "id": "240",
   "addr": "14:68AA",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。\nウチの、ばーさんによるとじゃな{PAGE}タルタルさんみゃくのタキのうらに\nなにか　かくれておるそうじゃ。{PAGE}やくにたったかな？\n　　　うるりらー　　ガチャッ！」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here.\nAccordin' to my old woman,{PAGE}there's somethin' hidden\nbehind the waterfall in\nthe Tartar Mountains.{PAGE}Was that any use to ye?\n{X:24}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "241",
   "addr": "14:692B",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。\nわしがわかいころ　やまのヒガシに{PAGE}たかい　とうが、あったのう。\nいってみては　どうじゃね？{PAGE}　　　うるりらー　　ガチャッ！」\n{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. When I was a\nlad, there was a tall tower{PAGE}in the east of the\nmountains. How about\ngoin' to have a look?{PAGE}{X:24}Ururiraaa!  Click!\"\n{END}"
  },
  {
   "id": "242",
   "addr": "14:699C",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　タマランチやまの\nせいなるタマゴに　むかいなされ。{PAGE}{NAME}　きをつけての。\n　　　うるりらー　　ガチャッ！」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Make\nfor the Sacred Egg\non Mount Tamaranch.{PAGE}Take care o' yerself, {NAME}.\n{X:24}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "243",
   "addr": "14:69FD",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　タマゴのメイロで\nまよったとな？　うーむ・・・{PAGE}わしには　わからんよ。すまんのう\nとしょかんで、しらべてくれんか。{PAGE}これに　こりずに　デンワしてね。\n　じゃ、うるりらー　ガチャッ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Lost in the maze\nof the egg, ye say? Hmmm...{PAGE}I've no idea about that.\nI'm sorry. Would ye look\nit up at the library?{PAGE}Don't let this put ye\noff phonin'. Well then,\nUruriraaa! Click!\"{PAGE}{END}"
  },
  {
   "id": "244",
   "addr": "14:6A7E",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　ワンワンを、\nかえしてやってはどうかのう？{PAGE}マダムニャンニャンも、よろこぶよ\n　　　うるりらー　　ガチャッ！」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. How about\ngivin' Bow-Wow back, eh?{PAGE}Madam Meow-Meow'll\nbe happy, too.\n{X:24}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "245",
   "addr": "14:6ADF",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。うたは、すきかな？\nカンバンのめいろに　すんでおる{PAGE}カエルのマムーが、おしえとるよ\n・・ちょっぴり、ネがはるがな。{PAGE}　　　うるりらー　　ガチャッ！」\n{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. D'ye like\nsongs? The frog\nMamu, who lives in the{PAGE}Signpost Maze, teaches\n'em. ..His price is a wee\nbit steep, though.{PAGE}{X:24}Ururiraaa!  Click!\"\n{END}"
  },
  {
   "id": "246",
   "addr": "14:6B50",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　がんばっとるのう\nじゃが、そのくろうもあとすこし{PAGE}・・・ところで、やまのうえの\nニワトリごやへは、いってみたか？{PAGE}こやのちかくに　どうくつがある。\nそこで、だいじなもんをとりなされ{PAGE}　　　うるりらー　　ガチャッ！」\n{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Ye're workin'\nhard, I see. But there's\nnot much more toil to go.{PAGE}...By the by, have ye\nbeen to the chicken coop\nup on the mountain?{PAGE}Near the coop there's a\ncave. Go and get\nsomethin' important there.{PAGE}{X:24}Ururiraaa!  Click!\"\n{END}"
  },
  {
   "id": "247",
   "addr": "14:6BE1",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。\nテキは、てごわいか・・・？{PAGE}ならば、すべての　カイがらを\nあつめるがよかろう・・・{PAGE}さいごまで　じぶんをしんじ\nしっかり　おやりなさい・・・{PAGE}げんきでのう　　うるりらーー\n　　ガチャッ　」{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here.\nSo the enemy's tough, is he...?{PAGE}Then ye'd do well to gather\nevery one of the seashells...{PAGE}Believe in yerself to\nthe very end, and\ngive it all ye've got...{PAGE}Take care o' yerself. Ururiraaa!\n{X:16}Click!\"{END}"
  },
  {
   "id": "248",
   "addr": "14:6C7A",
   "ja": "「チャッ　ジーコ　ジーコ　ジーコ\n・・・　プルルル　プルル　ガチャ{PAGE}うるりらじゃ。　がんばれっ！\nあとひといきじゃっ！{PAGE}わしも、おうえんしておるぞ！\n　　うるりらーー　　　ガチャッ」{PAGE}{END}",
-  "en": ""
+  "en": "\"Click! Whirr, whirr, whirr\n... Brrring! Brrring! Clack!{PAGE}Ururira here. Give it yer all!\nJust one more push!{PAGE}I'm cheerin' for ye, too!\n{X:16}Ururiraaa!  Click!\"{PAGE}{END}"
  },
  {
   "id": "249",
   "addr": "14:6CDB",
   "ja": "さあ、どこからでも　とるがいい！\n{END}",
-  "en": ""
+  "en": "Go on, take my photo\nfrom any side you like!\n{END}"
  },
  {
   "id": "24A",
   "addr": "14:6CEC",
   "ja": "ヤーナさばく？　ミナミのほうに\nいりぐちがあるけど・・・・{PAGE}アイツが、みちを　ふさいじゃって\nいけないかもなあ。{PAGE}{END}",
-  "en": ""
+  "en": "The Yarna Desert?\nThere's a way in over\nto the south, but...{PAGE}that guy's gone and\nblocked the road, so\nmaybe you can't get there.{PAGE}{END}"
  },
  {
   "id": "24B",
   "addr": "14:6D2D",
   "ja": "あーあ　こんなひには・・やっぱ\nアレだよな　アレ・・・・{PAGE}{END}",
-  "en": ""
+  "en": "Aaah... On a day like this..\nit's just gotta be you-know-\nwhat. You-know-what...{PAGE}{END}"
  },
  {
   "id": "24C",
   "addr": "14:6D4E",
   "ja": "どうぶつむらと、メーベのむらは\nしまいていけいとし　なんだ{PAGE}としって　いうほどじゃ\nないけどね・・・{PAGE}カンケイないけど、メーベのむらに\nユメのほこらってのがあるでしょ。{PAGE}ある　たしかなスジのはなしじゃ\n{ICON:DB}{ICON:DB}{ICON:DB}が、おいてあるんだってさ。{PAGE}ホントかな？・・・{END}",
-  "en": ""
+  "en": "Animal Village and Mabe Village\nare sister cities of the island.{PAGE}Not that they're big\nenough to be called cities...{PAGE}It's got nothing to do with\nthis, but there's this Dream\nShrine in Mabe Village, right?{PAGE}According to a certain\nreliable source, there's\nsome {ICON:DB}{ICON:DB}{ICON:DB} kept in there.{PAGE}I wonder if it's true...{END}"
  },
  {
   "id": "24D",
   "addr": "14:6DD8",
   "ja": "さいきん　かいぶつがふえちゃって\nメーベのむらに　いけなくってさ{PAGE}ハァ・・・マリンちゃん\nげんきかな・・・・{PAGE}{END}",
-  "en": ""
+  "en": "There are so many\nmonsters lately that I\ncan't go to Mabe Village.{PAGE}Sigh... I wonder if Marin\nis doing all right....{PAGE}{END}"
  },
  {
   "id": "24E",
   "addr": "14:6E19",
   "ja": "そらとぶニワトリって　しってる？\nむかしメーベのむらにいたんだって{PAGE}ほんとかな？{END}",
-  "en": ""
+  "en": "Do you know about the flying\nchicken? They say it was in\nMabe Village way back when.{PAGE}I wonder if it's true.{END}"
  },
  {
   "id": "24F",
   "addr": "14:6E40",
   "ja": "あーあ　マリンちゃん　こないかな\nやっぱアレだよな。　ウンウン{PAGE}{END}",
-  "en": ""
+  "en": "Aaah... Won't Marin come\nby? It's just gotta be\nyou-know-what. Yep, yep.{PAGE}{END}"
  },
  {
   "id": "250",
   "addr": "14:6E61",
   "ja": "おいら、ゆうべ　ニンジンになる\nユメをみたんだ。{PAGE}・・・ちょっと　フクザツな\nきもちになっちゃったよ。{PAGE}{END}",
-  "en": ""
+  "en": "Last night I had a dream\nthat I turned into a carrot.{PAGE}...It's left me with\nkinda mixed feelings.{PAGE}{END}"
  },
  {
   "id": "251",
   "addr": "14:6EA2",
   "ja": "えっ？　おいらたち　どうぶつが\nどうして　しゃべるのかって？{PAGE}なんでかな？　おいらウサギだから\nわかんねーや。{END}",
-  "en": ""
+  "en": "Huh? Why is it that\nus animals can talk?{PAGE}Beats me. I'm just a rabbit,\nso I haven't got a clue.{END}"
  },
  {
   "id": "252",
   "addr": "14:6EDA",
   "ja": "あっ！　マリンちゃんだ！！\n{END}",
-  "en": ""
+  "en": "Oh! It's Marin!!\n{END}"
  },
  {
   "id": "253",
   "addr": "14:6EEB",
   "ja": "　「ひとりでいどむ　ゆうきが\n　　ないもの、ちからなきもの！{PAGE}　　そのようなものがおしても\n　　このはかは　うごかせぬ！」{END}",
-  "en": ""
+  "en": "\"Ye who lack the courage\nto take the challenge alone!\nYe who lack strength!{PAGE}Though such as ye may push,\nthis grave shall never move!\"{END}"
  },
  {
   "id": "254",
   "addr": "14:6F2B",
   "ja": "コワイわけじゃないんだが、ボカァ\nいえでまつことにするよ！じゃっ！{PAGE}{END}",
-  "en": ""
+  "en": "It's not that I'm scared,\nbut I do believe I'll wait\nat the house! Bye!{PAGE}{END}"
  },
  {
   "id": "255",
   "addr": "14:6F4C",
   "ja": "・・・いっしょに　あるくのって\nはじめてだね、{NAME}{END}",
-  "en": ""
+  "en": "...It's the first time\nwe've walked together,\nisn't it, {NAME}?{END}"
  },
  {
   "id": "256",
   "addr": "14:6F69",
   "ja": "　・・・・　・・・・　・・・・\n{END}",
-  "en": ""
+  "en": "{X:39}....   ....   ....\n{END}"
  },
  {
   "id": "257",
   "addr": "14:6F7A",
   "ja": "うふふ、このみさきも　ふたりだけ\nのヒミツだね・・・{END}",
-  "en": ""
+  "en": "Hee hee, this cape is a secret\nfor just the two of us, too...{END}"
  },
  {
   "id": "258",
   "addr": "14:6F94",
   "ja": "やーだ、{NAME}も　なにか\nいってよ・・てれくさいじゃない。{PAGE}{END}",
-  "en": ""
+  "en": "Oh, come ooon, {NAME},\nyou say something, too..\nIt's embarrassing!{PAGE}{END}"
  },
  {
   "id": "259",
   "addr": "14:6FB5",
   "ja": "しゃしんスキスキしゃしんやさん！\nときどきヤボな　しゃしんやです！{PAGE}どうです？むらのひとに　ジャマ\nされないように、ここで１まい！{PAGE}もちろんとりますよね！だいめいは\n「・・・・　・・・・　・・・・」{PAGE}{END}",
-  "en": ""
+  "en": "I'm the photo-loving,\nphoto-loving photographer!\nAnd sometimes a tactless one!{PAGE}How about it? One photo\nright here, where the village\nfolk won't interrupt you!{PAGE}You'll take one, of\ncourse! The title is...\n\"....   ....   ....\"{PAGE}{END}"
  },
  {
   "id": "25A",
   "addr": "14:7016",
   "ja": "あおいふくを　てにいれた！\nこれでハートがへりにくくなった。{PAGE}{END}",
-  "en": ""
+  "en": "You got the Blue Clothes!\nNow your hearts won't\ngo down as easily.{PAGE}{END}"
  },
  {
   "id": "25B",
   "addr": "14:7037",
   "ja": "あかいふくを　てにいれた！\nからだに、ちからがみなぎってくる{PAGE}{END}",
-  "en": ""
+  "en": "You got the Red Clothes!\nStrength wells up all\nthrough your body.{PAGE}{END}"
  },
  {
   "id": "25C",
   "addr": "14:7058",
   "ja": "こうげきのアカ、ぼうぎょのアオ、\nどちらをえらぶのですか？{PAGE}　　　　アカ　　　アオ{ASK}",
-  "en": ""
+  "en": "Red for attack, or blue for\ndefense: which do you choose?{PAGE}{1}Red{2}Blue{ASK}"
  },
  {
   "id": "25D",
   "addr": "14:7084",
   "ja": "あかいふくで　よいのですね？\n　　　　はい　　　いいえ{ASK}",
-  "en": ""
+  "en": "The red clothes, is that right?\n{1}Yes{2}No{ASK}"
  },
  {
   "id": "25E",
   "addr": "14:70A1",
   "ja": "ようせいの　じょーおうさまが、\nまってるよ！{END}",
-  "en": ""
+  "en": "Her Majesty the Fairy\nQueen is waiting for you!{END}"
  },
  {
   "id": "25F",
   "addr": "14:70B8",
   "ja": "こな、もってる？　まほうのこな！\nないのなら、もどったほうがいいよ{PAGE}{END}",
-  "en": ""
+  "en": "Do you have any powder?\nMagic Powder! If you don't,\nyou'd better go back.{PAGE}{END}"
  },
  {
   "id": "260",
   "addr": "14:70D9",
   "ja": "ボクとコイツは、ちがう　イロ！\nボクがアカなら、コイツはアオ！{PAGE}コイツがアカなら、ボクはアオ！\nくらべてみよう、カラーでね！{PAGE}さて、ボクのふくは　なにいろ？\n　　　　アカ　　　アオ{ASK}",
-  "en": ""
+  "en": "This fellow and I wear\ndifferent colors! If I'm\nred, then he is blue!{PAGE}If he's red, then I am blue!\nCompare us and see, in color!{PAGE}Now, what color\nare my clothes?\n{1}Red{2}Blue{ASK}"
  },
  {
   "id": "261",
   "addr": "14:7135",
   "ja": "ボヨヨン！　オレたちが　ザコじゃ\nないことを　おもいしらせてやる！{PAGE}オマエのニガテな、アイツに\nヘンシンだ！ケンなど　きかぬゾ！{PAGE}{END}",
-  "en": ""
+  "en": "Boyoyoing! We'll make you see\nthat we ain't no small fry!{PAGE}We'll transform into the\none you can't stand!\nSwords won't work on us!{PAGE}{END}"
  },
  {
   "id": "262",
   "addr": "14:7176",
   "ja": "うーん、ゴメンね。このダンジョン\nはべつめい、カラーダンジョン！{PAGE}カラーせんようなんだ。ボクたちの\nどっちがアカで、どっちがアオの{PAGE}ふくを　きているか　わかったら\nはいれるようになるよ。またね。{END}",
-  "en": ""
+  "en": "Hmmm, sorry. This\ndungeon's other name\nis the Color Dungeon!{PAGE}It's for color only. If you can\ntell which of us is wearing{PAGE}red clothes and which is\nwearing blue, you'll be\nable to get in. See you!{END}"
  },
  {
   "id": "263",
@@ -3675,169 +3675,169 @@
   "id": "264",
   "addr": "14:71F7",
   "ja": "ちがうよ、ちがうよ、\nもう１ど　よくみて　こたえて！{END}",
-  "en": ""
+  "en": "Wrong, wrong! Take a\ngood look one more\ntime and then answer!{END}"
  },
  {
   "id": "265",
   "addr": "14:7217",
   "ja": "みんなには、ナイショだよ・・・{END}",
-  "en": ""
+  "en": "Don't tell everybody\nelse, okay...?{END}"
  },
  {
   "id": "266",
   "addr": "14:7227",
   "ja": "　　「いろのちからについて」\nこのほんをよんでみる？{PAGE}　　　　よむ　　　よまない{ASK}",
-  "en": ""
+  "en": "{X:15}\"On the Power of Color\"\nShall I read this book?{PAGE}{1}Read it{2}Don't read it{ASK}"
  },
  {
   "id": "267",
   "addr": "14:7255",
   "ja": "あたらしき　カラーの　せかい\n５つならぶ　はかの　ちかにあり。{PAGE}　　　３{UP}　　４{RIGHT}　　５{UP}\n　　　２{LEFT}　　１{DOWN}{PAGE}ちからのかぎり　おしつづけるべし\nあたらしき　みちが　ひらかれる！{PAGE}しかくのあるものには　いろの\nチカラが　ふくに　やどる。{PAGE}うむむ？・・カラーの　せかいって\nどういうことだろう？{END}",
-  "en": ""
+  "en": "A new world of color lies\nbeneath the five graves\nthat stand in a row.{PAGE}{X:24}3{UP}{X:56}4{RIGHT}{X:88}5{UP}\n{X:24}2{LEFT}{X:56}1{DOWN}{PAGE}Push on with all of\nyour strength. A\nnew path shall open!{PAGE}For the one who is worthy,\nthe power of color shall\ndwell in the clothes.{PAGE}Hmmm?.. A world of color?\nWhat could that mean?{END}"
  },
  {
   "id": "268",
   "addr": "14:72F0",
   "ja": "めざめのししゃ、{NAME}よ！\nよく、ここまでたどりつきました。{PAGE}あなたをしかくあるものと　みとめ\nいろのちからを　あたえましょう！{PAGE}あなたが、こうげきのちからを\nもとめるのならば、アカを！{PAGE}ぼうぎょのちからを　もとめるの\nならば、アオをえらびなさい！{PAGE}さあ、どちらを　えらぶのですか？\n　　　　アカ　　　アオ{ASK}",
-  "en": ""
+  "en": "{NAME}, herald of the\nawakening! Well have you\nmade your way this far.{PAGE}I acknowledge you as one\nwho is worthy, and shall\ngrant you the power of color!{PAGE}If it is the power of attack\nthat you seek, then red!{PAGE}If it is the power of\ndefense that you seek,\nthen choose blue!{PAGE}Now, which will you choose?\n{1}Red{2}Blue{ASK}"
  },
  {
   "id": "269",
   "addr": "14:738C",
   "ja": "バカめ、ケンなど　きかんわ！コナ\nでも、テッポウでも　もってこい！{PAGE}{END}",
-  "en": ""
+  "en": "You fool, swords don't work\non me! Bring powder, or a\ngun, or whatever you like!{PAGE}{END}"
  },
  {
   "id": "26A",
   "addr": "14:73AD",
   "ja": "このよくばりものめ・・・\nさらにチカラを　もとめるとは！{PAGE}オマエのようなオロカモノは、この\nハカのそこで、くちはてるがよい！{PAGE}{END}",
-  "en": ""
+  "en": "You greedy wretch...\nSo you seek still more power!{PAGE}A fool such as you can\nrot away here at the\nbottom of this grave!{PAGE}{END}"
  },
  {
   "id": "26B",
   "addr": "14:73EE",
   "ja": "いろのちからを　さずけましょう。\nすこしのあいだ、めをとじて・・・{PAGE}{END}",
-  "en": ""
+  "en": "I shall bestow on you the\npower of color. Close your\neyes for just a while...{PAGE}{END}"
  },
  {
   "id": "26C",
   "addr": "14:740F",
   "ja": "あなたを　ちじょうまで\nおくりとどけてあげましょう！{END}",
-  "en": ""
+  "en": "I shall see you safely\nback up to the surface!{END}"
  },
  {
   "id": "26D",
   "addr": "14:742E",
   "ja": "アオ、アンゼン　アンゼン！\nキイロ、チュウイ！アカ・・キケン{PAGE}{END}",
-  "en": ""
+  "en": "BLUE, SAFE, SAFE!\nYELLOW, CAUTION!\nRED.. DANGER!{PAGE}{END}"
  },
  {
   "id": "26E",
   "addr": "14:744F",
   "ja": "キイロ、チュウイ！アカ、キケン！\nジカンカセギ・・・ジカンカセギ！{PAGE}{END}",
-  "en": ""
+  "en": "YELLOW, CAUTION! RED,\nDANGER! PLAYING FOR\nTIME... PLAYING FOR TIME!{PAGE}{END}"
  },
  {
   "id": "26F",
   "addr": "14:7470",
   "ja": "フッカツ！　アオ・・・フリダシ！\nキイロ、チュウイ！アカ、キケン！{PAGE}{END}",
-  "en": ""
+  "en": "REVIVED! BLUE... BACK\nTO SQUARE ONE! YELLOW,\nCAUTION! RED, DANGER!{PAGE}{END}"
  },
  {
   "id": "270",
   "addr": "14:7491",
   "ja": "あ、いいな！いいかんじ。\nだいめい「ワンワンと　たわむれる{PAGE}{NAME}！」　じゃ、{NAME}\nもっと　ワンワンのそばに！{END}",
-  "en": ""
+  "en": "Oh, nice! That's a nice feel.\nTitle: \"{NAME} Frolicking{PAGE}with Bow-Wow!\" Okay, {NAME},\nmove closer to Bow-Wow!{END}"
  },
  {
   "id": "271",
   "addr": "14:74CF",
   "ja": "　　　　　　バウッ！{END}",
-  "en": ""
+  "en": "{X:53}WOOF!{END}"
  },
  {
   "id": "272",
   "addr": "14:74DA",
   "ja": "{NAME}、もっとちかづいて！{END}",
-  "en": ""
+  "en": "{NAME}, get closer!{END}"
  },
  {
   "id": "273",
   "addr": "14:74EA",
   "ja": "　　　　バウッ！バウッ！{END}",
-  "en": ""
+  "en": "{X:40}WOOF! WOOF!{END}"
  },
  {
   "id": "274",
   "addr": "14:74F7",
   "ja": "よーし　とるよー、カッコつけてー\n{END}",
-  "en": ""
+  "en": "Okaaay, I'm taking\nit! Look cooool!\n{END}"
  },
  {
   "id": "275",
   "addr": "14:7508",
   "ja": "　　バウッ！バウッ！バウッ！{END}",
-  "en": ""
+  "en": "{X:27}WOOF! WOOF! WOOF!{END}"
  },
  {
   "id": "276",
   "addr": "14:7517",
   "ja": "キャハッ！　　やれー！　やれー！\nもっとやれー！　　・　・　・　・{PAGE}\nいやっ　なんでもないわ・・・{END}",
-  "en": ""
+  "en": "Ahaha! Get it! Get it!\nGet it some more!  .  .  .  .{PAGE}\nN-no, it's nothing...{END}"
  },
  {
   "id": "277",
   "addr": "14:7556",
   "ja": "\n　　　　　イマイチ・・・{PAGE}えっ！？　わたし　なにかいった？\nきのせーよ！　きのせー！　　{END}",
-  "en": ""
+  "en": "\n{X:34}Not so great...{PAGE}Huh!? Did I say something?\nYou're imagining\nit! Imagining it!{END}"
  },
  {
   "id": "278",
   "addr": "14:7595",
   "ja": "{NAME}って　いつも\nこんなことしてるの？？{PAGE}{END}",
-  "en": ""
+  "en": "{NAME}, do you always\ndo things like this??{PAGE}{END}"
  },
  {
   "id": "279",
   "addr": "14:75B6",
   "ja": "　キャーッ！　ほって！ほって！\nどんどん　ほりまくって！！{PAGE}{END}",
-  "en": ""
+  "en": "Eeeeek! Dig! Dig!\nGo on, dig up everything!!{PAGE}{END}"
  },
  {
   "id": "27A",
   "addr": "14:75D7",
   "ja": "ふうっ・・　　びっくらこいた。{END}",
-  "en": ""
+  "en": "Phewww.. Gave me\na fright, that did.{END}"
  },
  {
   "id": "27B",
   "addr": "14:75E7",
   "ja": "　ギャーーッ！　　ゴメンナサイ\nだいじょうぶ？　　{NAME}？{END}",
-  "en": ""
+  "en": "Gyaaaaa! I'm sorry!\nAre you all right, {NAME}?{END}"
  },
  {
   "id": "27C",
   "addr": "14:7607",
   "ja": "あんね？　まっええかおもってね・\n・・{END}",
-  "en": ""
+  "en": "Y'see? Well, I figured\nit's fine as it is, so.....\n{END}"
  },
  {
   "id": "27D",
   "addr": "14:761A",
   "ja": "べつに・・・{END}",
-  "en": ""
+  "en": "Nothing really...{END}"
  },
  {
   "id": "27E",
   "addr": "14:7621",
   "ja": "うん　わかってるよ。{END}",
-  "en": ""
+  "en": "Yeah, I know.{END}"
  },
  {
   "id": "27F",
   "addr": "14:762C",
   "ja": "いやっ　もうあるよ。\n・・・いじょう　Ｒモトごろく{PAGE}ゲームとは、いっさいかんけい\nございません！{END}",
-  "en": ""
+  "en": "No, we've already got\nthat. ...Such were the\nSayings of R-moto.{PAGE}It has nothing whatsoever\nto do with the game!{END}"
  },
  {
   "id": "280",
@@ -3849,282 +3849,282 @@
   "id": "281",
   "addr": "14:7681",
   "ja": "サイショ　オオミミノマモノ・・・\nサイゴ　　ドクロナイト・・・{END}",
-  "en": ""
+  "en": "FIRST, THE MONSTER\nWITH BIG EARS...\nLAST, THE SKULL KNIGHT...{END}"
  },
  {
   "id": "282",
   "addr": "14:76A0",
   "ja": "トオイ　トコロ・・・・\nオソレズ　ハシリ　トブベシ・・・{PAGE}{END}",
-  "en": ""
+  "en": "A FARAWAY PLACE...\nFEAR NOT, BUT RUN AND LEAP...{PAGE}{END}"
  },
  {
   "id": "283",
   "addr": "14:76C1",
   "ja": "ヒカルユカ　ソノ　ウゴキシルモノ\nカナラズ　ミチビカレル・・・{END}",
-  "en": ""
+  "en": "HE WHO KNOWS THE WAY\nTHE SHINING FLOOR MOVES\nSHALL SURELY BE GUIDED...{END}"
  },
  {
   "id": "284",
   "addr": "14:76E0",
   "ja": "ロウソクノアカリ　マジワルトコロ\nフカク　モグルベシ・・・{END}",
-  "en": ""
+  "en": "WHERE THE LIGHTS OF THE\nCANDLES CROSS, DIVE DEEP...{END}"
  },
  {
   "id": "285",
   "addr": "14:76FD",
   "ja": "チズニ　ウカブ　カオ　リョウノ\nメニ　カベワリテ　ハイルベシ{END}",
-  "en": ""
+  "en": "A FACE APPEARS ON THE\nMAP. BREAK THE WALLS AND\nENTER BY BOTH ITS EYES.{END}"
  },
  {
   "id": "286",
   "addr": "14:771C",
   "ja": "４ホンノ　ハシラ　タオレルトキ\nナゾ　トケリ{END}",
-  "en": ""
+  "en": "WHEN THE 4 PILLARS FALL,\nTHE RIDDLE IS SOLVED.{END}"
  },
  {
   "id": "287",
   "addr": "14:7733",
   "ja": "ミチツクル　イワ　{ICON:EE}　キーニテ\nアヤツリ　ユカ　スベテウメルベシ{PAGE}{END}",
-  "en": ""
+  "en": "STEER THE PATH-MAKING\nROCK WITH THE {ICON:EE} PAD, AND\nFILL IN ALL OF THE FLOOR.{PAGE}{END}"
  },
  {
   "id": "288",
   "addr": "14:7754",
   "ja": "ミチ　トザサレシ　ヘヤノ　トビラ\nシカクノ　イシヲ　ウゴカスベシ{END}",
-  "en": ""
+  "en": "THE DOOR OF THE ROOM\nWITH ITS PATH SHUT:\nMOVE THE SQUARE STONE.{END}"
  },
  {
   "id": "289",
   "addr": "14:7774",
   "ja": "ユカノ　モヨウヲ　１ツニ　スレバ\nアラタナ　ミチガ　ヒラカレル・・{PAGE}{END}",
-  "en": ""
+  "en": "MAKE THE PATTERN OF\nTHE FLOOR ONE, AND A\nNEW PATH SHALL OPEN...{PAGE}{END}"
  },
  {
   "id": "28A",
   "addr": "14:7795",
   "ja": "ミチヲ　フサグ　トビデタル　ユカ\nアオキ　クリスタルヲ　タタケ　{END}",
-  "en": ""
+  "en": "FLOORS THAT JUT UP AND\nBLOCK THE PATH: STRIKE\nTHE BLUE CRYSTAL.{END}"
  },
  {
   "id": "28B",
   "addr": "14:77B5",
   "ja": "カタキ　カラヲモツ　クロキマモノ\nウチガワヨリ　コウゲキ　クワエヨ{PAGE}{END}",
-  "en": ""
+  "en": "THE BLACK MONSTER WITH\nA HARD SHELL: ATTACK IT\nFROM THE INSIDE.{PAGE}{END}"
  },
  {
   "id": "28C",
   "addr": "14:77D6",
   "ja": "アヤシキ　カベヲ　ケンデ　ツツケ\nオトノ　チガイニ　キヲツケルベシ{PAGE}{END}",
-  "en": ""
+  "en": "POKE THE SUSPICIOUS WALLS\nWITH THY SWORD, AND HEED\nTHE DIFFERENCE IN SOUND.{PAGE}{END}"
  },
  {
   "id": "28D",
   "addr": "14:77F7",
   "ja": "ケンデ　タオセヌ　ガイコツケンシ\nクズレタ　トコロヲ　バクハスベシ{PAGE}{END}",
-  "en": ""
+  "en": "THE SKELETON SWORDSMAN\nNO SWORD CAN FELL: WHERE\nHE CRUMBLES, BLOW HIM UP.{PAGE}{END}"
  },
  {
   "id": "28E",
   "addr": "14:7818",
   "ja": "ツボニ　カコマレシ　タカラバコ\nショウゲキヲ　アタエ　アケルベシ{PAGE}{END}",
-  "en": ""
+  "en": "THE TREASURE CHEST\nRINGED BY POTS: STRIKE\nIT A BLOW TO OPEN IT.{PAGE}{END}"
  },
  {
   "id": "28F",
   "addr": "14:7839",
   "ja": "ミチヲ　フサグ　クリスタルノユカ\nウエニ　ノリテ　サキ　ススムベシ{PAGE}{END}",
-  "en": ""
+  "en": "THE CRYSTAL FLOOR THAT\nBLOCKS THE PATH: GET ON\nTOP AND GO ONWARD.{PAGE}{END}"
  },
  {
   "id": "290",
   "addr": "14:785A",
   "ja": "サキニ　ススメヌ　サクノ　ムコウ\nソノテニ　モツモノ　ナゲコムベシ{PAGE}{END}",
-  "en": ""
+  "en": "BEYOND A FENCE THOU CANST\nNOT PASS: THROW IN WHAT\nTHOU HOLDEST IN THY HANDS.{PAGE}{END}"
  },
  {
   "id": "291",
   "addr": "14:787B",
   "ja": "タカキ　ダイノウエノ　タカラバコ\nサラナル　タカサヨリ　オチルベシ{PAGE}{END}",
-  "en": ""
+  "en": "THE TREASURE CHEST ON\nA HIGH LEDGE: FALL TO\nIT FROM HIGHER STILL.{PAGE}{END}"
  },
  {
   "id": "292",
   "addr": "14:789C",
   "ja": "カギヲ　マモリシ　２ヒキノマモノ\nソトヨリタカキニ　マワリコムベシ{PAGE}{END}",
-  "en": ""
+  "en": "THE 2 MONSTERS THAT\nGUARD THE KEY: GO AROUND\nOUTSIDE TO HIGHER GROUND.{PAGE}{END}"
  },
  {
   "id": "293",
   "addr": "14:78BD",
   "ja": "アヤシキ　ヒトツメノ　セキゾウ\nソノメヲ　ヤ　ニテ　イヌクベシ{END}",
-  "en": ""
+  "en": "THE SUSPICIOUS ONE-\nEYED STATUE: PIERCE\nTHAT EYE WITH AN ARROW.{END}"
  },
  {
   "id": "294",
   "addr": "14:78DD",
   "ja": "イヤ？　しゃしん、とろうよ！\n　　　　いいよ　　やっぱりヤダ！{PAGE}{ASK}",
-  "en": ""
+  "en": "No? Come on, let's\ntake a photo!\n{1}Okay{2}No, I still say no!{PAGE}{ASK}"
  },
  {
   "id": "295",
   "addr": "14:78FE",
   "ja": "どうしてもイヤ？　ウソだよね？\n　　　　ウソ　　　ホント！{ASK}",
-  "en": ""
+  "en": "You really don't want to?\nYou're kidding, right?\n{1}Kidding{2}I'm serious!{ASK}"
  },
  {
   "id": "296",
   "addr": "14:791C",
   "ja": "ヒドイよ！ヒドイよーっ！{END}",
-  "en": ""
+  "en": "You're so mean!\nYou're so meeean!{END}"
  },
  {
   "id": "297",
   "addr": "14:7929",
   "ja": "あ・・・ゲージュツ！\nだいめい　「ゲーム　オーバー」{END}",
-  "en": ""
+  "en": "Ah... Aaart!\nTitle: \"Game Over\"{END}"
  },
  {
   "id": "298",
   "addr": "14:7949",
   "ja": "あ、おきゃくさん・・・なまえは？\nそう、{NAME}！{PAGE}これが、{NAME}のアルバムだ。\nかえるまえに、みておいてくれ！{END}",
-  "en": ""
+  "en": "Oh, a customer... Your name?\nRight, {NAME}!{PAGE}This is {NAME}'s album.\nHave a look at it\nbefore you go!{END}"
  },
  {
   "id": "299",
   "addr": "14:7989",
   "ja": "いつも、チャンスをまってるから\nアルバムをいっぱいにしようね！{END}",
-  "en": ""
+  "en": "I'm always waiting for\na good chance, so\nlet's fill up the album!{END}"
  },
  {
   "id": "29A",
   "addr": "14:79A9",
   "ja": "のこりのフィルム１１まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "11 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "29B",
   "addr": "14:79C9",
   "ja": "のこりのフィルム１０まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "10 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "29C",
   "addr": "14:79E9",
   "ja": "のこりのフィルム９まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "9 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "29D",
   "addr": "14:7A09",
   "ja": "のこりのフィルム８まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "8 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "29E",
   "addr": "14:7A29",
   "ja": "のこりのフィルム７まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "7 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "29F",
   "addr": "14:7A49",
   "ja": "のこりのフィルム６まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "6 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A0",
   "addr": "14:7A69",
   "ja": "のこりのフィルム５まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "5 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A1",
   "addr": "14:7A89",
   "ja": "のこりのフィルム４まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "4 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A2",
   "addr": "14:7AA9",
   "ja": "のこりのフィルム３まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "3 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A3",
   "addr": "14:7AC9",
   "ja": "のこりのフィルム２まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "2 shots of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A4",
   "addr": "14:7AE9",
   "ja": "のこりのフィルム１まい！\nどんなしゃしんを　とろうかな？{END}",
-  "en": ""
+  "en": "1 shot of film left!\nWhat kind of photo\nshall we take?{END}"
  },
  {
   "id": "2A5",
   "addr": "14:7B09",
   "ja": "ざんねん！フィルム　もうないよ！\nアルバムだけでも　みていってね。{PAGE}{END}",
-  "en": ""
+  "en": "Too bad! There's no more\nfilm! At least have a look\nat the album, okay?{PAGE}{END}"
  },
  {
   "id": "2A6",
   "addr": "14:7B2A",
   "ja": "しゃしんスキスキしゃしんやさん！\nおーっ、キチョーな　しゅんかん！{PAGE}だいめい「ずじょう　ちゅうい！」\n{END}",
-  "en": ""
+  "en": "I'm the photo-loving,\nphoto-loving photographer!\nOhhh, a precious moment!{PAGE}Title: \"Watch Your Head!\"\n{END}"
  },
  {
   "id": "2A7",
   "addr": "14:7B5B",
   "ja": "やほー、しゃしんやさん　だよ！\nあ、これはまさしく、{NAME}の{PAGE}ぼうけん、ってかんじだね！{END}",
-  "en": ""
+  "en": "Yoo-hoo, it's the\nphotographer! Ah, now\nthis is truly what I'd call{PAGE}one of {NAME}'s adventures!{END}"
  },
  {
   "id": "2A8",
   "addr": "14:7B89",
   "ja": "だいめい「ききいっぱつ！\nつなわたりじんせい」・・・・・・{PAGE}{END}",
-  "en": ""
+  "en": "Title: \"By a Hair's Breadth!\nA Life on the Tightrope\"......{PAGE}{END}"
  },
  {
   "id": "2A9",
   "addr": "14:7BAA",
   "ja": "うーん、かおしか　うつらないな。\n{END}",
-  "en": ""
+  "en": "Hmmm, only your\nface is in the shot.\n{END}"
  },
  {
   "id": "2AA",
   "addr": "14:7BBB",
   "ja": "・・ちょっと　ちかすぎるのかな。\nさがらないと・・・{PAGE}{END}",
-  "en": ""
+  "en": "..Maybe I'm a bit too close.\nI've got to move back...{PAGE}{END}"
  },
  {
   "id": "2AB",
   "addr": "14:7BDC",
   "ja": "　　　　あーーーっ？！\n{END}",
-  "en": ""
+  "en": "{X:43}Aaaaaah?!\n{END}"
  },
  {
   "id": "2AC",
   "addr": "14:7BED",
   "ja": "このままー・・・みせまでー・・・\nかえりまーっす・・・・　・・・・{PAGE}{END}",
-  "en": ""
+  "en": "Aaall the waaay...\nto the shooop...\nI'm heading hooome....   ....{PAGE}{END}"
  },
  {
   "id": "2AD",
   "addr": "14:7C0E",
   "ja": "ひとりのときにまたきてね！{END}",
-  "en": ""
+  "en": "Come again when you're alone!{END}"
  },
  {
   "id": "2AE",
   "addr": "14:7C1C",
   "ja": "あおいふくで　よいのですね？\n　　　　はい　　　いいえ{ASK}",
-  "en": ""
+  "en": "The blue clothes, is that right?\n{1}Yes{2}No{ASK}"
  },
  {
   "id": "2AF",
   "addr": "14:7C39",
   "ja": "しゃしんスキスキしゃしんやさん！\n{NAME}　そこでなにしてんの？{PAGE}{END}",
-  "en": ""
+  "en": "I'm the photo-loving, photo-\nloving photographer! What are\nyou doing there, {NAME}?{PAGE}{END}"
  }
 ]

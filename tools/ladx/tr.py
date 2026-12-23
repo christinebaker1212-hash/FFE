@@ -1,7 +1,7 @@
 """Enter translations.  usage: tr.py < FILE
 
-One entry per line: `ID text`; ` // ` = page, ` | ` = line break that is meant (otherwise the line is
-wrapped to fit), `[a/b]` at the end = the two answers of a choice. Writes `en` in dialogue.json after the
+One entry per line: `ID text`; ` // ` = page, ` | ` = line break that is meant (dropped only when the page
+would need a fourth line; other lines are wrapped to fit), `^` / `>` at the start of a line = centred / right-aligned, `[a/b]` at the end = the two answers of a choice. Writes `en` in dialogue.json after the
 width / line / page checks; nothing is written for an entry that fails."""
 import sys, os, json, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -16,7 +16,11 @@ def convert(t, ja):
         lines = []
         for q in p.strip(' ').split('|'):
             q = q.strip(' ') if '~' not in q else q.strip(' ').replace('~', ' ')
+            if q[:1] in '^>' and q:
+                t = q[1:].strip(); x = 128 - X.linew(t); q = '{X:%d}%s' % (x // 2 if q[0] == '^' else x, t)
             lines += [ask] if q == '\0' else X.fit(q)
+        if len(lines) > 3 and not ask and '^' not in p and '>' not in p:   # no room for the break: run on
+            lines = X.fit(re.sub(r' *\| *', ' ', p.strip(' |')))
         if lines[-1:] == [ask] and lines[0] == '' and len(lines) == 2: lines = [ask]
         pages.append('\n'.join(lines))
     if len(pages) > 1 and pages[-1] == '': pages.pop()

@@ -1,7 +1,7 @@
 """English dialogue: tokens -> engine bytes, with the width / line / page checks.
 
 `en` uses the tokens of `ja`: `\\n` line, `{PAGE}`, `{NAME}`, `{END}`, `{ASK}`, arrows, `{ICON:xx}`;
-in addition `{1}` and `{2}` stand before the two answers of a choice."""
+in addition `{X:n}` moves to pixel n of the line, and `{1}` and `{2}` stand before the two answers of a choice."""
 import re
 from font import GLYPH, width, SPACE, DOT
 WIDTH = 128; MAXLINES = 3
@@ -13,7 +13,10 @@ def tw(t):
     if t in ARROWS or t.startswith('{ICON'): return 9
     if t == '{NAME}': return NAMEW
     return width(t)
-def linew(l): return sum(tw(t) for t in toks(l)) - (1 if l else 0)
+def linew(l):
+    x = 0
+    for t in toks(l): x = int(t[3:-1]) if t.startswith('{X:') else x + tw(t)
+    return x - (1 if l else 0)
 def pages(s):
     """[(lines, end)] - an empty last page means the text ends when the page before is full"""
     m = re.fullmatch(r'(.*)(\{END\}|\{ASK\})', s, re.S); assert m, 'no end token: ' + s
@@ -45,6 +48,7 @@ def enc_line(l):
     for t in toks(l):
         if t == ' ': out += b' '
         elif t == '{NAME}': out += b'\x05'; g += 5
+        elif t.startswith('{X:'): out += bytes([6, int(t[3:-1])])
         elif t in ARROWS: out += bytes([ARROWS[t]]); g += 1
         elif t.startswith('{ICON:'): out += bytes([0x80 + int(t[6:8], 16) - 0xD6]); g += 1
         else:
@@ -78,6 +82,7 @@ def encode(en, ja, check=True):
 def words(l): return re.findall(r'[^ -]*-+|[^ ]+| +', l)
 def wrap(par, w=WIDTH):
     """greedy wrap at spaces and after hyphens"""
+    if '{X:' in par: return [par]
     lines = []; cur = ''
     for x in words(par):
         if cur and linew((cur + x).rstrip()) > w: lines.append(cur.rstrip()); cur = '' if x.isspace() else x
@@ -86,5 +91,6 @@ def wrap(par, w=WIDTH):
 def fit(par):
     """fewest lines, then the most even ones"""
     n = len(wrap(par)); w = WIDTH
+    if n == 1: return wrap(par)
     while w > 40 and len(wrap(par, w - 1)) == n: w -= 1
     return wrap(par, w)
