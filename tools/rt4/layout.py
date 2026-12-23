@@ -83,7 +83,7 @@ def cells(v,q):
         lead=(12 if f&4 else 0)+(12 if f&2 else 0)+(12 if f&0x20 else 0)
         two=follow(v,p,f)
         for s,pw,t,ind,x,mx in item_texts(v,p):
-            if s==1: yield p,s,pw,t,ind,x0+lead+x,(q.cw*12-3 if two else e1)-lead-x,mx
+            if s==1: yield p,s,pw,t,ind,x0+lead+x,(q.cw*12-3+(min(0,s32(v.w(p+20))>>28)*12 if f&8 and v.w(p+20) else 0) if two else e1)-lead-x,mx
             else: yield p,s,pw,t,ind,x0+q.cw*12+x,q.w*12+2-x0-q.cw*12-x if q.cols==1 or col==q.cols-1 else 99,mx
 
 # hand-set windows: (module, address) -> changed fields
@@ -93,6 +93,8 @@ WIN={
  # tab rows of the map editors: five entries in three columns of two
  ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
  ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
+ # battle background beside its label
+ ('5',0x801b6c7c):dict(cw=12,w=25,x=4,ok=1,x2={0x801b6c00:-6}),
  # effect position: names on two lines
  ('6',0x801a3448):dict(cw=5,w=25,rh=2,h=7),
 }
@@ -128,6 +130,7 @@ def fit(v,m,measure,ja,log=None,cols=None):
         lim=(316-2*q.pad)//12
         if 'rh' in O: q.rh=O['rh']; q.curh=O['rh']; q.h=O['h']
         if 'cols' in O: q.cols,q.rows,q.h=O['cols'],O['rows'],O['h']
+        for a,n in O.get('x2',{}).items(): setw(v,a+20,v.w(a+20)&0xfffffff|(n&15)<<28)
         if 'cw' in O: d1=O['cw']-q.cw; q.cw=O['cw']
         else:
             for k,p,s,n in over():               # texts followed by something else in their row
