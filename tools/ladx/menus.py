@@ -105,6 +105,9 @@ def patches(jp, put, bank):
     swap('99070 0b3'.replace(' ', ''), 'b4b9bab5b6b6b7b8', hstripe(9, 4, cont) + hstripe(11, 4, quit_) + hstripe(13, 4, nosave))
     swap('98c803ad7f7fb3', '992607b0b1b2b4b5bbbcbd', hstripe(7, 5, keep) + hstripe(9, 5, quit_))
     put(1, 0x414B, b'\x27', b'\x2C'); put(1, 0x436C, b'\x20', b'\x24')          # arrow x
+    # ---- photo album
+    import album
+    album.patches(jp, put, en, lambda s: [enc(c, 0, 3) for c in strip([(0, s)], 16)])
     # ---- pictures
     put(0x2F, 0x4900, logo.draw(jp, 1)); put(0x0F, 0x4900, logo.draw(jp, 0))
     for b in (0x2F, 0x0F):

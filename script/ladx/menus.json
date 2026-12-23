@@ -17,5 +17,13 @@
  {"id": "sign.who", "ja": "だれでする?", "en": "Who'll / play?", "max_px": 40, "note": "picture, tools/ladx/signs.py"},
  {"id": "sign.name", "ja": "名前をきめよう", "en": "Choose / a name", "max_px": 40, "note": "picture, tools/ladx/signs.py"},
  {"id": "title.1", "ja": "ゼルダの伝説", "en": "THE LEGEND OF / ZELDA", "max_px": 128, "note": "picture, tools/ladx/logo.py"},
- {"id": "title.2", "ja": "夢をみる島", "en": "Dreaming Island", "max_px": 74, "note": "picture, tools/ladx/logo.py"}
+ {"id": "title.2", "ja": "夢をみる島", "en": "Dreaming Island", "max_px": 74, "note": "picture, tools/ladx/logo.py"},
+ {"id": "album.a", "ja": "Ａボタンでけってい！", "en": "The A Button picks it!", "max_px": 127, "note": "album list after a photo (tiles); same words as dialogue 22C"},
+ {"id": "album.b", "ja": "Ｂボタンでキャンセルだよ。", "en": "The B Button cancels.", "max_px": 127, "note": "album list after a photo (tiles); same words as dialogue 22C"},
+ {"id": "album.print", "ja": "プリント", "en": "Print", "note": "sprites; A Button"},
+ {"id": "album.back", "ja": "もどる", "en": "Back", "note": "sprites; B Button"},
+ {"id": "album.ask", "ja": "プリントする？", "en": "Print it?", "note": "sprites"},
+ {"id": "album.do", "ja": "する！", "en": "Do it!", "note": "sprites; A Button"},
+ {"id": "album.error", "ja": "プリントエラー＃０１", "en": "Print Error #01", "note": "sprites; #01 to #04"},
+ {"id": "album.printing", "ja": "プリント中‥", "en": "Printing", "note": "sprites, animated; the dots and faces are kept"}
 ]
