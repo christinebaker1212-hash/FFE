@@ -17,7 +17,7 @@
 せんとう　アニメーション/　じっくリ　みる　　とばして　みる=Battle Animation/_Watch It Skip It
 しあいの　ルール/　いれかえタイプ　　かちぬきタイプ=Match Rules/_Switch   Knockout
 おわリ=Done
-にゅうリょく=_
+にゅうリょく=
 あなた=Your
 ライバル=Rival's
 のなまえは?=_Name?

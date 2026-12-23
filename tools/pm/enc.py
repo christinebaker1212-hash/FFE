@@ -31,7 +31,7 @@ def font(old):
     for i in range(0x80,0x100):
         ch=CHAR.get(i)
         if ch and i<0xe0: out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
-        elif ch in('?','!','.','/','¥'): out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
+        elif ch in('?','!','.','/','¥') or ch and ch in '0123456789': out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
         elif i<0xe3: out[(i-0x80)*8:(i-0x80)*8+8]=bytes(8)
     return bytes(out)
 def plain(s):

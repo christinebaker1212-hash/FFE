@@ -116,11 +116,11 @@
 563=<USER> became strong against physical attacks!
 564=Announcement: "Ding-dong!|You've thrown all of your Safari Balls!"
 565=The wild $1 ran away!
-566=The enemy's $1 ran away!
+566=The enemy $1 ran away!
 567=<USER> is taking damage from poison!
 568=<USER> is taking damage from its burn!
 569=The mistletoe robs <USER> of its strength!
-570=The enemy's $1 fell!
+570=The enemy $1 fell!
 571=<P> got &1 yen as prize money!
 572=You won the match against $1!
 573=$1 fell!

@@ -141,10 +141,12 @@ class Build:
             start=False
         return bytes(out)+b'\x50'
     def wordsin(s,t,start):
-        if t and t[0]==' ' and not start: # a space after a name is an ordinary one
-            return s.coder.text(' ')+s.words(t[1:]) if t[1:2]!=' ' else s.words(t)
-        if len(t)>1 and t[-1]==' ' and t[-2]!=' ': return s.words(t[:-1])+s.coder.text(' ')
-        return s.words(t)
+        """like words, but single spaces beside an inserted name are ordinary ones"""
+        if t==' ' and not start: return s.coder.text(' ')
+        a=b=b''
+        if not start and t[:1]==' ' and t[1:2]!=' ': a=s.coder.text(' '); t=t[1:]
+        if len(t)>1 and t[-1]==' ' and t[-2]!=' ': b=s.coder.text(' '); t=t[:-1]
+        return a+s.words(t)+b
     def sentence(s,toks,k):
         b=''.join(x for x in toks[:k] if x and x[0] not in '{').rstrip(' "')
         return not b or b[-1] in '.!?|:'

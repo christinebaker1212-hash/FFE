@@ -140,6 +140,7 @@ class Gen1(build.Build):
         for i in range(8):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
+            if i in(1,2,4,5,6): s.put(q+1,b'\5','width')
     def dex(s):
         """entries of the encyclopedia: category, height, weight, text"""
         import apply_dex
@@ -166,7 +167,7 @@ class Gen1(build.Build):
     KEYS=['ABCDEFGHI','JKLMNOPQR','STUVWXYZ ','012345678','9.,\'"-?!&','()/:;♂♀é']
     def keyboards(s):
         up=s.KEYS; lo=[k.lower() if i<3 else k for i,k in enumerate(up)]
-        for ja,k,label in(('b1b6bbc0c5cacfd4',up,'Lower Case'),('80858a8f94999da2',lo,'Upper Case')):
+        for ja,k,label in(('80858a8f94999da2',up,'Lower Case'),('b1b6bbc0c5cacfd4',lo,'Upper Case')):
             o=s.src.index(bytes.fromhex(ja)); t=b''.join(enc.plain(x) for x in k)+b'\xf0'; assert len(t)==54 and s.src[o+53]==0xf0
             e=s.jstr(o+54)[1]; s.put(o,t,'keyboard'); s.put(o+54,s.shortref(s.menu(label))+b'\x50','label'); assert e==o+57,(e-o)
     def fieldmoves(s):
@@ -175,6 +176,46 @@ class Gen1(build.Build):
         for i in(0x0f,0x13,0,0x39,0x46,0x94,0x5b,0x64,0x87):
             ja,o=s.jstr(o); assert ja==(s.moves[i-1] if i else ''),(ja,i); out+=(s.nametoken('moves',i) if i else b'')+b'\x50'
         s.put(st,out+bytes(o-st-len(out)),'field moves'); s.free(st+len(out),o-st-len(out))
+    def movetext(s):
+        """"X used Y!": put together by code in five pieces, now one sentence for each kind of move"""
+        d=s.src; o=d.index(bytes.fromhex('005a5008f0f3a7')); c=o+28; end=(o&~0x3fff)+(s.w16(c-2)&0x3fff); assert d[c-3]==0xcd
+        i=d.index(bytes.fromhex('87c506004f09c12a666fc9'),c); tab=i+11; T5=[]
+        for k in range(5):
+            r=T.stream(d,(o&~0x3fff)+(s.w16(tab+2*k)&0x3fff),s.game)['ja'].replace('<DONE>','').strip('　'); T5.append(r)
+        ram='<USER> %s {RAM}%s'; arg={'RAM':d[c:end][d[c:end].index(b'\x50\x01')+2:][:2].hex()}
+        EN={'を　つかった!':'<USER> used {RAM}!','を　した!':'<USER> performed {RAM}!','した!':'<USER> performed {RAM}!','こうげき!':"<USER>'s {RAM} attack!",'!':"<USER>'s {RAM}!"}
+        blobs=[s.stream_blob(EN[x],arg) for x in T5]+[s.stream_blob('<USER> ignored orders and used {RAM}!',arg)]
+        flag=d[c:c+4]; assert flag[0]==0xfa and flag[3]==0xa7
+        src='''
+ ld a,[$%02x%02x]
+ or a
+ ld a,5
+ jr nz,.k
+ ld a,[$%02x%02x]
+.k:
+ push bc
+ ld c,a
+ add a,a
+ add a,a
+ add a,c
+ ld c,a
+ ld b,0
+ ld hl,.t
+ add hl,bc
+ pop bc
+ ret
+.t:
+'''%(flag[2],flag[1],d[c-4],d[c-5])
+        src+=''.join(' db '+','.join('$%02x'%x for x in b'\0'+s.ref2(b,cT)+b'\x57')+'\n' for b in blobs)
+        s.put(o,bytes([0,cNOP,0x50]),'move text'); a,_=asm.assemble(src,sig.adr(c),{}); assert len(a)<=end-c
+        s.put(c,a+bytes(end-c-len(a)),'move text'); s.free(c+len(a),end-c-len(a))
+        if s.loc: # "Wing Attack" and "Horn Attack" do not get another "attack"
+            z=d.index(b'\0\x01\x0a\x0b\x11',end); e=d.index(b'\xff',z)
+            for m in(0x11,0x1e): q=d.index(bytes([m]),z,e); s.put(q,b'\x01','move kind')
+    def window(s,k,x0,y0,x1,y1,tx,ty):
+        t=s.src.index(b'\x05\0\0\x0e\x11',0x7000)
+        while s.src[t]!=k: t+=9; assert s.src[t]!=0xff,hex(k)
+        s.put(t+1,bytes([x0,y0,x1,y1]),'window'); s.put(t+7,bytes([tx,ty]),'window')
     def yesno(s):
         return [m.start() for m in re.finditer(rb'(?s)\x04\x03\x00..\x04\x03\x00..\x04\x03\x00..\x06\x03',s.src)][0]
     # ---- bank 0 ----
@@ -198,7 +239,7 @@ class Gen1(build.Build):
             i,_=s.jz(c); s.put(i,bytes([L['Hook']&255,L['Hook']>>8]),'word code')
         return
     def patches(s):
-        s.home(); s.names(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves()
+        s.home(); s.names(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

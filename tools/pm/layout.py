@@ -23,6 +23,7 @@ class Layout:
             t=l.split()
             if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur)
             elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
+            elif t[0]=='tmpl': s.b.window(*[int(v,16) for v in t[1:]])
             elif t[0]=='raw': s.items.append((n,'raw',t[1],t[2],t[4]))
             else:
                 m=re.match(r'(?:\{([\w,]+)\} )?(\S+) (.*?) => (.*)$',l); assert m,(n,l)

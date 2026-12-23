@@ -154,7 +154,7 @@
 1481=...? I lost?
 1482=Well? What do you think of the maze-like Silph building?
 1483=Brothers, I lost.
-1484= With the Learning Device
+1484=, with the Learning Device,
 1485= got a big helping of %1 experience points!
 1486=$1 went up to level %1!
 1487=Do you remember me? You know...!\I'm Professor Okido's assistant!|The professor told me that|if your Pokémon Encyclopedia has %1 kinds collected in it, I should give you $1.|...So, let's see right away! <P>!\Have you caught more than %2 kinds of Pokémon?
@@ -405,10 +405,10 @@
 1732=$1 challenged you to a match!
 1733=The Silph Scope saw through the ghost's disguise!
 1734=It's no use! You can't tell what the ghost Pokémon really is!
-1735=Go!
-1736=Off you go!
-1737=Give it your all!
-1738=Your opponent is weak! Now's your chance!
+1735=Go! 
+1736=Off you go! 
+1737=Give it your all! 
+1738=Your opponent is weak! Now's your chance! 
 1739=, that's enough!
 1740=, good!
 1741=, well done!

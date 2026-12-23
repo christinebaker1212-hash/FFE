@@ -128,6 +128,24 @@ BoxText:
   call Source
   pop hl
   call FirstRow
+  ld a,b
+  cp 17
+  jr nc,.go
+  or a                  ; goes on behind another text: the first word may need a new line
+  jr z,.nl
+  dec hl
+  ld a,[hl+]
+  cp $7f
+  jr nz,.go
+  call Measure
+  or a
+  jr z,.go
+  dec a
+  cp b
+  jr c,.go
+.nl:
+  call NewLine
+.go:
   call Print
   ld e,2
   ret
@@ -286,6 +304,7 @@ Measure:                ; a = letters from de up to the next space, command or e
   pop bc
   pop hl
   ret c
+  push hl
   ld h,a
   ldh a,[hTL]
   add h
@@ -448,6 +467,16 @@ Resolve1:               ; a = code, c = parameter; carry: nothing to print
   ld l,a
   jr .extgo
 .old:                   ; one byte words of the Japanese engine
+  cp $5a
+  ld b,$a
+  jr z,.cm
+  cp $59
+  ld b,$c
+  jr nz,.oldw
+.cm:
+  ld a,b
+  jr .cmd
+.oldw:
   ld hl,OLDWORDS
 .ol:
   ld b,a

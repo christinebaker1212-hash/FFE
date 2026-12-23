@@ -12,18 +12,18 @@
 1:5a14 ld [hl+],a ; ld a,09 ; ld [hl+],a => ld [hl+],a ; ld a,05 ; ld [hl+],a
 1:5a9d ld [c499],a ; ld a,c ; ld [c4c1],a ; ld a,d ; ld [c4e9],a => ld [c495],a ; ld a,c ; ld [c4bd],a ; ld a,d ; ld [c4e5],a
 # record of the saved game: four rows
-1:5baf ld hl,c430 ; ld b,08 ; ld c,0d => ld hl,c42c ; ld b,05 ; ld c,12
-1:5bb9 ld hl,c459 => ld hl,c455
-1:5bc2 ld hl,c461 => ld hl,c460
-1:5bcb ld hl,c48a => ld hl,c479
-1:5bd1 ld hl,c4b1 => ld hl,c48c
-1:5bd7 ld hl,c4d8 => ld hl,c49d
-1:5be9 ld hl,c3a5 ; ld b,08 ; ld c,0d => ld hl,c3a0 ; ld b,05 ; ld c,12
-1:5bf9 ld hl,c3ce => ld hl,c3c9
-1:5c02 ld hl,c3d5 => ld hl,c3d4
-1:5c0b ld hl,c3ff => ld hl,c3ed
-1:5c11 ld hl,c426 => ld hl,c400
-1:5c17 ld hl,c44d => ld hl,c411
+1:5baf ld hl,c430 ; ld b,08 ; ld c,0d => ld hl,c42c ; ld b,04 ; ld c,12
+1:5bb9 ld hl,c459 => ld hl,c441
+1:5bc2 ld hl,c461 => ld hl,c44c
+1:5bcb ld hl,c48a => ld hl,c465
+1:5bd1 ld hl,c4b1 => ld hl,c478
+1:5bd7 ld hl,c4d8 => ld hl,c489
+1:5be9 ld hl,c3a5 ; ld b,08 ; ld c,0d => ld hl,c3a0 ; ld b,04 ; ld c,12
+1:5bf9 ld hl,c3ce => ld hl,c3b5
+1:5c02 ld hl,c3d5 => ld hl,c3c0
+1:5c0b ld hl,c3ff => ld hl,c3d9
+1:5c11 ld hl,c426 => ld hl,c3ec
+1:5c17 ld hl,c44d => ld hl,c3fd
 # settings: the three speeds are at columns 1, 6 and 13
 1:5d81 cp a,01 ; jr z,5d92 ; sub a,07 => call SpeedLeft ; nop ; nop ; nop
 1:5d8c cp a,0f ; jr z,5d92 ; add a,07 => call SpeedRight ; nop ; nop ; nop
@@ -43,9 +43,18 @@ help 1 SpeedRight
 end
 raw 1:5e7f 0f0508030101 => 0d0506030101
 # start menu
+1:726a ld hl,c3ac ; ld b,0e ; ld c,06 => ld hl,c3a5 ; ld b,0e ; ld c,0d
 1:7273 ld hl,c3ac ; ld b,0c ; ld c,06 => ld hl,c3a5 ; ld b,0c ; ld c,0d
 1:7287 ld a,0d => ld a,06
 1:729e ld hl,c3d6 => ld hl,c3cf
+# windows of the table: id x0 y0 x1 y1, text x y
+tmpl 06 0d 0a 13 0e 0f 0b
+tmpl 08 00 00 09 05 02 02
+tmpl 09 00 06 06 0a 02 07
+tmpl 0b 04 0c 13 11 06 0e
+4:5e4e ld a,0f ; ld [hl+],a => ld a,0e ; ld [hl+],a
+# Leave / Quit
+0:364a ld hl,c425 ; ld bc,080e => ld hl,c424 ; ld bc,080d
 # name lists
 1:69b3 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,09
 # the name of a Pokémon that gets a nickname
@@ -53,13 +62,13 @@ raw 1:5e7f 0f0508030101 => 0d0506030101
 # menu of a Pokémon in the party
 1:79e1 ld hl,c487 ; ld b,05 ; ld c,07 ; call 03d2 ; call 0eab ; jr 7a44 => ld hl,c486 ; ld b,05 ; ld c,08 ; call 03d2 ; jp PartyMenu ; nop ; nop
 help 1 PartyMenu
- call [1:79f0]
+ call 0eab
  ld hl,c49c
  jp [1:7a47]
 end
 1:79f0 ld hl,c487 ; ld b,05 ; ld c,07 => ld hl,c47e ; ld b,05 ; ld c,10
 1:7a0b ld hl,c49d => ld hl,c494
-1:7a44 ld hl,c49d => nop ; nop ; nop
+1:7a44 ld hl,c49d => ld hl,c494
 4:5b5e ld a,0c ; ld [hl+],a => call PartyCursor
 help 4 PartyCursor
  ld a,b
@@ -156,6 +165,7 @@ end
 4:7993 ld hl,c3ab ; call 79fd ; ld hl,c3bf ; call 79fd => ld hl,c3bc ; call 79fd ; ld hl,c3bc ; call 79fd
 4:79a8 ld hl,c3bf => ld hl,c3bc
 4:79fd ld bc,0005 => ld bc,000b
+4:7950 ld hl,c3e5 => ld hl,c3e4
 # party list: name and level, below them strength and the line
 4:7a30 ld hl,c3b7 => ld hl,c3a3
 4:7a66 push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; dec hl ; dec hl ; dec hl ; ld a,ec ; ld [hl+],a ; inc hl ; inc hl => push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; call PartySwap ; nop ; nop ; nop ; nop ; nop
@@ -172,6 +182,16 @@ end
 4:7ab5 push hl ; ld bc,0009 => push hl ; ld bc,0015
 4:7abd pop hl ; ld bc,0005 => pop hl ; ld bc,000b
 4:7b2a pop hl ; push hl ; ld bc,0009 => pop hl ; push hl ; ld bc,0015
+# ... the numbers beside the bar (party list), below it elsewhere
+4:7681 ld bc,0015 ; add hl,bc => call HPDigits ; add hl,bc
+help 4 HPDigits
+ ld a,[cf7b]
+ cp a,02
+ ld bc,0009
+ ret z
+ ld c,15
+ ret
+end
 # trainer card
 4:6041 ld hl,c45a ; ld de,609a => ld hl,c456 ; ld de,609a
 4:6053 ld hl,c3ce => ld hl,c3cf
