@@ -37,8 +37,8 @@
 6603=It's a huge Pokémon Center, isn't it? It's amazing!|You know, it was only built recently,\so it has lots of new machines!
 6604=I discovered a new way to play with the Trade Corner!|You have a @Poppo hold some Mail,\make the Pokémon you want a @Poppo, too, and put it up for trade!|If everyone does the same thing,\you can write to all sorts of people!|I call it @Poppo Mail!|...If it catches on, I might make lots of friends!
 6605=I hear this is a place where you can trade Pokémon with people you've never met!|But it seems they're still setting it up.
-6606=I just got a @Hanecco from a girl I don't know!|I hope you can trade for the Pokémon you want, too!
-6607=I got a female @Hanecco, but its name was Yasuo!\And that's my papa's name, too...
+6606=I just got a @Hanekko from a girl I don't know!|I hope you can trade for the Pokémon you want, too!
+6607=I got a female @Hanekko, but its name was Yasuo!\And that's my papa's name, too...
 6608=I wonder what the News Machine is?|Maybe it can get information from a wider area than the radio.
 6609=They say the Pokémon Communication Center and all of the Pokémon Centers\are connected by radio waves!|I'm sure that from now on, we'll be able to communicate\with all sorts of people!
 6610=It seems the facilities here can't be used yet,|but I'm happy that I got to see the spot everyone's talking about\before anyone else!
