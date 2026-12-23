@@ -46,6 +46,65 @@ rt_defname:
  lui $v0,0x801b
  j 0x8018a400
  lui $v1,0x801b
+.globl rt_cap
+rt_cap:
+ slti $v1,$v0,34
+ beq $v1,$zero,1f
+ nop
+ li $v0,34
+1: j 0x80019298
+ addu $s0,$v0,$s2
+.globl rt_compile
+rt_compile:
+ addiu $sp,$sp,-0x20
+ sw $ra,0x1c($sp)
+ jal rt_res
+ sw $a1,0x18($sp)
+ lw $ra,0x1c($sp)
+ lw $a1,0x18($sp)
+ move $a0,$v0
+ addiu $sp,$sp,0x20-0x38
+ j 0x8005cd7c
+ sw $s0,0x10($sp)
+.globl rt_ncodes
+rt_ncodes:
+ addiu $sp,$sp,-0x18
+ sw $ra,0x14($sp)
+ jal rt_res
+ nop
+ move $a0,$v0
+ j 0x8005da14
+ nop
+.globl rt_kbopen
+rt_kbopen:
+ lw $a0,0($a1)
+ jal rt_term_open
+ nop
+ j 0x80195924
+ li $v0,7
+.globl rt_norm1
+rt_norm1:
+ addiu $sp,$sp,-0x18
+ sw $ra,0x10($sp)
+ sw $a0,0x18($sp)
+ jal rt_term_norm
+ sw $a1,0x1c($sp)
+ lw $a0,0x18($sp)
+ lw $a1,0x1c($sp)
+ j 0x80195514
+ nop
+.globl rt_norm2
+rt_norm2:
+ addiu $sp,$sp,-0x18
+ sw $s0,0x10($sp)
+ sw $ra,0x14($sp)
+ sw $a0,0x18($sp)
+ jal rt_term_norm
+ sw $a1,0x1c($sp)
+ lw $a0,0x18($sp)
+ lw $a1,0x1c($sp)
+ j 0x80195940
+ nop
 .data
 '''+by('title_met',title_met())+by('font_cells',font_cells)+by('font_adv',bytes(font_adv))+by('pool',extra)+'.align 2\n')
     sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))

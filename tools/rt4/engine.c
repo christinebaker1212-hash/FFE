@@ -53,9 +53,36 @@ static void pos_snap(Pos *q){
     q->run=0; q->start=0;
 }
 
+/* Default words of the "system words" screen that are longer than their 9-byte (words) or 15-byte (commands) field:
+   the field holds 0x01, number, 0 and every string routine below reads the full word instead. */
+static const u8 term_text[][20]={"Protection","Equipment","Special Move","Experience","No Element","Consecutive Magic","Quick-Draw Slash"};
+static const u16 term_at[]={0xf3,0x132,0x144,0x195,0x19e,0x31e,0x32d};      /* offset in the settings record (checked by build1) */
+#define TERMS 7
+const u8 *rt_res(const u8 *s){ return s && s[0]==1 && (u8)(s[1]-1)<TERMS && !s[2] ? term_text[s[1]-1] : s; }
+static u32 same(const u8 *a,const u8 *b){ while(*a==*b){ if(!*a) return 1; a++; b++; } return 0; }
+u8 *rt_strcpy(u8 *d,const u8 *s){ u8 *r=d; s=rt_res(s); if(!d||!s) return 0; while((*d++=*s++)); return r; }
+u32 rt_strlen(const u8 *s){ u32 n=0; s=rt_res(s); if(s) while(s[n]) n++; return n; }
+u8 *rt_strcat(u8 *d,const u8 *s){ if(!d||!s) return 0; rt_strcpy(d+rt_strlen(d),s); return d; }
+/* new project: store a default word */
+void rt_setterm(u8 *d,const u8 *s){
+    u32 i; for(i=0;i<TERMS;i++) if(same(s,term_text[i])){ d[0]=1; d[1]=i+1; d[2]=0; return; }
+    rt_strcpy(d,s);
+}
+/* keyboard opened on a field of the working copy: show as much of the long word as fits ... */
+#define WORK ((u8*)0x801ac968)
+static u32 termsz(u32 i){ return i<5?9:15; }
+void rt_term_open(u8 *p){
+    u32 i,k; for(i=0;i<TERMS;i++) if(p==WORK+term_at[i] && p[0]==1){ for(k=0;k<termsz(i)-1;k++) p[k]=term_text[i][k]; p[k]=0; }
+}
+/* ... and if it was left unchanged, the long word is back afterwards */
+void rt_term_norm(void){
+    u32 i,k,n; u8 *p;
+    for(i=0;i<TERMS;i++){ p=WORK+term_at[i]; n=termsz(i)-1; for(k=0;k<n && p[k]==term_text[i][k];k++); if(k==n && !p[n]){ p[0]=1; p[1]=i+1; p[2]=0; } }
+}
+
 /* width in 6px half cells (rounded up) of a string; widest line */
 u32 rt_strw(const u8 *s){
-    Pos q; u32 m=0,c; const u8 *n; pos_reset(&q);
+    Pos q; u32 m=0,c; const u8 *n; pos_reset(&q); s=rt_res(s);
     if(*s=='\t') q.px=24,q.cells=4,q.start=0;
     for(;;){
         c=*s;
@@ -70,7 +97,7 @@ u32 rt_strw(const u8 *s){
 u32 rt_strw2(const u8 *s){ return (rt_strw(s)+1)&~1; }
 /* battle message box: half cells (even) | lines<<16 */
 u32 rt_boxdims(const u8 *s){
-    u32 w=rt_strw2(s),n=1; for(;*s;s++) if(*s=='\n') n++;
+    u32 w=rt_strw2(s),n=1; s=rt_res(s); for(;*s;s++) if(*s=='\n') n++;
     if(w>48) w=48;
     return w|n<<16;
 }
@@ -149,9 +176,10 @@ u32 rt_draw_mono(s32 x,s32 y,const u16 *k,u32 *env,u32 maxcols){ u32 r; mono=1; 
 #define PUSED ((volatile u8*)0x80098cf0)
 u16 pool_beg[8],pool_end[8]; static u16 pool_first; u16 pool_peak,pool_fail;
 #define codelen ((u32(*)(const u8*))0x8005da0c)
+#define MINCAP 34   /* codes reserved for a text that can change while the menu is open (rt_cap) */
 static u32 sub_size(const u32 *t){
     u32 f=t[1]>>16; const u32 *p=(const u32*)t[0];
-    if(f&3){ if(f&1) return (f>>3&0xff)*2; if(!p) return 0; return codelen((const u8*)*p)+1; }
+    if(f&3){ if(f&1){ f=(f>>3&0xff)*2; return f<MINCAP?MINCAP:f; } if(!p) return 0; return codelen((const u8*)*p)+1; }
     return codelen((const u8*)p)+1;
 }
 static u32 list_size(u32 **l){

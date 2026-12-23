@@ -98,15 +98,29 @@ WIN={
 }
 def setw(v,a,x):
     m=v.mod(a); m.put(a,struct.pack('<I',x))
+def choices(v,t,starts):
+    """strings of the table of settings that starts at pointer word t (the item shows one of them)"""
+    out=[]
+    for i in range(160):
+        if i and t+i*4 in starts: break
+        a=v.w(t+i*4); b=v.text(a) if a and v.mod(a) else None
+        if not b or len(b)>40 or b[0]<0x20 or b'\n' in b: break
+        try: x=b.decode('cp932')
+        except UnicodeDecodeError: break
+        if i and x[0]=='\u25a0': break
+        out.append(b)
+    return out
 def fit(v,m,measure,ja,log=None,cols=None):
     """widen the windows of module m so every text fits. measure(bytes)->px; ja(addr of pointer word)->original text or None"""
     if cols is None: cols={}
-    for q in find(v,m):
+    W=find(v,m); starts={t for q in W for p in q.items+q.head for _,_,t,ind,_,_ in item_texts(v,p) if ind}
+    for q in W:
         O=WIN.get((m.name,q.a),{})
         if O.get('skip'): continue
         q0=(q.w,q.cw,q.x); d1=0; T=[]
         over=lambda: [(k,p,s,w-room) for k,p,s,w,room in ((k,p,s,width(v,t,ind),room) for k,(p,s,pw,t,ind,x,room,mx) in enumerate(cells(v,q))) if w and w>room]
         def width(v,t,ind):
+            if ind and v.mod(t) and v.w(t) and v.w(t)>>24==0x80: return max([measure(b) for b in choices(v,t,starts)] or [0])
             a=(v.w(t) if v.mod(t) else None) if ind else t
             b=v.text(a) if a else None
             return measure(b) if b else 0

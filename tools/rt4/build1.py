@@ -45,6 +45,7 @@ def main(src,out,strings=True):
         import text1; extra=text1.apply(d,M,tab,asm.engine(BLOB,cells,adv)[1]['pool'])
     blob,sym=asm.engine(BLOB,cells,adv,extra)
     print('engine %d bytes, bss to %x, pool %d, free %d'%(len(blob),sym['_end'],len(extra),BLOB_END-sym['_end'])); assert sym['_end']<=BLOB_END
+    if os.environ.get('RT4_SYM'): import json; json.dump(sym,open(os.environ['RT4_SYM'],'w'))
     changed=[]; orig={k:bytes(m.d) for k,m in M.items()}; ow=lambda k: (lambda a: struct.unpack_from('<I',orig[k],M[k].o(a))[0])
     for k,L in patch1.P.items():
         for a,b in asm.assemble([(x[0],x[1]) for x in L],sym) if L else []:

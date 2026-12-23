@@ -8,13 +8,16 @@ P={'exe':[
  (0x8005d204,' j rt_draw\n nop'),
  (0x8005ce24,' nop'),                               # ASCII space becomes a cached (proportional) character
  # menu items that show editable text reserve 2 codes per full-width character
- (0x80019198,' srl v0,v1,0x12\n andi v0,v0,0x1fe'),
+ (0x80019198,' srl v0,v1,0x12\n andi v0,v0,0x1fe\n j rt_cap\n nop'),
  (0x80019310,' j rt_pool_enter\n nop'),
  (0x80019470,' jal rt_pool_done\n move a0,s2'+NOP*5),
  (0x80017b50,' j rt_itoa\n nop'),                    # numbers in one-byte digits
  # game title in sprite letters, subtitle centred by its pixel width
  (0x80034f7c,' j rt_title\n nop'),
  (0x800352d0,' jal rt_strw2'),
+ # string routines that also read long default words (see rt_res)
+ (0x80039974,' j rt_strcat\n nop'),(0x80039a94,' j rt_strcpy\n nop'),(0x80039ae4,' j rt_strlen\n nop'),
+ (0x8005cd74,' j rt_compile\n nop'),(0x8005da0c,' j rt_ncodes\n nop'),
  # save titles: fields padded with one-byte spaces
  *[(a,' addiu v1,zero,0x20') for a in(0x80025250,0x80025254,0x800252d4,0x800252d8,0x80035b88,0x80035b8c,0x80035c0c,0x80035c10)],
  # memory card utility: wider message box, room for longer texts (code buffers), free block count in one-byte digits
@@ -73,6 +76,9 @@ P={'exe':[
 '6':[
  # default names of new magic / special moves: strcpy instead of a fixed-size copy
  *[(a,' j rt_defname\n nop') for a in(0x8018a2ac,0x8018a2ec,0x8018a334,0x8018a388,0x8018a3c8)],
+ # default words of a new project; keyboard on a long default word
+ (0x80194994,' jal rt_setterm'),(0x801949e4,' jal rt_setterm'),(0x8019586c,' j rt_kbopen'),
+ (0x8019550c,' j rt_norm1\n nop'),(0x80195934,' j rt_norm2\n nop'),
  # actions of monsters: eight 21-byte buffers -> 32 bytes each
  (0x80193fac,' sll v1,a0,5\n nop\n nop'),
 ]}
