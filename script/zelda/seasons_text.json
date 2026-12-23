@@ -12154,7 +12154,7 @@
   "same": [],
   "off": "7C294",
   "ja": "{0E:C3}Aボタンで　リッキーパンチ\n力をためれば　たつまきショット\nちょっとぐらいのあなや　がけなら\nジャンプで　とびこえるからね",
-  "en": ""
+  "en": "{0E:C3}The A Button does a Ricky punch! Build power for a Tornado Shot! And I'll jump over any small hole or cliff!"
  },
  {
   "id": "2406",
@@ -12210,14 +12210,14 @@
   "same": [],
   "off": "7C3F5",
   "ja": "{0E:C3}あなのほうへすすめば\nかってにジャンプするからね\n1つくらいなら　とびこえられるよ\nさあ　やってごらん",
-  "en": ""
+  "en": "{0E:C3}If you go toward a hole, I'll jump all by myself. I can jump over just one, no problem. Go on, try it!"
  },
  {
   "id": "240E",
   "same": [],
   "off": "7C41E",
   "ja": "{0E:C3}あれくらいのガケなら\nジャンプでひとっとびさ\nガケのほうへすすめば\nかってにとびこえるよ\nさあ　やってごらん",
-  "en": ""
+  "en": "{0E:C3}I can clear a cliff like that in one bound. If you go toward the cliff, I'll jump it all by myself. Go on, try it!"
  },
  {
   "id": "2500",
@@ -12245,7 +12245,7 @@
   "same": [],
   "off": "7C480",
   "ja": "{0C:22}{0E:C4}ウィー!　ウィー!",
-  "en": ""
+  "en": "{0C:22}{0E:C4}Ouiii! Ouiii!"
  },
  {
   "id": "2504",
@@ -12457,7 +12457,7 @@
   "same": [],
   "off": "7C7CD",
   "ja": "{0E:C4}タキでも　およいでのぼれるウィ\nさあ　やってみるウィ",
-  "en": ""
+  "en": "{0E:C4}I can even swim up waterfalls, oui. Go on, try it, oui."
  },
  {
   "id": "2600",
@@ -12625,14 +12625,14 @@
   "same": [],
   "off": "7CB06",
   "ja": "{0E:C5}Aボタンをおしつづければ\nきあいがたまるんだな\nじゅうぶん　きあいをためてから\nはなせば　ヒップアタックなんだな\nさあ　やってみるんだな",
-  "en": ""
+  "en": "{0E:C5}If you hold down the A Button, my spirit builds up, yup. Let go once it's all built up, and it's a hip attack, yup! Go on, try it, yup."
  },
  {
   "id": "2618",
   "same": [],
   "off": "7CB36",
   "ja": "{0E:C5}Aボタンをれんだすれば\nういていられるんだな\nそのあいだに　いどうすれば\nあなの上でも　とおれるんだな\nさあ　やってみるんだな",
-  "en": ""
+  "en": "{0E:C5}If you tap the A Button over and over, I can stay afloat, yup. If you move meanwhile, we can cross a hole, yup. Go on, try it, yup."
  },
  {
   "id": "2619",
@@ -18847,7 +18847,7 @@
   "same": [],
   "off": "8342E",
   "ja": "　　　ウヒャヒャヒャヒャ!{0C:18}\nまちにまった「ぜつぼうの炎」も\nついに　ともった!",
-  "en": ""
+  "en": "{CENTER}Hee hya hya hya hya!{0C:18}\nThe long-awaited \"Flame of Despair\" is lit at last!"
  },
  {
   "id": "5303",
@@ -18861,14 +18861,14 @@
   "same": [],
   "off": "834C4",
   "ja": "ウヒャヒャヒャヒャ!\nくるぞくるぞ・・・\n3つの炎をめざし　いまこそ\n闇のそこより目ざめるのじゃ!!{0C:18}\n　　　大魔王{09:03}ガノン{09:00}!!!",
-  "en": ""
+  "en": "Hee hya hya hya hya! It comes, it comes... Seek out the three flames and awaken now from the depths of darkness!!{0C:18}\n{CENTER}Great Demon King {09:03}Ganon{09:00}!!!"
  },
  {
   "id": "5305",
   "same": [],
   "off": "834F2",
   "ja": "{0C:21}わたしも力になりましょう!",
-  "en": ""
+  "en": "{0C:21}I will lend my strength, too!"
  },
  {
   "id": "5306",
@@ -18889,14 +18889,14 @@
   "same": [],
   "off": "835A8",
   "ja": "{0C:21}{09:01}「大地と時空のことわり」{09:00}を知る\n勇気ある少年に\nトライフォースの　かごが\nありますように",
-  "en": ""
+  "en": "{0C:21}May the Triforce watch over the brave boy who knows the {09:01}\"Laws of the Earth and of Time and Space\"{09:00}."
  },
  {
   "id": "5309",
   "same": [],
   "off": "835BF",
   "ja": "ふしぎな力が\nカラダじゅうにみなぎってきた!",
-  "en": ""
+  "en": "A mysterious power came welling up through your body!"
  },
  {
   "id": "5400",
@@ -18973,21 +18973,21 @@
   "same": [],
   "off": "8378D",
   "ja": "{0C:23}「なげきの炎」と「ほろびの炎」\n2つの炎がともり　これでのこるは\n「ぜつぼうの炎」ただ1つじゃ!\nウヒャヒャヒャヒャ!",
-  "en": ""
+  "en": "{0C:23}The \"Flame of Sorrow\" and the \"Flame of Ruin,\" both are lit! Only the \"Flame of Despair\" remains! Hee hya hya hya hya!"
  },
  {
   "id": "540B",
   "same": [],
   "off": "837B2",
   "ja": "{0C:23}3つの炎が　そろい\n「聖なるイケニエ」をささげたとき\n闇をさまよう大魔王が\nこのあかりを目ざし　よみがえる!",
-  "en": ""
+  "en": "{0C:23}When the three flames are joined and the \"holy sacrifice\" is offered, the Great Demon King who wanders the darkness shall rise again, guided by their light!"
  },
  {
   "id": "540C",
   "same": [],
   "off": "837E0",
   "ja": "{0C:23}ウヒャヒャヒャヒャ!",
-  "en": ""
+  "en": "{0C:23}Hee hya hya hya hya!"
  },
  {
   "id": "540D",
@@ -19022,28 +19022,28 @@
   "same": [],
   "off": "8386C",
   "ja": "{0C:21}　　　ウヒャヒャヒャヒャ!{0C:18}\nノコノコ　こんなトコロに\n出てくるとは　おろかな姫よ",
-  "en": ""
+  "en": "{0C:21}{CENTER}Hee hya hya hya hya!{0C:18}\nWhat a foolish princess, to come trotting out to a place like this!"
  },
  {
   "id": "5412",
   "same": [],
   "off": "83889",
   "ja": "{0C:21}ウヒャヒャヒャヒャ!\nついに見つけたぞ　{09:03}ゼルダ姫{09:00}!",
-  "en": ""
+  "en": "{0C:21}Hee hya hya hya hya! We've found you at last, {09:03}Princess Zelda{09:00}!"
  },
  {
   "id": "5413",
   "same": [],
   "off": "83898",
   "ja": "{0C:21}人々のキボウじゃと・・・\nそんなもの　かきけしてくれるわ!",
-  "en": ""
+  "en": "{0C:21}The hope of the people, you say... Such a thing we shall snuff out!"
  },
  {
   "id": "5414",
   "same": [],
   "off": "838B1",
   "ja": "{0C:21}かわりに　「ぜつぼうの炎」を\nともしてくれようぞ!\nウヒャヒャヒャヒャ!",
-  "en": ""
+  "en": "{0C:21}And in its place, we'll light the \"Flame of Despair\"! Hee hya hya hya hya!"
  },
  {
   "id": "5415",
@@ -19057,7 +19057,7 @@
   "same": [],
   "off": "838CC",
   "ja": "ついに「聖なるイケニエ」が\nわが手中に・・・",
-  "en": ""
+  "en": "The \"holy sacrifice\" is in our hands at last..."
  },
  {
   "id": "5417",
