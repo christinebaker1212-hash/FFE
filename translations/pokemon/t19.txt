@@ -84,11 +84,11 @@
 6650=Damn it! You're as strong as ever...|Well, never mind that... Here, it's that medicine from before!
 6651=What are the Pokémon Centers in Joto like?|...Hmm, so they aren't very different from Kanto's.|Then I can go to Joto without worrying!
 6652=What are the Pokémon Centers in Joto like?|...Hmm, so you can communicate with people far away there, too?|Then I'll get a friend in Joto to catch a @Maril, and we'll trade!
-6653=Hey, hey, do you have a Rail Pass? I dooo!|Everybody in Yamabuki rides the linear train with a Rail Passss!
-6654=<P>: "Hey! Hello!\I hear you've lost your @Pippi Doll and you're in trouble!"|<P>: "If I find it for you, I get a Rail Pass?"|<P>: "Then I'll look for it for you!"|<P>: "You might have dropped it when you went to Kuchiba City, right?!"
+6653=Hey, hey, do you have a Commuter Pass? I dooo!|Everybody in Yamabuki rides the linear train with a Commuter Passss!
+6654=<P>: "Hey! Hello!\I hear you've lost your @Pippi Doll and you're in trouble!"|<P>: "If I find it for you, I get a Commuter Pass?"|<P>: "Then I'll look for it for you!"|<P>: "You might have dropped it when you went to Kuchiba City, right?!"
 6655=<P>: "Hello! I hear you like Pokémon?"|<P>: "Not me, I'm asking you."|<P>: "...Oh, honestly! What a strange girl!"
-6656=<P>: "Hey, hey!\Is it true that you lost your @Pippi Doll?"|<P>: "If I find it for you, I get a Rail Pass?"|<P>: "Then I'll go look for it for you!"|<P>: "You might have dropped it when you went to Kuchiba City, right?"
-6657=<P>: "Thank you for the Rail Pass for the linear train!"|<P>: "...What is it?"|<P>: "Is it really so much fun to mimic me?"
+6656=<P>: "Hey, hey!\Is it true that you lost your @Pippi Doll?"|<P>: "If I find it for you, I get a Commuter Pass?"|<P>: "Then I'll go look for it for you!"|<P>: "You might have dropped it when you went to Kuchiba City, right?"
+6657=<P>: "Thank you for the Commuter Pass for the linear train!"|<P>: "...What is it?"|<P>: "Is it really so much fun to mimic me?"
 6658=Oh! You!|If I win, I'm going to have you rub suntan oil on me!
 6659=Maybe I haven't trained enough...
 6660=Minaki: "Amazing! Too amazing!|It's the first time that I've seen such a wonderful fight.\I was moved!|@Suikun was amazing, but you were amazing, too, <P>!|They say that @Suikun, with its mysterious power, calls\a rainbow-colored Pokémon to it.|Because of what happened here, that Pokémon might show itself someday.|I'm going to do a lot of research into the legends, too.|I'm grateful to you for showing me a wonderful fight.|So long, <P>!"
