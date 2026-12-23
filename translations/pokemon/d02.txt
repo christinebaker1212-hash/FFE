@@ -34,7 +34,7 @@
 262=Its body is small, but it has a poison stinger, so you need to take care. The female's horn is smaller.
 263=It protects itself from attacks with its hard scales. It lets loose great moves from its imposing body.
 265=Its bones are tough, 1000 times harder than a human's. Its body blow sends even a big trailer flying.
-266=As many were caught in the past, it is on the verge of extinction. It travels with people on its back.
+266=So many were caught in the past that it is on the verge of dying out. It travels with people on its back.
 267=A beautiful Pokémon that has captivated many people since olden times. It runs as lightly as if it were flying.
 269=It hardly ever shows itself, but once it goes on a rampage, a big city is sometimes destroyed.
 271=It drifts in shallow parts of the sea. We hear that anglers often hook it by mistake and get stung.
@@ -56,7 +56,7 @@
 288=When it runs in a hurry, its legs stretch longer and longer, and it goes along in tremendous strides.
 289=It may seem to be doing nothing, but it is throwing punch after punch too fast to see, so be careful.
 290=Rumor has it that the frightful pattern on its belly comes in several kinds that differ by region.
-291=It acts by the will of the mushroom, which has grown bigger than the bug's body. It is said to like damp places.
+291=It acts by the will of the mushroom, now bigger than the bug's body. It is said to like damp places.
 293=It puts you to sleep and eats your dreams, but it seems that it can upset its stomach if it eats only bad dreams.
 294=It is made of a hard body like rock. Even if you blow it up with dynamite, it takes no damage.
 295=It burns orange of its own accord, and when it hides in flames, you cannot tell it apart from them at all.
@@ -72,7 +72,7 @@
 306=It is not good at flying, but it is fast at running. It races across the land, leaving huge footprints.
 307=It has only just grown legs and cannot walk well yet. It seems to like swimming in the water better.
 308=It walks as if swinging its hips. They say that if you let down your guard, you get drawn in and start to dance.
-309=Known since old times in the legend of the firebird. Each time it flaps, its wings blaze up brightly, a beautiful sight.
+309=Long known in the legend of the firebird. Each time it flaps, its wings blaze up brightly in beauty.
 310=The legendary ice Pokémon that is said to appear before your eyes when you are about to freeze on a snowy mountain.
 311=The legendary bird Pokémon that appears from above the clouds, dropping huge bolts of lightning.
 313=It loves round things. Night after night, it goes out to find and gather lost coins, then comes home.
@@ -93,7 +93,7 @@
 334=It lives at the waterside, but on its tail a fin like that of a fish remains, and some people take it for a mermaid.
 340=It is good at the crawl and the butterfly, and it overtakes even Olympic athletes with ease.
 343=It comes flying at high speed and attacks its foe with the big poison stingers on both arms and its tail.
-344=It handles advanced strategies with its 3 heads. Even when it sleeps, one of them is said to stay awake.
+344=It uses its 3 heads for advanced strategies. Even when it sleeps, one is said to stay awake.
 345=For some reason, it is furiously angry. By nature, it will chase you wherever you go, run as you may.
 346=@Digda triplets with excellent teamwork. They dig as far as 100 kilometers down and may even cause earthquakes.
 348=To beat the cold, it stores heat energy in its body. It moves at 8 knots even in cold seas.
@@ -108,7 +108,7 @@
 357=It is lazy and only eats and sleeps. So it gets fatter and fatter, and seems to grow all the lazier.
 359=Filthy sludge clings to its whole body. Just by touching its footprints, you get poisoned.
 360=Its claw hides a super power of 10,000 horsepower, but it is so big that it does not move well.
-361=When it is attacked, the spikes on its surface come flying one after another. What it really is inside is unknown.
+361=When it is attacked, the spikes on its surface fly out one after another. What is inside is unknown.
 362=It has stored up a vast amount of electron energy, and the slightest stimulus sets off a huge explosion.
 363=A kind of fairy that hardly ever comes out before people. It seems to run away as soon as it senses someone.
 364=Twin @Dogas seem to come out in places where the ingredients of 2 poison gases have drifted together for a long time.
