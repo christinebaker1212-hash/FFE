@@ -40,6 +40,8 @@ P={'exe':[
  (0x80181f4c,' jal rt_name2\n nop\n move a0,v0'+NOP*3),
  (0x801804dc,' move a0,v1\n move a1,t2\n jal rt_inn\n addiu a2,sp,0x10\n j 0x80180508\n nop'),      # price of the inn
  (0x80183c90,' jal rt_pwcmp'),                        # password event: half- and full-width letters are the same
+ # attack of the right and left hand: 18 bytes for each label
+ (0x8017ad04,' addiu s1,s1,-0x3b60'),(0x8017ad24,' addiu s2,s1,0x12'),
  # staff roll centring
  (0x801985e8,' jal rt_strw'),
 ],

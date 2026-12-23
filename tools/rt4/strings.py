@@ -45,7 +45,7 @@ def inline_copy(d,base,pc):
 def dec(b):
     try: t=b.decode('cp932')
     except Exception: return None
-    if not all(c in '\n\t\b\a\u3000' or c.isprintable() for c in t) or re.search('[\uff61-\uff9f]',t): return None
+    if not all(c in '\n\t\b\a\u3000' or c.isprintable() or '\ue03f'<=c<='\ue04e' for c in t) or re.search('[\uff61-\uff9f]',t): return None
     try: return t if t.encode('cp932')==b else None
     except Exception: return None
 def scan(d,base,lo,hi):
@@ -74,5 +74,6 @@ def scan(d,base,lo,hi):
         if t is None or len(re.findall('[\u3000-\u30ff\u4e00-\u9fff\uff01-\uff5e]',t))<2: continue
         if a not in out: out[a]=(s,slot(a,len(s)),[])
     return [(a,)+out[a] for a in sorted(out)]
-def show(t): return re.sub('\t(...)',r'{C:\1}',t).replace('\x08','{L}').replace('\a','{BEL}')
-def unshow(t): return re.sub(r'\{C:(...)\}','\t\\1',t).replace('{L}','\x08').replace('{BEL}','\a')
+GAIJI=re.compile('[\ue03f-\ue04e]')                       # the game's own glyphs, codes F080-F08F
+def show(t): return re.sub('\t(...)',r'{C:\1}',GAIJI.sub(lambda m:'{G:%s}'%m[0].encode('cp932').hex(),t)).replace('\x08','{L}').replace('\a','{BEL}')
+def unshow(t): return re.sub(r'\{C:(...)\}','\t\\1',re.sub(r'\{G:(....)\}',lambda m:bytes.fromhex(m[1]).decode('cp932'),t)).replace('{L}','\x08').replace('{BEL}','\a')

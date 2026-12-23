@@ -95,6 +95,8 @@ WIN={
  ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
  # battle background beside its label
  ('5',0x801b6c7c):dict(cw=12,w=25,x=4,ok=1,x2={0x801b6c00:-6}),
+ # elements and weak elements side by side
+ ('1',0x80199c38):dict(cw=6,w=13,ok=1),
  # effect position: names on two lines
  ('6',0x801a3448):dict(cw=5,w=25,rh=2,h=7),
 }
