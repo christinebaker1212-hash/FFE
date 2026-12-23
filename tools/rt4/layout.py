@@ -20,7 +20,9 @@ class View:
         return bytes(m.d[o:e]) if 0<=e-o<600 else None
 def isitem(v,a):
     f=v.w(a)
-    return f is not None and (f&0x1f)<=0x13 and f>>24<=1 and (f>>5&0x7fff or f&0x1f==0x10 or f<0x20)
+    if f is None or f&0x1f>0x13: return False
+    if f>>24<=1: return bool(f>>5&0x7fff or f&0x1f==0x10 or f<0x20)
+    return bool(f>>5&1) and (v.w(a+4) is not None) and (v.mod(v.w(a+4)) is not None) and (v.w(a+8) or 0)&0xffff==0
 def getlist(v,a):
     out=[]
     while len(out)<400:
@@ -74,3 +76,64 @@ def cells(v,q):
         for s,pw,t,ind,x,mx in item_texts(v,p):
             if s==1: yield p,s,pw,t,ind,x0+lead+x,(q.cw*12-3 if two else e1)-lead-x,mx
             else: yield p,s,pw,t,ind,x0+q.cw*12+x,q.w*12+2-x0-q.cw*12-x if q.cols==1 or col==q.cols-1 else 99,mx
+
+# hand-set windows: (module, address) -> changed fields
+WIN={
+ # tab rows of the map editors: five entries in three columns of two
+ ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
+ ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
+ # effect position: names on two lines
+ ('6',0x801a3448):dict(cw=5,w=25,rh=2,h=7),
+}
+def setw(v,a,x):
+    m=v.mod(a); m.put(a,struct.pack('<I',x))
+def fit(v,m,measure,ja,log=None):
+    """widen the windows of module m so every text fits. measure(bytes)->px; ja(addr of pointer word)->original text or None"""
+    cols={}
+    for q in find(v,m):
+        O=WIN.get((m.name,q.a),{}); q0=(q.w,q.cw,q.x); d1=0; T=[]
+        over=lambda: [(k,p,s,w-room) for k,p,s,w,room in ((k,p,s,width(v,t,ind),room) for k,(p,s,pw,t,ind,x,room,mx) in enumerate(cells(v,q))) if w and w>room]
+        def width(v,t,ind):
+            a=(v.w(t) if v.mod(t) else None) if ind else t
+            b=v.text(a) if a else None
+            return measure(b) if b else 0
+        last=lambda p: q.cols==1 or (q.items.index(p)//q.rows%q.cols if len(q.items)>q.rows else 0)==q.cols-1
+        lim=(316-2*q.pad)//12
+        if 'rh' in O: q.rh=O['rh']; q.curh=O['rh']; q.h=O['h']
+        if 'cols' in O: q.cols,q.rows,q.h=O['cols'],O['rows'],O['h']
+        if 'cw' in O: d1=O['cw']-q.cw; q.cw=O['cw']
+        else:
+            for k,p,s,n in over():               # texts followed by something else in their row
+                if s==1 and p in q.items and (v.w(p)>>5&(8|0x10|0x40|0x100) or not last(p)): d1=max(d1,-(-n//12))
+            q.cw+=d1
+        if 'w' in O: q.w=O['w']
+        else:
+            q.w=max(q.w,min(lim,q.ix+q.cw+1)) if d1 and q.cols==1 and any(v.w(p)>>5&(8|0x10|0x40|0x100) for p in q.items) else q.w
+            if d1 and q.cols==1: q.w=min(lim,q.w+(q0[0]-q0[1]-(q.w-q.cw) if q.w-q.cw<q0[0]-q0[1] else 0))
+            while q.w<lim and over(): q.w+=1
+        bad=over()
+        if bad and log and not O.get('ok'): log('window %x: %d px too narrow at %d cells, column %d: %s'%(q.a,max(x[3] for x in bad),q.w,q.cw,['%x'%x[1] for x in bad][:4]))
+        if (q.w,q.cw)!=q0[:2] or O:
+            g=v.w(q.a+16); setw(v,q.a+16,g&0xc0000000|q.w|q.h<<5|q.ix<<10|q.iy<<15|q.cols<<20|q.rows<<25)
+            g=v.w(q.a+20); setw(v,q.a+20,g&~0x3ff|q.cw|q.rh<<5)
+            g=v.w(q.a+24); c=O.get('curw',min(31,q.curw+(d1 if q.cols>1 else q.w-q0[0])) if q.curw else 0); setw(v,q.a+24,g&~(0x3ff<<6)|c<<6|q.curh<<11)
+            if q.x>=0 and q.x+q.w*12+2*q.pad>316: q.x=max(2,316-q.w*12-2*q.pad)
+            q.x=O.get('x',q.x); g=v.w(q.a+8); setw(v,q.a+8,g&~0xffff|q.x&0xffff)
+            if log: log('window %x: x %d -> %d, width %d -> %d, column %d -> %d'%(q.a,q0[2],q.x,q0[0],q.w,q0[1],q.cw))
+        for p in q.items: cols[p]=d1
+    # numbers written into a gap of the text keep their place in the gap
+    for i in range((len(m.d)-m.off)//4-9):
+        p=m.base+i*4; t=v.w(p+4); j=ja(t)
+        if j is None or not isitem(v,p) or gap(j) is None: continue
+        f=v.w(p)>>5; b=v.text(t)
+        if not f&0x40 or not f&1: continue
+        o=0x1c if f&0x120==0x120 else 0x14; n=v.w(p+o)
+        en=b.decode('cp932'); g0=gap(j); g1=en.index('\u3000')
+        off=((n<<11)&0xffffffff)>>22; off-=1024*(off>>9)
+        new=off+measure(en[:g1].encode('cp932'))-measure(j[:g0].encode('cp932'))-cols.get(p,0)*12
+        assert -512<=new<512; setw(v,p+o,n&~(0x3ff<<11)|(new&0x3ff)<<11)
+        if log: log('number of item %x "%s": offset %d -> %d%s'%(p,en,off,new,'' if p in cols else ' (no fixed window)'))
+def gap(s):
+    """index of a full-width space gap with text on both sides"""
+    import re
+    x=re.search('(?<=[^\u3000])\u3000+(?=[^\u3000])',s); return x.start() if x else None

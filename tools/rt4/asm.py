@@ -6,6 +6,10 @@ def sh(*a):
     r=subprocess.run(a,capture_output=True,text=True)
     if r.returncode: raise SystemExit(" ".join(a)+"\n"+r.stderr)
     return r.stdout
+def title_met():
+    """left edge and advance of the 100 cells of the three title fonts"""
+    return TITLE_MET
+TITLE_MET=b''
 def engine(base,font_cells,font_adv,extra=b''):
     """compile engine.c + data at base -> (blob, symbols). extra = resident string pool, label `pool`"""
     here=os.path.dirname(os.path.abspath(__file__)); t=tempfile.mkdtemp(); f=lambda n: os.path.join(t,n)
@@ -33,8 +37,17 @@ rt_pool_enter:
  nop
 1: j 0x800193c4
  nop
+.globl rt_defname
+rt_defname:
+ lui $a0,0x801b
+ addiu $a0,$a0,-0x31e8
+ jal 0x80039a94
+ move $a1,$t4
+ lui $v0,0x801b
+ j 0x8018a400
+ lui $v1,0x801b
 .data
-'''+by('font_cells',font_cells)+by('font_adv',bytes(font_adv))+by('pool',extra)+'.align 2\n')
+'''+by('title_met',title_met())+by('font_cells',font_cells)+by('font_adv',bytes(font_adv))+by('pool',extra)+'.align 2\n')
     sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))
     open(f('l.ld'),'w').write('SECTIONS{ . = 0x%x; .all : { *(.text*) *(.rodata*) *(.data*) } _bss = . ; .bss : { *(.bss*) *(COMMON) } _end = . ; /DISCARD/ : { *(.reginfo) *(.MIPS*) *(.pdr) *(.comment) *(.gnu*) *(.note*) } }'%base)
     sh(P+'ld','-T',f('l.ld'),f('e.o'),f('d.o'),'-o',f('e.elf'))

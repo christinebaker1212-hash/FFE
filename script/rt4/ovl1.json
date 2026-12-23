@@ -96,7 +96,7 @@
  {"id": "80170404", "ja": "　　商品名　　　　　　　　　価格　所持数", "en": "　　Product　　　　　　　　　Price　Owned", "slot": 44, "ref": "ptr"},
  {"id": "80170430", "ja": "商品の購入", "en": "Purchase of Goods", "slot": 12, "ref": "ptr"},
  {"id": "8017043c", "ja": "所持品の売却", "en": "Sale of Belongings", "slot": 20, "ref": "ptr"},
- {"id": "80170484", "ja": "１泊", "en": "1", "slot": 12, "ref": "code", "copy": 5},
+ {"id": "80170484", "ja": "１泊", "en": "1 Night: ", "slot": 12, "ref": "code", "copy": 5},
  {"id": "801704ac", "ja": "それでは、", "en": "Well then,", "slot": 12, "ref": "code"},
  {"id": "801704b8", "ja": "ごゆっくりお休みください。", "en": "please have a good rest.", "slot": 28, "ref": "code"},
  {"id": "801704d4", "ja": "お金が足りません。", "en": "You do not have enough money.", "slot": 20, "ref": "code"},
@@ -105,7 +105,7 @@
  {"id": "80170514", "ja": "を売却しました。", "en": "sold.", "slot": 20, "ref": "code"},
  {"id": "80170874", "ja": "あ", "en": "Ａ", "slot": 8, "ref": "code", "copy": 3},
  {"id": "8017087c", "ja": "　", "en": " ", "slot": 4, "ref": "code"},
- {"id": "80170880", "ja": "テストプレイでは、\nシナリオ変更できません", "en": "The scenario cannot be\\nchanged during test play.", "slot": 48, "ref": "code"},
+ {"id": "80170880", "ja": "テストプレイでは、\nシナリオ変更できません", "en": "The scenario cannot be\nchanged during test play.", "slot": 48, "ref": "code"},
  {"id": "80170eb4", "ja": "開始異常 e:%d p:%d>", "en": "Start error e:%d p:%d>", "slot": 20, "ref": "code"},
  {"id": "80171028", "ja": "（Ｃ）２０００　ａｒｇｅｎｔ", "en": "(C)2000 argent", "slot": 32, "ref": "ptr"},
  {"id": "80171048", "ja": "（Ｃ）２０００　ＥＮＴＥＲＢＲＡＩＮ，ＩＮＣ．", "en": "(C)2000 ENTERBRAIN, INC.", "slot": 48, "ref": "ptr"},
@@ -224,9 +224,8 @@
  {"id": "8017181c", "ja": "ＦＯＲ　ＰＬＡＹＩＮＧ！", "en": "FOR PLAYING!", "slot": 28, "ref": "ptr"},
  {"id": "80171838", "ja": "ＴＨＡＮＫ　ＹＯＵ", "en": "THANK YOU", "slot": 24, "ref": "ptr"},
  {"id": "80171850", "ja": "スタッフ", "en": "Staff", "slot": 12, "ref": "ptr"},
- {"id": "80195b38", "ja": "!仟", "en": "", "slot": 4, "ref": "ptr"},
  {"id": "8019acb4", "ja": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉっゃゅょ、。・－？！「」０１２３４５６７８９　", "en": "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ，．－？！０１２３４５６７８９　", "slot": 203, "ref": "code"},
  {"id": "8019ae30", "ja": "なし", "en": "None", "slot": 8, "ref": "code"},
  {"id": "8019ae38", "ja": "－－－－－", "en": "-----", "slot": 12, "ref": "code"},
- {"id": "8019b91c", "ja": "これは、テストのメッセージですよ\n別のファイルにデータを\n置いてみました。ぐへへへへへへへ\n最後の行にいっぱいかきこんで見る\nちゃんと表示できてるかな？\n今は、２ページ目が表示されて\nいるはずですよ\nいかがですか？\n全部で１０ページも入るんですよ\nこのバカたれ\n１０ページ\n\n残り７ページも入るんですよ\n\n\n\n残り６ページも入るんですよ\n\n\n\n残り５ページも入るんですよ\n\n\n\n残り４ページも入るんですよ\n\n\n\n残り３ページも入るんですよ\n\n\n\n残り２ページも入るんですよ\n\n\n\nこれが最後のページです\n\n\nそしてここが最後の行です\n", "en": "This is a test message.\\nI tried putting the data in a\\nseparate file. Gwehehehehehehehe\\nLet's write a lot on the last one\\nIs it being displayed properly?\\nRight now, the second page should\\nbe on the display.\\nHow is it?\\n10 whole pages fit in here!\\nYou damn fool!\\n10 pages\\n\\n7 more pages still fit in!\\n\\n\\n\\n6 more pages still fit in!\\n\\n\\n\\n5 more pages still fit in!\\n\\n\\n\\n4 more pages still fit in!\\n\\n\\n\\n3 more pages still fit in!\\n\\n\\n\\n2 more pages still fit in!\\n\\n\\n\\nThis is the last page\\n\\n\\nAnd right here is the last line\\n", "slot": 500, "ref": "none"}
+ {"id": "8019b91c", "ja": "これは、テストのメッセージですよ\n別のファイルにデータを\n置いてみました。ぐへへへへへへへ\n最後の行にいっぱいかきこんで見る\nちゃんと表示できてるかな？\n今は、２ページ目が表示されて\nいるはずですよ\nいかがですか？\n全部で１０ページも入るんですよ\nこのバカたれ\n１０ページ\n\n残り７ページも入るんですよ\n\n\n\n残り６ページも入るんですよ\n\n\n\n残り５ページも入るんですよ\n\n\n\n残り４ページも入るんですよ\n\n\n\n残り３ページも入るんですよ\n\n\n\n残り２ページも入るんですよ\n\n\n\nこれが最後のページです\n\n\nそしてここが最後の行です\n", "en": "This is a test message\nI tried putting the data in a\nseparate file. Gwehehehehe\nLet's write a lot on the last one\nIs it being displayed properly?\nRight now, the second page should\nbe on the display.\nHow is it?\n10 whole pages fit in here!\nYou damn fool!\n10 pages\n\n7 more pages also fit!\n\n\n\n6 more pages also fit!\n\n\n\n5 more pages also fit!\n\n\n\n4 more pages also fit!\n\n\n\n3 more pages also fit!\n\n\n\n2 more pages also fit!\n\n\n\nThis is the last page\n\n\nAnd right here is the last line\n", "slot": 500, "ref": "none"}
 ]

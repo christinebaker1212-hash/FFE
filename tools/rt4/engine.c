@@ -200,27 +200,70 @@ void rt_split(u8 *w,const u8 *s,const void *cond){
     R16(w+0xaee)=pages*per; R16(w+0xae6)=0; R16(w+0xae8)=0; R16(w+0xaf0)=0;
 }
 
-/* 0x801b0238 (overlay 4): queue a battle message, broken at a space into 48-character lines */
 #define STRLEN ((u32(*)(const u8*))0x80039ae4)
+#define STRCPY ((void(*)(u8*,const u8*))0x80039a94)
+#define STRCAT ((void(*)(u8*,const u8*))0x80039974)
+
+/* 0x80017b50: number to text */
+u8 *rt_itoa(u8 *d,s32 v){
+    u8 t[12],*q=d; u32 u=v,n=0; if(v<0){ *q++='-'; u=-u; }
+    do{ t[n++]='0'+u%10; u/=10; }while(u);
+    while(n) *q++=t[--n];
+    *q=0; return d;
+}
+/* overlay 1: price of the inn */
+void rt_inn(u8 *d,const u8 *pre,const u8 *num){ STRCPY(d,pre); STRCAT(d,num); STRCAT(d,(const u8*)" "); }
+
+/* ---- overlay 4: battle messages ---- */
+#define BUF ((u8*)0x801c53d0)
+#define NUM ((u8*)0x801c4bd8)
+static u32 pxw(const u8 *s,u32 n){ u8 t[104]; u32 i; if(n>103) n=103; for(i=0;i<n;i++) t[i]=s[i]; t[n]=0; return rt_strw(t); }
+/* 0x801b0238: queue a battle message; lines wider than the box are broken at a space */
 void rt_battle_queue(const u8 *s){
-    u32 n=STRLEN(s),slots,i,mode=R32(0x800ec3f8)>>28&7,cut,j; u8 *q,*d;
-    if(mode==3||n==0||n+n/48>=99) return;
+    u32 n=STRLEN(s),slots,i,mode=R32(0x800ec3f8)>>28&7,cut,k; u8 *q,*d,*e;
+    if(mode==3||n==0) return;
     slots=R8(0x801c4861)>2?0x705:0x10;
     for(i=0;i<slots;i++){
         q=(u8*)(i<16?0x801c4cd0:0x801c59c0)+i*100;
         if(*q) continue;
-        d=q+1;
-        while((n=STRLEN(s))>48){
-            for(cut=j=0;j<49;){ if(s[j]==' ') cut=j; if(j==48) break; j+=LEAD(s[j])?2:1; if(j>48) break; }
-            if(!cut) cut=j>48?47:48;
-            for(j=0;j<cut;j++) *d++=s[j];
-            *d++='\n'; s+=cut; if(*s==' ') s++;
+        d=q+1; e=q+99;                                   /* text up to 98 bytes */
+        while(*s && d<e){
+            for(k=cut=0;s[k]&&s[k]!='\n';){
+                if(s[k]==' ' && pxw(s,k)<=48) cut=k;
+                k+=LEAD(s[k])?2:1;
+            }
+            if(pxw(s,k)>48 || (u32)(e-d)<k){
+                if((u32)(e-d)<k) while(cut && (u32)(e-d)<cut) for(cut--;cut&&s[cut]!=' ';) cut--;
+                if(!cut){ if(d>q+1) break; cut=k<=48?k:48; }
+                k=cut;
+            }
+            for(cut=0;cut<k;cut++) *d++=s[cut];
+            s+=k; if(*s==' '||*s=='\n') s++;
+            if(*s) *d++='\n';
         }
-        while((*d++=*s++));
+        if(d>q+1 && d[-1]=='\n') d--;
+        *d=0;
         if(mode==1) *q=0x2d; else if(mode==0) *q=0x5a; else if(mode==2) *q=0x16; else if(mode==4) *q=1;
-        return;
+        if(!*s) return;
     }
 }
+/* one more name in a list of learned / obtained things, two to a line */
+void rt_list_add(u8 *slot,const u8 *name){
+    u32 i=(slot-BUF)/24,n=STRLEN(BUF),l=0,k;
+    if(n+27+STRLEN(name)>98){ rt_battle_queue(BUF); BUF[0]=0; n=0; i=0; }
+    if(n){
+        if(!(i&1)) BUF[n++]='\n';
+        else {
+            for(k=n;k&&BUF[k-1]!='\n';k--) l++;
+            do BUF[n++]=' '; while(++l<24);
+        }
+        BUF[n]=0;
+    }
+    STRCAT(BUF,name);
+}
+void rt_cat_el(u8 *b,const u8 *s){ u32 n=STRLEN(b); if(n && b[n-1]!=' ') STRCAT(b,(const u8*)", "); STRCAT(b,s); }
+void rt_cat_sp(u8 *b,const u8 *s){ STRCAT(b,(const u8*)" "); STRCAT(b,s); }
+void rt_cat_nt(u8 *b,const u8 *s){ STRCAT(b,NUM); rt_cat_sp(b,s); }
 
 /* ---- keyboard (overlay 3): text may hold one-byte characters ---- */
 #define KBUF  ((u8*)R32(0x80181d44))
@@ -278,6 +321,16 @@ u32 rt_asc2sj(u32 c){                  /* returns hi<<8|lo */
     if(c-'0'<10) return 0x824f+c-'0'; if(c-'A'<26) return 0x8260+c-'A'; if(c-'a'<26) return 0x8281+c-'a';
     for(t=sym;*t;t+=2) if(t[1]==c) return 0x8100|*t;
     return 0x8140;
+}
+/* overlay 1: compare a password event's answer with the four characters entered */
+u32 rt_pwcmp(const u8 *a,const u8 *b){
+    u32 i,x,y;
+    for(i=0;i<4;i++){
+        if(!*a) x=0x8140; else if(LEAD(*a)){ x=*a<<8|a[1]; a+=2; } else x=rt_asc2sj(*a++);
+        if(!*b) y=0x8140; else if(LEAD(*b)){ y=*b<<8|b[1]; b+=2; } else y=rt_asc2sj(*b++);
+        if(x!=y) return 1;
+    }
+    return 0;
 }
 /* insert (or overwrite with) one character of n bytes; 0 = no room */
 static s32 kb_raw(u32 c0,u32 c1,s32 n){

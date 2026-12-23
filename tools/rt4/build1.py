@@ -28,8 +28,18 @@ def load(src):
     M={'exe':exe}
     for k,b in OVL.items(): s,z=tab[int(k)]; M[k]=Mod(k,b,d.read(PCK_LBA+s,z))
     return d,M,tab
+def title_met(d,tab):
+    """left edge and advance of the 100 24x24 letters in each of the three title fonts (members 21-23)"""
+    out=bytearray()
+    for k in(21,22,23):
+        s,z=tab[k]; t=d.read(PCK_LBA+s,z)[544:]
+        for c in range(100):
+            x0,y0=c%10*24,c//10*24
+            ink=[x for x in range(24) if any(t[y*120+(x0+x)//2]>>4*((x0+x)&1)&15 for y in range(y0,y0+24))]
+            out+=bytes([ink[0],min(24,ink[-1]-ink[0]+2)] if ink else [0,8])
+    return bytes(out)
 def main(src,out,strings=True):
-    d,M,tab=load(src); extra=b''
+    d,M,tab=load(src); extra=b''; asm.TITLE_MET=title_met(d,tab)
     cells,adv=font.build()
     if strings:
         import text1; extra=text1.apply(d,M,tab,asm.engine(BLOB,cells,adv)[1]['pool'])

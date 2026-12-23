@@ -28,7 +28,7 @@
  {"id": "801a1934", "ja": "は力尽きた．．．", "en": " ran out of strength...", "slot": 24, "ref": "code"},
  {"id": "801a1ab4", "ja": "は３０秒後に死亡！", "en": " will die in 30 seconds!", "slot": 20, "ref": "code"},
  {"id": "801a1ac8", "ja": "に対する物理攻撃を半減！", "en": " halves physical attacks!", "slot": 28, "ref": "code"},
- {"id": "801a1ae4", "ja": "に対する", "en": " halves ", "slot": 12, "ref": "code"},
+ {"id": "801a1ae4", "ja": "に対する", "en": " halves ", "slot": 12, "ref": "code", "site": {"801a8eb0": " nullifies ", "801a900c": " reflects "}},
  {"id": "801a1af0", "ja": "攻撃を半減！", "en": " attacks!", "slot": 16, "ref": "code"},
  {"id": "801a1b00", "ja": "全ての", "en": "all ", "slot": 8, "ref": "code"},
  {"id": "801a1b08", "ja": "を無効化！", "en": "!", "slot": 12, "ref": "code"},

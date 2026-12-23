@@ -9,7 +9,7 @@ LOOSE={0x801704d4,0x8019b91c,0x801abd59,0x801abd72,0x801abd8b,0x801abdbd,0x801ab
 TABLES=range(0x80012800,0x800128f0)        # look-up keys of the map title letters, not text
 # not text: the kana -> kanji dictionary and key tables of the on-screen keyboard (they work on typed Japanese and stay
 # usable), code bytes that happen to decode as Shift-JIS, and the symbol set the cipher effect garbles with
-SKIP={'3':[(0x8016f400,0x80176774)],'1':[(0x80170a34,0x80170a35),(0x80172c88,0x80172c89),(0x8019addc,0x8019addd)]}
+SKIP={'5':[(0x80189d4c,0x80189d4d)],'3':[(0x8016f400,0x80176774)],'1':[(0x80170a34,0x80170a35),(0x80172c88,0x80172c89),(0x8019addc,0x8019addd),(0x80195b38,0x80195b39)]}
 def save(name,rows):
     p=os.path.join(OUT,name+'.json'); old={}
     if os.path.exists(p): old={(r['id'],r['ja']):r for r in json.load(open(p))}
@@ -30,7 +30,7 @@ def rows(m,lo=None,hi=None):
         k={('ptr' if x[0]=='ptr' else 'code' if x[3] in(8,9) else 'load') for x in R}
         r['ref']=','.join(sorted(k)) or 'none'
         n=max([strings.inline_copy(d,m.base,x[2]) for x in R if x[0]=='hilo' and x[3] in(8,9)],default=0)
-        if n: r['copy']=n                     # copied inline: the translation must fit n bytes including the final 0
+        if n==len(s)+1: r['copy']=n                     # copied inline: the translation must fit n bytes including the final 0
         out.append(r)
     return out
 if __name__=='__main__':

@@ -11,8 +11,10 @@ P={'exe':[
  (0x80019198,' srl v0,v1,0x12\n andi v0,v0,0x1fe'),
  (0x80019310,' j rt_pool_enter\n nop'),
  (0x80019470,' jal rt_pool_done\n move a0,s2'+NOP*5),
- # map name caption: centre by pixel width
- # map title in sprite letters: one-byte characters are looked up as full-width ones
+ (0x80017b50,' j rt_itoa\n nop'),                    # numbers in one-byte digits
+ # game title in sprite letters, subtitle centred by its pixel width
+ (0x80034f7c,' j rt_title\n nop'),
+ (0x800352d0,' jal rt_strw2'),
 ],
 '1':[
  # message lines hold up to 33 codes: line stride 0x11 -> 0x22 codes
@@ -24,6 +26,8 @@ P={'exe':[
  # speaker plates
  (0x80181c00,' jal rt_name1\n nop\n move a0,v0'+NOP*3),
  (0x80181f4c,' jal rt_name2\n nop\n move a0,v0'+NOP*3),
+ (0x801804dc,' move a0,v1\n move a1,t2\n jal rt_inn\n addiu a2,sp,0x10\n j 0x80180508\n nop'),      # price of the inn
+ (0x80183c90,' jal rt_pwcmp'),                        # password event: half- and full-width letters are the same
  # staff roll centring
  (0x801985e8,' jal rt_strw'),
 ],
@@ -48,5 +52,18 @@ P={'exe':[
  (0x801b0238,' j rt_battle_queue\n nop'),
  (0x801b3148,' jal rt_strw2'),
  (0x801ba2c8,' jal rt_strw'),
+ # lists of learned magic, learned special moves and obtained items
+ (0x801a4b60,' jal rt_list_add'),(0x801a4b68,' j 0x801a4bb0\n nop'),
+ (0x801a4d48,' jal rt_list_add'),(0x801a4d50,' j 0x801a4d98\n nop'),
+ (0x801a5a20,' jal rt_list_add'),(0x801a5a28,' j 0x801a5a68\n nop'),
+ (0x801a4890,' jal rt_cat_el'),(0x801a498c,' jal rt_cat_el'),                  # "Fire, Water, Wind"
+ (0x801a551c,' jal rt_cat_nt'),(0x801a552c,' nop'),(0x801a558c,' jal rt_cat_nt'),(0x801a559c,' nop'),  # "100 Experience obtained!"
+ (0x801a5b60,' jal rt_cat_sp'),                                               # "100 Gold obtained!"
 ],
-'5':[],'6':[]}
+'5':[],
+'6':[
+ # default names of new magic / special moves: strcpy instead of a fixed-size copy
+ *[(a,' j rt_defname\n nop') for a in(0x8018a2ac,0x8018a2ec,0x8018a334,0x8018a388,0x8018a3c8)],
+ # actions of monsters: eight 21-byte buffers -> 32 bytes each
+ (0x80193fac,' sll v1,a0,5\n nop\n nop'),
+]}
