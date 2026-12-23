@@ -113,7 +113,6 @@
 6006=Good morning.
 6007=Hello...?|Oh, it's you, <P>! Are you doing your best?
 6008=I see, so you're in $1...|I think that's where\$2 is.\Have you been there?
-6009=So that's where you are? Mom's never been there.|You're amazing, <P>!
 6010=Oh, you're in $1? Come and show me your face now and then.
 6011=Oh, you're in $1? You're so close to Wakaba,\so come and show me your face now and then.
 6012=So you're in $1 now. Do your best collecting Pokémon!

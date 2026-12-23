@@ -13,7 +13,7 @@ class Gen1(build.Build):
         a=s.adr
         s.defs=dict(PLACESTRING=ps,TEXTCMD=a(0,0x5f1,18),LETTERDELAY=a(0,0x390b,20),DELAYFRAMES=a(0,0x376f,7),SHOWTEXT=a(0,0x5eb,6),
           CLEARAREA=a(0,0x374,12),SCROLL1=a(0,0x5c9,20),PRINTNUM=a(0,0x3c7d,20),PRINTBCD=a(0,0x2fb2,14),
-          ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6,hLSL=0xfff7,hLSH=0xfffb)
+          ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
         # the wait-for-button call in the prompt code, the names and turn flag in the name codes
         o=s.src.index(bytes.fromhex('3eeeeaf2c4cd'),ps); s.defs['WAITBUTTON']=s.w16(o+9)
         assert s.src[o+8]==0xcd
@@ -39,7 +39,7 @@ class Gen1(build.Build):
             l=l.rstrip('\n')
             if not l or l[0]=='#': continue
             if l[0]=='[': sec=l[1:-1]; continue
-            a,b=l.split('=',1); (s.shortcl if sec=='short classes' else s.D[sec])[a]=b
+            a,b=l.split('=',1); (s.shortcl if sec=='short classes' else s.D.setdefault(sec,{}))[a]=b
         s.D['people']['オーキド']='Okido'; s.D['people']['マチス']='Matis'
         s.lists={k:[''] for k in KIND}
         N=NAMES; sp=[b for a,b in N['pokemon_localized' if s.loc else 'pokemon']]; mv=[b for a,b in N['moves_localized' if s.loc else 'moves']]
@@ -125,7 +125,7 @@ class Gen1(build.Build):
             if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
     def menuat(s,o,room,en):
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
-        blob=s.menu(en); t=(s.ref2(blob,cU) if room>=4 else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
     def menus(s):
         # yes/no and the other small choices
@@ -136,11 +136,49 @@ class Gen1(build.Build):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
             if i in(1,2,4,5,6): s.put(q+1,b'\5','width')
+        # words that no pointer of their bank leads to, or that a loop counts
+        F={'つづきから/さいしょから':'Continue/New Game','トレードセンター/コロシアム/コロシアム2/やめる':'Trade Center/Colosseum/Colosseum 2/Quit','…　300まい':'- 300 Coins','…　100まい':'- 100 Coins','…　　　8まい':'-   8 Coins','…　　15まい':'-  15 Coins','しんきとうろく':'New Entry'}
+        for ja,en in F.items():
+            for o in s.lookfor(ja,0,None):
+                if not(en=='Continue/New Game' and s.src[o-1]!=0x50) and T.chars(s.src,o,s.C)[0]==ja: s.menuat(o,s.jstr(o)[1]-o,en)
+        if s.game=='yellow': [s.replace(o,'people','other name') for o in s.lookfor('オーキド',0x3d000,None) if o<0x3d200]
         for r in json.load(open(PM('menus.json'))):
             for h in r['where'].get(s.game,[]):
                 o=int(h,16); ja,e=s.jstr(o); en=r['en']
                 if any(i in s.owner for i in range(o,e)): continue
                 s.menuat(o,e-o,en if en!='_' else ' ')
+    def credits(s):
+        """the staff roll: a table of names, and where each one starts"""
+        d=s.src; o=[x for x in s.lookfor('ディレクター',0,None)][0]; base=o&~0x3fff; blue=s.game in('blue','yellow')
+        a=(o&0x3fff|0x4000)-blue; t=[i for i in range(base,o) if s.w16(i)==a][-1]
+        while 0x4000<=s.w16(t-2)<0x8000: t-=2
+        L=[]; p=t; first=0x8000
+        while (p&0x3fff|0x4000)<first: L.append(s.w16(p)); first=min(first,L[-1]); p+=2
+        if not blue: i=d.index(b'\xe1\x09\xcd',base+0x100); q=d.rindex(b'\x21',0,i-6); tab=base+(s.w16(q+1)&0x3fff); assert d[tab:tab+3]==b'\xff\xfd\xfd'
+        for k,a in enumerate(L):
+            o=base+(a&0x3fff)+blue; ja,e=s.jstr(o); en=s.D['staff'][ja]; x=(20-max(map(len,en.split('~'))))//2-9; assert x<0,en
+            s.put(o-1 if blue else tab+k,bytes([x&255]),'credits'); s.menuat(o,e-o,en)
+        s.log.append('%d names in the staff roll'%len(L))
+    def abilities(s):
+        """abilities and badges that are copied into the texts"""
+        W={'たいリょく':'strength','こうげきリょく':'attack','ぼうぎょリょく':'defense','すばやさ':'speed','とくしゅのうリょく':'Special power','めいちゅうリつ':'accuracy','かいひリつ':'evasion'}; n=0
+        for o in s.lookfor('こうげきリょく',0,None):
+            for q in range(o-8,o):
+                r=T.chars(s.src,q,s.C); ja=r and r[0]
+                if ja=='たいリょく': s.replace(q,'words','ability',W[ja])
+            while True:
+                r=T.chars(s.src,o,s.C)
+                if not r or r[0] not in W: break
+                o=s.replace(o,'words','ability',W[r[0]]); n+=1
+        B={'グリーン':'Green','クリムゾン':'Crimson','ゴールド':'Gold','ピンク':'Pink','レインボー':'Rainbow','オレンジ':'Orange','ブルー':'Blue'}
+        o=[x for x in s.lookfor('グリーン',0,None) if s.jstr(s.jstr(x)[1])[0]=='クリムゾン']; assert len(o)==1; o=o[0]
+        for i in range(7): o=s.replace(o,'words','badge',B[s.jstr(o)[0]])
+        s.log.append('%d words for abilities'%n)
+    def diploma(s):
+        o=s.src.find(bytes.fromhex('70bce2b32ce2b37050'))
+        if o>=0:                                  # Yellow has a picture there
+            s.put(o,b'\x70'+s.ref2(s.menu('Certificate'),cU)+b'\x70\x50\0\0','diploma')
+            t=s.src.index(bytes([o&255,(o>>8&0x3f)|0x40,0xce,0xc3])); s.put(t+2,b'\xcb','diploma'); assert s.src[t+18]==0xd7; s.put(t+18,b'\xd0','diploma')
     def dex(s):
         """entries of the encyclopedia: category, height, weight, text"""
         import apply_dex
@@ -152,6 +190,8 @@ class Gen1(build.Build):
             p=0x40000-0x4000+s.w16(o+2*i)
             if p in seen: continue
             seen.add(p)
+            if s.src[p:p+4]==b'\xe6\xe6\xe6\x50':            # the entry without a Pokémon
+                q=p+7; ja,e=s.jstr(q); assert ja=='コメント　さくせいちゅう'; s.menuat(q,e-q,'This comment is~still being~written.'); continue
             if p not in at: s.log.append('dex: nothing for entry %d at %x: %s'%(i+1,p,s.src[p:p+12].hex())); continue
             c=at[p]; ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=at.get(q)
             cat=c['en'].replace('Psychokinesis','Psycho-~kinesis')+' Pokémon'
@@ -239,7 +279,7 @@ class Gen1(build.Build):
             i,_=s.jz(c); s.put(i,bytes([L['Hook']&255,L['Hook']>>8]),'word code')
         return
     def patches(s):
-        s.home(); s.names(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.names(); s.credits(); s.diploma(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

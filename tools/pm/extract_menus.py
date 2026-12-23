@@ -56,7 +56,7 @@ def main(romdir):
                     o=m.start(); b=o>>14
                     if bank is not None and b!=bank and not (bank>0x100): continue
                     a=o if b==0 else 0x4000|o&0x3fff
-                    if a in ptr[g,b] and o-1 not in cov[g]: L.append('%x'%o)
+                    if a in ptr[g,b] and (o-1 not in cov[g] or d[o-1]!=0): L.append('%x'%o)
             if L: w[g]=L
         if not w: print('NOT FOUND:',ja)
         out.append(dict(id=len(out),ja=ja,**({'bank':bank} if bank is not None else {}),en=en,where=w))

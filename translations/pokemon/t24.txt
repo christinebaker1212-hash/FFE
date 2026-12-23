@@ -1,0 +1,15 @@
+# texts with the letters ぃ, ぅ, ： and the bold capitals
+8024=Masaki: "Oh yeah!|How's about I give ya a little peek at my Pokémon collection?\Have a look at my PC!"
+8026=... Heh, heheh... Aaah-CHOO!/Huh? What was I doing just now?
+8028=Encyclopedia:/Found %1/Caught %2
+8029=Encyclopedia Rating:
+8030=@Lucky: "Luck-yyy!"
+8034=What a nasty feeliiing!
+8035=Well then, shall we do the usual...?|What a nasty feeliiing!
+8037=My big brother's the one who made the system for storing Pokémon on the PC!|And here I was going to tell you my brother Masaki's phone number...
+8041=Heh heh heh! Thanks, as aaalways!
+8042=Hmmm, so you're at $1? Mom's never been there.|You're amazing, <P>!
+8043=Who are you?\One look and I can tell you're a Pokémon Trainer, but...|My name is Green! I'm the man who became Champion!\Well, only for a little while, though...\That jerk Red got in my way...!|So, do you want something from me? Do you want to battle me?|...Sorry, but I'm not in the mood for a battle right now.|Look at the state of this place...|The volcano erupts just a little, and a whole town is gone.|We can win or lose all we like at Pokémon battles,\but one shiver from nature, and we're the ones who lose...|... ... ...... ... ...\Oh, well. I'm a Trainer.\When there's somebody strong around, I want to battle them.|If you want to battle me, come to the Tokiwa Gym.\I'll take you on then.
+8044=Heeee, hee hee hee hee!/...Haaah, haaah...
+8056=Hoho... It seems you have a lot of Gym Badges.
+8070=Does your journey go on?|My training is going on all the while! Tohhh-yaaah!

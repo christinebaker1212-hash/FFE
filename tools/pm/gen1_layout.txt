@@ -360,13 +360,41 @@ end
 # Pokémon PC
 {yellow} 8:54a8 ld hl,c3a0 ; ld bc,0c0c => ld hl,c3a0 ; ld bc,0c10
 # settings: label above, choice below
-{yellow} 10:74d7 ld hl,c3d3 => ld hl,c3d1
-{yellow} 10:7534 ld hl,c3e7 => ld hl,c3f9
-{yellow} 10:753b ld hl,c3fb => ld hl,c3f9
-{yellow} 10:757d ld hl,c423 => ld hl,c421
-{yellow} 10:75d1 ld hl,c44b => ld hl,c449
-{yellow} 10:7629 ld hl,c473 => ld hl,c471
-{yellow} 10:76cc ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3d0 ; ld de,0028 ; ld c,08
-{yellow} 10:76da ld hl,c3d2 => ld hl,c3d0
+{yellow} 10:74d7 ld hl,c3d3 => ld hl,c3d0
+{yellow} 10:7534 ld hl,c3e7 => ld hl,c3f8
+{yellow} 10:753b ld hl,c3fb => ld hl,c3f8
+{yellow} 10:757d ld hl,c423 => ld hl,c420
+{yellow} 10:75d1 ld hl,c44b => ld hl,c448
+{yellow} 10:7629 ld hl,c473 => ld hl,c470
+{yellow} 10:76cc ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3cf ; ld de,0028 ; ld c,08
+{yellow} 10:76da ld hl,c3d2 => ld hl,c3cf
 {yellow} 10:76f2 ld hl,c3c9 => ld hl,c3b5
 {yellow} 10:76fb ld hl,c4eb => ld hl,c4e9
+# printed pages: best score of the beach, list of a box
+{yellow} 3a:4976 ld hl,c3cc => ld hl,c3b8
+{yellow} 3a:497f ld hl,c3f9 => ld hl,c3f1
+{yellow} 3a:4991 ld hl,c3f3 => ld hl,c3f1
+{yellow} 3a:5091 ld bc,00dc => ld bc,00c8
+{yellow} 3a:509f ld hl,c3f5 => ld hl,c3f4
+{yellow} 3a:50bc ld hl,c480 => ld hl,c46c
+{yellow} 3a:50e1 ld hl,c3b8 => ld hl,c3a4
+{yellow} 3a:50fc ld hl,c3b8 => ld hl,c3a4
+{yellow} 3a:5111 call 5196 => call BoxEnd
+{yellow} 3a:511a ld hl,c3b8 => ld hl,c3a4
+{yellow} 3a:5158 ld bc,0006 ; add hl,bc ; ld [hl],f3 => ld bc,0016 ; add hl,bc ; ld [hl],f3
+{yellow} 3a:51a8 ld hl,c3b8 => ld hl,c3a4
+{yellow} 3a:522d ld hl,c4eb => ld hl,c4e8
+{yellow} 29:4e11 ld hl,c3d1 => ld hl,c3d0
+help 3a BoxEnd
+ ld hl,c4e1
+ ld c,12
+ ld a,7f
+.a:
+ ld [hl+],a
+ dec c
+ jr nz,.a
+ db $cd,$96,$51
+ ret
+end
+{yellow} 3a:521b ld hl,c40d => ld hl,c411
+{red,green,blue} 15:7ce4 ld hl,c3fe => ld hl,c402

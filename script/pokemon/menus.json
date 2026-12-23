@@ -1886,5 +1886,476 @@
 "77ba3"
 ]
 }
+},
+{
+"id": 102,
+"ja": "はなしの　はやさ/せんとう　アニメ/しあいの　ルール/サウンド/プリントの　こさ",
+"en": "Talk Speed/Battle Animation/Match Rules/Sound/Print Darkness",
+"where": {
+"yellow": [
+"43721"
+]
+}
+},
+{
+"id": 103,
+"ja": "はやい",
+"bank": 16,
+"en": "Fast__",
+"where": {
+"yellow": [
+"434e5"
+]
+}
+},
+{
+"id": 104,
+"ja": "ふつう",
+"bank": 16,
+"en": "Normal",
+"where": {
+"yellow": [
+"434e9"
+]
+}
+},
+{
+"id": 105,
+"ja": "おそい",
+"bank": 16,
+"en": "Slow__",
+"where": {
+"yellow": [
+"434ed"
+]
+}
+},
+{
+"id": 106,
+"ja": "じっくリ　みる",
+"bank": 16,
+"en": "Watch It",
+"where": {
+"yellow": [
+"43547"
+]
+}
+},
+{
+"id": 107,
+"ja": "とばして　みる",
+"bank": 16,
+"en": "Skip It_",
+"where": {
+"yellow": [
+"4354f"
+]
+}
+},
+{
+"id": 108,
+"ja": "いれかえタイプ",
+"bank": 16,
+"en": "Switch__",
+"where": {
+"yellow": [
+"43589"
+]
+}
+},
+{
+"id": 109,
+"ja": "かちぬきタイプ",
+"bank": 16,
+"en": "Knockout",
+"where": {
+"yellow": [
+"43591"
+]
+}
+},
+{
+"id": 110,
+"ja": "モノラル　",
+"bank": 16,
+"en": "Mono_______",
+"where": {
+"yellow": [
+"435e1"
+]
+}
+},
+{
+"id": 111,
+"ja": "イヤホン1",
+"bank": 16,
+"en": "Earphones 1",
+"where": {
+"yellow": [
+"435e7"
+]
+}
+},
+{
+"id": 112,
+"ja": "イヤホン2",
+"bank": 16,
+"en": "Earphones 2",
+"where": {
+"yellow": [
+"435ed"
+]
+}
+},
+{
+"id": 113,
+"ja": "イヤホン3",
+"bank": 16,
+"en": "Earphones 3",
+"where": {
+"yellow": [
+"435f3"
+]
+}
+},
+{
+"id": 114,
+"ja": "うすい　　　",
+"bank": 16,
+"en": "Light______",
+"where": {
+"yellow": [
+"4363b"
+]
+}
+},
+{
+"id": 115,
+"ja": "やや　うすい",
+"bank": 16,
+"en": "A Bit Light",
+"where": {
+"yellow": [
+"43642"
+]
+}
+},
+{
+"id": 116,
+"ja": "ふつう　　　",
+"bank": 16,
+"en": "Normal_____",
+"where": {
+"yellow": [
+"43649"
+]
+}
+},
+{
+"id": 117,
+"ja": "やや　こい　",
+"bank": 16,
+"en": "A Bit Dark_",
+"where": {
+"yellow": [
+"43650"
+]
+}
+},
+{
+"id": 118,
+"ja": "こい　　　　",
+"bank": 16,
+"en": "Dark_______",
+"where": {
+"yellow": [
+"43657"
+]
+}
+},
+{
+"id": 119,
+"ja": "ビーボタンで　ちゅうし",
+"en": "Cancel with B",
+"where": {
+"yellow": [
+"e882a"
+]
+}
+},
+{
+"id": 120,
+"ja": "/せつぞくかくにん　ちゅう",
+"en": "/Checking the~connection",
+"where": {
+"yellow": [
+"e8849"
+]
+}
+},
+{
+"id": 121,
+"ja": "/データてんそう　ちゅう",
+"en": "/Sending data",
+"where": {
+"yellow": [
+"e8857"
+]
+}
+},
+{
+"id": 122,
+"ja": "/プリントアウト　ちゅう",
+"en": "/Printing",
+"where": {
+"yellow": [
+"e8864"
+]
+}
+},
+{
+"id": 123,
+"ja": "プリントエラー　エラー1//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 1/Please read~the Pocket~Printer's~manual.",
+"where": {
+"yellow": [
+"e8871"
+]
+}
+},
+{
+"id": 124,
+"ja": "プリントエラー　エラー2//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 2/Please read~the Pocket~Printer's~manual.",
+"where": {
+"yellow": [
+"e8897"
+]
+}
+},
+{
+"id": 125,
+"ja": "プリントエラー　エラー3//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 3/Please read~the Pocket~Printer's~manual.",
+"where": {
+"yellow": [
+"e88bd"
+]
+}
+},
+{
+"id": 126,
+"ja": "プリントエラー　エラー4//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 4/Please read~the Pocket~Printer's~manual.",
+"where": {
+"yellow": [
+"e88e3"
+]
+}
+},
+{
+"id": 127,
+"ja": "これは/ポケットプリンタでは/あリません!",
+"en": "This isn't a/Pocket/Printer!",
+"where": {
+"yellow": [
+"e8909"
+]
+}
+},
+{
+"id": 128,
+"ja": "ピカチュウのサマービーチ",
+"en": "Pikachu's~Summer Beach",
+"where": {
+"yellow": [
+"e8a3d"
+]
+}
+},
+{
+"id": 129,
+"ja": "のべストスコア",
+"en": "<P>'s Best Score",
+"where": {
+"yellow": [
+"e8a4a"
+]
+}
+},
+{
+"id": 130,
+"ja": "ポイント",
+"bank": 58,
+"en": "Points",
+"where": {
+"yellow": [
+"e8a52"
+]
+}
+},
+{
+"id": 131,
+"ja": "ポケモンリスト",
+"en": "Pokémon List",
+"where": {
+"yellow": [
+"e90c8"
+]
+}
+},
+{
+"id": 132,
+"ja": "ボックス",
+"bank": 58,
+"en": "_Box",
+"where": {
+"yellow": [
+"e90cd"
+]
+}
+},
+{
+"id": 133,
+"ja": "ーーーーー　／ーーーーー",
+"en": "-----",
+"where": {
+"yellow": [
+"e91bf"
+]
+}
+},
+{
+"id": 134,
+"ja": "3びきのレべルは　50から55まで/レべルの　ごうけいは　155まで/ミュウは　エントリーできません",
+"en": "Three at levels~from 50 to 55~Levels may total~up to 155~@Mew can't enter",
+"where": {
+"yellow": [
+"f499b"
+]
+}
+},
+{
+"id": 135,
+"ja": "3びきのレべルは　15から20まで/レべルの　ごうけいは　50まで/ミュウは　エントリーできません",
+"en": "Three at levels~from 15 to 20~Levels may total~up to 50~@Mew can't enter",
+"where": {
+"yellow": [
+"f49ce"
+]
+}
+},
+{
+"id": 136,
+"ja": "しんか　していない　ポケモン3びき/レべル25から30　あわせて80まで/たかさ2メートル　おもさ20キロいか",
+"en": "Three unevolved~Pokémon, level 25~to 30, total to 80~Height up to 2 m~Weight up to 20 kg",
+"where": {
+"yellow": [
+"f4a00"
+]
+}
+},
+{
+"id": 137,
+"ja": "ルールを/えらんで!",
+"en": "Choose Rules!",
+"where": {
+"yellow": [
+"f4a35"
+]
+}
+},
+{
+"id": 138,
+"ja": "にんてんどうカップ/イエローカップ/ファンシーカップ/やめる",
+"en": "Nintendo Cup/Yellow Cup/Fancy Cup/Quit",
+"where": {
+"yellow": [
+"f4a40"
+]
+}
+},
+{
+"id": 139,
+"ja": "プレーヤー",
+"en": "To Player",
+"where": {
+"red": [
+"57d5f"
+],
+"green": [
+"57d5f"
+],
+"blue": [
+"57d5f"
+]
+}
+},
+{
+"id": 140,
+"ja": "プレイヤー",
+"en": "To Player",
+"where": {
+"yellow": [
+"e925b"
+]
+}
+},
+{
+"id": 141,
+"ja": "さま",
+"en": "_",
+"where": {
+"red": [
+"57d65"
+],
+"green": [
+"57d65"
+],
+"blue": [
+"57d65"
+],
+"yellow": [
+"e9261"
+]
+}
+},
+{
+"id": 142,
+"ja": "あなたは　ポケモンずかんを/みごと　かんせい　させました!/その　いだいな　こうせきを/しょうめい　します",
+"en": "You splendidly~completed the~Pokémon~Encyclopedia!~We certify~this great~achievement.",
+"where": {
+"red": [
+"57d68"
+],
+"green": [
+"57d68"
+],
+"blue": [
+"57d68"
+],
+"yellow": [
+"e9264"
+]
+}
+},
+{
+"id": 143,
+"ja": "ゲームフリーク",
+"en": "Game Freak",
+"where": {
+"red": [
+"57d9b"
+],
+"green": [
+"57d9b"
+],
+"blue": [
+"57d9b"
+],
+"yellow": [
+"e9297"
+]
+}
 }
 ]
