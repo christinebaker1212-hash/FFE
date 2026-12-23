@@ -93,8 +93,8 @@ WIN={
  # keyboard grids
  ('3',0x80180c94):dict(only=18),('3',0x80180f90):dict(skip=1),
  # tab rows of the map editors: five entries in three columns of two
- ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
- ('5',0x801b69a8):dict(cw=7,w=25,ok=1),
+ ('5',0x801b6334):dict(cols=3,rows=2,h=3,cw=8,w=25),('5',0x801b69a8):dict(cols=2,rows=2,h=3,cw=9,w=25),('5',0x801b6e80):dict(cw=16,w=18),('5',0x801b661c):dict(cols=3,rows=2,h=3,cw=8,w=25),
+ 
  # battle background beside its label
  ('5',0x801b6c7c):dict(cw=12,w=25,x=4,ok=1,x2={0x801b6c00:-6}),
  # elements and weak elements side by side
