@@ -138,3 +138,7 @@ Deku Nut shopkeepers end ッピ = "pi" · Zora royalty end ゾラ = "zora" · mo
 ウーラ火山ちたい Ura Volcanic Zone · オタカラのもり Treasure Forest · ウーラぼち Ura Graveyard · ウーラ海がん Ura Coast · ヨーガン池 Lava Lake ·
 ウーラしげみ Ura Thicket · 春夏秋冬の塔 Spring / Summer / Autumn / Winter Tower · ウーラマーケット Ura Market · ヨウコウロ Smelter · かじや Smithy ·
 かんばんウーラ Signboard Ura · 四季のせいれい Spirits of the Seasons (Spirit of Spring, ...) · かいてんぎり Spin Slash · サブがめん subscreen
+
+## Added while translating the Chapter of the Earth
+東のひろば Eastern Plaza · ごうかくのあかし Passing Mark · ヨウコウロ Smelter · さんかくのほうせき Triangle Jewel · ガンセキタケ Gansekitake · ひでんの大剣 secret Great Sword · ゴロンつぼ Goron Jar · ダイゴロンけん Daigoron Blade · 闇の将軍 general of darkness · 闇のしさい priestess of darkness · でんしょバード messenger bird · ゲルド Gerudo · 水びたしのタキ Flooded Falls · 水びたしの村 Flooded Village · ひみつのばしょ secret place · コクホウ (Ura's) National Treasure · 水門 floodgate
+Gorgon laughs "Gwa ha ha ha!" (グハハハ); Twinroba "Hee hya hya hya hya!" (ウヒャヒャヒャヒャ).
