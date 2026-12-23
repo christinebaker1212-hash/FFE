@@ -88,6 +88,7 @@ class Build:
     def ref2(s,blob,code):
         n=s.text(blob); return bytes([code,n&255,n>>8])
     def shortref(s,blob,code=cV):
+        if len(s.short)==0x50: s.short.append(b'\x50')          # an index of 50 would end a string that is copied
         if blob not in s.short: s.short.append(blob); assert len(s.short)<=256
         return bytes([code,s.short.index(blob)])
     def words(s,t):

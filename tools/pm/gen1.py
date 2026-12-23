@@ -59,6 +59,12 @@ class Gen1(build.Build):
         raise KeyError((kind,ja))
     def jstr(s,o):
         r=T.chars(s.src,o,s.C); return r[0],r[2]
+    def plate(s,t):
+        """the name of a place on the map's plate: two rows of eleven columns, one name in the lower row or two halves"""
+        t=A.names(t,s.loc)
+        if len(t)<=10: return '~_'+t
+        w=t.split(' '); r=[(max(len(' '.join(w[:i])),len(' '.join(w[i:]))),i) for i in range(1,len(w))]; n,i=min(r); assert n<=11,t
+        return '~'.join(('_' if n<11 else '')+' '.join(x) for x in(w[:i],w[i:]))
     def replace(s,o,kind,why,en=None):
         """one string -> token in its place; returns the end of the old one"""
         ja,e=s.jstr(o); t=s.token(kind,en or s.en(kind,ja))+b'\x50'; assert len(t)<=e-o,(hex(o),ja)
@@ -98,7 +104,10 @@ class Gen1(build.Build):
         for a in [w16(base+t1+3*i+1) for i in range(0x25)]: seen.add(a)
         p=base+t2
         while d[p]!=0xff: seen.add(w16(p+2)); p+=4
-        for a in sorted(seen): s.replace(base+a,'places','place')
+        for a in sorted(seen):
+            ja,e=s.jstr(base+a); s.menuat(base+a,e-base-a,s.plate(s.en('places',ja)),short=True)
+        # the plate of the map one column wider
+        old=bytes.fromhex('7a3128317a11617381431131293161'); m=d.index(old); s.put(m,bytes.fromhex('717a312731717a1173814311312a31'),'map plate',old)
         # cities and leaders of the gyms
         for c,l in(('タマムシ','エリカ'),('ニビ','タケシ'),('ハナダ','カスミ'),('クチバ','マチス'),('ヤマブキ','ナツメ'),('トキワ','サカキ'),('セキチク','キョウ'),('グレン','カツラ')):
             import extract_menus as X
@@ -123,9 +132,9 @@ class Gen1(build.Build):
             p=o+st*i+3; ja=T.chars(d[p:p+n]+b'\x50',0,s.C)[0]; t=s.token('people',s.en('people',ja)); s.put(p,(t+b'\x50'*n)[:n],'nickname')
         for o in range(0x72000 if g!='yellow' else 0x71b00,0x72400):
             if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
-    def menuat(s,o,room,en):
+    def menuat(s,o,room,en,short=False):
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
-        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
     def menus(s):
         # yes/no and the other small choices

@@ -316,6 +316,17 @@ end
 1d:7d1e ld hl,c4cf => ld hl,c4bb
 # maps
 1c:54e5 ld hl,c3b9 => ld h,b ; ld l,c ; nop
+1c:53c3 ld hl,c3b5 => ld hl,c3a0
+1c:53ee ld bc,020a => ld bc,020b
+1c:5420 ld hl,c3b5 => ld hl,c3a0
+1c:5541 ld de,c3bd => ld de,c3be
+1c:5560 ld hl,c3b5 => ld hl,c3a0
+1c:556e ld hl,c3a9 => ld hl,c3aa
+1c:5573 ld hl,c3bd => ld hl,c3be
+{red,green,blue} 1c:55b7 ld de,c3bd => ld de,c3be
+{yellow} 1c:50d4 ld de,c3a9 => ld de,c3aa
+{red,green,blue} 1c:55cd ld de,c3a9 => ld de,c3aa
+{yellow} 1c:50ea ld de,c3bd => ld de,c3be
 # shops, prizes, counters
 7:5c63 ld hl,c3a0 ; ld b,04 ; ld c,0f => ld hl,c3a0 ; ld b,04 ; ld c,10
 7:7e85 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,0d
