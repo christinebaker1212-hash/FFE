@@ -27,7 +27,7 @@
  {
   "id": "TOWN00:0A04",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}剣を持ったかたが\n　　　　いなくなりましたわ\n{key}{clr}{spd:0}　＊「{spd:4}きっとラグナスさんが\n　　　　やっつけてくれたのですね。\n　　　　さすがは勇者さまですわ\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}　*: \"{spd:4}The person with the sword is gone.\"{key}{clr}{spd:0}　*: \"{spd:4}Mr. Lagnus must have beaten him\n　　　　for me. That is a hero for you.\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}　*: \"{spd:4}The person with the sword is gone.\"{key}{clr}{spd:0}　*: \"{spd:4}Mr. Lagnus must have beaten him for\n　　　　me. That is a hero for you.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:0AD4",
@@ -197,7 +197,7 @@
  {
   "id": "TOWN00:2124",
   "ja": "{17:0200}{spd:0}　　アルルは　しょうりのきねんに\n　　ぷよぷよメダルをもらった！{key}\n　　食べものではないので\n　　あまりうれしくないかも{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}　　Arle received a Puyo Puyo Medal in\n　　memory of her victory!{key}\n　　It isn't food, so maybe she's not all\n　　that happy about it.{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}　　Arle received a Puyo Puyo Medal in\n　　memory of her victory!{key}\n　　It isn't food, so maybe she's not all that\n　　happy about it.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:21D0",
@@ -252,7 +252,7 @@
  {
   "id": "TOWN00:2C80",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}・・・！！{18:0300}ゴホンッ\n{18:0000}　　　　村から見える塔があるナラ？{key}\n　　　　ようするに、あの塔に行けば\n　　　　シアワセになれるという話ナラ{key}{clr}{spd:0}アルル「{spd:4}それがこのメダルと\n　　　　どうカンケイがあるの？{key}{clr}{spd:0}ぬぬぬ？「{spd:4}その塔に入るには\n　　　　６つのメダルが　ひつよう\n　　　　ということナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}キミにあげたメダルが\n　　　　その６つのうちの１つナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}はやく６つ全てあつめて\n　　　　わがきさき・・・{spd:1}{18:0300}ゴホンッ\n{18:0000}{spd:2}　　　　シアワセになるのだ！{spd:8}・・・{spd:4}ナラ！{key}{clr}{spd:0}アルル「{spd:4}なんだかわからないけど、\n　　　　メダルを６つあつめて\n　　　　塔にいけばいいんだよね！{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}...!!{18:0300} AHEM!{18:0000}\n　　　　You can see a tower from here,\n　　　　nara?{key}\n　　　　They say you'll find happiness if you\n　　　　go there, nara.\"{key}{clr}{spd:0}Arle: \"{spd:4}And what's that got to do with this\n　　　　medal?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To get into that tower, you\n　　　　need six medals, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}The medal I gave you is one of\n　　　　those six, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Hurry and gather all six, and\n　　　　become my que...{spd:1}{18:0300} AHEM!{18:0000}{spd:2}\n　　　　...become happy!{spd:8}...{spd:4}nara!\"{key}{clr}{spd:0}Arle: \"{spd:4}I don't really get it, but we just\n　　　　have to collect six medals and go to\n　　　　the tower, right?!\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}...!!{18:0300} AHEM!{18:0000}\n　　　　You can see that tower, nara?{key}\n　　　　They say you'll be happy there,\n　　　　nara.\"{key}{clr}{spd:0}Arle: \"{spd:4}And what's that got to do with this\n　　　　medal?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To get into that tower, you\n　　　　need six medals, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}The medal I gave you is one of\n　　　　those six, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Hurry and gather all six, and\n　　　　become my que...{spd:1}{18:0300} AHEM!{18:0000}{spd:2}\n　　　　...become happy!{spd:8}...{spd:4}nara!\"{key}{clr}{spd:0}Arle: \"{spd:4}I don't really get it, but we just\n　　　　have to collect six medals and go to\n　　　　the tower, right?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2F48",
@@ -357,7 +357,7 @@
  {
   "id": "TOWN00:3B14",
   "ja": "{clr}{spd:0}ももも「{spd:4}ん～\n　　　　ぜったい負けないの～\n{key}{clr}{17:f100}",
-  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not\n　　　　gonna lose, I'm not~\"{key}{clr}{17:f100}"
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not gonna\n　　　　lose, I'm not~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3BB4",
@@ -382,7 +382,7 @@
  {
   "id": "TOWN00:3DB4",
   "ja": "{clr}{spd:0}ももも「{spd:4}ん～\n　　　　ぜったい負けないの～\n{key}{clr}{17:f100}",
-  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not\n　　　　gonna lose, I'm not~\"{key}{clr}{17:f100}"
+  "en": "{clr}{spd:0}Momomo: \"{spd:4}Mmm~ I'm definitely not gonna\n　　　　lose, I'm not~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:3E4C",
@@ -517,7 +517,7 @@
  {
   "id": "TOWN00:4D60",
   "ja": "{17:0200}{spd:4}　　橋のおそうじをしたいのに\n　　剣を持った　きたならしい男が\n　　じゃまをしてこまるの\n　　　　　　　　　　　～キキーモラ～\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:4}　　I want to clean the bridge, but a filthy\n　　man with a sword is in my way, and\n　　I'm at a loss.\n　　　　　　　　　　　　　　　　　　　　　　　~Kikimora~{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:4}　　I want to clean the bridge, but a filthy\n　　man with a sword is in my way, and I'm\n　　at a loss.\n　　　　　　　　　　　　　　　　　　　　　　　~Kikimora~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:4E04",
@@ -542,11 +542,11 @@
  {
   "id": "TOWN00:5078",
   "ja": "{17:0200}{spd:4}　　にゃにゃにゃん　にゃにゃにゃん\n　　あそんでほしいにゃん\n　　あそんでほしいにゃん！\n　　　　　　　～ふたごのケットシー～\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:4}　　Meow-meow-meow, meow-meow-\n　　meow. Come play with us, meow.\n　　Come play with us, meow!\n　　　　　　　　　　　　　　~The Twin Cait Siths~{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:4}　　Meow-meow-meow, meow-meow-meow.\n　　Come play with us, meow. Come play\n　　with us, meow!\n　　　　　　　　　　　　　　~The Twin Cait Siths~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:511C",
   "ja": "{17:0200}{spd:4}　　ラーメンに入っているのは\n　　チャーシューでござる\n　\n　　　　　　　　　　　～ハニービー～\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:4}　　What they put in ramen is cha-shu,\n　　that it is.\n\n　　　　　　　　　　　　　　　　　　　　　~Honey Bee~{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:4}　　What they put in ramen is cha-shu, that\n　　it is.\n\n　　　　　　　　　　　　　　　　　　　　　~Honey Bee~{key}{clr}{17:f100}"
  }
 ]

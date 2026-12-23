@@ -27,7 +27,7 @@
  {
   "id": "MORI:0BAC",
   "ja": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}・・・だからぁ\n　　　　ちがうって、いってるでしょ！\n　　　　だれと　まちがえてんのよ{key}{clr}{17:f100}",
-  "en": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}...Like I said, I told you it's not like\n　　　　that! Who are you mistaking me\n　　　　for?\"{key}{clr}{17:f100}"
+  "en": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}...Like I said, I told you it's not like\n　　　　that! Who are you mistaking me for?\"{key}{clr}{17:f100}"
  },
  {
   "id": "MORI:0C80",

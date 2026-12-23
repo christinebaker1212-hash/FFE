@@ -66,7 +66,7 @@ def wrap(s, W=q.WIN_W, lines=q.WIN_LINES, indent=IND, rid=''):
             if '{19:0100}' in out: bad.append('%s: scroll line too wide: %s' % (rid, ''.join(out[-40:])))
             while out and out[-1] == ' ': out.pop()
             k = ind if ind is not None else lead; out.append('\n' + '\u3000' * k); x = 6 * k; n += 1
-        if n > lines and ww and '{19:0100}' not in out: bad.append('%s: line %d: %s' % (rid, n, ''.join(word)))
+        if n > lines and ww and '{19:0100}' not in out and '{1C:' not in s: bad.append('%s: line %d: %s' % (rid, n, ''.join(word)))
         if x + ww > W + 0.01: bad.append('%s: too wide: %s' % (rid, ''.join(word)))
         out.extend(word); x += ww; word = []; ww = 0
     for t in qt.TOK.findall(s):
@@ -104,5 +104,10 @@ if __name__ == '__main__':
         a, c = tokens(r['ja']), tokens(e)
         f = lambda T: [t for t in T if not t.startswith('{spd') or 1]
         if f(a) != f(c): bad.append('%s %d: tokens\n   ja %s\n   en %s' % (name, i, ' '.join(a), ' '.join(c)))
+        nl = lambda s: s.endswith('\n')
+        if nl(r['ja']) != nl(e) or e.endswith('\n\n') and not r['ja'].endswith('\n\n'): bad.append('%s %d: newline at the end' % (name, i))
         r['en'] = e; k += 1
+    pages = lambda s: re.split(r'\{clr\}|\{17:f100\}', s)
+    for i in range(1, len(R)):          # text that carries on in the same window from the row before
+        if R[i]['en'] and '{19:' not in R[i]['en'] and '{1C:' not in R[i]['en'] and not re.search(r'(\{clr\}|\{17:f100\})(\{[^}]*\}|\n)*$', R[i - 1]['en']) and '{17:0200}' not in R[i]['en'][:40] and pages(R[i - 1]['en'])[-1].count('\n') + pages(R[i]['en'])[0].count('\n') > 3 + pages(R[i]['en'])[0].endswith('\n'): bad.append('%s %d+%d: %s' % (name, i - 1, i, pages(R[i - 1]['en'])[-1] + '|' + pages(R[i]['en'])[0]))
     save(name, R); print(k, 'rows;', sum(not r['en'] for r in R), 'empty'); print('\n'.join(bad))

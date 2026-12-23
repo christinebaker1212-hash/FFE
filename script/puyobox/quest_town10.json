@@ -22,7 +22,7 @@
  {
   "id": "TOWN10:084C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ホウタイが２０センチも\n　　　　みじかくなって\n　　　　カッコワルイだわさ・・・\n{key}{clr}{17:f100}",
-  "en": "{17:0200}　{spd:0}*: \"{spd:4}My bandages got a whole 20\n　　　　centimeters shorter. I look so\n　　　　uncool, don'tcha know...\"{key}{clr}{17:f100}"
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}My bandages got a whole 20\n　　　　centimeters shorter. I look so uncool,\n　　　　don'tcha know...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:08E8",
@@ -57,7 +57,7 @@
  {
   "id": "TOWN10:0D30",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}森の音はきこえなくなったけど\n　　　　だれもぼくのフエの音を\n　　　　きいてくれないんだーっ！\n{key}{clr}{17:f100}",
-  "en": "{17:0200}　{spd:0}*: \"{spd:4}I can't hear the noise from the forest\n　　　　anymore, but nobody will listen to\n　　　　my fluuute!\"{key}{clr}{17:f100}"
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I can't hear the noise from the forest\n　　　　anymore, but nobody will listen to my\n　　　　fluuute!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0DD0",
@@ -102,7 +102,7 @@
  {
   "id": "TOWN10:137C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}メダルをさがしているんだけど\n　　　　どこにあるかしらない？\n{key}{clr}{spd:0}インキュバス「{spd:4}ハーイ・・・\n　　　　ハニー・・・・\n",
-  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I'm looking for a medal. Do you\n　　　　know where it might be?\"{key}{clr}{spd:0}Incubus: \"{spd:4}Hiii... Honey....\n\n"
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I'm looking for a medal. Do you\n　　　　know where it might be?\"{key}{clr}{spd:0}Incubus: \"{spd:4}Hiii... Honey....\n"
  },
  {
   "id": "TOWN10:1424",
@@ -112,7 +112,7 @@
  {
   "id": "TOWN10:14CC",
   "ja": "{spd:0}インキュバス「{spd:4}・・す、すまなかったねェ\n　　　　キミのステキなボイスに　つい\n　　　　やすらぎをおぼえてしま・・・\n",
-  "en": "{spd:0}Incubus: \"{spd:4}..S-Sorry about that. Your\n　　　　lovely voice just soothed me into...\n\n"
+  "en": "{spd:0}Incubus: \"{spd:4}..S-Sorry about that. Your\n　　　　lovely voice just soothed me into...\n"
  },
  {
   "id": "TOWN10:155C",
@@ -127,7 +127,7 @@
  {
   "id": "TOWN10:15F4",
   "ja": "{17:0200}{spd:0}インキュバス「{spd:4}あ、ゴ　ゴメンよ　ハニー{key}\n　　　　じつはさいきん　森から変な音が\n　　　　きこえてくるからねェ\n　　　　ほとんど寝てないのさ\n{key}{clr}{spd:0}インキュバス「{spd:4}で、メダルだったっけ？\n　　　　ラグナスにでも　きけば\n　　　　なにかしってるんじゃ\n　　　　ないのかなぁ\n{key}{clr}{spd:0}インキュバス「{spd:4}それにしても\n　　　　ねぶそくだとメイクのノリが\n　　　　わるくてこまってしまうよ・・・\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Incubus: \"{spd:4}Ah, s-sorry, honey.{key} The truth is,\n　　　　lately there's been a weird noise\n　　　　coming from the forest, so I've\n　　　　hardly slept at all.\"{key}{clr}{spd:0}Incubus: \"{spd:4}So, a medal, was it? If you ask\n　　　　Lagnus, he might know something,\n　　　　hmm?\"{key}{clr}{spd:0}Incubus: \"{spd:4}That aside, my makeup just\n　　　　won't sit right when I'm short on\n　　　　sleep. It's such a bother...\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Incubus: \"{spd:4}Ah, s-sorry, honey.{key} The truth is,\n　　　　lately there's been a weird noise\n　　　　coming from the forest, so I've hardly\n　　　　slept at all.\"{key}{clr}{spd:0}Incubus: \"{spd:4}So, a medal, was it? If you ask\n　　　　Lagnus, he might know something,\n　　　　hmm?\"{key}{clr}{spd:0}Incubus: \"{spd:4}That aside, my makeup just\n　　　　won't sit right when I'm short on\n　　　　sleep. It's such a bother...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:17B0",
@@ -162,7 +162,7 @@
  {
   "id": "TOWN10:1C90",
   "ja": "{17:0200}{spd:0}ルルー「{spd:16}・・・・・・{key}\n{spd:4}　　　　あいかわらず\n　　　　くだらないことしてんのね{key}{clr}{spd:0}アルル「{spd:4}でも、\n　　　　シアワセになれるって\n　　　　はなしだよ{key}{clr}{spd:0}ルルー「{spd:4}なにいってんのよ\n　　　　だいたい、そんな　いいつたえ\n　　　　きいたことないわよ{key}{clr}{spd:0}アルル「{spd:4}でも、でもっ\n　　　　商人の　ぬぬぬ　さんが・・・{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}だれよ\n　　　　その　ぬぬぬ　って・・・{key}{clr}{spd:0}ルルー「{spd:4}あんた、そいつに\n　　　　だまされてるんじゃないの？{key}{clr}{spd:0}アルル「{spd:4}そんなことないよ～\n　　　　ちゃんとメダルだって\n　　　　見つかってるんだから{key}{clr}{spd:0}ルルー「{spd:4}まあいいわ\n　　　　じゃあ、ちょっと　そのメダルを\n　　　　みせてみなさいよ{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}Up to the same silly nonsense as\n　　　　ever, I see.\"{key}{clr}{spd:0}Arle: \"{spd:4}But the story goes that they'll\n　　　　make you happy!\"{key}{clr}{spd:0}Rulue: \"{spd:4}What are you talking about? I've\n　　　　never even heard of any such\n　　　　legend.\"{key}{clr}{spd:0}Arle: \"{spd:4}But, but! The merchant Nununu told\n　　　　me...\"{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Who in the world is this\n　　　　\"Nununu\"...?\"{key}{clr}{spd:0}Rulue: \"{spd:4}Aren't you being taken for a ride\n　　　　by that person?\"{key}{clr}{spd:0}Arle: \"{spd:4}Am nooot! And I've really found\n　　　　medals, too, see!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. Then let me have a\n　　　　look at this medal of yours.\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}Up to the same silly nonsense as\n　　　　ever, I see.\"{key}{clr}{spd:0}Arle: \"{spd:4}But the story goes that they'll make\n　　　　you happy!\"{key}{clr}{spd:0}Rulue: \"{spd:4}What are you talking about? I've\n　　　　never even heard of any such\n　　　　legend.\"{key}{clr}{spd:0}Arle: \"{spd:4}But, but! The merchant Nununu told\n　　　　me...\"{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Who in the world is this\n　　　　\"Nununu\"...?\"{key}{clr}{spd:0}Rulue: \"{spd:4}Aren't you being taken for a ride\n　　　　by that person?\"{key}{clr}{spd:0}Arle: \"{spd:4}Am nooot! And I've really found\n　　　　medals, too, see!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. Then let me have a\n　　　　look at this medal of yours.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1F84",
@@ -307,7 +307,7 @@
  {
   "id": "TOWN10:3610",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}ラグナス「{spd:4}チクショーッ\n　　　　まちがって　左がわを見てたよ。\n　　　　オレは右がわだったのかー！\n{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Dammiiit! I was watching the\n　　　　left side by mistake. I was on the\n　　　　right side, wasn't iiit?!\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Dammiiit! I was watching the left\n　　　　side by mistake. I was on the right\n　　　　side, wasn't iiit?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3730",
@@ -392,7 +392,7 @@
  {
   "id": "TOWN10:4634",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんなところに　かがみがあるね\n{key}　　　　ちょっと、シャドーぷよぷよでも\n　　　　してみようか？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": "{17:0200}{spd:0}Arle: \"{spd:4}There's a mirror in a place like\n　　　　this.{key}\n　　　　Shall we try a little shadow Puyo\n　　　　Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}There's a mirror in a place like this.{key}\n　　　　Shall we try a little shadow Puyo\n　　　　Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:46F0",

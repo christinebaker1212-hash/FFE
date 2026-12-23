@@ -87,7 +87,7 @@
  {
   "id": "KAWA:146C",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎくっ！{key}{clr}{spd:0}アルル「{spd:4}なぁ～んか\n　　　　ほかの　メダルと\n　　　　ちがうんだけどぉ？{key}{clr}{spd:0}すけとうだら「{spd:4}ぎくぎくっ！{key}{clr}{spd:0}アルル「{spd:4}これは\n　　　　どういう　ことかなぁ？{key}{clr}{spd:0}すけとうだら「{spd:16}・・・・・・\n",
-  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}It looks kinda different from the\n　　　　other medals, doesn't iiit?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Ee-eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}What's the meaning of this,\n　　　　hmmm?\"{key}{clr}{spd:0}Suketoudara: \"{spd:16}......\n\n"
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}It looks kinda different from the\n　　　　other medals, doesn't iiit?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Ee-eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}What's the meaning of this,\n　　　　hmmm?\"{key}{clr}{spd:0}Suketoudara: \"{spd:16}......\n"
  },
  {
   "id": "KAWA:1590",
@@ -252,7 +252,7 @@
  {
   "id": "KAWA:43E4",
   "ja": "{spd:0}{clr}アルル「{spd:4}・・・あ、ご、ごめんね！\n　　　　まだ　みつかってないんだ・・・{key}{clr}{spd:0}アルル「{spd:4}（メダルをわたしたら\n　　　　塔に入れなく\n　　　　なっちゃうからね・・・）{key}{clr}{spd:0}セリリ「{spd:4}・・・そうですか\n　　　　ああ・・・\n　　　　わたしのたいせつなメダル・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}ご、ごめんね！\n　　　　それじゃ！！{key}{clr}{17:f100}",
-  "en": "{spd:0}{clr}Arle: \"{spd:4}...Oh, s-sorry! I haven't found it\n　　　　yet...\"{key}{clr}{spd:0}Arle: \"{spd:4}(If I give her the medal, we won't\n　　　　be able to get into the tower...)\"{key}{clr}{spd:0}Seriri: \"{spd:4}...I see... Aah... My precious\n　　　　medal...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}S-Sorry! See you!!\"{key}{clr}{17:f100}"
+  "en": "{spd:0}{clr}Arle: \"{spd:4}...Oh, s-sorry! I haven't found it\n　　　　yet...\"{key}{clr}{spd:0}Arle: \"{spd:4}(If I give her the medal, we won't be\n　　　　able to get into the tower...)\"{key}{clr}{spd:0}Seriri: \"{spd:4}...I see... Aah... My precious\n　　　　medal...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}S-Sorry! See you!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4578",

@@ -10,7 +10,9 @@ WIN_W, WIN_LINES = 216, 4                               # main window: usable pi
 SPACE = 4
 
 
-def text_glyphs(): return font.glyphs(*FONT, metric=True)
+def text_glyphs():
+    G = font.glyphs(*FONT, metric=True); G['m'] = (9, G['m'][1].crop((0, 0, 9, 16)))      # its last column is empty
+    return G
 
 
 WID = {c: w for c, (w, _) in text_glyphs().items()}; WID[' '] = SPACE; WID['\u3000'] = 6

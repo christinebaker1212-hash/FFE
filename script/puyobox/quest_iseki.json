@@ -2,186 +2,186 @@
  {
   "id": "ISEKI:02A4",
   "ja": "{17:0200}{spd:0}アルル「{spd:3}あれっまた地震！？\n{key}{clr}{spd:0}アルル「{spd:3}・・・って、なぁんだ{key}\n　　　　びんぼうゆすり　しちゃ\n　　　　ダメでしょ！　カーくん！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:3}Huh, another earthquake?!\"{key}{clr}{spd:0}Arle: \"{spd:3}...Oh, is that all?{key}\n　　　　You mustn't jiggle your legs like that!\n　　　　Kaa-kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:04B0",
   "ja": "{17:0200}{spd:0}アルル「{spd:3}うわっ！また地震だ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:3}Whoa! Another earthquake!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:052C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}うわわっ！\n{key}{clr}{spd:0}アルル「{spd:4}もぉっ！あるきづらいなぁ！！\n{key}{clr}　　　　はやく　ぞう大魔王に言って\n　　　　地震をやめさせないと！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Whoa-whoa-whoa!\"{key}{clr}{spd:0}Arle: \"{spd:4}Oh, come on! It's so hard to walk!!\"{key}{clr}　　　　I've gotta hurry up and tell Zoh\n　　　　Daimaoh to stop these earthquakes!{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:0708",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}うわっ！びっくりした～\n{key}{clr}{spd:0}アルル「{spd:4}ころばないように\n　　　　気をつけなくちゃね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Whoa! That startled meee!\"{key}{clr}{spd:0}Arle: \"{spd:4}I'd better be careful not to fall\n　　　　over.\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:0890",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}むおー\n　　　　ハラへったぞう{key}{clr}{18:0000}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ちょっとアンタ！\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}ここに置いたリンゴが\n　　　　なくなっていたぞう\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}おなかがすいて\n　　　　動けないんだぞぉー\n{key}{clr}{18:0000}{spd:0}アルル「{spd:4}ちょっと！きいてるの！？{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}・・・{1B:0100f8ffd8ff}{spd:0}！！\n{key}{clr}{18:0000}{spd:0}アルル「{spd:4}地震をおこすのは\n　　　　やめなさいよね\n{key}　　　　みんながめいわく\n　　　　してるんだから！\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}むおー\n　　　　おまえはだれだぞぉー？\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}もしかして\n　　　　食べ物を持ってきて\n　　　　くれたのかぞう？\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}おまえはいいやつだぞう\n{key}{clr}{18:0000}{spd:0}アルル「{spd:8}{spd:4}ちがうよ、\n　　　　ザンネンだったね\n{key}{clr}{spd:0}アルル「{spd:4}ボクは　村の人にたのまれて\n　　　　アンタをやっつけにきたのさ！\n{key}{clr}{spd:0}アルル「{spd:4}もう地震は\n　　　　おこさせないからね！\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}パパパパオーッ\n　　　　ハラはへっていても\n　　　　オレさまは強いんだぞぉー\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Mwooo, I'm so hungryyy!\"{key}{clr}{18:0000}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hey, you!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}The apples I put here have\n　　　　disappeareeed!\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I'm so hungry, I can't\n　　　　moooooove!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Hey! Are you listening?!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}...{1B:0100f8ffd8ff}{spd:0}!!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}You've gotta stop causing these\n　　　　earthquakes!{key}\n　　　　　　　　It's bothering everybody!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Mwooo! Who might youuu\n　　　　be?\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Could it be that you\n　　　　brought me some fooood?\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}You're a good perrrson!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:8}{spd:4}Nope. Too bad for you.\"{key}{clr}{spd:0}Arle: \"{spd:4}The people in the village asked me\n　　　　to come here and beat you up!\"{key}{clr}{spd:0}Arle: \"{spd:4}I won't let you cause any more\n　　　　earthquakes!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Pa-pa-pa-PAWOOO! Even\n　　　　on an empty stomach, I am\n　　　　strooong!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "ISEKI:0D0C",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}パオーッ\n　　　　オレさまに勝負をいどむなんて\n　　　　１０ねん　はーやーいーぞぉー\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}PAWOOO! You are ten\n　　　　yeeears too eaaarly to challenge\n　　　　meee!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "ISEKI:0DBC",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}ぞおお\n　　　　おなかがすいていたから\n　　　　チカラがでなかったぞぉー\n{key}{clr}{18:0000}{spd:0}アルル「{spd:4}もうこれからは\n　　　　村の人にめいわくをかけちゃ\n　　　　ダメだよ！\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}パオーッ\n　　　　すまなかったぞぉ\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}・・・\n　　　　でも、めいわくをかけた\n　　　　おぼえはないぞぉ・・・\n{key}{clr}{18:0000}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}え！？\n　　　　キミがあばれて地震をおこすから\n　　　　みんな　めいわく\n　　　　してるんだけど・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Zoooh! I was so hungry, I\n　　　　had no streeength!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}From now on, you mustn't bother\n　　　　the people in the village anymore!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}PAWOOO! I'm sorrryyy!\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}... But I don't remember\n　　　　bothering anybodyyy...\"{key}{clr}{18:0000}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh?! When you rampage, it causes\n　　　　earthquakes, and that's bothering\n　　　　everybody...\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:0FEC",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あっほら、またっ{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}・・・\n　　　　オレさまは何もしてないぞぉ\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}おなかがすいているから\n　　　　動けないんだぞぉー\n{key}{clr}{18:0000}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}それじゃあ\n　　　　この地震はいったい・・・\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}・・・\n　　　　そういえば何日か前に\n　　　　変なヤツが　このおくへと\n　　　　入っていったぞう\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}もしかしたら\n　　　　この地震は　そいつのせいかも\n　　　　しれないぞぉー\n{key}{clr}{18:0000}{spd:0}アルル「{spd:4}そっか、ごめ～ん\n　　　　てっきり　キミだと\n　　　　おもってたよ・・・{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}気にしなくてもいいぞう\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Ah, see, there it goes again!\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}... I'm not doing\n　　　　anythiiing!\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I'm so hungry, I can't\n　　　　moooooove!\"{key}{clr}{18:0000}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Then what in the world is this\n　　　　earthquake...?\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}... Come to think of it,\n　　　　some days ago a strange person\n　　　　went in deeeper!\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Maybe that one is to\n　　　　blame for these earthquaaakes!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Oh, I see. Sorryyy! I was so sure it\n　　　　was you...\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}You don't have to worry\n　　　　about iiit!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "ISEKI:12CC",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}それではオレさまは\n　　　　ゴハンを食べに行ってくるぞぉ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Well then, I'm off to go and\n　　　　eeeat!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "ISEKI:1344",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}まーたくーるぞぉー{18:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I'll beee baaack!{18:0000}\""
  },
  {
   "id": "ISEKI:13B0",
   "ja": "{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:16}・・・・・・\n{spd:4}　　　　おなかがすいて\n　　　　動けないんじゃなかったの？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:16}......\n　　　　{spd:4}Weren't you too hungry to move?\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:156C",
   "ja": "{17:0200}{spd:0}アルル「{spd:3}もうっ！イライラするよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:3}Oh, come on! This is so annoying!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:16E8",
   "ja": "{17:0200}{spd:0}アルル「{spd:3}また地震っ！\n{key}{clr}{spd:0}アルル「{spd:4}いったいだれが\n　　　　地震をおこしてるんだろ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:3}Another earthquake!\"{key}{clr}{spd:0}Arle: \"{spd:4}Who in the world is causing these\n　　　　earthquakes?\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:189C",
   "ja": "{17:0200}{spd:0}アルル「{spd:3}ま、また地震っ！\n{key}{clr}{17:f100}{wait:30}{17:0200}{spd:0}アルル「{spd:4}・・・あれ！？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:3}A-Another earthquake!\"{key}{clr}{17:f100}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}...Huh?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1934",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}うもぉぉぉーっ！",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}MooooOOOOH!\""
  },
  {
   "id": "ISEKI:19E0",
   "ja": "{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1A00",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}はぁはぁはぁ・・・\n　　　　まだまだだな・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Huff, huff, huff... I've still got a\n　　　　long way to go...\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1A5C",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}うもぉぉぉーっ！",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}MooooOOOOH!\""
  },
  {
   "id": "ISEKI:1AA8",
   "ja": "{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1AC8",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}はぁはぁはぁ・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Huff, huff, huff...\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1B08",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}あと　すこしだな・・・{key}{clr}{spd:0}ミノ「{spd:4}よし！\n　　　　さいごのちからを\n　　　　ふりしぼって！！！！{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Just a little more...\"{key}{clr}{spd:0}Mino: \"{spd:4}All right! I'll wring out the last of\n　　　　my strength!!!!\"{key}{clr}"
  },
  {
   "id": "ISEKI:1BA4",
   "ja": "{spd:0}ミノ「{spd:4}ルルー様ぁ！！\n　　　　わたしに　ちからを\n　　　　おかしください！！！！{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Mino: \"{spd:4}Lady Rulueee!! Please lend me\n　　　　your strength!!!!\"{key}{clr}"
  },
  {
   "id": "ISEKI:1C14",
   "ja": "{17:0200}{spd:0}ミノ「{spd:2}{18:0100}うもぉぉぉーっ！\n　　　　ファイナルビーフ\n　　　　アタァッッック！！！！{18:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:2}{18:0100}MooooOOOOH! FINAL BEEF\n　　　　ATTAAACK!!!!{18:0000}"
  },
  {
   "id": "ISEKI:1C94",
   "ja": "{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1CC8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねぇっ\n　　　　こんなところで\n　　　　何してんのさ！\n{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey! What are you doing in a place\n　　　　like this?!\"{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}"
  },
  {
   "id": "ISEKI:1D3C",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}ん！？\n　　　　・・・\n{spd:4}{18:0100}　　　　おまえはアルル！！\n{key}{18:0000}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Hm?!\n　　　　...\n　　　　{spd:4}{18:0100}　　　　You're... Arle!!\"{key}{18:0000}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1DB0",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}くそーっ\n　　　　もうここまでたどりついたのか！\n{key}{clr}{spd:0}アルル「{spd:4}アンタが\n　　　　地震をおこしてたのね！\n{key}{clr}{spd:0}ミノ「{spd:4}地震？\n　　　　なんのことだ？\n{key}{clr}{spd:0}ミノ「{spd:4}オレは\n　　　　ルルーさまの　めいれいで\n　　　　メダルをあつめているだけ・・・\n{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}メダル？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Damn it! So you've already made it\n　　　　this far!\"{key}{clr}{spd:0}Arle: \"{spd:4}So you're the one causing the\n　　　　earthquakes!\"{key}{clr}{spd:0}Mino: \"{spd:4}Earthquakes? What are you talking\n　　　　about?\"{key}{clr}{spd:0}Mino: \"{spd:4}I'm only collecting medals, on Lady\n　　　　Rulue's orders...\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Medals?\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1F30",
   "ja": "{1B:00000800d8ff}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あ！\n　　　　そのメダルは\n　　　　もしかして・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Ah! Don't tell me that medal is...\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:1FD4",
   "ja": "{17:0200}{spd:0}　　ミノタウロスは　アルルよりさきに\n　　ハートメダルを手に入れた！{key}\n　　だいじそうに　しっかりと\n　　にぎりしめている\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Minotaur got the Heart Medal before\n　　Arle!{key}\n　　It's being gripped tightly, like something\n　　precious.{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:2084",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}ルルーさまの\n　　　　めいれいだ！\n　　　　このメダルはわたさんぞ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}It's Lady Rulue's orders! I'm not\n　　　　handing this medal over!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:2168",
   "ja": "{17:0200}{spd:0}ミノ「{spd:4}ブモーッ\n　　　　こりずにまたきたな！\n{key}{clr}{spd:0}ミノ「{spd:4}ルルーさまの\n　　　　めいれいだ！\n　　　　このメダルはわたさんぞ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"{spd:4}Bu-moooh! So you haven't learned\n　　　　your lesson and you've come again!\"{key}{clr}{spd:0}Mino: \"{spd:4}It's Lady Rulue's orders! I'm not\n　　　　handing this medal over!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:2244",
   "ja": "{17:0200}{spd:0}ミノ「ルルーさまぁ～ッ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Mino: \"Lady Rulueee!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:227C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}なにか落としていったよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Something got dropped.\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:22D0",
   "ja": "{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}・・・・・・\n　　　　なんだか　ウシくさい\n　　　　きがするなあ・・・{key}{clr}{spd:0}アルル「{spd:4}・・・とにかくこれで\n　　　　地震は　おさまったよね{key}{clr}",
-  "en": ""
+  "en": "{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}...... Somehow it kinda smells like\n　　　　cow...\"{key}{clr}{spd:0}Arle: \"{spd:4}...Anyway, that should be the end\n　　　　of the earthquakes.\"{key}{clr}"
  },
  {
   "id": "ISEKI:23A0",
   "ja": "{spd:0}アルル「{spd:4}じゃあ、\n　　　　メダルも手に入ったし\n　　　　とりあえず　もどろうか！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}Okay, we've got the medal, too, so\n　　　　let's head back for now!\"{key}{clr}{17:f100}"
  },
  {
   "id": "ISEKI:241C",
   "ja": "{spd:0}アルル「{spd:4}あっ！これで\n　　　　メダルが６まいあつまったね！\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}Ah! Now we've collected all six\n　　　　medals!\"{key}{clr}"
  },
  {
   "id": "ISEKI:2474",
   "ja": "{spd:0}アルル「{spd:4}よ～し、それじゃあ\n　　　　しあわせの塔へ行ってみよう！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}All riiight, then let's go to the\n　　　　Tower of Happiness!\"{key}{clr}{17:f100}"
  }
 ]

@@ -47,7 +47,7 @@
  {
   "id": "TOU:0A98",
   "ja": "{17:0200}{spd:0}ルルー「{spd:8}{18:0700}ほ～っほっほっほ　　\n{18:0000}{spd:4}　　　　あんたみたいな　ちんちくりんには\n　　　　ここからさきへは行かせないわ！\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なんで\n　　　　ボクのじゃまをするのさっ\n{key}{clr}{spd:0}ルルー「{spd:4}フン！\n　　　　あいかわらず\n　　　　とぼけるのが上手いわね\n{key}{clr}{spd:0}ルルー「{spd:4}まぁいいわ\n　　　　このコンセントはぜったいに\n　　　　さわらせないからっ！！\n{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}コンセント・・・？{key}\n",
-  "en": "{17:0200}{spd:0}Rulue: \"{spd:8}{18:0700}Ohhh ho ho ho!\n　　　　{18:0000}{spd:4}I shall not let a little shrimp like you\n　　　　go one step beyond this point!\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Why are you getting in my way?!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Hmph! You're as good at playing\n　　　　dumb as ever.\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. I shall never let you\n　　　　lay a finger on this power outlet!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Power outlet...?{key}\n　　　　{key}\n"
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:8}{18:0700}Ohhh ho ho ho!\n　　　　{18:0000}{spd:4}I shall not let a little shrimp like you\n　　　　go one step beyond this point!\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Why are you getting in my way?!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Hmph! You're as good at playing\n　　　　dumb as ever.\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. I shall never let you\n　　　　lay a finger on this power outlet!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Power outlet...?{key}\n"
  },
  {
   "id": "TOU:0C9C",
@@ -237,12 +237,12 @@
  {
   "id": "TOU:31AC",
   "ja": "{1B:00060800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}おいしそうなニオイだね●{key}\n　　　　ごちそうがいっぱいで\n　　　　よだれがでちゃうよ\n{key}{clr}{spd:0}アルル「{spd:4}もしかして・・・\n　　　　しあわせって\n　　　　このごちそうのことかなぁ\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐー！！\n{key}{clr}{spd:0}アルル「{spd:4}うんっ！\n　　　　食べちゃお！カーくん！！\n{key}{clr}{17:f100}",
-  "en": "{1B:00060800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Something smells delicious●{key}\n　　　　There are so many treats, it's\n　　　　making my mouth water!\"{key}{clr}{spd:0}Arle: \"{spd:4}Maybe... the happiness was all\n　　　　these treats!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! Let's eat it all up! Kaa-kun!!\"{key}{clr}{17:f100}"
+  "en": "{1B:00060800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Something smells delicious●{key} There\n　　　　are so many treats, it's making my\n　　　　mouth water!\"{key}{clr}{spd:0}Arle: \"{spd:4}Maybe... the happiness was all\n　　　　these treats!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! Let's eat it all up! Kaa-kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:3320",
   "ja": "{17:0200}{spd:3}{18:0700}\n　　　　コングラチュレーション！\n{key}{clr}{18:0000}{17:f100}{1B:00000800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:3}{18:0700}\nCongratulations!{key}{clr}{18:0000}{17:f100}{1B:00000800d8ff}"
  },
  {
   "id": "TOU:33CC",
