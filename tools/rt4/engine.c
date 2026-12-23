@@ -178,7 +178,7 @@ static const u8 cap_text[][16]={"","","Kanji","Back","Cancel","Test Play","Confi
 static u16 cap_codes[CAPS][17];
 static u32 cap_ok(const u16 *k,const u8 *s){
     u32 st; if(!*k) return 0;
-    for(;*s;s++,k++){ if(*s==' '){ if(*k!=0xfffc) return 0; continue; } if(*k>=0x2f4 || CACHE[*k*2]!=*s) return 0; st=CACHE[*k*2+1]; if(st<0x400 || !(st&0x3ff)) return 0; }
+    for(;*s;s++,k++){ if(*k>=0x2f4 || CACHE[*k*2]!=*s) return 0; st=CACHE[*k*2+1]; if(st<0x400 || !(st&0x3ff)) return 0; }
     return *k==0xffff;
 }
 /* returns the x coordinate behind the caption, or 0x80000000 for the captions that stay pictures */
