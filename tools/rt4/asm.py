@@ -26,12 +26,12 @@ rt2_text_in:
  sw $a1,0x14($sp)
  sw $a2,0x18($sp)
  jal rt2_begin
- sw $a3,0x1c($sp)
+ nop
  lw $ra,0x24($sp)
  lw $a0,0x10($sp)
  lw $a1,0x14($sp)
  lw $a2,0x18($sp)
- lw $a3,0x1c($sp)
+ move $a3,$v0
  addiu $sp,$sp,0x28
  lui $v0,0x800b
  j 0x8008cf28

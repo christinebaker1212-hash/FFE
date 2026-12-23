@@ -34,9 +34,19 @@ static int measure(int full,const u8 *s,int cond){
 }
 /* in place of the program's own measuring function */
 int rt2_measure(short w,int gap,const u8 *s){ return s? measure(w+gap,s,0)-gap : 0; }
-/* before a string is drawn: the pose label is 128 pixels wide, longer names use condensed letters */
-void rt2_begin(int obj,int x,int y,const u8 *s){ rt2_cond=(x&0xffff)==0x380 && y==0x90 && measure(14,s,0)>128; }
 static char *put(char *d,const char *s){ while((*d=*s)) d++,s++; return d; }
+/* The pose label "<pose>/<number>" was put together in a 16 to 24-byte stack buffer; English names are longer, so the text
+   is kept here and the stack buffer only gets the mark 01. */
+static char pose[48];
+void rt2_pose(char *d,const char *s){ d[0]=1; d[1]=0; put(pose,s); }
+void rt2_poseadd(char *d,const char *s){ char *p=pose; while(*p) p++; put(p,s); }
+/* before a string is drawn: returns the text. The pose label is 128 pixels wide, longer names use condensed letters. */
+const u8 *rt2_begin(int obj,int x,int y,const u8 *s){
+    rt2_cond=0;
+    if(*s!=1) return s;
+    s=(const u8 *)pose; rt2_cond=measure(14,s,0)>129;       /* the last column is a gap */
+    return s;
+}
 void rt2_copyto(char *d,const char *pose){ put(put(d,"Copy to "),pose); }
 
 /* ASCII to full-width conversion is replaced by a copy: the letters stay half-width. Save titles are laid out as

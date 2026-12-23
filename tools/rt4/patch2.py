@@ -1,5 +1,16 @@
 """Disc 2 code patches: [(address, asm)]; symbols come from engine2.c."""
 import struct,strings,json,os
+TITLE='''lui s0,0x801e
+ lui s1,0x801e
+ lw v0,0x732c(s1)
+ addiu s0,s0,0x56f4
+ lw a1,0(v0)
+ lui a2,0x801e
+ addiu a2,a2,0x5130
+ jal rt2_title
+ move a0,s0
+ j 0x%x
+ nop'''
 P=[
 # text drawing (13-pixel font): proportional letters
 (0x8008d428,'lbu a0,0(s1)\n jal rt2_half\n move a1,s0\n move s0,v0'),
@@ -10,18 +21,9 @@ P=[
 (0x80047084,'jal rt2_copyto'),
 # half-width letters stay half-width
 (0x8006fb40,'j rt2_copy\n nop'),
-# save title: write, read, show
-(0x80058c38,'''lui s0,0x801e
- lui s1,0x801e
- lw v0,0x732c(s1)
- addiu s0,s0,0x56f4
- lw a1,0(v0)
- lui a2,0x801e
- addiu a2,a2,0x5130
- jal rt2_title
- move a0,s0
- j 0x80058ca0
- nop'''),
+# save title: write (two places), read, show
+(0x80058c38,TITLE%0x80058ca0),
+(0x80058690,TITLE.replace('s1','t0')%0x800586f8),       # s1 is not saved by this caller
 (0x8005a9cc,'''jal rt2_name
  addiu a0,s6,4
  j 0x8005a9e4
@@ -36,6 +38,8 @@ P=[
 # "There is no data to copy / on the Memory Card."
 (0x80056b18,'lui v0,%hi(rt2_onthe)\n jr ra\n addiu v0,v0,%lo(rt2_onthe)'),
 ]
+for a in(0x8001e770,0x80022f60,0x80022fd0,0x80027b98,0x80027c04,0x80027ebc,0x80027f28,0x8002ad24,0x8002adb0,0x8002b180,0x8002b294): P.append((a,'jal rt2_pose'))
+for a in(0x8001e79c,0x80022ff0,0x80027c24,0x80027f48,0x8002ad50,0x8002add0,0x8002b1ac,0x8002b2b4): P.append((a,'jal rt2_poseadd'))
 for i in range(16): P.append((0x800a4de8+4*i,'.word rt2_blocks_%d'%i))
 # message scripts: lists of {routine, argument, list of value callbacks}. A line's column is the value of a two-instruction
 # callback, so every English line can be centred where the Japanese one was.
