@@ -1,0 +1,69 @@
+"""Build the English ROM of Yume o Miru Shima DX.
+usage: build.py JP.gbc OUT.gbc [OUT.bps]"""
+import sys, os, json, hashlib
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
+from asm_sm83 import asm
+import font, textenc
+SHA1 = '5fdffae3caef63a9fb295bcbd38f923190254e01'
+SCRIPT = os.path.join(H, '../../script/ladx')
+def off(b, a): return a if a < 0x4000 else b * 0x4000 + a - 0x4000
+def db(d): return '\n'.join(' db ' + ','.join('$%02X' % x for x in d[i:i + 32]) for i in range(0, len(d), 32))
+def build(jp, partial=False, over={}):
+    assert hashlib.sha1(jp).hexdigest() == SHA1, 'not the Japanese Rev 2 ROM'
+    rom = bytearray(jp) + bytearray(len(jp)); touched = []
+    def put(b, a, data, old=None):
+        o = off(b, a); assert o + len(data) <= len(rom)
+        if old is not None: assert rom[o:o + len(old)] == old, 'unexpected bytes at %02X:%04X' % (b, a)
+        for x, y in touched: assert o >= y or o + len(data) <= x, 'overlap at %02X:%04X' % (b, a)
+        touched.append((o, o + len(data))); rom[o:o + len(data)] = data
+    # ---- dialogue text, banks $41 up
+    rows = json.load(open(SCRIPT + '/dialogue.json')); byid = {e['id']: e for e in rows}
+    for i, t in over.items(): byid[i]['en'] = t
+    bank, data, where, errs = 0x41, bytearray(), {}, []; banks = {}
+    for e in rows:
+        if 'same_as' in e: continue
+        en = e['en'] or ('?{END}' if partial else '')
+        try: t = textenc.encode(en, e['ja']) if e['en'] else bytes([0x51, 2, 10, 4]) + b'?\x0F'
+        except (ValueError, AssertionError) as x: errs.append('%s: %s' % (e['id'], x)); t = b'\x51\x02\x0A\x04?\x0F'
+        if not e['en'] and not partial: errs.append(e['id'] + ': not translated')
+        if len(data) + len(t) > 0x4000: banks[bank] = data; bank += 1; data = bytearray()
+        where[e['id']] = (bank, 0x4000 + len(data)); data += t
+    banks[bank] = data
+    if errs: raise SystemExit('\n'.join(errs))
+    for b, d in banks.items(): put(b, 0x4000, d)
+    tab = bytearray()
+    for e in rows: b, a = where[e.get('same_as', e['id'])]; tab += bytes([b, a & 255, a >> 8])
+    # ---- engine
+    g, w = font.table(); icons = bytearray()
+    conv = {k: i for i, k in enumerate(range(0xD6, 0xF0))}
+    from table import T
+    rev = {v: k for k, v in T.items()}
+    for c in list(range(0xD6, 0xF0)) + [rev[x] for x in ('{UP}', '{DOWN}', '{LEFT}', '{RIGHT}')]:
+        o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += jp[o:o + 16]
+    src = open(H + '/engine.s').read()
+    for n, d in (('TextTable', tab), ('SkipTable', jp[off(0x1C, 0x4841):][:len(rows)]), ('Font', g), ('Widths', w), ('Icons', icons)):
+        src += '\n%s:\n%s\n' % (n, db(d))
+    r = asm(src); L = r.labels
+    b0 = r.banks[0]
+    z1 = b0[0x24C4:]
+    end0 = L['Dialog0End']; assert end0 <= 0x2362, hex(end0)
+    assert len(b0) <= 0x267B, hex(len(b0))
+    put(0, 0x2318, b0[0x2318:end0]); put(0, 0x24C4, z1)
+    put(0x40, 0x4000, r.banks[0x40])
+    lo8 = lambda n: bytes([L[n] & 255, L[n] >> 8])
+    put(0, 0x0490, b'\xCD' + lo8('VHook') + b'\0\0', bytes.fromhex('fa9fc1e67f'))
+    put(0, 0x04AE, lo8('VScrollA'), b'\x16\x27'); put(0, 0x04C4, lo8('VScrollB'), b'\x6A\x27')
+    # ---- header
+    rom[0x148] = 6
+    x = 0
+    for i in range(0x134, 0x14D): x = (x - rom[i] - 1) & 255
+    rom[0x14D] = x; rom[0x14E:0x150] = b'\0\0'; s = sum(rom) & 0xFFFF; rom[0x14E:0x150] = bytes([s >> 8, s & 255])
+    return bytes(rom), r
+if __name__ == '__main__':
+    a = [x for x in sys.argv[1:] if not x.startswith('-')]
+    jp = open(a[0], 'rb').read(); rom, r = build(jp, '--partial' in sys.argv)
+    open(a[1], 'wb').write(rom); print('built', hashlib.sha1(rom).hexdigest())
+    if len(a) > 2:
+        import bps
+        p = bps.make(jp, rom); assert bps.apply(jp, p) == rom, 'patch round trip'
+        open(a[2], 'wb').write(p); print('patch', len(p), 'bytes')
