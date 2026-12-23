@@ -93,7 +93,7 @@ def sign(data, w, en):
     else:
         lo, hi = 10 if w == 5 and en != 'Name' or w == 12 and max(rows, default=0) < 3 and rows else 2, W - 1; mid = (min(ink) + max(ink) + 1) / 2
         gap = 2 if bigfont.width(en, 2) <= (hi - lo) * .9 and w > 5 else 1
-        sp = 3 if bigfont.width(en, gap) <= hi - lo else 2
+        sp = 3 if bigfont.width(en, gap) <= hi - lo - 3 * (w == 16) else 2
         n = bigfont.width(en, gap, sp); assert n <= hi - lo, (en, n, hi - lo)
         x = max(lo, min(hi - n, round(mid - n / 2)))
         bigfont.draw(out, en, x, 4 if lo == 10 else 3 if not any(c in 'gpy,' for c in en) else 2, 3, gap, sp)

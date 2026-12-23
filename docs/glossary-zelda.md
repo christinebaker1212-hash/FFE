@@ -142,3 +142,10 @@ Deku Nut shopkeepers end ッピ = "pi" · Zora royalty end ゾラ = "zora" · mo
 ## Added while translating the Chapter of the Earth
 東のひろば Eastern Plaza · ごうかくのあかし Passing Mark · ヨウコウロ Smelter · さんかくのほうせき Triangle Jewel · ガンセキタケ Gansekitake · ひでんの大剣 secret Great Sword · ゴロンつぼ Goron Jar · ダイゴロンけん Daigoron Blade · 闇の将軍 general of darkness · 闇のしさい priestess of darkness · でんしょバード messenger bird · ゲルド Gerudo · 水びたしのタキ Flooded Falls · 水びたしの村 Flooded Village · ひみつのばしょ secret place · コクホウ (Ura's) National Treasure · 水門 floodgate
 Gorgon laughs "Gwa ha ha ha!" (グハハハ); Twinroba "Hee hya hya hya hya!" (ウヒャヒャヒャヒャ).
+
+## File menu, signs and secret words
+あいことば secret word · どれでする? Which One? · 新しくあそぶ New Game · あいことばをいう Say Secret Word · 通信ケーブルをつかう Use Link Cable · 通信中!! Linking!! · 通信完了! Link Complete! · 通信失敗 Link Failed ·
+おもいでのあいことば Secret Word Memories · ホロドラム/ラブレンヌへのあいことば Secret Word to Holodrum / Labrenne · あいことば いちらん Secret Word List ·
+今 / 昔 NOW / PAST · 春 夏 秋 冬 SPRING SUMMER AUTUMN WINTER · メッセージひょうじのはやさ Message Display Speed
+List of secret words: Clock Shop Ura, Ghini, Ura, Master Diver, Ura National Treasure, Pirate, Great Fairy, Deku Nut, Daigoron, Mayor Rule,
+King Zora, Rascal Fairy, Lizard Man, Mayor Plen, Library, Troy, Mamamu Yan, Tinkle, Goron Elder, Symmetry Village.
