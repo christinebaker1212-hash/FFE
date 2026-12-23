@@ -1019,5 +1019,220 @@
   "id": "P1_MENU:ends",
   "ja": "3ステージでおしまい。",
   "en": "It all ends\nafter 3 stages."
+ },
+ {
+  "id": "P1_ED3:won1",
+  "ja": "「か・・・",
+  "en": "\"I..."
+ },
+ {
+  "id": "P1_ED3:won2",
+  "ja": "勝ったわ！」",
+  "en": "I won!\""
+ },
+ {
+  "id": "P1_ED3:so",
+  "ja": "こうして",
+  "en": "And so,"
+ },
+ {
+  "id": "P1_ED3:reason",
+  "ja": "深い理由など",
+  "en": "with no deep reason"
+ },
+ {
+  "id": "P1_ED3:at_all",
+  "ja": "全くない",
+  "en": " whatsoever,"
+ },
+ {
+  "id": "P1_ED3:hell",
+  "ja": "ぷよぷよ地獄は",
+  "en": "Puyo Puyo Hell"
+ },
+ {
+  "id": "P1_ED3:over",
+  "ja": "終わった",
+  "en": " was over"
+ },
+ {
+  "id": "P1_ED3:stop",
+  "ja": "。",
+  "en": "."
+ },
+ {
+  "id": "KS:match",
+  "ja": "対戦",
+  "en": "MATCH"
+ },
+ {
+  "id": "KS:data",
+  "ja": "データ",
+  "en": "DATA"
+ },
+ {
+  "id": "KS:view",
+  "ja": "見る",
+  "en": "VIEW"
+ },
+ {
+  "id": "KS:make",
+  "ja": "作る",
+  "en": "MAKE"
+ },
+ {
+  "id": "KS:up",
+  "ja": "昇級",
+  "en": "Rank\nUp"
+ },
+ {
+  "id": "KS:down",
+  "ja": "降級",
+  "en": "Rank\nDown"
+ },
+ {
+  "id": "KS:skill",
+  "ja": "ぷよ腕前",
+  "en": "Puyo Skill"
+ },
+ {
+  "id": "KS:kyu",
+  "ja": "級",
+  "en": "Kyu"
+ },
+ {
+  "id": "KS:won",
+  "ja": "勝",
+  "en": "Won"
+ },
+ {
+  "id": "KS:lost",
+  "ja": "敗",
+  "en": "Lost"
+ },
+ {
+  "id": "KS:games",
+  "ja": "戦",
+  "en": "Games"
+ },
+ {
+  "id": "KS:streak",
+  "ja": "連勝中",
+  "en": "in a row"
+ },
+ {
+  "id": "KS:fight",
+  "ja": "勝負",
+  "en": "Fight"
+ },
+ {
+  "id": "KS:data2",
+  "ja": "データ",
+  "en": "Data"
+ },
+ {
+  "id": "KS:matches",
+  "ja": "対戦数",
+  "en": "Matches"
+ },
+ {
+  "id": "KS:maxchain",
+  "ja": "最大連鎖数",
+  "en": "Longest Chain"
+ },
+ {
+  "id": "KS:row",
+  "ja": "連勝数",
+  "en": "Wins in a Row"
+ },
+ {
+  "id": "KS:shortest",
+  "ja": "最短プレイタイム",
+  "en": "Shortest Play Time"
+ },
+ {
+  "id": "KS:vs",
+  "ja": "対",
+  "en": "vs."
+ },
+ {
+  "id": "KS:sign",
+  "ja": "公式戦",
+  "en": "OFFICIAL MATCH"
+ },
+ {
+  "id": "KS:back",
+  "ja": "もどる",
+  "en": "Back"
+ },
+ {
+  "id": "KS:begin",
+  "ja": "対戦をはじめるよ。",
+  "en": "Let's start a match."
+ },
+ {
+  "id": "KS:canmake",
+  "ja": "データを作れるよ。",
+  "en": "You can make data."
+ },
+ {
+  "id": "KS:cansee",
+  "ja": "データを見ることができるよ。",
+  "en": "You can look at data."
+ },
+ {
+  "id": "KS:canboth",
+  "ja": "データを作ったり\n見たりできるよ。",
+  "en": "You can make data\nand look at it."
+ },
+ {
+  "id": "KEY:hira",
+  "ja": "ひら",
+  "en": "Hira"
+ },
+ {
+  "id": "KEY:kata",
+  "ja": "カタ",
+  "en": "Kata"
+ },
+ {
+  "id": "KEY:abc",
+  "ja": "英数",
+  "en": "ABC"
+ },
+ {
+  "id": "KEY:back",
+  "ja": "戻る",
+  "en": "Back"
+ },
+ {
+  "id": "KEY:next",
+  "ja": "進む",
+  "en": "Next"
+ },
+ {
+  "id": "KEY:ins",
+  "ja": "挿入",
+  "en": "Insert"
+ },
+ {
+  "id": "KEY:del",
+  "ja": "削除",
+  "en": "Delete"
+ },
+ {
+  "id": "KEY:end",
+  "ja": "終了",
+  "en": "Finish"
+ },
+ {
+  "id": "KS:name1",
+  "ja": "コンパイル",
+  "en": "Compile"
+ },
+ {
+  "id": "KS:name2",
+  "ja": "ぷよぷよ",
+  "en": "Puyo Puyo"
  }
 ]

@@ -606,6 +606,92 @@ def menu02(a, S):
     return a
 
 
+# closing words of Puyo Puyo, typed by the program sprite by sprite (16 pixels further each time, with pauses after some):
+# line -> x of its first sprite, x where the English starts (None = centred), pieces (key, number of sprites)
+TYPED = [(44, 44, [('won1', 5)]), (60, 60, [('won2', 6)]), (128, None, [('so', 4)]), (88, None, [('reason', 6), ('at_all', 4)]), (72, None, [('hell', 7), ('over', 4), ('stop', 1)])]
+
+
+def typed():
+    """-> for the 37 sprites: letters, x and y in the picture, width, distance to the left"""
+    f = L.ImageFont.truetype(os.path.join(L.HERE, 'roboto-condensed-500.ttf'), 16); W = lambda t: int(round(f.getlength(t))); R = []; X = Y = 0
+    for x0, x1, parts in TYPED:
+        line = ''.join(T('P1_ED3:' + k) for k, _ in parts); at = 160 - W(line) // 2 if x1 is None else x1; done = 0; n = 0
+        for k, c in parts:
+            t = T('P1_ED3:' + k); P = [i for i in range(1, len(t)) if t[i - 1] != ' ' or i == 1 and 0]; assert len(P) >= c - 1; cuts = [0]
+            for i in range(1, c): want = W(t) * i / c; cuts.append(min((q for q in P if q > cuts[-1] and sum(p > q for p in P) >= c - 1 - i), key=lambda q: abs(W(t[:q]) - want)))
+            for a, b in zip(cuts, cuts[1:] + [len(t)]):
+                px, w = W(line[:done + a]), W(line[:done + b]) - W(line[:done + a])
+                if X + w + 1 > 176: X = 0; Y += 16
+                assert Y < 64; R.append((line, px, X, Y, w, x0 + 16 * n - at - px)); X += w + 1; n += 1
+            done += len(t)
+    assert len(R) == 37; return R
+
+
+@pic('PUYO1/PP1_GRP.VDD', 'P1_ED3', 88)
+def p1_ed3(a, S):
+    a[:] = 0; f = L.ImageFont.truetype(os.path.join(L.HERE, 'roboto-condensed-500.ttf'), 16)
+    for line, px, x, y, w, _ in typed(): im = L.Image.new('1', (240, 16), 0); d = L.ImageDraw.Draw(im); d.fontmode = '1'; d.text((0, 8), line, font=f, fill=1, anchor='lm'); a[y:y + 16, x:x + w] = np.asarray(im)[:, px:px + w] * 15
+    return a
+
+
+WHITE, INK = (248, 248, 248), (8, 8, 24)
+
+
+class Part:
+    """a box of a picture, edited with its own palette"""
+    def __init__(s, a, box, pal): s.a = a; x, y, w, h = s.b = box; s.P = L.Paint(a[y:y + h, x:x + w].copy(), pal); s.w, s.h = w, h
+    def wipe(s, box, test, r=1.6, more=1):
+        x, y, w, h = box; c = s.P.c[y:y + h, x:x + w]; m = test(c.min(-1), c.max(-1)); s.P.erase(box, L.grow(m, r), more)
+    def text(s, t, font, size, cx, cy, fill=(WHITE, WHITE), line=((1.3, INK, INK),), angle=0, squeeze=1., pitch=.9): s.P.layer; s.P.put(s.P.layer(t, font, size, cx, cy, angle, fill, line, pitch, squeeze=squeeze), hard=True)
+    def done(s): x, y, w, h = s.b; s.a[y:y + h, x:x + w] = s.P.done()
+
+
+@pic('KOUSIKI/KOU_GRP.VDD', 'KS_SPR', 640)
+def ks_spr(a, S):
+    """boards, signs and sentences of the official match"""
+    pal = lambda n: S.pal('KOUSIKI', 0x3c9c8 + 32 * n, 16); black = lambda lo, hi: hi < 75; white = lambda lo, hi: lo > 200; B = 'baloo-2-800'
+    for i, k in enumerate(('match', 'data', 'view', 'make')):       # upright boards: letters below each other, as on the Japanese ones
+        q = Part(a, (64 * (i & 1), 104 * (i >> 1), 64, 104), pal(0)); q.wipe((8, 5, 44, 91), black, 2.2); t = T('KS:' + k); n = len(t); z = 21 if n == 5 else 26
+        for j, c in enumerate(t): q.text(c, 'lilita-one', z * 1.12, 29, 51 + (j - (n - 1) / 2) * z * .84, ((0, 0, 8),) * 2, ())
+        q.done()
+    for i, k in enumerate(('up', 'down')):                           # stamps
+        z = a[:64, 128 + 64 * i:192 + 64 * i]; v = np.bincount(z[z > 0]).argmax(); y, x = np.mgrid[:64, :64]; r = np.hypot(x - 31.5, y - 31.5); z[r < 27.2] = 0
+        z[cover(hires(64, 64, [(l, B, (19, 21)[j], 31.5 + (-1, 2)[j], (22, 41)[j], 14, .9) for j, l in enumerate(T('KS:' + k).split('\n'))])) > .45] = v
+    q = Part(a, (256, 32, 112, 88), pal(14)); q.wipe((6, 6, 98, 72), white, 2.3)
+    q.text(T('KS:skill'), B, 14.5, 45, 17); q.text(T('KS:kyu'), B, 13, 95, 40, squeeze=.84); q.text(T('KS:won'), B, 12.5, 48, 64, squeeze=.86); q.text(T('KS:lost'), B, 12.5, 93, 64, squeeze=.86); q.done()
+    q = Part(a, (256, 120, 96, 40), pal(7)); q.wipe((30, 10, 58, 22), white, 2.3); q.text(T('KS:streak'), B, 14, 58, 21); q.done()
+    for k, y, h, t in (('fight', 0, 32, 15), ('data2', 40, 40, 19.5), ('matches', 80, 64, 23)): q = Part(a, (368, y, 56, h), pal(1)); q.wipe((4, int(t) - 11, 45, 23), lambda lo, hi: (lo > 215) | (hi < 70), 1.6); q.text(T('KS:' + k), B, 16 if k != 'matches' else 13.5, 25.5, t, squeeze=1. if k != 'matches' else .8); q.done()
+    q = Part(a, (512, 0, 200, 160), pal(14)); q.wipe((8, 6, 184, 44), white, 2.3)
+    c = q.P.c[60:160]; c[:, 30:110] = c[:, 110:190][:, ::-1].copy(); c[:, 12:30] = c[:, 30:48][:, ::-1].copy(); q.P.touched[60:160, 12:110] = True      # the right half has no letters
+    left = lambda t, z, x, y: q.text(t, B, z, x + L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(t) * z / 200, y)
+    left(T('KS:skill'), 15, 15, 18.5); q.text(T('KS:kyu'), B, 13, 177, 18.5, squeeze=.95)
+    for k, x in (('games', 65), ('won', 122), ('lost', 178)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.86)
+    for k, y in (('maxchain', 74), ('row', 107), ('shortest', 140)): left(T('KS:' + k), 15, 15, y)
+    q.done(); q = Part(a, (512, 160, 224, 56), pal(14)); q.wipe((32, 5, 184, 46), white, 2.3); q.text(T('KS:vs'), B, 14, 47, 17)
+    for k, x in (('games', 89), ('won', 146), ('lost', 202)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.86)
+    q.done(); q = Part(a, (256, 160, 160, 48), pal(7)); q.P.c[8:35, 11:142] = q.P.c[9, 12]; q.P.touched[8:35, 11:142] = True; q.text(T('KS:sign'), 'lilita-one', 18.5, 76, 22, ((0, 0, 8),) * 2, (), squeeze=.9); q.done()
+    z = a[218:238, 290:349]; dark = z <= 2; q = Part(a, (288, 216, 64, 40), pal(1)); q.wipe((3, 3, 56, 18), lambda lo, hi: hi < 90, 1.4); q.text(T('KS:back'), 'lilita-one', 17, 31, 12, ((0, 0, 8),) * 2, ()); q.done()
+    for k, x, y, w in (('begin', 768, 0, 144), ('canmake', 768, 16, 144), ('cansee', 768, 32, 224)): speech(a, T('KS:' + k), x, y, w, pal(15))
+    z = (T('KS:name1'), 1184, 48), (T('KS:name2').split()[0], 1232, 32); assert not a[240:256, 1184:1264].any()                # the players' names before they have data: five free places of the letters' page
+    for t, x, w in z: n = L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(t) * .15; q = Part(a, (x, 240, w, 16), pal(15)); q.text(t, B, 15, (w - (1 if w > 40 else 4)) / 2, 7.4, squeeze=min(1, (w - (3 if w > 40 else 5)) / n)); q.done()
+    for i, l in enumerate(T('KS:canboth').split('\n')): speech(a, l, 128, 224 + 16 * i, 128, pal(15))
+    return a
+
+
+def speech(a, t, x, y, w, pal, font='roboto-condensed-700', size=15, align='l'):
+    """a line of white letters with a thin dark outline on nothing"""
+    a[y:y + 16, x:x + w] = 0; n = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), 100).getlength(t) * size / 100; sq = min(1, (w - 3) / n); assert sq > .85, (t, n, w); q = Part(a, (x, y, w, 16), pal); q.text(t, font, size, n * sq / 2 + 1.5 if align == 'l' else w / 2, 8, squeeze=sq, line=((1.05, (0, 16, 24), (0, 16, 24)),)); q.done()
+
+
+def keys(a, S, x0=448):
+    """the function keys of the name entry"""
+    for k, x, y in (('hira', 0, 0), ('kata', 0, 16), ('abc', 0, 32), ('back', 32, 0), ('next', 32, 16), ('ins', 32, 32), ('del', 32, 48), ('end', 32, 96)): speech(a, T('KEY:' + k), x0 + x, y, 32, S.pal('KOUSIKI', 0x3e0a4, 16), 'roboto-condensed-500', 12.5, 'r')
+    return a
+
+
+pic('KOUSIKI/KOU_GRP.VDD', 'STREDIT2', 384)(keys)
+
+
 def sheets(C):
     """sprite rectangles in the scene file of the opening that change with their pictures"""
     A = C.arc('PUYO2/PP2_SEQ.VDD'); s = bytearray(A.get('PP2_TTL')); x = C.exe('PUYO2')
@@ -617,6 +703,9 @@ def sheets(C):
         n = x.d[t + i * 3]
         if n in CREDITS: x.d[t + i * 3 + 1] = 160 - CREDITS[n][3] // 2
     A.set('PP2_TTL', s)
+    A = C.arc('PUYO1/PP1_SEQ.VDD'); s = bytearray(A.get('PP1_TTL'))
+    for i, (_, _, u, v, w, xo) in enumerate(typed()): assert struct.unpack_from('<2h', s, 0xb50 + 16 + 12 * i) == (16, 16); struct.pack_into('<4H2h', s, 0xb50 + 12 + 12 * i, u, v, w, 16, xo, 0)
+    A.set('PP1_TTL', s)
     for e in 'PUYO1/PP1_SEQ.VDD', 'PUYO2/PP2_SEQ.VDD':
         A = C.arc(e); d = 0x1c if 'PUYO1' in e else 0; s = bytearray(A.get('MENU2'))
         for i, xo in enumerate((8, 0, 0, 8, 24, 24, 0)): rect(0x4c50 + d, 149 + i, ((0, 152, 96, 16), (0, 168, 112, 16), (0, 184, 112, 16), (0, 200, 96, 16), (0, 216, 64, 16), (80, 216, 64, 16), (0, 232, 112, 16))[i], (256, 96 + 16 * i, 176, 16, xo, 0))
@@ -632,6 +721,8 @@ def sheets(C):
         for n, (k, u, v, w, xo) in MENU1.items(): rect(0x30d8, n, struct.unpack_from('<4H', s, 0x30d8 + 12 + 12 * n), (u, v, w, 16, xo, 0))
         for n, r in ((13, (0, 128, 128, 16, 0, 0)), (14, (0, 144, 144, 16, 8, 0)), (15, (0, 48, 8, 8, 0, 0))): rect(0x32dc, n, (n * 64 - 832, 48, 64, 16), r)
         A.set('MENU1', s)
+    k = C.exe('KOUSIKI'); o = k.off(0x80010774)                      # default names: column and row of every letter, two players of eight
+    for i, n in enumerate(((250, 251, 252), (253, 254, 253, 254))): n += (255,) * (8 - len(n)); struct.pack_into('<8i', k.d, o + 32 * i, *[v & 15 for v in n]); struct.pack_into('<8i', k.d, o + 64 + 32 * i, *[v >> 4 for v in n])
     # lines of the rule select: "It's" first, then the rule, centred on 160
     R = rule_rects()
     for va, n in RULE_LINES.items(): o = x.off(va); assert struct.unpack_from('<h', x.d, o)[0] == -15; w = sum(R[i][2] for i in n); struct.pack_into('<%dh' % (len(n) + 3), x.d, o + 2, 160 - w // 2, 184, *n, -1)
