@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "box:05C2",
+  "ja": "{v:0}{d:16,16}メモリーカードが差し込まれて\nいません。\n",
+  "en": "{v:0}{d:16,16}There is no memory card inserted.\n"
+ },
+ {
+  "id": "box:05F8",
+  "ja": "{v:0}{d:16,16}メモリーカードへのアクセスに\n失敗しました。\n",
+  "en": "{v:0}{d:16,16}Failed to access the memory card.\n"
+ },
+ {
+  "id": "box:0632",
+  "ja": "{v:0}{d:16,16}メモリーカードが差しかえられ\nています。\n",
+  "en": "{v:0}{d:16,16}The memory card has been swapped.\n"
+ },
+ {
+  "id": "box:0668",
+  "ja": "{v:0}{d:16,16}フォーマットされていません。\n",
+  "en": "{v:0}{d:16,16}It is not formatted.\n"
+ },
+ {
+  "id": "box:0692",
+  "ja": "{v:0}{d:16,16}データがありません。\n",
+  "en": "{v:0}{d:16,16}There is no data.\n"
+ },
+ {
+  "id": "box:06B4",
+  "ja": "{v:0}{d:16,16}空きブロックが不足していま\nす。セーブには１ブロック必要\nです。\n",
+  "en": "{v:0}{d:16,16}There are not enough free blocks.\nYou need 1 block to save.\n"
+ },
+ {
+  "id": "box:0702",
+  "ja": "{v:0}{d:16,16}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}Failed to load.\n"
+ },
+ {
+  "id": "box:0726",
+  "ja": "{v:0}{d:16,16}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}Failed to save.\n"
+ },
+ {
+  "id": "box:074A",
+  "ja": "{v:0}{d:16,16}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}Failed to format.\n"
+ },
+ {
+  "id": "box:0774",
+  "ja": "{v:0}{d:16,16}チェック中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "box:07C0",
+  "ja": "{v:0}{d:16,16}ロード中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "box:080A",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "box:0854",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "box:08A4",
+  "ja": "{v:0}{d:16,16}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:08D8",
+  "ja": "{v:0}{d:16,16}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:0924",
+  "ja": "{v:0}{d:16,16}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:097C",
+  "ja": "{v:0}{d:16,16}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:09B6",
+  "ja": "{v:0}{d:16,16}セーブをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Continue saving?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:09F0",
+  "ja": "{v:0}{d:16,16}メモリーカードのスロットを\n選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}Please choose\na memory card slot.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "box:0A46",
+  "ja": "{v:0}{d:16,16}ぷよぷよＢＯＸのデータを\nあたらしく作成します。\nよろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}New Puyo Puyo BOX data\nwill be created.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "box:0AAC",
+  "ja": "{v:0}{d:16,16}ロードしました。\n",
+  "en": "{v:0}{d:16,16}Loaded.\n"
+ },
+ {
+  "id": "box:0ACA",
+  "ja": "{v:0}{d:16,16}セーブしました。\n",
+  "en": "{v:0}{d:16,16}Saved.\n"
+ },
+ {
+  "id": "box:0AE8",
+  "ja": "{v:0}{d:16,16}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:082A",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードが差し込まれて\nいません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no memory card inserted.\n"
+ },
+ {
+  "id": "official:0864",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードへのアクセスに\n失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access the memory card.\n"
+ },
+ {
+  "id": "official:08A2",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードが差しかえられ\nています。\n",
+  "en": "{v:0}{d:16,16}{s:1}The memory card has been swapped.\n"
+ },
+ {
+  "id": "official:08DC",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\n"
+ },
+ {
+  "id": "official:090A",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "official:0930",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足していま\nす。セーブには１ブロック必要\nです。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 1 block to save.\n"
+ },
+ {
+  "id": "official:0982",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "official:09AA",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "official:09D2",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "official:0A00",
+  "ja": "{v:0}{d:16,16}チェック中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "official:0A4C",
+  "ja": "{v:0}{d:16,16}ロード中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "official:0A96",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "official:0AE0",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "official:0B30",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0B68",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0BB8",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0C14",
+  "ja": "{v:0}{d:16,16}{s:1}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0C52",
+  "ja": "{v:0}{d:16,16}{s:1}セーブをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue saving?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0C90",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードのスロットを\n選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose\na memory card slot.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "official:0CEA",
+  "ja": "{v:0}{d:16,16}{s:1}ぷよぷよＢＯＸのデータを\nあたらしく作成します。\nよろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}New Puyo Puyo BOX data\nwill be created.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0D54",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "official:0D76",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "official:0D98",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:0DD0",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションが\n差し込まれていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no PocketStation\ninserted.\n"
+ },
+ {
+  "id": "official:0E10",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションへの\nアクセスに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access\nthe PocketStation.\n"
+ },
+ {
+  "id": "official:0E54",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションが差しか\nえられています。\n",
+  "en": "{v:0}{d:16,16}{s:1}The PocketStation has been swapped.\n"
+ },
+ {
+  "id": "official:0E94",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\n"
+ },
+ {
+  "id": "official:0EC2",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "official:0EE8",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足していま\nす。セーブには８ブロック必要\nです。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 8 blocks to save.\n"
+ },
+ {
+  "id": "official:0F3A",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "official:0F62",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "official:0F8A",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "official:0FB8",
+  "ja": "{v:0}{d:16,16}チェック中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "official:100A",
+  "ja": "{v:0}{d:16,16}ロード中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "official:105A",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "official:10AA",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "official:1100",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:1138",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:1188",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:11E4",
+  "ja": "{v:0}{d:16,16}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:121E",
+  "ja": "{v:0}{d:16,16}「ぷよコミ！」を終了します。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}\"Puyo Comi!\" will end.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:1270",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションを差した\nスロットを選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose the slot\nwith the PocketStation in it.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "official:12D6",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションに\n「ぷよコミ！」をダウンロード\nします。よろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}\"Puyo Comi!\" will be downloaded\nto the PocketStation.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:134C",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "official:136E",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "official:1390",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "official:13C8",
+  "ja": "{v:0}{d:16,16}{s:1}あたらしい「ぷよコミ！」の\nデータを作成しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}New \"Puyo Comi!\" data\nhas been created.\n"
+ },
+ {
+  "id": "tsu:05C6",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードが差し込まれて\nいません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no memory card inserted.\n"
+ },
+ {
+  "id": "tsu:0600",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードへのアクセスに\n失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access the memory card.\n"
+ },
+ {
+  "id": "tsu:063E",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "tsu:0664",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足しています\n。セーブには１ブロック必要で\nす。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 1 block to save.\n"
+ },
+ {
+  "id": "tsu:06B6",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "tsu:06DE",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "tsu:0706",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "tsu:0734",
+  "ja": "{v:0}{d:16,16}チェック中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "tsu:0780",
+  "ja": "{v:0}{d:16,16}ロード中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "tsu:07CA",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "tsu:0814",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "tsu:0864",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:089C",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:08EC",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0948",
+  "ja": "{v:0}{d:16,16}{s:1}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0986",
+  "ja": "{v:0}{d:16,16}{s:1}セーブをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue saving?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:09C4",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードのスロットを\n選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose\na memory card slot.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "tsu:0A1E",
+  "ja": "{v:0}{d:16,16}{s:1}ぷよぷよＢＯＸのデータを\nあたらしく作成します。\nよろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}New Puyo Puyo BOX data\nwill be created.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0A88",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "tsu:0AAA",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "tsu:0ACC",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0B04",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションが\n差し込まれていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no PocketStation\ninserted.\n"
+ },
+ {
+  "id": "tsu:0B44",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションへの\nアクセスに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access\nthe PocketStation.\n"
+ },
+ {
+  "id": "tsu:0B88",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "tsu:0BAE",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足しています\n。セーブには８ブロック必要で\nす。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 8 blocks to save.\n"
+ },
+ {
+  "id": "tsu:0C00",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "tsu:0C28",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "tsu:0C50",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "tsu:0C7E",
+  "ja": "{v:0}{d:16,16}チェック中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "tsu:0CD0",
+  "ja": "{v:0}{d:16,16}ロード中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "tsu:0D20",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "tsu:0D70",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "tsu:0DC6",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0DFE",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0E4E",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0EAA",
+  "ja": "{v:0}{d:16,16}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0EE4",
+  "ja": "{v:0}{d:16,16}「ぷよコミ！」を終了しますか\n？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}End \"Puyo Comi!\"?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:0F28",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションを差した\nスロットを選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose the slot\nwith the PocketStation in it.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "tsu:0F8E",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションに\n「ぷよコミ！」をダウンロード\nします。よろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}\"Puyo Comi!\" will be downloaded\nto the PocketStation.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:1004",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "tsu:1026",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "tsu:1048",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "tsu:1080",
+  "ja": "{v:0}{d:16,16}{s:1}あたらしい「ぷよコミ！」の\nデータを作成しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}New \"Puyo Comi!\" data\nhas been created.\n"
+ },
+ {
+  "id": "comicard:05C6",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードが差し込まれて\nいません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no memory card inserted.\n"
+ },
+ {
+  "id": "comicard:0600",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードへのアクセスに\n失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access the memory card.\n"
+ },
+ {
+  "id": "comicard:063E",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードが差しかえられ\nています。\n",
+  "en": "{v:0}{d:16,16}{s:1}The memory card has been swapped.\n"
+ },
+ {
+  "id": "comicard:0678",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\n"
+ },
+ {
+  "id": "comicard:06A6",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "comicard:06CC",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足していま\nす。セーブには１ブロック必要\nです。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 1 block to save.\n"
+ },
+ {
+  "id": "comicard:071E",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "comicard:0746",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "comicard:076E",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "comicard:079C",
+  "ja": "{v:0}{d:16,16}チェック中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "comicard:07E8",
+  "ja": "{v:0}{d:16,16}ロード中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "comicard:0832",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "comicard:087C",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nメモリーカードを抜き差ししな\nいでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe memory card.\n"
+ },
+ {
+  "id": "comicard:08CC",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0904",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0954",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:09B0",
+  "ja": "{v:0}{d:16,16}{s:1}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:09EE",
+  "ja": "{v:0}{d:16,16}{s:1}セーブをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Continue saving?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0A2C",
+  "ja": "{v:0}{d:16,16}{s:1}メモリーカードのスロットを\n選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose\na memory card slot.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "comicard:0A86",
+  "ja": "{v:0}{d:16,16}{s:1}ぷよぷよＢＯＸのデータを\nあたらしく作成します。\nよろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}New Puyo Puyo BOX data\nwill be created.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0AF0",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "comicard:0B12",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "comicard:0B34",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0B6C",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションが\n差し込まれていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no PocketStation\ninserted.\n"
+ },
+ {
+  "id": "comicard:0BAC",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションへの\nアクセスに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to access\nthe PocketStation.\n"
+ },
+ {
+  "id": "comicard:0BF0",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションが差しか\nえられています。\n",
+  "en": "{v:0}{d:16,16}{s:1}The PocketStation has been swapped.\n"
+ },
+ {
+  "id": "comicard:0C30",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\n",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\n"
+ },
+ {
+  "id": "comicard:0C5E",
+  "ja": "{v:0}{d:16,16}{s:1}データがありません。\n",
+  "en": "{v:0}{d:16,16}{s:1}There is no data.\n"
+ },
+ {
+  "id": "comicard:0C84",
+  "ja": "{v:0}{d:16,16}{s:1}空きブロックが不足していま\nす。セーブには８ブロック必要\nです。\n",
+  "en": "{v:0}{d:16,16}{s:1}There are not enough free blocks.\nYou need 8 blocks to save.\n"
+ },
+ {
+  "id": "comicard:0CD6",
+  "ja": "{v:0}{d:16,16}{s:1}ロードに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to load.\n"
+ },
+ {
+  "id": "comicard:0CFE",
+  "ja": "{v:0}{d:16,16}{s:1}セーブに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to save.\n"
+ },
+ {
+  "id": "comicard:0D26",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットに失敗しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Failed to format.\n"
+ },
+ {
+  "id": "comicard:0D54",
+  "ja": "{v:0}{d:16,16}チェック中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Checking.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "comicard:0DA6",
+  "ja": "{v:0}{d:16,16}ロード中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Loading.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "comicard:0DF6",
+  "ja": "{v:0}{d:16,16}セーブ中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Saving.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "comicard:0E46",
+  "ja": "{v:0}{d:16,16}フォーマット中です。\nポケットステーションを\n抜き差ししないでください。\n",
+  "en": "{v:0}{d:16,16}Formatting.\nPlease do not insert or remove\nthe PocketStation.\n"
+ },
+ {
+  "id": "comicard:0E9C",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Load?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0ED4",
+  "ja": "{v:0}{d:16,16}{s:1}データを上書きします。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}The data will be overwritten.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0F24",
+  "ja": "{v:0}{d:16,16}{s:1}フォーマットされていません。\nフォーマットしますか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}It is not formatted.\nFormat it?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0F80",
+  "ja": "{v:0}{d:16,16}ロードをつづけますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}Continue loading?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:0FBA",
+  "ja": "{v:0}{d:16,16}「ぷよコミ！」を終了します。\nよろしいですか？\n{m:64,16}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}\"Puyo Comi!\" will end.\nIs that all right?\n{m:0,16}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:100C",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションを差した\nスロットを選んでください。\n{m:64,16}差込口１{m:16,0}差込口２",
+  "en": "{v:0}{d:16,16}{s:1}Please choose the slot\nwith the PocketStation in it.\n{m:0,16}{x:64}Slot 1{x:144}Slot 2"
+ },
+ {
+  "id": "comicard:1072",
+  "ja": "{v:0}{d:16,16}{s:1}ポケットステーションに\n「ぷよコミ！」をダウンロード\nします。よろしいですか？\n{m:64,0}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}\"Puyo Comi!\" will be downloaded\nto the PocketStation.\nIs that all right?\n{m:0,0}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:10E8",
+  "ja": "{v:0}{d:16,16}{s:1}ロードしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Loaded.\n"
+ },
+ {
+  "id": "comicard:110A",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしました。\n",
+  "en": "{v:0}{d:16,16}{s:1}Saved.\n"
+ },
+ {
+  "id": "comicard:112C",
+  "ja": "{v:0}{d:16,16}{s:1}セーブしますか？\n{m:64,32}はい{m:48,0}いいえ",
+  "en": "{v:0}{d:16,16}{s:1}Save?\n{m:0,32}{x:64}Yes{x:144}No"
+ },
+ {
+  "id": "comicard:1164",
+  "ja": "{v:0}{d:16,16}{s:1}あたらしい「ぷよコミ！」の\nデータを作成しました。\n",
+  "en": "{v:0}{d:16,16}{s:1}New \"Puyo Comi!\" data\nhas been created.\n"
+ },
+ {
+  "id": "comi:202C",
+  "ja": "{v:0}{d:16,24}{c:-336}✚{c:0}で壁紙を\nえらんでね\n{m:0,32}{c:-352}×{c:0}：戻る\n",
+  "en": "{v:0}{d:16,24}{c:-336}✚{c:0}{m:4,0}Choose\nyour wallpaper!\n{m:0,32}{c:-352}×{c:0}{m:4,0}: Back\n"
+ },
+ {
+  "id": "comi:2070",
+  "ja": "{v:0}{d:16,16}{c:-352}○{c:0}{m:8,0}ドットをうつ\n{c:-352}×{c:0}{m:8,0}ドットをけす\n{c:-352}△{c:0}{m:8,0}グリッド\n{c:-352}□{c:0}{m:8,0}ストック\n{m:0,8}{c:-336}{SELECT}{c:0}{m:8,0}サンプル\n{c:-336}{START}{c:0}{m:8,0}終了\n",
+  "en": "{v:0}{d:16,16}{c:-352}○{c:0}{m:8,0}Draw a dot\n{c:-352}×{c:0}{m:8,0}Erase a dot\n{c:-352}△{c:0}{m:8,0}Grid\n{c:-352}□{c:0}{m:8,0}Stock\n{m:0,8}{c:-336}{SELECT}{c:0}{m:8,0}Sample\n{c:-336}{START}{c:0}{m:8,0}End\n"
+ },
+ {
+  "id": "comi:2122",
+  "ja": "{v:0}{d:16,16}誰のメッセージを見る？…\n",
+  "en": "{v:0}{d:16,16}Whose message will you look at?...\n"
+ },
+ {
+  "id": "comi:2148",
+  "ja": "{v:0}{d:16,16}誰のプロフィールを見る？…\n",
+  "en": "{v:0}{d:16,16}Whose profile will you look at?...\n"
+ },
+ {
+  "id": "comi:2176",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「なまえ」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Name\"!\n"
+ },
+ {
+  "id": "comi:21A0",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「あだな」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Nickname\"!\n"
+ },
+ {
+  "id": "comi:21CA",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「プロフィール」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Profile\"!\n"
+ },
+ {
+  "id": "comi:21FA",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}編集するメッセージをえらんでね\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Choose a message to edit, okay?\n"
+ },
+ {
+  "id": "comi:222C",
+  "ja": "{v:0}{d:16,16}プロフィールを削除\nしました\n",
+  "en": "{v:0}{d:16,16}The profile has been\ndeleted\n"
+ },
+ {
+  "id": "comi:2256",
+  "ja": "{v:0}{d:16,16}メッセージを削除\nしました\n",
+  "en": "{v:0}{d:16,16}The message has been\ndeleted\n"
+ },
+ {
+  "id": "comi:227E",
+  "ja": "{v:0}{d:16,16}このプロフィールを\n削除しますか？\n　　はい　　いいえ\n{m:0,-16}{c:-352}　○　　　×",
+  "en": "{v:0}{d:16,16}Delete\nthis profile?\n{x:36}Yes{x:100}No\n{m:0,-16}{c:-352}{x:16}○{x:80}×"
+ },
+ {
+  "id": "comi:22D8",
+  "ja": "{v:0}{d:16,16}このメッセージを\n削除しますか？\n　　はい　　いいえ\n{m:0,-16}{c:-352}　○　　　×",
+  "en": "{v:0}{d:16,16}Delete\nthis message?\n{x:36}Yes{x:100}No\n{m:0,-16}{c:-352}{x:16}○{x:80}×"
+ },
+ {
+  "id": "comi:2330",
+  "ja": "{v:0}{d:16,16}似顔絵をえらんでね\n　　　読込　　戻る\n{m:0,-16}{c:-352}　　○　　　×\n",
+  "en": "{v:0}{d:16,16}Choose a portrait, okay?\n{x:52}Load{x:116}Back\n{m:0,-16}{c:-352}{x:32}○{x:96}×\n"
+ },
+ {
+  "id": "comi:237E",
+  "ja": "{v:0}{d:16,24}　フルスタイル\n　あなたのデータ\n　うでまえ\n{m:0,8}　：自動　　：戻る\n{m:0,-24}{c:-352}○　　　　×",
+  "en": "{v:0}{d:16,24}{x:16}Full Style\n{x:16}Your Data\n{x:16}Skill Level\n{m:0,8}{x:20}: Auto{x:100}: Back\n{m:0,-24}{c:-352}○{x:80}×"
+ },
+ {
+  "id": "comi:23E8",
+  "ja": "{v:0}{d:16,24}　サンプル\n　きめゼリフ\n　ひとよんで\n{m:0,8}　：自動　　：戻る\n{m:0,-24}{c:-352}○　　　　×",
+  "en": "{v:0}{d:16,24}{x:16}Sample\n{x:16}Catchphrase\n{x:16}They Call Me\n{m:0,8}{x:20}: Auto{x:100}: Back\n{m:0,-24}{c:-352}○{x:80}×"
+ },
+ {
+  "id": "comi:244C",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分のプロフィールをいろいろ\n編集することができるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can edit your own profile\nin all sorts of ways!\n"
+ },
+ {
+  "id": "comi:2496",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}友人からもらったプロフィールを\n見ることができるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can look at the profiles\nyou got from your friends!\n"
+ },
+ {
+  "id": "comi:24DE",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分のメッセージをいろいろ\n編集することができるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can edit your own messages\nin all sorts of ways!\n"
+ },
+ {
+  "id": "comi:2526",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}友人からもらったメッセージを\n見ることができるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can look at the messages\nyou got from your friends!\n"
+ },
+ {
+  "id": "comi:256C",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分の好きなように似顔絵を\nかくことができるツールだよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}It's a tool for drawing portraits\njust the way you like!\n"
+ },
+ {
+  "id": "comi:25B8",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「ぷよコミ！」を終了して\nメニューにもどるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}End \"Puyo Comi!\"\nand go back to the menu!\n"
+ },
+ {
+  "id": "comi:25FC",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}あたらしく「ぷよコミ！」を\nはじめるよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Start \"Puyo Comi!\" afresh!\n"
+ },
+ {
+  "id": "comi:2638",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「ぷよコミ！」のデータをポケット\nステーションからロードするよ。\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Load the \"Puyo Comi!\" data\nfrom the PocketStation!\n"
+ },
+ {
+  "id": "comi2:2540",
+  "ja": "{v:0}{d:16,16}「ぷよコミ！」を終了して\nメニューにもどるよ\n",
+  "en": "{v:0}{d:16,16}End \"Puyo Comi!\"\nand go back to the menu\n"
+ },
+ {
+  "id": "comi2:257A",
+  "ja": "{v:0}{d:16,24}{c:-336}✚{c:0}で壁紙を\nえらんでね\n{m:0,32}{c:-352}×{c:0}：戻る\n",
+  "en": "{v:0}{d:16,24}{c:-336}✚{c:0}{m:4,0}Choose\nyour wallpaper!\n{m:0,32}{c:-352}×{c:0}{m:4,0}: Back\n"
+ },
+ {
+  "id": "comi2:25BE",
+  "ja": "{v:0}{d:16,16}{c:-352}○{c:0}{m:8,0}ドットをうつ\n{c:-352}×{c:0}{m:8,0}ドットをけす\n{c:-352}△{c:0}{m:8,0}グリッド\n{m:0,8}{c:-336}{SELECT}{c:0}{m:8,0}サンプル\n{c:-336}{START}{c:0}{m:8,0}終了\n",
+  "en": "{v:0}{d:16,16}{c:-352}○{c:0}{m:8,0}Draw a dot\n{c:-352}×{c:0}{m:8,0}Erase a dot\n{c:-352}△{c:0}{m:8,0}Grid\n{m:0,8}{c:-336}{SELECT}{c:0}{m:8,0}Sample\n{c:-336}{START}{c:0}{m:8,0}End\n"
+ },
+ {
+  "id": "comi2:2656",
+  "ja": "{v:0}{d:16,16}誰のメッセージを見る？…\n",
+  "en": "{v:0}{d:16,16}Whose message will you look at?...\n"
+ },
+ {
+  "id": "comi2:267C",
+  "ja": "{v:0}{d:16,16}誰のプロフィールを見る？…\n",
+  "en": "{v:0}{d:16,16}Whose profile will you look at?...\n"
+ },
+ {
+  "id": "comi2:26AA",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「なまえ」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Name\"!\n"
+ },
+ {
+  "id": "comi2:26D4",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「あだな」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Nickname\"!\n"
+ },
+ {
+  "id": "comi2:26FE",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「プロフィール」を編集するよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Edit your \"Profile\"!\n"
+ },
+ {
+  "id": "comi2:272E",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}編集するメッセージをえらんでね\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Choose a message to edit, okay?\n"
+ },
+ {
+  "id": "comi2:2760",
+  "ja": "{v:0}{d:16,16}プロフィールを削除\nしました\n",
+  "en": "{v:0}{d:16,16}The profile has been\ndeleted\n"
+ },
+ {
+  "id": "comi2:278A",
+  "ja": "{v:0}{d:16,16}メッセージを削除\nしました\n",
+  "en": "{v:0}{d:16,16}The message has been\ndeleted\n"
+ },
+ {
+  "id": "comi2:27B2",
+  "ja": "{v:0}{d:16,16}このプロフィールを\n削除しますか？\n　　はい　　いいえ\n{m:0,-16}{c:-352}　○　　　×",
+  "en": "{v:0}{d:16,16}Delete\nthis profile?\n{x:36}Yes{x:100}No\n{m:0,-16}{c:-352}{x:16}○{x:80}×"
+ },
+ {
+  "id": "comi2:280C",
+  "ja": "{v:0}{d:16,16}このメッセージを\n削除しますか？\n　　はい　　いいえ\n{m:0,-16}{c:-352}　○　　　×",
+  "en": "{v:0}{d:16,16}Delete\nthis message?\n{x:36}Yes{x:100}No\n{m:0,-16}{c:-352}{x:16}○{x:80}×"
+ },
+ {
+  "id": "comi2:2864",
+  "ja": "{v:0}{d:16,16}似顔絵をえらんでね\n　　　読込　　戻る\n{m:0,-16}{c:-352}　　○　　　×\n",
+  "en": "{v:0}{d:16,16}Choose a portrait, okay?\n{x:52}Load{x:116}Back\n{m:0,-16}{c:-352}{x:32}○{x:96}×\n"
+ },
+ {
+  "id": "comi2:28B2",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分のプロフィールをいろいろ\n編集することができるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can edit your own profile\nin all sorts of ways\n"
+ },
+ {
+  "id": "comi2:28FA",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}友人からもらったプロフィールを\n見ることができるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can look at the profiles\nyou got from your friends\n"
+ },
+ {
+  "id": "comi2:2940",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分のメッセージをいろいろ\n編集することができるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can edit your own messages\nin all sorts of ways\n"
+ },
+ {
+  "id": "comi2:2986",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}友人からもらったメッセージを\n見ることができるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}You can look at the messages\nyou got from your friends\n"
+ },
+ {
+  "id": "comi2:29CA",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}自分の好きなように似顔絵を\nかくことができるツールだよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}It's a tool for drawing portraits\njust the way you like\n"
+ },
+ {
+  "id": "comi2:2A14",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「ぷよコミ！」を終了して\nメニューにもどるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}End \"Puyo Comi!\"\nand go back to the menu\n"
+ },
+ {
+  "id": "comi2:2A56",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}あたらしく「ぷよコミ！」を\nはじめるよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Start \"Puyo Comi!\" afresh\n"
+ },
+ {
+  "id": "comi2:2A90",
+  "ja": "{v:-1}{d:16,16}{s:1}{clr}「ぷよコミ！」のデータをポケット\nステーションからロードするよ\n",
+  "en": "{v:-2}{d:16,16}{s:1}{clr}Load the \"Puyo Comi!\" data\nfrom the PocketStation\n"
+ },
+ {
+  "id": "demo1:2DC0",
+  "ja": "{b:1}{w:120}右と左であっちに\nうろうろ、こっち\nにうろうろ。{w:240}{clr}ボタンひとつで\nくるくる\n{m:40,0}まわります。\n{w:64}くるくるくるくる\nくる・・・{w:240}{clr}レバーを下に入れ\nると\n落っこちるのが速\nくなるよ。\n{w:32}でもあわてるな！{w:90}{clr}おんなじ色のぷよ\nが４匹くっつくと\n消えちゃいます。{w:120}{clr}上まで\n積み上がると、\n{w:32}ちっそくしちゃっ\nてゲームオーバー\nだぁ。{w:360}{clr}{w:120}連鎖、連鎖で\n高得点！{w:240}{clr}対戦モードだと、\n相手側のフィール\nドに　おじゃまぷ\nよを降らせます。\n{w:64}うれしいなぁ。\n{w:210}{clr}まずは２連鎖。{w:150}{clr}ほら、このとーり。{w:120}{clr}では、もう１回。{w:180}{clr}ばばーん！{w:180}{clr}もう１回やるよ。{w:570}{clr}ちゃんと覚えてね。{w:240}{clr}応用しだいで\n３連鎖にも４連鎖\nにもなっちゃう。{w:960}{clr}げげん！\n{w:64}おじゃまぷよが、\nぢゃまをするぅ。{w:180}{clr}おじゃまぷよは、\nおとなりぷよにつ\nられて消えるぞ！{w:120}{clr}",
+  "en": "{b:1}{v:-1}{w:120}Left and right, wander\nover there and wander\nover here.{w:240}{clr}With just one button,\nround and round\n{m:40,0}it turns.\n{w:64}Round and round,\nround and round...{w:240}{clr}Push the lever down\nand it falls faster.\n{w:32}But don't you panic!{w:90}{clr}Stick 4 Puyos of the same\ncolor together and they\ndisappear.{w:120}{clr}If they pile up\nto the top,\n{w:32}they suffocate and\nit's gaaame over.{w:360}{clr}{w:120}Chains and more chains\nfor a high score!{w:240}{clr}In versus mode, you make\nNuisance Puyos fall on\nyour opponent's field.\n{w:64}Oh, what a joooy.\n{w:210}{clr}First, a 2-chain.{w:150}{clr}See, just like thiiis.{w:120}{clr}Now, one more time.{w:180}{clr}Ta-daaa!{w:180}{clr}I'll do it one more time.{w:570}{clr}Remember it well, okay?{w:240}{clr}Used the right way,\nit can even turn into\na 3-chain or a 4-chain.{w:960}{clr}Gaaah!\n{w:64}The Nuisance Puyos\nare being a nuisaaance.{w:180}{clr}Nuisance Puyos go along\nwith the Puyos beside\nthem and disappear!{w:120}{clr}"
+ },
+ {
+  "id": "demo2:2DC0",
+  "ja": "{b:1}{w:120}右と左であっちに\nうろうろ、こっち\nにうろうろ。{w:240}{clr}ボタンひとつで\nくるくる\n{m:40,0}まわります。\n{w:64}くるくるくるくる\nくる・・・{w:240}{clr}レバーを下に入れ\nると\n落っこちるのが速\nくなるよ。\n{w:32}でもあわてるな！{w:90}{clr}おんなじ色のぷよ\nが４匹くっつくと\n消えちゃいます。{w:120}{clr}上まで\n積み上がると、\n{w:32}ちっそくしちゃっ\nてゲームオーバー\nだぁ。{w:360}{clr}{w:120}連鎖、連鎖で\n高得点！{w:240}{clr}対戦モードだと、\n相手側のフィール\nドに　おじゃまぷ\nよを降らせます。\n{w:64}うれしいなぁ。\n{w:210}{clr}まずは２連鎖。{w:150}{clr}ほら、このとーり。{w:120}{clr}では、もう１回。{w:180}{clr}ばばーん！{w:180}{clr}もう１回やるよ。{w:570}{clr}ちゃんと覚えてね。{w:240}{clr}応用しだいで\n３連鎖にも４連鎖\nにもなっちゃう。{w:960}{clr}げげん！\n{w:64}おじゃまぷよが、\nぢゃまをするぅ。{w:180}{clr}おじゃまぷよは、\nおとなりぷよにつ\nられて消えるぞ！{w:120}{clr}",
+  "en": "{b:1}{v:-1}{w:120}Left and right, wander\nover there and wander\nover here.{w:240}{clr}With just one button,\nround and round\n{m:40,0}it turns.\n{w:64}Round and round,\nround and round...{w:240}{clr}Push the lever down\nand it falls faster.\n{w:32}But don't you panic!{w:90}{clr}Stick 4 Puyos of the same\ncolor together and they\ndisappear.{w:120}{clr}If they pile up\nto the top,\n{w:32}they suffocate and\nit's gaaame over.{w:360}{clr}{w:120}Chains and more chains\nfor a high score!{w:240}{clr}In versus mode, you make\nNuisance Puyos fall on\nyour opponent's field.\n{w:64}Oh, what a joooy.\n{w:210}{clr}First, a 2-chain.{w:150}{clr}See, just like thiiis.{w:120}{clr}Now, one more time.{w:180}{clr}Ta-daaa!{w:180}{clr}I'll do it one more time.{w:570}{clr}Remember it well, okay?{w:240}{clr}Used the right way,\nit can even turn into\na 3-chain or a 4-chain.{w:960}{clr}Gaaah!\n{w:64}The Nuisance Puyos\nare being a nuisaaance.{w:180}{clr}Nuisance Puyos go along\nwith the Puyos beside\nthem and disappear!{w:120}{clr}"
+ },
+ {
+  "id": "rules1:4868",
+  "ja": "{b:0}{f:115,1}{f:116,0}落ちてくるぷよは\nレバーで左右に\nうごかせる。\n下にいれると\nはやく落とせる。{w:200}{clr}{f:115,2}{f:116,0}{w:16}ボタンをおすと\n回転する。\n右ボタンで右回転。\n左ボタンで左回転。{w:200}{clr}{f:115,3}{f:116,0}{w:16}ぷよは上下左右に\n４匹以上くっつくと\n消えちゃうよ。{w:200}{clr}{f:115,4}{f:116,0}{w:16}左から３列目に\nつみあげると\nゲームオーバーだ。{w:200}{clr}{f:115,5}{f:116,0}{w:16}ぷよを消すと\n相手におじゃまぷよ\nがふる。\n連鎖をいっぱい\nつくると、\nおじゃまぷよを\nいっぱい送れるぞ。{w:200}{clr}{f:115,6}{f:116,0}{w:16}おじゃまぷよは、\nふつうのぷよに\nつられて\n消えてしまう。{w:200}{clr}{f:115,7}{f:116,0}{w:16}固ぷよは１回では\n消えないんだ。{w:200}{clr}{f:115,8}{f:116,0}{w:16}でも、こうすれば\nいっぺんに\n消えてしまうぞ。{w:200}{clr}{f:115,9}{f:116,0}{w:16}得点ぷよは\nふつうに消えるけど\n点が入るんだ。{w:200}{clr}{f:115,0}",
+  "en": "{b:0}{f:115,1}{f:116,0}{v:-1}You can move\nthe falling Puyos\nleft and right\nwith the lever.\nPush it down to\ndrop them faster.{w:200}{clr}{f:115,2}{f:116,0}{w:16}Press a button\nto rotate them.\nRight button: right.\nLeft button: left.{w:200}{clr}{f:115,3}{f:116,0}{w:16}Stick 4 or more Puyos\ntogether, up, down,\nleft or right, and\nthey'll disappear!{w:200}{clr}{f:115,4}{f:116,0}{w:16}Pile them up in\nthe 3rd column from\nthe left, and\nit's game over.{w:200}{clr}{f:115,5}{f:116,0}{w:16}Clear Puyos and\nNuisance Puyos fall\non your opponent.\nMake lots of chains\nand you can send\nlots of\nNuisance Puyos!{w:200}{clr}{f:115,6}{f:116,0}{w:16}Nuisance Puyos\ndisappear along with\nnormal Puyos.{w:200}{clr}{f:115,7}{f:116,0}{w:16}Hard Puyos won't\ndisappear in one go.{w:200}{clr}{f:115,8}{f:116,0}{w:16}But do it like this,\nand they'll disappear\nall at once!{w:200}{clr}{f:115,9}{f:116,0}{w:16}Point Puyos\ndisappear normally,\nbut they give you\npoints.{w:200}{clr}{f:115,0}"
+ },
+ {
+  "id": "rules1:4B4A",
+  "ja": "{b:0}{f:115,10}{f:116,0}相手からの\nおじゃまぷよは\nこちらからの\nおじゃまぷよで\n打ち消すことが\nできるぞ。{w:200}{clr}{f:115,11}{f:116,0}{w:16}これが出てるときに\nぷよを消すと、\nたくさん\nおじゃまぷよを\n送れるぞ。{w:200}{clr}{f:115,12}{f:116,0}{w:16}こんな場合でも\nボタンを２回おすと\n上下が入れかわる。{w:200}{clr}{f:115,0}",
+  "en": "{b:0}{f:115,10}{f:116,0}{v:-1}You can cancel out\nyour opponent's\nNuisance Puyos\nwith Nuisance Puyos\nof your own!{w:200}{clr}{f:115,11}{f:116,0}{w:16}Clear Puyos while\nthis is showing,\nand you can send\nlots of\nNuisance Puyos!{w:200}{clr}{f:115,12}{f:116,0}{w:16}Even in a case\nlike this, press the\nbutton twice and top\nand bottom switch.{w:200}{clr}{f:115,0}"
+ },
+ {
+  "id": "rules2:484C",
+  "ja": "{b:0}{f:115,1}{f:116,0}落ちてくるぷよは\nレバーで左右に\nうごかせる。\n下にいれると\nはやく落とせる。{w:200}{clr}{f:115,2}{f:116,0}{w:16}ボタンをおすと\n回転する。\n右ボタンで右回転。\n左ボタンで左回転。{w:200}{clr}{f:115,3}{f:116,0}{w:16}ぷよは上下左右に\n４匹以上くっつくと\n消えちゃうよ。{w:200}{clr}{f:115,4}{f:116,0}{w:16}左から３列目に\nつみあげると\nゲームオーバーだ。{w:200}{clr}{f:115,5}{f:116,0}{w:16}ぷよを消すと\n相手におじゃまぷよ\nがふる。\n連鎖をいっぱい\nつくると、\nおじゃまぷよを\nいっぱい送れるぞ。{w:200}{clr}{f:115,6}{f:116,0}{w:16}おじゃまぷよは、\nふつうのぷよに\nつられて\n消えてしまう。{w:200}{clr}{f:115,7}{f:116,0}{w:16}固ぷよは１回では\n消えないんだ。{w:200}{clr}{f:115,8}{f:116,0}{w:16}でも、こうすれば\nいっぺんに\n消えてしまうぞ。{w:200}{clr}{f:115,9}{f:116,0}{w:16}得点ぷよは\nふつうに消えるけど\n点が入るんだ。{w:200}{clr}{f:115,0}",
+  "en": "{b:0}{f:115,1}{f:116,0}{v:-1}You can move\nthe falling Puyos\nleft and right\nwith the lever.\nPush it down to\ndrop them faster.{w:200}{clr}{f:115,2}{f:116,0}{w:16}Press a button\nto rotate them.\nRight button: right.\nLeft button: left.{w:200}{clr}{f:115,3}{f:116,0}{w:16}Stick 4 or more Puyos\ntogether, up, down,\nleft or right, and\nthey'll disappear!{w:200}{clr}{f:115,4}{f:116,0}{w:16}Pile them up in\nthe 3rd column from\nthe left, and\nit's game over.{w:200}{clr}{f:115,5}{f:116,0}{w:16}Clear Puyos and\nNuisance Puyos fall\non your opponent.\nMake lots of chains\nand you can send\nlots of\nNuisance Puyos!{w:200}{clr}{f:115,6}{f:116,0}{w:16}Nuisance Puyos\ndisappear along with\nnormal Puyos.{w:200}{clr}{f:115,7}{f:116,0}{w:16}Hard Puyos won't\ndisappear in one go.{w:200}{clr}{f:115,8}{f:116,0}{w:16}But do it like this,\nand they'll disappear\nall at once!{w:200}{clr}{f:115,9}{f:116,0}{w:16}Point Puyos\ndisappear normally,\nbut they give you\npoints.{w:200}{clr}{f:115,0}"
+ },
+ {
+  "id": "rules2:4B2E",
+  "ja": "{b:0}{f:115,10}{f:116,0}相手からの\nおじゃまぷよは\nこちらからの\nおじゃまぷよで\n打ち消すことが\nできるぞ。{w:200}{clr}{f:115,11}{f:116,0}{w:16}これが出てるときに\nぷよを消すと、\nたくさん\nおじゃまぷよを\n送れるぞ。{w:200}{clr}{f:115,12}{f:116,0}{w:16}こんな場合でも\nボタンを２回おすと\n上下が入れかわる。{w:200}{clr}{f:115,0}",
+  "en": "{b:0}{f:115,10}{f:116,0}{v:-1}You can cancel out\nyour opponent's\nNuisance Puyos\nwith Nuisance Puyos\nof your own!{w:200}{clr}{f:115,11}{f:116,0}{w:16}Clear Puyos while\nthis is showing,\nand you can send\nlots of\nNuisance Puyos!{w:200}{clr}{f:115,12}{f:116,0}{w:16}Even in a case\nlike this, press the\nbutton twice and top\nand bottom switch.{w:200}{clr}{f:115,0}"
+ }
+]
