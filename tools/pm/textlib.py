@@ -21,6 +21,7 @@ sys.path.insert(0,os.path.dirname(__file__))
 from charmap import D
 COMMON={0x4b:'<4B>',0x4c:'^',0x4e:'/',0x4f:'/',0x51:'|',0x52:'<PLAYER>',0x53:'<RIVAL>',0x54:'ポケモン',0x55:'\\',
         0x56:'……',0x59:'<TARGET>',0x5a:'<USER>',0x5b:'パソコン',0x5c:'わざマシン',0x5d:'トレーナー',0x5e:'ロケットだん'}
+BLUE=dict(COMMON); BLUE[0x4a]='が　'        # Blue and Yellow
 GEN2=dict(COMMON); GEN2.update({0x4a:'が　',0x24:'は　',0x25:'の　',0x1f:'を　',0x1d:'に　',0x1e:'って',0x35:'ばん　どうろ',
         0x36:'わたし',0x37:'ここは　',0x38:'<RED>',0x39:'<GREEN>',0x22:'た!',0x23:'こうげき',0x3f:'<ENEMY>',0x49:'<MOM>'})
 CRYS=dict(GEN2); CRYS[0x14]='<PLAYERKUN>'
@@ -31,7 +32,7 @@ CMD1={1:('RAM',2),2:('BCD',3),3:('MOVE',2),4:('BOX',4),5:('LOW',0),6:('BUTTON',0
       0x12:('SFX12',0),0x13:('SFX13',0),0x14:('SFX14',0),0x15:('SFX15',0),0x16:('SFX16',0)}
 CMD2={k:v for k,v in CMD1.items() if k<0x14}; CMD2[0x14]=('BUF',1); CMD2[0x15]=('DAY',0)
 GAMES={'red':'aka.gb','green':'midori.gb','blue':'ao.gb','yellow':'pikachu.gb','gold':'kin.gbc','silver':'gin.gbc','crystal':'crystal.gbc'}
-def codes(game): return CRYS if game=='crystal' else GEN2 if game in('gold','silver') else COMMON
+def codes(game): return CRYS if game=='crystal' else GEN2 if game in('gold','silver') else BLUE if game in('blue','yellow') else COMMON
 def cmds(game): return CMD2 if game in('gold','silver','crystal') else CMD1
 def chars(d,o,C,extra=()):
     """decode characters up to a terminator -> (text, end code, offset after, count of kana) or None"""
