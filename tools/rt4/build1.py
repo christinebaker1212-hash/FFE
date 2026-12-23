@@ -92,6 +92,10 @@ def main(src,out,strings=True):
     assert not bad,[(x[0],hex(x[1]),hex(x[2]),x[3]) for x in bad]
     for k in OVL:
         s,z=tab[int(k)]; assert len(M[k].d)==z; d.write(PCK_LBA+s,bytes(M[k].d))
+    if strings:
+        import re,sample1
+        tt=re.search(r'term_text\[\]\[20\]=\{(.*?)\};',open(os.path.join(H,'engine.c')).read())[1]; terms={x:bytes((1,i+1)) for i,x in enumerate(re.findall('"(.*?)"',tt))}
+        for c,k in sample1.CARDS.items(): s,z=tab[k]; r=sample1.card(c,d.read(PCK_LBA+s,z),terms); assert len(r)==z; d.write(PCK_LBA+s,r)
     n=len(exe.d)//2048; d.write(DUMMY_LBA,bytes(exe.d),sub=1)
     d.dirent('/SLPS_028.61;1',DUMMY_LBA,len(exe.d)); d.dirent('/DUMMY.;1',DUMMY_LBA+n,DUMMY_SIZE-n*2048)
     open(out,'wb').write(d.d); print(out,hashlib.sha1(d.d).hexdigest())
