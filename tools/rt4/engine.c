@@ -170,6 +170,29 @@ u32 rt_draw(s32 x,s32 y,const u16 *k,u32 *env,u32 maxcols){
 }
 u32 rt_draw_mono(s32 x,s32 y,const u16 *k,u32 *env,u32 maxcols){ u32 r; mono=1; r=rt_draw(x,y,k,env,maxcols); mono=0; return r; }
 
+/* ---- button captions (0x80016ef8) ----
+   The game cuts them out of a picture with room for a few kanji; they are drawn as text here.
+   The codes stay compiled; they are made again when the glyph cache was cleared in between. */
+static const u8 cap_text[][16]={"","","Kanji","Back","Cancel","Test Play","Confirm","Delete","Preview","","","Next","Exit","Menu","Editor Settings","Copy","Paste","Cut","Parts"};
+#define CAPS 19
+static u16 cap_codes[CAPS][17];
+static u32 cap_ok(const u16 *k,const u8 *s){
+    u32 st; if(!*k) return 0;
+    for(;*s;s++,k++){ if(*s==' '){ if(*k!=0xfffc) return 0; continue; } if(*k>=0x2f4 || CACHE[*k*2]!=*s) return 0; st=CACHE[*k*2+1]; if(st<0x400 || !(st&0x3ff)) return 0; }
+    return *k==0xffff;
+}
+/* returns the x coordinate behind the caption, or 0x80000000 for the captions that stay pictures */
+s32 rt_caption(u32 *ot,u32 prio,s32 x,u32 yi){
+    u32 i=yi>>16,env[2],px=0; const u8 *s; u16 *k;
+    if(i>=CAPS || !cap_text[i][0]) return 0x80000000;
+    s=cap_text[i]; k=cap_codes[i];
+    if(!cap_ok(k,s) && !((u32(*)(const u8*,u16*))0x8005cd74)(s,k)) k[0]=0;
+    env[1]=ot[1]+(prio&0xffff)*4;
+    x=(s16)x; if(k[0]) rt_draw(x,(s16)yi,k,env,40);
+    for(;*s;s++) px+=font_adv[*s-0x20];
+    return x+px+1;
+}
+
 /* ---- compiled text of open menus (0x80096fb0) ----
    The game gives each of 8 menus a fixed 468-code share. English needs more in long lists, so
    shares are now handed out back to back: a new menu starts after the highest one in use. */

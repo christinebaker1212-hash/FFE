@@ -105,6 +105,24 @@ rt_norm2:
  lw $a1,0x1c($sp)
  j 0x80195940
  nop
+.globl rt_caphook
+rt_caphook:
+ sll $v0,$s0,16
+ andi $a3,$s5,0xffff
+ or $a3,$a3,$v0
+ move $a0,$s7
+ move $a1,$s6
+ jal rt_caption
+ move $a2,$s3
+ lui $v1,0x8000
+ bne $v0,$v1,1f
+ sll $s0,$s0,2
+ lui $v0,0x8009
+ lw $v0,0x6620($v0)
+ j 0x80017010
+ nop
+1: j 0x80017090
+ move $s3,$v0
 .data
 '''+by('title_met',title_met())+by('font_cells',font_cells)+by('font_adv',bytes(font_adv))+by('pool',extra)+'.align 2\n')
     sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))
