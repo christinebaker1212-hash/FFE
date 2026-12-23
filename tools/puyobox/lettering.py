@@ -85,13 +85,19 @@ def draw(a, text, font='lilita-one', bg=None, layers=None, style=None, pad=0, mo
         src = a; a = np.where(K, mode(a[~K]) if bg is None else bg, a)
     B, O, F = style or learn(a, bg, layers); t = len(O) + pad
     if mono:
-        L = text.split('\n'); lh = h / len(L); s = k.get('size', 14)
-        while max((f := ImageFont.truetype(os.path.join(HERE, font + '.ttf'), s)).getlength(q) for q in L) > w - 2 * t - 1: s -= 1
-        im = Image.new('1', (w, h), 0); d = ImageDraw.Draw(im); d.fontmode = '1'; adv = lambda c: max(1, round(f.getlength(c)))
+        L = text.split('\n'); lh = h / len(L); m = np.zeros((h, w), bool)
+        if 'size' in k:                                 # another size: hinted black and white letters
+            f = ImageFont.truetype(os.path.join(HERE, font + '.ttf'), k['size']); im = Image.new('1', (w, h), 0); d = ImageDraw.Draw(im); d.fontmode = '1'
+            for i, q in enumerate(L): assert f.getlength(q) <= w - 2 * len(O) + 1, q; d.text((round((w - f.getlength(q)) / 2), round(i * lh + lh / 2 + k.get('drop', 0))), q, font=f, fill=1, anchor='lm')
+            m = np.asarray(im); L = []
+        import fftext                                   # else the 14 pixel letters of the text engine, without grey
+        wid = lambda c: fftext.SPACE if c == ' ' else fftext.WID[c]; sp = k.get('space', 0)
         for i, q in enumerate(L):
-            W = sum(map(adv, q)); x = round({'c': (w - W) / 2, 'l': len(O), 'r': w - W - len(O)}[k.get('align', 'c')])
-            for c in q: d.text((x, round(i * lh + lh / 2 + k.get('drop', 0))), c, font=f, fill=1, anchor='lm'); x += adv(c)
-        m = np.asarray(im)
+            W = sum(wid(c) + sp for c in q) - sp; assert W <= w - 2 * len(O) + 1, (q, W, w); x = round({'c': (w - W) / 2, 'l': len(O), 'r': w - W - len(O)}[k.get('align', 'c')]); y = round(i * lh + (lh - 16) / 2) + k.get('drop', 0)
+            for c in q:
+                if c != ' ':
+                    z = np.asarray(fftext.G[c][1]).astype(int)[:, :wid(c)] > k.get('cut', 105); X0 = max(0, -x); y0 = max(0, -y); y1 = min(16, h - y); m[y + y0:y + y1, x:x + z.shape[1]] |= z[y0:y1, :w - x]
+                x += wid(c) + sp
     else:
         g, s = shape(text, w - 2 * t, h - 2 * t, font, **k); m = np.zeros((h, w), bool); c = np.zeros((h, w)); c[t:h - t, t:w - t] = reduce(g); m = c > .5
     o = np.full_like(a, B)

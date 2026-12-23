@@ -107,7 +107,7 @@
  {
   "id": "MM_SPR:mode5",
   "ja": "ぷよにうもれた宝箱を消す\nスピードを競うモードだよ。",
-  "en": "A race to be the first to clear\ntreasure chests buried in Puyo."
+  "en": "A race to be the first to clear\ntreasure chests buried in Puyos."
  },
  {
   "id": "MM_SPR:mode6",
@@ -117,7 +117,7 @@
  {
   "id": "MM_SPR:mode7",
   "ja": "ぷよにうもれた宝箱を消す\nスピードを競うモードだよ。",
-  "en": "A race to be the first to clear\ntreasure chests buried in Puyo."
+  "en": "A race to be the first to clear\ntreasure chests buried in Puyos."
  },
  {
   "id": "BOXPARTS:title",
@@ -288,7 +288,7 @@
  {
   "id": "MOPT:h_rot",
   "ja": "ぷよを回す方向を変更できます。",
-  "en": "You can change which way the Puyo turn."
+  "en": "You can change which way the Puyos turn."
  },
  {
   "id": "MOPT:h_sound",
@@ -354,5 +354,235 @@
   "id": "KANBAN:bomb",
   "ja": "ばくだんぷよぷよ通",
   "en": "Bomb Puyo Puyo Tsu"
+ },
+ {
+  "id": "WORD:win",
+  "ja": "やった!",
+  "en": "Yay!"
+ },
+ {
+  "id": "WORD:lose",
+  "ja": "ばたんきゅ〜",
+  "en": "Ker-\nplop..."
+ },
+ {
+  "id": "WORD:all",
+  "ja": "全消し!",
+  "en": "All Clear!"
+ },
+ {
+  "id": "WORD:break",
+  "ja": "きゅうけい",
+  "en": "Break"
+ },
+ {
+  "id": "WORD:normal",
+  "ja": "通常ルール",
+  "en": "Normal Rules"
+ },
+ {
+  "id": "WORD:point",
+  "ja": "得点ぷよ",
+  "en": "Point Puyo"
+ },
+ {
+  "id": "WORD:hard1",
+  "ja": "かたぷよ１",
+  "en": "Hard Puyo 1"
+ },
+ {
+  "id": "WORD:hard2",
+  "ja": "かたぷよ２",
+  "en": "Hard Puyo 2"
+ },
+ {
+  "id": "WORD:offset",
+  "ja": "相殺",
+  "en": "Offset"
+ },
+ {
+  "id": "WORD:wins",
+  "ja": "かちぼし",
+  "en": "Wins"
+ },
+ {
+  "id": "WORD:hint",
+  "ja": "このステージでは\nヒントが出るよ。",
+  "en": "You'll get hints\non this stage."
+ },
+ {
+  "id": "WORD:chain",
+  "ja": "れんさ",
+  "en": "chain"
+ },
+ {
+  "id": "LEVEL:mildest",
+  "ja": "激甘",
+  "en": "Mildest"
+ },
+ {
+  "id": "LEVEL:mild",
+  "ja": "甘口",
+  "en": "Mild"
+ },
+ {
+  "id": "LEVEL:medium",
+  "ja": "中辛",
+  "en": "Medium"
+ },
+ {
+  "id": "LEVEL:spicy",
+  "ja": "辛口",
+  "en": "Spicy"
+ },
+ {
+  "id": "LEVEL:spiciest",
+  "ja": "激辛",
+  "en": "Spiciest"
+ },
+ {
+  "id": "STYLE:puyo",
+  "ja": "ぷよ",
+  "en": "Puyo"
+ },
+ {
+  "id": "STYLE:tsu",
+  "ja": "通",
+  "en": "Tsu"
+ },
+ {
+  "id": "STYLE:yon",
+  "ja": "よ〜ん",
+  "en": "Yo~n"
+ },
+ {
+  "id": "TEAM:A",
+  "ja": "Ａチーム",
+  "en": "Team A"
+ },
+ {
+  "id": "TEAM:B",
+  "ja": "Ｂチーム",
+  "en": "Team B"
+ },
+ {
+  "id": "TEAM:C",
+  "ja": "Ｃチーム",
+  "en": "Team C"
+ },
+ {
+  "id": "TEAM:D",
+  "ja": "Ｄチーム",
+  "en": "Team D"
+ },
+ {
+  "id": "TEAM:R",
+  "ja": "ランダム",
+  "en": "Random"
+ },
+ {
+  "id": "G_MESS:00",
+  "ja": "がーんっ！　せっかくクリア",
+  "en": "Whaaat?! I finally clear it,"
+ },
+ {
+  "id": "G_MESS:01",
+  "ja": "したのにこれだけ？",
+  "en": "and this is all I get?"
+ },
+ {
+  "id": "G_MESS:02",
+  "ja": "とほほ～。",
+  "en": "Boo-hoo-hoo..."
+ },
+ {
+  "id": "G_MESS:03",
+  "ja": "よのなかやっぱり甘くないね。",
+  "en": "I guess the world isn't so mild after all."
+ },
+ {
+  "id": "G_MESS:04",
+  "ja": "うーん…それじゃこんどは",
+  "en": "Hmm... Well then, next up,"
+ },
+ {
+  "id": "G_MESS:05",
+  "ja": "中辛コースにチャレンジだ！",
+  "en": "I'm taking on the Medium Course!"
+ },
+ {
+  "id": "G_MESS:06",
+  "ja": "ヤッホー！",
+  "en": "Yahoo!"
+ },
+ {
+  "id": "G_MESS:07",
+  "ja": "中辛コース　クリア！",
+  "en": "Medium Course clear!"
+ },
+ {
+  "id": "G_MESS:08",
+  "ja": "これでボクもぷよらーとして",
+  "en": "So does this make me"
+ },
+ {
+  "id": "G_MESS:09",
+  "ja": "いちにんまえかな？",
+  "en": "a full-fledged Puyoer?"
+ },
+ {
+  "id": "G_MESS:10",
+  "ja": "ぐぐー！",
+  "en": "Gu-guu!"
+ },
+ {
+  "id": "G_MESS:11",
+  "ja": "つぎは辛口コースだね。",
+  "en": "Next is the Spicy Course, then."
+ },
+ {
+  "id": "G_MESS:12",
+  "ja": "よーし　ガンバルぞぉ！",
+  "en": "All riiight, I'm gonna give it my best!"
+ },
+ {
+  "id": "G_MESS:13",
+  "ja": "ウ～～～～ッ　やったぁ！！",
+  "en": "Mmmmmm... I did iiit!!"
+ },
+ {
+  "id": "G_MESS:14",
+  "ja": "うーん　ボクってすごいっ！",
+  "en": "Wow, I am just amazing!"
+ },
+ {
+  "id": "G_MESS:15",
+  "ja": "でも　こんなでっかいトロフィー",
+  "en": "But this trophy is so huge,"
+ },
+ {
+  "id": "G_MESS:16",
+  "ja": "かかえきれないよ。",
+  "en": "I can't get my arms around it."
+ },
+ {
+  "id": "G_MESS:17",
+  "ja": "…ところでカーくん。",
+  "en": "...By the way, Kaa-kun."
+ },
+ {
+  "id": "G_MESS:18",
+  "ja": "ぐ？",
+  "en": "Gu?"
+ },
+ {
+  "id": "G_MESS:19",
+  "ja": "…この大会っていったい",
+  "en": "...What in the world was"
+ },
+ {
+  "id": "G_MESS:20",
+  "ja": "なんなんだろうね？",
+  "en": "this tournament, anyway?"
  }
 ]

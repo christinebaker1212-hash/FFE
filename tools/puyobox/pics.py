@@ -185,8 +185,10 @@ def titlea(a, S):
 
 def ramp(a, text, x, y, w, h, levels, font='roboto-condensed-700', size=13, dy=0):
     """fills a box with levels[0] and writes text centred in it, from levels[0] to levels[-1]"""
-    f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), size); im = L.Image.new('L', (w, h), 0); assert f.getlength(text) <= w, text
-    L.ImageDraw.Draw(im).text((round((w - f.getlength(text)) / 2), h // 2 + dy), text, font=f, fill=255, anchor='lm'); a[y:y + h, x:x + w] = np.array(levels)[np.round(np.asarray(im) / 255 * (len(levels) - 1)).astype(int)]
+    f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), size); im = L.Image.new('L', (w, h), 0); n = f.getlength(text)
+    if n <= w: L.ImageDraw.Draw(im).text((round((w - n) / 2), h // 2 + dy), text, font=f, fill=255, anchor='lm')
+    else: z = L.Image.new('L', (int(n) + 1, h), 0); L.ImageDraw.Draw(z).text((0, h // 2 + dy), text, font=f, fill=255, anchor='lm'); assert n < w * 1.4, text; im = z.resize((w, h), L.Image.LANCZOS)
+    im = im.point(lambda v: min(255, int(v * 1.15))); a[y:y + h, x:x + w] = np.array(levels)[np.round(np.asarray(im) / 255 * (len(levels) - 1)).astype(int)]
 
 
 @pic('FIL_GRP.VDD', 'MCRD01', 128)
@@ -209,6 +211,117 @@ def kanban(a, S):
     return P.done()
 
 
+# ---- pictures redrawn from their indices alone: outline layers and fill are read from the Japanese letters ----
+BIG = dict(font='baloo-2-800'); LINE = dict(font='roboto-condensed-500', mono=True); PLATE = dict(LINE, keep=0); SOFT = dict(font='baloo-2-800', bg=0)
+WIN = ('win', dict(BIG, tall=1.15)); LOSE = ('lose', dict(BIG, tall=1.1)); ALL = ('all', dict(BIG, bg=0, tall=1.3)); BREAK = ('break', dict(BIG, bg=0, layers=1, tall=1.2))
+
+
+def table(name, stride, items, *arcs):
+    """registers a picture whose words stand in the given boxes: (key, x, y, w, h, options); keys are looked up as WORD:key"""
+    def f(a, S):
+        for key, x, y, w, h, k in items:
+            k = dict(k); post = k.pop('post', None); a[y:y + h, x:x + w] = L.draw(a[y:y + h, x:x + w].copy(), T('WORD:' + key), **k)
+        return a
+    for arc in arcs: PICS.append((arc, name, stride, 4, f))
+
+
+RULES = [('normal', 80, 64, 80, 16, PLATE), ('point', 160, 64, 64, 16, PLATE), ('hard2', 80, 88, 80, 16, PLATE), ('offset', 160, 88, 32, 16, dict(PLATE, size=12))]
+FACES = [(WIN[0], 0, 0, 96, 48, WIN[1]), (LOSE[0], 96, 0, 96, 60, LOSE[1]), (ALL[0], 0, 64, 80, 24, ALL[1])]
+table('BATAN2', 128, FACES + RULES + [(BREAK[0], 80, 104, 64, 24, BREAK[1]), ('hard1', 0, 112, 80, 16, PLATE)], 'PUYO2/PP2_GRP.VDD')
+table('BATAN2', 128, FACES + RULES + [(BREAK[0], 80, 104, 64, 24, BREAK[1])], 'PUYO1/PP1_GRP.VDD')
+table('BATAN2', 128, FACES + RULES, 'QUEST/RPG_GRP.VDD')
+table('BATAN2', 128, FACES + [(BREAK[0], 80, 64, 64, 24, BREAK[1]), ('offset', 48, 88, 32, 16, dict(PLATE, size=12))], 'GOCHA1/TUU_GRP.VDD')
+table('BATAN', 128, [('win', 0, 8, 96, 56, WIN[1]), ('lose', 96, 8, 96, 64, LOSE[1]), ('wins', 96, 72, 64, 16, LINE), ('break', 160, 72, 48, 16, BREAK[1])], 'PUYO1/PP1_GRP.VDD')
+table('BATAN', 128, [('win', 0, 8, 96, 56, WIN[1]), ('lose', 96, 8, 96, 64, LOSE[1]), ('wins', 96, 72, 64, 16, LINE)], 'PUYO2/PP2_GRP.VDD')
+table('BATAM', 84, [('win', 0, 0, 64, 32, WIN[1]), ('lose', 64, 0, 64, 40, LOSE[1]), ('all', 0, 48, 56, 16, dict(ALL[1], tall=1.1)), ('break', 56, 40, 64, 24, BREAK[1]), ('offset', 0, 64, 32, 16, dict(PLATE, size=12))], 'MINPUYO/MIN_GRP.VDD', 'HORI4/HORI4GRP.VDD')
+
+
+def com_font(name_arc, small_break=None, chain=(), hint=False, big_break=None):
+    """the common letters: the tiny word under a chain counter, "break" and the hint of the first stages"""
+    def f(a, S):
+        for bx in (small_break, big_break):
+            if bx: x, y, w, h = bx; a[y:y + h, x:x + w] = L.draw(a[y:y + h, x:x + w].copy(), T('WORD:break'), **BREAK[1])
+        for x, w in chain:
+            g = CHAINS[w]; a[0:8 if w == 24 else 8, x:x + w] = np.where(np.isin(a[0:8, x:x + w], range(16)), 0, 0); h = len(g); y0 = 1 if w == 24 else 2
+            for y, r in enumerate(g):
+                for i, c in enumerate(r):
+                    if c == '#':
+                        a[y0 + y, x + i] = 6 if w == 24 else 5
+            for y in range(7, 0, -1):                    # shadow one pixel down and right
+                for i in range(w - 1, 0, -1):
+                    if a[y, x + i] == 0 and a[y - 1, x + i - 1] in (5, 6): a[y, x + i] = 2 if w == 24 else 1
+        if hint:
+            for i, t in enumerate(T('WORD:hint').split('\n')): a[64 + 16 * i:80 + 16 * i, :96] = L.draw(a[64 + 16 * i:80 + 16 * i, :96].copy(), t, **dict(LINE, align='l'))
+        return a
+    PICS.append((name_arc, 'COM_FONT', 128, 4, f))
+
+
+CHAINS = {24: ['....#........#.....', '....#..............', '.##.##...##..#.##..', '#...#.#.#.#..#.#.#.', '#...#.#.#.#..#.#.#.', '.##.#.#..###.#.#.#.'],
+          16: ['..#.......#.....', '..#.............', '##.##..##.#.##..', '#.#.#.#.#.#.#.#.', '#.#.#.#.#.#.#.#.', '##.#.#.##.#.#.#.']}
+com_font('PUYO1/PP1_GRP.VDD', (206, 64, 50, 16), [(216, 24)], True); com_font('PUYO2/PP2_GRP.VDD', (206, 64, 50, 16), [(216, 24)], True)
+com_font('QUEST/RPG_GRP.VDD', (206, 64, 50, 16), [(216, 24)], big_break=(0, 64, 64, 24)); com_font('GOCHA1/TUU_GRP.VDD', None, [(176, 24), (152, 16)]); com_font('GOCHA2/GOTY_GRP.VDD', None, [(176, 24), (152, 16)])
+com_font('MINPUYO/MIN_GRP.VDD', None, [(152, 16)])
+
+
+def word(a, key, x, y, w, h, fill, edge=1, size=12, font='roboto-condensed-500', dy=0):
+    """one word in a single colour with an outline, centred"""
+    f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), size); im = L.Image.new('1', (w, h), 0); d = L.ImageDraw.Draw(im); d.fontmode = '1'; t = T(key); n = f.getlength(t); assert n <= w, (t, n, w)
+    d.text((round((w - n) / 2), h // 2 + dy), t, font=f, fill=1, anchor='lm'); m = np.asarray(im); z = np.zeros((h, w), 'u1'); z[L.grow(m, 1.5)] = edge; z[m] = fill; a[y:y + h, x:x + w] = z
+
+
+LEVELS = 'mildest mild medium spicy spiciest'.split(); STYLES = 'puyo tsu - yon'.split()
+
+
+def logos(a, y):
+    """the small logos of the three styles written in kana (the third, SUN, is in Latin letters)"""
+    for i, (k, c) in enumerate((('puyo', 3), ('tsu', 8), ('-', 0), ('yon', 3))):
+        if c: word(a, 'STYLE:' + k, 72 if y == 80 else 0, y + 16 * i, 32, 16, c, 1, 13, 'baloo-2-800', 1)
+
+
+@pic('GOCHA1/TUU_GRP.VDD', 'LV_MENU2', 120)
+def lv_menu2(a, S):
+    for i, k in enumerate(LEVELS): word(a, 'LEVEL:' + k, 112, 16 * i, 40, 16, 9); word(a, 'LEVEL:' + k, 152, 16 * i, 40, 16, 7)
+    for i, k in enumerate(STYLES):
+        if k != '-': word(a, 'STYLE:' + k, 104, 80 + 16 * i, 48, 16, 5, size=15); word(a, 'STYLE:' + k, 152, 80 + 16 * i, 48, 16, 15, size=15)
+    logos(a, 80); return a
+
+
+@pic('MINPUYO/MIN_GRP.VDD', 'LV_MENU', 108)
+def lv_menu(a, S):
+    """as above for four players; the levels get wider sprites: see WIDER"""
+    a[0:80, 88:136] = 0
+    for i, k in enumerate(LEVELS): (x, y), (u, v) = WIDER[0][i], WIDER[1][i]; word(a, 'LEVEL:' + k, x, y, 40, 16, 9); word(a, 'LEVEL:' + k, u, v, 40, 15, 7)
+    for i, k in enumerate('ABCDR'): word(a, 'TEAM:' + k, 136, 16 * i, 40, 16, 7); word(a, 'TEAM:' + k, 176, 16 * i, 40, 16, 15)
+    for i, k in enumerate(STYLES):
+        if k != '-': word(a, 'STYLE:' + k, 32, 104 + 16 * i, 40, 16, 5); word(a, 'STYLE:' + k, 72, 104 + 16 * i, 40, 16, 15)
+    logos(a, 104); return a
+
+
+WIDER = [[(88, 16 * i) for i in range(5)], [(112, 108 + 15 * i) for i in range(4)] + [(152, 108)]]
+
+
+def widen(C):
+    """the level names of the four player games: sprites of 40 instead of 24 pixels, same centre"""
+    for e in ('MINPUYO', 'HORI4'):
+        d = C.exe(e).d
+        for u, new, h in ((88, WIDER[0], 16), (112, WIDER[1], 15)):
+            old = b''.join(struct.pack('<4H2h', u, 16 * i, 24, 16, 0, 0) for i in range(5)); assert d.count(old) == 1, e; o = d.find(old)
+            d[o:o + 60] = b''.join(struct.pack('<4H2h', x, y, 40, h, 8, 0) for x, y in new)
+
+
+@pic('GOCHA1/TUU_GRP.VDD', 'ED_MODE', 16)
+def ed_mode(a, S):
+    for i, k in enumerate(('mild', 'medium', 'spicy')): ramp(a, T('LEVEL:' + k), 0, 16 * i, 32, 16, [1, 1, 3, 5, 7, 9, 0xc, 0xf], size=12)
+    return a
+
+
+@pic('GOCHA1/TUU_GRP.VDD', 'G_MESS', 256)
+def g_mess(a, S):
+    """Arle's lines after the three courses, one sprite of 256 pixels per line"""
+    for i in range(21): small(a, T('G_MESS:%02d' % i), i // 16 * 256, i % 16 * 16, 256)
+    return a
+
+
 def build(C, only=None):
     TEXT.update({r['id']: r for r in rows('pics')}); S = Source(C); done = {}; src = {}
     for arc, name, stride, bpp, fn in PICS:
@@ -222,4 +335,5 @@ def build(C, only=None):
             if h not in done:
                 name, stride, bpp, fn = src[h]; n = len(o) // stride * stride; r = fn(L.unpack(o, stride, bpp), S); done[h] = L.pack(np.asarray(r), bpp) + o[n:]; assert len(done[h]) == len(o)
             A.set(i, done[h])
+    if not only: widen(C)
     return done
