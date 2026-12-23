@@ -14,6 +14,33 @@ class Disc:
         return b''.join(s.user(lba + i) for i in range((size + 2047) // 2048))[:size]
     def raw_xa(s, lba, nsec):
         return b''.join(bytes(s.d[(lba + i) * SEC + 24:(lba + i) * SEC + 24 + 2324]) for i in range(nsec))
+    def write(s, lba, data, sub=None):
+        """store data as form 1 sectors; sub=None keeps the subheaders, else file sectors get 08 .. 89"""
+        import ecc
+        n = (len(data) + 2047) // 2048
+        for i in range(n):
+            o = (lba + i) * SEC; sec = bytearray(s.d[o:o + SEC]); new = data[i * 2048:i * 2048 + 2048].ljust(2048, b'\0')
+            if sub is None:
+                assert not sec[18] & 0x20, 'form 2 sector %d' % (lba + i)
+                if sec[24:2072] == new: continue
+            else:
+                h = b'\0\0\x89\0' if i == n - 1 else b'\0\0\x08\0'
+                sec[16:24] = h + h
+            sec[24:2072] = new
+            s.d[o:o + SEC] = ecc.fix(sec)
+    def patch(s, lba, off, data):
+        """overwrite bytes inside a file"""
+        a = off // 2048; b = (off + len(data) + 2047) // 2048
+        d = bytearray(s.read(lba + a, (b - a) * 2048)); d[off - a * 2048:off - a * 2048 + len(data)] = data
+        s.write(lba + a, bytes(d))
+    def dirent(s, path, lba=None, size=None):
+        """change a file's extent in its directory record (both byte orders)"""
+        for nm, el, es, fl, off in s.walk():
+            if nm == path:
+                if lba is not None: s.patch(0, off + 2, struct.pack('<I', lba) + struct.pack('>I', lba))
+                if size is not None: s.patch(0, off + 10, struct.pack('<I', size) + struct.pack('>I', size))
+                return
+        raise KeyError(path)
     def walk(s):
         pvd = s.user(16)
         assert pvd[1:6] == b'CD001'
