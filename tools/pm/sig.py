@@ -2,7 +2,7 @@
 The instructions of the reference version are matched with their 16-bit operands left open."""
 import re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import dis
+import gbdis as dis
 def pattern(d,o,n,loose=False):
     p=b'';e=o+n
     while o<e:

@@ -1,0 +1,210 @@
+"""Build the English version of one of the seven games.
+
+  python3 tools/pm/build.py GAME ja|loc ROMDIR OUTDIR
+
+ja = names translated from the Japanese, loc = localized Pokémon and move names.
+The source ROM is read only; the result is written to OUTDIR/GAME-ja.gb(c).
+"""
+import sys,os,re,json,collections,hashlib
+H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,'../..'); sys.path.insert(0,H)
+import textlib as T, asm, enc, sig, apply as A
+SHA={'red':'ef74c79cded14204ac79e77f4964d9cb25003120','green':'4b97cd44aa3f0dd290bfe7b3ac17b7bd8270897b','blue':'0da501e3e5c51ab8fef55b092dcdd7e6b050e424',
+ 'yellow':'a40298a8123613ee60cd7aab204d788b8425976e','gold':'a222402235d484ee8e39f3f31bae57cf13daf585','silver':'a11d5ddc26eb826086593f82370b15d16404d33e','crystal':'95127b901bbce2407daf43cce9f45d4c27ef635d'}
+PM=lambda *p: os.path.join(R,'script/pokemon',*p)
+NAMES=json.load(open(PM('names.json')))
+# codes PlaceString hands to the engine
+cT,cU,cV,cNOP=0x20,0x21,0x22,0x23
+KIND={'pokemon':0,'moves':1,'items':2,'classes':3,'places':4,'people':5,'types':6,'words':7}
+CMD=dict(NL=1,PARA=2,CONT=3,RAM=4,NUM=5,BCD=6,NATIVE=7,PLAYER=8,RIVAL=9,USERC=10,USER=11,TARGETC=12,TARGET=13,AN=14,NBSP=15)
+class Build:
+    def __init__(s,game,loc,romdir):
+        s.game=game; s.loc=loc; s.gen=1 if game in('red','green','blue','yellow') else 2
+        s.src=open(os.path.join(romdir,T.GAMES[game]),'rb').read()
+        assert hashlib.sha1(s.src).hexdigest()==SHA[game],'not the expected ROM: '+game
+        s.ref=open(os.path.join(romdir,T.GAMES['red' if s.gen==1 else 'gold']),'rb').read()
+        s.d=bytearray(s.src); s.owner={}; s.log=[]
+        s.coder=enc.Coder(enc.load()); s.texts=[]; s.tid={}; s.short=[]
+    # ---- places ----
+    def find(s,b,a,n=24,loose=False,bank=None,pick=None):
+        """offset of the code that is at bank b, address a in the reference game"""
+        if s.game in('red','gold'): return sig.off(b,a)
+        r=sig.find(s.ref,s.src,b,a,n,loose,bank)
+        if pick is not None: return r[pick]
+        assert len(r)==1,'%x:%04x: %d places in %s'%(b,a,len(r),s.game)
+        return r[0]
+    def adr(s,b,a,n=24,**k): return sig.adr(s.find(b,a,n,**k))
+    def put(s,o,b,why='',old=None):
+        if old is not None: assert s.src[o:o+len(old)]==old,'%x: %s, not %s (%s)'%(o,s.src[o:o+len(old)].hex(),old.hex(),why)
+        for i in range(o,o+len(b)):
+            assert i not in s.owner,'%x is written twice: %s / %s'%(i,s.owner[i],why)
+            s.owner[i]=why
+        s.d[o:o+len(b)]=b
+    def w16(s,o): return s.src[o]|s.src[o+1]<<8
+    def code(s,o,src,room=None,**defs):
+        c,L=asm.assemble(src,sig.adr(o),dict(s.defs,**defs))
+        assert room is None or len(c)<=room,'%x: %d bytes for %d'%(o,len(c),room)
+        s.put(o,c,'code'); return L
+    # ---- texts ----
+    def text(s,blob):
+        """number of a text"""
+        if blob not in s.tid: s.tid[blob]=len(s.texts); s.texts.append(blob)
+        return s.tid[blob]
+    def ref2(s,blob,code):
+        n=s.text(blob); return bytes([code,n&255,n>>8])
+    def shortref(s,blob):
+        if blob not in s.short: s.short.append(blob); assert len(s.short)<=256
+        return bytes([cV,s.short.index(blob)])
+    def words(s,t):
+        """plain text -> codes; leading and double spaces become hard spaces"""
+        t=A.names(t,s.loc); out=b''
+        for i,seg in enumerate(re.split(r'( {2,}|^ | $)',t)):
+            if i%2: out+=bytes([CMD['NBSP']])*len(seg)
+            elif seg: out+=s.coder.text(seg)
+        return out
+    def menu(s,t,half=False):
+        """a text for a list or window: / = next line (two rows down), ~ = next row"""
+        out=b''
+        for p in re.split(r'([/~])',t):
+            if p=='/': out+=b'\x01'
+            elif p=='~': out+=b'\0\0'
+            elif p: out+=s.words(p)
+        return out+b'\x50'
+    def stream_blob(s,en,args,ram=None):
+        """English of a stream (with tokens) -> codes for the engine"""
+        out=bytearray(); pos=0
+        en=en.replace('{LOW}','')
+        toks=re.split(r'(\{[A-Z0-9]+\}|<[A-Z]+>|[|/\\^])',en); start=True
+        for k,t in enumerate(toks):
+            if not t: continue
+            if t=='|': out.append(2); start=True; continue
+            if t=='/': out.append(1); start=True; continue
+            if t=='\\': out.append(3); start=False; continue
+            if t=='^': out+=b'\0\1'; continue
+            if t[0]=='<':
+                n=t[1:-1]
+                if n in('USER','TARGET'): out.append(CMD[n+('C' if s.sentence(toks,k) else '')])
+                elif n in CMD: out.append(CMD[n])
+                else: out+=s.ext(n)
+                start=False; continue
+            if t[0]=='{':
+                n=re.match(r'\{(SFX[0-9A-F]{2}|[A-Z]+)',t)[1]
+                if n in('RAM','NUM','BCD'): out.append(CMD[n]); out+=bytes.fromhex(args[t[1:-1]]); start=False
+                elif n in('BUF','DAY'): out+=s.ext(n,args.get(t[1:-1])); start=False
+                else:
+                    c=next(c for c,v in T.cmds(s.game).items() if v[0]==n)
+                    raw=bytes([c])+bytes.fromhex(args.get(t[1:-1],''))+b'\x50'
+                    out+=bytes([7,len(raw)])+raw
+                continue
+            nxt=toks[k+1] if k+1<len(toks) else ''
+            m=re.search(r'(?:^|(?<=[ "]))([aA]) $',t)
+            if m and (nxt[:4] in('{RAM','{BUF')):
+                out+=s.wordsin(t[:m.start()],start); out+=bytes([CMD['AN']]) if m[1]=='a' else b'\0\x02'
+            else: out+=s.wordsin(t,start)
+            start=False
+        return bytes(out)+b'\x50'
+    def wordsin(s,t,start):
+        if t and t[0]==' ' and not start: # a space after a name is an ordinary one
+            return s.coder.text(' ')+s.words(t[1:]) if t[1:2]!=' ' else s.words(t)
+        if len(t)>1 and t[-1]==' ' and t[-2]!=' ': return s.words(t[:-1])+s.coder.text(' ')
+        return s.words(t)
+    def sentence(s,toks,k):
+        b=''.join(x for x in toks[:k] if x and x[0] not in '{').rstrip(' "')
+        return not b or b[-1] in '.!?|:'
+    def ext(s,n,arg=None): raise KeyError(n)
+    # ---- streams ----
+    def edge(s,o):
+        """commands in front of the first text that stay as they are -> (offset of the text, tokens)"""
+        M=T.cmds(s.game); z=o; cnt={}; toks=[]
+        while s.src[z] in M and M[s.src[z]][0] not in('RAM','NUM','BCD','MOVE','BOX'):
+            n,l=M[s.src[z]]; cnt[n]=cnt.get(n,0)+1; toks.append('{'+n+(str(cnt[n]) if cnt[n]>1 else '')+'}'); z+=1+l
+        return z,toks
+    def streams(s):
+        rows=json.load(open(PM('text.json'))); ivs=[]
+        for r in rows:
+            if not r['en'] or r['ja'].endswith('<DEX>'): continue
+            for h in r['where'].get(s.game,[]):
+                o=int(h,16); st=T.stream(s.src,o,s.game); assert st and st['ja']==r['ja'],(r['id'],h)
+                ivs.append((o,o+st['len'],r['id'],st,r['en']))
+        ivs.sort(); E=0
+        for (o,e,i,st,en) in ivs:
+            if o<E: s.log.append('overlap: row %d at %x'%(i,o)); continue
+            E=e
+            z,toks=s.edge(o); lead=''.join(toks)
+            if s.src[z]!=0 or not en.startswith(lead):
+                # the first text command is not directly behind them, or the English moves them
+                z=o; lead=''
+            body=en[len(lead):]; m=A.ENDS.search(body); end=m[1] if m else ''; body=body[:m.start()] if m else body
+            blob=s.stream_blob(body,st['args'])
+            ref=b'\0'+s.ref2(blob,cT); room=e-z
+            if end in('<DONE>','<PROMPT>'): b=ref+bytes([0x57 if end=='<DONE>' else 0x58])
+            elif end=='{ASM}':
+                b=ref+b'\x50'; p=room-len(b)
+                if p==1 or p==-1: b=b'\0'+s.shortref(blob)+b'\x50'; p=room-len(b)
+                if p%2 and p>=3: b+=bytes([0,cNOP,0x50]); p-=3
+                assert p>=0 and p%2==0,('no room',i,hex(o),room)
+                b+=b'\0\x50'*(p//2)
+            else: b=ref+b'\x50\x50'
+            if len(b)>room: s.log.append('SHORT: row %d at %x: %d bytes: %s'%(i,o,room,en[:40])); continue
+            s.put(z,b+bytes(room-len(b)),'row %d'%i)
+    # ---- the engine ----
+    def name_tables(s,org):
+        """lists of names: a table of tables, the tables and the names"""
+        L=s.name_lists(); tab=bytearray(16); data=bytearray(); memo={}
+        ptr={}; o=org+16+sum(2*len(x) for x in L)
+        pt=bytearray()
+        for k,x in enumerate(L):
+            a=org+16+len(pt); tab[2*k:2*k+2]=bytes([a&255,a>>8])
+            for n in x:
+                if n not in memo: memo[n]=o+len(data); data+=s.words(n)+b'\x50'
+                a2=memo[n]; pt+=bytes([a2&255,a2>>8])
+        return bytes(tab+pt+data)
+    def nametoken(s,kind,i,size=5):
+        """what a name list of the game holds instead of the letters"""
+        c=0x10+KIND[kind]
+        return bytes([c+8,i^255]) if i==0x50 else bytes([c,i])
+    def strings(s): return []
+    def layout(s):
+        """write the texts and the engine into the new banks"""
+        first=s.first; eng=first; idx=first+1; tb=first+2
+        nshort=len(s.texts); alltexts=s.texts+s.short
+        need=(idx+1+sum(map(len,alltexts))//0x3f00+2)*0x4000; size=0x8000
+        while size<need: size*=2
+        if size>len(s.d): s.d+=bytes(size-len(s.d))
+        s.size=len(s.d); index=bytearray(); bank=tb; pos=0
+        for t in alltexts:
+            if pos+len(t)>0x4000: bank+=1; pos=0
+            o=bank*0x4000+pos; s.put(o,t,'text'); index+=bytes([(0x4000+pos)&255,(0x4000+pos)>>8,bank]); pos+=len(t)
+        s.put(idx*0x4000,index,'index'); s.last=bank
+        assert len(index)<=0x4000
+        src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
+        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cHYPHEN=enc.CODE['-'],
+               cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
+        D.update(LENTAB=0x4600,EXPLO=0x4700,EXPHI=0x4800,NAMETABS=0x4c00)
+        words=s.engine_strings(); w=b''; ws={}
+        code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0))
+        o=0x4000+len(code)
+        for k,t in words.items(): ws[k]=o+len(w); w+=(t if isinstance(t,bytes) else s.words(t)+b'\x50')
+        ext=b''.join(bytes([ws[k]&255,ws[k]>>8]) for k in s.extstr); EXT=o+len(w)
+        old=b''.join(bytes([c,ws[k]&255,ws[k]>>8]) for c,k in s.oldwords.items())+b'\0'
+        D.update(ws,EXTSTR=EXT,OLDWORDS=EXT+len(ext))
+        code,L=asm.assemble(src,0x4000,D); full=code+w+ext+old
+        assert len(full)<=0x600,len(full)
+        tabs=s.coder.tables(0x4600); assert 0x4600+len(tabs)<=0x4c00,hex(len(tabs))
+        nt=s.name_tables(0x4c00); assert 0x4c00+len(nt)<=0x8000,hex(len(nt))
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0x600,tabs,'tables'); s.put(eng*0x4000+0xc00,nt,'names')
+        s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt),len(alltexts),bank,s.size//0x4000-1))
+    def header(s):
+        n=0; k=len(s.d)
+        while 0x8000<<n<k: n+=1
+        s.d[0x148]=n; s.d[0x147]=s.cart
+        s.d[0x14d]=(-sum(s.d[0x134:0x14d])-25)&255
+        s.d[0x14e]=s.d[0x14f]=0; c=sum(s.d)&0xffff; s.d[0x14e]=c>>8; s.d[0x14f]=c&255
+    def run(s):
+        s.setup(); s.streams(); s.patches(); s.layout(); s.header(); return bytes(s.d)
+def make(game,loc,romdir):
+    if game in('red','green','blue','yellow'): import gen1; return gen1.Gen1(game,loc,romdir)
+    import gen2; return gen2.Gen2(game,loc,romdir)
+if __name__=='__main__':
+    game,v,romdir,out=sys.argv[1:5]; b=make(game,v=='loc',romdir); d=b.run()
+    os.makedirs(out,exist_ok=True); p=os.path.join(out,'%s-%s.%s'%(game,v,T.GAMES[game].split('.')[1])); open(p,'wb').write(d)
+    print('\n'.join(b.log)); print(p,len(d),hashlib.sha1(d).hexdigest())

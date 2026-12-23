@@ -103,7 +103,7 @@
 525=It was born from the crater of a volcano. Its whole body is burning, so you cannot tell it from a fireball.
 526=It grips with its horns at full power! It cannot move when it gets cold, so it lives in warm places.
 527=A wild one overflowing with stamina. When it starts to run, it goes straight on and on until its body blow lands.
-529=Its nature is savage and destructive. A Pokémon of terror that is recorded to have once burned down a town.
+529=Its nature is savage and destructive. A Pokémon of terror that is on record as having burned down a town.
 530=It has a kind heart and understands human speech. It crosses the sea with people on its back.
 532=Its unbalanced genes make it overflow with the possibility of evolving. But few of them are alive.
 533=The tissue of its cells is like water molecules, so when it melts into water, it can no longer be seen.

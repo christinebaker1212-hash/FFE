@@ -1,12 +1,12 @@
-"""Small SM83 assembler for the engine code (the inverse of dis.py).
+"""Small SM83 assembler for the engine code (the inverse of gbdis.py).
 
   code,labels = assemble(source, org, defs)
-Syntax: `label:`, `; comment`, instructions as dis.py prints them (`cp $50` = `cp a,$50`),
+Syntax: `label:`, `; comment`, instructions as gbdis.py prints them (`cp $50` = `cp a,$50`),
 `db`, `dw`, `ds n`, expressions with labels, names in `defs`, + - * / & | ( ) < > (low/high byte).
 """
 import re,os,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-import dis
+import gbdis as dis
 def _table():
     T={}
     for cb in(0,1):

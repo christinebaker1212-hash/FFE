@@ -1,0 +1,46 @@
+"""Drive a ROM with PyBoy and take pictures.
+  play.py ROM OUT.png "SCRIPT" [STATE_IN] [STATE_OUT]
+SCRIPT: words: a b start select up down left right (press; `a*3` three times), w60 (wait frames),
+s (picture), wr:ADDR=VAL (hex, write RAM), mash:N (press A every 20 frames N times, a picture each `mashs:N`).
+All pictures go to one sheet."""
+import sys,re,warnings
+warnings.filterwarnings('ignore')
+from pyboy import PyBoy
+from PIL import Image
+def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
+    import tempfile,shutil,os
+    t=tempfile.mkdtemp(); r=os.path.join(t,os.path.basename(rom)); shutil.copy(rom,r)
+    p=PyBoy(r,window='null',sound_emulated=False,**({} if cgb is None else {'cgb':cgb})); p.set_emulation_speed(0)
+    if si: p.load_state(open(si,'rb'))
+    pics=[]
+    def press(k,g=gap):
+        p.button_press(k); p.tick(hold,False); p.button_release(k); p.tick(g,True)
+    def shot(): p.tick(1,True); pics.append(p.screen.image.convert('RGB').copy())
+    for w in script.split():
+        m=re.match(r'^(a|b|start|select|up|down|left|right)(?:\*(\d+))?$',w)
+        if m:
+            for _ in range(int(m[2] or 1)): press(m[1])
+        elif w=='s': shot()
+        elif re.match(r'^w\d+$',w): p.tick(int(w[1:]),True)
+        elif w.startswith('wr:'):
+            a,v=w[3:].split('='); 
+            for i,x in enumerate(bytes.fromhex(v)): p.memory[int(a,16)+i]=x
+        elif w.startswith('mash'):
+            m=re.match(r'mash(s?)(b?):(\d+)(?::(\d+))?',w)
+            for _ in range(int(m[3])):
+                if m[1]: shot()
+                press('b' if m[2] else 'a',int(m[4] or 20))
+        elif w.startswith('rd:'):
+            a,n=w[3:].split(','); print(a,' '.join('%02x'%p.memory[int(a,16)+i] for i in range(int(n))))
+        else: raise SystemExit('? '+w)
+    if so: p.save_state(open(so,'wb'))
+    p.stop(False); shutil.rmtree(t); return pics
+def sheet(pics,cols=5,z=2):
+    if not pics: return None
+    w,h=pics[0].size; rows=(len(pics)+cols-1)//cols
+    im=Image.new('RGB',((w*z+4)*min(cols,len(pics)),(h*z+4)*rows),(255,0,255))
+    for i,x in enumerate(pics): im.paste(x.resize((w*z,h*z),0),((i%cols)*(w*z+4),(i//cols)*(h*z+4)))
+    return im
+if __name__=='__main__':
+    a=sys.argv; P=run(a[1],a[3],*(x if x!='-' else None for x in a[4:6])); s=sheet(P)
+    if s: s.save(a[2])

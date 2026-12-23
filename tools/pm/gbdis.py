@@ -1,5 +1,5 @@
 """SM83 (Game Boy CPU) disassembler.
-  python3 tools/pm/dis.py ROM BANK:ADDR [LEN]      (hex; linear listing)
+  python3 tools/pm/gbdis.py ROM BANK:ADDR [LEN]      (hex; linear listing)
 """
 import sys
 R=['b','c','d','e','h','l','[hl]','a']; RP=['bc','de','hl','sp']; RP2=['bc','de','hl','af']

@@ -87,7 +87,7 @@
 790=Its whole body is covered with a shell as hard as steel. What it really is inside is unknown.
 794=It comes flying at your face. While the prey it clings to is startled, it sticks in its poison stinger.
 796=Its body, compressed deep under the ground, is even harder than diamond.
-798=In truth, it is timid and easily scared. If attacked, it swings its arms and legs in despair to fend it off.
+798=In truth, it is timid and easily scared. If attacked, it flails desperately to drive the enemy away.
 800=When it raises its claws, marked with eye patterns, to threaten its foe, it looks as if it has 3 heads.
 804=It is so strong that it thrusts its proud horn under its foe's belly, lifts it up all at once, and flings it away.
 806=It hides its sharp claws inside its toes. It stretches them out suddenly to make an attacker flinch.
