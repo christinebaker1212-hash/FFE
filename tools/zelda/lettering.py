@@ -213,6 +213,8 @@ def draw(p, st, ages):
         return f
     for b, a, m, n, parts in SIGNS:
         ok = put(b, a, m, n, signs(parts)); assert ok or (p.name == 'seasons' and a == 0x6181), hex(a)
+    a, en = {'ages': (0x636D, 'Secret Word to Holodrum'), 'seasons': (0x4FDC, 'Secret Word to Labrenne')}[p.name]
+    st.replace(0x38, a, signs([(0, 16, en)])(st.get(0x38, a, 0x80, 32)))      # ホロドラム / ラブレンヌへのあいことば (ending)
     old = {}
     for i, en in PLATES[p.name].items(): (o, b, m, a, dst, v, n), = gfx.headers(p.jp, True)[i]; old[i] = b, a, st.get(b, a, m, n)
     blank = blankplates([d for b, a, d in old.values()])

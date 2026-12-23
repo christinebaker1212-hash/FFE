@@ -7237,7 +7237,7 @@
   "same": [],
   "off": "7737A",
   "ja": "{09:01}四季のロッド{09:00}に\n{09:01}冬の力{09:00}をさずかった!\nきりかぶの上で　ふってみよう!\n季節を冬にできるぞ!",
-  "en": "The {09:01}Rod of the Four Seasons{09:00}\nhas gained the {09:01}Power of Winter{09:00}!\nSwing it on top of a stump\nand turn the season to winter!"
+  "en": "The {09:01}Rod of the Four Seasons{09:00}\ngained the {09:01}Power of Winter{09:00}!\nSwing it on top of a stump\nand turn it into winter!"
  },
  {
   "id": "040B",
@@ -7314,7 +7314,7 @@
   "same": [],
   "off": "774D9",
   "ja": "{0C:22}{0C:38}　　　　大地のことわり\n　　{09:01}四季の恵み{09:00}を手に入れた!{0C:18}\n　　大地に　まかれたタネは\n　　春にめざめ　夏にそだち\n　秋に実をむすんで　冬にねむる{0C:18}\n　えいえんなる　イノチのめぐり\n　　　これぞ　{09:01}四季の恵み{09:00}!",
-  "en": "{0C:22}{0C:38}{CENTER}Law of the Earth\n{CENTER}Got the {09:01}Blessing of Seasons{09:00}!{0C:18}\n{CENTER}A seed in the earth wakes in\n{CENTER}spring, grows in summer, bears\n{CENTER}in autumn, sleeps in winter.{0C:18}\n{CENTER}The eternal circle of life:\n{CENTER}that's the {09:01}Blessing of Seasons{09:00}!"
+  "en": "{0C:22}{0C:38}{CENTER}Law of the Earth\n{CENTER}Got the {09:01}Blessing of Seasons{09:00}!{0C:18}\n{CENTER}A seed in the earth wakes in\n{CENTER}spring, grows in summer, bears\n{CENTER}in autumn, sleeps in winter.{0C:18}\n{CENTER}The eternal circle of life,\n{CENTER}the {09:01}Blessing of Seasons{09:00}!"
  },
  {
   "id": "0416",
@@ -7615,7 +7615,7 @@
   "same": [],
   "off": "778F4",
   "ja": "{09:01}ホシの鉄{09:00}を見つけた!\nいいモノと　こうかんできるかな?",
-  "en": "You found some {09:01}Star Iron{09:00}!\nCan it be traded for something?"
+  "en": "You found some {09:01}Star Iron{09:00}!\nTrade it for something nice?"
  },
  {
   "id": "0441",
@@ -7804,7 +7804,7 @@
   "same": [],
   "off": "77A7F",
   "ja": "{0C:22}{09:84}{06:81}{09:00}が　{09:84}{06:82}{09:01}ロンロンたまご{09:00}になった!\nビヨウにいいらしい!?",
-  "en": "{0C:22}{09:84}{06:81}{09:00} became {09:84}{06:82} {09:01}Lon Lon Egg{09:00}!\nGood for your looks, they say!?"
+  "en": "{0C:22}{09:84}{06:81}{09:00} became {09:84}{06:82} {09:01}Lon Lon Egg{09:00}!\nGood for beauty, they say!?"
  },
  {
   "id": "045C",
@@ -7839,7 +7839,7 @@
   "same": [],
   "off": "77B14",
   "ja": "{09:84}{06:86}{09:00}のおれいに　{09:84}{06:87}{09:01}サカナ{09:00}をもらった\nとれとれ・・・　ピチピチ!",
-  "en": "For {09:84}{06:86}{09:00}, you got {09:84}{06:87} {09:01}Fish{09:00}!\nFreshly caught... and flopping!"
+  "en": "For {09:84}{06:86}{09:00}, you got {09:84}{06:87} {09:01}Fish{09:00}!\nFreshly caught... flop, flop!"
  },
  {
   "id": "0461",
@@ -12091,7 +12091,7 @@
   "same": [],
   "off": "7C14C",
   "ja": "おぬしが　真の力をもとめるのなら\n世界のどこかにおるワシのぶんしん\n4ひきの金のまものを\nすべて　たおしてくるがよい\nさすればワシのもつ力をさずけよう\nこれまでたおしたのは　{09:04}{0C:08}ひき{09:00}じゃ",
-  "en": "If you seek true power, defeat all of my other selves, the four golden monsters somewhere in the world. Then I'll grant you the power I hold. So far you have beaten {09:04}{0C:08}{09:00}."
+  "en": "If you seek true power, go beat all my other selves, the four golden monsters roaming the world. Then I'll grant you the power I hold. You have beaten {09:04}{0C:08}{09:00} so far."
  },
  {
   "id": "2305",
