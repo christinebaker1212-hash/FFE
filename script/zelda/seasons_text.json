@@ -7958,7 +7958,7 @@
   "same": [],
   "off": "77C92",
   "ja": "{09:01}四季のロッド{09:00}を手に入れた!\n{09:03}四季のせいれい{09:00}の力がやどれば\n季節をかえられるようになるぞ!",
-  "en": "Got the {09:01}Rod of the Four Seasons{09:00}!\nWith the {09:03}Seasons' Spirits{09:00} in it,\nyou can change the season!"
+  "en": "Got the {09:01}Rod of the Four Seasons{09:00}!\nWith the {09:03}Seasons' Spirits{09:00},\nyou can change the season!"
  },
  {
   "id": "0472",
@@ -8154,7 +8154,7 @@
   "same": [],
   "off": "77EC4",
   "ja": "　LV.4\n　りゅうの　まう　ダンジョン",
-  "en": " LV.4\n{CENTER}Dungeon of the Dancing Dragon"
+  "en": "{CENTER}LV.4 Dungeon of\n{CENTER}the Dancing Dragon"
  },
  {
   "id": "0605",
@@ -9005,7 +9005,7 @@
   "same": [],
   "off": "78961",
   "ja": "{09:04}わたしは　秋のせいれい\nやっと　わたしのでばんねー!\n秋は　さみしい\nなんて　いわれるけど\nそーんなこと　ないのよ!{0C:18}\nおちばが　あなをうめるし\nキノコも　とれるようになるわ{0C:18}\nハイラルが　闇におおわれるとき\nかならず　勇者があらわれる・・・\nそれって　あなたのことかしら?{0C:18}\nさぁ　秋のせいれいの力をかすわ\nではでは　エイッ",
-  "en": "{09:04}I am the Spirit of Autumn. It's finally my turn! They say that autumn is lonely, but that's not true at aaall!{0C:18}\nThe fallen leaves fill in holes, and you can pick mushrooms, too.{0C:18}\nWhen Hyrule is shrouded in darkness, a hero always appears... Could that be you?{0C:18}\nNow, I'll lend you the power of the Spirit of Autumn. Here we go... Hah!"
+  "en": "{09:04}I am the Spirit of Autumn. It's finally my turn! They say that autumn is lonely, but that's not true at aaall!{0C:18}\nFallen leaves fill in holes, and you can pick mushrooms!{0C:18}\nWhen Hyrule is shrouded in darkness, a hero always appears... Could that be you?{0C:18}\nI'll lend you Autumn's power. Here we go... Hah!"
  },
  {
   "id": "0C0B",
@@ -9054,7 +9054,7 @@
   "same": [],
   "off": "78A69",
   "ja": "{09:03}しんでんにまつられている\n四季のロッドをもってきて!",
-  "en": "{09:03}Bring the Rod of the Four Seasons that's enshrined in the temple!"
+  "en": "{09:03}Bring the temple's enshrined Rod of the Four Seasons!"
  },
  {
   "id": "0C12",
@@ -9068,7 +9068,7 @@
   "same": [],
   "off": "78A95",
   "ja": "ありがとう!　あなたのおかげで\n大地に四季がもどったわ",
-  "en": "Thank you! Thanks to you, the four seasons are back in the land."
+  "en": "Thanks to you, the land has its four seasons back!"
  },
  {
   "id": "0C14",
@@ -9572,7 +9572,7 @@
   "same": [],
   "off": "78E87",
   "ja": "こうかんさせられたクズ鉄\nいそいでハネを　とりもどせ",
-  "en": "Scrap Iron from a forced trade\nHurry and get that Feather back!"
+  "en": "Scrap Iron, a forced trade\nHurry and get that Feather back!"
  },
  {
   "id": "0D40",
@@ -10357,7 +10357,7 @@
   "same": [],
   "off": "79C50",
   "ja": "{0E:C6}{0C:22}ピッ!　いいメロディだッピ!\n気に入ったッピ!\nおれいに　{09:03}ヒミツのばしょ{09:00}の\nいきかたを　おしえてやるッピ!{0C:18}\n西へ西へと　すすむにつれて\nアツくなれば　いけるッピ!",
-  "en": "{0E:C6}{0C:22}Pi! What a melody, pi! I like it, pi! As thanks, I'll tell you how to get to a {09:03}secret place{09:00}, pi!{0C:18}\nGo west and farther west, and if it gets hotter, you'll get there, pi!"
+  "en": "{0E:C6}{0C:22}Pi! What a melody, pi! I like it, pi! As thanks, I'll tell you how to get to a {09:03}secret place{09:00}, pi!{0C:18}\nGo west, west, and if it gets hotter, you'll get there, pi!"
  },
  {
   "id": "0F51",
@@ -12035,7 +12035,7 @@
   "same": [],
   "off": "7C0AB",
   "ja": "{0C:20}　　しずめ　{09:03}四季のしんでん{09:00}!\n　　みだれろ　春　夏　秋　冬!",
-  "en": "{0C:20}Sink, {09:03}Temple of the Four Seasons{09:00}! Into chaos, all you seasons!"
+  "en": "{0C:20}Sink, {09:03}Temple of the Four Seasons{09:00}! Into chaos, spring, summer, autumn and winter!"
  },
  {
   "id": "2207",
@@ -12769,7 +12769,7 @@
   "same": [],
   "off": "7CDC4",
   "ja": "ぶじだったのかい　{0A:00}!{0C:18}\nじつは　わたしは　{09:03}ハイラル{09:00}の王女\n{09:03}ゼルダ姫{09:00}の　うばなんだよ\n{09:03}ディン{09:00}さまも　おどりこというのは\nかりのすがた\nほんとうは　四季をつかさどる\n大地のみこ　なんだよ\n{09:03}ゼルダ{09:00}さまには　ふしぎな力が\nあってね\n{09:03}ディン{09:00}さまに　ふきつな　かげが\nせまるのを　かんじて\nひそかに　{09:03}ハイラル{09:00}へと\nつれかえるよう\nわたしたちに　いわれたんだよ{0C:18}\nそれなのに　こんなことに・・・\n{0F:02}{0C:18}\n{07:03}",
-  "en": "You're safe, {0A:00}!{0C:18}\nThe truth is, I'm the nursemaid of {09:03}Princess Zelda{09:00}, the princess of {09:03}Hyrule{09:00}. And for Lady {09:03}Din{09:00}, being a dancer is only a disguise. She's really the Oracle of the Earth, who rules the four seasons. Lady {09:03}Zelda{09:00} has a mysterious power, you see. She felt an ominous shadow closing in on Lady {09:03}Din{09:00}, and she told us to bring her back to {09:03}Hyrule{09:00} in secret.{0C:18}\nAnd now look what's happened...\n{0F:02}{0C:18}\n{07:03}"
+  "en": "You're safe, {0A:00}!{0C:18}\nThe truth is, I'm the nursemaid of {09:03}Princess Zelda{09:00}, the princess of {09:03}Hyrule{09:00}. And for Lady {09:03}Din{09:00}, being a dancer is only a disguise. She's really the Oracle of the Earth, who rules the four seasons. Lady {09:03}Zelda{09:00} has a mysterious power, you see. She felt an ominous shadow closing in on Lady {09:03}Din{09:00}, and she told us to bring her back to {09:03}Hyrule{09:00} in secret.{0C:18}\nBut now it's come to this...\n{0F:02}{0C:18}\n{07:03}"
  },
  {
   "id": "2901",
@@ -14318,7 +14318,7 @@
   "same": [],
   "off": "7EB7D",
   "ja": "　　ゆびわうらないについて{0C:18}\n{09:03}ゆびわうらない{09:00}というのは\nあなたのゲームボーイカラーと\nトモダチのゲームボーイカラーを{0C:18}\nゲームボーイシリーズせんよう\nつうしんケーブルでつないで\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}をゲットする{09:03}うらない{09:00}です{0C:18}\nうらなう　ほうほうは\n2つのゲームボーイカラーを\nケーブルでつないでから\n{09:03}ブルースネーク{09:00}に\nはなしかけてください{0C:18}\n{09:03}うらない{09:00}がおわると\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}がプレゼントされます{0C:18}\n　　　　ーちゅうい!!ー\n1人では　できません{0C:18}\nトモダチが　あそんだ\nカセットとでないと　できません{0C:18}\nほかにも　よもうか?\n　　{0C:10}よむ　{0C:10}よまない",
-  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's{0C:18}\nare connected with a Link Cable made for the Game Boy series, and you get a {09:01}Ring{09:00} that matches how you two get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you both get a {09:01}Ring{09:00} that matches how you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
+  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's Game Boy Color{0C:18}\nare linked by a Game Boy series Link Cable, and you get a {09:01}Ring{09:00} that matches how well you two get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you're both given a {09:01}Ring{09:00} that matches how well you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
  },
  {
   "id": "343E",
@@ -16368,7 +16368,7 @@
   "same": [],
   "off": "807E6",
   "ja": "ウチは　なにをかくそう\nウーラコクホウの　かじやウラ\nウデは　てんかいっぴんウラが\n気に入ったシゴトいがい\nひきうけないウラよ!{0C:18}\nちなみに　おくの2人がコクホウで\nオラは　たんなるマネージャーウラ",
-  "en": "This is the smithy of Ura's own National Treasure, ura! The skill here is beyond compare, but we only take jobs we like, ura!{0C:18}\nThe two at the back are the Treasure. I'm the manager, ura."
+  "en": "This is the smithy of Ura's own National Treasure, ura! The skill here is beyond compare, but we only take jobs we like, ura!{0C:18}\nThe Treasure's those two. I'm just the manager, ura."
  },
  {
   "id": "3F01",
@@ -17073,14 +17073,14 @@
   "same": [],
   "off": "81624",
   "ja": "{0C:22}キズとつかれを　いやしましょう\n少しのあいだ　目をとじて・・・",
-  "en": "{0C:22}I shall heal your weary wounds. Now, close your eyes..."
+  "en": "{0C:22}I'll heal your weary wounds. Close your eyes a while..."
  },
  {
   "id": "4501",
   "same": [],
   "off": "81643",
   "ja": "ここは　{09:03}四季のしんでん{09:00}の中でも\nとりわけ　聖なるばしょ・・・\nここに　なにかようですか?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "Of all the {09:03}Temple of the Four Seasons{09:00}, this is the holiest place... Do you need something?\n {0C:10}Yes {0C:10}No"
+  "en": "The holiest spot in all the\n{09:03}Temple of the Four Seasons{09:00}...\nDo you need something?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "4502",

@@ -18458,7 +18458,7 @@
   "same": [],
   "off": "893FA",
   "ja": "　　ゆびわうらないについて{0C:18}\n{09:03}ゆびわうらない{09:00}というのは\nあなたのゲームボーイカラーと\nトモダチのゲームボーイカラーを{0C:18}\nゲームボーイシリーズせんよう\nつうしんケーブルでつないで\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}をゲットする{09:03}うらない{09:00}です{0C:18}\nうらなう　ほうほうは\n2つのゲームボーイカラーを\nケーブルでつないでから\n{09:03}ブルースネーク{09:00}に\nはなしかけてください{0C:18}\n{09:03}うらない{09:00}がおわると\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}がプレゼントされます{0C:18}\n　　　　ーちゅうい!!ー\n1人ではできません{0C:18}\nトモダチが　あそんだ\nカセットとでないと　できません{0C:18}\nほかにも　よもうか?\n　　{0C:10}よむ　{0C:10}よまない",
-  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's Game Boy Color{0C:18}\nare connected with a Link Cable made for the Game Boy series, and you get a {09:01}Ring{09:00} that matches how well you two get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you're both given a {09:01}Ring{09:00} that matches how well you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
+  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's Game Boy Color{0C:18}\nare linked by a Game Boy series Link Cable, and you get a {09:01}Ring{09:00} that matches how well you two get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you're both given a {09:01}Ring{09:00} that matches how well you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
  },
  {
   "id": "343E",
@@ -21096,7 +21096,7 @@
   "same": [],
   "off": "8BF8D",
   "ja": "{0C:22}キズとつかれを　いやしましょう\n少しのあいだ　目をとじて・・・",
-  "en": "{0C:22}I shall heal your weary wounds. Now, close your eyes..."
+  "en": "{0C:22}I'll heal your weary wounds. Close your eyes a while..."
  },
  {
   "id": "4501",
@@ -22139,7 +22139,7 @@
   "same": [],
   "off": "8D18A",
   "ja": "{09:03}ホロドラム{09:00}の　ウーラの村にある\n3つの{09:03}ウーラ火山{09:00}の　ほこらに\nオラの　アニキがいるウラ\nこれからいう　{09:01}あいことば{09:00}を\nそのアニキに　つたえるウラ\nきっと　いいコトあるウラよ!\nわかったウラか?\n　　{0C:10}わかった　{0C:10}もういちど",
-  "en": "My brother is in the shrine of the three {09:03}Ura Volcanoes{09:00} in Ura Village in {09:03}Holodrum{09:00}, ura. Tell that brother of mine the {09:01}secret word{09:00} I'm about to say, ura. I'm sure something good will come of it, ura! Got it, ura?\n {0C:10}Got it {0C:10}Once more"
+  "en": "My brother is in the shrine of the three {09:03}Ura Volcanoes{09:00} in Ura Village in {09:03}Holodrum{09:00}, ura. Tell him the {09:01}secret word{09:00} I'm about to say, ura. I'm sure something good will come of it, ura! Got it, ura?\n {0C:10}Got it {0C:10}Once more"
  },
  {
   "id": "510D",
@@ -23192,7 +23192,7 @@
   "same": [],
   "off": "8DE44",
   "ja": "{0C:20}そのとおり!\nたいしたもんだよ!　アンタ!!\nさすがはうた姫・・・\nいや!　時のみこ{09:03}ネール{09:00}!!\nとても　悪いことが　おきるのさ!\nいま!　オマエの目のまえでね!",
-  "en": "{0C:20}That's right! You're quite something!! What a songstress... No! What an Oracle of Time, {09:03}Nayru{09:00}!! Something very bad is about to happen! Now! Right before your eyes!"
+  "en": "{0C:20}That's right! You're something!! What a songstress... No! What an Oracle of Time, {09:03}Nayru{09:00}!! Something very bad is about to happen! Now! Right before your eyes!"
  },
  {
   "id": "5A07",
