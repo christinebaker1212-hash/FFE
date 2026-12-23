@@ -716,7 +716,7 @@ DrawIcon:                  ; 8x8 picture, a = number
  add hl, de
  ld d, h
  ld e, l
- ld a, 8
+ ld a, 9                   ; one pixel of air after it
  ld c, $FF                 ; mask of a full row
  jp Blit
 

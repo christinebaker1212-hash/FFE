@@ -3213,25 +3213,25 @@
   "id": "217",
   "addr": "14:5FC6",
   "ja": "めぐるめぐる　タマゴの　ロウカ\n　{LEFT}　{LEFT}　{UP}　{RIGHT}　{RIGHT}　{UP}　{LEFT}　{UP}{PAGE}？？・・・うーん　ひみつの\nニオイが　するゾ。　　{END}",
-  "en": ""
+  "en": "{X:6}Round, round the egg's halls\n{X:4}{LEFT}  {LEFT}  {UP}  {RIGHT}  {RIGHT}  {UP}  {LEFT}  {UP}{PAGE}??... Hmmm, something\nhere smells of a secret.{END}"
  },
  {
   "id": "218",
   "addr": "14:6002",
   "ja": "めぐるめぐる　タマゴの　ロウカ\n　{RIGHT}　{UP}　{UP}　{RIGHT}　{UP}　{UP}　{RIGHT}　{UP}{PAGE}？？・・・うーん　ひみつの\nニオイが　するゾ。　　{END}",
-  "en": ""
+  "en": "{X:6}Round, round the egg's halls\n{X:4}{RIGHT}  {UP}  {UP}  {RIGHT}  {UP}  {UP}  {RIGHT}  {UP}{PAGE}??... Hmmm, something\nhere smells of a secret.{END}"
  },
  {
   "id": "219",
   "addr": "14:603E",
   "ja": "めぐるめぐる　タマゴの　ロウカ\n　{LEFT}　{UP}　{RIGHT}　{UP}　{LEFT}　{UP}　{RIGHT}　{UP}{PAGE}？？・・・うーん　ひみつの\nニオイが　するゾ。　　{END}",
-  "en": ""
+  "en": "{X:6}Round, round the egg's halls\n{X:4}{LEFT}  {UP}  {RIGHT}  {UP}  {LEFT}  {UP}  {RIGHT}  {UP}{PAGE}??... Hmmm, something\nhere smells of a secret.{END}"
  },
  {
   "id": "21A",
   "addr": "14:607A",
   "ja": "めぐるめぐる　タマゴの　ロウカ\n　{RIGHT}　{RIGHT}　{RIGHT}　{RIGHT}　{UP}　{UP}　{UP}　{UP}{PAGE}？？・・・うーん　ひみつの\nニオイが　するゾ。　　{END}",
-  "en": ""
+  "en": "{X:6}Round, round the egg's halls\n{X:4}{RIGHT}  {RIGHT}  {RIGHT}  {RIGHT}  {UP}  {UP}  {UP}  {UP}{PAGE}??... Hmmm, something\nhere smells of a secret.{END}"
  },
  {
   "id": "21B",
@@ -3255,7 +3255,7 @@
   "id": "21E",
   "addr": "14:6110",
   "ja": "\n　　　いわんこっちゃない・・・・{PAGE}えっ！？なに！？わたしなんにも\nきこえないわよっ！　ほんとよ！{PAGE}{END}",
-  "en": ""
+  "en": "\n{X:8}Don't say I didn't warn you...{PAGE}Huh!? What!? I didn't\nhear anything at all!\nHonest!{PAGE}{END}"
  },
  {
   "id": "21F",
@@ -3669,7 +3669,7 @@
   "id": "263",
   "addr": "14:71D6",
   "ja": "イロ　ツキシ　トコロ　タタクベシ\nスベテ　アオ　ニテ　ナゾ　トケリ{PAGE}{END}",
-  "en": ""
+  "en": "STRIKE WHERE COLOR HAS\nBEEN GIVEN. ALL BLUE, AND\nTHE RIDDLE IS SOLVED.{PAGE}{END}"
  },
  {
   "id": "264",
@@ -3843,7 +3843,7 @@
   "id": "280",
   "addr": "14:7664",
   "ja": "トゲ　スルドキモノ　タテニテ\nハジキ　トバスベシ・・・{END}",
-  "en": ""
+  "en": "THE THINGS WITH SHARP\nSPIKES: WITH THE SHIELD,\nFLING THEM AWAY...{END}"
  },
  {
   "id": "281",
