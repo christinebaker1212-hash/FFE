@@ -111,3 +111,15 @@ Blessing of the Soil / Time / the Sun / the Rain / the Wind / Warmth / the Fruit
 
 ## Voice
 Verbal tics stay at the ends of sentences. `・・・` = "...", 「」 = "...". Numbers stay figures.
+
+## Rings
+であい Ring of Meeting · 力 L-1..3 Power Ring · まもり L-1..3 Guard Ring · あかい / あおい / みどり Red / Blue / Green Ring ·
+あくま Devil Ring · たつじん Expert's Ring · 火ヤク Gunpowder Ring · ブーメラン L-1, 2 Boomerang Ring ·
+アドバンス「時空」/「大地」 Advance Ring "Time" / "Earth" · メイプル Maple's Ring · ふんばり Stand-Firm Ring · サッサ Zip-Zip Ring ·
+ポイポイ Toss-Toss Ring · ハート L-1, 2 Heart Ring · スイスイ Swim-Swim Ring · はやて Gale Ring · ひかり L-1, 2 Light Ring ·
+ダブルボム Double Bomb Ring · やすらぎ・みどり/あお/きいろ/あか Peace Ring (Green/Blue/Yellow/Red) · 聖なる・みどり/あお/あか Holy Ring (Green/Blue/Red) ·
+カンジキ Snowshoe Ring · ロックちょう Roc Ring · りゅうさ Quicksand Ring · しあわせ・あか/あお/きいろ/みどり Happiness Ring (Red/Blue/Yellow/Green) ·
+はっけん Discovery Ring · オクタ Octo Ring · モリブリン Moblin Ring · ライク Like Ring · ウーラ Ura Ring · しょだい Original Ring ·
+剣聖 Sword Saint's Ring · 花火し Firework Maker's Ring · ビーム Beam Ring · もろは Double-Edged Ring · まものキラー Monster Killer Ring ·
+だいふごう Millionaire's Ring · クリア Game Clear Ring · かんばん Signboard Ring · かんてい100 100 Appraisals Ring · ウィスプ Wisp Ring ·
+ガチャ Gacha Ring · あんしん Peace of Mind Ring · ゾーラ Zora Ring · コブシ Fist Ring · きまぐれ Fickle Ring · 1ダメージ 1 Damage Ring

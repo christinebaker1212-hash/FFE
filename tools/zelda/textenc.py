@@ -131,9 +131,9 @@ def dp(items, colour, target, offset, mx):
             if w > mx + 1: raise LayoutError('word too wide: ' + text_of(seg[0]))
             words = [text_of(x) for x in seg if x[0] == 'w']
             if not words: continue
-            last = words[-1]; fin = END.search(last); base = 0
+            last = words[-1]; fin = END.search(last) and last != "Mt."; base = 40 if last == "Mt." else 0
             if e < n:
-                if fin: base = 0
+                if fin or base: pass
                 elif re.search(r'[,;:]["\']*$|\.\.\.$|-$', last): base = 6
                 else: base = 18 + (12 if last.lower().strip('"\'(') in WEAK else 0)
                 if not fin: base += (max(0, LINE - w) / LINE) ** 2 * 50

@@ -13712,14 +13712,14 @@
   "same": [],
   "off": "7DD4C",
   "ja": "なんと!!{0C:18}\nサイキョウのたてが\nこわれてしまうとは・・・\nおのれ　ゆるさんぞ!!",
-  "en": ""
+  "en": "What!?{0C:18}\nMy strongest shield, broken...!? Damn you, I'll never forgive this!!"
  },
  {
   "id": "3304",
   "same": [],
   "off": "7DD6C",
   "ja": "{0C:22}おのれ　{0A:00}!{0C:18}\nとうとう　さいだんにまで\nあらわれおったか　いまいましい!\nあそこで　ウロチョロされては\nこまるのでな・・・\nオマエをしまつするに　ふさわしい\nこのへやに　ひきずりこんでやった",
-  "en": ""
+  "en": "{0C:22}Curse you, {0A:00}!{0C:18}\nSo you've come all the way to the altar at last! How vexing! We can't have you prowling about over there... So we dragged you into this room, a fitting place to dispose of you."
  },
  {
   "id": "3305",
@@ -13730,28 +13730,28 @@
   ],
   "off": "7DDC7",
   "ja": "{0C:22}「なげきの炎」「ほろびの炎」\nそして　いまや\n「ぜつぼうの炎」までも\nメラメラと　もえさかっておるわい\n大魔王{09:03}ガノン{09:00}のふっかつは\nもはや　じかんのもんだい\n「聖なるイケニエ」{09:03}ゼルダ{09:00}を\nよりしろに　{09:03}ガノン{09:00}のタマシイを\nよびよせれば　かんせいじゃ!{0C:18}\nオマエなどに　ジャマはさせん!\nわれらが　じきじきに\nじごくへ　おくってくれるわ!",
-  "en": ""
+  "en": "{0C:22}The \"Flame of Sorrow,\" the \"Flame of Ruin,\" and now even the \"Flame of Despair\" are all blazing high! The revival of the Great Demon King {09:03}Ganon{09:00} is only a matter of time! With {09:03}Zelda{09:00}, the \"holy sacrifice,\" as a vessel, we need only call {09:03}Ganon{09:00}'s soul and it's complete!{0C:18}\nWe won't let the likes of you get in our way! We shall send you to hell ourselves!"
  },
  {
   "id": "3309",
   "same": [],
   "off": "7DE47",
   "ja": "{0C:22}グゴッゴゴ・・・\nまさか　ここまでやろうとは・・・",
-  "en": ""
+  "en": "{0C:22}Gugoh, gogoh... I never thought you'd get so far..."
  },
  {
   "id": "330A",
   "same": [],
   "off": "7DE5B",
   "ja": "{0C:22}しかし　こんどは\n{09:03}ゴルゴン{09:00}や{09:03}ベラン{09:00}のようには\nいかぬぞ!\n真のすがた・・・とくと見よ!!",
-  "en": ""
+  "en": "{0C:22}But this time won't go as it did with {09:03}Gorgon{09:00} and {09:03}Belan{09:00}! Behold... our true form!!"
  },
  {
   "id": "330B",
   "same": [],
   "off": "7DE82",
   "ja": "{0C:22}大魔王　ふっかつのため・・・\nオマエにも死んでもらおうか!!",
-  "en": ""
+  "en": "{0C:22}So the Great Demon King may rise... you, too, shall die!!"
  },
  {
   "id": "330C",
@@ -13765,14 +13765,14 @@
   "same": [],
   "off": "7DEF8",
   "ja": "{0C:22}グオオオ・・・・・・\nグガガガガッ・・・・\nミナ・・ゴロシ・・・・・\nヤミ・・・ハカイ・・・!",
-  "en": ""
+  "en": "{0C:22}Guooooh......\nGugagagagah....\nKILL... ALL......\nDARKNESS... DESTROY...!"
  },
  {
   "id": "330E",
   "same": [],
   "off": "7DF20",
   "ja": "{0C:22}グゴゴ・・・グガガガッ・・・!\nワレハ　{09:03}ガノン{09:00}・・・\nヤミノ　マオウナリ・・・・・・",
-  "en": ""
+  "en": "{0C:22}Gugogoh... Gugagagah...! I AM {09:03}GANON{09:00}...\nDEMON KING OF DARKNESS......"
  },
  {
   "id": "330F",
@@ -13809,21 +13809,21 @@
   "same": [],
   "off": "7E08D",
   "ja": "{0C:38}ア　イッター!!\nなまいきなチビやで　これでどや!",
-  "en": ""
+  "en": "{0C:38}Yeee-ouch!! Cheeky little squirt! How d'ya like this!?"
  },
  {
   "id": "3315",
   "same": [],
   "off": "7E0A6",
   "ja": "{0C:38}えげつな~!!\nもうキレた　大マジでいきまっせ!",
-  "en": ""
+  "en": "{0C:38}Ya play dirty!! Now I've had it! I'm goin' all out!"
  },
  {
   "id": "3316",
   "same": [],
   "off": "7E0C1",
   "ja": "{0C:38}ほな　サイナラ!!\nいうてねーーーー!!",
-  "en": ""
+  "en": "{0C:38}Welp, sayonara!!\nPsyyyyyych!!"
  },
  {
   "id": "3317",
@@ -13843,245 +13843,245 @@
   ],
   "off": "7E10D",
   "ja": "{0C:38}さ・・・さすがでおますなぁ・・・\nいちどならず　にどまでも・・・\n{09:03}ベラン{09:00}さま　{09:03}ゴルゴン{09:00}さま・・・\nすんまへん・・・\nほな　サイナラー!",
-  "en": ""
+  "en": "{0C:38}Y... Ya really are somethin'... Not just once, but twice, even...\n{09:03}Lady Belan{09:00}, {09:03}Lord Gorgon{09:00}... I'm real sorry... Welp, sayonara!"
  },
  {
   "id": "331E",
   "same": [],
   "off": "7E145",
   "ja": "とくもり3ばい　なみ2はい",
-  "en": ""
+  "en": "Three extra-large, two regular."
  },
  {
   "id": "331F",
   "same": [],
   "off": "7E153",
   "ja": "南のしまで　ゆっくり\nリゾートしたいなぁん",
-  "en": ""
+  "en": "I want to take it easy at a resort on a southern island..."
  },
  {
   "id": "3320",
   "same": [],
   "off": "7E169",
   "ja": "めんたま　ギョロリン\nギョロギョロリン!!",
-  "en": ""
+  "en": "Eyeballs, goggle-goggle! Goggle-goggle-goggle!!"
  },
  {
   "id": "3321",
   "same": [],
   "off": "7E17F",
   "ja": "エッ!　ボクそんなん\nいいましたっけ?",
-  "en": ""
+  "en": "Huh! Did I say something like that?"
  },
  {
   "id": "3322",
   "same": [],
   "off": "7E190",
   "ja": "エッ!　そうなんですか!?\nいや、知ってましたけど・・・",
-  "en": ""
+  "en": "Huh! Is that so!? No, I mean, I knew that, but..."
  },
  {
   "id": "3323",
   "same": [],
   "off": "7E1AA",
   "ja": "あー　南のしまへ　いきたいねー",
-  "en": ""
+  "en": "Ahh, I want to go to a southern island."
  },
  {
   "id": "3324",
   "same": [],
   "off": "7E1BB",
   "ja": "ひこうきにのって　いきたいね\nばしょは　どこでもいいし",
-  "en": ""
+  "en": "I want to go on a plane. Anywhere will do."
  },
  {
   "id": "3325",
   "same": [],
   "off": "7E1D5",
   "ja": "ねむいよ　ねむいよ",
-  "en": ""
+  "en": "I'm sleepy, so sleepy."
  },
  {
   "id": "3400",
   "same": [],
   "off": "7E1DF",
   "ja": "いらっしゃ~い♥\n{09:03}カーノ{09:00}の　ゆびわかんていや　よ\nおきゃくさん　はじめてね?\nじゃあ　イチからおしえてアゲル♥\n{07:3A}",
-  "en": ""
+  "en": "Welcome♥ This is {09:03}Kano{09:00}'s Ring Appraisal. Is this your first time here? Then I'll teach you from scratch♥\n{07:3A}"
  },
  {
   "id": "3401",
   "same": [],
   "off": "7E201",
   "ja": "{09:01}ゆびわ{09:00}はもっているだけじゃ\nイミないわよ\nサブがめんをひらいて\nそうびするのを　わすれないで",
-  "en": ""
+  "en": "A {09:01}Ring{09:00} does nothing if you only carry it. Don't forget to open the subscreen and equip it."
  },
  {
   "id": "3402",
   "same": [],
   "off": "7E222",
   "ja": "アラ　もっているゆびわは　もう\nぜ~んぶ　かんていしちゃったわ♥",
-  "en": ""
+  "en": "Oh, I've appraised every last ring you have already♥"
  },
  {
   "id": "3403",
   "same": [],
   "off": "7E23B",
   "ja": "いらっしゃ~い♥\n{09:03}カーノ{09:00}の　ゆびわかんていや　よ{0C:18}\nさあ　どんなごようかしら?{0C:18}\n　　{0C:10}かんてい　{0C:10}リスト\n　　{0C:10}やめる",
-  "en": ""
+  "en": "Welcome♥ This is {09:03}Kano{09:00}'s Ring Appraisal.{0C:18}\nNow, what can I do for you?{0C:18}\n {0C:10}Appraise {0C:10}List\n {0C:10}Leave"
  },
  {
   "id": "3404",
   "same": [],
   "off": "7E25F",
   "ja": "どれを　かんていしようかしら?",
-  "en": ""
+  "en": "Which one shall I appraise?"
  },
  {
   "id": "3405",
   "same": [],
   "off": "7E26C",
   "ja": "ゆびわ1コにつき　20ルピーよ\n　　{0C:10}かんていする　{0C:10}やめておく",
-  "en": ""
+  "en": "It's 20 Rupees for one ring.\n {0C:10}Appraise it {0C:10}Don't"
  },
  {
   "id": "3406",
   "same": [],
   "off": "7E282",
   "ja": "アラ　ルピーが　たりないわね\nそこまでサービスできないわ",
-  "en": ""
+  "en": "Oh, you're short on Rupees. I can't be that generous."
  },
  {
   "id": "3407",
   "same": [],
   "off": "7E294",
   "ja": "アラ　やだ!\nこれはもう　もっていたわネ\nしようがないから　30ルピーで\nかいとってア　ゲ　ル♥",
-  "en": ""
+  "en": "Oh, my! You already had this one! Oh well, I'll buy it off you for 30 Rupees♥"
  },
  {
   "id": "3408",
   "same": [],
   "off": "7E2BE",
   "ja": "{09:01}ゆびわ{09:00}は　そうびしないと\nイミないのよ　ウフフ♥",
-  "en": ""
+  "en": "A {09:01}Ring{09:00} does nothing if you don't equip it. Hee hee♥"
  },
  {
   "id": "3409",
   "same": [],
   "off": "7E2D1",
   "ja": "ミーは　{09:03}レッドスネーク{09:00}　ニョロ{0C:18}\nところで　ユー\n{09:01}ゆびわ{09:00}のせつめい　きくニョロか?\n　　　　{0C:10}きく　{0C:10}きかない",
-  "en": ""
+  "en": "I'm {09:03}Red Snake{09:00}, nyoro.{0C:18}\nBy the way, want to hear all about {09:01}Rings{09:00}, nyoro?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "340A",
   "same": [],
   "off": "7E2F3",
   "ja": "じゃあ　ゆびわのかんてい\n　と　　ゆびわの小ばこ\nどっちについて　ききたいニョロ?\n　　{0C:10}かんてい　{0C:10}小ばこ",
-  "en": ""
+  "en": "Then ring appraisal, or the Ring Box? Which do you want to hear about, nyoro?\n {0C:10}Appraisal {0C:10}Box"
  },
  {
   "id": "340B",
   "same": [],
   "off": "7E31F",
   "ja": "世の中には　ふしぎな力をもった\n{09:01}ゆびわ{09:00}が　イッパイあるニョロ\nでも　その力をつかうには\n手に入れるだけじゃ、ダメニョロ{0C:18}\nかんていしてもらって\nその{09:01}ゆびわ{09:00}のもつ力を\n見きわめてからじゃないと\nつかえないニョロよ{0C:18}\nかんていは　そこの{09:03}カーノ{09:00}が\nやってくれるニョロ\nかんていしたら　リストから\n{09:01}ゆびわの小ばこ{09:00}に入れておくニョロ{0C:18}\nつかいたい{09:01}ゆびわ{09:00}は\nわすれずに　そうびするニョロ\nながくなったけど　いじょうニョロ{0C:18}\n{07:16}",
-  "en": ""
+  "en": "The world has lots of {09:01}Rings{09:00} with mysterious powers, nyoro! But just getting them isn't enough to use their power, nyoro.{0C:18}\nYou can't use a {09:01}Ring{09:00} until you get it appraised and find out what power it has, nyoro.{0C:18}\n{09:03}Kano{09:00} over there does the appraising, nyoro. Once it's appraised, put it in your {09:01}Ring Box{09:00} from the list, nyoro.{0C:18}\nDon't forget to equip any {09:01}Ring{09:00} you want to use, nyoro. That was long, but that's it, nyoro.{0C:18}\n{07:16}"
  },
  {
   "id": "340C",
   "same": [],
   "off": "7E3B3",
   "ja": "かんていしてもらった{09:01}ゆびわ{09:00}を\nもちはこぶには\n{09:01}ゆびわの小ばこ{09:00}が　ひつようニョロ{0C:18}\nスキな{09:01}ゆびわ{09:00}を\nリストでえらんで\n{09:01}はこ{09:00}に　入れておくニョロ{0C:18}\nそうすれば　いつでも\nサブがめんを　ひらいて\n{09:01}ゆびわ{09:00}を　そうびできるニョロ{0C:18}\nまぁ　まずは　やってみるニョロ{0C:18}\n{07:16}",
-  "en": ""
+  "en": "To carry an appraised {09:01}Ring{09:00} around, you need a {09:01}Ring Box{09:00}, nyoro.{0C:18}\nPick a {09:01}Ring{09:00} you like from the list and put it into the {09:01}Box{09:00}, nyoro.{0C:18}\nThen you can open the subscreen any time and equip the {09:01}Ring{09:00}, nyoro.{0C:18}\nWell, just give it a try first, nyoro.{0C:18}\n{07:16}"
  },
  {
   "id": "340D",
   "same": [],
   "off": "7E40A",
   "ja": "じゃ　どっちをエラぶニョロ?\n　　{0C:10}うらない　　{0C:10}つうしん",
-  "en": ""
+  "en": "Then which one, nyoro?\n {0C:10}Fortune {0C:10}Link"
  },
  {
   "id": "340E",
   "same": [],
   "off": "7E418",
   "ja": "オッケー　ニョロ{0C:18}\nユーのゲームボーイカラーと\nもう1だいのゲームボーイカラーを\nゲームボーイシリーズせんよう\nつうしんケーブルで\nシッカリ　つなぐニョロ{0C:18}\nあいてのゲームボーイカラーも\n{09:03}うらない{09:00}のじゅんびが\nできているか　かくにんするニョロ{0C:18}\nじゃあ　{09:03}うらない{09:00}をはじめるニョロ{0C:18}\n「スタート!」で　あいてのほうに\nおじゃましてくるニョロ\n「せーのっ」で2人どうじに\nえらぶニョロよ\nせーのっ　　{0C:10}スタート!",
-  "en": ""
+  "en": "Okay, nyoro.{0C:18}\nConnect your Game Boy Color to one more Game Boy Color, good and tight, with a Link Cable made for the Game Boy series, nyoro.{0C:18}\nCheck that the other Game Boy Color is ready for the {09:03}Fortune{09:00} too, nyoro.{0C:18}\nNow we'll start the {09:03}Fortune{09:00}, nyoro.{0C:18}\nAt \"Start!\" I'll slip over to the other side, nyoro. Both of you pick it together on \"Ready, set,\" nyoro! Ready, set...\n {0C:10}Start!"
  },
  {
   "id": "340F",
   "same": [],
   "off": "7E49C",
   "ja": "とちゅうでいきどまりに\nなっていたニョロ\nつうしんケーブルは　シッカリ\nつながっているニョロ?\nちゃんと　かくにんしてから\nもういちど　やってみるニョロ!",
-  "en": ""
+  "en": "I hit a dead end on the way, nyoro. Is the Link Cable connected good and tight, nyoro? Check it properly and then try again, nyoro!"
  },
  {
   "id": "3410",
   "same": [],
   "off": "7E4CA",
   "ja": "またいつでもくるニョロ",
-  "en": ""
+  "en": "Come again any time, nyoro."
  },
  {
   "id": "3411",
   "same": [],
   "off": "7E4D5",
   "ja": "じゃあ　これをかんていするわよ?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": ""
+  "en": "Then I'll appraise this one?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "3412",
   "same": [],
   "off": "7E4E4",
   "ja": "ダメ!　ちゃんと\nかんていしていって!!",
-  "en": ""
+  "en": "No! You have to get it properly appraised!!"
  },
  {
   "id": "3413",
   "same": [],
   "off": "7E4F5",
   "ja": "こんかいは　かんていりょうを\nサービスしておいたけど\nつぎからは　{09:01}ゆびわ{09:00}1コにつき\n20ルピーいただくわよ\n{09:01}ゆびわ{09:00}がダブっちゃったときは\n30ルピーで　かいとってアゲル♥{0C:18}\nじゃあ　つぎはリストね\nかんていした{09:01}ゆびわ{09:00}は\nリストにおさめられているの\n{09:01}ゆびわ{09:00}をもち出したいときは\nリストの中の{09:01}ゆびわ{09:00}を\n{09:01}小ばこ{09:00}にうつすのよ\nリストを見たいときは\nアタシに　はなしかけてね\nじゃあ　さっそく見てみましょ",
-  "en": ""
+  "en": "This time I didn't charge you for the appraisal, but from now on it's 20 Rupees for each {09:01}Ring{09:00}. If you bring me a {09:01}Ring{09:00} you already have, I'll buy it for 30 Rupees♥{0C:18}\nNext is the list. Any {09:01}Rings{09:00} I've appraised are kept on the list. When you want to take a {09:01}Ring{09:00} out, you move that {09:01}Ring{09:00} from the list into your {09:01}Box{09:00}. When you want to see the list, just talk to me. Then let's take a look right now."
  },
  {
   "id": "3414",
   "same": [],
   "off": "7E593",
   "ja": "アラ　かんていする{09:01}ゆびわ{09:00}なんて\nないわよ・・・",
-  "en": ""
+  "en": "Oh, you don't have any {09:01}Rings{09:00} to appraise..."
  },
  {
   "id": "3415",
   "same": [],
   "off": "7E5A5",
   "ja": "アラ　リストには\nあなたの{09:01}ゆびわ{09:00}は　ないわよ",
-  "en": ""
+  "en": "Oh, there are none of your {09:01}Rings{09:00} on the list."
  },
  {
   "id": "3416",
   "same": [],
   "off": "7E5B6",
   "ja": "ほかにも　なにか　きくニョロか?\n　　　{0C:10}きく　{0C:10}きかない",
-  "en": ""
+  "en": "Hear anything else, nyoro?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "3417",
   "same": [],
   "off": "7E5C6",
   "ja": "という{09:01}ゆびわ{09:00}みたいよ\nリストにくわえておくわ　ウフフ♥",
-  "en": ""
+  "en": "...And that's the kind of {09:01}Ring{09:00} it is. I'll add it to your list♥"
  },
  {
   "id": "3418",
   "same": [],
   "off": "7E5DE",
   "ja": "ミーは　{09:03}レッドスネーク{09:00}ニョロ\n{09:01}ゆびわのあいことば{09:00}たんとうニョロ\nユー　どっちにするニョロ?{0C:18}\n{09:01}あいことば{09:00}を　{0C:10}いう　{0C:10}きく\n　　　　　　　{0C:10}やめておく",
-  "en": ""
+  "en": "I'm {09:03}Red Snake{09:00}, nyoro. I'm in charge of {09:01}Ring Secret Words{09:00}, nyoro. Which will it be, nyoro?{0C:18}\n{0C:10}Tell a word {0C:10}Hear a word\n {0C:10}Leave"
  },
  {
   "id": "3419",
   "same": [],
   "off": "7E60E",
   "ja": "「ゆびわのあいことば　とは!?」\n　　{0C:10}よむ　{0C:10}よまない",
-  "en": ""
+  "en": "\"What Are Ring Words!?\"\n {0C:10}Read {0C:10}Don't read"
  },
  {
   "id": "341A",
@@ -14095,21 +14095,21 @@
   "same": [],
   "off": "7E6D8",
   "ja": "そうニョロか\n{07:10}",
-  "en": ""
+  "en": "Is that so, nyoro?\n{07:10}"
  },
  {
   "id": "341C",
   "same": [],
   "off": "7E6E0",
   "ja": "フムフム　わかっちゃった♥\nこのゆびわは　なづけて\n{0F:FD}よ!",
-  "en": ""
+  "en": "Hm hmm, now I know♥ This ring is called...\n{0F:FD}!"
  },
  {
   "id": "341D",
   "same": [],
   "off": "7E6F8",
   "ja": "よく　きくニョロよ{0C:18}\n{0A:02}\n{0A:03}{0C:18}\nもういちど　きくニョロ?\n　　{0C:10}きく　{0C:10}きかない",
-  "en": ""
+  "en": "Listen well, nyoro.{0C:18}\n{0A:02}\n{0A:03}{0C:18}\nHear it again, nyoro?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "341E",
@@ -14123,21 +14123,21 @@
   "same": [],
   "off": "7E73C",
   "ja": "ミーは　{09:03}ブルースネーク{09:00}ニョロ\n{09:03}ゆびわうらない{09:00}たんとうニョロ\nユーも　{09:03}ゆびわうらない{09:00}\nやってみるニョロ?\n　　{0C:10}うらなう　{0C:10}やめておく",
-  "en": ""
+  "en": "I'm {09:03}Blue Snake{09:00}, nyoro. I'm in charge of {09:03}Ring Fortunes{09:00}, nyoro. Will you try a {09:03}Ring Fortune{09:00} too, nyoro?\n {0C:10}Yes {0C:10}Leave"
  },
  {
   "id": "3420",
   "same": [],
   "off": "7E766",
   "ja": "「ゆびわつうしん　にゅうもん」\n　　{0C:10}よむ　{0C:10}よまない",
-  "en": ""
+  "en": "\"Introduction to Ring Linking\"\n {0C:10}Read {0C:10}Don't read"
  },
  {
   "id": "3421",
   "same": [],
   "off": "7E776",
   "ja": "じぶんと　あいしょううらないして\nどうするニョロか!\nトモダチと　もういちど\nやってみるニョロ",
-  "en": ""
+  "en": "What's the use of a fortune on how well you get along with yourself, nyoro!? Try again with a friend, nyoro."
  },
  {
   "id": "3422",
@@ -14146,21 +14146,21 @@
   ],
   "off": "7E797",
   "ja": "{09:03}うらない{09:00}しゅうりょうニョロ{0C:18}\nこの{09:01}ゆびわ{09:00}が　ユーたち2人の\nあいしょうニョロ\nどんな　けっかが出ても\nノーうらみっこニョロ",
-  "en": ""
+  "en": "The {09:03}Fortune{09:00} is done, nyoro.{0C:18}\nThis {09:01}Ring{09:00} shows how well the two of you get along, nyoro. Whatever the result, no hard feelings, nyoro."
  },
  {
   "id": "3424",
   "same": [],
   "off": "7E7CC",
   "ja": "ミーは　{09:03}ブルースネーク{09:00}ニョロ\nつうしんケーブルたんとうニョロ\nさて　どんなごようニョロ?{0C:18}\n　　{0C:10}うらない　　{0C:10}つうしん\n　　{0C:10}やめておく",
-  "en": ""
+  "en": "I'm {09:03}Blue Snake{09:00}, nyoro. I'm in charge of the Link Cable, nyoro. So, what'll it be, nyoro?{0C:18}\n {0C:10}Fortune {0C:10}Link\n {0C:10}Leave"
  },
  {
   "id": "3425",
   "same": [],
   "off": "7E7EE",
   "ja": "どのこうもくを　よもう?{0C:18}\n　　{0C:10}うらない　　{0C:10}つうしん\n　　{0C:10}よまない",
-  "en": ""
+  "en": "Which topic will you read?{0C:18}\n {0C:10}Fortune {0C:10}Link\n {0C:10}Don't read"
  },
  {
   "id": "3426",
@@ -14181,14 +14181,14 @@
   "same": [],
   "off": "7E90C",
   "ja": "オッケーニョロ{0C:18}\nユーのゲームボーイカラーと\nもう1だいのゲームボーイカラーを\nゲームボーイシリーズせんよう\nつうしんケーブルで\nシッカリ　つなぐニョロ{0C:18}\nもう1だいの\nゲームボーイカラーにも\nカセットをさして　でんげんを入れ\nそのまま　ボタンをおさずに\nまつニョロ\nじゅんびが　できたら\n「スタート!」をえらぶニョロよ\n　　　　{0C:10}スタート!",
-  "en": ""
+  "en": "Okay, nyoro.{0C:18}\nConnect your Game Boy Color to one more Game Boy Color, good and tight, with a Link Cable made for the Game Boy series, nyoro.{0C:18}\nPut the cartridge in the other Game Boy Color too, turn the power on, and wait without pressing any buttons, nyoro. When you're all set, pick \"Start!\", nyoro.\n {0C:10}Start!"
  },
  {
   "id": "3429",
   "same": [],
   "off": "7E968",
   "ja": "どのデータを　つかうニョロ?",
-  "en": ""
+  "en": "Which data will you use, nyoro?"
  },
  {
   "id": "342A",
@@ -14204,7 +14204,7 @@
   ],
   "off": "7E98C",
   "ja": "ユーが{09:01}あいことば{09:00}をきいてきた\nファイルじゃないニョロ!",
-  "en": ""
+  "en": "This isn't the file you heard the {09:01}secret word{09:00} in, nyoro!"
  },
  {
   "id": "342D",
@@ -14213,105 +14213,105 @@
   ],
   "off": "7E9A0",
   "ja": "やめるニョロか?\nそれもまた　よしニョロ",
-  "en": ""
+  "en": "Stopping, nyoro? Well, that's fine too, nyoro."
  },
  {
   "id": "342F",
   "same": [],
   "off": "7E9B1",
   "ja": "ミーがシゴトしているあいだは\nケーブル　ぬいちゃダメニョロ",
-  "en": ""
+  "en": "Don't pull out the cable while I'm working, nyoro."
  },
  {
   "id": "3430",
   "same": [],
   "off": "7E9C1",
   "ja": "ただいま　つうしん中ニョロ!\nケーブル　ぬいちゃダメニョロ",
-  "en": ""
+  "en": "I'm linking right now, nyoro! Don't pull out the cable, nyoro."
  },
  {
   "id": "3431",
   "same": [],
   "off": "7E9D1",
   "ja": "つうしん　しっぱいニョロ!{0C:18}\nつうしんケーブルは\nちゃんと　つながっているニョロ?\nもう1だいのゲームボーイカラーに\nカセット　ささっているニョロ?\nでんげんは　入っているニョロか?\nちゃんと　かくにんしてから\nもういちど　やってみるニョロ!",
-  "en": ""
+  "en": "The link failed, nyoro!{0C:18}\nIs the Link Cable connected right, nyoro? Is the cartridge in the other Game Boy Color, nyoro? Is the power on, nyoro? Check it all properly and then try again, nyoro!"
  },
  {
   "id": "3432",
   "same": [],
   "off": "7EA18",
   "ja": "つうしん　かんりょうニョロ{0C:18}\nつうしんケーブルを　ぬいても\nダイジョウブ　ニョロよ",
-  "en": ""
+  "en": "The link is complete, nyoro.{0C:18}\nYou can pull out the Link Cable now, nyoro."
  },
  {
   "id": "3433",
   "same": [],
   "off": "7EA30",
   "ja": "{09:01}ゆびわ{09:00}は　かんていして\nその力を見きわめてからじゃないと\nそうびすることができないの{0C:18}\nさっそく　かんていしてみましょ♥",
-  "en": ""
+  "en": "You can't equip a {09:01}Ring{09:00} until it's appraised and you find out what power it has.{0C:18}\nLet's appraise it right away♥"
  },
  {
   "id": "3434",
   "same": [],
   "off": "7EA5C",
   "ja": "アラ!　アナタ　スゴイじゃない!",
-  "en": ""
+  "en": "Oh! Aren't you amazing!"
  },
  {
   "id": "3435",
   "same": [],
   "off": "7EA6B",
   "ja": "じゃ　この{09:01}ゆびわ{09:00}をうけとって",
-  "en": ""
+  "en": "Then take this {09:01}Ring{09:00}."
  },
  {
   "id": "3436",
   "same": [],
   "off": "7EA76",
   "ja": "{0F:34}{0C:18}\nいままで　1000びきいじょうの\nモンスターをたおしたのね\n{07:35}",
-  "en": ""
+  "en": "{0F:34}{0C:18}\nSo you've defeated over 1,000 monsters by now!\n{07:35}"
  },
  {
   "id": "3437",
   "same": [],
   "off": "7EA90",
   "ja": "{0F:34}{0C:18}\nいままで手に入れたルピーが\n10000ルピーをこえているわよ\n{07:35}",
-  "en": ""
+  "en": "{0F:34}{0C:18}\nYou've now collected over 10,000 Rupees in all!\n{07:35}"
  },
  {
   "id": "3438",
   "same": [],
   "off": "7EAAA",
   "ja": "{0F:34}{0C:18}\nいまので　100コ目のかんていよ\nもう　{09:03}カーノ{09:00}　かんげき♥\n{07:35}",
-  "en": ""
+  "en": "{0F:34}{0C:18}\nThat was your 100th appraisal! {09:03}Kano{09:00} is so touched♥\n{07:35}"
  },
  {
   "id": "3439",
   "same": [],
   "off": "7EACA",
   "ja": "{0F:34}{0C:18}\n世界をすくったことがある\n真の勇者なのね\n{07:35}",
-  "en": ""
+  "en": "{0F:34}{0C:18}\nYou're a true hero who has saved the world!\n{07:35}"
  },
  {
   "id": "343A",
   "same": [],
   "off": "7EAE3",
   "ja": "{09:01}ふしぎの木の実{09:00}でできた{09:01}ゆびわ{09:00}は\nとても　ふしぎな力をもっているの\nそうびすれば　そのふしぎな力を\nはっきしてくれるのよ♥\nただし、ふだんは{09:01}ゆびわの小ばこ{09:00}に\n入れておかないと、ダメなの\nふしぎな力が　よわくなって\nつかえなくなってしまうのよ\nわかったかしら?\n　　{0C:10}わかった　{0C:10}もういちど",
-  "en": ""
+  "en": "A {09:01}Ring{09:00} made from {09:01}Mysterious Fruit{09:00} has a very mysterious power. Equip it and it'll show you that mysterious power♥ But you have to keep it in your {09:01}Ring Box{09:00} the rest of the time. If not, its mysterious power will fade and you can't use it. Do you understand?\n {0C:10}Yes {0C:10}Once more"
  },
  {
   "id": "343B",
   "same": [],
   "off": "7EB40",
   "ja": "アラ　あなた、{09:01}ゆびわの小ばこ{09:00}を\nもっていないのね?\n・・・・・・ア~ン、でも　あなた\nタイプだから　サービスしちゃう\n{09:01}ゆびわの小ばこ{09:00}　あげちゃうわ♥",
-  "en": ""
+  "en": "Oh, don't you have a {09:01}Ring Box{09:00}? ......Aww, but you're just my type, so I'll treat you. I'll give you a {09:01}Ring Box{09:00}♥"
  },
  {
   "id": "343C",
   "same": [],
   "off": "7EB71",
   "ja": "アラ　えっ　いや~ん♥",
-  "en": ""
+  "en": "Oh? Wha... Oh, youuu♥"
  },
  {
   "id": "343D",
@@ -14325,560 +14325,560 @@
   "same": [],
   "off": "7EC1D",
   "ja": "おひさしぶり~♥\n{09:03}カーノ{09:00}の　ゆびわかんていや　よ",
-  "en": ""
+  "en": "It's been so long♥ This is {09:03}Kano{09:00}'s Ring Appraisal."
  },
  {
   "id": "343F",
   "same": [],
   "off": "7EC2B",
   "ja": "そうねえ　おちかづきのしるしに\nこの{09:01}ゆびわ{09:00}をあげちゃうわ♥",
-  "en": ""
+  "en": "Let's see, as a token of friendship, have this {09:01}Ring{09:00}♥"
  },
  {
   "id": "3440",
   "same": [],
   "off": "7EC3E",
   "ja": "であいのゆびわ",
-  "en": ""
+  "en": "Ring of Meeting"
  },
  {
   "id": "3441",
   "same": [],
   "off": "7EC44",
   "ja": "力のゆびわLー1",
-  "en": ""
+  "en": "Power Ring L-1"
  },
  {
   "id": "3442",
   "same": [],
   "off": "7EC4A",
   "ja": "力のゆびわLー2",
-  "en": ""
+  "en": "Power Ring L-2"
  },
  {
   "id": "3443",
   "same": [],
   "off": "7EC50",
   "ja": "力のゆびわLー3",
-  "en": ""
+  "en": "Power Ring L-3"
  },
  {
   "id": "3444",
   "same": [],
   "off": "7EC56",
   "ja": "まもりのゆびわLー1",
-  "en": ""
+  "en": "Guard Ring L-1"
  },
  {
   "id": "3445",
   "same": [],
   "off": "7EC5D",
   "ja": "まもりのゆびわLー2",
-  "en": ""
+  "en": "Guard Ring L-2"
  },
  {
   "id": "3446",
   "same": [],
   "off": "7EC64",
   "ja": "まもりのゆびわLー3",
-  "en": ""
+  "en": "Guard Ring L-3"
  },
  {
   "id": "3447",
   "same": [],
   "off": "7EC6B",
   "ja": "あかいゆびわ",
-  "en": ""
+  "en": "Red Ring"
  },
  {
   "id": "3448",
   "same": [],
   "off": "7EC71",
   "ja": "あおいゆびわ",
-  "en": ""
+  "en": "Blue Ring"
  },
  {
   "id": "3449",
   "same": [],
   "off": "7EC77",
   "ja": "みどりのゆびわ",
-  "en": ""
+  "en": "Green Ring"
  },
  {
   "id": "344A",
   "same": [],
   "off": "7EC7D",
   "ja": "あくまのゆびわ",
-  "en": ""
+  "en": "Devil Ring"
  },
  {
   "id": "344B",
   "same": [],
   "off": "7EC83",
   "ja": "たつじんのゆびわ",
-  "en": ""
+  "en": "Expert's Ring"
  },
  {
   "id": "344C",
   "same": [],
   "off": "7EC8A",
   "ja": "火ヤクのゆびわ",
-  "en": ""
+  "en": "Gunpowder Ring"
  },
  {
   "id": "344D",
   "same": [],
   "off": "7EC91",
   "ja": "ブーメランのゆびわLー1",
-  "en": ""
+  "en": "Boomerang Ring L-1"
  },
  {
   "id": "344E",
   "same": [],
   "off": "7EC97",
   "ja": "アドバンスゆびわ「時空」",
-  "en": ""
+  "en": "Advance Ring \"Time\""
  },
  {
   "id": "344F",
   "same": [],
   "off": "7ECA2",
   "ja": "メイプルのゆびわ",
-  "en": ""
+  "en": "Maple's Ring"
  },
  {
   "id": "3450",
   "same": [],
   "off": "7ECA9",
   "ja": "ふんばりゆびわ",
-  "en": ""
+  "en": "Stand-Firm Ring"
  },
  {
   "id": "3451",
   "same": [],
   "off": "7ECB0",
   "ja": "サッサのゆびわ",
-  "en": ""
+  "en": "Zip-Zip Ring"
  },
  {
   "id": "3452",
   "same": [],
   "off": "7ECB6",
   "ja": "ポイポイゆびわ",
-  "en": ""
+  "en": "Toss-Toss Ring"
  },
  {
   "id": "3453",
   "same": [],
   "off": "7ECBD",
   "ja": "ハートのゆびわLー1",
-  "en": ""
+  "en": "Heart Ring L-1"
  },
  {
   "id": "3454",
   "same": [],
   "off": "7ECC4",
   "ja": "ハートのゆびわLー2",
-  "en": ""
+  "en": "Heart Ring L-2"
  },
  {
   "id": "3455",
   "same": [],
   "off": "7ECCB",
   "ja": "スイスイゆびわ",
-  "en": ""
+  "en": "Swim-Swim Ring"
  },
  {
   "id": "3456",
   "same": [],
   "off": "7ECD2",
   "ja": "はやてのゆびわ",
-  "en": ""
+  "en": "Gale Ring"
  },
  {
   "id": "3457",
   "same": [],
   "off": "7ECD8",
   "ja": "ひかりのゆびわLー1",
-  "en": ""
+  "en": "Light Ring L-1"
  },
  {
   "id": "3458",
   "same": [],
   "off": "7ECDF",
   "ja": "ひかりのゆびわLー2",
-  "en": ""
+  "en": "Light Ring L-2"
  },
  {
   "id": "3459",
   "same": [],
   "off": "7ECE6",
   "ja": "ダブルボムのゆびわ",
-  "en": ""
+  "en": "Double Bomb Ring"
  },
  {
   "id": "345A",
   "same": [],
   "off": "7ECEE",
   "ja": "やすらぎのゆびわ・みどり",
-  "en": ""
+  "en": "Peace Ring (Green)"
  },
  {
   "id": "345B",
   "same": [],
   "off": "7ECF7",
   "ja": "やすらぎのゆびわ・あお",
-  "en": ""
+  "en": "Peace Ring (Blue)"
  },
  {
   "id": "345C",
   "same": [],
   "off": "7ECFF",
   "ja": "やすらぎのゆびわ・きいろ",
-  "en": ""
+  "en": "Peace Ring (Yellow)"
  },
  {
   "id": "345D",
   "same": [],
   "off": "7ED08",
   "ja": "やすらぎのゆびわ・あか",
-  "en": ""
+  "en": "Peace Ring (Red)"
  },
  {
   "id": "345E",
   "same": [],
   "off": "7ED10",
   "ja": "聖なるゆびわ・みどり",
-  "en": ""
+  "en": "Holy Ring (Green)"
  },
  {
   "id": "345F",
   "same": [],
   "off": "7ED19",
   "ja": "聖なるゆびわ・あお",
-  "en": ""
+  "en": "Holy Ring (Blue)"
  },
  {
   "id": "3460",
   "same": [],
   "off": "7ED21",
   "ja": "聖なるゆびわ・あか",
-  "en": ""
+  "en": "Holy Ring (Red)"
  },
  {
   "id": "3461",
   "same": [],
   "off": "7ED29",
   "ja": "カンジキゆびわ",
-  "en": ""
+  "en": "Snowshoe Ring"
  },
  {
   "id": "3462",
   "same": [],
   "off": "7ED30",
   "ja": "ロックちょうのゆびわ",
-  "en": ""
+  "en": "Roc Ring"
  },
  {
   "id": "3463",
   "same": [],
   "off": "7ED35",
   "ja": "りゅうさのゆびわ",
-  "en": ""
+  "en": "Quicksand Ring"
  },
  {
   "id": "3464",
   "same": [],
   "off": "7ED3C",
   "ja": "しあわせのゆびわ・あか",
-  "en": ""
+  "en": "Happiness Ring (Red)"
  },
  {
   "id": "3465",
   "same": [],
   "off": "7ED46",
   "ja": "しあわせのゆびわ・あお",
-  "en": ""
+  "en": "Happiness Ring (Blue)"
  },
  {
   "id": "3466",
   "same": [],
   "off": "7ED50",
   "ja": "しあわせのゆびわ・きいろ",
-  "en": ""
+  "en": "Happiness Ring (Yellow)"
  },
  {
   "id": "3467",
   "same": [],
   "off": "7ED5B",
   "ja": "しあわせのゆびわ・みどり",
-  "en": ""
+  "en": "Happiness Ring (Green)"
  },
  {
   "id": "3468",
   "same": [],
   "off": "7ED66",
   "ja": "はっけんのゆびわ",
-  "en": ""
+  "en": "Discovery Ring"
  },
  {
   "id": "3469",
   "same": [],
   "off": "7ED6D",
   "ja": "ブーメランのゆびわLー2",
-  "en": ""
+  "en": "Boomerang Ring L-2"
  },
  {
   "id": "346A",
   "same": [],
   "off": "7ED73",
   "ja": "オクタのゆびわ",
-  "en": ""
+  "en": "Octo Ring"
  },
  {
   "id": "346B",
   "same": [],
   "off": "7ED79",
   "ja": "モリブリンのゆびわ",
-  "en": ""
+  "en": "Moblin Ring"
  },
  {
   "id": "346C",
   "same": [],
   "off": "7ED81",
   "ja": "ライクのゆびわ",
-  "en": ""
+  "en": "Like Ring"
  },
  {
   "id": "346D",
   "same": [],
   "off": "7ED87",
   "ja": "ウーラのゆびわ",
-  "en": ""
+  "en": "Ura Ring"
  },
  {
   "id": "346E",
   "same": [],
   "off": "7ED8C",
   "ja": "しょだいのゆびわ",
-  "en": ""
+  "en": "Original Ring"
  },
  {
   "id": "346F",
   "same": [],
   "off": "7ED93",
   "ja": "剣聖のゆびわ",
-  "en": ""
+  "en": "Sword Saint's Ring"
  },
  {
   "id": "3470",
   "same": [],
   "off": "7ED9A",
   "ja": "花火しのゆびわ",
-  "en": ""
+  "en": "Firework Maker's Ring"
  },
  {
   "id": "3471",
   "same": [],
   "off": "7EDA2",
   "ja": "ビームのゆびわ",
-  "en": ""
+  "en": "Beam Ring"
  },
  {
   "id": "3472",
   "same": [],
   "off": "7EDA8",
   "ja": "もろはのゆびわ",
-  "en": ""
+  "en": "Double-Edged Ring"
  },
  {
   "id": "3473",
   "same": [],
   "off": "7EDAE",
   "ja": "アドバンスゆびわ「大地」",
-  "en": ""
+  "en": "Advance Ring \"Earth\""
  },
  {
   "id": "3474",
   "same": [],
   "off": "7EDB7",
   "ja": "まものキラーゆびわ",
-  "en": ""
+  "en": "Monster Killer Ring"
  },
  {
   "id": "3475",
   "same": [],
   "off": "7EDBF",
   "ja": "だいふごうのゆびわ",
-  "en": ""
+  "en": "Millionaire's Ring"
  },
  {
   "id": "3476",
   "same": [],
   "off": "7EDC7",
   "ja": "クリアのゆびわ",
-  "en": ""
+  "en": "Game Clear Ring"
  },
  {
   "id": "3477",
   "same": [],
   "off": "7EDCD",
   "ja": "かんばんのゆびわ",
-  "en": ""
+  "en": "Signboard Ring"
  },
  {
   "id": "3478",
   "same": [],
   "off": "7EDD2",
   "ja": "かんてい100ゆびわ",
-  "en": ""
+  "en": "100 Appraisals Ring"
  },
  {
   "id": "3479",
   "same": [],
   "off": "7EDD9",
   "ja": "ウィスプのゆびわ",
-  "en": ""
+  "en": "Wisp Ring"
  },
  {
   "id": "347A",
   "same": [],
   "off": "7EDE0",
   "ja": "ガチャのゆびわ",
-  "en": ""
+  "en": "Gacha Ring"
  },
  {
   "id": "347B",
   "same": [],
   "off": "7EDE6",
   "ja": "あんしんのゆびわ",
-  "en": ""
+  "en": "Peace of Mind Ring"
  },
  {
   "id": "347C",
   "same": [],
   "off": "7EDEB",
   "ja": "ゾーラのゆびわ",
-  "en": ""
+  "en": "Zora Ring"
  },
  {
   "id": "347D",
   "same": [],
   "off": "7EDF1",
   "ja": "コブシのゆびわ",
-  "en": ""
+  "en": "Fist Ring"
  },
  {
   "id": "347E",
   "same": [],
   "off": "7EDF7",
   "ja": "きまぐれのゆびわ",
-  "en": ""
+  "en": "Fickle Ring"
  },
  {
   "id": "347F",
   "same": [],
   "off": "7EDFE",
   "ja": "1ダメージゆびわ",
-  "en": ""
+  "en": "1 Damage Ring"
  },
  {
   "id": "3480",
   "same": [],
   "off": "7EE04",
   "ja": "あなたとわたしの　であいのきねん",
-  "en": ""
+  "en": "A memento of our meeting."
  },
  {
   "id": "3481",
   "same": [],
   "off": "7EE11",
   "ja": "剣のいりょくが上がるが\nてきからうけるダメージもふえる",
-  "en": ""
+  "en": "Raises sword power, but also raises damage from foes."
  },
  {
   "id": "3482",
   "same": [],
   "off": "7EE23",
   "ja": "剣のいりょくが　より上がるが\nうけるダメージも　よりふえる",
-  "en": ""
+  "en": "Raises sword power more, and damage taken more, too."
  },
  {
   "id": "3483",
   "same": [],
   "off": "7EE37",
   "ja": "剣のいりょくが　かなり上がるが\nうけるダメージも　かなり上がる",
-  "en": ""
+  "en": "Raises sword power a lot, and damage taken a lot, too."
  },
  {
   "id": "3484",
   "same": [],
   "off": "7EE48",
   "ja": "てきからうけるダメージがへるが\n剣のいりょくも下がる",
-  "en": ""
+  "en": "Cuts damage from foes, but also lowers sword power."
  },
  {
   "id": "3485",
   "same": [],
   "off": "7EE5B",
   "ja": "うけるダメージが　よりへるが\n剣のいりょくも　より下がる",
-  "en": ""
+  "en": "Cuts damage taken more, but sword power more, too."
  },
  {
   "id": "3486",
   "same": [],
   "off": "7EE70",
   "ja": "うけるダメージが　かなりへるが\n剣のいりょくも　かなり下がる",
-  "en": ""
+  "en": "Cuts damage taken a lot, but sword power a lot, too."
  },
  {
   "id": "3487",
   "same": [],
   "off": "7EE83",
   "ja": "剣のいりょくが　ばいになる",
-  "en": ""
+  "en": "Doubles sword power."
  },
  {
   "id": "3488",
   "same": [],
   "off": "7EE8A",
   "ja": "てきからうけるダメージが\nはんぶんになる",
-  "en": ""
+  "en": "Halves the damage you take from foes."
  },
  {
   "id": "3489",
   "same": [],
   "off": "7EE95",
   "ja": "剣のいりょくが　少し上がり\nうけるダメージも　少しへる",
-  "en": ""
+  "en": "Raises sword power a bit and cuts damage taken a bit."
  },
  {
   "id": "348A",
   "same": [],
   "off": "7EEA9",
   "ja": "剣のいりょくが　はんぶんになり\nダメージが　ばいになる",
-  "en": ""
+  "en": "Halves sword power and doubles damage taken."
  },
  {
   "id": "348B",
   "same": [],
   "off": "7EEBC",
   "ja": "なにもそうびしないとき\nきょうりょくなパンチが出せる",
-  "en": ""
+  "en": "Lets you throw a strong punch with nothing equipped."
  },
  {
   "id": "348C",
   "same": [],
   "off": "7EED2",
   "ja": "バクダンのいりょくが上がる",
-  "en": ""
+  "en": "Raises the power of Bombs."
  },
  {
   "id": "348D",
   "same": [],
   "off": "7EED9",
   "ja": "ブーメランのいりょくが\n少し上がる",
-  "en": ""
+  "en": "Slightly raises the power of the Boomerang."
  },
  {
   "id": "348E",
@@ -14887,343 +14887,343 @@
   ],
   "off": "7F0D2",
   "ja": "あなたも　わたしも　アドバンス",
-  "en": ""
+  "en": "You and I are both Advance!"
  },
  {
   "id": "348F",
   "same": [],
   "off": "7EEE3",
   "ja": "メイプルに　あいやすくなる",
-  "en": ""
+  "en": "You run into Maple more often."
  },
  {
   "id": "3490",
   "same": [],
   "off": "7EEEF",
   "ja": "ダメージをうけても\nあまり　あとずさりしなくなる",
-  "en": ""
+  "en": "You aren't knocked back as far when you take damage."
  },
  {
   "id": "3491",
   "same": [],
   "off": "7EF04",
   "ja": "サッサの実のこうかが\nながもちする",
-  "en": ""
+  "en": "Zip-Zip Fruit works for longer."
  },
  {
   "id": "3492",
   "same": [],
   "off": "7EF13",
   "ja": "モノをなげたときのヒキョリが\nのびる",
-  "en": ""
+  "en": "You can throw things farther."
  },
  {
   "id": "3493",
   "same": [],
   "off": "7EF25",
   "ja": "ハートがほんの少しずつ\nかいふくする",
-  "en": ""
+  "en": "Hearts recover just a tiny bit at a time."
  },
  {
   "id": "3494",
   "same": [],
   "off": "7EF36",
   "ja": "ハートが少しずつかいふくする",
-  "en": ""
+  "en": "Hearts recover little by little."
  },
  {
   "id": "3495",
   "same": [],
   "off": "7EF43",
   "ja": "およぐスピードがアップ",
-  "en": ""
+  "en": "You swim faster."
  },
  {
   "id": "3496",
   "same": [],
   "off": "7EF4F",
   "ja": "かいてんぎりが　はやくたまる",
-  "en": ""
+  "en": "Your spin attack charges faster."
  },
  {
   "id": "3497",
   "same": [],
   "off": "7EF5A",
   "ja": "ハートが2コへっても\n剣ビームが出せる",
-  "en": ""
+  "en": "You can fire sword beams even if you've lost 2 Hearts."
  },
  {
   "id": "3498",
   "same": [],
   "off": "7EF66",
   "ja": "ハートが3コへっても\n剣ビームが出せる",
-  "en": ""
+  "en": "You can fire sword beams even if you've lost 3 Hearts."
  },
  {
   "id": "3499",
   "same": [],
   "off": "7EF72",
   "ja": "バクダンを2コ出せるようになる",
-  "en": ""
+  "en": "Lets you set 2 Bombs at a time."
  },
  {
   "id": "349A",
   "same": [],
   "off": "7EF7D",
   "ja": "トラップからうけるダメージが\nはんぶんになる",
-  "en": ""
+  "en": "Halves the damage you take from traps."
  },
  {
   "id": "349B",
   "same": [],
   "off": "7EF8A",
   "ja": "ビームでうけるダメージが\nはんぶんになる",
-  "en": ""
+  "en": "Halves the damage you take from beams."
  },
  {
   "id": "349C",
   "same": [],
   "off": "7EF95",
   "ja": "あなにおちたときのダメージが\nはんぶんになる",
-  "en": ""
+  "en": "Halves the damage when you fall down a hole."
  },
  {
   "id": "349D",
   "same": [],
   "off": "7EFA5",
   "ja": "トゲのゆかのダメージが\nはんぶんになる",
-  "en": ""
+  "en": "Halves the damage from spiked floors."
  },
  {
   "id": "349E",
   "same": [],
   "off": "7EFB2",
   "ja": "でんげきダメージむこう",
-  "en": ""
+  "en": "No damage from electric shocks."
  },
  {
   "id": "349F",
   "same": [],
   "off": "7EFBC",
   "ja": "ゾーラのはく火のたまの\nダメージむこう",
-  "en": ""
+  "en": "No damage from the fireballs that Zoras spit."
  },
  {
   "id": "34A0",
   "same": [],
   "off": "7EFCF",
   "ja": "小さないわのダメージむこう",
-  "en": ""
+  "en": "No damage from small rocks."
  },
  {
   "id": "34A1",
   "same": [],
   "off": "7EFDB",
   "ja": "氷の上ですべらなくなる",
-  "en": ""
+  "en": "You don't slip on ice anymore."
  },
  {
   "id": "34A2",
   "same": [],
   "off": "7EFE6",
   "ja": "ヒビの入ったゆかにのっても\nあながあかない",
-  "en": ""
+  "en": "Cracked floors don't give way when you walk on them."
  },
  {
   "id": "34A3",
   "same": [],
   "off": "7EFFA",
   "ja": "りゅうさにすいこまれない",
-  "en": ""
+  "en": "You aren't pulled in by quicksand."
  },
  {
   "id": "34A4",
   "same": [],
   "off": "7F006",
   "ja": "まものなどの　おとすルピーが\nばいになる",
-  "en": ""
+  "en": "Doubles the Rupees dropped by monsters and the like."
  },
  {
   "id": "34A5",
   "same": [],
   "off": "7F014",
   "ja": "まものなどの　おとすハートが\nばいになる",
-  "en": ""
+  "en": "Doubles the Hearts dropped by monsters and the like."
  },
  {
   "id": "34A6",
   "same": [],
   "off": "7F022",
   "ja": "入手したアイテムが\nすべて　ばいになる",
-  "en": ""
+  "en": "Doubles every item that you get."
  },
  {
   "id": "34A7",
   "same": [],
   "off": "7F032",
   "ja": "入手したクズ鉄が　ばいになる",
-  "en": ""
+  "en": "Doubles the Scrap Iron you get."
  },
  {
   "id": "34A8",
   "same": [],
   "off": "7F03F",
   "ja": "「やわらかいつち」のあるばしょを\nおとで知らせてくれる",
-  "en": ""
+  "en": "A sound tells you when there's \"Soft Soil\" nearby."
  },
  {
   "id": "34A9",
   "same": [],
   "off": "7F054",
   "ja": "ブーメランのいりょくが上がる",
-  "en": ""
+  "en": "Raises the power of the Boomerang."
  },
  {
   "id": "34AA",
   "same": [],
   "off": "7F05B",
   "ja": "そうびしているあいだ\nオクタロックにへんしんする",
-  "en": ""
+  "en": "Turns you into an Octorok as long as you wear it."
  },
  {
   "id": "34AB",
   "same": [],
   "off": "7F066",
   "ja": "そうびしているあいだ\nモリブリンにへんしんする",
-  "en": ""
+  "en": "Turns you into a Moblin as long as you wear it."
  },
  {
   "id": "34AC",
   "same": [],
   "off": "7F070",
   "ja": "そうびしているあいだ\nライクライクにへんしんする",
-  "en": ""
+  "en": "Turns you into a Like Like as long as you wear it."
  },
  {
   "id": "34AD",
   "same": [],
   "off": "7F07B",
   "ja": "そうびしているあいだ\nウーラぞくにへんしんする",
-  "en": ""
+  "en": "Turns you into an Ura as long as you wear it."
  },
  {
   "id": "34AE",
   "same": [],
   "off": "7F084",
   "ja": "そうびしているあいだ\n???にへんしんする",
-  "en": ""
+  "en": "Turns you into a ??? as long as you wear it."
  },
  {
   "id": "34AF",
   "same": [],
   "off": "7F08C",
   "ja": "かいてんぎりが\n2かいてんぎりになる",
-  "en": ""
+  "en": "Your spin attack turns into a double spin attack."
  },
  {
   "id": "34B0",
   "same": [],
   "off": "7F096",
   "ja": "じぶんが出したバクダンから\nダメージをうけなくなる",
-  "en": ""
+  "en": "You take no damage from your own Bombs."
  },
  {
   "id": "34B1",
   "same": [],
   "off": "7F0AB",
   "ja": "かいてんぎりのかわりに\n剣ビームが出る",
-  "en": ""
+  "en": "Fires a sword beam in place of a spin attack."
  },
  {
   "id": "34B2",
   "same": [],
   "off": "7F0B5",
   "ja": "剣に　みずからのいのちをこめて\nいちげきを　はなてるようになる",
-  "en": ""
+  "en": "Lets you put your own life into your sword for one blow."
  },
  {
   "id": "34B4",
   "same": [],
   "off": "7F0DC",
   "ja": "モンスター1000びきぎり\nせんしのあかし",
-  "en": ""
+  "en": "1,000 monsters slain! The mark of a warrior."
  },
  {
   "id": "34B5",
   "same": [],
   "off": "7F0ED",
   "ja": "いままで手に入れたルピーが\nなんと10000ルピーいじょう!",
-  "en": ""
+  "en": "You've collected over 10,000 Rupees in all!"
  },
  {
   "id": "34B6",
   "same": [],
   "off": "7F0FF",
   "ja": "大魔王{09:03}ガノン{09:00}をたおしたことがある\n勇者のあかし",
-  "en": ""
+  "en": "The mark of a hero who has beaten the Demon King {09:03}Ganon{09:00}."
  },
  {
   "id": "34B7",
   "same": [],
   "off": "7F10C",
   "ja": "かんばん100まいぎり\nはかい王のあかし",
-  "en": ""
+  "en": "100 signs cut down! The mark of the king of destruction."
  },
  {
   "id": "34B8",
   "same": [],
   "off": "7F11E",
   "ja": "ゆびわを100コいじょう\nかんていしてくれたきねんよ♥",
-  "en": ""
+  "en": "A memento of having me appraise over 100 rings♥"
  },
  {
   "id": "34B9",
   "same": [],
   "off": "7F132",
   "ja": "剣をふれなくなるのろいから\nまもってくれる",
-  "en": ""
+  "en": "Guards you from the curse that stops your sword."
  },
  {
   "id": "34BA",
   "same": [],
   "off": "7F145",
   "ja": "ガチャの実がよくそだつ",
-  "en": ""
+  "en": "Gacha Fruit grows well."
  },
  {
   "id": "34BB",
   "same": [],
   "off": "7F152",
   "ja": "手をはなすまではバクダンが\nバクハツしない",
-  "en": ""
+  "en": "Bombs don't go off until you let go of them."
  },
  {
   "id": "34BC",
   "same": [],
   "off": "7F166",
   "ja": "およぐとき　いきつぎなしで\nもぐっていられる",
-  "en": ""
+  "en": "You can stay underwater without coming up for breath."
  },
  {
   "id": "34BD",
   "same": [],
   "off": "7F175",
   "ja": "なにもそうびしないとき\nパンチが出せる",
-  "en": ""
+  "en": "Lets you throw a punch with nothing equipped."
  },
  {
   "id": "34BE",
   "same": [],
   "off": "7F185",
   "ja": "剣のいりょくがひくくなるが\nまれにひっさつのいちげきが出る",
-  "en": ""
+  "en": "Lowers sword power, but now and then you land a killer blow."
  },
  {
   "id": "34BF",
   "same": [],
   "off": "7F19F",
   "ja": "うけるダメージがすべて\nハート1コぶんになる",
-  "en": ""
+  "en": "All damage you take becomes 1 Heart's worth."
  },
  {
   "id": "34C0",
@@ -15237,7 +15237,7 @@
   "same": [],
   "off": "7F1B0",
   "ja": "{0F:FD}\n{0F:FC}",
-  "en": ""
+  "en": "{0F:FD}\n{0F:FC}"
  },
  {
   "id": "3500",
@@ -18861,7 +18861,7 @@
   "same": [],
   "off": "834C4",
   "ja": "ウヒャヒャヒャヒャ!\nくるぞくるぞ・・・\n3つの炎をめざし　いまこそ\n闇のそこより目ざめるのじゃ!!{0C:18}\n　　　大魔王{09:03}ガノン{09:00}!!!",
-  "en": "Hee hya hya hya hya! It comes, it comes... Seek out the three flames and awaken now from the depths of darkness!!{0C:18}\n{CENTER}Great Demon King {09:03}Ganon{09:00}!!!"
+  "en": "Hee hya hya hya hya! It comes, it comes... To the three flames! Now awaken from the depths of darkness!!{0C:18}\n{CENTER}Great Demon King {09:03}Ganon{09:00}!!!"
  },
  {
   "id": "5305",
@@ -18980,7 +18980,7 @@
   "same": [],
   "off": "837B2",
   "ja": "{0C:23}3つの炎が　そろい\n「聖なるイケニエ」をささげたとき\n闇をさまよう大魔王が\nこのあかりを目ざし　よみがえる!",
-  "en": "{0C:23}When the three flames are joined and the \"holy sacrifice\" is offered, the Great Demon King who wanders the darkness shall rise again, guided by their light!"
+  "en": "{0C:23}When three flames are joined and we offer the \"sacrifice,\" the Great Demon King shall rise from darkness, guided by their light!"
  },
  {
   "id": "540C",
@@ -19022,21 +19022,21 @@
   "same": [],
   "off": "8386C",
   "ja": "{0C:21}　　　ウヒャヒャヒャヒャ!{0C:18}\nノコノコ　こんなトコロに\n出てくるとは　おろかな姫よ",
-  "en": "{0C:21}{CENTER}Hee hya hya hya hya!{0C:18}\nWhat a foolish princess, to come trotting out to a place like this!"
+  "en": "{0C:21}{CENTER}Hee hya hya hya hya!{0C:18}\nYou foolish princess, trotting out to a place like this!"
  },
  {
   "id": "5412",
   "same": [],
   "off": "83889",
   "ja": "{0C:21}ウヒャヒャヒャヒャ!\nついに見つけたぞ　{09:03}ゼルダ姫{09:00}!",
-  "en": "{0C:21}Hee hya hya hya hya! We've found you at last, {09:03}Princess Zelda{09:00}!"
+  "en": "{0C:21}Hee hya hya hya hya! There you are, {09:03}Princess Zelda{09:00}!"
  },
  {
   "id": "5413",
   "same": [],
   "off": "83898",
   "ja": "{0C:21}人々のキボウじゃと・・・\nそんなもの　かきけしてくれるわ!",
-  "en": "{0C:21}The hope of the people, you say... Such a thing we shall snuff out!"
+  "en": "{0C:21}The people's hope, you say... Such a thing we'll snuff out!"
  },
  {
   "id": "5414",
