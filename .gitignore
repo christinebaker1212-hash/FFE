@@ -5,3 +5,9 @@ roms/
 build/
 __pycache__/
 *.pyc
+
+*.gbc
+*.gb
+*.sgb
+*.ram
+*.sav
