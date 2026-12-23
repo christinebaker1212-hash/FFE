@@ -35,8 +35,8 @@ def find(d, h):
 def headers(d, compressed=True):
     """list of header sets: [[(offset, bank, mode, src, dst, vbk, ntiles)...]...]"""
     # `ld a,e / ld hl,TABLE / rst 18 / ldi a,(hl) / ld h,(hl) / ld l,a` in the loader
-    k = 0x5DA if not compressed else 0x626
-    while not (d[k] == 0x7B and d[k + 1] == 0x21 and d[k + 4] == 0xDF): k += 1
+    ks = [k for k in range(0x5A0, 0x700) if d[k] == 0x7B and d[k + 1] == 0x21 and d[k + 4] == 0xDF]
+    k = ks[1 if compressed else 0]
     t = d[k + 2] | d[k + 3] << 8; w = lambda a: d[a] | d[a + 1] << 8
     ps = []; a = t
     while not ps or a < min(p for p in ps if p >= t): 

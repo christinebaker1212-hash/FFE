@@ -3,7 +3,7 @@
 Writes OUTDIR/ages_en.gbc, OUTDIR/seasons_en.gbc."""
 import os, sys, json, subprocess, hashlib, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
-import extract, font, textenc
+import extract, font, textenc, lettering, gfx
 HERE = os.path.dirname(os.path.abspath(__file__)); SCRIPT = os.path.join(HERE, '../../script/zelda')
 TOOL = os.environ.get('GBEMU', '')
 def tool(n): p = os.path.join(TOOL, n); return p if os.path.exists(p) else n
@@ -92,7 +92,7 @@ def fixedfont(p):
     for ch, c in font.CODE.items(): p.d[b + c * 16:b + c * 16 + 16] = font.glyph16(ch, True)
 def text(p, rom, rows, partial=False):
     """tables in bank 40, messages from bank 42 on"""
-    info = textenc.Info(rows); tab = bytearray(200); data = bytearray(); addr = {}; base = 0x42 * 0x4000
+    info = textenc.Info(rows); tab = bytearray(200); data = bytearray(); addr = {}; base = 0x44 * 0x4000
     for e in rows:
         s = e['en'] if e['id'][:2] >= '04' else ''
         if not s and e['id'][:2] >= '04' and e['ja']:
@@ -108,6 +108,97 @@ def text(p, rom, rows, partial=False):
     assert len(tab) <= 0x4000 and base + len(data) <= 0x200000
     p.d[0x40 * 0x4000:0x40 * 0x4000 + len(tab)] = tab; p.d[base:base + len(data)] = data
     return len(data)
+# name and secret-word entry: the 13 x 5 grid, last cell = space.  The secret-word symbols are the
+# same in both games and leave out letters that look alike (I O i l o 0 1)
+NAMES = 'ABCDEFGHIJKLM' 'NOPQRSTUVWXYZ' 'abcdefghijklm' 'nopqrstuvwxyz' '0123456789.- '
+SECRETS = 'ABCDEFGHJKLMN' 'PQRSTUVWXYZ!?' 'abcdefghjkmnp' 'qrstuvwxyz#$%' '23456789&+=@ '
+assert len(NAMES) == len(SECRETS) == len(set(NAMES)) == len(set(SECRETS)) == 65
+# strings of the file menu and of the list of secret words, 26 (Ages 02:4E7F)
+FIXED = {1: '-' * 24, 3: 'Secret Word to Holodrum', 4: 'Secret Word to Labrenne', 5: 'Ring Secret Word', 6: "Clock Shop Ura's Secret Word",
+    7: "Ghini's Secret Word", 8: "Ura's Secret Word", 9: "Master Diver's Secret Word", 10: "Ura National Treasure's Word",
+    11: "Pirate's Secret Word", 12: "Great Fairy's Secret Word", 13: "Deku Nut's Secret Word", 14: "Daigoron's Secret Word",
+    15: "Mayor Rule's Secret Word", 16: "King Zora's Secret Word", 17: "Rascal Fairy's Secret Word", 18: "Lizard Man's Secret Word",
+    19: "Mayor Plen's Secret Word", 20: "Library's Secret Word", 21: "Troy's Secret Word", 22: "Mamamu Yan's Secret Word",
+    23: "Tinkle's Secret Word", 24: "Goron Elder's Secret Word", 25: "Symmetry Village's Word"}
+NOCOLOUR = ['This cartridge is for', 'Game Boy Color only.', 'Please use a', 'Game Boy Color.']
+def slices(s, cells=None):
+    """a proportional line as 8x16 cells, 1 bit per pixel (0 = ink)"""
+    w = font.width(s) if hasattr(font, 'width') else sum(font.WIDTH[c] for c in s); n = cells or (w + 7) // 8; assert w <= n * 8 + 1, (s, w)
+    x = (n * 8 - w + 1) // 2 if cells else 0; g = [0] * 16
+    for c in s:
+        for r, row in enumerate(font.ROWS[c]):
+            for i, q in enumerate(row):
+                if q == '#': g[r + 3] |= 1 << (n * 8 - 1 - x - i)
+        x += font.WIDTH[c]
+    return [bytes(255 - (v >> (n - 1 - k) * 8 & 255) for v in g) for k in range(n)]
+def entry(p, st):
+    """Latin letters in the name / secret-word entry; strings of the file menu"""
+    e = p.find(2, '21 bc cb 2a fe 50') - 0x10D; b2 = p.jp[0x8000:0xC000]; f = e - 0x4600
+    A = lambda a: a + f                              # address in this game of the code at `a` in Ages
+    free = 0x4000 + len(b2.rstrip(b'\2')) + 16
+    D = A(0x410E); assert p.w(2, D + 1) == A(0x4E7F) and p.jp[p.off(2, D)] == 0x21
+    gl = p.w(2, A(0x4A20)); assert p.jp[gl:gl + 2] == b'\xe5\xc5'
+    assert p.jp[0x8A:0x91] == bytes.fromhex('fa97fff57bea97')
+    x = {'BASE': e, 'TAIL': free, 'MENUSTR': D, 'GLYPH': gl, 'FARCALL': 0x8A}
+    for (a, old) in ((0x4715, 'cd'), (0x477B, 'cd'), (0x47FE, 'fe0c'), (0x485F, '0e02fe0a'), (0x49E6, 'f070f53e05'), (0x4A1B, 'c5790e00')):
+        o = p.off(2, A(a)); assert p.jp[o:].startswith(bytes.fromhex(old)), hex(a)
+    S = [b'\0'] * 26
+    for k, t in FIXED.items(): c = slices(t); assert len(c) <= 16, (t, len(c)); S[k] = bytes([len(c)]) + b''.join(c)
+    c = sum((slices(t, 14) for t in NOCOLOUR), []); S[0] = bytes([len(c)]) + b''.join(c)
+    o = 0x4040; tab = b''; dat = b''
+    x['STRBASE'] = o
+    for q in S: tab += (o + 52 + len(dat)).to_bytes(2, 'little'); dat += q
+    enc = lambda s: bytes(font.CODE[c] for c in s)
+    sym, p.sym = p.sym, x
+    assemble(p, 'entry.asm', {'names.bin': enc(NAMES), 'secrets.bin': enc(SECRETS), 'strings.bin': tab + dat}); p.sym = sym
+    sy = p.d[0x8000 + free - 0x4000:][:16]; n = int.from_bytes(sy[1:3], 'little'); c1 = n + 130; c2 = c1 + 28
+    assert bytes(p.d[p.off(2, c1):][:2]) == b'\x51\0' and bytes(p.d[p.off(2, c2):][:2]) == b'\x51\0'
+    W = lambda v: v.to_bytes(2, 'little')
+    p.put(2, A(0x4945), W(c1), W(A(0x4957))); p.put(2, A(0x494A), W(c2), W(A(0x4971)))
+    p.put(2, A(0x480D), b'\3', b'\5'); p.put(2, A(0x4815), b'\4', b'\5'); p.put(2, A(0x484A), b'\2', b'\4')
+    p.put(2, A(0x479B), W(A(0x483F)), W(A(0x47C2))); p.put(2, A(0x48B0), bytes([0x18, 0x30, 0x78]), bytes([0x18, 0x30, 0x48, 0x60, 0x78]))
+    # the 64 symbols of the secrets
+    old = bytes.fromhex('636567'); o = 0xC000 + p.jp[0xC000:0x10000].index(old); assert o == 0xCB0A or p.name == 'seasons'
+    assert len(set(p.jp[o:o + 64])) == 64; p.d[o:o + 64] = enc(SECRETS[:64])
+    # the tables of tiles: grid of 13 columns from x = 3; the page buttons of the name entry are gone
+    H = gfx.headers(p.jp, True)
+    def sheet(i, dst): h, = [h for h in H[i] if h[4] == dst]; return h[1], h[3], bytearray(st.get(h[1], h[3], h[2], h[6]))
+    b, a, t = sheet(0xA5, 0xD0A0); b2, a2, q = sheet(0xA5, 0xD4A0)
+    for r in range(10):
+        for c in range(3, 18):
+            i = r // 2 * 13 + c - 3; on = c < 16 and i < 64
+            t[r * 32 + c] = 0x80 + i * 2 + r % 2 if on else 2; q[r * 32 + c] = 6 if on else 0x0A
+    st.replace(b, a, bytes(t)); st.replace(b2, a2, bytes(q))
+    b, a, u = sheet(0xAD, 0xD140); b2, a2, v = sheet(0xAD, 0xD540)      # "wrong secret word": rows 5, 6 with columns 4-15 covered
+    for r in (0, 1):
+        for c in (3, 16): u[r * 32 + c] = t[(5 + r) * 32 + c]; v[r * 32 + c] = q[(5 + r) * 32 + c]
+    st.replace(b, a, bytes(u)); st.replace(b2, a2, bytes(v))
+    b, a, t = sheet(0xA5, 0xD1E0); assert t[32 + 9:32 + 14] == b'\x25\x26\2\x27\x28'
+    b2, a2, q = sheet(0xA5, 0xD5E0)
+    for c in (9, 10, 12, 13): t[32 + c] = 2; q[32 + c] = q[32 + 11]
+    st.replace(b, a, bytes(t)); st.replace(b2, a2, bytes(q))
+    # 8 x 16 letters shown as one tile sheet: 128 tiles
+    for l in gfx.headers(p.jp, False)[0xB]: assert l[4] == 0x8800; p.d[l[0] + 5] = p.d[l[0] + 5] & 0x80 | 0x7F
+def nocolour(p, st):
+    """screen of the machines without colour: ゼルダの伝説 ふしぎの木の実 / ~時空の章~ and the notice"""
+    from lettering import small, swidth
+    (o1, b1, m1, a1, d1, v1, n1), (o2, b2, m2, a2, d2, v2, n2) = gfx.headers(p.jp, True)[0]
+    t = bytearray(st.get(b1, a1, m1, n1)); mp = bytearray(st.get(b2, a2, m2, n2)); assert d1 == 0x9000 and n1 <= 0x40
+    X0, Y0, W, H = 3, 3, 14, 4; pos = [(c, r) for r in range(H) for c in range(W)]
+    px = lettering.topx(b''.join(bytes(t[mp[(Y0 + r) * 32 + X0 + c] * 16:][:16]) for c, r in pos), pos)
+    for (x, y), c in px.items():                     # the ornaments are light, the letters dark
+        if c >= 2 and 12 <= x < 100 or c == 3: px[x, y] = 0
+    for y, s in ((1, 'The Legend of Zelda:'), (11, 'Mysterious Fruit'), (21, '~ Chapter of Time and Space ~' if p.name == 'ages' else '~ Chapter of the Earth ~')):
+        bold = swidth(s, True) <= 104; small(px, s, (W * 8 - swidth(s, bold)) // 2, y + 1, 3, bold)
+    t = t.ljust(0x400, b'\0') + lettering.frompx(px, pos)
+    for i, (c, r) in enumerate(pos): mp[(Y0 + r) * 32 + X0 + c] = 0x40 + i
+    st.replace(b1, a1, bytes(t))
+    for r in range(9, 17):
+        for c in range(1, 19): mp[r * 32 + c] = 0
+    for l in range(4):
+        for c in range(14):
+            for k in (0, 1): mp[(9 + l * 2 + k) * 32 + 3 + c] = 0x80 + (l * 14 + c) * 2 + k
+    st.replace(b2, a2, bytes(mp))
 def finish(p):
     p.d[0x148] = 6                                      # 2 MB
     c = 0
@@ -115,10 +206,12 @@ def finish(p):
     p.d[0x14D] = c; p.d[0x14E:0x150] = b'\0\0'; s = sum(p.d) & 0xFFFF; p.d[0x14E:0x150] = s.to_bytes(2, 'big')
 def build(paths, out, partial=False):
     os.makedirs(out, exist_ok=True)
-    for n, rom in extract.load(paths).items():
+    roms = extract.load(paths)
+    for n, rom in roms.items():
         rows = json.load(open(os.path.join(SCRIPT, n + '_text.json')))
         ja = {e['id']: e['ja'] for e in extract.rows(rom)}; assert all(ja[e['id']] == e['ja'] for e in rows) and len(ja) == len(rows)
         p = Patch(n, rom.d); vwf(p); fixedfont(p); k = text(p, rom, rows, partial)
+        st = lettering.Store(p, rom); lettering.draw(p, st, roms['ages'].d); lettering.title(p, st); nocolour(p, st); entry(p, st)
         finish(p); open(os.path.join(out, n + '_en.gbc'), 'wb').write(p.d)
         print(n, 'text %d bytes, SHA-1 %s' % (k, hashlib.sha1(p.d).hexdigest()))
 if __name__ == '__main__':
