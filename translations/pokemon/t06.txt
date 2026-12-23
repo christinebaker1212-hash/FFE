@@ -124,7 +124,7 @@
 2233=Warden: "Ith tewible! My fawf teef...|I cam fee mah... cam tawk wight! Hah... huh huh huh!"
 2234=Hewwo, pweathe! Dith ith da Thafawi Dzone!
 2235=Hah? Whath dat...? Oh! Oh, dothe ah my...!
-2236=The warden got his Gold False Teeth from <P>!|He hurriedly put the teeth he got into his mouth!
+2236=The warden got his Gold False Teeth from <P>!{SFX0B}|He hurriedly put the teeth he got into his mouth!
 2237=Warden: "Sorry 'bout that! Ya really saved me!\I'd say somethin', and nobody'd get a word of it.|I was so embarrassed, I couldn't even show my face at the office.\Hey, kid! Thanks, huh?\I'll give ya somethin' good for it!"
 2238=<P> got $1 from the warden!
 2239=Warden: "Inside Secret Machine 04 is [Mighty Strength]!|Yer Pokémon'll get real strong, and when it ain't fightin', it'll push rocks for ya!|Oh yeah... And have ya found the Treasure House in the Safari Zone?\Ya can get a Secret Machine there!|It's [Surf], and ya hardly ever come across that one!"
