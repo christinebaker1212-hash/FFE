@@ -123,3 +123,9 @@ Verbal tics stay at the ends of sentences. `・・・` = "...", 「」 = "...". 
 剣聖 Sword Saint's Ring · 花火し Firework Maker's Ring · ビーム Beam Ring · もろは Double-Edged Ring · まものキラー Monster Killer Ring ·
 だいふごう Millionaire's Ring · クリア Game Clear Ring · かんばん Signboard Ring · かんてい100 100 Appraisals Ring · ウィスプ Wisp Ring ·
 ガチャ Gacha Ring · あんしん Peace of Mind Ring · ゾーラ Zora Ring · コブシ Fist Ring · きまぐれ Fickle Ring · 1ダメージ 1 Damage Ring
+
+## More names and tics
+Deku Nut shopkeepers end ッピ = "pi" · Zora royalty end ゾラ = "zora" · monkeys end ウッキー = "ook" · rabbits ピョン = "hop" ·
+ウーラコクホウ Ura's National Treasure · すもぐりめいじん Master Diver · ゴロンちょうろう Goron Elder · 結界 barrier ·
+闇のしさい Priestess of Darkness · あいことばのへや Chamber of Secret Words · リペアワールド トロッコでボン Repair World: Mine Cart Boom ·
+ようせいのこな Fairy Powder · ドアのしゅうりだい door repair fee
