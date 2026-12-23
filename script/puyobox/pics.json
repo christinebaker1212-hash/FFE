@@ -1,0 +1,358 @@
+[
+ {
+  "id": "MMENU:pp",
+  "ja": "ぷよ\nぷよ",
+  "en": "Puyo\nPuyo"
+ },
+ {
+  "id": "MMENU:pt",
+  "ja": "ぷよ\n通",
+  "en": "Puyo\nTsu"
+ },
+ {
+  "id": "MMENU:op",
+  "ja": "おぷ\nしょん",
+  "en": "Options"
+ },
+ {
+  "id": "MMENU:kou",
+  "ja": "公式\n戦",
+  "en": "Official\nMatch"
+ },
+ {
+  "id": "MMENU:box",
+  "ja": "ぷよ\nBOX",
+  "en": "Puyo\nBOX"
+ },
+ {
+  "id": "MMENU:com",
+  "ja": "ぷよ\nコミ!",
+  "en": "Puyo\nComi!"
+ },
+ {
+  "id": "MM_SPR:main0",
+  "ja": "「 ぷよぷよ 」で遊べるよ。",
+  "en": "You can play \"Puyo Puyo\"."
+ },
+ {
+  "id": "MM_SPR:main1",
+  "ja": "「 ぷよぷよ通 」で遊べるよ。",
+  "en": "You can play \"Puyo Puyo Tsu\"."
+ },
+ {
+  "id": "MM_SPR:main2",
+  "ja": "対戦専用のモードだよ。",
+  "en": "A mode made just for versus matches."
+ },
+ {
+  "id": "MM_SPR:main3",
+  "ja": "いろんなぷよぷよが遊べるよ。",
+  "en": "You can play all kinds of Puyo Puyo."
+ },
+ {
+  "id": "MM_SPR:main4",
+  "ja": "コミュニケーションツールだよ。",
+  "en": "It's a communication tool."
+ },
+ {
+  "id": "MM_SPR:main5",
+  "ja": "設定が変更できるよ。",
+  "en": "You can change the settings."
+ },
+ {
+  "id": "MM_SPR:sign0",
+  "ja": "１人で遊べるよ。",
+  "en": "You can play on your own."
+ },
+ {
+  "id": "MM_SPR:sign1",
+  "ja": "２人で遊べるよ。",
+  "en": "Two people can play."
+ },
+ {
+  "id": "MM_SPR:sign2",
+  "ja": "４人までいっしょに\n遊べるよ。",
+  "en": "Up to four people can\nplay together."
+ },
+ {
+  "id": "MM_SPR:sign3",
+  "ja": "ハイスコアが見れるよ。",
+  "en": "You can see the high scores."
+ },
+ {
+  "id": "MM_SPR:mode0",
+  "ja": "今までのぷよのルールが\nひとつになったモードだよ。",
+  "en": "A mode that brings all the Puyo\nrules so far together in one."
+ },
+ {
+  "id": "MM_SPR:mode1",
+  "ja": "ぷよぷよで対戦しながら\nぷよの世界を冒険できるよ。",
+  "en": "Play Puyo Puyo matches while\nyou adventure in the Puyo world."
+ },
+ {
+  "id": "MM_SPR:mode2",
+  "ja": "ぷよぷよで対戦しながら\nぷよの世界を冒険できるよ。",
+  "en": "Play Puyo Puyo matches while\nyou adventure in the Puyo world."
+ },
+ {
+  "id": "MM_SPR:mode3",
+  "ja": "ぷよぷよで対戦しながら\nぷよの世界を冒険できるよ。",
+  "en": "Play Puyo Puyo matches while\nyou adventure in the Puyo world."
+ },
+ {
+  "id": "MM_SPR:mode4",
+  "ja": "いろんなルールを使って\n２人で対戦できるよ。",
+  "en": "Two people can battle it out\nwith all kinds of rules."
+ },
+ {
+  "id": "MM_SPR:mode5",
+  "ja": "ぷよにうもれた宝箱を消す\nスピードを競うモードだよ。",
+  "en": "A race to be the first to clear\ntreasure chests buried in Puyo."
+ },
+ {
+  "id": "MM_SPR:mode6",
+  "ja": "いろんなルールを使って\n４人まで対戦できるよ。",
+  "en": "Up to four people can battle it\nout with all kinds of rules."
+ },
+ {
+  "id": "MM_SPR:mode7",
+  "ja": "ぷよにうもれた宝箱を消す\nスピードを競うモードだよ。",
+  "en": "A race to be the first to clear\ntreasure chests buried in Puyo."
+ },
+ {
+  "id": "BOXPARTS:title",
+  "ja": "ぷよ (BOX)",
+  "en": "Puyo"
+ },
+ {
+  "id": "BOXPARTS:one",
+  "ja": "ひとり",
+  "en": "Solo"
+ },
+ {
+  "id": "BOXPARTS:two",
+  "ja": "ふたり",
+  "en": "Duo"
+ },
+ {
+  "id": "BOXPARTS:all",
+  "ja": "みんな",
+  "en": "Everyone"
+ },
+ {
+  "id": "BOXPARTS:rank",
+  "ja": "らんきんぐ",
+  "en": "Ranking"
+ },
+ {
+  "id": "BOXCUBE:jumble",
+  "ja": "ごちゃまぜ",
+  "en": "Jumbled",
+  "size": 14.5
+ },
+ {
+  "id": "BOXCUBE:quest",
+  "ja": "クエスト",
+  "en": "Quest",
+  "size": 17
+ },
+ {
+  "id": "BOXCUBE:endless",
+  "ja": "とこぷよ通",
+  "en": "Endless\nTsu",
+  "size": 14
+ },
+ {
+  "id": "BOXCUBE:dig",
+  "ja": "ほりぷよ",
+  "en": "Dig-Up",
+  "size": 16
+ },
+ {
+  "id": "BOXCUBE:bomb",
+  "ja": "ばくぷよ通",
+  "en": "Bomb\nTsu",
+  "size": 14
+ },
+ {
+  "id": "BOXCUBE:training",
+  "ja": "とれーにんぐ",
+  "en": "Training",
+  "size": 15
+ },
+ {
+  "id": "RANK_S:mild",
+  "ja": "甘口コース",
+  "en": "Mild Course"
+ },
+ {
+  "id": "RANK_S:medium",
+  "ja": "中辛コース",
+  "en": "Medium Course"
+ },
+ {
+  "id": "RANK_S:spicy",
+  "ja": "辛口コース",
+  "en": "Spicy Course"
+ },
+ {
+  "id": "RANK_S:normal",
+  "ja": "のーまる",
+  "en": "Normal"
+ },
+ {
+  "id": "RANK_S:trial3",
+  "ja": "とらいある ３ ぷん",
+  "en": "3-Minute Trial"
+ },
+ {
+  "id": "RANK_S:trial1",
+  "ja": "とらいある １ ぷん",
+  "en": "1-Minute Trial"
+ },
+ {
+  "id": "RANK_S:jumble",
+  "ja": "ごちゃまぜぷよぷよ",
+  "en": "Jumbled Puyo Puyo"
+ },
+ {
+  "id": "RANK_S:endless",
+  "ja": "とことんぷよぷよ通",
+  "en": "Endless Puyo Puyo Tsu"
+ },
+ {
+  "id": "MOPT:title",
+  "ja": "おぷしょん",
+  "en": "Options"
+ },
+ {
+  "id": "MOPT:rot",
+  "ja": "ぷよの回転方向",
+  "en": "Puyo Rotation"
+ },
+ {
+  "id": "MOPT:turn1",
+  "ja": "□右 ×左 ○右",
+  "en": "□ R × L ○ R"
+ },
+ {
+  "id": "MOPT:turn2",
+  "ja": "□左 ×右 ○左",
+  "en": "□ L × R ○ L"
+ },
+ {
+  "id": "MOPT:sound",
+  "ja": "サウンド",
+  "en": "Sound"
+ },
+ {
+  "id": "MOPT:stereo",
+  "ja": "ステレオ",
+  "en": "Stereo"
+ },
+ {
+  "id": "MOPT:mono",
+  "ja": "モノラル",
+  "en": "Mono"
+ },
+ {
+  "id": "MOPT:save",
+  "ja": "セーブ",
+  "en": "Save"
+ },
+ {
+  "id": "MOPT:pads",
+  "ja": "多人数対戦のコントローラ",
+  "en": "Controllers for Group Matches"
+ },
+ {
+  "id": "MOPT:load",
+  "ja": "ロード",
+  "en": "Load"
+ },
+ {
+  "id": "MOPT:each",
+  "ja": "１人に１つ",
+  "en": "One Each"
+ },
+ {
+  "id": "MOPT:pair",
+  "ja": "２人に１つ",
+  "en": "One per Pair"
+ },
+ {
+  "id": "MOPT:staff",
+  "ja": "スタッフ",
+  "en": "Staff"
+ },
+ {
+  "id": "MOPT:h_rot",
+  "ja": "ぷよを回す方向を変更できます。",
+  "en": "You can change which way the Puyo turn."
+ },
+ {
+  "id": "MOPT:h_sound",
+  "ja": "音声出力設定を変更できます。",
+  "en": "You can change the sound output."
+ },
+ {
+  "id": "MOPT:h_pads",
+  "ja": "３人以上で対戦できるモードでの\nコントローラ数を変更できます。",
+  "en": "You can change the number of controllers\nin modes for three or more players."
+ },
+ {
+  "id": "MOPT:h_save",
+  "ja": "データをセーブします。",
+  "en": "Saves your data."
+ },
+ {
+  "id": "MOPT:h_load",
+  "ja": "データをロードします。",
+  "en": "Loads your data."
+ },
+ {
+  "id": "MOPT:h_staff",
+  "ja": "スタッフロールを見ることができ\nます。",
+  "en": "You can watch the staff roll."
+ },
+ {
+  "id": "TITLEA:logo",
+  "ja": "ぷよ",
+  "en": "PUYO"
+ },
+ {
+  "id": "MCRD01:load",
+  "ja": "ロード",
+  "en": "Load"
+ },
+ {
+  "id": "MCRD01:save",
+  "ja": "セーブ",
+  "en": "Save"
+ },
+ {
+  "id": "MCRD01:slot",
+  "ja": "差込口",
+  "en": "Slot"
+ },
+ {
+  "id": "KANBAN:training",
+  "ja": "とれーにんぐ",
+  "en": "Training"
+ },
+ {
+  "id": "KANBAN:dig",
+  "ja": "ほりあてぷよぷよ",
+  "en": "Dig-Up Puyo Puyo"
+ },
+ {
+  "id": "KANBAN:jumble",
+  "ja": "ごちゃまぜぷよぷよ",
+  "en": "Jumbled Puyo Puyo"
+ },
+ {
+  "id": "KANBAN:bomb",
+  "ja": "ばくだんぷよぷよ通",
+  "en": "Bomb Puyo Puyo Tsu"
+ }
+]
