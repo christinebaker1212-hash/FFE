@@ -759,5 +759,265 @@
   "id": "P2_END16:satan",
   "ja": "サタン様",
   "en": "Lord Satan"
+ },
+ {
+  "id": "P2_SECRET:here",
+  "ja": "ここ",
+  "en": "Here"
+ },
+ {
+  "id": "P2_MODE:title",
+  "ja": "モードを選んでください",
+  "en": "Choose a Mode"
+ },
+ {
+  "id": "P2_MODE:solo",
+  "ja": "ひとりでぷよぷよ",
+  "en": "Solo\nPuyo Puyo"
+ },
+ {
+  "id": "P2_MODE:duo",
+  "ja": "ふたりでぷよぷよ",
+  "en": "Duo\nPuyo Puyo"
+ },
+ {
+  "id": "P2_MODE:options",
+  "ja": "おぷしょん",
+  "en": "Options"
+ },
+ {
+  "id": "P2_RULE:title",
+  "ja": "ルールを選んでください",
+  "en": "Choose the Rules"
+ },
+ {
+  "id": "P2_RULE:its",
+  "ja": "だよ",
+  "en": "It's "
+ },
+ {
+  "id": "P2_RULE:normal",
+  "ja": "ふつうのルール",
+  "en": "the Normal Rules"
+ },
+ {
+  "id": "P2_RULE:point",
+  "ja": "得点",
+  "en": "Point "
+ },
+ {
+  "id": "P2_RULE:hard",
+  "ja": "かた",
+  "en": "Hard "
+ },
+ {
+  "id": "P2_RULE:puyo",
+  "ja": "ぷよ",
+  "en": "Puyo"
+ },
+ {
+  "id": "P2_RULE:clear",
+  "ja": "こ消し",
+  "en": "Clear by "
+ },
+ {
+  "id": "P2_RULE:two",
+  "ja": "2",
+  "en": "2"
+ },
+ {
+  "id": "P2_RULE:six",
+  "ja": "6",
+  "en": "6"
+ },
+ {
+  "id": "P2_RULE:edit",
+  "ja": "えでぃっと",
+  "en": "Edit"
+ },
+ {
+  "id": "P2_EDIT:from",
+  "ja": "から",
+  "en": "from"
+ },
+ {
+  "id": "P2_EDIT:type",
+  "ja": "タイプ",
+  "en": "Type"
+ },
+ {
+  "id": "P2_EDIT:normal",
+  "ja": "ふつう",
+  "en": "Normal"
+ },
+ {
+  "id": "P2_EDIT:hard",
+  "ja": "かたい",
+  "en": "Hard"
+ },
+ {
+  "id": "P2_EDIT:lid",
+  "ja": "かたふた",
+  "en": "Hard Lid"
+ },
+ {
+  "id": "P2_EDIT:finish",
+  "ja": "おわり",
+  "en": "Finish"
+ },
+ {
+  "id": "P2_EDIT:pieces",
+  "ja": "個",
+  "en": ""
+ },
+ {
+  "id": "P2_EDIT:points",
+  "ja": "点",
+  "en": "pts"
+ },
+ {
+  "id": "P2_EDIT:hardness",
+  "ja": "おじゃまぷよのかたさ",
+  "en": "Hardness of Nuisance Puyos"
+ },
+ {
+  "id": "P2_EDIT:what",
+  "ja": "なにをするの？",
+  "en": "What will you do?"
+ },
+ {
+  "id": "P2_EDIT:make",
+  "ja": "ルールをつくる",
+  "en": "Make Rules"
+ },
+ {
+  "id": "P2_EDIT:back",
+  "ja": "ルール選びにもどる",
+  "en": "Back to Rule Select"
+ },
+ {
+  "id": "P2_EDIT:making",
+  "ja": "ルール作成中",
+  "en": "Making Rules"
+ },
+ {
+  "id": "P2_EDIT:copy",
+  "ja": "ルールをコピーする",
+  "en": "Copy Rules"
+ },
+ {
+  "id": "P2_EDIT:needed",
+  "ja": "ぷよはいくつで消えるか",
+  "en": "Puyos needed to clear"
+ },
+ {
+  "id": "P2_EDIT:send",
+  "ja": "おじゃまを１つ降らせる点",
+  "en": "Points to send 1 Nuisance Puyo"
+ },
+ {
+  "id": "P2_EDIT:kill",
+  "ja": "おじゃまを消した時の点",
+  "en": "Points for clearing a Nuisance Puyo"
+ },
+ {
+  "id": "P2_EDIT:chain",
+  "ja": "連鎖の倍率の上がりかた",
+  "en": "How the chain bonus rises"
+ },
+ {
+  "id": "P2_EDIT:allclear",
+  "ja": "全消しで降らせる個数",
+  "en": "Puyos sent by an All Clear"
+ },
+ {
+  "id": "P2_EDIT:start",
+  "ja": "ゲームをはじめる",
+  "en": "Start the Game"
+ },
+ {
+  "id": "P2_EDIT:cutin",
+  "ja": "乱入されたよ",
+  "en": "Someone's cut in!"
+ },
+ {
+  "id": "P2_FOE:logo",
+  "ja": "ぷよぷよ",
+  "en": "PUYO PUYO"
+ },
+ {
+  "id": "P2_FOE:tsu",
+  "ja": "通",
+  "en": "TSU"
+ },
+ {
+  "id": "P2_FOE:choose",
+  "ja": "相手をえらんでね",
+  "en": "Choose your\nopponent"
+ },
+ {
+  "id": "P2_FOE:icon",
+  "ja": "ここにいる",
+  "en": "I'm\nhere"
+ },
+ {
+  "id": "P2_FOE:over",
+  "ja": "ここにいる",
+  "en": "I'm over here"
+ },
+ {
+  "id": "P1_MENU:solo",
+  "ja": "ひとりでぷよぷよ",
+  "en": "Solo Puyo Puyo"
+ },
+ {
+  "id": "P1_MENU:duo",
+  "ja": "ふたりでぷよぷよ",
+  "en": "Duo Puyo Puyo"
+ },
+ {
+  "id": "P1_MENU:endless",
+  "ja": "とことんぷよぷよ",
+  "en": "Endless Puyo Puyo"
+ },
+ {
+  "id": "P1_MENU:options",
+  "ja": "おぷしょん",
+  "en": "Options"
+ },
+ {
+  "id": "P1_MENU:mode",
+  "ja": "モードを選択して下さい。",
+  "en": "Please select a mode."
+ },
+ {
+  "id": "P1_MENU:level",
+  "ja": "レベルを選択して下さい。",
+  "en": "Please select a level."
+ },
+ {
+  "id": "P1_MENU:easy",
+  "ja": "やさしい",
+  "en": "Easy"
+ },
+ {
+  "id": "P1_MENU:normal",
+  "ja": "ふつう",
+  "en": "Normal"
+ },
+ {
+  "id": "P1_MENU:hard",
+  "ja": "むずい",
+  "en": "Hard"
+ },
+ {
+  "id": "P1_MENU:practice",
+  "ja": "練習ステージ",
+  "en": "Practice\nStage"
+ },
+ {
+  "id": "P1_MENU:ends",
+  "ja": "3ステージでおしまい。",
+  "en": "It all ends\nafter 3 stages."
  }
 ]

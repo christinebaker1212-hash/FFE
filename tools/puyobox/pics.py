@@ -461,6 +461,150 @@ def p2_end16(a, S):
     for i in range(0, 5): s |= np.roll(np.roll(L.dilate(m, K), i * K, 0), i * K, 1)
     z = b.copy(); z[cover(s) > .5] = 14; z[cover(m, 1.1) > .5] = 1; z[cover(m) > .5] = 13; z[keep] = b[keep]; a[:128, :160] = z[:, :160]; a[128:256, :160] = z[:, 160:]; return a
 
+def bevel(a, m, x, y, outer, light, body, dark, edge):
+    """letters (mask) with an outline, a lit upper left and a dark lower right side; edge = outline on the dark side"""
+    sh = lambda q, dy, dx: np.roll(np.roll(q, dy, 0), dx, 1); q = a[y:y + m.shape[0], x:x + m.shape[1]]; r = L.grow(m, 1.5) & ~m; z = np.where(m, body, 0)
+    z[r] = outer; z[r & (sh(m, 1, 1) | sh(m, 1, 0) | sh(m, 0, 1)) & ~(sh(m, -1, -1) | sh(m, -1, 0) | sh(m, 0, -1))] = edge
+    z[m & ~sh(m, -1, -1)] = dark; z[m & ~sh(m, 1, 1)] = light; q[z > 0] = z[z > 0]
+
+
+def soft(a, text, x, y, w, h, thin, full, font='baloo-2-800', size=15, dy=0, squeeze=1.):
+    """a centred line with smooth edges: thin = colour of half covered pixels"""
+    m = cover(hires(w, h, [(text, font, size, w / 2, h / 2 + dy, 0, squeeze)])); q = a[y:y + h, x:x + w]; q[:] = 0; q[m > .28] = thin; q[m > .6] = full; assert not (m[:, 0] > .28).any() and not (m[:, -1] > .28).any(), text
+
+
+MENU2 = 'PUYO1/PP1_GRP.VDD', 'PUYO2/PP2_GRP.VDD'
+SECRETS = 'controls over chain nuisance offset clear turn'.split()
+
+
+@pic(MENU2[1], 'MENU201', 256)
+def menu201(a, S):
+    """the secrets again, as the attract mode shows them: the titles go to the empty right half (sheets() moves the sprites there)"""
+    a[136:152, :64] = 0; assert not a[96:208, 256:448].any()
+    for i, k in enumerate(SECRETS): mono(a, T('P2_INFO1:' + k), 256, 96 + 16 * i, 176, 16, 2, size=16)
+    m = hires(72, 24, [(T('P2_INFO3:clear'), 'baloo-2-800', 20, 36, 12, 0, .88)]); z = np.zeros((24, 72), 'u1'); z[cover(m, 1.3) > .4] = 1; k = cover(m) > .5; z[k] = np.where(np.arange(24)[:, None] < 12, 10, 9).repeat(72, 1)[k]; a[64:88, 48:120] = z
+    v = np.bincount(a[16:24, 120:136][a[16:24, 120:136] > 0]).argmax(); tiny(a, T('P2_SECRET:here'), 450, 96, v); return a
+
+
+@pic(MENU2[1], 'MENU202', 384)
+def menu202(a, S):
+    """mode select: the mouths are open wide, half open, nearly shut"""
+    sets = ((104, 0, 80, 48), (184, 0, 64, 32), (184, 96, 64, 24))
+    for n, (x, y, w, h) in enumerate(sets):
+        P = [a[y + i * h:y + i * h + h, x:x + w] for i in range(3)]; b = np.minimum(np.minimum(*P[:2]), P[2]); e = np.ones_like(b, bool); e[1:-1, 1:-1] = False
+        for _ in range(w): e = L.grow(e, 1) & (b > 4) | e; e &= b > 4        # the face around the mouth, from the edge inwards
+        inner = ~L.grow(e, (3, 2.2, 2.2)[n]); inner[:(11, 5, 5)[n], :(20, 14, 14)[n]] = False; inner[:(11, 5, 5)[n], -(20, 14, 14)[n]:] = False; inner[(43, 28, 19)[n]:] = False; yy = np.arange(h)[:, None].repeat(w, 1); b[inner] = np.where(yy < h * .38, 3, 4)[inner]
+        for i, k in enumerate(('solo', 'duo', 'options')):
+            t = T('P2_MODE:' + k).split('\n'); s = (14.5, 11, 9)[n]; c = ((26, 0), (16.5, 0), (12.2, 0))[n][0]; p = ((14, 9.5, 6.5))[n]
+            I = [(l, 'baloo-2-800', s if len(t) > 1 else s * 1.25, w / 2, c + (j - (len(t) - 1) / 2) * p, 0, .86 if n == 0 else .8) for j, l in enumerate(t)]
+            m = cover(hires(w, h, I)); z = b.copy(); top = np.arange(h)[:, None].repeat(w, 1) < c - (p if len(t) > 1 else 0); z[m > .2] = 5; hi = (15, 11, 11)[n], (9, 10, 10)[n]; z[m > .5] = np.where(top, *hi)[m > .5]; a[y + i * h:y + i * h + h, x:x + w] = z
+    c = np.zeros((24, 264), 'u1'); bevel(c, cover(hires(264, 24, [(T('P2_MODE:title'), 'baloo-2-800', 27, 132, 13, 0, 1.)])) > .5, 0, 0, 12, 11, 10, 9, 8); a[200:224, 152:248] = c[:, :96]; a[224:248, 80:248] = c[:, 96:]; return a
+
+
+# rule select of Puyo Puyo Tsu: sprites (key, colour) of the line at the bottom, laid out one after another by the program
+RULES = {21: ('its', 15), 20: ('normal', 11), 22: ('point', 11), 24: ('hard', 11), 23: ('puyo', 11), 26: ('clear', 11), 28: ('edit', 11), 25: ('two', 11), 27: ('six', 11)}
+RULE_LINES = {0x800122b8: (21, 20), 0x800122c8: (21, 22, 23), 0x800122d8: (21, 24, 23), 0x800122e8: (21, 26, 27), 0x800122f8: (21, 26, 25), 0x80012308: (21, 28)}
+
+
+def rule_rects():
+    f = L.ImageFont.truetype(os.path.join(L.HERE, 'roboto-condensed-500.ttf'), 16); R = {25: (112, 0, 12, 16), 27: (112, 16, 12, 16)}; x, y = 0, 32
+    for n, (k, c) in RULES.items():
+        w = int(np.ceil(f.getlength(T('P2_RULE:' + k)))) + 1
+        if n in R: continue
+        if x + w > (224 if y == 32 else 144): x, y = 0, y + 16
+        assert y < 64; R[n] = (x, y, w, 16); x += w
+    return R
+
+
+@pic(MENU2[1], 'MENU203', 128)
+def menu203(a, S):
+    a[32:48, :224] = 0; a[48:64, :144] = 0; a[:32, 112:128] = 0
+    for n, (x, y, w, h) in rule_rects().items(): k, c = RULES[n]; q = np.zeros((h, w), 'u1'); d = L.ImageDraw.Draw(im := L.Image.new('1', (w, h), 0)); d.fontmode = '1'; d.text((0, 8), T('P2_RULE:' + k), font=L.ImageFont.truetype(os.path.join(L.HERE, 'roboto-condensed-500.ttf'), 16), fill=1, anchor='lm'); q[np.asarray(im)] = c; a[y:y + h, x:x + w] = q
+    c = np.zeros((24, 264), 'u1'); bevel(c, cover(hires(264, 24, [(T('P2_RULE:title'), 'baloo-2-800', 27, 132, 13, 0, 1.)])) > .5, 0, 0, 8, 9, 10, 11, 12); a[88:112, 152:224] = c[:, :72]; a[112:136, 56:248] = c[:, 72:]; return a
+
+
+# rule editor: sprite (Japanese rectangle) -> key, new rectangle, distance to the left; the words that start several lines become empty
+EDITOR = {(160, 0, 32, 16): ('from', 160, 0, 32, 44), (192, 0, 48, 16): ('type', 192, 0, 48, 0), (112, 16, 48, 16): ('normal', 112, 16, 48, 0), (160, 16, 48, 16): ('hard', 160, 16, 48, 0), (112, 32, 64, 16): ('lid', 112, 32, 64, 0), (176, 32, 48, 16): ('finish', 176, 32, 40, 0),
+          (208, 16, 16, 16): ('pieces', 208, 16, 16, 0), (224, 16, 16, 16): ('points', 224, 16, 22, 0), (112, 48, 96, 16): ('hardness', 0, 96, 174, 64), (0, 64, 112, 16): ('what', 0, 160, 108, 0), (112, 64, 48, 16): (None, 240, 32, 8, 0), (160, 64, 64, 16): ('make', 174, 96, 72, 48),
+          (0, 80, 96, 16): ('back', 136, 144, 118, 48), (96, 80, 48, 16): ('making', 112, 48, 84, 41), (144, 80, 96, 16): ('copy', 162, 112, 70, 48), (0, 96, 176, 16): ('needed', 0, 144, 136, 0), (176, 96, 64, 16): (None, 240, 32, 8, 0), (0, 112, 128, 16): ('send', 0, 80, 194, 64),
+          (128, 112, 112, 16): ('kill', 0, 64, 218, 64), (0, 128, 176, 16): ('chain', 0, 112, 162, 0), (0, 144, 160, 16): ('allclear', 0, 128, 160, 0), (0, 160, 128, 16): ('start', 160, 128, 92, 0), (128, 160, 96, 16): ('cutin', 112, 160, 108, 6)}
+
+
+@pic(MENU2[1], 'P2RULED1', 128)
+def p2ruled1(a, S):
+    a[64:176] = 0; a[48:64, 112:208] = 0; a[16:32, 208:248] = 0; a[32:48, 176:248] = 0
+    for old, (k, x, y, w, d) in EDITOR.items():
+        if k and k not in ('normal', 'hard', 'lid') and T('P2_EDIT:' + k): rword(a, 'P2_EDIT:' + k, x, y, w)
+        elif k in ('normal', 'hard', 'lid'): a[y:y + 16, x:x + w] = 0; n = 48 if w == 48 else 56; rword(a, 'P2_EDIT:' + k, x + w - n, y, n)
+    return a
+
+
+def rword(a, key, x, y, w): word(a, key, x, y, w, 16, 15, 1, 15, 'roboto-condensed-700')
+
+
+@pic(MENU2[1], 'P2EMYD1', 256)
+def p2emyd1(a, S):
+    """background tile with the small logo, "choose your opponent" and the icon of Arle's place"""
+    def flat(q, m):
+        q[cover(m, 1.4) > .5] = 8; k = cover(m) > .45; g = np.linspace(14, 9, q.shape[0]).round().astype('u1')[:, None].repeat(q.shape[1], 1); q[k] = g[k]
+    q = a[21:51, :152]; ring = q[:, 52:90].copy(); q[:] = 14; b = a[0:64, :168]; yy, xx = np.mgrid[:64, :168]; far = (xx - 71) ** 2 + (yy - 28) ** 2 > 29.5 ** 2; t = b[:, :152]; t[far[:, :152]] = 14
+    w = T('P2_FOE:logo').split(); m = np.zeros((30 * L.SS, 152 * L.SS), bool)
+    q[:, 43:99] = np.where(far[21:51, 43:99], 14, ringfill(b)[21:51, 43:99])
+    for t, x0, x1 in ((w[0], 2, 52), (w[1], 57, 107)): L.glyph(m, t, 'baloo-2-800', x0, x1, 5, 26, .01)
+    flat(q, m); e = np.zeros((36 * L.SS, 40 * L.SS), bool); L.glyph(e, T('P2_FOE:tsu'), 'baloo-2-800', 4, 36, 6, 30, .03); e2 = np.ones((36, 40), bool); e2[[0, 0, -1, -1], [0, -1, 0, -1]] = False
+    z = np.full((36, 40), 14, 'u1'); z[e2] = 8; z[1:-1, 1:-1] = 12; z[cover(e, 1.2) > .5] = 8; z[cover(e) > .45] = 14; a[14:50, 111:151] = z
+    a[64:96, 136:216] = 0; I = [(l, 'baloo-2-800', 16.5, 40, 8.6 + 15.5 * i, 0, .8) for i, l in enumerate(T('P2_FOE:choose').split('\n'))]; c = np.zeros((32, 80), 'u1'); bevel(c, cover(hires(80, 32, I)) > .5, 0, 0, 7, 13, 8, 4, 7); a[64:96, 136:216] = c
+    q = a[121:143, 97:119]; k = np.isin(q, (4, 10, 13)); q[:] = 1; q[9:21, 1:21] = 3; q[:, 0] = 1; q[0] = q[21] = 1; q[:, 21] = 1
+    for i, l in enumerate(T('P2_FOE:icon').split('\n')): mono(q, l, 0, 1 + 10 * i, 22, 10, 10, 'roboto-condensed-700', 11)
+    return a
+
+
+def ringfill(b):
+    """the ring with the 2 behind the small logo, with the letters that covered it taken out: the colours follow the distance from the middle"""
+    yy, xx = np.mgrid[:64, :168]; r = np.hypot(xx - 71, yy - 28); q = np.full(b.shape, 14, 'u1')
+    for k in range(0, 31):
+        up = (r >= k) & (r < k + 1) & (yy < 17)
+        if up.any(): q[(r >= k) & (r < k + 1)] = np.bincount(b[up]).argmax()
+    q[r < 17] = 14; q[:21] = b[:21]; q[51:] = b[51:]; return q
+
+
+@pic(MENU2[1], 'P2EMYD2', 128)
+def p2emyd2(a, S):
+    a[76:90, 100:148] = 0; mono(a, T('P2_FOE:over'), 84, 76, 72, 14, 10, 'roboto-condensed-500', 13); return a
+
+
+@pic(MENU2[1], 'P_LVSEL1', 128)
+def p_lvsel1(a, S):
+    for k, x, y in zip(LEVELS, (40, 80, 120, 96, 136), (32, 32, 32, 48, 48)): word(a, 'LEVEL:' + k, x, y, 40, 16, 7)
+    return a
+
+
+# main menu of Puyo Puyo: sprite -> key (None = empty), rectangle, distance to the left
+MENU1 = {20: (None, 248, 240, 8, 0), 21: ('solo', 136, 16, 112, 0), 22: ('duo', 112, 48, 112, 0), 23: ('endless', 0, 16, 136, 0), 24: ('options', 144, 0, 80, 0), 33: (None, 248, 240, 8, 0), 34: ('mode', 0, 240, 144, -16), 35: ('level', 0, 0, 144, -24), 36: ('easy', 0, 32, 64, 0), 37: ('normal', 64, 32, 48, 0), 38: ('hard', 112, 32, 48, 0)}
+
+
+@pic(MENU2[1], 'MENU01', 256)
+def menu01(a, S):
+    assert not a[:48, 240:256].any() and not a[240:, :256].any(); a[:48, :240] = 0; a[48:64, 112:240] = 0
+    for k, x, y, w, d in MENU1.values():
+        if k in ('solo', 'duo', 'endless', 'options'): n = {'options': 60, 'endless': 134}.get(k, 112); soft(a, T('P1_MENU:' + k), x, y, n, 16, 6, 7)
+        elif k: mono(a, T('P1_MENU:' + k), x, y, w, 16, 6, 'roboto-condensed-500', 16)
+    q = a[0:56, 256:336]; q[1:-1, 1:-1] = 7
+    for i, (l, y0, y1, g) in enumerate(zip(T('P1_MENU:practice').split('\n'), (5, 32), (30, 53), ((15, 15, 2, 2, 9, 9, 8, 8, 12, 12, 3, 3, 4, 4, 5), (14, 9, 11, 11, 6, 6, 10)))):
+        m = np.zeros((56 * L.SS, 80 * L.SS), bool); L.glyph(m, l, 'baloo-2-800', 5 if i == 0 else 17, 75 if i == 0 else 63, y0, y1, .02); q[cover(m, 1.5) > .5] = 1; k = cover(m) > .5; z = np.array(g)[np.clip((np.arange(56) - y0) * len(g) // (y1 - y0), 0, len(g) - 1)][:, None].repeat(80, 1); q[k] = z[k]
+    q = a[66:118, 258:373]; q[q == 15] = 1
+    for i, l in enumerate(T('P1_MENU:ends').split('\n')): mono(a, l, 262, 71 + 21 * i, 108, 18, 15, 'roboto-condensed-500', 17)
+    return a
+
+
+@pic(MENU2[1], 'MENU02', 128)
+def menu02(a, S):
+    """headings of the records, in empty space"""
+    a[48:64, :192] = 0; assert not a[128:160, :160].any()
+    for k, y, w in (('solo', 128, 128), ('endless', 144, 144)):
+        m = hires(w, 16, [(T('P1_MENU:' + k), 'baloo-2-800', 15, w / 2, 8.3, 0, 1.)]); z = np.zeros((16, w), 'u1'); z[cover(m, 1.2) > .35] = 1; k = cover(m); g = np.array([15, 15, 15, 6, 5, 5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3])[:, None].repeat(w, 1); z[k > .3] = 3; z[k > .55] = g[k > .55]; a[y:y + 16, :w] = z
+    return a
+
 
 def sheets(C):
     """sprite rectangles in the scene file of the opening that change with their pictures"""
@@ -473,6 +617,29 @@ def sheets(C):
         n = x.d[t + i * 3]
         if n in CREDITS: x.d[t + i * 3 + 1] = 160 - CREDITS[n][3] // 2
     A.set('PP2_TTL', s)
+    for e in 'PUYO1/PP1_SEQ.VDD', 'PUYO2/PP2_SEQ.VDD':
+        A = C.arc(e); d = 0x1c if 'PUYO1' in e else 0; s = bytearray(A.get('MENU2'))
+        for i, xo in enumerate((8, 0, 0, 8, 24, 24, 0)): rect(0x4c50 + d, 149 + i, ((0, 152, 96, 16), (0, 168, 112, 16), (0, 184, 112, 16), (0, 200, 96, 16), (0, 216, 64, 16), (80, 216, 64, 16), (0, 232, 112, 16))[i], (256, 96 + 16 * i, 176, 16, xo, 0))
+        rect(0x4c50 + d, 143, (48, 64, 56, 24), (48, 64, 72, 24, 8, 0)); here = [i for i in range(148) if struct.unpack_from('<4H', s, 0x4c50 + d + 12 + 12 * i) == (120, 16, 16, 8)]; assert len(here) == 1; rect(0x4c50 + d, here[0], (120, 16, 16, 8), (448, 96, 24, 8, 4, 0))
+        o = findsheet(s, (152, 88, 72, 24), 18)
+        for n, r in rule_rects().items(): rect(o, n, struct.unpack_from('<4H', s, o + 12 + 12 * n), r + (0, 0))
+        o = 0x6234 + d; seen = set()
+        for i in range(60):
+            q = struct.unpack_from('<4H', s, o + 12 + 12 * i)
+            if q in EDITOR and q not in seen: k, u, v, w, xo = EDITOR[q]; seen.add(q); rect(o, i, q, (u, v, w, 16, xo, 0))
+        assert len(seen) == len(EDITOR), set(EDITOR) - seen; A.set('MENU2', s)
+        s = bytearray(A.get('MENU1'))
+        for n, (k, u, v, w, xo) in MENU1.items(): rect(0x30d8, n, struct.unpack_from('<4H', s, 0x30d8 + 12 + 12 * n), (u, v, w, 16, xo, 0))
+        for n, r in ((13, (0, 128, 128, 16, 0, 0)), (14, (0, 144, 144, 16, 8, 0)), (15, (0, 48, 8, 8, 0, 0))): rect(0x32dc, n, (n * 64 - 832, 48, 64, 16), r)
+        A.set('MENU1', s)
+    # lines of the rule select: "It's" first, then the rule, centred on 160
+    R = rule_rects()
+    for va, n in RULE_LINES.items(): o = x.off(va); assert struct.unpack_from('<h', x.d, o)[0] == -15; w = sum(R[i][2] for i in n); struct.pack_into('<%dh' % (len(n) + 3), x.d, o + 2, 160 - w // 2, 184, *n, -1)
+
+
+def findsheet(s, r, n):
+    """start of the sprite list whose sprite n has rectangle r"""
+    i = [o for o in range(0, len(s) - 12, 2) if struct.unpack_from('<4H', s, o) == r]; assert len(i) == 1, i; return i[0] - 12 - 12 * n
 
 
 def build(C, only=None):
