@@ -79,6 +79,42 @@ bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palett
             sla c
             dec b
             jr nz, .c
+            ld a, [cur_level]               ; the level's local palette (build.py _local_pal): its cycle LOC_K in the
+            add a, LVL_BASE                 ;   water cycle's state while its place is in the view, else in its
+            cp LOC_LV                       ;   last state (the level's own colours)
+            ret nz
+            ld a, [cam_x]
+            sub LOC_X & 255
+            ld l, a
+            ld a, [cam_x + 1]
+            sbc a, LOC_X >> 8
+            ld h, a
+            ld a, l
+            sub LOC_W & 255
+            ld a, h
+            sbc a, LOC_W >> 8
+            jr nc, .out
+            ld a, [cam_y]
+            sub LOC_Y & 255
+            ld l, a
+            ld a, [cam_y + 1]
+            sbc a, LOC_Y >> 8
+            ld h, a
+            ld a, l
+            sub LOC_H & 255
+            ld a, h
+            sbc a, LOC_H >> 8
+            jr nc, .out
+            ld a, [bgc_s]
+            jr .set
+.out:       ld a, LOC_N
+.set:       ld hl, bgc_s + LOC_K
+            cp [hl]
+            ret z
+            ld [hl], a
+            ld a, [bgc_pend]
+            or 1 << LOC_K
+            ld [bgc_pend], a
             ret
 
 ; Sky Chase: its one cycle is palette 1 swapped by the camera (build.py _sc_merge): the grey girders' colours, from

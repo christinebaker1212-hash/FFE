@@ -24,6 +24,7 @@ Level data layout (per level, from LVL_BANK0 on):
 Fixed data: bank 1 $7000-$7FFF with the player's code (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
 palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
 """
+import collections
 import os
 import re
 import struct
@@ -439,6 +440,51 @@ def level_banks(rom, index, bank0, hb):
 KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
 
 
+# a place whose colours the level's 8 palettes leave out, in cells (x0, y0, x1, y1), and the cycle its colours move with:
+# (NSI 1: the tan line at the foot of the big waterfall)
+LOCAL_PALS = {0: (92, 67, 112, 68, 0)}
+LOCAL = {}                                          # (the assembler's constants for bgc.s bgc_tick)
+
+
+def _local_pal(L, index):
+    """the place's cells on a palette hardly used within a screen of it (its few cells there on their next best),
+    whose colours are swapped for the place's while the camera shows it"""
+    from itertools import combinations
+    x0, y0, x1, y1, k = LOCAL_PALS[index]
+    dist = convert.dist
+    place = {L.entry(cx, cy) for cy in range(y0, y1) for cx in range(x0, x1)}
+    W, H = L.lv['size_x'] * 4, L.lv['size_y'] * 4
+    near = [L.entry(cx, cy) for cy in range(max(0, y0 - 19), min(H, y1 + 19)) for cx in range(max(0, x0 - 21), min(W, x1 + 21))]
+    for cy in range(H):                             # (its cells nowhere else)
+        for cx in range(W):
+            assert L.entry(cx, cy) not in place or (x0 <= cx < x1 and y0 <= cy < y1), (cx, cy)
+
+    def err(key, pal):
+        return sum(min(dist(c, x) for x in pal) for row in L.cells[key] for c in row)
+
+    def move(p):                                    # (the cells near on palette p: the best other palette for each)
+        ks = {e for e in near if L.cell_pal[e] == p and e not in place}
+        return {e: min((q for q in range(len(L.pals)) if q != p), key=lambda q: err(e, L.pals[q])) for e in ks}
+    p = min(range(len(L.pals)), key=lambda p: sum(err(e, L.pals[q]) - err(e, L.pals[p]) for e, q in move(p).items()) +
+            1e6 * sum(1 for e in near if L.cell_pal[e] == p and e not in place))
+    mv = move(p)
+    L.cell_pal.update(mv)
+    px = collections.Counter(c for e in place for row in L.cells[e] for c in row)
+    best = min(combinations(sorted(px), min(4, len(px))), key=lambda q: sum(n * min(dist(c, x) for x in q) for c, n in px.items()))
+    fr = collections.Counter(c for e in place for y in range(8) for x, c in enumerate(L.cells[e][y]) if L.front[e][y][x])
+    best = sorted(best, key=lambda c: fr[c])        # (colour 0: the least of the foreground's, as Level.priority)
+    L.loc = (p, best, k)
+    L.pal_over = {**getattr(L, 'pal_over', {}), **{e: best for e in place}}
+    L.cell_pal.update({e: p for e in place})
+    L.pals[p] = (list(L.pals[p]) + [L.pals[p][0]] * 4)[:4]
+    for e in place | set(mv):                       # (a foreground pixel on colour 0: no priority)
+        if L.prio.get(e) and (e in place or L.cell_pal[e] not in L.dup):
+            pal = L.pal_of(e)
+            L.prio[e] = not any(L.front[e][y][x] and L._near(L.cells[e][y][x], pal) == 0 for y in range(8) for x in range(8))
+    LOCAL.update(LOC_LV=index, LOC_X=max(0, x0 * 8 - 168), LOC_Y=max(0, y0 * 8 - 152))
+    LOCAL.update(LOC_W=x1 * 8 + 8 - LOCAL['LOC_X'], LOC_H=y1 * 8 + 8 - LOCAL['LOC_Y'])
+
+
 def _sc_merge(L):
     """Sky Chase: arena palettes 1 (the grey girders) and 2 (the Aerobase bridge at the end) on palette 1, swapped
     by the camera's X between them (bgc.s bgc_scsw); the arena on palettes 0-1, the plane's six lines on 2-7"""
@@ -475,6 +521,8 @@ def _level_banks(rom, index, bank0):
     L.pack_palettes().priority()
     if index == boss.PLANE_LEVEL:                    # (the sky's two small palettes, the girders' and the Aerobase
         _sc_merge(L)    #   bridge's, on one swapped by the camera: the plane 2-7)
+    if index in LOCAL_PALS:
+        _local_pal(L, index)
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     cell_keys = sorted(L.cells)
@@ -517,6 +565,23 @@ def _level_banks(rom, index, bank0):
             for p, k, traj in aff:
                 v = rgb555(traj[j])
                 cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
+    if getattr(L, 'loc', None):                     # (the local palette: its cycle's states, then the level's own)
+        p, lp, kc = L.loc
+        assert kc == 0 and ncy < 4 and len(pals[p]) == 4
+        st = L.cyc_states[kc]
+        n = 1 + max(q for _, q in st)
+        LOCAL.update(LOC_K=ncy, LOC_N=len(st))
+        cy += bytes([len(st) + 1, 4]) + b''.join(bytes([255, q]) for _, q in st) + bytes([255, n])
+        for j in range(n + 1):
+            for k in range(4):
+                c = pals[p][k] if j == n else lp[k]
+                if c >> 12:
+                    g, traj = L.cyc_tags[(c >> 12) - 1]
+                    assert g == kc and j < n
+                    c = traj[j]
+                v = rgb555(c)
+                cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
+        ncy += 1
     if getattr(L, 'pal_alt', None):                 # (Sky Chase's swapped palette: a cycle of two states, the
         dp, alt, _ = L.pal_alt                       #   camera choosing the state: bgc.s bgc_scsw; the last)
         assert ncy == 0, 'Sky Chase: bgc_scsw takes the swap for cycle 0'
@@ -1203,6 +1268,7 @@ def main():
     syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
+            **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
             'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
