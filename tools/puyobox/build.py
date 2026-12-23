@@ -3,7 +3,7 @@
 import sys, importlib
 import disc
 from common import Ctx
-MODULES = 'quest manzai fftext'.split()
+MODULES = 'quest manzai fftext cast'.split()
 
 
 def build(src, dst, mods=MODULES, boot=None):
