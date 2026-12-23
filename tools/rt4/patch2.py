@@ -47,6 +47,8 @@ for a in(0x80052914,0x80052990,0x80052c10,0x80052c88,0x80052d08,0x80052f38,0x800
 for a in(0x8001e770,0x80022f60,0x80022fd0,0x80027b98,0x80027c04,0x80027ebc,0x80027f28,0x8002ad24,0x8002adb0,0x8002b180,0x8002b294): P.append((a,'jal rt2_pose'))
 for a in(0x8001e79c,0x80022ff0,0x80027c24,0x80027f48,0x8002ad50,0x8002add0,0x8002b1ac,0x8002b2b4): P.append((a,'jal rt2_poseadd'))
 for i in range(16): P.append((0x800a4de8+4*i,'.word rt2_blocks_%d'%i))
+# pattern name in the monster window
+P.append((0x8004570c,'jal rt2_sheet'))
 # message scripts: lists of {routine, argument, list of value callbacks}. A line's column is the value of a two-instruction
 # callback, so every English line can be centred where the Japanese one was.
 SCRIPTS=[(0x800a336c,0x800a43e0),(0x800a4e28,0x800a58a8),(0x800a623c,0x800a641c)]

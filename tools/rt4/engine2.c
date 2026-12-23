@@ -90,6 +90,29 @@ char *rt2_name(const char *t){
 }
 /* what the overwrite question shows of a title */
 void rt2_which(char *d,const char *t){ if(english(t)) rt2_copy((const u8 *)t+32,d); else put(d,t+12); }
+/* The pattern name of the monster window comes from a texture with outlined letters, 16-pixel cells: digits in row 0, capitals from
+   column 1 of row 1, small letters from column 2 of row 3. High digit: empty columns on the left, low digit: step to the next. */
+static const u8 sheet_num[]={0x07,0x33,0x07,0x07,0x08,0x07,0x07,0x07,0x07,0x07};
+static const u8 sheet_cap[]={0x09,0x08,0x08,0x08,0x08,0x08,0x08,0x08,0x32,0x16,0x07,0x08,0x0a,0x08,0x08,0x08,0x09,0x08,0x08,0x0a,0x08,0x08,0x0a,0x08,0x0a,0x08};
+static const u8 sheet_low[]={0x17,0x17,0x17,0x17,0x17,0x25,0x09,0x17,0x32,0x14,0x17,0x23,0x08,0x17,0x18,0x17,0x17,0x25,0x17,0x26,0x18,0x17,0x0a,0x17,0x18,0x17};
+#define sheet_full ((void (*)(int,int,int,int,int,int,int,const u8 *))0x8003f0b4)
+#define sprite ((void (*)(void *,void *,int))0x8006a6f0)
+void rt2_sheet(int x,int y,int tp,int cx,int cy,int z,int rgb,const u8 *s){
+    struct{ u32 attr; short x,y; u16 w,h,tp; u8 u,v; u16 cx,cy; u8 r,g,b,pad; short mx,my,sx,sy; u32 rot; } q;
+    if(lead(*s)){ sheet_full(x,y,tp,cx,cy,z,rgb,s); return; }
+    q.attr=0x40; q.y=y; q.w=11; q.h=12; q.tp=tp; q.cx=cx; q.cy=cy; q.r=q.g=q.b=rgb; q.mx=q.my=0; q.sx=q.sy=0x1000; q.rot=0;
+    x-=2;                                       /* "Breathing 2" just fills the 72-pixel box */
+    for(;*s;s++){
+        int c=*s,n; u8 m;
+        if(c>='0' && c<='9') n=c-'0',m=sheet_num[n];
+        else if(c>='A' && c<='Z') n=c-'A'+0x11,m=sheet_cap[c-'A'];
+        else if(c>='a' && c<='z') n=c-'a'+0x32,m=sheet_low[c-'a'];
+        else { x+=3; continue; }
+        q.u=(n&15)<<4; q.v=n&0xf0; q.x=x-(m>>4);
+        sprite(&q,(void *)(0x801f1e08+*(int *)0x800af054*0x14),z);
+        x+=m&15;
+    }
+}
 const char *const rt2_blocks[16]={"0 blocks","1 block","2 blocks","3 blocks","4 blocks","5 blocks","6 blocks","7 blocks","8 blocks","9 blocks",
     "10 blocks","11 blocks","12 blocks","13 blocks","14 blocks","15 blocks"};
 const char rt2_onthe[]="on the Memory Card.";

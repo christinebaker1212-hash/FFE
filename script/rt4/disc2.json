@@ -4,7 +4,7 @@
 {"id": "80012684", "ja": "こうげき１", "en": "Attack 1", "slot": 12, "ref": "code", "copy": 11},
 {"id": "80012690", "ja": "こうげき２", "en": "Attack 2", "slot": 12, "ref": "code", "copy": 11},
 {"id": "8001269c", "ja": "こうげき３", "en": "Attack 3", "slot": 12, "ref": "code", "copy": 11},
-{"id": "800126a8", "ja": "ダメージうけ", "en": "Take Damage", "slot": 16, "ref": "code", "copy": 13},
+{"id": "800126a8", "ja": "ダメージうけ", "en": "Damaged", "slot": 16, "ref": "code", "copy": 13},
 {"id": "800126b8", "ja": "いきづかい１", "en": "Breathing 1", "slot": 16, "ref": "code", "copy": 13},
 {"id": "800126c8", "ja": "いきづかい２", "en": "Breathing 2", "slot": 16, "ref": "code", "copy": 13},
 {"id": "80014a7c", "ja": "へ\n", "en": "\nfrom ", "slot": 4, "ref": "code"},
