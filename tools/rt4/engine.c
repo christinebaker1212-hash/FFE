@@ -509,3 +509,23 @@ void rt_title(u32 env){
         y+=24;
     }
 }
+
+/* ---- name inside a memory card title (0x800555d8) ----
+   RPG Maker 4: 16 characters from 0x20. Character Maker, English disc 2: "Character Maker " to 0x20, 12-byte name, kind of data.
+   Character Maker, Japanese: キャラツク　kind　name. Music Maker 3 (Japanese software): 32-byte heading, then the name.
+   Monster names start with a 4-byte size tag that is not shown. */
+static u32 begins(const u8 *a,const char *b){ while(*b) if(*a++!=(u8)*b++) return 0; return 1; }
+const u8 *rt_svname(const u8 *t){
+    static const char tag[]="\x82\x72\x81\x7c\x82\x6b\x82\x6b\x82\x6b\x81\x7c\x82\x6c\x81\x7c";     /* Ｓ－ ＬＬ Ｌ－ Ｍ－ */
+    const u8 *n; u8 *o=(u8*)0x80155830; u32 i,k,mon=0;
+    if(begins(t,"RPG Maker 4 ")||begins(t,"\x82\x71\x82\x6f\x82\x66\x83\x63")){ for(i=0;i<16;i++) o[i]=t[32+i]; return o; }
+    if(begins(t,"Character Maker  ")){ n=t+32; mon=begins(t+45,"Monster"); }
+    else if(begins(t,"\x83\x4c\x83\x83\x83\x89\x83\x63\x83\x4e\x81\x40")){
+        mon=begins(t+12,"\x83\x82\x83\x93"); n=t+12; while(*n&&!begins(n,"\x81\x40")) n+=2; if(*n) n+=2;
+    }
+    else if(begins(t,"\x89\xb9\x8a\x79\x83\x63")) return t+32;
+    else return t;
+    if(mon) for(i=0;i<16;i+=4){ for(k=0;k<4&&n[k]==(u8)tag[i+k];k++); if(k==4){ n+=4; mon=4; break; } }
+    for(i=0;i<(mon==4?8u:12u)&&n[i];i++) o[i]=n[i];
+    o[i]=0; return o;
+}

@@ -33,7 +33,7 @@ def main(src,out,strs=True):
     struct.pack_into('<I',m.d,0x10,EXE_END); struct.pack_into('<I',m.d,0x1c,len(m.d)-0x800)
     B=lambda a: struct.unpack_from('<I',blob,a-BLOB)[0] if BLOB<=a<BLOB+len(blob)-3 else None
     G=lambda a: B(a) if B(a) is not None else m.u32(a) if m.has(a) and m.has(a+3) else None
-    bad=asm.check_load_delay(G,BLOB,sym['font_cells'])+asm.check_load_delay(G,EXE_END,EXE_END+len(stub))
+    bad=asm.check_load_delay(G,BLOB,sym['_code_end'])+asm.check_load_delay(G,EXE_END,EXE_END+len(stub))
     for a,n in ch:
         if code(a): bad+=asm.check_load_delay(G,a-8,a+n)
     assert not bad,[tuple(map(hex,x)) for x in bad]

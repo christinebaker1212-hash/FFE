@@ -88,7 +88,7 @@ def main(src,out,strings=True):
     # every load respects the R3000 delay slot
     bad=[]
     B=lambda a: struct.unpack_from('<I',blob,a-BLOB)[0] if BLOB<=a<BLOB+len(blob)-3 else None
-    bad+=[('engine',)+x for x in asm.check_load_delay(B,BLOB,sym['font_cells'])]
+    bad+=[('engine',)+x for x in asm.check_load_delay(B,BLOB,sym['_code_end'])]
     G=lambda k:(lambda a: M[k].u32(a) if M[k].has(a) and M[k].has(a+3) else (B(a) if B(a) is not None else (exe.u32(a) if exe.has(a) and exe.has(a+3) else None)))
     bad+=[('stub',)+x for x in asm.check_load_delay(G('exe'),EXE_END,EXE_END+len(stub))]
     for k,a,n in changed: bad+=[(k,)+x for x in asm.check_load_delay(G(k),a-8,a+n)]

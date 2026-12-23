@@ -28,6 +28,8 @@ P={'exe':[
  (0x80022240,' addiu v1,v1,0x30\n nop'),(0x8002224c,' nop\n j 0x80022264\n sb v1,13(v0)'),
  (0x8002225c,' addiu v0,zero,0x20\n sb v0,13(v1)'),
  (0x8002229c,' addiu v1,v1,0x30\n nop'),(0x800222a8,' nop\n sb v1,14(v0)'),
+ # data names in save titles
+ (0x800555d8,' j rt_svname\n nop'),(0x80052e48,' jal rt_svname\n move a0,s3\n j 0x80052ebc\n move s0,v0'),(0x80052eb0,' nop'),
 ],
 '1':[
  # message lines hold up to 33 codes: line stride 0x11 -> 0x22 codes

@@ -224,7 +224,7 @@
  {"id": "8001379c", "ja": "キャラツク　モンスターデータ　ＬＬ", "en": "Character Maker Monster Data LL", "slot": 36, "ref": "ptr"},
  {"id": "800137c0", "ja": "キャラツク　モンスターデータ　Ｓ－", "en": "Character Maker Monster Data S-", "slot": 36, "ref": "ptr"},
  {"id": "800137e4", "ja": "キャラツク　タイトルデータ　", "en": "Character Maker Title Data ", "slot": 32, "ref": "ptr"},
- {"id": "80013804", "ja": "キャラツク　太刀筋データ　", "en": "Character Maker Sword Data ", "slot": 28, "ref": "ptr"},
+ {"id": "80013804", "ja": "キャラツク　太刀筋データ　", "en": "Character Maker Sword Trail Data ", "slot": 28, "ref": "ptr"},
  {"id": "80013820", "ja": "キャラツク　肖像画データ　", "en": "Character Maker Portrait Data ", "slot": 28, "ref": "ptr"},
  {"id": "8001383c", "ja": "キャラツク　魔法データ　", "en": "Character Maker Magic Data ", "slot": 28, "ref": "ptr"},
  {"id": "80013858", "ja": "キャラツク　人物データ　", "en": "Character Maker Character Data ", "slot": 28, "ref": "ptr"},

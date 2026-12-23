@@ -158,7 +158,7 @@ rt_caphook:
     sh(P+'as','-march=r3000','-mabi=32','-no-pad-sections',f('d.s'),'-o',f('d.o'))
     return _link(base,f)
 def _link(base,f):
-    open(f('l.ld'),'w').write('SECTIONS{ . = 0x%x; .all : { *(.text*) *(.rodata*) *(.data*) } _bss = . ; .bss : { *(.bss*) *(COMMON) } _end = . ; /DISCARD/ : { *(.reginfo) *(.MIPS*) *(.pdr) *(.comment) *(.gnu*) *(.note*) } }'%base)
+    open(f('l.ld'),'w').write('SECTIONS{ . = 0x%x; .all : { *(.text*) _code_end = . ; *(.rodata*) *(.data*) } _bss = . ; .bss : { *(.bss*) *(COMMON) } _end = . ; /DISCARD/ : { *(.reginfo) *(.MIPS*) *(.pdr) *(.comment) *(.gnu*) *(.note*) } }'%base)
     sh(P+'ld','-T',f('l.ld'),f('e.o'),f('d.o'),'-o',f('e.elf'))
     sh(P+'objcopy','-O','binary','-j','.all',f('e.elf'),f('e.bin'))
     sym={l.split()[2]:int(l.split()[0],16) for l in sh(P+'nm',f('e.elf')).splitlines() if len(l.split())==3}
@@ -227,10 +227,10 @@ def target(a,w):
 def check_sites(old,base,words,patches):
     """a patch may not put a jump into a delay slot, and nothing in the original module may branch into its middle.
     old(addr)->original word; patches [(addr,len,new words)]"""
-    bad=[]; T={}
+    bad=[]; T={}; gone={x for a,n,_ in patches for x in range(a,a+n,4)}        # branches that are themselves replaced do not count
     for i in range(words):
         a=base+i*4; t=target(a,old(a))
-        if t is not None: T.setdefault(t,[]).append(a)
+        if t is not None and a not in gone: T.setdefault(t,[]).append(a)
     for a,n,new in patches:
         if isbr(old(a-4)) and isbr(new[0]): bad.append(('delay slot',hex(a)))
         for x in range(a+4,a+n,4):
