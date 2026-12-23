@@ -153,10 +153,10 @@
 3683=Thank you!
 3684=.../...|Hmm... mumble mumble... What is it, at this hour...?\Sorry, but would you look at the clock for me...?
 3685=What time is it now?
-3686=What! {ASM}
+3686=What!
 3687=, you say?
 3688=And how many minutes past?
-3689=My goodness! {ASM}
+3689=My goodness!
 3690=!/Oh, no! It seems I overslept.
 3691=!/This is bad! I really overslept!
 3692=!/No wonder it's so dark!
