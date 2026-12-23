@@ -678,6 +678,12 @@ def ks_spr(a, S):
     return a
 
 
+@pic('KOUSIKI/KOU_GRP.VDD', 'OFF_F0', 256)
+def off_f0(a, S):
+    """the plate in the middle of the field of the official match"""
+    q = Part(a, (72, 40, 16, 64), np.frombuffer(S.C.arc('KOUSIKI/KOU_SEQ.VDD').get('OFFICIAL'), '<u2', 16, 0x3a84)); q.wipe((0, 5, 16, 54), lambda lo, hi: hi < 110, 1.5); q.text(T('OFF_F0:plate'), 'lilita-one', 12, 8, 32, ((16, 8, 0),) * 2, (), angle=-90, squeeze=.96); q.done(); return a
+
+
 def speech(a, t, x, y, w, pal, font='roboto-condensed-700', size=15, align='l'):
     """a line of white letters with a thin dark outline on nothing"""
     a[y:y + 16, x:x + w] = 0; n = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), 100).getlength(t) * size / 100; sq = min(1, (w - 3) / n); assert sq > .85, (t, n, w); q = Part(a, (x, y, w, 16), pal); q.text(t, font, size, n * sq / 2 + 1.5 if align == 'l' else w / 2, 8, squeeze=sq, line=((1.05, (0, 16, 24), (0, 16, 24)),)); q.done()
@@ -690,6 +696,46 @@ def keys(a, S, x0=448):
 
 
 pic('KOUSIKI/KOU_GRP.VDD', 'STREDIT2', 384)(keys)
+
+
+def comipal(S, o, n=16): return np.frombuffer(S.C.D and S.C.arc('PCOMI/PC1_SEQ.VDD').get('PCOMI1'), '<u2', n, o)
+
+
+def rings(text, font, size, w, h, cx, cy, squeeze=1., r=2.):
+    """coverage of the letters and of the letters with a border of r pixels"""
+    K = 8; f = L.ImageFont.truetype(os.path.join(L.HERE, font + '.ttf'), size * K); im = L.Image.new('L', (int(f.getlength(text)) + 8 * K, h * K), 0); t = f.getbbox('H'); L.ImageDraw.Draw(im).text((4 * K, cy * K - (t[1] + t[3]) / 2), text, font=f, fill=255)
+    im = im.resize((int(im.width * squeeze), im.height), L.Image.LANCZOS); o = L.Image.new('L', (w * K, h * K), 0); o.paste(im, (int(cx * K - im.width / 2), 0)); m = np.array(o) > 127
+    down = lambda q: q.reshape(h, K, w, K).mean((1, 3)); return down(m), down(L.grow(m, r * K))
+
+
+@pic('PCOMI/PC1_GRP.VDD', 'PCOMI01', 256)
+def pcomi01(a, S):
+    """menu lines, the wallpaper sign and the pattern of the background"""
+    for i, w in enumerate((128, 128, 120, 120, 104, 96, 120, 128, 96)):
+        t = T('COMI:%d' % i); y = 32 + 24 * i; f = L.ImageFont.truetype(os.path.join(L.HERE, 'lilita-one.ttf'), 160); q = min(1, (w - 8) / (f.getlength(t) / 10)); n = f.getlength(t) / 10 * q
+        m, o = rings(t, 'lilita-one', 16, w, 24, 3 + n / 2, 11, q)
+        a[y:y + 24, :w] = np.where(m > .06, 6 + np.round(9 * m), np.where(o > .55, 6, np.where(o > .12, np.clip(np.round(6 - (.55 - o) * 9), 2, 5), 0)))
+    a[0:16, 176:240] = 0; m, o = rings(T('COMI:wall'), 'roboto-condensed-700', 13, 64, 14, 32, 7, .98, 1.2); a[0:14, 176:240] = np.where(m > .45, 15, np.where(o > .5, 6, 0))
+    b = a[0:24, 256:320]; k = np.isin(b, (6, 11)); b[k] = 10; m, o = rings(T('COMI:logo'), 'lilita-one', 14, 64, 24, 32, 10, .93, 1.5); p = b == 10; b[p] = np.where(m > .45, 6, np.where(o > .5, 11, 10))[p]
+    return a
+
+
+@pic('PCOMI/PC1_GRP.VDD', 'PCOMI02', 256, 8)
+def pcomi02(a, S):
+    q = Part(a, (0, 0, 176, 40), comipal(S, 0x6ef4, 128)); t = T('COMI:logo'); q.P.c[:, 21:155] = q.P.c[:, 21:22]; q.P.touched[:, 21:155] = True; s = dict(squeeze=.95)
+    q.text(t, 'lilita-one', 28, 90, 20.5, ((170, 88, 16),) * 2, ((2, (170, 88, 16), (170, 88, 16)),), **s); q.text(t, 'lilita-one', 28, 88, 19.5, ((255, 255, 96), (246, 80, 72)), ((2, (24, 8, 0), (24, 8, 0)),), **s); q.done(); return a
+
+
+@pic('PCOMI/PC1_GRP.VDD', 'PCOMI03', 384)
+def pcomi03(a, S):
+    """function keys, the word "me" of the cards, and three characters the Japanese set lacks"""
+    pal = S.pal('KOUSIKI', 0x3e0a4, 16); keys(a, S)
+    for k, y in (('auto', 64), ('wall', 80)): speech(a, T('KEY:' + k), 480, y, 32, pal, 'roboto-condensed-500', 12.5, 'r')
+    speech(a, T('COMI:me'), 256, 0, 32, pal, 'roboto-condensed-500', 13, 'c')
+    for i, c in enumerate('\'"&'):
+        m, o = rings(c, 'roboto-condensed-500', 14, 16, 16, 8, 8, 1.15, 1.1); g = np.where(m > .1, np.clip(np.round(3 + 10 * m), 5, 13), np.where(o > .5, 1, 0))
+        for x, y in ((0, 96 + 48 * i), (256 + 176 + 16 * i, 192)): assert not np.isin(a[y:y + 16, x:x + 16], range(1, 16)).any(), (c, x, y); a[y:y + 16, x:x + 16] = g
+    return a
 
 
 def sheets(C):

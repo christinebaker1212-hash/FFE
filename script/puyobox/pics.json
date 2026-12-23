@@ -1234,5 +1234,80 @@
   "id": "KS:name2",
   "ja": "ぷよぷよ",
   "en": "Puyo Puyo"
+ },
+ {
+  "id": "OFF_F0:plate",
+  "ja": "ぷよぷよ",
+  "en": "Puyo Puyo"
+ },
+ {
+  "id": "COMI:0",
+  "ja": "プロフィール 編集",
+  "en": "Edit Profile"
+ },
+ {
+  "id": "COMI:1",
+  "ja": "プロフィール 一覧",
+  "en": "Profile List"
+ },
+ {
+  "id": "COMI:2",
+  "ja": "メッセージ 編集",
+  "en": "Edit Messages"
+ },
+ {
+  "id": "COMI:3",
+  "ja": "メッセージ 一覧",
+  "en": "Message List"
+ },
+ {
+  "id": "COMI:4",
+  "ja": "似顔絵 編集",
+  "en": "Edit Portrait"
+ },
+ {
+  "id": "COMI:5",
+  "ja": "ダウンロード",
+  "en": "Download"
+ },
+ {
+  "id": "COMI:6",
+  "ja": "ぷよコミ！ 終了",
+  "en": "End Puyo Comi!"
+ },
+ {
+  "id": "COMI:7",
+  "ja": "データのロード",
+  "en": "Load Data"
+ },
+ {
+  "id": "COMI:8",
+  "ja": "新しく作る",
+  "en": "Make New"
+ },
+ {
+  "id": "COMI:wall",
+  "ja": "かべがみ",
+  "en": "Wallpaper"
+ },
+ {
+  "id": "COMI:logo",
+  "ja": "ぷよコミ！",
+  "en": "Puyo Comi!"
+ },
+ {
+  "id": "COMI:me",
+  "ja": "自分",
+  "en": "Me"
+ },
+ {
+  "id": "KEY:auto",
+  "ja": "自動",
+  "en": "Auto"
+ },
+ {
+  "id": "KEY:wall",
+  "ja": "壁紙",
+  "en": "Wall"
  }
 ]
