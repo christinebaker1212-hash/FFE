@@ -12,11 +12,22 @@
 Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl = position
   ld a,d
   cp cT
-  jr z,BoxText
+  jp z,BoxText
   cp cU
-  jr z,MenuText
+  jp z,MenuText
   cp cV
+  jr z,.short
+  cp cSNL
   jr nz,Single
+  call ToEdge           ; next row of the screen, column 2
+  ld a,b
+  add 3
+  ld c,a
+  ld b,0
+  add hl,bc
+  ld e,b
+  ret
+.short:
   ld a,c                ; one byte index
   add <SHORTBASE
   ld c,a
@@ -28,7 +39,7 @@ Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl =
   ret
 Single:                 ; a name code, or an old one byte word
   push de
-  ld a,2
+  ld a,6
   ldh [hFL],a
   call SetLine
   push hl
@@ -42,7 +53,7 @@ Single:                 ; a name code, or an old one byte word
   ld a,c
   ldh [hTB],a
   pop hl
-  ld b,99
+  call ToEdge
   call Print
   jr .end
 .none:
@@ -56,6 +67,37 @@ Single:                 ; a name code, or an old one byte word
   cp $20
   ret nc
   inc e                 ; name codes have a parameter
+  ret
+ToEdge:                 ; b = columns from hl to column 18 of the screen
+  push hl
+  ld a,h
+  sub $c3
+  ld h,a
+  cp 2
+  ld b,99
+  jr nc,.e
+  ld a,l
+  sub $a0
+  ld l,a
+  jr nc,.s
+  dec h
+.s:                     ; hl = place on the screen
+  ld b,19
+.l:
+  ld a,l
+  sub 20
+  ld l,a
+  jr nc,.l
+  dec h
+  bit 7,h
+  jr z,.l
+  add 20                ; column
+  cpl
+  inc a
+  add b
+  ld b,a
+.e:
+  pop hl
   ret
 SetLine:
   xor a
@@ -208,8 +250,9 @@ PutChar:
   jp NewLine
 Space:
   ldh a,[hFL]
-  and 2
-  jr nz,PutSpace
+  and 6
+  cp 2
+  jr z,PutSpace
   call Measure
   or a
   jr z,PutSpace0        ; a command follows
@@ -566,9 +609,15 @@ PrintRes:               ; hl, c = string; position on the stack
   ret
 RestoreB = ColsLeft
 Article:                ; "a " or "an " before a string that is only known now
+  ld bc,sA
+Art:
   call First
   push hl
-  ld hl,sAN
+  ld h,b
+  ld l,c
+  inc hl                ; "an " is kept behind "a "
+  inc hl
+  inc hl
   cp cA
   jr z,.an
   cp cE
@@ -579,7 +628,9 @@ Article:                ; "a " or "an " before a string that is only known now
   jr z,.an
   cp cUU
   jr z,.an
-  ld hl,sA
+  dec hl
+  dec hl
+  dec hl
 .an:
   ld c,ENGINEBANK
   jr PrintRes
@@ -591,7 +642,10 @@ Extended:
   jr z,.half
   cp 1
   jr z,.scroll
-  ret
+  cp 2
+  ret nz
+  ld bc,sAC             ; article at the start of a sentence
+  jr Art
 .str:
   push hl
   ld h,a
@@ -658,9 +712,12 @@ Native:                 ; length and original commands (sounds, pauses, waiting)
 
 NewLine:
   ldh a,[hFL]
-  and 2
+  and 6
   ld bc,40
   jr z,BoxLine
+  cp 6
+  jr nz,NextLine
+  ld c,20
 NextLine:
   ldh a,[hLSL]
   add c

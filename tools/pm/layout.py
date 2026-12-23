@@ -85,6 +85,10 @@ class Layout:
         for k,(b,lines) in s.helps.items():
             t='\n'.join(re.sub(r'\[(\w+):(\w+)\]',lambda m:'['+m[1]+'~'+m[2]+']',l) if 0 else l for l in lines)
             src[k]='\n'.join(l if '[' in l and re.search(r'\[\w+:\w+\]',l) else syntax(l) for l in lines)
+        for n,o,what,room in s.todo:          # new versions of whole routines: what is left over is free
+            if room is not None:
+                c,_=asm.assemble(s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
+                B.put(o,c+bytes(room-len(c)),'layout %d'%n); B.free(o+len(c),room-len(c))
         used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
         for k in src:
             if not re.search(r'\b%s\b'%k,used): continue
@@ -93,9 +97,7 @@ class Layout:
         for k,v in src.items():
             if isinstance(v,tuple): c,_=asm.assemble(v[0],v[1],defs); assert len(c)==v[3]; B.put(v[2],c,'helper '+k)
         for n,o,what,room in s.todo:
-            if room is not None:
-                c,_=asm.assemble(s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
-                B.put(o,c+bytes(room-len(c)),'layout %d'%n); continue
+            if room is not None: continue
             text,x,mp,size=what; out=b''; pc=x
             for i in text.split(';'):
                 t=syntax(i)

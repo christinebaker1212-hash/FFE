@@ -17,13 +17,14 @@ cT,cU,cV,cNOP=0x20,0x21,0x22,0x23
 KIND={'pokemon':0,'moves':1,'items':2,'classes':3,'places':4,'people':5,'types':6,'words':7}
 CMD=dict(NL=1,PARA=2,CONT=3,RAM=4,NUM=5,BCD=6,NATIVE=7,PLAYER=8,RIVAL=9,USERC=10,USER=11,TARGETC=12,TARGET=13,AN=14,NBSP=15)
 class Build:
+    SKIP={657}        # an encyclopedia entry (handled with the others)
     def __init__(s,game,loc,romdir):
         s.game=game; s.loc=loc; s.gen=1 if game in('red','green','blue','yellow') else 2
         s.src=open(os.path.join(romdir,T.GAMES[game]),'rb').read()
         assert hashlib.sha1(s.src).hexdigest()==SHA[game],'not the expected ROM: '+game
         s.ref=open(os.path.join(romdir,T.GAMES['red' if s.gen==1 else 'gold']),'rb').read()
         s.d=bytearray(s.src); s.owner={}; s.log=[]
-        s.coder=enc.Coder(enc.load()); s.texts=[]; s.tid={}; s.short=[]
+        s.coder=enc.Coder(enc.load()); s.texts=[]; s.tid={}; s.short=[]; s.pool={}; s.opm={}
     # ---- places ----
     def find(s,b,a,n=24,loose=False,bank=None,pick=None):
         """offset of the code that is at bank b, address a in the reference game"""
@@ -39,6 +40,41 @@ class Build:
             assert i not in s.owner,'%x is written twice: %s / %s'%(i,s.owner[i],why)
             s.owner[i]=why
         s.d[o:o+len(b)]=b
+    def free(s,o,n):
+        """bytes that nothing uses any more: room for helper routines of the same bank"""
+        if n>=6: s.pool.setdefault(o>>14,[]).append([o,n])
+    def alloc(s,bank,n):
+        L=sorted((x for x in s.pool.get(bank,[]) if x[1]>=n),key=lambda x:x[1]); assert L,'no room for %d bytes in bank %x: %s'%(n,bank,s.pool.get(bank))
+        x=L[0]; o=x[0]; x[0]+=n; x[1]-=n
+        for i in range(o,o+n): del s.owner[i]
+        return o
+    def locate(s,b,a,size=0):
+        """like find, with as much context as is needed to make the place unique"""
+        if s.game in('red','gold'): return sig.off(b,a)
+        k=(b,a)
+        if k in s.opm: return s.opm[k]
+        last=None
+        for n in [max(size,8)]+[x for x in(12,16,20,24,32,40,56) if x>max(size,8)]:
+            r=sig.find(s.ref,s.src,b,a,n); last=r if r else last
+            if len(r)==1: s.opm[k]=r[0]; return r[0]
+            if not r: break
+        # several places: the one in the same order behind the last place found
+        same=[x for x in last or [] if x>>14==b]
+        if len(same)==1: s.opm[k]=same[0]; return same[0]
+        raise AssertionError('%x:%04x: %s'%(b,a,[hex(x) for x in last or []]))
+    def operand(s,v,bank=None):
+        """address of a variable or routine of the reference game in this one, from the code that uses it"""
+        if v in s.opm: return s.opm[v]
+        votes=collections.Counter(); pat=bytes([v&255,v>>8]); i=s.ref.find(pat)
+        while i>0 and sum(votes.values())<12:
+            if s.ref[i-1] in(0xfa,0xea,0x21,0x11,0x01,0xcd,0xc3):
+                for n in(16,24):
+                    p=sig.pattern(s.ref,i-1,n); r=[m.start() for m in re.finditer(b'(?s)(?='+p+b')',s.src)]
+                    if len(r)==1: votes[s.w16(r[0]+1)]+=1; break
+                    if not r: break
+            i=s.ref.find(pat,i+1)
+        if not votes: return None
+        s.opm[v]=votes.most_common(1)[0][0]; return s.opm[v]
     def w16(s,o): return s.src[o]|s.src[o+1]<<8
     def code(s,o,src,room=None,**defs):
         c,L=asm.assemble(src,sig.adr(o),dict(s.defs,**defs))
@@ -61,13 +97,15 @@ class Build:
             if i%2: out+=bytes([CMD['NBSP']])*len(seg)
             elif seg: out+=s.coder.text(seg)
         return out
+    def menuwords(s,p):
+        p=A.names(p,s.loc).replace('_',' ').replace('÷','/'); return s.words(p)
     def menu(s,t,half=False):
         """a text for a list or window: / = next line (two rows down), ~ = next row"""
         out=b''
         for p in re.split(r'([/~])',t):
             if p=='/': out+=b'\x01'
             elif p=='~': out+=b'\0\0'
-            elif p: out+=s.words(p)
+            elif p: out+=s.menuwords(p)
         return out+b'\x50'
     def stream_blob(s,en,args,ram=None):
         """English of a stream (with tokens) -> codes for the engine"""
@@ -121,7 +159,7 @@ class Build:
     def streams(s):
         rows=json.load(open(PM('text.json'))); ivs=[]
         for r in rows:
-            if not r['en'] or r['ja'].endswith('<DEX>'): continue
+            if not r['en'] or r['ja'].endswith('<DEX>') or r['id'] in s.SKIP: continue
             for h in r['where'].get(s.game,[]):
                 o=int(h,16); st=T.stream(s.src,o,s.game); assert st and st['ja']==r['ja'],(r['id'],h)
                 ivs.append((o,o+st['len'],r['id'],st,r['en']))
@@ -145,7 +183,7 @@ class Build:
                 b+=b'\0\x50'*(p//2)
             else: b=ref+b'\x50\x50'
             if len(b)>room: s.log.append('SHORT: row %d at %x: %d bytes: %s'%(i,o,room,en[:40])); continue
-            s.put(z,b+bytes(room-len(b)),'row %d'%i)
+            s.put(z,b+bytes(room-len(b)),'row %d'%i); s.free(z+len(b),room-len(b))
     # ---- the engine ----
     def name_tables(s,org):
         """lists of names: a table of tables, the tables and the names"""
@@ -155,7 +193,7 @@ class Build:
         for k,x in enumerate(L):
             a=org+16+len(pt); tab[2*k:2*k+2]=bytes([a&255,a>>8])
             for n in x:
-                if n not in memo: memo[n]=o+len(data); data+=s.words(n)+b'\x50'
+                if n not in memo: memo[n]=o+len(data); data+=s.menu(n) if '~' in n else s.words(n)+b'\x50'
                 a2=memo[n]; pt+=bytes([a2&255,a2>>8])
         return bytes(tab+pt+data)
     def nametoken(s,kind,i,size=5):
@@ -177,7 +215,7 @@ class Build:
         s.put(idx*0x4000,index,'index'); s.last=bank
         assert len(index)<=0x4000
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
-        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cHYPHEN=enc.CODE['-'],
+        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
         D.update(LENTAB=0x4600,EXPLO=0x4700,EXPHI=0x4800,NAMETABS=0x4c00)
         words=s.engine_strings(); w=b''; ws={}

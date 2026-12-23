@@ -25,16 +25,158 @@ class Gen1(build.Build):
         q=jz(0x5a)[1]; assert s.src[q+6]==0x11 or s.src[q+5]==0x11
         i=s.src.index(b'\x11',q); s.defs['wMYMON']=s.w16(i+1); i=s.src.index(b'\x11',i+3); i=s.src.index(b'\x11',i+3); s.defs['wENMON']=s.w16(i+1)
         s.defs.update(xSTRINGS=3)
-        s.extstr=['sANC']
+        s.extstr=['sAC']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS'}
     def engine_extra(s): return ''
     def engine_strings(s):
         en=lambda t: s.words(t)+s.coder.text(' ')+bytes([4,s.defs['wENMON']&255,s.defs['wENMON']>>8,0x50])
-        return dict(sA=s.coder.text('a ')+b'\x50',sAN=s.coder.text('an ')+b'\x50',sANC=b'\x50',sTHEENEMY=en('The enemy'),sTHEENEMY2=en('the enemy'),
+        return dict(sA=enc.plain('a ')+b'\x50',sAN=enc.plain('an ')+b'\x50',sAC=enc.plain('A ')+b'\x50',sANCAP=enc.plain('An ')+b'\x50',sTHEENEMY=en('The enemy'),sTHEENEMY2=en('the enemy'),
           wPOKEMON='Pokémon',wPC='PC',wTM='Move Machine',wTRAINER='Trainer',wROCKET='Rocket Gang',wDOTS='......')
-    def name_lists(s):
+    # ---- names: the lists of the ROM hold tokens ----
+    def load_names(s):
+        s.D={k:dict(map(tuple,v)) for k,v in NAMES.items()}; sec=None; s.shortcl={}
+        for l in open(os.path.join(R,'translations/pokemon/gen1_names.txt')):
+            l=l.rstrip('\n')
+            if not l or l[0]=='#': continue
+            if l[0]=='[': sec=l[1:-1]; continue
+            a,b=l.split('=',1); (s.shortcl if sec=='short classes' else s.D[sec])[a]=b
+        s.D['people']['オーキド']='Okido'; s.D['people']['マチス']='Matis'
+        s.lists={k:[''] for k in KIND}
         N=NAMES; sp=[b for a,b in N['pokemon_localized' if s.loc else 'pokemon']]; mv=[b for a,b in N['moves_localized' if s.loc else 'moves']]
-        return [['']+sp[:151]+[sp[-1]],['']+mv[:165]]
+        s.lists['pokemon']=['']+sp; s.lists['moves']=['']+mv
+        s.C=T.codes(s.game)
+    def token(s,kind,en):
+        L=s.lists[kind]
+        if en not in L[1:]: L.append(en); assert len(L)<=256,kind
+        return s.nametoken(kind,L.index(en,1))
+    def name_lists(s): return [s.lists[k] for k in KIND]
+    def en(s,kind,ja):
+        k=ja.replace('　','') if ja not in s.D[kind] else ja
+        if k in s.D[kind]: return s.D[kind][k]
+        if kind=='places':
+            m=re.match(r'^(\d+)ばん(どうろ|すいどう)$',k)
+            if m: return ('Route ' if m[2]=='どうろ' else 'Sea Route ')+m[1]
+        raise KeyError((kind,ja))
+    def jstr(s,o):
+        r=T.chars(s.src,o,s.C); return r[0],r[2]
+    def replace(s,o,kind,why,en=None):
+        """one string -> token in its place; returns the end of the old one"""
+        ja,e=s.jstr(o); t=s.token(kind,en or s.en(kind,ja))+b'\x50'; assert len(t)<=e-o,(hex(o),ja)
+        s.put(o,t+bytes(e-o-len(t)),why); return e
+    def pack(s,o,n,kind):
+        """n strings one after the other, which the game counts"""
+        st=o; out=b''; L=[]
+        for i in range(n):
+            ja,o=s.jstr(o); L.append(ja)
+            if kind=='items': s.lists[kind].append(s.en(kind,ja)); out+=s.nametoken(kind,i+1)+b'\x50'
+            else: out+=s.token(kind,s.en(kind,ja))+b'\x50'
+        assert len(out)<=o-st; s.put(st,out+bytes(o-st-len(out)),'list of '+kind); return L
+    def lookfor(s,ja,after=0,which=0):
+        import extract_menus as X
+        rx=X.regex(ja,X.encoder(s.game)); r=[m.start() for m in rx.finditer(s.src,after)]; return r[which] if which is not None else r
+    def names(s):
+        s.load_names(); g=s.game; d=s.src; w16=s.w16
+        s.moves=s.pack(0x10000,165,'moves')
+        s.items=s.pack(s.lookfor('マスターボール'),0,'items') if 0 else s.pack({'red':0x433f,'green':0x433f,'blue':0x4733,'yellow':0x45c4}[g],115,'items')
+        s.lists['items']+=['']*(0xc4-len(s.lists['items']))+['Secret Machine %02d'%i for i in range(1,6)]+['Move Machine %02d'%i for i in range(1,51)]
+        s.pack({'red':0x39d1c,'green':0x39d1c,'blue':0x39db5,'yellow':0x39d34}[g],47,'classes')
+        o={'red':0x39068,'green':0x39068,'blue':0x39446,'yellow':0x39462}[g]; out=b''; keys=[a for a,b in NAMES['pokemon']]
+        for i in range(190):
+            ja=T.chars(d[o+5*i:o+5*i+5]+b'\x50',0,s.C)[0]; out+=(s.nametoken('pokemon',keys.index(ja)+1)+b'\x50\x50\x50')
+        s.put(o,out,'species')
+        # types: a table of 27 pointers in front of the names
+        o={'red':0x27e4a,'green':0x27e4a,'blue':0x27de7,'yellow':0x27d9c}[g]
+        for i in range(16):
+            ja,e=s.jstr(o); s.replace(o,'types','type',s.D['types'][ja.strip('　')]); o=e
+        # short names of the trainer classes
+        o=s.lookfor('たんパン'); L=sorted({w16(o-94+2*i) for i in range(47)}); 
+        for a in L:
+            if a>=0x8000: continue
+            p=9*0x4000+a-0x4000; ja,_=s.jstr(p); s.replace(p,'words','short class',s.shortcl[ja])
+        # places on the map
+        o=s.find(0x1c,0x588d,28); t1,t2=w16(o+20),w16(o+8); base=0x70000-0x4000; seen=set()
+        for a in [w16(base+t1+3*i+1) for i in range(0x25)]: seen.add(a)
+        p=base+t2
+        while d[p]!=0xff: seen.add(w16(p+2)); p+=4
+        for a in sorted(seen): s.replace(base+a,'places','place')
+        # cities and leaders of the gyms
+        for c,l in(('タマムシ','エリカ'),('ニビ','タケシ'),('ハナダ','カスミ'),('クチバ','マチス'),('ヤマブキ','ナツメ'),('トキワ','サカキ'),('セキチク','キョウ'),('グレン','カツラ')):
+            import extract_menus as X
+            I=X.encoder(g); rx=re.compile(X.regex(c,I).pattern[:-1]+b'('+X.regex(l,I).pattern[7:-1]+b'))'); r=[m.start() for m in rx.finditer(d)]; assert len(r)==1,(c,r)
+            e=s.replace(r[0],'places','gym'); s.replace(e,'people','leader')
+        # names the player can choose
+        for k in(0,1):
+            o=s.lookfor('じぶんできめる',0,None)[k]; st=o; out=b''; ja,o=s.jstr(o); menu=['Own Name']; out=b'\x50'
+            for i in range(3):
+                ja,o=s.jstr(o); en=s.en('people',ja); menu.append(en); out+=s.token('people',en)+b'\x50'
+            s.put(st,out+bytes([0x50])*(o-st-len(out)),'chosen names')
+            I=[i for i in range(st-0x60,st) if d[i:i+8]==bytes.fromhex('2c3cde33b7d2d94e')]; m=I[k]; e=s.jstr(m)[1]
+            s.menuat(m,e-m,'/'.join(menu))
+        for ja in('やまぐち','いしはら','おじいさん','ゲーフリ','クリチャ'):
+            for o in s.lookfor(ja,0,None):
+                if g!='red' or 1: s.replace(o,'people','other name')
+        # Pokémon that are traded in houses
+        if g=='blue': o,st,n=0x72033,7,4
+        elif g=='yellow': o,st,n=0x71bc7-0,8,5
+        else: o,st,n=0x72043,8,5
+        for i in range(10):
+            p=o+st*i+3; ja=T.chars(d[p:p+n]+b'\x50',0,s.C)[0]; t=s.token('people',s.en('people',ja)); s.put(p,(t+b'\x50'*n)[:n],'nickname')
+        for o in range(0x72000 if g!='yellow' else 0x71b00,0x72400):
+            if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
+    def menuat(s,o,room,en):
+        if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
+        blob=s.menu(en); t=(s.ref2(blob,cU) if room>=4 else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
+    def menus(s):
+        for r in json.load(open(PM('menus.json'))):
+            for h in r['where'].get(s.game,[]):
+                o=int(h,16); ja,e=s.jstr(o); en=r['en']
+                if all(i in s.owner for i in range(o,e)): continue
+                s.menuat(o,e-o,en if en!='_' else ' ')
+        # yes/no and the other small choices
+        t=s.yesno(); tr={'はい/いいえ':'Yes/No','きた/にし':'North/West','みなみ/ひがし':'South/East','きた/ひがし':'North/East','こうかん/やめる':'Trade/Quit','あずける/やめる':'Leave/Quit','いいえ/はい':'No/Yes'}
+        w={0:(5,3),1:(6,3),2:(6,3),3:(5,3),4:(6,3),5:(6,3),6:(6,4),7:(5,3)}
+        s.yn=t; done=set()
+        for i in range(8):
+            q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
+            if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
+    def dex(s):
+        """entries of the encyclopedia: category, height, weight, text"""
+        import apply_dex
+        o={'red':0x4045e,'green':0x4045e,'blue':0x4045b,'yellow':0x4049d}[s.game]; at={}
+        for r in json.load(open(PM('dex.json'))):
+            for h in r['where'].get(s.game,[]): at[int(h,16)]=r
+        seen=set(); n=0
+        for i in range(190):
+            p=0x40000-0x4000+s.w16(o+2*i)
+            if p in seen: continue
+            seen.add(p)
+            if p not in at: s.log.append('dex: nothing for entry %d at %x: %s'%(i+1,p,s.src[p:p+12].hex())); continue
+            c=at[p]; ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=at.get(q)
+            cat=c['en'].replace('Psychokinesis','Psycho-~kinesis')+' Pokémon'
+            new=s.token('words',cat)+b'\x50'+num
+            if t is None: assert s.src[q]==0x50 or i==0,(i,hex(q)); new+=b'\x50'; q2=q+1
+            else:
+                _,q2=s.jstr(q); L=A.wrap(A.names(t['en'],s.loc)); assert len(L)<=7 and max(map(len,L))<=18,t
+                new+=s.ref2(s.menu('~'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
+            assert len(new)<=q2-p,(i,hex(p)); s.put(p,new+bytes(q2-p-len(new)),'dex'); s.free(p+len(new),q2-p-len(new)); n+=1
+        s.log.append('%d encyclopedia entries'%n)
+        a=s.find(0x10,0x4335,14); a=0x40000-0x4000+s.w16(a+4); s.heightat=a
+        e=s.src.index(b'\x50',a)+1; s.menuat(a,e-a,'Height ???m~Weight~______???kg')
+    KEYS=['ABCDEFGHI','JKLMNOPQR','STUVWXYZ ','012345678','9.,\'"-?!&','()/:;♂♀é']
+    def keyboards(s):
+        up=s.KEYS; lo=[k.lower() if i<3 else k for i,k in enumerate(up)]
+        for ja,k,label in(('b1b6bbc0c5cacfd4',up,'Lower Case'),('80858a8f94999da2',lo,'Upper Case')):
+            o=s.src.index(bytes.fromhex(ja)); t=b''.join(enc.plain(x) for x in k)+b'\xf0'; assert len(t)==54 and s.src[o+53]==0xf0
+            e=s.jstr(o+54)[1]; s.put(o,t,'keyboard'); s.put(o+54,s.shortref(s.menu(label))+b'\x50','label'); assert e==o+57,(e-o)
+    def fieldmoves(s):
+        o=s.lookfor('いあいぎリ',0x4000); o=[x for x in s.lookfor('いあいぎリ',0,None) if x<0x8000][0]
+        st=o; out=b''
+        for i in(0x0f,0x13,0,0x39,0x46,0x94,0x5b,0x64,0x87):
+            ja,o=s.jstr(o); assert ja==(s.moves[i-1] if i else ''),(ja,i); out+=(s.nametoken('moves',i) if i else b'')+b'\x50'
+        s.put(st,out+bytes(o-st-len(out)),'field moves'); s.free(st+len(out),o-st-len(out))
+    def yesno(s):
+        return [m.start() for m in re.finditer(rb'(?s)\x04\x03\x00..\x04\x03\x00..\x04\x03\x00..\x06\x03',s.src)][0]
     # ---- bank 0 ----
     def home(s):
         ps=s.ps; f=s.src.index(bytes.fromhex('fee42804fee52009'),ps)      # the marks above kana
@@ -56,7 +198,9 @@ class Gen1(build.Build):
             i,_=s.jz(c); s.put(i,bytes([L['Hook']&255,L['Hook']>>8]),'word code')
         return
     def patches(s):
-        s.home()
+        s.home(); s.names(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves()
+        import layout
+        L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):
         o=s.find(0,0x36b8,8); i=s.src.index(b'\x11\x00\x88',o); a=s.w16(i-2); s.fonto=4*0x4000+a-0x4000

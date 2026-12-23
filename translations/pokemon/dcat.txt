@@ -56,7 +56,7 @@
 ひとがた=Humanoid
 かえん=Flame
 れいとう=Freezing
-へんしん=Transforming
+へんしん=Transform
 ばけねこ=Monster Cat
 さわがに=River Crab
 きつね=Fox

@@ -3,7 +3,7 @@ import os,sys,re,json,collections
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,'../..')
 sys.path[:0]=[H,os.path.join(R,'tools')]
 import latin_font as LF
-CODE={' ':0x7f,'?':0xe6,'!':0xe7,'.':0xe8,'/':0xf3,'♂':0xef,'♀':0xf5,'×':0xf1}
+CODE={' ':0x7f,'?':0xe6,'!':0xe7,'.':0xe8,'/':0xf3,'♂':0xef,'♀':0xf5,'×':0xf1,'¥':0xf0}
 for i in range(26): CODE[chr(65+i)]=0x80+i; CODE[chr(97+i)]=0x9a+i
 for i in range(10): CODE[str(i)]=0xf6+i
 for i,c in enumerate("é,'\"-:;()&+%*"): CODE[c]=0xb4+i
@@ -18,6 +18,7 @@ TAIL={
  ',':[".......",".......",".......",".......",".......","..##...","..##...","..#...."],
  ';':[".......",".......","..##...","..##...",".......","..##...","..##...","..#...."],
  'é':["...##..","..#....",".####..","#....#.","######.","#......",".####..","......."],
+ '¥':["#.....#",".#...#.","..#.#..","#######","...#...","#######","...#...","......."],
  '*':[".......",".#.#.#.","..###..",".#####.","..###..",".#.#.#.",".......","......."],
 }
 def glyph(ch):
@@ -30,8 +31,8 @@ def font(old):
     for i in range(0x80,0x100):
         ch=CHAR.get(i)
         if ch and i<0xe0: out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
-        elif ch in('?','!','.','/'): out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
-        elif i<0xe4: out[(i-0x80)*8:(i-0x80)*8+8]=bytes(8)
+        elif ch in('?','!','.','/','¥'): out[(i-0x80)*8:(i-0x80)*8+8]=tile1(ch)
+        elif i<0xe3: out[(i-0x80)*8:(i-0x80)*8+8]=bytes(8)
     return bytes(out)
 def plain(s):
     return bytes(CODE[c] for c in s)
