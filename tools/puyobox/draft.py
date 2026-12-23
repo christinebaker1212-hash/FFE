@@ -23,7 +23,7 @@ def auto(t, ja):
     while b > a and T[b - 1][0] in '{\n': b -= 1
     pre, suf = ''.join(T[:a]), ''.join(T[b:]); mid = T[a:b]
     if t.endswith('%%'):
-        k = ja.index('{06:0100}'); k = ja.rindex('{key}', 0, k + 1) if '{key}' in ja[max(0, k - 5):k] else k
+        k = ja.index('{06:0100}'); k = re.search(r'(\{key\})?(\{18:0000\})?$', ja[:k]).start()
         q = ja[k:]; assert 'はい\nいいえ' in q, ja; suf = q.replace('はい', 'Yes').replace('いいえ', 'No'); t = t[:-2]; mid = qt.TOK.findall(ja[len(pre):k])
     runs = []; cur = ''
     for x in mid:
@@ -46,7 +46,7 @@ def expand(t):
         if m: out += '«' + '\u3000' * len(m[1]) + m[2] + ': "' + ('»' if m[3] == ':' else ''); open_ = True; i += m.end(); continue
         c = t[i]
         if c == '¬': open_ = False; i += 1; continue
-        if open_ and (t.startswith('▼◇', i) or c == '◇' or re.match(r'▼(\{18:0000\}|\{10:0000\})*◇|▼\{06|▼/?$|\{x\}|▼/\{06|\{18:0000\}\{10:0000\}◇', t[i:])): out += '"'; open_ = False
+        if open_ and (t.startswith('▼◇', i) or c == '◇' or re.match(r'▼(\{18:0000\}|\{10:0000\}|&)*◇|▼\{06|▼/?$|\{x\}|▼/\{06|\{18:0000\}\{10:0000\}◇', t[i:])): out += '"'; open_ = False
         out += c; i += 1
         if c == '/' and open_ and t[i:i + 1] not in '_/': out += IND
     if open_: out += '"'

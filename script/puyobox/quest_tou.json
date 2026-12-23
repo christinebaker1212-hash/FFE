@@ -2,172 +2,172 @@
  {
   "id": "TOU:02F4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ここまできて\n　　　　もどるわけには\n　　　　いかないよ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}After coming this far, there's no\n　　　　way we're turning back!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:03A0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ここが塔の入り口みたいだね\n{key}{clr}{spd:0}アルル「{spd:4}しあわせになれるって話だけど\n　　　　何があるのかなぁ・・・\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐーっ\n{key}{clr}{spd:0}アルル「{spd:4}そうだね！\n　　　　おいしいカレーが\n　　　　あるといいね！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐーっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}This looks like the entrance to the\n　　　　tower!\"{key}{clr}{spd:0}Arle: \"{spd:4}They say it'll make us happy, but I\n　　　　wonder what's in there...\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! I hope there's some tasty\n　　　　curry!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:04E4",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あれ？カギがかかっていて\n　　　　あかないみたいだよ\n{key}{clr}{spd:0}アルル「{spd:4}このとびらのまわりに\n　　　　メダルをはめればいいのかなぁ\n{key}{clr}{spd:0}アルル「{spd:4}ちょっとはめてみよっか\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh? It's locked. It doesn't look like\n　　　　it'll open.\"{key}{clr}{spd:0}Arle: \"{spd:4}Maybe we're supposed to fit the\n　　　　medals in around this door?\"{key}{clr}{spd:0}Arle: \"{spd:4}Let's just try fitting them in!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:062C",
   "ja": "{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:8}・・・・・・{key}\n{spd:4}　　　　何もおきないね・・・{key}{clr}{spd:0}アルル「{spd:4}やっぱり６つあつめないと\n　　　　いけないみたいだね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:8}......{key}\n　　　　{spd:4}Nothing's happening...\"{key}{clr}{spd:0}Arle: \"{spd:4}It looks like we have to collect all\n　　　　six after all.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:071C",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}このとびらのまわりに\n　　　　メダルをはめればいいのかなぁ\n{key}{clr}{spd:0}アルル「{spd:4}ちょっとはめてみよっか\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Maybe we're supposed to fit the\n　　　　medals in around this door?\"{key}{clr}{spd:0}Arle: \"{spd:4}Let's just try fitting them in!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:07C8",
   "ja": "{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:8}・・・・・・{key}\n{spd:4}　　　　あれっ？\n　　　　何もおきないよ・・・\n{key}{clr}{spd:0}アルル「{spd:4}ちゃんとメダルを６つ\n　　　　あつめたのに・・・\n{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}何かほかにひつようなのかなぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:8}......{key}\n　　　　{spd:4}Huh? Nothing's happening...\"{key}{clr}{spd:0}Arle: \"{spd:4}But we collected all six medals,\n　　　　just like we were supposed to...\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Maybe it needs something else?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:08DC",
   "ja": "{17:0200}{spd:0}？？？「{spd:4}{18:0700}ほ～っほっほっほ・・・\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}???: \"{spd:4}{18:0700}Ohhh ho ho ho...\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOU:092C",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}な、なに！？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Wh-What?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:0A38",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ル、ルルーッ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}R-Rulue!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:0A98",
   "ja": "{17:0200}{spd:0}ルルー「{spd:8}{18:0700}ほ～っほっほっほ　　\n{18:0000}{spd:4}　　　　あんたみたいな　ちんちくりんには\n　　　　ここからさきへは行かせないわ！\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なんで\n　　　　ボクのじゃまをするのさっ\n{key}{clr}{spd:0}ルルー「{spd:4}フン！\n　　　　あいかわらず\n　　　　とぼけるのが上手いわね\n{key}{clr}{spd:0}ルルー「{spd:4}まぁいいわ\n　　　　このコンセントはぜったいに\n　　　　さわらせないからっ！！\n{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}コンセント・・・？{key}\n",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:8}{18:0700}Ohhh ho ho ho!\n　　　　{18:0000}{spd:4}I shall not let a little shrimp like you\n　　　　go one step beyond this point!\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Why are you getting in my way?!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Hmph! You're as good at playing\n　　　　dumb as ever.\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. I shall never let you\n　　　　lay a finger on this power outlet!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Power outlet...?{key}\n　　　　{key}\n"
  },
  {
   "id": "TOU:0C9C",
   "ja": "{1B:00000800d8ff}{wait:30}　　　　そのせいでとびらが\n　　　　ひらかないのか！\n{key}{clr}{spd:0}ルルー「{spd:4}さぁ勝負よ！\n　　　　このわたしに勝てるかしらっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}　　　　So that's why the door won't open!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Now, let us have a match! I\n　　　　wonder if you can beat me!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:0DBC",
   "ja": "{17:0200}{spd:0}ルルー「{spd:4}ま～だ　あきらめないのね{key}\n　　　　あんたなんかにサタンさまは\n　　　　わたさないわっ\n{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}サタン・・・？{key}{clr}{spd:0}アルル「{spd:4}なにいってるんだよ！\n　　　　ボクは塔の中に\n　　　　ようがあるんだよっ\n{key}{clr}{spd:0}ルルー「{spd:4}フン、相変わらず\n　　　　とぼけるのが上手いわね・・・\n{key}{clr}{spd:0}ルルー「{spd:4}いいわっ！\n　　　　なんどでもかかってきなさいっ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:4}You still haven't given uuup?{key}\n　　　　I'll never hand Lord Satan over to the\n　　　　likes of you!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Satan...?\"{key}{clr}{spd:0}Arle: \"{spd:4}What are you talking about?! I've\n　　　　got business inside the tower!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Hmph, you're as good at playing\n　　　　dumb as ever...\"{key}{clr}{spd:0}Rulue: \"{spd:4}Very well! Come at me as many\n　　　　times as you like!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:0FA0",
   "ja": "{17:0200}{spd:0}ルルー「{spd:4}おぼえてなさーいっ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:4}I'll get you for thiiis!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:0FE4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ふう、\n{wait:30}　　　　これで　じゃまものは\n　　　　いなくなったね！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Phew.{wait:30}\n　　　　Now there's nobody left to get in our\n　　　　way!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1078",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}このコンセントだね！\n",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}It's this power outlet!\n　　　　\n"
  },
  {
   "id": "TOU:10B0",
   "ja": "　　　　よいしょっ・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "　　　　Heave-ho...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1128",
   "ja": "{1B:00000800d8ff}",
-  "en": ""
+  "en": "{1B:00000800d8ff}"
  },
  {
   "id": "TOU:11BC",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ついにあいたね！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐーぐっ！\n{key}{clr}{spd:0}アルル「{spd:4}それじゃ\n　　　　さっそく入ってみようか\n{key}{clr}{spd:0}アルル「{spd:4}おいしいカレーが\n　　　　あるといいね！\n　　　　カーくん！！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐっぐぐーっ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! It finally opened!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guu-gu!\"{key}{clr}{spd:0}Arle: \"{spd:4}Okay, let's go right on in!\"{key}{clr}{spd:0}Arle: \"{spd:4}I hope there's some tasty curry!\n　　　　Right, Kaa-kun?!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-gu-guuu!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1328",
   "ja": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あーあ・・・\n　　　　せっかくメダルを\n　　　　あつめたのに・・・\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐー\n{key}{clr}{spd:0}アルル「{spd:4}またサタンの\n　　　　しわざだったね・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Awww... And after we went to all\n　　　　the trouble of collecting those\n　　　　medals...\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu.\"{key}{clr}{spd:0}Arle: \"{spd:4}So it was Satan's doing again...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1408",
   "ja": "{17:0200}{spd:0}カーバンクル「{spd:4}ぐぐ、ぐっぐっぐー！\n{key}{clr}{spd:0}アルル「{spd:4}え！？\n　　　　おなかすいたって？{key}\n　　　　そうだね\n　　　　ボクもハラペコだよ・・・\n{key}{clr}{spd:0}アルル「{spd:4}あそこにあったごちそう\n　　　　ひとつくらい持ってかえれば\n　　　　よかったかなぁ\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐっぐー！\n{key}{clr}{spd:0}アルル「{spd:4}うんっ！\n　　　　かえってカレーでも食べよう！\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Carbuncle: \"{spd:4}Gu-gu, gu-gu-guuu!\"{key}{clr}{spd:0}Arle: \"{spd:4}Huh?! You're hungry, you say?{key}\n　　　　Yeah, I'm starving, too...\"{key}{clr}{spd:0}Arle: \"{spd:4}Maybe we should've taken at least\n　　　　one of those treats from back there\n　　　　home with us.\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-gu-guuu!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! Let's go home and eat some\n　　　　curry!\"{key}{clr}"
  },
  {
   "id": "TOU:1598",
   "ja": "{spd:0}アルル「{spd:4}よぉーし、カーくん\n　　　　どっちがおウチにはやくつけるか\n　　　　きょうそうだよ！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐー！！\n{key}{clr}{spd:0}アルル「{spd:4}よーい、どん！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}All riiight, Kaa-kun, let's race to\n　　　　see who can get home first!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Ready, set, go!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1970",
   "ja": "{1B:0102f8ffd8ff}",
-  "en": ""
+  "en": "{1B:0102f8ffd8ff}"
  },
  {
   "id": "TOU:19E8",
   "ja": "{17:0200}{spd:0}サタン「{spd:4}まっていたぞ！アルルよ！{key}\n　　　　あまりにもおそいから\n　　　　くびがノビすぎたぞ！\n{key}{clr}{spd:0}アルル「{spd:4}なんでサタンがでてくるのさ！\n　　　　じゃましないでよ！\n{key}{clr}{spd:0}アルル「{spd:4}ボクとカーくんが\n　　　　メダルをあつめたんだよ！{key}\n　　　　だから　このごちそうは\n　　　　ボクたちのものだからね！\n{key}{clr}{spd:0}サタン「{spd:4}ごちそう！？{key}\n　　　　・・・メダルをあつめたら\n　　　　しあわせになれるという\n　　　　話ではなかったのか？\n{key}{clr}{spd:0}アルル「{spd:4}うん。そうだよ{key}\n　　　　だからこのごちそうを食べて\n　　　　しあわせになるんじゃないか\n{key}{clr}{spd:0}アルル「{spd:4}・・・って！\n　　　　なんでその話を\n　　　　知っているのさ！！\n{key}{clr}{spd:0}サタン「{spd:4}ふっふっふ・・・\n　　　　そのメダルの話をしたのは\n　　　　こんなかおじゃなかったかな！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:4}I have been waiting for you, Arle!{key}\n　　　　You took so very long that my neck\n　　　　has stretched right out!\"{key}{clr}{spd:0}Arle: \"{spd:4}Why do YOU have to show up,\n　　　　Satan?! Don't get in our way!\"{key}{clr}{spd:0}Arle: \"{spd:4}Kaa-kun and I are the ones who\n　　　　collected the medals!{key} So all these\n　　　　treats belong to us!\"{key}{clr}{spd:0}Satan: \"{spd:4}Treats?!{key}\n　　　　...Was the story not that whoever\n　　　　collects the medals will find\n　　　　happiness?\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah. That's right.{key}\n　　　　So we're gonna eat all these treats\n　　　　and be happy, aren't we?\"{key}{clr}{spd:0}Arle: \"{spd:4}...Hey! How do you know about\n　　　　that story?!\"{key}{clr}{spd:0}Satan: \"{spd:4}Heh heh heh... The one who told\n　　　　you the story of the medals, did they\n　　　　not have a face like this?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1D30",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:2}{18:0100}あっ！！\n{key}{clr}{18:0000}{spd:0}ぬぬぬ？「{spd:4}アルルちゃん\n　　　　おめでとうナラー\n{key}{clr}{spd:0}アルル「{spd:4}まさか・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:2}{18:0100}Ah!!\"{key}{clr}{18:0000}{spd:0}Nununu?: \"{spd:4}Arle-chan, congratulations,\n　　　　nara~\"{key}{clr}{spd:0}Arle: \"{spd:4}It can't be...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1E00",
   "ja": "{17:0200}{spd:0}サタン「{spd:4}{18:0700}はーっはっはっはー！{key}\n{18:0000}　　　　ヘェイ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:4}{18:0700}Haaah hah hah haaah!{key}\n　　　　{18:0000}Heyyy!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:1E84",
   "ja": "{17:0300}{spd:0}アルル「{spd:8}けっ・・・\n　　　　こん・・・・\n　　　　おめでと・・う・・・！？\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐー・・・\n{key}{clr}{spd:0}サタン「{spd:4}ふっふっふっ\n　　　　よかったな！\n　　　　わが　きさき　になれて！{key}{clr}{spd:0}サタン「{spd:4}しあわせだろう！アルルよ\n　　　　わたしも　しあわせだぞ！\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}アルル「{spd:4}何言ってんのよ！\n　　　　ボクはキミとけっこんなんか\n　　　　しないからね！\n{key}{clr}{spd:0}サタン「{spd:4}ふふふ\n　　　　怒った　かおも　きょうはいちだんと\n　　　　かわいくみえるぞ！\n{key}{clr}{spd:0}アルル「{spd:4}うぅ～あったまくるなぁ～\n　　　　こんなことだとわかっていたら\n　　　　メダルなんてあつめなかったのに！\n{key}{clr}{spd:0}サタン「{spd:4}しあわせといったら\n　　　　このサタンとの{spd:8}{18:0700}けっこん{18:0000}{spd:4}いがいには\n　　　　かんがえられないではないか！\n{wait:16}{18:0700}　　　　ムッフッフッフッフ・・・\n{key}{clr}{18:0000}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}アルル「{spd:4}いいかげんにしてよ！\n　　　　地面がひっくりかえっても\n　　　　キミとなんかけっこんしないよ！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐーっ！\n{key}{clr}{spd:0}サタン「{spd:4}はずかしくて\n　　　　すなおになれないのであろう\n　　　　その気持ち　よくわかるぞ\n{key}{clr}{spd:0}サタン「{spd:4}よかろう　ならば\n　　　　ぷよぷよで勝負だ！\n　　　　わが　きさき　にふさわしいか\n　　　　ためそうではないか！！\n{key}{clr}{spd:0}アルル「{spd:4}ちがうって言ってるのに～！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Arle: \"{spd:8}Congrat...\n　　　　ulations... on your...\n　　　　wed... ding...?!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu...\"{key}{clr}{spd:0}Satan: \"{spd:4}Heh heh heh! How wonderful for\n　　　　you! You get to be my queen!\"{key}{clr}{spd:0}Satan: \"{spd:4}You must be so happy, Arle! I am\n　　　　happy, too!\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}Arle: \"{spd:4}What are you talking about?! I'm\n　　　　not marrying you!\"{key}{clr}{spd:0}Satan: \"{spd:4}Heh heh heh! Today even your\n　　　　angry face looks cuter than ever!\"{key}{clr}{spd:0}Arle: \"{spd:4}Uuugh, you make me so maaad! If\n　　　　I'd known it was gonna be like this, I\n　　　　never would've collected any\n　　　　medals!\"{key}{clr}{spd:0}Satan: \"{spd:4}Speaking of happiness, I cannot\n　　　　think of anything but {spd:8}{18:0700}marriage{18:0000}{spd:4} to me,\n　　　　Satan!\n　　　　{wait:16}{18:0700}　　　　Mwuh huh huh huh huh...\"{key}{clr}{18:0000}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}Arle: \"{spd:4}Knock it off! Even if the world\n　　　　turned upside down, I'd never marry\n　　　　you!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!\"{key}{clr}{spd:0}Satan: \"{spd:4}You are simply too bashful to be\n　　　　honest with yourself. I understand\n　　　　that feeling well!\"{key}{clr}{spd:0}Satan: \"{spd:4}Very well. In that case, we shall\n　　　　settle this with Puyo Puyo! Let us\n　　　　test whether you are fit to be my\n　　　　queen!!\"{key}{clr}{spd:0}Arle: \"{spd:4}I keep telling you it's not like\n　　　　thaaat!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2434",
   "ja": "{17:0300}{spd:0}サタン「{spd:4}わがきさきになる\n　　　　けっしんがついたのだな！\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}アルル「{spd:4}ちがうって言ってるのに～！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Satan: \"{spd:4}So you have made up your mind\n　　　　to become my queen!\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0300}{spd:0}Arle: \"{spd:4}I keep telling you it's not like\n　　　　thaaat!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2508",
   "ja": "{17:0300}{spd:0}サタン「{spd:4}うぐっ・・・\n　　　　さすがは私の　きさき　に\n　　　　ふさわしい強さだ・・・\n{key}{clr}{spd:0}サタン「{spd:4}アルルよ！お前の勝ちだ{key}\n　　　　よって、わが　きさき　として\n　　　　みとめようではないか\n{key}{clr}{spd:0}{clr}\n　　サタンのおヨメさんになりますか？{key}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Satan: \"{spd:4}Urk... Such strength is truly\n　　　　worthy of my queen...\"{key}{clr}{spd:0}Satan: \"{spd:4}Arle! The victory is yours.{key}\n　　　　And so I shall acknowledge you as\n　　　　my queen!\"{key}{clr}{spd:0}{clr}\nBecome Satan's bride?{key}"
  },
  {
   "id": "TOU:2624",
   "ja": "{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOU:2670",
   "ja": "{1B:0100f8ffe0ff}{wait:30}{spd:0}{clr}サタン「{spd:4}えっ！？ホント？？\n　　　　もういちど言ってみて！\n{key}{clr}{spd:0}　　ほんとうに\n　　サタンのおヨメさんになりますか？{key}",
-  "en": ""
+  "en": "{1B:0100f8ffe0ff}{wait:30}{spd:0}{clr}Satan: \"{spd:4}Huh?! Really?? Say that one more\n　　　　time!\"{key}{clr}{spd:0}　　Really become Satan's bride?{key}"
  },
  {
   "id": "TOU:2718",
   "ja": "{clr}{17:f100}{1B:00050800d8ff}{wait:30}",
-  "en": ""
+  "en": "{clr}{17:f100}{1B:00050800d8ff}{wait:30}"
  },
  {
   "id": "TOU:2744",
   "ja": "{17:0300}{spd:0}アルル「{spd:4}なにいってんの！\n　　　　いやにきまってるでしょ！\n{key}{clr}{spd:0}アルル「{spd:4}かえろっ！カーくんっ！\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐっぐぐーっ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Arle: \"{spd:4}What are you talking about?! Of\n　　　　course I don't want to!\"{key}{clr}{spd:0}Arle: \"{spd:4}Let's go home! Kaa-kun!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-gu-guuu!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:282C",
   "ja": "{17:0200}{spd:0}サタン「{spd:4}まってよ！\n　　　　カーくんまでー・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:4}Wait! Even Kaa-kuuun...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:28A4",
   "ja": "{17:0200}{spd:0}サタン「{spd:4}カ、カーくん！？\n　　　　やっぱり　ぼくといっしょに\n　　　　くらしてくれるんだね！\n{key}{clr}{spd:0}サタン「{spd:4}なんてかわいいヤツなん・・・\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐーっ！！",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:4}K-Kaa-kun?! So you're going to\n　　　　live together with me after all!\"{key}{clr}{spd:0}Satan: \"{spd:4}What a cute little fellow you...\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guuu!!\""
  },
  {
   "id": "TOU:2984",
@@ -177,67 +177,67 @@
  {
   "id": "TOU:29A0",
   "ja": "{clr}{spd:0}サタン「{spd:4}ぐはっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Satan: \"{spd:4}Gwah!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:29F0",
   "ja": "{17:0200}{spd:0}サタン「{spd:4}まってよカーく～ん！\n　　　　まってよアルル～ッ！！\n{key}{clr}{spd:0}サタン「{spd:4}ぜったい　しあわせに\n　　　　するからさぁ～～～～～ッ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:4}Wait, Kaa-kuuun! Wait, Arleee!!\"{key}{clr}{spd:0}Satan: \"{spd:4}I'll make you happy, I\n　　　　prooooomiiise!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2ADC",
   "ja": "{17:0200}{spd:0}サタン「{spd:8}うぅ・・・\n{key}{clr}{spd:0}サタン「{spd:4}こんかいもシッパイか・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Satan: \"{spd:8}Uuugh...\"{key}{clr}{spd:0}Satan: \"{spd:4}So this time was a failure, too...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2B94",
   "ja": "{1B:0104f8ffd0ff}{wait:30}{17:0200}{spd:0}サタン「{spd:4}・・・はぁ・・・\n　　　　せっかくアルルとカーくんと３人で\n　　　　食べようと思ったのに・・・\n{key}{clr}{spd:0}サタン「{spd:4}これだけあったら\n　　　　１人では食べきれないな・・・\n{key}{clr}{spd:0}サタン「{spd:4}カーくんだけでも\n　　　　もどってきてくれないかなぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0104f8ffd0ff}{wait:30}{17:0200}{spd:0}Satan: \"{spd:4}...Haah... And here I thought the\n　　　　three of us, Arle, Kaa-kun and I,\n　　　　would eat this together...\"{key}{clr}{spd:0}Satan: \"{spd:4}With this much of it, I can't finish\n　　　　it all on my own...\"{key}{clr}{spd:0}Satan: \"{spd:4}I wish at least Kaa-kun would\n　　　　come back...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2CDC",
   "ja": "{17:0300}{spd:0}？？？「{spd:4}たすけてやろうか？\n{key}{clr}{17:f100}{1B:0100f8ffd0ff}{wait:30}",
-  "en": ""
+  "en": "{17:0300}{spd:0}???: \"{spd:4}Shall I help you out?\"{key}{clr}{17:f100}{1B:0100f8ffd0ff}{wait:30}"
  },
  {
   "id": "TOU:2D28",
   "ja": "{17:0300}{spd:0}サタン「{spd:4}！！\n　　　　だれだ！？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Satan: \"{spd:4}!! Who's there?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2D98",
   "ja": "{17:0300}{spd:0}サタン「{spd:4}シェゾ！！{key}\n　　　　お、お前そのかっこう・・・\n{key}{clr}{spd:0}シェゾ「{spd:4}・・・気にするな\n　　　　これには　ちと\n　　　　ふかい　ワケがあってな\n{key}{clr}{spd:0}サタン「{spd:4}・・・で、何しにきたんだ？\n{key}{clr}{spd:0}シェゾ「{spd:4}さっき言ったろ？\n　　　　たすけてやろうかって\n{key}{clr}{spd:0}サタン「{spd:4}たすける・・・？\n　　　　何をだ！？\n{key}{clr}{spd:0}シェゾ「{spd:4}何って、このごちそう・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Satan: \"{spd:4}Schezo!!{key}\n　　　　Wh-What's with that getup of\n　　　　yours...?\"{key}{clr}{spd:0}Schezo: \"{spd:4}...Pay it no mind. There's a\n　　　　rather deep reason for this.\"{key}{clr}{spd:0}Satan: \"{spd:4}...So, what have you come here\n　　　　for?\"{key}{clr}{spd:0}Schezo: \"{spd:4}Didn't I just say? Shall I help\n　　　　you out?\"{key}{clr}{spd:0}Satan: \"{spd:4}Help me out...? With what?!\"{key}{clr}{spd:0}Schezo: \"{spd:4}With what? With all these\n　　　　treats...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:2F64",
   "ja": "{17:0300}{spd:0}シェゾのおなか「{spd:4}{wait:16}{18:0300}ぐきゅるるるるるぅ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Schezo's belly: \"{spd:4}{wait:16}{18:0300}Grrruuummmble!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOU:2FB8",
   "ja": "{1B:01020800d0ff}",
-  "en": ""
+  "en": "{1B:01020800d0ff}"
  },
  {
   "id": "TOU:2FD8",
   "ja": "{17:0300}{spd:0}サタン「{spd:4}・・・・・・・・・\n{key}{clr}{spd:0}シェゾ「{spd:4}・・・・・・・・・\n{key}{clr}{spd:0}サタン「{spd:8}ハラ、{wait:16}{spd:12}へってるのか・・？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Satan: \"{spd:4}.........\"{key}{clr}{spd:0}Schezo: \"{spd:4}.........\"{key}{clr}{spd:0}Satan: \"{spd:8}Are you...{wait:16}{spd:12} hungry..?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:308C",
   "ja": "{19:0100}{07:68007000}{14:00000000}{clr}{spd:8}おしまい\n{0F:0000}{19:0000}",
-  "en": ""
+  "en": "{19:0100}{07:68007000}{14:00000000}{clr}{spd:8}The End\n{0F:0000}{19:0000}"
  },
  {
   "id": "TOU:3124",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}うわーっ\n　　　　なんだろ、ここは・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Waaah! What is this place...?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:31AC",
   "ja": "{1B:00060800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}おいしそうなニオイだね●{key}\n　　　　ごちそうがいっぱいで\n　　　　よだれがでちゃうよ\n{key}{clr}{spd:0}アルル「{spd:4}もしかして・・・\n　　　　しあわせって\n　　　　このごちそうのことかなぁ\n{key}{clr}{spd:0}カーバンクル「{spd:4}ぐー！！\n{key}{clr}{spd:0}アルル「{spd:4}うんっ！\n　　　　食べちゃお！カーくん！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00060800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Something smells delicious●{key}\n　　　　There are so many treats, it's\n　　　　making my mouth water!\"{key}{clr}{spd:0}Arle: \"{spd:4}Maybe... the happiness was all\n　　　　these treats!\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Guuu!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah! Let's eat it all up! Kaa-kun!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOU:3320",
@@ -247,11 +247,11 @@
  {
   "id": "TOU:33CC",
   "ja": "{0F:0000}",
-  "en": ""
+  "en": "{0F:0000}"
  },
  {
   "id": "TOU:33E0",
   "ja": "{19:0100}{07:30002400}{14:00000000}{spd:8}こうして　こんかいも\n\n\n{wait:30}アルルとカーバンクルの\n\n\n{wait:30}まったくイミのないぼうけんは\n\n\n{wait:30}まくをとじるのでした・・・{wait:30}。{0F:0000}{clr}{19:0000}",
-  "en": ""
+  "en": "{19:0100}{07:30002400}{14:00000000}{spd:8}And so, once again,\n\n\n{wait:30}Arle and Carbuncle's\n\n\n{wait:30}utterly pointless adventure\n\n\n{wait:30}came to a close...{wait:30}{0F:0000}{clr}{19:0000}"
  }
 ]

@@ -252,7 +252,7 @@
  {
   "id": "TOWN00:2C80",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}・・・！！{18:0300}ゴホンッ\n{18:0000}　　　　村から見える塔があるナラ？{key}\n　　　　ようするに、あの塔に行けば\n　　　　シアワセになれるという話ナラ{key}{clr}{spd:0}アルル「{spd:4}それがこのメダルと\n　　　　どうカンケイがあるの？{key}{clr}{spd:0}ぬぬぬ？「{spd:4}その塔に入るには\n　　　　６つのメダルが　ひつよう\n　　　　ということナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}キミにあげたメダルが\n　　　　その６つのうちの１つナラ{key}{clr}{spd:0}ぬぬぬ？「{spd:4}はやく６つ全てあつめて\n　　　　わがきさき・・・{spd:1}{18:0300}ゴホンッ\n{18:0000}{spd:2}　　　　シアワセになるのだ！{spd:8}・・・{spd:4}ナラ！{key}{clr}{spd:0}アルル「{spd:4}なんだかわからないけど、\n　　　　メダルを６つあつめて\n　　　　塔にいけばいいんだよね！{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}...!!{18:0300} AHEM!{18:0000}\n　　　　You can see a tower from here,\n　　　　nara?{key}\n　　　　The story goes that you'll be happy if\n　　　　you go there, nara.\"{key}{clr}{spd:0}Arle: \"{spd:4}And what's that got to do with this\n　　　　medal?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To get into that tower, you\n　　　　need six medals, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}The medal I gave you is one of\n　　　　those six, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Hurry and gather all six, and\n　　　　become my que...{spd:1}{18:0300} AHEM!{18:0000}{spd:2}\n　　　　...become happy!{spd:8}...{spd:4}nara!\"{key}{clr}{spd:0}Arle: \"{spd:4}I don't really get it, but we just\n　　　　have to collect six medals and go to\n　　　　the tower, right?!\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}...!!{18:0300} AHEM!{18:0000}\n　　　　You can see a tower from here,\n　　　　nara?{key}\n　　　　They say you'll find happiness if you\n　　　　go there, nara.\"{key}{clr}{spd:0}Arle: \"{spd:4}And what's that got to do with this\n　　　　medal?\"{key}{clr}{spd:0}Nununu?: \"{spd:4}To get into that tower, you\n　　　　need six medals, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}The medal I gave you is one of\n　　　　those six, nara.\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Hurry and gather all six, and\n　　　　become my que...{spd:1}{18:0300} AHEM!{18:0000}{spd:2}\n　　　　...become happy!{spd:8}...{spd:4}nara!\"{key}{clr}{spd:0}Arle: \"{spd:4}I don't really get it, but we just\n　　　　have to collect six medals and go to\n　　　　the tower, right?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2F48",
@@ -507,7 +507,7 @@
  {
   "id": "TOWN00:4D04",
   "ja": "おチューシャ\n{1C:0600}",
-  "en": "A Cha-Shot\n{1C:0600}"
+  "en": "A Shot (Chusha)\n{1C:0600}"
  },
  {
   "id": "TOWN00:4D20",

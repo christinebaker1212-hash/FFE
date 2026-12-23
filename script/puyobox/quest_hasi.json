@@ -2,91 +2,91 @@
  {
   "id": "HASI:0278",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あれ？\n",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh?\n"
  },
  {
   "id": "HASI:02BC",
   "ja": "　　　　シェゾじゃない？{key}\n　　　　あんなところで\n　　　　なにしてるんだろ？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "　　　　Isn't that Schezo?{key}\n　　　　What's he doing in a place like that?\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:0350",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なにしてんの、シェゾ？{key}{clr}{spd:0}シェゾ「{spd:4}{18:0500}すぴー・・・すぴー・・・{key}{clr}{18:0000}{17:f100}{1B:00030800d8ff}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}What are you doing, Schezo?\"{key}{clr}{spd:0}Schezo: \"{spd:4}{18:0500}Snore... Snore...\"{key}{clr}{18:0000}{17:f100}{1B:00030800d8ff}"
  },
  {
   "id": "HASI:03DC",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}うわっ\n　　　　こんなところでねてるよ、\n　　　　この人・・・{key}{clr}{spd:0}アルル「{spd:4}あいかわらず\n　　　　ヘンタイだね・・・{key}{clr}{spd:0}シェゾ「{spd:4}{18:0500}すぴー・・・すぴー・・・{key}{clr}{18:0000}{spd:0}アルル「{spd:4}ねぇ、そこどいてくれない？\n　　　　むこうへ行きたいんだけど{key}{clr}{spd:0}シェゾ「{spd:4}{18:0500}すぴー・・・すぴー・・・{key}{clr}{18:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Whoa, this guy's sleeping in a place\n　　　　like this...\"{key}{clr}{spd:0}Arle: \"{spd:4}He's as much of a pervert as\n　　　　ever...\"{key}{clr}{spd:0}Schezo: \"{spd:4}{18:0500}Snore... Snore...\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Hey, would you mind moving? I\n　　　　want to get across.\"{key}{clr}{spd:0}Schezo: \"{spd:4}{18:0500}Snore... Snore...\"{key}{clr}{18:0000}"
  },
  {
   "id": "HASI:0540",
   "ja": "{spd:0}アルル「{spd:4}ねぇねぇおきてよーっ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Arle: \"{spd:4}Hey, hey, wake uuup!\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:058C",
   "ja": "{17:0200}{spd:0}シェゾ「{spd:4}うう～ん・・・\n　　　　むにゃむにゃむにゃ・・・{key}{clr}{spd:0}アルル「{spd:4}ねぇ、そこどいて・・・{key}{clr}{spd:0}シェゾ「{spd:4}う～ん　おなかへったよ～\n　　　　むにゃむにゃむにゃ・・・{key}{clr}{17:f100}{1B:00040800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Schezo: \"{spd:4}Nnngh... Mumble mumble\n　　　　mumble...\"{key}{clr}{spd:0}Arle: \"{spd:4}Hey, move out of the way...\"{key}{clr}{spd:0}Schezo: \"{spd:4}Nnngh, I'm so hungryyy...\n　　　　Mumble mumble mumble...\"{key}{clr}{17:f100}{1B:00040800d8ff}"
  },
  {
   "id": "HASI:066C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}だめだーおきないよー・・・{key}{clr}{spd:0}アルル「{spd:4}何か　めがさめるモノって\n　　　　ないかなぁ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}It's no good, he won't wake uuup...\"{key}{clr}{spd:0}Arle: \"{spd:4}Isn't there something that'd wake\n　　　　him up...?\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:0710",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}もぉ～\n　　　　いいかげんに　おきてよね～{key}{clr}{spd:0}{clr}シェゾ「{spd:4}{18:0500}すぴー・・・すぴー・・・{key}{clr}{18:0000}{spd:0}アルル「{spd:4}ほらぁ！\n　　　　おきなさいってば！！",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Oh, come ooon! Wake up already!\"{key}{clr}{spd:0}{clr}Schezo: \"{spd:4}{18:0500}Snore... Snore...\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Heeey! I said wake up!!"
  },
  {
   "id": "HASI:07E0",
   "ja": "{spd:0}{key}{clr}シェゾ「{spd:4}{18:0500}すぴー・・・すぴー・・・{key}{clr}{18:0000}{18:0000}{17:f100}{1B:00040800d8ff}",
-  "en": ""
+  "en": "{spd:0}\"{key}{clr}Schezo: \"{spd:4}{18:0500}Snore... Snore...\"{key}{clr}{18:0000}{18:0000}{17:f100}{1B:00040800d8ff}"
  },
  {
   "id": "HASI:083C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}だめだーおきないよー・・・{key}{clr}{spd:0}アルル「{spd:4}何か　めがさめるモノって\n　　　　ないかなぁ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}It's no good, he won't wake uuup...\"{key}{clr}{spd:0}Arle: \"{spd:4}Isn't there something that'd wake\n　　　　him up...?\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:08EC",
   "ja": "{1B:00080800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}そうだ！！\n　　　　洞くつで見つけた\n　　　　アツイお茶をのませよう！{key}{clr}{spd:0}アルル「{spd:4}これならいっぱつで\n　　　　めがさめるよね！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00080800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}I know!! I'll have him drink the hot\n　　　　tea we found in the cave!\"{key}{clr}{spd:0}Arle: \"{spd:4}This'll wake him up in one shot!\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:09B0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ほら、\n　　　このお茶をのんで\n　　　おきてよね・・・{key}{clr}{spd:0}シェゾ「{spd:4}ううう\n　　　　もう水だけは　いやだ～\n　　　　むにゃむにゃむにゃ・・・{key}{clr}{spd:0}アルル「{spd:4}いいから\n　　　のんでよぉ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Here, drink this tea and wake up\n　　　　already...\"{key}{clr}{spd:0}Schezo: \"{spd:4}Uuugh, no more water,\n　　　　pleeease... Mumble mumble\n　　　　mumble...\"{key}{clr}{spd:0}Arle: \"{spd:4}Never mind that, just drink iiit...\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:0AA8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ほら{spd:16}・・・・・・\n",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Here you go{spd:16}......\n\n"
  },
  {
   "id": "HASI:0AE0",
   "ja": "{spd:4}{10:1820}{18:0100}　　あっ！！{wait:30}{18:0000}{10:0000}",
-  "en": ""
+  "en": "{spd:4}{10:1820}{18:0100}　　AH!!\"{wait:30}{18:0000}{10:0000}"
  },
  {
   "id": "HASI:0B18",
   "ja": "{spd:0}{clr}シェゾ「{spd:4}{10:1820}{18:0100}アッチ～～～!!!!!!{key}{clr}{18:0000}{10:0000}{spd:0}{clr}シェゾ「{spd:4}{18:0100}アチチチ！\n　　　　おれさまの美しいかおがーっ！！\n　　　　アチチチチチチ・・・{key}{clr}{18:0000}{spd:0}アルル「{spd:4}あっちゃ～\n　　　　こぼしちゃったよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Schezo: \"{spd:4}{10:1820}{18:0100}HOOOT!!!!!!\"{key}{clr}{18:0000}{10:0000}{spd:0}{clr}Schezo: \"{spd:4}{18:0100}Hot hot hot! My beautiful\n　　　　faaace!! Hot hot hot hot hot...{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Oh nooo, I spilled it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:0C24",
   "ja": "{17:0200}{spd:0}シェゾ「{spd:4}{18:0200}うひゃ～～{key}{clr}{18:0000}{spd:0}シェゾ「{spd:4}{18:0200}こ、こんどは　つめたい～！！{key}{clr}{18:0000}{spd:0}アルル「{spd:4}ごめんね～シェゾ{key}{clr}{17:f100}{1B:0100f8ffecff}{wait:30}{17:0200}{spd:0}シェゾ「{spd:4}お、おまえはアルル！！\n{18:0200}　　　　ガボガボ・・・{key}{clr}{18:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Schezo: \"{spd:4}{18:0200}Uhyaaa!\"{key}{clr}{18:0000}{spd:0}Schezo: \"{spd:4}{18:0200}N-Now it's cooold!!\"{key}{clr}{18:0000}{spd:0}Arle: \"{spd:4}Sorryyy, Schezo.\"{key}{clr}{17:f100}{1B:0100f8ffecff}{wait:30}{17:0200}{spd:0}Schezo: \"{spd:4}Y-You're... Arle!!\n　　　　{18:0200}Glub glub...\"{key}{clr}{18:0000}"
  },
  {
   "id": "HASI:0D24",
   "ja": "{spd:0}シェゾ「{spd:8}おまえが・・・{18:0200}ガボガボ\n{18:0000}　　　　ほし・・・{18:0200}ガボガボ{18:0000}・・・い{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Schezo: \"{spd:8}It's you I...{18:0200}glub glub\n　　　　{18:0000}　　　　wa...{18:0200}glub glub{18:0000}...nt!\"{key}{clr}{17:f100}"
  },
  {
   "id": "HASI:0DAC",
   "ja": "{17:0200}{spd:0}シェゾ「{spd:4}チクショ～～！！\n　　　　おぼえてろぉ～！！{key}{clr}{17:f100}{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:8}・・・{spd:4}ちょっと\n　　　　わるいことしちゃったかなぁ{key}{clr}{spd:0}アルル「{spd:4}でも、これで\n　　　　とおれるようになったし\n　　　　まあ　いっか！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Schezo: \"{spd:4}Damn yooou!! I'll get you for\n　　　　thiiis!!\"{key}{clr}{17:f100}{1B:00020800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:8}...{spd:4}Maybe that was a little mean of\n　　　　us...\"{key}{clr}{spd:0}Arle: \"{spd:4}But now we can get across, so oh\n　　　　well!!\"{key}{clr}{17:f100}"
  }
 ]

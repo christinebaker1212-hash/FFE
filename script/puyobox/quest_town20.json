@@ -2,406 +2,406 @@
  {
   "id": "TOWN20:0328",
   "ja": "{17:0200}{spd:0}\n　　アルルはカンバンをしらべた!!\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle examined the signboard!!{key}{clr}"
  },
  {
   "id": "TOWN20:036C",
   "ja": "{spd:4}\n　　　　　　　　　セブンリースの村{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:4}\n　　　　　　　　　Sevenwreath Village{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:03B4",
   "ja": "{spd:0}　　・・・しかし　こっちは　うらがわ\n　　かいてある　じ　が　よめない!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　...But this is the back side. The writing\n　　on it can't be read!!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:0444",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}うげぇぇぇ\n　　　　地面がゆれてるぞぉおお\n{key}{clr}{spd:0}　＊「{spd:4}ぞう大魔王様が\n　　　　お怒りだぞぉおおおお\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Uuugeeeh! The ground is\n　　　　shaaakiiing!\"{key}{clr}　{spd:0}*: \"{spd:4}Lord Zoh Daimaoh is aaangryyyy!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:04E4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}{18:0200}うげぇぇぇ\n　　　　地面がゆれてるぞぉおお\n　　　　のみすぎたぁぁ\n　　　　うげぇぇぇぇ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}{18:0200}Uuugeeeh! The ground is shaaakiiing!\n　　　　I drank too muuuch! Uuugeeeeeh!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:0590",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}みんな地震に\n　　　　おどろいているナリ\n{key}{clr}{spd:0}　＊「{spd:4}地震がイヤならみんなも\n　　　　そらをとべばいいナリぃ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Everybody's startled by the\n　　　　earthquakes, indeed.\"{key}{clr}　{spd:0}*: \"{spd:4}If you all hate earthquakes, you\n　　　　should just fly in the sky, indeeeed!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:063C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}そらをとべば\n　　　　地震なんてこわくないナリ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}If you fly in the sky, earthquakes\n　　　　aren't scary, indeed.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:06F4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ハーイ・・\n　　　　またあったね・・ハニー・・\n",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Hiii.. We meet again.. honey..\n\n"
  },
  {
   "id": "TOWN20:0748",
   "ja": "{spd:8}　　　　・・・・ぐうぐう\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ねぇ\n　　　　寝ないでよ！\n{key}{clr}",
-  "en": ""
+  "en": "{spd:8}　　　　....zzz zzz\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hey! Don't fall asleep!\"{key}{clr}"
  },
  {
   "id": "TOWN20:07C4",
   "ja": "{spd:0}　＊「{spd:4}・・す、すまなかったねェ\n　　　　キミとの　うんめいてきな\n　　　　であいに　かんげきしてしま・・\n",
-  "en": ""
+  "en": "　{spd:0}*: \"{spd:4}..S-Sorry about that. I was just so\n　　　　moved by our fateful encounter that\n　　　　I...\n\n"
  },
  {
   "id": "TOWN20:0848",
   "ja": "{spd:8}　　　　・・・・・ぐう\n{key}{clr}{17:f100}{1B:00050800d8ff}",
-  "en": ""
+  "en": "{spd:8}　　　　.....zzz\"{key}{clr}{17:f100}{1B:00050800d8ff}"
  },
  {
   "id": "TOWN20:088C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}{10:1216}{18:0100}ねぇ！！\n{key}{clr}{18:0000}{10:0000}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}{10:1216}{18:0100}HEEEY!!\"{key}{clr}{18:0000}{10:0000}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:08D8",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}　＊「{spd:4}うわっ！また地震・・・{key}\n　　　　・・って　なんだキミかぁ\n{key}{clr}{spd:0}　＊「{spd:4}チェリベルの町では\n　　　　ねむれなかったから\n　　　　この村へきてみたのさ{key}{clr}{spd:0}　＊「{spd:4}それなのに\n　　　　地震がおきていて\n　　　　ほとんど　ねむれないんだ・・・{key}{clr}{spd:0}アルル「{spd:4}ふ～～ん{key}\n　　　　そんなことより\n　　　　メダルについて　何かしらない？\n{key}{clr}{spd:0}　＊「{spd:4}なんだい、ハニー\n　　　　また　メダルかい・・・{key}{clr}{spd:0}　＊「{spd:4}う～ん、\n　　　　地震がおきはじめる\n　　　　ちょっとまえのこと\n　　　　らしいんだけどね{key}{clr}{spd:0}　＊「{spd:4}へんなやつが　メダルについて\n　　　　ききまわっていた　らしいね{key}{clr}{spd:0}　＊「{spd:4}そいつは　遺跡のほうに\n　　　　むかったって　はなしだよ{key}\n　　　　キミも　いってみたら　どうだい？{key}{clr}{spd:0}アルル「{spd:4}遺跡だね？\n　　　　さっそく　いってみようかな{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}　＊「{spd:4}あっそうだ！\n　　　　遺跡にいくなら\n　　　　ついでに　わたしの　たのみを\n　　　　きいてもらえないかい？\n{key}{clr}{spd:0}アルル「{spd:4}なに？\n　　　　どんなこと？\n{key}{clr}{spd:0}　＊「{spd:4}この地震をとめてほしいんだ{key}\n　　　　どうやら遺跡にいる　ぞう大魔王が\n　　　　あばれているから\n　　　　地震が　おきるらしいんだよ\n{key}{clr}{spd:0}アルル「{spd:4}ふ～ん、そうなんだ・・・{key}\n　　　　うん、べつにいいよ\n　　　　みんな　こまってるみたいだしね\n{key}{clr}{spd:0}　＊「{spd:4}おぉ　サンキュ～{key}\n　　　　そんな　すてきなキミに\n　　　　これをあげよう\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}　{spd:0}*: \"{spd:4}Whoa! Another earthquake...{key}\n　　　　..Oh, it's only you.\"{key}{clr}　{spd:0}*: \"{spd:4}I couldn't sleep in Cherrybell Town,\n　　　　so I came over to this village.\"{key}{clr}　{spd:0}*: \"{spd:4}And yet with these earthquakes\n　　　　going on, I can hardly sleep at all...\"{key}{clr}{spd:0}Arle: \"{spd:4}Hmmmm.{key}\n　　　　Never mind that, do you know\n　　　　anything about medals?\"{key}{clr}　{spd:0}*: \"{spd:4}What's this, honey? Medals\n　　　　again...?\"{key}{clr}　{spd:0}*: \"{spd:4}Hmmm, it seems it was just a little\n　　　　before the earthquakes started.\"{key}{clr}　{spd:0}*: \"{spd:4}Some strange person was apparently\n　　　　going around asking about medals.\"{key}{clr}　{spd:0}*: \"{spd:4}They say that person headed off\n　　　　towards the ruins.{key}\n　　　　Why don't you go there too?\"{key}{clr}{spd:0}Arle: \"{spd:4}The ruins, huh? Maybe I'll go right\n　　　　away.\"{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}*: \"{spd:4}Oh, that's right! If you're going to the\n　　　　ruins, would you do me a favor while\n　　　　you're there?\"{key}{clr}{spd:0}Arle: \"{spd:4}What? What kind of favor?\"{key}{clr}　{spd:0}*: \"{spd:4}I want you to stop these\n　　　　earthquakes.{key} It seems they happen\n　　　　because Zoh Daimaoh is rampaging\n　　　　in the ruins.\"{key}{clr}{spd:0}Arle: \"{spd:4}Hmmm, is that so...{key}\n　　　　Yeah, sure, why not. Everybody\n　　　　seems to be having trouble with\n　　　　them.\"{key}{clr}　{spd:0}*: \"{spd:4}Ooh, thank youuu!{key}\n　　　　To a wonderful girl like you, I'll give\n　　　　this.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:0E84",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}遺跡では　きっと\n　　　　その杖が　やくにたつはずさ{key}{clr}{spd:0}　＊「{spd:4}それじゃ、たのんだよ　ハニー\n　　　　なんとかして地震をとめ・・・\n",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I'm sure that staff will come in handy\n　　　　in the ruins.\"{key}{clr}　{spd:0}*: \"{spd:4}Well then, I'm counting on you,\n　　　　honey. Please do something to stop\n　　　　the ea...\n\n"
  },
  {
   "id": "TOWN20:0F34",
   "ja": "{spd:8}　　　　・・・・・ぐう\n{key}{clr}{spd:0}アルル「{spd:8}・・・・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:8}　　　　.....zzz\"{key}{clr}{spd:0}Arle: \"{spd:8}......\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:0F9C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}たのんだよ　ハニー\n　　　　なんとかして地震をとめてくれよ\n　　　　ぐっすりと　ねむりたいんだ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I'm counting on you, honey. Please\n　　　　do something to stop the\n　　　　earthquakes. I want to get a good\n　　　　night's sleep.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1040",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ぐぅぐぅぐぅ・・・\n{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}・・・・・たったまま寝てるね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Zzz zzz zzz...\"{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}.....They're asleep standing up.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:10D0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねぇねぇ・・・\n{key}{clr}{spd:0}　＊「{spd:4}ぐぅぐぅぐぅ・・・\n{key}{clr}{spd:0}アルル「{spd:4}・・・・・おきないね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, hey...\"{key}{clr}　{spd:0}*: \"{spd:4}Zzz zzz zzz...\"{key}{clr}{spd:0}Arle: \"{spd:4}.....They're not waking up.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:117C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あいてっ！！{key}\n　　　　・・・・・ハッ!!??\n{key}{clr}{spd:0}　＊「{spd:4}ハーイ　ハニー!!!!\n　　　　どうしたんだい？\n{key}{clr}{spd:0}　＊「{spd:4}あ、もしかして\n　　　　バッジをつけているところを見ると\n　　　　ぷよぷよ勝負したいのかい？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Owww!!{key}\n　　　　.....Huh!!??\"{key}{clr}　{spd:0}*: \"{spd:4}Hiii, honey!!!! What's the matter?\"{key}{clr}　{spd:0}*: \"{spd:4}Oh, you're wearing a badge. Could it\n　　　　be that you want a match of Puyo\n　　　　Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:12B4",
   "ja": "{clr}{spd:0}　＊「{spd:4}・・・\n　　　なんだ気のせいか・・・\n",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}... Oh, I must've imagined it...\n\n"
  },
  {
   "id": "TOWN20:12FC",
   "ja": "　　　・・・・・ぐぅぐぅ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "　　　.....zzz zzz\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1340",
   "ja": "{clr}{spd:0}　＊「{spd:4}レディーだからって\n　　　　手かげんはしないよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}I won't go easy on you just because\n　　　　you're a lady.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:13F0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}さすがだねェ\n　　　　２人の　思い出として\n　　　　これをあげよう\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}You really are something. As a\n　　　　memento of the two of us, I'll give\n　　　　you this.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:14B4",
   "ja": "{spd:0}　　気がおもくなったけど\n　　なぜかなぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　My heart feels heavier for some\n　　reason. I wonder why?{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1504",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}さみしくなったら\n　　　　その指輪を見て\n　　　　ボクを思いだすんだよ\n{key}{clr}{17:f100}{1B:00030800d8ff}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Whenever you feel lonely, look at\n　　　　that ring and think of me.\"{key}{clr}{17:f100}{1B:00030800d8ff}"
  },
  {
   "id": "TOWN20:15A0",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}そ、そんな・・・\n　　　　すてるなんて・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}N-No, how could you... You threw it\n　　　　away...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1608",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あいてっ！！{key}\n　　　　・・・・・ハッ!!??\n{key}{clr}{spd:0}　＊「{spd:4}またぷよぷよで\n　　　　エンジョイするかい!!??\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Owww!!{key}\n　　　　.....Huh!!??\"{key}{clr}　{spd:0}*: \"{spd:4}Shall we enjoy some Puyo Puyo\n　　　　again!!??\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:16D0",
   "ja": "{clr}{spd:0}　＊「{spd:4}レディーだからって\n　　　　手かげんはしないよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}I won't go easy on you just because\n　　　　you're a lady.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1778",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n{key}{clr}{spd:0}　＊「{spd:4}キミのうつくしさに\n　　　　つい　みとれてしまったのさ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay!\"{key}{clr}　{spd:0}*: \"{spd:4}I just got lost in your beauty for a\n　　　　momeeent!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1940",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ、きたのね\n　　　　何か買っていくのね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, you've come, have\n　　　　you? You'll be buying something,\n　　　　won't you?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:19A0",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ、またくるのね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, you'll come again,\n　　　　won't you?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1A14",
   "ja": "{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}ふふふ「{spd:4}おきゃくさん\n　　　　お金がたりないのね\n　　　　いいかげん　かえってほしいのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Fufufu: \"{spd:4}Dear customer, you don't have\n　　　　enough money, do you? It's high time\n　　　　you went home, isn't it?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1AD0",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}パパパパオーッ\n　　　　もっと　ぷよまん　が\n　　　　たーべーたーいーぞーーッ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Pa-pa-pa-PAWOOO! I\n　　　　waaant to eat mooore Puyo\n　　　　Manjuuu!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:1B7C",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　たいせんするのね\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, you want a match,\n　　　　don't you?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:1BF8",
   "ja": "{clr}{spd:0}ふふふ「{spd:4}にげるのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Fufufu: \"{spd:4}You're running away, aren't you?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1C38",
   "ja": "{clr}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　やるのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Fufufu: \"{spd:4}Hee hee hee, let's do it, shall\n　　　　we?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1CCC",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　まけたのね\n　　　　これを　あげるのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, I've lost, haven't I?\n　　　　I'll give you this, won't I?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1D48",
   "ja": "{spd:0}　　もっと高いモノが\n　　ほしかったなぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　I wanted something more expensive...{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1DA4",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　また　たいせんするのね\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, you want another\n　　　　match, don't you?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:1E24",
   "ja": "{clr}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　やるのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Fufufu: \"{spd:4}Hee hee hee, let's do it, shall\n　　　　we?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1EB0",
   "ja": "{17:0200}{spd:0}ふふふ「{spd:4}ふふふ\n　　　　強いのね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Fufufu: \"{spd:4}Hee hee hee, you're strong, aren't\n　　　　you?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:1F0C",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}くうふく　を\n　　　　まぎらわすために　ぷよぷよで\n　　　　勝負してほしいんだぞーっ！\n{key}{18:0000}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}To take my mind off my\n　　　　empty stomach, I want you to play\n　　　　me at Puyo Puyooo!{key}{18:0000}{06:0100}{17:0400}{15}Yes\n　　　　No\n　　　　{16:0000}\"{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:1FC8",
   "ja": "{clr}{spd:0}アルル「{spd:4}そんなの\n　　　　ボクにはかんけいないよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}That's got nothing to do with me.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2024",
   "ja": "{clr}{spd:0}アルル「{spd:4}よけい　おなかが\n　　　　すくんじゃない？\n{key}{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}いーくーぞーっ{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Won't that just make you hungrier?\"{key}{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Heeere I cooome!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:20FC",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}パパパパオーッ\n　　　　やっぱり　負ーけーたーぞーっ\n{key}{clr}{18:0000}{spd:0}ぞう大魔王「{spd:8}{18:0600}おなかがすいてて\n　　　　チカラが出なかったぞぅ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Pa-pa-pa-PAWOOO! I\n　　　　looost after aaall!\"{key}{clr}{18:0000}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I was so hungry, I had no\n　　　　streeength!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:21D0",
   "ja": "{spd:0}　　見ているだけで\n　　怒りゲージがマックスだ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　Just looking at him puts my anger\n　　gauge at the max!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2224",
   "ja": "{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}いいわけなんかして\n　　　　みぐるしいよっ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Making excuses is just pathetic!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:22AC",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}また　ぷよぷよで\n　　　　勝負してほしいんだぞーっ！\n{key}{18:0000}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I want you to play me at\n　　　　Puyo Puyo agaaain!{key}{18:0000}{06:0100}{17:0400}{15}Yes\n　　　　No\n　　　　{16:0000}\"{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:2348",
   "ja": "{clr}{spd:0}アルル「{spd:4}またこんどね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Some other time.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2388",
   "ja": "{clr}{spd:0}ぞう大魔王「{spd:8}{18:0600}いーくーぞーっ{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Heeere I cooome!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:2414",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}パパパパオーッ\n　　　　また　負ーけーたーぞーっ\n{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}Pa-pa-pa-PAWOOO! I\n　　　　looost agaaain!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN20:2584",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんなところに　かがみがあるね\n{key}　　　　ちょっと、シャドーぷよぷよでも\n　　　　してみようか？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}There's a mirror in a place like\n　　　　this.{key}\n　　　　Shall we try a little shadow Puyo\n　　　　Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:2640",
   "ja": "{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{17:f100}"
  },
  {
   "id": "TOWN20:265C",
   "ja": "{clr}{spd:0}アルル「{spd:4}それじゃ　はじめるよ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Okay, let's get started!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2714",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}地震がおきるようになってから\n　　　　とうちゃんが\n　　　　かえってこないだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Ever since them earthquakes started,\n　　　　Pa ain't come hooome.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2794",
   "ja": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あっ地震！\n{key}{clr}{spd:0}　＊「{spd:4}また地震だぁ\n　　　　きょうだけで\n　　　　６６６かいめ　だぁ\n{key}{clr}{spd:0}　＊「{spd:4}とうちゃんに\n　　　　何かあったのかもしんねぇだぁ\n　　　　とってもしんぱいだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Ah, an earthquake!\"{key}{clr}　{spd:0}*: \"{spd:4}Another earthquaaake. That makes\n　　　　666 of 'em just todaaay.\"{key}{clr}　{spd:0}*: \"{spd:4}Maybe somethin' happened to Paaa.\n　　　　I'm real worriiied.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:289C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}地震がおきるようになってから\n　　　　とうちゃんが　かえってこないだぁ\n{key}{clr}{spd:0}　＊「{spd:4}何かあったのかもしんねぇだぁ\n　　　　とってもしんぱいだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Ever since them earthquakes started,\n　　　　Pa ain't come hooome.\"{key}{clr}　{spd:0}*: \"{spd:4}Maybe somethin' happened to hiiim.\n　　　　I'm real worriiied.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2968",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}とうちゃんが\n　　　　よっぱらってかえってきたから\n　　　　ウチに入れてやらなかっただぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Pa came home all drunk, so I didn't\n　　　　let him in the houuuse.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2A00",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}とうちゃんのかわりに\n　　　　ぷよぷよしてほしいだぁ\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I want ya to play Puyo Puyo with me\n　　　　in place of Paaa.\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:2A8C",
   "ja": "{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2AA8",
   "ja": "{clr}{spd:0}　＊「{spd:4}負けねぇだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}I ain't gonna looose.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2B30",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}とうちゃんより強いだぁ\n　　　　とても楽しかっただぁ\n{key}{clr}{spd:0}　＊「{spd:4}これをあげるだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}Yer stronger than Paaa. That was\n　　　　real fuuun.\"{key}{clr}　{spd:0}*: \"{spd:4}I'll give ya thiiis.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2BF8",
   "ja": "{17:0200}{spd:0}\n　　めだま　を手に入れた!!{key}{clr}　　なまあたたかくて\n　　なんだか気持ちワルいよ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Got an Eyeball!!{key}{clr}　　It's lukewarm and kinda grooooss...{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2C78",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}うわぁっ!!!!\n　　　　何これ!!??\n　　　　こんなのもらえないよ～\n{key}{clr}{spd:0}　＊「{spd:4}ああぁぁ\n　　　　まちがっただぁ\n　　　　ホントはこれをあげるだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Uwaaah!!!! What is this!!?? I can't\n　　　　take this thiiing!\"{key}{clr}　{spd:0}*: \"{spd:4}Aaaah, that ain't riiight. This here's\n　　　　what I meant to give yaaa.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2D50",
   "ja": "{spd:0}　　さっきの　なまあたたかさが\n　　まだ手にのこっている\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　That lukewarm feeling from before is\n　　still there on my hand.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2DBC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}また　ぷよぷよで\n　　　　あそんでほしいだぁ{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I want ya to play Puyo Puyo with me\n　　　　agaaain.\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:2E40",
   "ja": "{clr}{spd:0}　＊「{spd:4}負けねぇだぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}I ain't gonna looose.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2EC0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　楽しかったね!!!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! That was fun!!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:2FDC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}さいきん\n　　　　ドミノたおしをおぼえたの\n　　　　とっても楽しいんだよ\n{key}{clr}{spd:0}　＊「{spd:4}でも、地震のせいで\n　　　　できなくなっちゃったの\n　　　　とってもかなしいの・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I learned how to topple dominoes\n　　　　lately. It's really, really fun!\"{key}{clr}　{spd:0}*: \"{spd:4}But because of the earthquakes, I\n　　　　can't do it anymore. I'm really, really\n　　　　sad...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:30C4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}地震がとまっちゃったね{key}\n　　　　・・・なんだか　ちょっと\n　　　　さみしいね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}The earthquakes have stopped.{key}\n　　　　...It feels kinda, just a little, lonely.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:3154",
   "ja": "{17:0200}{spd:0}　　アルルはラグナスポストをのぞいた!!{key}\n　　中にメールがあります\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle peeked into the Lagnus Post!!{key}\n　　There is mail inside.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:31B8",
   "ja": "{06:0100}{07:10002000}{08:08000000}{15}さがしてください\n{1C:0000}小さいからって\n{1C:0100}",
-  "en": ""
+  "en": "{06:0100}{07:10002000}{08:08000000}{15}Please Find It\n{1C:0000}Just 'Cause I'm Small\n{1C:0100}"
  },
  {
   "id": "TOWN20:320C",
   "ja": "愛してるブモーッ\n{1C:0200}",
-  "en": ""
+  "en": "I Love You, Bu-moooh!\n{1C:0200}"
  },
  {
   "id": "TOWN20:3238",
   "ja": "ヘンタイじゃない\n{1C:0300}",
-  "en": ""
+  "en": "I'm Not a Pervert\n{1C:0300}"
  },
  {
   "id": "TOWN20:3268",
   "ja": "おチューシャ\n{1C:0400}",
-  "en": ""
+  "en": "A Shot (Chusha)\n{1C:0400}"
  },
  {
   "id": "TOWN20:3284",
   "ja": "{17:0100}{1D:0105}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0100}{1D:0105}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:32BC",
   "ja": "{17:0200}{spd:4}　　オラのめだまが\n　　なくなっちゃったよぉ。\n　　みつけてよぉ\n　　　　　　　　　　　～みにぞんび～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　My eyeball's gone and disappeeeared.\n　　Find it for meee.\n\n　　　　　　　　　　　　　　　　　　　　~Mini Zombie~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:3348",
   "ja": "{17:0200}{spd:4}　　ふむな！\n　　\n　　\n　　　　　　　　　　　　　～のみ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Don't step on me!\n\n\n　　　　　　　　　　　　　　　　　　　　　　　　　　~Nomi~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:33AC",
   "ja": "{17:0200}{spd:4}　　ルルーさまのわがままには\n　　モー　ついていけないぞ！\n　　でもそこがかわいかったりするのだ●\n　　　　　　　　　～ペンネーム・ウシ男～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　I can't keep up with Lady Rulue's\n　　selfishness any moooore! But then,\n　　that's also what's so cute about her●\n　　　　　　　　　　　　　~Pen name: Bull Man~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:3460",
   "ja": "{17:0200}{spd:4}　　みんながボクのことを\n　　ヘンタイってよぶんです。\n　　なまえがよみづらいからですか？\n　　　　　　　～シェゾ・ウィグィィ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Everybody calls me a pervert. Is it\n　　because my name is hard to read?\n　　　　　　　　　　　　　　　　　　~Schezo Wegey~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN20:3508",
   "ja": "{17:0200}{spd:4}　　チューハイのおさけは\n　　ショーチューでござる\n　\n　　　　　　　　　　　～ハニービー～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　The liquor in chu-hai is sho-chu, that it\n　　is.\n\n　　　　　　　　　　　　　　　　　　　　　~Honey Bee~{key}{clr}{17:f100}"
  }
 ]

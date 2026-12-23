@@ -2,546 +2,546 @@
  {
   "id": "TOWN10:0618",
   "ja": "{17:0200}{spd:0}\n　　アルルはカンバンをしらべた!!\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Arle examined the signboard!!{key}{clr}"
  },
  {
   "id": "TOWN10:065C",
   "ja": "{spd:4}\n　　　　　　　　　　チェリベルの町{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:4}\n　　　　　　　　　　　Cherrybell Town{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:06A4",
   "ja": "{spd:0}　　・・・しかし　こっちは　うらがわ\n　　かいてある　じ　が　よめない!!\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　...But this is the back side. The writing\n　　on it can't be read!!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0734",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}かなしいだわさ・・・\n{key}{clr}{spd:0}アルル「{spd:4}どうしたの？\n{key}{clr}{spd:0}　＊「{spd:4}きづいたら\n　　　　ホウタイが２０センチほど\n　　　　みじかくなっていただわさ\n{key}{clr}{spd:0}アルル「{spd:4}それだけあったら\n　　　　かわらないじゃないか\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I'm so sad, don'tcha know...\"{key}{clr}{spd:0}Arle: \"{spd:4}What's the matter?\"{key}{clr}　{spd:0}*: \"{spd:4}Before I knew it, my bandages had\n　　　　gotten 20 centimeters shorter,\n　　　　don'tcha know.\"{key}{clr}{spd:0}Arle: \"{spd:4}With that much of it on, it doesn't\n　　　　make any difference!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:084C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ホウタイが２０センチも\n　　　　みじかくなって\n　　　　カッコワルイだわさ・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}My bandages got a whole 20\n　　　　centimeters shorter. I look so\n　　　　uncool, don'tcha know...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:08E8",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}森からの音がうるさくて\n　　　　寝ぶそくなんだナーッス\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}The noise from the forest is so loud,\n　　　　I'm not getting enough sleep,\n　　　　nasuuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0954",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}フエの音がうるさくて\n　　　　寝ぶそくなんだナーッス{key}{clr}{spd:0}　＊「{spd:4}森の音のほうが\n　　　　マシだったナーッス\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}The noise from that flute is so loud,\n　　　　I'm not getting enough sleep,\n　　　　nasuuu!\"{key}{clr}　{spd:0}*: \"{spd:4}The noise from the forest was better\n　　　　than this, nasuuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0A28",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ねぇねぇあそぼうよ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Hey, hey, let's play!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0A70",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}きゃははっ　　あそんでたら\n　　　　おなかすいちゃった\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Kyahaha! All that playing made me\n　　　　hungry!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0ADC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ねぇねぇ　　おねぇちゃん\n　　　　その　きいろいの\n　　　　ちょうだい\n{key}{clr}{spd:0}アルル「{spd:4}え？　きいろいのって\n　　　　もしかしてカーくんのこと？\n{key}{clr}{spd:0}　＊「{spd:4}うんとねぇ\n　　　　その　きいろくて\n　　　　みみのながいのが　ほしいの\n　　　　ちょうだ～い\n{key}{clr}{spd:0}アルル「{spd:4}だめだよ！\n　　　　カーくんはボクの\n　　　　ともだちなんだから\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Hey, hey, big sister! Can I have that\n　　　　yellow thing?\"{key}{clr}{spd:0}Arle: \"{spd:4}Huh? By \"yellow thing\", you don't\n　　　　mean Kaa-kun, do you?\"{key}{clr}　{spd:0}*: \"{spd:4}Um, well, I want that yellow thing\n　　　　with the long ears! Pleeease?\"{key}{clr}{spd:0}Arle: \"{spd:4}No way! Kaa-kun is my friend!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0CA4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}森からきこえる変な音のせいで\n　　　　ぼくのフエの音が\n　　　　よくきこえないんだーっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}That weird noise coming from the\n　　　　forest means nobody can hear my\n　　　　flute properlyyy!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0D30",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}森の音はきこえなくなったけど\n　　　　だれもぼくのフエの音を\n　　　　きいてくれないんだーっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I can't hear the noise from the forest\n　　　　anymore, but nobody will listen to\n　　　　my fluuute!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0DD0",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}やややっ！\n　　　　おまえ　バッジをつけているな！\n{key}{clr}{spd:0}　＊「{spd:4}しょうがない\n　　　　ぼくと　ぷよぷよで勝負だーっ!!!!\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Wh-wh-whaaat?! You're wearing a\n　　　　badge!\"{key}{clr}　{spd:0}*: \"{spd:4}Can't be helped, then. Let's have a\n　　　　match of Puyo Puyooo!!!!\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:0EA8",
   "ja": "{clr}{spd:0}アルル「{spd:4}ごめんね\n　　　　いま　いそがしいから\n{key}{clr}{spd:0}　＊「{spd:4}にげるんだな\n　　　　この　ひきょうものーっ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Sorry, I'm busy right now.\"{key}{clr}　{spd:0}*: \"{spd:4}Running away, are you? You\n　　　　cowaaard!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0F48",
   "ja": "{clr}{spd:0}　＊「{spd:4}よーし、いくぞー！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}All riiight, here goes!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0FD4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やった～！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}ぐぐぐ、ぐぞ～っ\n　　　　おまえズルしただろーっ\n　　　　ぼくが負けるなんて変だぞーっ!!!!\n{key}{clr}{spd:0}アルル「{spd:4}ズルなんてしないよ！\n{key}{clr}{spd:0}　＊「{spd:4}うるさーいっ！！\n　　　　ズルいおまえには\n　　　　こんなものしかやらないぞ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}Grrr, d-d-dammiiit! You cheated,\n　　　　didn't youuu? There's something\n　　　　wrong with me losiiing!!!!\"{key}{clr}{spd:0}Arle: \"{spd:4}I didn't cheat!\"{key}{clr}　{spd:0}*: \"{spd:4}Shut uuup!! For a cheater like you,\n　　　　this is all I'm giving youuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1140",
   "ja": "{spd:0}　　じだいを先どりしすぎなので\n　　これをきるのは　ちょっと\n　　ハズカシイかも\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　It's too far ahead of its time, so\n　　wearing it might be a little\n　　embarrassing.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:11C4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}やややっ！\n　　　　ぼくと　ぷよぷよで勝負だーっ!!!!\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Wh-wh-whaaat?! Have a match of\n　　　　Puyo Puyo with meee!!!!\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:1250",
   "ja": "{clr}{spd:0}　＊「{spd:4}よーし、いくぞー！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}All riiight, here goes!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:12D4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やった～！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}ぐ、ぐやじいーっ！！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}I'm s-so madddd!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:137C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}メダルをさがしているんだけど\n　　　　どこにあるかしらない？\n{key}{clr}{spd:0}インキュバス「{spd:4}ハーイ・・・\n　　　　ハニー・・・・\n",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I'm looking for a medal. Do you\n　　　　know where it might be?\"{key}{clr}{spd:0}Incubus: \"{spd:4}Hiii... Honey....\n\n"
  },
  {
   "id": "TOWN10:1424",
   "ja": "{spd:8}　　　　・・・・ぐうぐう\n{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ねぇちょっと！\n　　　　人が話しかけているのに\n　　　　寝ないでよ！\n{key}{clr}",
-  "en": ""
+  "en": "{spd:8}　　　　....zzz zzz\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hey, just a minute! Don't fall asleep\n　　　　when somebody's talking to you!\"{key}{clr}"
  },
  {
   "id": "TOWN10:14CC",
   "ja": "{spd:0}インキュバス「{spd:4}・・す、すまなかったねェ\n　　　　キミのステキなボイスに　つい\n　　　　やすらぎをおぼえてしま・・・\n",
-  "en": ""
+  "en": "{spd:0}Incubus: \"{spd:4}..S-Sorry about that. Your\n　　　　lovely voice just soothed me into...\n\n"
  },
  {
   "id": "TOWN10:155C",
   "ja": "{spd:8}　　　　・・・・・ぐう\n{key}{clr}{17:f100}{1B:00050800d8ff}",
-  "en": ""
+  "en": "{spd:8}　　　　.....zzz\"{key}{clr}{17:f100}{1B:00050800d8ff}"
  },
  {
   "id": "TOWN10:15A0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}{10:1216}{18:0100}ねぇ！！\n{key}{clr}{18:0000}{10:0000}{clr}{17:f100}{1B:0100f8ffd8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}{10:1216}{18:0100}HEEEY!!\"{key}{clr}{18:0000}{10:0000}{clr}{17:f100}{1B:0100f8ffd8ff}"
  },
  {
   "id": "TOWN10:15F4",
   "ja": "{17:0200}{spd:0}インキュバス「{spd:4}あ、ゴ　ゴメンよ　ハニー{key}\n　　　　じつはさいきん　森から変な音が\n　　　　きこえてくるからねェ\n　　　　ほとんど寝てないのさ\n{key}{clr}{spd:0}インキュバス「{spd:4}で、メダルだったっけ？\n　　　　ラグナスにでも　きけば\n　　　　なにかしってるんじゃ\n　　　　ないのかなぁ\n{key}{clr}{spd:0}インキュバス「{spd:4}それにしても\n　　　　ねぶそくだとメイクのノリが\n　　　　わるくてこまってしまうよ・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Incubus: \"{spd:4}Ah, s-sorry, honey.{key} The truth is,\n　　　　lately there's been a weird noise\n　　　　coming from the forest, so I've\n　　　　hardly slept at all.\"{key}{clr}{spd:0}Incubus: \"{spd:4}So, a medal, was it? If you ask\n　　　　Lagnus, he might know something,\n　　　　hmm?\"{key}{clr}{spd:0}Incubus: \"{spd:4}That aside, my makeup just\n　　　　won't sit right when I'm short on\n　　　　sleep. It's such a bother...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:17B0",
   "ja": "{17:0200}{spd:0}インキュバス「{spd:4}ハーイ、ハニー\n{key}　　　　メダルのことなら\n　　　　ラグナスにきけば　いいと思うよ{key}{clr}{spd:0}インキュバス「{spd:4}でも、\n　　　　メダルなんかより　さきに\n　　　　森から　きこえる音を\n　　　　なんとかしてほしいねぇ\n{key}{clr}{spd:0}インキュバス「{spd:4}その音のおかげで\n　　　　わたしは\n　　　　まいばん　ねぶそくなんだ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Incubus: \"{spd:4}Hiii, honey.{key}\n　　　　If it's about medals, you should ask\n　　　　Lagnus.\"{key}{clr}{spd:0}Incubus: \"{spd:4}But before any medals, I'd really\n　　　　like you to do something about that\n　　　　noise coming from the forest.\"{key}{clr}{spd:0}Incubus: \"{spd:4}Thanks to that noise, I'm short\n　　　　on sleep every single night.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:194C",
   "ja": "{17:0200}{spd:0}ルルー「{spd:4}あら、\n　　　　アルルじゃない{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:4}Well, if it isn't Arle.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:19A0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}あ、ルルー！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Oh, Rulue!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1A14",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ほらっ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Here!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1A6C",
   "ja": "{17:0200}{spd:0}アルル「{spd:16}・・・・・・{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}なんなんだろうね\n　　　　いったい・・・？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:16}......\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}What on earth was that all\n　　　　about...?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1B44",
   "ja": "{17:0200}{spd:0}ルルー「{spd:4}なにしてんの\n　　　　こんなところで？{key}{clr}{spd:0}アルル「{spd:4}ボク、\n　　　　メダルあつめてるんだ！{key}{clr}{spd:0}アルル「{spd:4}ルルーも何かしってたら\n　　　　おしえてほしいんだけど{key}{clr}{17:f100}{1B:0107f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}メダル？{key}\n　　　　なによ、それ？{key}{clr}{spd:0}アルル「{spd:4}じつはね・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:4}What are you doing in a place like\n　　　　this?\"{key}{clr}{spd:0}Arle: \"{spd:4}I'm collecting medals!\"{key}{clr}{spd:0}Arle: \"{spd:4}If you know anything about them,\n　　　　Rulue, I'd like you to tell me.\"{key}{clr}{17:f100}{1B:0107f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Medals?{key}\n　　　　What are those supposed to be?\"{key}{clr}{spd:0}Arle: \"{spd:4}Well, you see...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1C90",
   "ja": "{17:0200}{spd:0}ルルー「{spd:16}・・・・・・{key}\n{spd:4}　　　　あいかわらず\n　　　　くだらないことしてんのね{key}{clr}{spd:0}アルル「{spd:4}でも、\n　　　　シアワセになれるって\n　　　　はなしだよ{key}{clr}{spd:0}ルルー「{spd:4}なにいってんのよ\n　　　　だいたい、そんな　いいつたえ\n　　　　きいたことないわよ{key}{clr}{spd:0}アルル「{spd:4}でも、でもっ\n　　　　商人の　ぬぬぬ　さんが・・・{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}だれよ\n　　　　その　ぬぬぬ　って・・・{key}{clr}{spd:0}ルルー「{spd:4}あんた、そいつに\n　　　　だまされてるんじゃないの？{key}{clr}{spd:0}アルル「{spd:4}そんなことないよ～\n　　　　ちゃんとメダルだって\n　　　　見つかってるんだから{key}{clr}{spd:0}ルルー「{spd:4}まあいいわ\n　　　　じゃあ、ちょっと　そのメダルを\n　　　　みせてみなさいよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}Up to the same silly nonsense as\n　　　　ever, I see.\"{key}{clr}{spd:0}Arle: \"{spd:4}But the story goes that they'll\n　　　　make you happy!\"{key}{clr}{spd:0}Rulue: \"{spd:4}What are you talking about? I've\n　　　　never even heard of any such\n　　　　legend.\"{key}{clr}{spd:0}Arle: \"{spd:4}But, but! The merchant Nununu told\n　　　　me...\"{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Who in the world is this\n　　　　\"Nununu\"...?\"{key}{clr}{spd:0}Rulue: \"{spd:4}Aren't you being taken for a ride\n　　　　by that person?\"{key}{clr}{spd:0}Arle: \"{spd:4}Am nooot! And I've really found\n　　　　medals, too, see!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. Then let me have a\n　　　　look at this medal of yours.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1F84",
   "ja": "{17:0200}{spd:0}ルルー「{spd:4}どれどれ・・・{key}{clr}{spd:0}ルルー「{spd:4}みるからに\n　　　　あやしいわね・・・{key}{clr}{spd:0}ルルー「{spd:16}・・・・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:4}Let me see, let me see...\"{key}{clr}{spd:0}Rulue: \"{spd:4}It certainly looks fishy...\"{key}{clr}{spd:0}Rulue: \"{spd:16}......\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2020",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}・・・むっ!!??\n　　　　こ、このニオイは・・・!!??{key}{clr}{spd:0}ルルー「{spd:4}・・・くん、くん、くん{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}...Hm!!?? Th-this smell is...!!??\"{key}{clr}{spd:0}Rulue: \"{spd:4}...Sniff, sniff, sniff.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:20B8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ルルー？{key}{clr}{spd:0}ミノ「{spd:4}ル、ルルーさま・・・!!??{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Rulue?\"{key}{clr}{spd:0}Mino: \"{spd:4}L-Lady Rulue...!!??\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2118",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}（まちがいないわっ！\n　　　　サタンさまのニオイねっ！）{key}{clr}{spd:0}ルルー「{spd:4}（・・・・・・!!??\n　　　　そ、それじゃ\n　　　　このメダルをつくったのは・・・!!??）{key}{clr}{spd:0}ルルー「{spd:16}・・・・・・{key}\n{spd:4}　　　　このわたしを　だしぬこうなんて\n　　　　１００ねん　はやいわよ！！{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}へっ？\n　　　　・・・だしぬく？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}(There's no mistake! This is Lord\n　　　　Satan's scent!)\"{key}{clr}{spd:0}Rulue: \"{spd:4}(......!!?? Th-then the one who\n　　　　made this medal is...!!??)\"{key}{clr}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}You're a hundred years too early to\n　　　　think you can steal a march on me!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh? ...Steal a march?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:22B4",
   "ja": "{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}とぼけたって　ムダよ！！\n　　　　サタンさまは　わたしのもの\n　　　　なんだからっ！！{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}サタン？{key}{clr}{17:f100}{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}あくまでも\n　　　　しらをきる　つもりね！！{key}{clr}{spd:0}ルルー「{spd:4}恋する\n　　　　おとめの　ハナは\n　　　　ごまかせなくってよ！！！！{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ハ、ハナ？？{key}\n　　　　なにいってんの？\n　　　　ルルー？{key}{clr}{spd:0}ルルー「{spd:4}こうしちゃいられないわっ！\n　　　　あんたなんかに　サタンさまは\n　　　　わたさなくってよ！！{key}{clr}{spd:0}ルルー「{spd:4}ミノっ！！\n　　　　いくわよ！！！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}It's no use playing dumb!! Lord\n　　　　Satan belongs to me, you hear?!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Satan?\"{key}{clr}{17:f100}{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}So you intend to feign ignorance\n　　　　to the bitter end!!\"{key}{clr}{spd:0}Rulue: \"{spd:4}You can't fool the nose of a\n　　　　maiden in love!!!!\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Y-Your nose??{key}\n　　　　What are you saying? Rulue?\"{key}{clr}{spd:0}Rulue: \"{spd:4}I can't waste any more time here!\n　　　　I'll never hand Lord Satan over to the\n　　　　likes of you!!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Mino!! We're going!!!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:258C",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}ミノ「{spd:4}ルルーさまぁ～\n　　　　まってください～！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Mino: \"{spd:4}Lady Rulueee! Please wait for\n　　　　meee!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:26F8",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}いらっしゃい\n　　　　なんかこうてくれんかのう{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}Howdy. How's about ya buy\n　　　　somethin'?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:275C",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}またきんさいや{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}Y'all come back now.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:27C4",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}バッジをつけとるのぉ\n　　　　わしとぷよぷよ勝負かの？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}Ya got yerself a badge there. Ya\n　　　　want a match o' Puyo Puyo with\n　　　　me?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:2854",
   "ja": "{clr}{spd:0}のほほ「{spd:4}いつでもきんさいや\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Nohoho: \"{spd:4}Come on by anytime.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:289C",
   "ja": "{clr}{spd:0}のほほ「{spd:4}たいぎぃのぉ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Nohoho: \"{spd:4}What a bother.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2924",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}おぬし\n　　　　なかなか　やるのぉ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}You there, yer pretty dang\n　　　　good.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:298C",
   "ja": "{spd:0}　　・・・ちょっと　ぬれている\n　　どこに　しまっていたのか\n　　とても気になる\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}　　...It's kinda wet. I'm really worried\n　　about where this was being kept.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2A10",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}また勝負かの？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}'Nother match?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:2A78",
   "ja": "{clr}{spd:0}のほほ「{spd:4}それじゃあ\n　　　　やるかのう\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Nohoho: \"{spd:4}Well then, let's git to it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2B0C",
   "ja": "{17:0200}{spd:0}のほほ「{spd:4}楽しかったけぇの\n　　　　またきんさいや\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Nohoho: \"{spd:4}That there was fun. Y'all come\n　　　　back now.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2C9C",
   "ja": "{17:0200}{spd:0}\n　　かべに何か　かかれている\n{key}{clr}{spd:4}\n　　　　こまったときには　すぐれんらくを！\n　　　　あなたの勇者ラグナスビシャシ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　There's something written on the wall.{key}{clr}{spd:4}\n　　In times of trouble, contact me right\n　　away! Your hero, Lagnus Bishasi{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2D4C",
   "ja": "{17:0200}{spd:0}\n　　かべに何か　かかれている\n{key}{clr}{spd:4}\n　　　　魔王ぼしゅう中！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　There's something written on the wall.{key}{clr}{spd:4}\n　　Demon Kings Wanted!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2DC4",
   "ja": "{17:0200}{spd:0}\n　　かべに何か　かかれている\n{key}{clr}{spd:4}\n　　　　勇者ラグナスファンクラブ\n　　　　メンバーぼしゅう中！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　There's something written on the wall.{key}{clr}{spd:4}\n　　Hero Lagnus Fan Club Now Recruiting\n　　Members!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2E78",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}どこかに\n　　　　わるい魔物は　いないですかねえ{key}{clr}{spd:0}　＊「{spd:4}う～ん・・・\n　　　　ラグナスさんの\n　　　　かつやくする　すがた\n　　　　はやく　見てみたいなぁ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}I wonder if there are any evil\n　　　　monsters around somewhere...\"{key}{clr}　{spd:0}*: \"{spd:4}Hmmm... I want to hurry up and see\n　　　　Mr. Lagnus in action!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2F50",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}かっこいいなぁ～\n　　　　・・・どうしよう\n　　　　ファンクラブに入ろうかなぁ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}He's so cooool! ...What should I do?\n　　　　Maybe I'll join the fan club...\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:2FEC",
   "ja": "{17:0200}{spd:0}ラグナス「{spd:4}んっ!!??　なんだ？\n　　　　オレとぷよぷよで勝負したいのか？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Lagnus: \"{spd:4}Hm!!?? What is it? You wanna\n　　　　have a match of Puyo Puyo with\n　　　　me?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:3084",
   "ja": "{clr}{spd:0}アルル「{spd:4}やめておくね\n{key}{clr}{spd:0}ラグナス「{spd:4}またこいよ！\n　　　　勇者ラグナスは\n　　　　だれの　ちょうせんでもうけるぞ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}I think I'll pass.\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Come again! The hero Lagnus\n　　　　takes on challenges from anybody!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3134",
   "ja": "{clr}{spd:0}ラグナス「{spd:4}しょうがないな\n　　　　勇者のしごとが　いそがしいけど\n　　　　相手をしてやるかぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Lagnus: \"{spd:4}Can't be helped. I'm busy with\n　　　　my hero's work, but I'll take you on.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:320C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}ラグナス「{spd:4}クーッ\n　　　　さ、さすがだな・・・\n　　　　てかげんをしていたとはいえ\n　　　　この勇者ラグナスをたおすとは\n{key}{clr}{spd:0}ラグナス「{spd:4}あやうくホンキを\n　　　　出すところだったぞ\n{key}{clr}{spd:0}アルル「{spd:4}・・・それにしては\n　　　　あせビッショリだね\n{key}{clr}{spd:0}ラグナス「{spd:4}う、うるさいっ！\n　　　　めを　かたほう\n　　　　とじていたんだ!!!!\n{key}{clr}{spd:0}ラグナス「{spd:4}これを持って\n　　　　さっさと行ってくれ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Kuuuh! N-Not bad at all... I was\n　　　　holding back, but still, to beat the\n　　　　hero Lagnus...!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}I was this close to getting\n　　　　serious!\"{key}{clr}{spd:0}Arle: \"{spd:4}...For somebody who was holding\n　　　　back, you're soaked with sweat.\"{key}{clr}{spd:0}Lagnus: \"{spd:4}S-Shut up! I had one eye closed,\n　　　　that's why!!!!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Take this and get out of here\n　　　　already!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3424",
   "ja": "{17:0200}{spd:0}　　ハートのうつわを手に入れた{key}\n　　めを　かたほう　とじてても\n　　ぷよぷよはできると思うんだけどなぁ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Got a Heart Vessel!{key}\n　　I think you can play Puyo Puyo just\n　　fine even with one eye closed, though.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:34D0",
   "ja": "{17:0200}{spd:0}ラグナス「{spd:4}んっ!!??　なんだ？\n　　　　オレとぷよぷよで勝負したいのか？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Lagnus: \"{spd:4}Hm!!?? What is it? You wanna\n　　　　have a match of Puyo Puyo with\n　　　　me?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:3568",
   "ja": "{clr}{spd:0}ラグナス「{spd:4}よし！\n　　　　勇者のチカラをみせてやるっ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Lagnus: \"{spd:4}All right! I'll show you a hero's\n　　　　power!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3610",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}ラグナス「{spd:4}チクショーッ\n　　　　まちがって　左がわを見てたよ。\n　　　　オレは右がわだったのかー！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Dammiiit! I was watching the\n　　　　left side by mistake. I was on the\n　　　　right side, wasn't iiit?!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3730",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}あのー・・・\n{key}{clr}{17:f100}{1B:0100f8ffe0ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Ummm...\"{key}{clr}{17:f100}{1B:0100f8ffe0ff}"
  },
  {
   "id": "TOWN10:377C",
   "ja": "{17:0200}{spd:0}ラグナス「{spd:2}あっ！！\n　　　　よ、ようこそいらっしゃいました\n　　　　わたしが勇者ラグナスです\n{key}{clr}{spd:0}ラグナス「{spd:2}このたびはどのような\n　　　　ごようけんで！？\n　　　　どんな魔物でもたいじしますよ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Lagnus: \"{spd:2}Ah!! W-Welcome, welcome! I am\n　　　　the hero Lagnus!\"{key}{clr}{spd:0}Lagnus: \"{spd:2}And what might your business\n　　　　be today?! I'll slay any monster for\n　　　　you!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3874",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こういうメダルを\n　　　　さがしているんだけど\n　　　　しらない？\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I'm looking for a medal like this\n　　　　one. Do you know anything?\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:38F4",
   "ja": "{17:0200}{spd:0}ラグナス「{spd:4}メダル？\n　　　　なんだ・・・\n　　　　魔物たいじじゃないのか・・・\n{key}{clr}{17:f100}{1B:0104f8ffe0ff}{wait:30}{17:0200}{spd:0}ラグナス「{spd:4}もっと勇者らしいネタは\n　　　　ないのかなぁ・・・{key}\n　　　　体がなまっちゃうよ\n　　　　ブツブツブツ・・・\n{key}{clr}{spd:0}ラグナス「{spd:4}さいきん　ポストには\n　　　　くだらないことしか\n　　　　入ってないしなあ{key}{clr}{spd:0}ラグナス「{spd:4}まったく、\n　　　　勇者は　なんでもや　じゃ\n　　　　ないのになあ・・・\n{key}{clr}{spd:0}アルル「{spd:4}あのー\n　　　　メダルについて\n　　　　きいてるんですけど・・・\n{key}{clr}{17:f100}{1B:0100f8ffe0ff}{wait:30}{17:0200}{spd:0}ラグナス「{spd:4}あ、ああゴメン、メダルね！\n　　　　はいはい・・・\n　　　　メダルメダルっと・・・\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Lagnus: \"{spd:4}A medal? What...? So it's not\n　　　　monster slaying...\"{key}{clr}{17:f100}{1B:0104f8ffe0ff}{wait:30}{17:0200}{spd:0}Lagnus: \"{spd:4}Isn't there anything more hero-\n　　　　like to do...?{key} I'm getting out of\n　　　　shape! Grumble grumble grumble...\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Lately there's been nothing but\n　　　　silly stuff in the post, too...\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Good grief, a hero isn't a jack-\n　　　　of-all-trades, you know...\"{key}{clr}{spd:0}Arle: \"{spd:4}Ummm, I'm asking you about\n　　　　medals...\"{key}{clr}{17:f100}{1B:0100f8ffe0ff}{wait:30}{17:0200}{spd:0}Lagnus: \"{spd:4}Oh, oh, sorry, medals! Yes,\n　　　　yes... Medals, medals, let's see...\"{key}{clr}"
  },
  {
   "id": "TOWN10:3BA8",
   "ja": "{17:0200}{spd:0}ラグナス「{spd:2}あ！もしかして\n　　　　魔王でもみつけたのか！？\n{key}{clr}{spd:0}アルル「{spd:4}ちがうよ！\n　　　　メダルについて\n　　　　おしえてほしいんだけど\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Lagnus: \"{spd:2}Ah! Did you find a demon king or\n　　　　something?!\"{key}{clr}{spd:0}Arle: \"{spd:4}Nope! I want you to tell me about\n　　　　the medals.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:3C68",
   "ja": "{1B:0104f8ffe0ff}{wait:30}{17:0200}{spd:0}ラグナス「{spd:4}またメダルか・・\n　　　　魔王じゃなくてメダルね。{key}\n　　　　はいはい・・・\n　　　　メダルメダルっと・・・\n{key}{clr}",
-  "en": ""
+  "en": "{1B:0104f8ffe0ff}{wait:30}{17:0200}{spd:0}Lagnus: \"{spd:4}Medals again... Not a demon\n　　　　king, just medals.{key} Yes, yes...\n　　　　Medals, medals, let's see...\"{key}{clr}"
  },
  {
   "id": "TOWN10:3D14",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねぇみてみて！\n　　　　メダルが６まいあつまったよ\n{key}{clr}{spd:0}ラグナス「{spd:4}へぇーすごいね{key}\n　　　　じゃあ、塔へ\n　　　　行ってみてはどうだい？\n{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, look, look! I've collected all\n　　　　six medals!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Heeey, that's great.{key}\n　　　　Then why don't you try going to the\n　　　　tower?\"{key}{clr}"
  },
  {
   "id": "TOWN10:3E28",
   "ja": "{spd:0}ラグナス「{spd:4}う～ん、そういえば\n　　　　お茶のニオイのする洞くつに\n　　　　メダルがあるってウワサを\n　　　　きいたことがあったな・・・\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Hmmm, come to think of it, I\n　　　　heard a rumor that there's a medal in\n　　　　a cave that smells of tea...\"{key}{clr}"
  },
  {
   "id": "TOWN10:3ED0",
   "ja": "{spd:0}ラグナス「{spd:4}え～と\n　　　　そういえば　この町のそばにある森に\n　　　　メダルがあるってウワサを\n　　　　きいたことがあったな・・・\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Ummm, let's see, come to think\n　　　　of it, I heard a rumor that there's a\n　　　　medal in the forest near this town...\"{key}{clr}"
  },
  {
   "id": "TOWN10:3F74",
   "ja": "{spd:0}ラグナス「{spd:4}え～と・・・{key}{clr}{spd:0}ラグナス「{spd:4}そういえば　この町の\n　　　　北のほうにある川に\n　　　　メダルがあるってウワサを\n　　　　きいたことがあったな・・・\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Ummm...\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Come to think of it, I heard a\n　　　　rumor that there's a medal in the\n　　　　river to the north of this town...\"{key}{clr}"
  },
  {
   "id": "TOWN10:403C",
   "ja": "{spd:0}ラグナス「{spd:4}う～ん\n　　　　そういえば　川をわたったさきの村で\n　　　　メダルのウワサを\n　　　　きいたことがあったな・・・\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Hmmm. Come to think of it, I\n　　　　heard a rumor about a medal in the\n　　　　village across the river...\"{key}{clr}"
  },
  {
   "id": "TOWN10:40D8",
   "ja": "{spd:0}ラグナス「{spd:4}あっ！\n　　　　そういえば剣を持ったヤツが\n　　　　うれしそうに何かをかかえて\n　　　　いたぞ\n{key}{clr}{spd:0}ラグナス「{spd:4}何かメダルと　かんけいが\n　　　　あるんじゃないかな・・・\n{key}{clr}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Ah! Come to think of it, there\n　　　　was some guy with a sword happily\n　　　　carrying something in his arms!\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Maybe that has something to do\n　　　　with the medals...\"{key}{clr}"
  },
  {
   "id": "TOWN10:41F4",
   "ja": "{spd:0}ラグナス「{spd:4}そんなことより\n　　　　たおしてほしい魔物はいないか？\n　　　　勇者らしいことができなくて\n　　　　こまっているんだ\n{key}{clr}{spd:0}ラグナス「{spd:4}いい魔物がいたら\n　　　　しょうかいしてくれよ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Never mind that, isn't there any\n　　　　monster you want slain? I can't do\n　　　　anything hero-like, and it's getting to\n　　　　me.\"{key}{clr}{spd:0}Lagnus: \"{spd:4}If you know of a good monster,\n　　　　introduce me!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:42F0",
   "ja": "{spd:0}ラグナス「{spd:4}そんなことより\n　　　　たおしてほしい魔物はいないか？{key}{clr}{spd:0}ラグナス「{spd:4}いまなら\n　　　　サービスきかんちゅう　で\n　　　　やすくしとくよ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Never mind that, isn't there any\n　　　　monster you want slain?\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Right now we have a special\n　　　　sale on, so I'll do it cheap!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:43BC",
   "ja": "{spd:0}ラグナス「{spd:4}そんなことより\n　　　　ラグナスファンクラブに\n　　　　はいらないか？{key}{clr}{spd:0}ラグナス「{spd:4}いまなら　ぼくのポスターが\n　　　　もらえるよ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Never mind that, why not join\n　　　　the Lagnus Fan Club?\"{key}{clr}{spd:0}Lagnus: \"{spd:4}Right now you'll get a poster of\n　　　　me!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4484",
   "ja": "{spd:0}ラグナス「{spd:4}そんなことより\n　　　　この勇者スナックを買わないか？{key}\n　　　　いまなら勇者カードもついてるよ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Lagnus: \"{spd:4}Never mind that, won't you buy\n　　　　this Hero Snack?{key} Right now it comes\n　　　　with a hero card, too!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4634",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんなところに　かがみがあるね\n{key}　　　　ちょっと、シャドーぷよぷよでも\n　　　　してみようか？\n{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}There's a mirror in a place like\n　　　　this.{key}\n　　　　Shall we try a little shadow Puyo\n　　　　Puyo?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:46F0",
   "ja": "{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{17:f100}"
  },
  {
   "id": "TOWN10:470C",
   "ja": "{clr}{spd:0}アルル「{spd:4}それじゃ　はじめるよ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}Okay, let's get started!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:47BC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あー森の音がうるさいですわ！\n{key}{clr}{spd:0}　＊「{spd:4}こんなにうるさいと\n　　　　ぷよぷよの　れんしゅうも\n　　　　できませんわ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Ooh, the noise from the forest is so\n　　　　loud!\"{key}{clr}　{spd:0}*: \"{spd:4}With this much noise, I can't even\n　　　　practice my Puyo Puyo!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:486C",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}たいせんバッジは　つかってます？{key}\n　　　　はなす　と同じように　□ボタンで\n　　　　たいせんを　もうしこめますわ\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Are you making use of your Versus\n　　　　Badge?{key} Just like when you Talk,\n　　　　press the □ button to ask someone\n　　　　for a match.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4920",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あら、アルルさん\n　　　　いいところに　こられましたわ\n{key}{clr}{spd:0}　＊「{spd:4}わたくしの　ぷよぷよしゅぎょうの\n　　　　せいかを　ためす\n　　　　じっけんだいに　なってほしいですの\n{key}{clr}{spd:0}アルル「{spd:4}え～、やだよ{key}{clr}{spd:0}　＊「{spd:4}ふふん、\n{wait:16}　　　　そういうと　おもってましたわ{key}{clr}{spd:0}　＊「{spd:4}それでは\n　　　　もしも、きせきてきに\n　　　　わたくしに　勝つことができたら{key}{clr}{spd:0}　＊「{spd:4}とっても\n　　　　いいものを　さしあげますわ{key}{clr}{spd:0}　＊「{spd:4}どうですか？\n　　　　勝負するんですの？{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Oh, Miss Arle! You've come at just\n　　　　the right time.\"{key}{clr}　{spd:0}*: \"{spd:4}I'd like you to be my guinea pig and\n　　　　test the results of my Puyo Puyo\n　　　　training.\"{key}{clr}{spd:0}Arle: \"{spd:4}Whaaat? No way.\"{key}{clr}　{spd:0}*: \"{spd:4}Hmph,{wait:16}\n　　　　I thought you would say that.\"{key}{clr}　{spd:0}*: \"{spd:4}In that case, should you miraculously\n　　　　manage to defeat me...\"{key}{clr}　{spd:0}*: \"{spd:4}I shall give you something very, very\n　　　　nice.\"{key}{clr}　{spd:0}*: \"{spd:4}Well? Will you play me?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:4B70",
   "ja": "{clr}{spd:0}　＊「{spd:4}どうやら\n　　　　わたくしの　つよさに\n　　　　おそれをなした　ようですわね\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}It would seem that you've grown\n　　　　afraid of my strength.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4BF0",
   "ja": "{clr}{spd:0}　＊「{spd:4}それじゃ　いきますわよ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}Then here I come!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4CA0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}や、やりますわね・・・{key}\n　　　　やくそくどうり\n　　　　いいものを　さしあげますわ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}Y-You're quite good, aren't you...{key} As\n　　　　promised, I shall give you something\n　　　　nice.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4D64",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}なにこれ？{key}{clr}{spd:0}　＊「{spd:4}これを　つけていると\n　　　　たいせんバッジをつけている人と\n　　　　ぷよぷよ勝負ができるように\n　　　　なるんですの{key}{clr}{spd:0}アルル「{spd:4}ふ～ん\n　　　　ありがと！　もらっとくね！{key}{clr}{spd:0}　＊「{spd:4}もういちど\n　　　　しゅぎょうの　やりなおしですわ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}What's this?\"{key}{clr}　{spd:0}*: \"{spd:4}When you wear this, you can have\n　　　　Puyo Puyo matches with people\n　　　　wearing Versus Badges.\"{key}{clr}{spd:0}Arle: \"{spd:4}Hmmm. Thanks! I'll take it!\"{key}{clr}　{spd:0}*: \"{spd:4}Now I must start my training all over\n　　　　again.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4EB4",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}あら、また\n　　　　わたくしに　やられにきたんですの？{key}{clr}{spd:0}　＊「{spd:4}どうですの？\n　　　　勝負するんですの？{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Oh, have you come to be beaten by\n　　　　me again?\"{key}{clr}　{spd:0}*: \"{spd:4}Well? Will you play me?\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:4F7C",
   "ja": "{clr}{spd:0}アルル「{spd:4}こんどは　負けないよ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}{spd:0}Arle: \"{spd:4}This time I'm not gonna lose!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:4FFC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}おいッス！\n　　　　ぷよぷよで勝負ですわ！{key}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Oissu! Let's have a match of Puyo\n　　　　Puyo!\"{key}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:507C",
   "ja": "{clr}{spd:0}　＊「{spd:4}いきますわよ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{clr}　{spd:0}*: \"{spd:4}Here I come!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:50FC",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}やったぁ！\n　　　　ボクの勝ちだね!!!!\n{key}{clr}{spd:0}　＊「{spd:4}きぃ～！\n　　　　つぎこそは負けませんわ～！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Yaaay! I win!!!!\"{key}{clr}　{spd:0}*: \"{spd:4}Eeeek! Next time I won't looose!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:5230",
   "ja": "{17:0200}{spd:0}　　アルルはラグナスポストをのぞいた!!{key}\n　　中にメールがあります\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Arle peeked into the Lagnus Post!!{key}\n　　There is mail inside.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:5294",
   "ja": "{06:0100}{07:10002000}{08:08000000}{15}サンタさんへ\n{1C:0000}森の音\n{1C:0100}あそんでね\n{1C:0200}ホウタイが・・・\n{1C:0300}ぼけなぁす\n{1C:0400}",
-  "en": ""
+  "en": "{06:0100}{07:10002000}{08:08000000}{15}To Santa Claus\n{1C:0000}The Forest Noise\n{1C:0100}Play With Me\n{1C:0200}My Bandages...\n{1C:0300}Dopey Nasu\n{1C:0400}"
  },
  {
   "id": "TOWN10:5310",
   "ja": "みんなおかしいよ\n{1C:0500}ぷよぷよ\n{1C:0600}",
-  "en": ""
+  "en": "You're All Weird\n{1C:0500}Puyo Puyo\n{1C:0600}"
  },
  {
   "id": "TOWN10:534C",
   "ja": "おともだち\n{1C:0700}",
-  "en": ""
+  "en": "Friends\n{1C:0700}"
  },
  {
   "id": "TOWN10:5378",
   "ja": "おねがいします\n{1C:0800}おチューシャ\n{1C:0900}",
-  "en": ""
+  "en": "Please, I Beg You\n{1C:0800}A Shot (Chusha)\n{1C:0900}"
  },
  {
   "id": "TOWN10:53A8",
   "ja": "{17:0100}{1D:010a}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0100}{1D:010a}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN10:53F4",
   "ja": "{17:0200}{spd:4}　　ボクにピッタリサイズのクツを\n　　プレゼントしてください。\n　　はだしはツライです\n　　　　　　　　　　～スキヤポデス～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Please give me a shoe that's just the\n　　right size for me. Going barefoot is\n　　hard on me.\n　　　　　　　　　　　　　　　　　　　　~Sukiyapodes~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:5498",
   "ja": "{17:0200}{spd:4}　　うるさーーーい！\n　　ぼくのすばらしいフエの音が\n　　きこえないじゃないかーっ\n　　はやく音を消してこーーいっ！\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Too LOUUUD! Nobody can hear the\n　　sound of my wonderful fluuute! Hurry\n　　up and go turn that noise ooofff!{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:5534",
   "ja": "{17:0200}{spd:4}　　らぐなすさん\n　　あそんでちょうだ～い\n　　たのしみ～\n　　　　　　　　　～あーちゃんより～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Mr. Lagnus, please play with meee! I\n　　can't waaait!\n　　　　　　　　　　　　　　　　　　　　~From Archan~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:55BC",
   "ja": "{17:0200}{spd:4}　　きづいたら　ホウタイがみじかく\n　　なっていただわさ。\n　　なんとかしてほしいだわさ\n　　　　　　　　　　　　　～マミー～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Before I knew it, my bandages had\n　　gotten shorter. I want you to do\n　　something about it, don'tcha know.\n　　　　　　　　　　　　　　　　　　　　　　　　~Mummy~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:5660",
   "ja": "{17:0200}{spd:4}　　おたんこなぁす\n　\n　\n　　　　　　　　　　～ナスグレイブ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Pinheaded eggplaaant!\n\n\n　　　　　　　　　　　　　　　　　　　　　~Nasu Grave~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:56C8",
   "ja": "{17:0200}{spd:4}　　大変だーっ！！\n　　みんな耳がくさってるんだ\n　　なんとかしてなおしてやれーっ！！\n　　　　　　　　　　　～パノッティ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　It's terribllle!! Everybody's ears have\n　　gone rotten! Do something and cure\n　　themmm!!\n　　　　　　　　　　　　　　　　　　　　　　　　~Panotty~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:576C",
   "ja": "{17:0200}{spd:4}　　ぷよ　ぷよぷよ　ぷよ\n　　ぷよぷよぷよ　ぷよ　ぷよ\n　　ぷよぷよ　ぷよ\n　　　　　　　　　　　～ぷよ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Puyo puyopuyo puyo puyopuyopuyo\n　　puyo puyo puyopuyo puyo\n　　　　　　　　　　　　　　　　　　　　　　　　　　~Puyo~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:57FC",
   "ja": "{17:0200}{spd:4}　　あの・・わたしとおともだちになって\n　　くれませんか？\n　　やっぱりダメですよね・・・グスンッ\n　　　　　　　　　　　　　～セリリ～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　Um... Would you be my friend? No, I\n　　suppose you wouldn't... Sniff...\n　　　　　　　　　　　　　　　　　　　　　　　　　　~Seriri~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:58AC",
   "ja": "{17:0200}{spd:4}　　ラグナスさんへ\n　　なんどもおうかがいしたのですが、\n　　いつもムスコさんしかおられない\n　　ようなので、\n{key}{clr}{spd:4}　　このポストをつかわせて\n　　いただきました\n{key}{clr}{spd:4}　　はやく　やちんをはらってください。\n　　おねがいします\n　\n　　　　　　　　　　　　　　～大家～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　To Mr. Lagnus: I have called at your\n　　home many times, but only your son is\n　　ever there, so{key}{clr}{spd:4}　　I have taken the liberty of using this\n　　post box.{key}{clr}{spd:4}　　Please pay your rent soon. I beg of\n　　you.\n　　　　　　　　　　　　　　　　　　　~Your Landlord~{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:59EC",
   "ja": "{17:0200}{spd:4}　　あたまにつけるのは\n　　カチューシャでござる\n　\n　　　　　　　　　　　～ハニービー～\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:4}　　What goes on your head is a ka-\n　　chusha, that it is.\n\n　　　　　　　　　　　　　　　　　　　　　~Honey Bee~{key}{clr}{17:f100}"
  }
 ]

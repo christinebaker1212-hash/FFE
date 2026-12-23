@@ -2,331 +2,331 @@
  {
   "id": "KAWA:0418",
   "ja": "{17:0200}{spd:0}　　　「タラクシーのりば\n　　　　ただいま　きゅうけいちゅう{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　　\"Taraxi Stand\n　　　　Now on Break\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0478",
   "ja": "{17:0200}{spd:0}　　　「タラクシーのりば\n　　　　えいぎょうちゅう{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　　\"Taraxi Stand\n　　　　Open for Business\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:04D0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こっちからじゃ　よめないね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I can't read it from this side.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0568",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんにちは～{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}うおっ！\n　　　　びっくりしたぜ！{key}{clr}{spd:0}すけとうだら「{spd:4}オレさまに\n　　　　なにかようかい？\n　　　　おじょうちゃん{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hellooo!\"{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Whoa! You startled me!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}You got some business\n　　　　with the great me, missy?\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0650",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ボク、こんなメダルを\n　　　　さがしているんだけど{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}I'm looking for medals like this\n　　　　one.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:06B4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}なにか　しらない？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Do you know anything?\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:06F8",
   "ja": "{1B:0100f8ffd8ff}{wait:60}{17:0200}{spd:0}すけとうだら「{spd:4}メ、メダル!!??{key}{clr}{spd:0}アルル「{spd:4}なにか　しってるの!!??{key}{clr}{spd:0}すけとうだら「{spd:4}オ、オレさまは\n　　　　なにもしらないね！{key}{clr}{spd:0}アルル「{spd:4}ホントにぃ？\n　　　　なにかしってるんじゃないの？{key}{clr}{spd:0}すけとうだら「{spd:4}し、しらねぇよ！{key}{clr}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:60}{17:0200}{spd:0}Suketoudara: \"{spd:4}M-Medals!!??\"{key}{clr}{spd:0}Arle: \"{spd:4}Do you know something!!??\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Th-The great me doesn't\n　　　　know a thing!\"{key}{clr}{spd:0}Arle: \"{spd:4}Reeeally? Isn't there something you\n　　　　know?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}I-I don't know nothin'!\"{key}{clr}"
  },
  {
   "id": "KAWA:082C",
   "ja": "{spd:0}すけとうだら「{spd:4}そんなことより\n　　　　オレさまのダンスをみせてやろう！{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}えっ、いや、\n　　　　いいよ・・・{key}{clr}{spd:0}すけとうだら「{spd:4}えんりょするな\n{wait:30}　　　　ふぃーーしゅっ！！{key}{clr}{spd:0}アルル「{spd:4}わー！\n　　　　いいってばぁ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Suketoudara: \"{spd:4}Never mind that, I'll show\n　　　　you my dance!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh? Er, no, thanks...\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Don't be shy!{wait:30}\n　　　　Fiiish!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Waaah! I said no thaaanks!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0968",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ねえ、\n　　　　メダルなんだけど・・・{key}{clr}{spd:0}すけとうだら「{spd:4}おっ！\n　　　　やっぱり、オレさまのダンスを\n　　　　みたくなったんだな！{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}え、えんりょ　しときまーす・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Hey, about that medal...\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Oh! So you want to see my\n　　　　dance after all!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}I-I think I'll paaass...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0A7C",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}ふぃーーしゅっ！！{key}{clr}{spd:0}アルル「{spd:4}ねえねえ{key}{clr}{spd:0}すけとうだら「{spd:4}おっ！\n　　　　オレさまのダンスを\n　　　　みたいのか？{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ちがうって・・・{key}\n　　　　そんなことより・・・{key}{clr}{spd:0}アルル「{spd:4}セリリから\n　　　　メダルをうばったって人を\n　　　　さがしてるんだけどぉ・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Fiiish!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Hey, hey.\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Oh! You want to see my\n　　　　dance?\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Nooo...{key} Never mind that...\"{key}{clr}{spd:0}Arle: \"{spd:4}I'm looking for the person who took\n　　　　a medal from Seriri...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0BF8",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎょっ！{key}{clr}{spd:0}アルル「{spd:4}その人のとくちょうは、\n　　　　赤い体でぇ・・・{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎょぎょっ！{key}{clr}{spd:0}アルル「{spd:4}それに　くちが大きくてぇ・・・{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎょぎょぎょーっ！{key}{clr}{spd:0}アルル「{spd:4}そうそう、ちょうど\n　　　　キミみたいなかんじだね！{key}{clr}{spd:0}アルル「{spd:4}・・・って、アンタでしょー！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Gack!\"{key}{clr}{spd:0}Arle: \"{spd:4}The distinguishing features are a\n　　　　red body, and...\"{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Ga-gack!\"{key}{clr}{spd:0}Arle: \"{spd:4}On top of that, a big mouth, and...\"{key}{clr}{17:f100}{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Ga-ga-gaaack!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah, yeah, just about like you!\"{key}{clr}{spd:0}Arle: \"{spd:4}...Hey, it IS youuu!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0DB8",
   "ja": "{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ふぃーーっしゅ！\n　　　　あれはぬすんだんじゃなくて\n　　　　もらったんだーーっ！{key}{clr}{spd:0}アルル「{spd:4}やっぱりアンタね！\n　　　　かえしてよ！{key}{clr}{spd:0}すけとうだら「{spd:4}おおう！\n　　　　オレさまのだいじな\n　　　　セリリちゃんとの愛のあかしを\n　　　　うばうつもりだな！{key}{clr}{spd:0}すけとうだら「{spd:4}ゆるせーーん！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0105f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Fiiish! I didn't steal it, it\n　　　　was given to meee!\"{key}{clr}{spd:0}Arle: \"{spd:4}So it was you! Give it back!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Ohhh! So you mean to\n　　　　snatch away my precious token of\n　　　　love with Seriri-chan!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Unforgivaaable!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:0F6C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんどこそ\n　　　　メダルをかえしてもらうよ！！{key}{clr}{spd:0}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}This time you're giving back that\n　　　　medal!!\"{key}{clr}{spd:0}"
  },
  {
   "id": "KAWA:0FCC",
   "ja": "すけとうだら「{spd:4}また、オレさまのだいじな\n　　　　セリリちゃんとの愛のあかしを\n　　　　うばいにきたな！{key}{clr}{spd:0}すけとうだら「{spd:4}ゆるせーーん！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "Suketoudara: \"{spd:4}So you've come to snatch\n　　　　away my precious token of love with\n　　　　Seriri-chan again!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Unforgivaaable!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:10A4",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}ぎょぎょぎょーっ\n　　　　お強いでやすね、あねさん！\n　　　　めからウロコがおちやした{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}あ・・・あねさん!!??{key}{clr}{spd:0}すけとうだら「{spd:4}おわびといっては\n　　　　なんですが\n　　　　ダンスをお見せしやしょう！{key}{clr}{spd:0}アルル「{spd:4}いや、えんりょしとくよ・・・{key}{clr}{spd:0}アルル「{spd:4}そんなことより、\n　　　　メダルをかえしてよね{key}{clr}{spd:0}すけとうだら「{spd:4}うおっ！　そうでやしたね\n　　　　なみだをのんで　おかえししやす{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Ga-ga-gaaack! You sure are\n　　　　strong, big sis! The scales have\n　　　　fallen from my eyes!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}B... Big sis!!??\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}This ain't much of an\n　　　　apology, but let me show you my\n　　　　dance!\"{key}{clr}{spd:0}Arle: \"{spd:4}No, I think I'll pass...\"{key}{clr}{spd:0}Arle: \"{spd:4}Never mind that, give back the\n　　　　medal.\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Whoa! That's right. I'll hold\n　　　　back my tears and return it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:12A4",
   "ja": "{17:0200}{spd:0}\n　　へんなメダル？を手に入れた！{key}{clr}　　やけにあっさりとかえしてくれたね\n　　あれっ！？ほかのメダルにくらべて\n　　なにかちがうぞ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}\n　　Got a weird medal...?{key}{clr}　　It was given back awfully easily. Huh?!\n　　Compared to the other medals, there's\n　　something different about it!{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1354",
   "ja": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ん？{key}{clr}{spd:0}すけとうだら「{spd:4}たしかに\n　　　　おかえし　しやした{key}{clr}{spd:0}すけとうだら「{spd:4}それじゃ、\n　　　　あっしは　このへんで・・・{key}{clr}{spd:0}アルル「{spd:16}・・・・・・\n{spd:4}　　　　ちょっと\n　　　　まってよね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hm?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}There, it's been duly\n　　　　returned.\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Well then, I'll just be on my\n　　　　way...\"{key}{clr}{spd:0}Arle: \"{spd:16}......\n　　　　{spd:4}Hold it right there.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:146C",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎくっ！{key}{clr}{spd:0}アルル「{spd:4}なぁ～んか\n　　　　ほかの　メダルと\n　　　　ちがうんだけどぉ？{key}{clr}{spd:0}すけとうだら「{spd:4}ぎくぎくっ！{key}{clr}{spd:0}アルル「{spd:4}これは\n　　　　どういう　ことかなぁ？{key}{clr}{spd:0}すけとうだら「{spd:16}・・・・・・\n",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}It looks kinda different from the\n　　　　other medals, doesn't iiit?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Ee-eep!\"{key}{clr}{spd:0}Arle: \"{spd:4}What's the meaning of this,\n　　　　hmmm?\"{key}{clr}{spd:0}Suketoudara: \"{spd:16}......\n\n"
  },
  {
   "id": "KAWA:1590",
   "ja": "{spd:4}　　　　や、やっぱりバレやしたか・・・\n　　　　さすがは、あねさんでやす{key}{clr}{spd:0}アルル「{spd:4}だれが　あねさんよ{key}{clr}{spd:0}すけとうだら「{spd:4}おわびといっては\n　　　　なんですが\n　　　　ダンスをお見せしやしょう！{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:16}・・・・・・{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}{18:0100}ごまかしてないで\n　　　　メダルをかえしなさいっ！{key}{clr}{18:0000}{17:f100}",
-  "en": ""
+  "en": "{spd:4}　　　　S-So you saw through it after all...\n　　　　That's our big sis for you.\"{key}{clr}{spd:0}Arle: \"{spd:4}Who's your big sis?!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}This ain't much of an\n　　　　apology, but let me show you my\n　　　　dance!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:16}......\"{key}{clr}{17:f100}{1B:00050800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}{18:0100}Stop trying to fool me and give\n　　　　back the medal!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "KAWA:1720",
   "ja": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}すけとうだら「{spd:4}ぎくっ！{key}{clr}{spd:0}すけとうだら「{spd:4}せ、せっかく\n　　　　手に入れたのに～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffd8ff}{wait:30}{17:0200}{spd:0}Suketoudara: \"{spd:4}Eep!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}A-And after I went to all\n　　　　that trouble to get iiit!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:17B4",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}それじゃ、\n　　　　これは　セリリに\n　　　　かえしておくからね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Okay, I'll be giving this back to\n　　　　Seriri.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1838",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}あねさんには\n　　　　かないませんよ・・・{key}{clr}{spd:0}すけとうだら「{spd:4}おわびといっては\n　　　　なんですが\n　　　　ダンスをお見せしやしょう！{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:16}・・・{spd:4}いや、えんりょしくよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}I'm no match for you, big\n　　　　sis...\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}This ain't much of an\n　　　　apology, but let me show you my\n　　　　dance!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:16}...{spd:4}No, I think I'll pass.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1950",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}ふぃーーっしゅ！\n　　　　なんですか？\n　　　　あねさん！{key}{clr}{spd:0}アルル「{spd:4}だからぁ、だれが\n　　　　あねさんだって・・・{key}{clr}{spd:0}アルル「{spd:4}・・・じつは\n　　　　むこうぎしへ\n　　　　いきたいんだけど・・・{key}{clr}{spd:0}すけとうだら「{spd:4}それならば\n　　　　あっしが　のせていってあげますよ！{key}{clr}{spd:0}アルル「{spd:4}え～！\n　　　　のるって・・・、キミに？{key}{clr}{spd:0}すけとうだら「{spd:4}へい！\n　　　　まかせといてください！！{key}{clr}{spd:0}すけとうだら「{spd:4}この　ぬるぬるが\n　　　　さいこうですぜ！！{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:16}・・・・・・\n{spd:4}　　　　まあ、いっか・・・\n　　　　じゃあ　おねがいするね{key}{clr}{spd:0}すけとうだら「{spd:4}へい！\n　　　　あねさんのたのみとあらば\n　　　　よろんで　はこばせていただきやす{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Fiiish! What is it, big sis?\"{key}{clr}{spd:0}Arle: \"{spd:4}Like I said, who's your big sis...?\"{key}{clr}{spd:0}Arle: \"{spd:4}...Actually, I want to get to the\n　　　　other side of the river...\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}In that case, let me give\n　　　　you a ride!\"{key}{clr}{spd:0}Arle: \"{spd:4}Whaaat?! A ride... on you?\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Aye! Just leave it to me!!\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}This sliminess is the best\n　　　　there is!!\"{key}{clr}{17:f100}{1B:00030800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:16}......\n　　　　{spd:4}Oh well, why not... Okay, please do.\"{key}{clr}{spd:0}Suketoudara: \"{spd:4}Aye! If it's a request from\n　　　　you, big sis, I'll be happy to carry\n　　　　you.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1C74",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}それじゃ、いきやすぜ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Well then, off we go!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1CD8",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}つきましたぜ　あねさん！！{key}{clr}{spd:0}アルル「{spd:4}ありがと～{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Here we are, big sis!!\"{key}{clr}{spd:0}Arle: \"{spd:4}Thank youuu!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1D6C",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}また　わたりたくなったら\n　　　　いつでも声かけてくださいよ{key}{clr}{spd:0}アルル「{spd:4}うんっ　ありがとね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}If you want to cross again,\n　　　　just give me a shout anytime.\"{key}{clr}{spd:0}Arle: \"{spd:4}Okay! Thanks!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1E30",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}むこうぎしへ\n　　　　いきますかい？{key}\n{06:0100}{17:0400}{15}はい\nいいえ\n{16:0100}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Will you be going to the\n　　　　other side?\"{key}\n{06:0100}{17:0400}{15}Yes\nNo\n{16:0100}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "KAWA:1EB4",
   "ja": "{spd:0}{clr}すけとうだら「{spd:4}またわたりたくなったら\n　　　　いつでも声をかけてくださいよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Suketoudara: \"{spd:4}If you want to cross again,\n　　　　just give me a shout anytime.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1F28",
   "ja": "　　　　へいっ！\n　　　　あんないさせてもらいやす{key}{clr}{17:f100}",
-  "en": ""
+  "en": "　　　　Aye! Allow me to take you across.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1F90",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}それじゃ、いきやすぜ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Well then, off we go!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:1FF4",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}つきましたぜ　あねさん！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Here we are, big sis!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2068",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}また　わたりたくなったら\n　　　　いつでも声かけてくださいよ{key}{clr}{spd:0}アルル「{spd:4}うんっ　ありがとね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}If you want to cross again,\n　　　　just give me a shout anytime.\"{key}{clr}{spd:0}Arle: \"{spd:4}Okay! Thanks!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2118",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}むこうぎしへ\n　　　　いきますかい？{key}\n{06:0100}{17:0400}{15}はい\nいいえ\n{16:0100}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Will you be going to the\n　　　　other side?\"{key}\n{06:0100}{17:0400}{15}Yes\nNo\n{16:0100}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "KAWA:219C",
   "ja": "{spd:0}{clr}すけとうだら「{spd:4}またわたりたくなったら\n　　　　いつでも声をかけてくださいよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Suketoudara: \"{spd:4}If you want to cross again,\n　　　　just give me a shout anytime.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2210",
   "ja": "　　　　へいっ！\n　　　　あんないさせてもらいやす{key}{clr}{17:f100}",
-  "en": ""
+  "en": "　　　　Aye! Allow me to take you across.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2278",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}それじゃ、いきやすぜ！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Well then, off we go!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:22DC",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}つきましたぜ　あねさん！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}Here we are, big sis!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2350",
   "ja": "{17:0200}{spd:0}すけとうだら「{spd:4}また　わたりたくなったら\n　　　　いつでも声かけてくださいよ{key}{clr}{spd:0}アルル「{spd:4}うんっ　ありがとね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Suketoudara: \"{spd:4}If you want to cross again,\n　　　　just give me a shout anytime.\"{key}{clr}{spd:0}Arle: \"{spd:4}Okay! Thanks!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2BAC",
   "ja": "{17:0200}{spd:0}？？？「{spd:4}・・・{18:0200}シクシクシク{18:0000}・・・{key}{clr}{17:f100}{1B:00070800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}???: \"{spd:4}...{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{17:f100}{1B:00070800d8ff}"
  },
  {
   "id": "KAWA:2C20",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}・・・・・・？\n　　　　何かきこえる・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}......? I hear something...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2C8C",
   "ja": "{17:0200}{spd:0}カーバンクル「{spd:4}ぐーぐぐーっ！{key}{clr}{spd:0}アルル「{spd:4}おんなのこの声だって？\n　　　　そういわれてみれば・・・{key}{clr}{spd:0}？？？「{spd:4}・・・{18:0200}シクシクシク{18:0000}・・・{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}たしかに　おんなのこの声だ・・・\n　　　　どうして　泣いてるんだろう？{key}{clr}{spd:0}カーバンクル「{spd:4}ぐぐー！{key}{clr}{spd:0}アルル「{spd:4}うん、そうだね。\n　　　　行ってみよ、カーくん{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Carbuncle: \"{spd:4}Guu-gu-guuu!\"{key}{clr}{spd:0}Arle: \"{spd:4}A girl's voice, you say? Now that\n　　　　you mention it...\"{key}{clr}{spd:0}???: \"{spd:4}...{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}It really is a girl's voice... I wonder\n　　　　why she's crying.\"{key}{clr}{spd:0}Carbuncle: \"{spd:4}Gu-guu!\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah, you're right. Let's go see,\n　　　　Kaa-kun.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2E9C",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・{18:0200}シクシクシク{18:0000}・・・{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}ねぇねぇどうしたの？{key}{clr}{spd:0}セリリ「{spd:4}{18:0200}シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}ねぇねぇ・・・{key}{clr}{spd:0}セリリ「{spd:4}{18:0200}シクシクシク{18:0000}・・・{key}{clr}{17:f100}{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}{10:1216}{18:0100}ねぇってば！！\n{key}{18:0000}{10:0000}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Hey, hey, what's the matter?\"{key}{clr}{spd:0}Seriri: \"{spd:4}{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}Hey, hey...\"{key}{clr}{spd:0}Seriri: \"{spd:4}{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{17:f100}{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}{10:1216}{18:0100}I said HEEEY!!\"{key}{18:0000}{10:0000}{clr}{17:f100}"
  },
  {
   "id": "KAWA:2FF8",
   "ja": "{1B:01000800d8ff}{wait:30}{17:0200}{spd:0}セリリ「{spd:4}{10:1216}{18:0100}！！\n{key}{18:0000}{10:0000}{clr}{spd:0}アルル「{spd:4}ふぅ　やっときづいたね！{key}\n　　　　ボクは　ア・・・{key}{clr}{spd:0}セリリ「{spd:4}・・・あなたも・・・\n　　　　わたしを・・・\n　　　　イジメに　きたのね・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}イジメ・・・！？{key}\n　　　　なにいってんの？{key}{clr}{spd:0}セリリ「{spd:4}わかってるわ・・・\n　　　　わたしの体がめあてなのね・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}えぇっ！？体？？{key}\n　　　　ど、どうしてボクが\n　　　　キミの体を・・・!!??{key}{clr}{spd:0}セリリ「{spd:4}わたしが人魚だから・・・{key}\n　　　　だから　わたしを\n　　　　ねらってるのね・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}・・・ちがうって\n　　　　なにもしないよ{key}{clr}{spd:0}セリリ「{spd:4}そ、それじゃ・・・\n　　　　わたしを\n　　　　たべるつもりなのね・・・{key}{clr}{spd:0}アルル「{spd:4}た、たべる!!??{key}\n　　　　ち、ちがうよ～！\n　　　　（なんでそうなっちゃうかな～？）{key}{clr}{spd:0}セリリ「{spd:4}いやっ！\n　　　　そうにきまってるわ！{key}{clr}{17:f100}{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}だから～　ボクはちょっと・・・{key}{clr}{spd:0}セリリ「{spd:4}ああ・・・\n　　　　なんてかわいそうな\n　　　　わたし・・・{key}{clr}{spd:0}セリリ「{spd:4}やっぱり、じぶんのみは\n　　　　じぶんでまもるしか\n　　　　ないのね・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:01000800d8ff}{wait:30}{17:0200}{spd:0}Seriri: \"{spd:4}{10:1216}{18:0100}!!\"{key}{18:0000}{10:0000}{clr}{spd:0}Arle: \"{spd:4}Phew, you finally noticed me!{key} I'm\n　　　　Ar...\"{key}{clr}{spd:0}Seriri: \"{spd:4}...So you've... come to... bully\n　　　　me, too...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Bully...?!{key}\n　　　　What are you talking about?\"{key}{clr}{spd:0}Seriri: \"{spd:4}I know... You're after my body,\n　　　　aren't you...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}Whaaat?! Your body??{key}\n　　　　Wh-Why would I want your\n　　　　body...!!??\"{key}{clr}{spd:0}Seriri: \"{spd:4}Because I'm a mermaid...{key}\n　　　　that's why you're after me, isn't it...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}...I'm not! I won't do anything to\n　　　　you.\"{key}{clr}{spd:0}Seriri: \"{spd:4}Th-Then... you mean to eat me...\"{key}{clr}{spd:0}Arle: \"{spd:4}E-Eat you!!??{key}\n　　　　Nooo, I dooon't! (How does it end up\n　　　　like thaaat?)\"{key}{clr}{spd:0}Seriri: \"{spd:4}No! I just know that's it!\"{key}{clr}{17:f100}{1B:00040800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Like I saaaid, I was just...\"{key}{clr}{spd:0}Seriri: \"{spd:4}Aah... What a poor, pitiful thing I\n　　　　am...\"{key}{clr}{spd:0}Seriri: \"{spd:4}In the end, I have no one but\n　　　　myself to protect me...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:354C",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}{18:0200}シクシクシク{18:0000}・・・\n　　　　また　イジメにきたのね・・・\n　　　　どうして、\n　　　　あきらめてくれないの・・・{key}{clr}{spd:0}アルル「{spd:4}だからぁ\n　　　　ちがうって　いってるでしょ！！{key}{clr}{spd:0}セリリ「{spd:4}やっぱり、じぶんのみは\n　　　　じぶんでまもるしか\n　　　　ないのね・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}{18:0200}Sob sob sob{18:0000}... You've come to\n　　　　bully me again... Why won't you give\n　　　　up...?\"{key}{clr}{spd:0}Arle: \"{spd:4}Like I said, it's not like thaaat!!\"{key}{clr}{spd:0}Seriri: \"{spd:4}In the end, I have no one but\n　　　　myself to protect me...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:36B0",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}も～～\n　　　　カンベンしてよね！！{key}\n　　　　ちがうって　いってるでしょ！！{key}{clr}{spd:0}セリリ「{spd:4}え・・・\n　　　　・・・それじゃ\n　　　　イジメにきたわけじゃ\n　　　　ないの・・・？{key}{clr}{spd:0}アルル「{spd:4}だから　なんども\n　　　　そういってるじゃない！！{key}{clr}{spd:0}アルル「{spd:4}キミが　泣いてたから\n　　　　しんぱい　しただけなのにさ！{key}{clr}{spd:0}セリリ「{spd:4}・・・そう・・・だったの・・・{key}{clr}{spd:0}セリリ「{spd:4}わたしったら、\n　　　　また　てっきり\n　　　　あなたが　イジメにきたのかと\n　　　　思って・・・{key}{clr}{spd:0}セリリ「{spd:4}ごめんなさい・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}べ、べつにいいって！\n　　　　気にしてないから！！{key}{clr}{spd:0}アルル「{spd:4}でも、どうして泣いてたの？{key}{clr}{spd:0}セリリ「{spd:4}・・・じつはきのう・・・\n　　　　赤くて　おくちの大きなかたに\n　　　　いきなり　おそわれて・・・{key}{clr}{spd:0}アルル「{spd:4}い、いきなり\n　　　　おそわれて・・・!!??{key}{clr}{spd:0}セリリ「{spd:4}わたしの・・・{wait:30}わたしの\n　　　　たいせつなものを\n　　　　うばわれてしまって・・・{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}えっ！！・・・\n　　　　（ドキドキ）{key}\n{18:0300}　　　　たいせつなものをうばわれたの？{key}{clr}{18:0000}{spd:0}セリリ「{spd:4}ええ・・・{key}{clr}{spd:0}アルル「{spd:4}{18:0300}ムリヤリに？{key}{clr}{18:0000}{spd:0}セリリ「{spd:4}はい・・・{key}{clr}{spd:0}セリリ「{spd:4}とてもだいじにしていた\n　　　　メダルだったのに・・・{key}{clr}{spd:0}アルル「{spd:4}・・・・・・・・・\n{wait:60}{18:0300}　　　　なっ！なんだメダルか～！\n{18:0000}　　　　びっくりした～{key}{clr}{spd:0}アルル「{spd:4}ボクはまた　てっきり・・・{key}{clr}{spd:0}セリリ「{spd:4}・・・てっきり？{key}{clr}{spd:0}アルル「{spd:4}いや、ハハハ・・・\n　　　　な、なんでもないよ・・・{key}{clr}{spd:0}アルル「{spd:4}そ、それより、\n　　　　そのメダルって・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Oh, come ooon, give me a break!!{key}\n　　　　I told you it's not like that!!\"{key}{clr}{spd:0}Seriri: \"{spd:4}Huh... ...Then you didn't come\n　　　　here to bully me...?\"{key}{clr}{spd:0}Arle: \"{spd:4}That's what I've been telling you\n　　　　over and over!!\"{key}{clr}{spd:0}Arle: \"{spd:4}You were crying, so I was worried\n　　　　about you, that's all!\"{key}{clr}{spd:0}Seriri: \"{spd:4}...Is that... how it was...\"{key}{clr}{spd:0}Seriri: \"{spd:4}I was just so sure that you had\n　　　　come to bully me...\"{key}{clr}{spd:0}Seriri: \"{spd:4}I'm sorry...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}Oh, i-it's okay! I don't mind!!\"{key}{clr}{spd:0}Arle: \"{spd:4}But why were you crying?\"{key}{clr}{spd:0}Seriri: \"{spd:4}...Well, you see, yesterday...\n　　　　someone red with a big mouth\n　　　　suddenly assaulted me...\"{key}{clr}{spd:0}Arle: \"{spd:4}S-Suddenly assaulted you...!!??\"{key}{clr}{spd:0}Seriri: \"{spd:4}And took... {wait:30}took what was most\n　　　　precious to me...\"{key}{clr}{17:f100}{1B:00000800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}Huh?!! ...(Thump thump){key}\n　　　　{18:0300}Your most precious thing was\n　　　　taken?\"{key}{clr}{18:0000}{spd:0}Seriri: \"{spd:4}Yes...\"{key}{clr}{spd:0}Arle: \"{spd:4}{18:0300}By force?\"{key}{clr}{18:0000}{spd:0}Seriri: \"{spd:4}Yes...\"{key}{clr}{spd:0}Seriri: \"{spd:4}And it was a medal that I\n　　　　treasured so dearly...\"{key}{clr}{spd:0}Arle: \"{spd:4}.........\n　　　　{wait:60}{18:0300}Wha-?! Oh, just a medaaal!\n　　　　{18:0000}You startled meee!\"{key}{clr}{spd:0}Arle: \"{spd:4}And here I was so sure...\"{key}{clr}{spd:0}Seriri: \"{spd:4}...So sure?\"{key}{clr}{spd:0}Arle: \"{spd:4}Oh, ahahaha... N-Nothing,\n　　　　nothing...\"{key}{clr}{spd:0}Arle: \"{spd:4}M-More importantly, that medal...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:3D50",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}こんな　メダルじゃ\n　　　　なかった？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}It wasn't a medal like this, was it?\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:3DA8",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}そうです・・・\n　　　　それに　よくにた\n　　　　メダルです・・・{key}{clr}{spd:0}セリリ「{spd:4}このまえ\n　　　　この川で　ひろったんです・・・{key}{clr}{spd:0}セリリ「{spd:4}とてもだいじにしてたのに・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}セリリ「{spd:4}ああ・・・\n　　　　わたしったら\n　　　　なんて　かわいそうなの・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}わ、わかった、わかったってば！\n　　　　ボクがとりかえしてあげるから！{key}{clr}{spd:0}セリリ「{spd:4}え・・・？{key}{clr}{spd:0}アルル「{spd:4}だからぁ\n　　　　もう　泣かないでよね～{key}{clr}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}That's right... It's a medal that\n　　　　looks just like that one...\"{key}{clr}{spd:0}Seriri: \"{spd:4}I found it in this river the other\n　　　　day...\"{key}{clr}{spd:0}Seriri: \"{spd:4}And I treasured it so dearly...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Seriri: \"{spd:4}Aah... What a poor, pitiful thing I\n　　　　am...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}O-Okay, okay, I get it! I'll get it\n　　　　back for you!\"{key}{clr}{spd:0}Seriri: \"{spd:4}Huh...?\"{key}{clr}{spd:0}Arle: \"{spd:4}So stop cryiiing!\"{key}{clr}"
  },
  {
   "id": "KAWA:3FF0",
   "ja": "{spd:0}セリリ「{spd:4}あ、ありがとうございます・・・{key}{clr}{spd:0}セリリ「{spd:4}赤くて　おクチの大きいかたは\n　　　　タラクシーのりばに\n　　　　いると思います・・・{key}{clr}{spd:0}セリリ「{spd:4}・・・きをつけてくださいね{key}{clr}{spd:0}アルル「{spd:4}わかった、\n　　　　タラクシーのりばだね、\n　　　　それじゃ、いってくるよ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}Seriri: \"{spd:4}Th-Thank you so much...\"{key}{clr}{spd:0}Seriri: \"{spd:4}I believe the red one with the big\n　　　　mouth is at the Taraxi Stand...\"{key}{clr}{spd:0}Seriri: \"{spd:4}...Please be careful.\"{key}{clr}{spd:0}Arle: \"{spd:4}Got it, the Taraxi Stand. Okay, I'm\n　　　　off!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:413C",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・どうですか？{key}{clr}{spd:0}セリリ「{spd:4}メダルは　とりかえして\n　　　　いただけましたか？{key}{clr}{spd:0}アルル「{spd:4}まだだよ{key}{clr}{spd:0}セリリ「{spd:4}ああ・・・\n　　　　わたしのメダル・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}わ、わかったよ！\n　　　　すぐ　とりかえしてくるから！{key}{clr}{spd:0}セリリ「{spd:4}赤くて　おクチの大きいかたは\n　　　　タラクシーのりばに\n　　　　いると思います・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...How is it going?\"{key}{clr}{spd:0}Seriri: \"{spd:4}Did you get my medal back for\n　　　　me?\"{key}{clr}{spd:0}Arle: \"{spd:4}Not yet.\"{key}{clr}{spd:0}Seriri: \"{spd:4}Aah... My medal...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}O-Okay! I'll get it back right away!\"{key}{clr}{spd:0}Seriri: \"{spd:4}I believe the red one with the big\n　　　　mouth is at the Taraxi Stand...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4304",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・どうですか？{key}{clr}{spd:0}セリリ「{spd:4}メダルは　とりかえして\n　　　　いただけましたか？{key}{clr}{spd:0}\n　　ウォーターメダルをわたしますか？{key}\n{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...How is it going?\"{key}{clr}{spd:0}Seriri: \"{spd:4}Did you get my medal back for\n　　　　me?\"{key}{clr}{spd:0}\nGive her the Water Medal?{key}\n{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "KAWA:43E4",
   "ja": "{spd:0}{clr}アルル「{spd:4}・・・あ、ご、ごめんね！\n　　　　まだ　みつかってないんだ・・・{key}{clr}{spd:0}アルル「{spd:4}（メダルをわたしたら\n　　　　塔に入れなく\n　　　　なっちゃうからね・・・）{key}{clr}{spd:0}セリリ「{spd:4}・・・そうですか\n　　　　ああ・・・\n　　　　わたしのたいせつなメダル・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}ご、ごめんね！\n　　　　それじゃ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Arle: \"{spd:4}...Oh, s-sorry! I haven't found it\n　　　　yet...\"{key}{clr}{spd:0}Arle: \"{spd:4}(If I give her the medal, we won't\n　　　　be able to get into the tower...)\"{key}{clr}{spd:0}Seriri: \"{spd:4}...I see... Aah... My precious\n　　　　medal...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}S-Sorry! See you!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4578",
   "ja": "{spd:0}{clr}アルル「{spd:4}はいっ\n　　　　これだよね？{key}{clr}{spd:0}\n　　アルルはウォーターメダルをわたした{key}{clr}{spd:0}セリリ「{spd:4}た、たしかにこのメダルです{key}\n　　　　ありがとうございます・・・\n　　　　このことはわすれません・・・{key}{clr}{spd:0}アルル「{spd:4}・・・よかったね\n　　　　これでもう　泣かないでよね{key}{clr}{spd:0}アルル「{spd:4}（・・・メダルは\n　　　　あつめられなくなったけど\n　　　　しょうがないか）{key}{clr}{spd:0}アルル「{spd:4}・・・それじゃ、\n　　　　ボクは　もういくから{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{spd:0}{clr}Arle: \"{spd:4}Here! This is the one, right?\"{key}{clr}{spd:0}\n　　Arle handed over the Water Medal.{key}{clr}{spd:0}Seriri: \"{spd:4}Y-Yes, this is the medal...{key}\n　　　　Thank you so much... I will never\n　　　　forget this...\"{key}{clr}{spd:0}Arle: \"{spd:4}...I'm glad for you. So don't cry\n　　　　anymore, okay?\"{key}{clr}{spd:0}Arle: \"{spd:4}(...Now I can't collect all the\n　　　　medals, but I guess it can't be\n　　　　helped.)\"{key}{clr}{spd:0}Arle: \"{spd:4}...Okay, I'll be going now.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4768",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}（・・・でも、ちょっと\n　　　　もったいなかったかな？\n　　　　メダル・・・）{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}(...But maybe it was a bit of a\n　　　　waste, that medal...)\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:47EC",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}{10:1216}{18:0100}まって！！\n{key}{18:0000}{10:0000}{clr}{17:f100}{1B:00000800d8ff}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}{10:1216}{18:0100}Wait!!\"{key}{18:0000}{10:0000}{clr}{17:f100}{1B:00000800d8ff}"
  },
  {
   "id": "KAWA:4848",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}まってください・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}Please wait...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:488C",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}どうしたの？{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}What's the matter?\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:48C4",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}こ、これ\n　　　　うけとってください・・・{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}P-Please take this...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4920",
   "ja": "{17:0200}{spd:0}　　ふたたび\n　　ウォーターメダルをてにいれた！{key}{clr}　　せっかくとりかえしたのに\n　　もらってもいいのかなぁ{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}　　Got the Water Medal once again!{key}{clr}　　We went to all that trouble to get it\n　　back. Is it really okay to take it?{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:49B8",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}え、でもこれって\n　　　　たいせつなものじゃないの？{key}{clr}{spd:0}セリリ「{spd:4}いいんです・・・\n　　　　うけとってください・・・{key}{clr}{spd:0}セリリ「{spd:4}あなたなら\n　　　　だいじにしてくれると\n　　　　おもうから・・・{key}{clr}{spd:0}セリリ「{spd:4}ふたりの\n　　　　ゆうじょうのあかしです・・・{key}{clr}{spd:0}アルル「{spd:4}ゆ、ゆうじょう・・・{key}{clr}{spd:0}セリリ「{spd:4}ええ・・・\n　　　　アルルさんとわたしは\n　　　　しんゆう　ですよね・・・？{key}{clr}{spd:0}アルル「{spd:4}し、しんゆう・・・{key}{clr}{spd:0}セリリ「{spd:16}・・・・・・\n{spd:4}　　　　ちがうんですか？{key}{clr}{spd:0}セリリ「{spd:4}ああ・・・\n　　　　やっぱりわたしには\n　　　　ともだちなんて　できないのね・・・\n{18:0200}　　　　シクシクシク{18:0000}・・・{key}{clr}{spd:0}アルル「{spd:4}えっ！\n　　　　いや、あの{spd:8}・・・\n{spd:4}　　　　も、もちろんそうだよ！{key}{clr}{spd:0}アルル「{spd:4}セリリとボクとは\n　　　　しんゆうだよ！！（はは・・・）{key}{clr}{spd:0}セリリ「{spd:4}・・・よかった{key}{clr}{spd:0}セリリ「{spd:4}・・・そのメダル\n　　　　たいせつにしてくださいね・・・{key}{clr}{spd:0}アルル「{spd:4}うん、わかったよ\n　　　　それじゃあね！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}Huh, but isn't this something\n　　　　precious?\"{key}{clr}{spd:0}Seriri: \"{spd:4}It's all right... Please take it...\"{key}{clr}{spd:0}Seriri: \"{spd:4}Because I think you'll treasure\n　　　　it...\"{key}{clr}{spd:0}Seriri: \"{spd:4}It's a token of our friendship...\"{key}{clr}{spd:0}Arle: \"{spd:4}F-Friendship...\"{key}{clr}{spd:0}Seriri: \"{spd:4}Yes... Miss Arle and I are best\n　　　　friends... aren't we...?\"{key}{clr}{spd:0}Arle: \"{spd:4}B-Best friends...\"{key}{clr}{spd:0}Seriri: \"{spd:16}......\n　　　　{spd:4}Aren't we?\"{key}{clr}{spd:0}Seriri: \"{spd:4}Aah... So I really can't make any\n　　　　friends...\n　　　　　　　　{18:0200}Sob sob sob{18:0000}...\"{key}{clr}{spd:0}Arle: \"{spd:4}Huh?! No, um{spd:8}...\n　　　　{spd:4}O-Of course we are!\"{key}{clr}{spd:0}Arle: \"{spd:4}Seriri and I are best friends!!\n　　　　(Haha...)\"{key}{clr}{spd:0}Seriri: \"{spd:4}...I'm so glad.\"{key}{clr}{spd:0}Seriri: \"{spd:4}...Please treasure that medal,\n　　　　won't you...?\"{key}{clr}{spd:0}Arle: \"{spd:4}Yeah, okay. See you!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4DFC",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・ふたりの\n　　　　ゆうじょうのあかし\n　　　　だいじにしていますか？{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}アルル「{spd:4}・・・？\n　　　　ゆうじょうのあかし？{key}{clr}{spd:0}セリリ「{spd:4}そ、そんな！\n　　　　アルルさんのこと\n　　　　しんゆうだとおもってたのに！！{key}{clr}{spd:0}アルル「{spd:8}・・・・・・\n{spd:4}　　　　あ、ああ！！\n　　　　あのメダルね！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...Are you treasuring the token of\n　　　　our friendship?\"{key}{clr}{17:f100}{1B:00070800d8ff}{wait:30}{17:0200}{spd:0}Arle: \"{spd:4}...? The token of our friendship?\"{key}{clr}{spd:0}Seriri: \"{spd:4}N-No, how could you?! And here I\n　　　　thought you were my best friend,\n　　　　Miss Arle!!\"{key}{clr}{spd:0}Arle: \"{spd:8}......\n　　　　{spd:4}A-Aah!! That medal!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4F80",
   "ja": "{17:0200}{spd:0}アルル「{spd:4}ほ、ほら！\n　　　　も、もちろんもってるさ！！{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Arle: \"{spd:4}S-See?! O-Of course I still have it!!\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:4FE4",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・よかった\n　　　　だいじにしてくださいね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...I'm so glad. Please treasure it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:5050",
   "ja": "{17:0200}{spd:0}セリリ「{spd:4}・・・だいじにしてくださいね{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0200}{spd:0}Seriri: \"{spd:4}...Please treasure it.\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:50B4",
   "ja": "{17:0300}{spd:0}セリリ「{spd:4}はぁ・・・\n{key}{clr}{spd:0}セリリ「{spd:4}メダルはまだ\n　　　　とりかえせないのね・・・{key}\n　　　　がんばって・・アルルさん・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{17:0300}{spd:0}Seriri: \"{spd:4}Haah...\"{key}{clr}{spd:0}Seriri: \"{spd:4}So you can't get the medal back\n　　　　yet...{key} Do your best.. Miss Arle...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:5160",
   "ja": "{1B:0100f8ffe0ff}{wait:30}{17:0300}{spd:0}セリリ「{spd:4}！！　もしかして\n　　　　だまされちゃった\n　　　　なんてことは・・・\n{key}{clr}{spd:0}セリリ「{spd:4}はっ！いけないわ・・・\n　　　　せっかくアルルさんが\n　　　　わたしのためにがんばって\n　　　　くれているのに・・・\n{key}{clr}{17:f100}",
-  "en": ""
+  "en": "{1B:0100f8ffe0ff}{wait:30}{17:0300}{spd:0}Seriri: \"{spd:4}!! Could it be that I've been\n　　　　deceived...?\"{key}{clr}{spd:0}Seriri: \"{spd:4}Ah! I mustn't think that... And\n　　　　here Miss Arle is, doing her best for\n　　　　my sake...\"{key}{clr}{17:f100}"
  },
  {
   "id": "KAWA:5274",
   "ja": "{19:0100}{07:68007000}{14:00000000}{clr}{spd:8}おしまい\n{0F:0000}{19:0000}",
-  "en": ""
+  "en": "{19:0100}{07:68007000}{14:00000000}{clr}{spd:8}The End\n{0F:0000}{19:0000}"
  }
 ]
