@@ -207,7 +207,7 @@
  {
   "id": "TOWN20:1F0C",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}くうふく　を\n　　　　まぎらわすために　ぷよぷよで\n　　　　勝負してほしいんだぞーっ！\n{key}{18:0000}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}To take my mind off my\n　　　　empty stomach, I want you to play\n　　　　me at Puyo Puyooo!{key}{18:0000}{06:0100}{17:0400}{15}Yes\n　　　　No\n　　　　{16:0000}\"{clr}{17:f100}{06:0000}"
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}To take my mind off my\n　　　　empty stomach, I want you to play\n　　　　me at Puyo Puyooo!\"{key}{18:0000}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:1FC8",
@@ -237,7 +237,7 @@
  {
   "id": "TOWN20:22AC",
   "ja": "{17:0200}{spd:0}ぞう大魔王「{spd:8}{18:0600}また　ぷよぷよで\n　　　　勝負してほしいんだぞーっ！\n{key}{18:0000}{06:0100}{17:0400}{15}はい\nいいえ\n{16:0000}{clr}{17:f100}{06:0000}",
-  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I want you to play me at\n　　　　Puyo Puyo agaaain!{key}{18:0000}{06:0100}{17:0400}{15}Yes\n　　　　No\n　　　　{16:0000}\"{clr}{17:f100}{06:0000}"
+  "en": "{17:0200}{spd:0}Zoh Daimaoh: \"{spd:8}{18:0600}I want you to play me at\n　　　　Puyo Puyo agaaain!\"{key}{18:0000}{06:0100}{17:0400}{15}Yes\nNo\n{16:0000}{clr}{17:f100}{06:0000}"
  },
  {
   "id": "TOWN20:2348",

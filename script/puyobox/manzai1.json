@@ -1,0 +1,578 @@
+[
+ {
+  "id": "SKEL_SEQ:1926",
+  "box": "23,12,7,2",
+  "ja": "んんんんん、\n{w:14}お茶がうまい。",
+  "en": "Mmmmm,\n{w:14}this tea is good."
+ },
+ {
+  "id": "SKEL_SEQ:194A",
+  "box": "9,15,6,1",
+  "ja": "・・・・・。",
+  "en": "......"
+ },
+ {
+  "id": "SKEL_SEQ:195C",
+  "box": "11,12,13,2",
+  "ja": "おおっ　茶柱！\n{w:44}ふ・・・まいったな・・・。",
+  "en": "Ooh, a lucky tea stalk!\n{w:44}Heh... Well, what do you know..."
+ },
+ {
+  "id": "SKEL_SEQ:198E",
+  "box": "17,12,10,2",
+  "ja": "この勝負\n{w:14}オレのいただきだな。",
+  "en": "This match\n{w:14}is as good as mine."
+ },
+ {
+  "id": "SKEL_SEQ:19B4",
+  "box": "19,12,9,2",
+  "ja": "お前には{w:14}消えてもら\nおうかああああ！",
+  "en": "I'm gonna make{w:14} you\ndisappeeeear!"
+ },
+ {
+  "id": "SKEL_SEQ:19E0",
+  "box": "3,12,14,2",
+  "ja": "わあ！\n{w:14}そんなムチャクチャなああっ！",
+  "en": "Waaah!\n{w:14}That makes no sense at aaall!"
+ },
+ {
+  "id": "NAS_SEQ:1D6A",
+  "box": "5,15,6,1",
+  "ja": "なに・・・？",
+  "en": "What...?"
+ },
+ {
+  "id": "NAS_SEQ:1D7C",
+  "box": "4,12,8,2",
+  "ja": "何？・・・\n{w:45}なんなのよっ！？",
+  "en": "What?...\n{w:45}What is it?!"
+ },
+ {
+  "id": "NAS_SEQ:1DA0",
+  "box": "22,15,7,1",
+  "ja": "なーーーすっ！",
+  "en": "Nasuuuuu!"
+ },
+ {
+  "id": "NAS_SEQ:1DB4",
+  "box": "6,15,5,1",
+  "ja": "わああっ！",
+  "en": "Waaah!"
+ },
+ {
+  "id": "MUMY_SEQ:19EA",
+  "box": "7,15,6,1",
+  "ja": "・・・・・？",
+  "en": ".....?"
+ },
+ {
+  "id": "MUMY_SEQ:19FC",
+  "box": "19,12,9,2",
+  "ja": "{q:70}あああ　ほーたいが\nまけない・・・・。",
+  "en": "{q:70}Aaah, I can't get my\nbandages wound...."
+ },
+ {
+  "id": "MUMY_SEQ:1A2A",
+  "box": "17,9,9,3",
+  "ja": "おまえのせいで\n{w:14}ほーたいが\n{w:14}まけないのよさ！",
+  "en": "It's all your fault\n{w:14}that I can't wind\n{w:14}them, don'tcha know!"
+ },
+ {
+  "id": "MUMY_SEQ:1A60",
+  "box": "4,12,8,2",
+  "ja": "{q:50}なんで{w:14}、あたしの\nせいなのよ！",
+  "en": "{q:50}Why{w:14} is it\nmy fault?!"
+ },
+ {
+  "id": "MUMY_SEQ:1A88",
+  "box": "19,9,9,3",
+  "ja": "{q:80}おまえなんて、\nぷよぷよの中にうめ\nちゃうんだわさ！",
+  "en": "{q:80}The likes of you,\nI'll bury in Puyo Puyo,\ndon'tcha know!"
+ },
+ {
+  "id": "DRAC_SEQ:1B1E",
+  "box": "26,15,4,1",
+  "ja": "お前っ！",
+  "en": "You!"
+ },
+ {
+  "id": "DRAC_SEQ:1B2C",
+  "box": "18,9,9,3",
+  "ja": "{q:65}ここを通りたければ\n{w:22}あたしと勝負してい\nきなさい！",
+  "en": "{q:65}If you wanna get past,\n{w:22}you've gotta have a\nmatch with me first!"
+ },
+ {
+  "id": "DRAC_SEQ:1B68",
+  "box": "6,12,10,2",
+  "ja": "勝負？　{w:12}ま、まさか\n{w:12}美少女コンテスト！？",
+  "en": "A match? {w:12}D-Don't tell me...\n{w:12}a beauty contest?!"
+ },
+ {
+  "id": "DRAC_SEQ:1B9A",
+  "box": "12,12,12,2",
+  "ja": "{q:20}ふふん、{w:22}あたしの美しさに\n{w:11}かなうとおもって・・・",
+  "en": "{q:20}Heh-heh, {w:22}as if you could\n{w:11}ever match my beauty..."
+ },
+ {
+  "id": "DRAC_SEQ:1BD6",
+  "box": "18,9,9,3",
+  "ja": "じゃなあーいっ！！\n{w:43}勝負は\n{w:20}ぷよぷよ地獄よっ！",
+  "en": "Hey, nooo!!\n{w:43}The match\n{w:20}is Puyo Puyo Hell!"
+ },
+ {
+  "id": "TARA_SEQ:19AE",
+  "box": "4,14,11,1",
+  "ja": "あの・・・、{w:13}もしもし？",
+  "en": "Um...{w:13} hello?"
+ },
+ {
+  "id": "TARA_SEQ:19CC",
+  "box": "7,14,5,1",
+  "ja": "もしもし？",
+  "en": "Hello?"
+ },
+ {
+  "id": "TARA_SEQ:19DC",
+  "box": "9,12,14,2",
+  "ja": "だーーーっっっ！！だれだっ\n{w:23}踊りのじゃまをする奴はっっ！",
+  "en": "Gaaaaah!! Who's that\n{w:23}getting in the way of my dance?!"
+ },
+ {
+  "id": "POTE_SEQ:213C",
+  "box": "25,12,6,2",
+  "ja": "ふふふ、\n{w:13}待ってたぞ。",
+  "en": "Heh heh heh.\n{w:13}I was waiting."
+ },
+ {
+  "id": "POTE_SEQ:215A",
+  "box": "7,12,6,2",
+  "ja": "{q:57}うわー、\n{w:24}おっきな足。",
+  "en": "{q:57}Wooow,\n{w:24}what a big foot."
+ },
+ {
+  "id": "POTE_SEQ:217A",
+  "box": "21,9,7,3",
+  "ja": "{q:62}がーん！\n{w:24}言ってはならん\nことを・・・。",
+  "en": "{q:62}Shock!\n{w:24}You said what must\nnot be said..."
+ },
+ {
+  "id": "POTE_SEQ:21AC",
+  "box": "19,12,9,2",
+  "ja": "くらえっ！\n{w:24}三十文キーック！",
+  "en": "Take this!\n{w:24}Thirty-Mon Kiiick!"
+ },
+ {
+  "id": "POTE_SEQ:21D0",
+  "box": "5,9,9,3",
+  "ja": "待って！\n{w:24}たたかうならぷよ\nぷよで勝負っ！",
+  "en": "Wait!\n{w:24}If we're gonna fight,\nmake it Puyo Puyo!"
+ },
+ {
+  "id": "HAP_SEQ:1D76",
+  "box": "4,9,10,3",
+  "ja": "はっっ、\n{w:26}こんなことをしている\n場合では　ないっっ！",
+  "en": "Hah!\n{w:26}This is no time to be\ndoing stuff like this!"
+ },
+ {
+  "id": "HAP_SEQ:1DB2",
+  "box": "6,15,12,1",
+  "ja": "ここを通してもらうよっ！",
+  "en": "I'm coming through here!"
+ },
+ {
+  "id": "SCO_SEQ:1B64",
+  "box": "17,15,10,1",
+  "ja": "ども、{w:14}よろしゅうに。",
+  "en": "Howdy. {w:14}Pleased to meet ya."
+ },
+ {
+  "id": "SCO_SEQ:1B80",
+  "box": "5,12,8,2",
+  "ja": "は？　{w:14}はあ{w:14}・・・\nよろしく。",
+  "en": "Huh? {w:14}Uh{w:14}...\npleased to meet you."
+ },
+ {
+  "id": "SCO_SEQ:1BA6",
+  "box": "13,9,12,3",
+  "ja": "あんさんの相手させてい\nただきます。\n{w:24}サソリマン、いいます。",
+  "en": "I'll be the one takin'\nya on, pal.\n{w:24}Sasoriman's the name."
+ },
+ {
+  "id": "SCO_SEQ:1BEA",
+  "box": "15,15,11,1",
+  "ja": "ほな、{w:12}いきまっせーー。",
+  "en": "Well then, {w:12}here I cooome."
+ },
+ {
+  "id": "PANO_SEQ:1E3E",
+  "box": "9,15,3,1",
+  "ja": "{q:55}　？　",
+  "en": "{q:55} ? "
+ },
+ {
+  "id": "PANO_SEQ:1E4C",
+  "box": "21,12,8,2",
+  "ja": "なんで　おどらな\nいんだよぉ！",
+  "en": "Why aren't you\ndaaancing?!"
+ },
+ {
+  "id": "PANO_SEQ:1E70",
+  "box": "7,12,6,2",
+  "ja": "知らないよ、\n{w:21}そんなこと。",
+  "en": "I don't know\n{w:21}about that."
+ },
+ {
+  "id": "PANO_SEQ:1E92",
+  "box": "19,9,9,3",
+  "ja": "{q:35}さては、\n{w:26}耳くさってんだろ！\n{w:32}耳くさってんなー。",
+  "en": "{q:35}I know!\n{w:26}Your ears are rotten!\n{w:32}Man, are they rotten."
+ },
+ {
+  "id": "PANO_SEQ:1ECE",
+  "box": "5,12,6,2",
+  "ja": "{q:35}失礼しちゃう\nなぁ　{w:14}もう。",
+  "en": "{q:35}How rude!\n{w:14}Honestly."
+ },
+ {
+  "id": "PANO_SEQ:1EF2",
+  "box": "19,9,9,3",
+  "ja": "ぼくの笛でおどらな\nいなんて\n{w:20}ゆるせないぃぃぃ！",
+  "en": "Not dancing to\nmy flute?!\n{w:20}Unforgivaaable!"
+ },
+ {
+  "id": "PANO_SEQ:1F2A",
+  "box": "9,12,5,2",
+  "ja": "勝負なら受\nけるよ！",
+  "en": "If it's a match,\nyou're on!"
+ },
+ {
+  "id": "ZON_SEQ:1B4E",
+  "box": "5,12,8,2",
+  "ja": "く・・・くさい！\n{w:33}この臭いは・・・",
+  "en": "It... It stinks!\n{w:33}That smell is..."
+ },
+ {
+  "id": "ZON_SEQ:1B78",
+  "box": "20,15,8,1",
+  "ja": "うげえええええ！",
+  "en": "Uuugeeeeeh!"
+ },
+ {
+  "id": "ZON_SEQ:1B8E",
+  "box": "4,15,8,1",
+  "ja": "わあああああっ！",
+  "en": "Waaaaaah!"
+ },
+ {
+  "id": "ZON_SEQ:1BA4",
+  "box": "19,12,9,2",
+  "ja": "ここから先は\n{w:33}通さなあいいいい！",
+  "en": "I won't let yooou\n{w:33}go any fartherrrr!"
+ },
+ {
+  "id": "WIT_SEQ:1B3C",
+  "box": "14,6,9,4",
+  "ja": "ほーーーほほほ\n{w:24}こんなところへやっ\nてくるなんて、\n{w:32}なんておばかさん。",
+  "en": "Ohhh-ho-ho-ho!\n{w:24}To come to a\nplace like this,\n{w:32}what a little fool."
+ },
+ {
+  "id": "WIT_SEQ:1B8C",
+  "box": "5,12,9,2",
+  "ja": "{q:67}そんなの、\n{w:14}ぼくの勝手だよっ！",
+  "en": "{q:67}Hey, that's\n{w:14}my own business!"
+ },
+ {
+  "id": "WIT_SEQ:1BB4",
+  "box": "12,9,11,3",
+  "ja": "では、それなりに\n{w:12}わたくしが\n{w:12}お相手いたしましょう。",
+  "en": "Then, as befits you,\n{w:12}I shall be\n{w:12}your opponent."
+ },
+ {
+  "id": "WIT_SEQ:1BF2",
+  "box": "17,15,8,1",
+  "ja": "ほーーほほほほ。",
+  "en": "Ohhh-ho-ho-ho."
+ },
+ {
+  "id": "ZOH_SEQ:20EC",
+  "box": "6,9,8,3",
+  "ja": "{q:64}ちょっと　{w:14}ここを\n通して欲しいんだ\nけど・・・。",
+  "en": "{q:64}Um, {w:14}I'd like you\nto let me through\nhere..."
+ },
+ {
+  "id": "ZOH_SEQ:2126",
+  "box": "20,9,8,3",
+  "ja": "{q:90}なにいっ！\n{w:26}俺様の場所は\nとおさないぞう！",
+  "en": "{q:90}Whaaat?!\n{w:26}Nobody gets through\nmy plaaace!"
+ },
+ {
+  "id": "ZOH_SEQ:215A",
+  "box": "6,15,9,1",
+  "ja": "{q:71}なによ、ケチねっ。",
+  "en": "{q:71}Hey, don't be stingy."
+ },
+ {
+  "id": "ZOH_SEQ:2174",
+  "box": "11,12,13,2",
+  "ja": "{q:123}俺様をケチよばわりするとは\n{w:40}許さないぞう！",
+  "en": "{q:123}How dare you call me stingyyy!\n{w:40}I won't forgive youuu!"
+ },
+ {
+  "id": "ZOH_SEQ:21A8",
+  "box": "18,9,10,3",
+  "ja": "{q:100}インド人もおどろきの\n{w:22}俺様の怒りを　うける\nがいいぞう！",
+  "en": "{q:100}Take my wrath,\n{w:22}which would startle\neven the Indiaaans!"
+ },
+ {
+  "id": "SHE_SEQ:1D34",
+  "box": "3,15,9,1",
+  "ja": "なんのようなのっ！",
+  "en": "What do you want?!"
+ },
+ {
+  "id": "SHE_SEQ:1D4C",
+  "box": "23,15,7,1",
+  "ja": "お前が欲しい。",
+  "en": "I want you."
+ },
+ {
+  "id": "SHE_SEQ:1D60",
+  "box": "5,15,6,1",
+  "ja": "ええっっ！？",
+  "en": "Whaaat?!"
+ },
+ {
+  "id": "SHE_SEQ:1D72",
+  "box": "11,12,13,2",
+  "ja": "{q:50}もとい、\n{w:28}お前の力が　欲しいだけだ。",
+  "en": "{q:50}I mean,\n{w:28}I merely want your power."
+ },
+ {
+  "id": "SHE_SEQ:1DA0",
+  "box": "2,9,14,3",
+  "ja": "{q:57}・・・いいかげんにしてよっ！\n{w:24}あんた、\n{w:44}まだそんなことやってんの！？",
+  "en": "{q:57}...Give it a rest already!\n{w:24}Hey, you!\n{w:44}Are you still doing that stuff?!"
+ },
+ {
+  "id": "SHE_SEQ:1DF0",
+  "box": "15,9,11,3",
+  "ja": "{q:57}お前の魔力を吸収し、\n{w:14}この闇の魔導師\n{w:16}シェゾ・ウィグィィ様が{stay}",
+  "en": "{q:57}I shall absorb your magic,\n{w:14}and I, the sorcerer of\n{w:16}darkness, Schezo Wegey,{stay}"
+ },
+ {
+  "id": "SHE_SEQ:1E3A",
+  "box": "15,9,11,3",
+  "ja": "ぷよぷよ地獄の\n{w:14}王者となるのだっっ！",
+  "en": "shall become the king\n{w:14}of Puyo Puyo Hell!!"
+ },
+ {
+  "id": "SHE_SEQ:1E66",
+  "box": "6,15,4,1",
+  "ja": "{q:30}はあ！？",
+  "en": "{q:30}Huh?!"
+ },
+ {
+  "id": "SHE_SEQ:1E76",
+  "box": "27,15,5,1",
+  "ja": "{q:30}ゆくぞっ！",
+  "en": "{q:30}Here I come!"
+ },
+ {
+  "id": "MIN_SEQ:18E0",
+  "box": "21,15,7,1",
+  "ja": "ぬおおおおお！",
+  "en": "Nwoooooooh!"
+ },
+ {
+  "id": "MIN_SEQ:18F4",
+  "box": "3,12,8,2",
+  "ja": "ミノタウロス！{clr}{w:1}なにすんのよっ！\n{w:24}危ないじゃない！",
+  "en": "Minotaur!{clr}{w:1}What are you doing?!\n{w:24}That's dangerous!"
+ },
+ {
+  "id": "MIN_SEQ:195A",
+  "box": "19,15,8,1",
+  "ja": "ルルー様の命令だ",
+  "en": "Lady Rulue's orders."
+ },
+ {
+  "id": "MIN_SEQ:1970",
+  "box": "3,15,12,1",
+  "ja": "{q:102}ち、ちょっと待ったああ！",
+  "en": "{q:102}W-Wait just a minuuute!"
+ },
+ {
+  "id": "MIN_SEQ:1990",
+  "box": "3,9,10,3",
+  "ja": "じゃあ、{stay}",
+  "en": "All right,{stay}"
+ },
+ {
+  "id": "MIN_SEQ:19A0",
+  "box": "3,9,10,3",
+  "ja": "{q:92}このぷよぷよ地獄で\n戦おう！{w:65}\nそれでいいわね！？",
+  "en": "{q:92}We'll fight in this\nPuyo Puyo Hell!{w:65}\nAre you okay with that?!"
+ },
+ {
+  "id": "MIN_SEQ:19DA",
+  "box": "15,15,3,1",
+  "ja": "よし！",
+  "en": "Good!"
+ },
+ {
+  "id": "LUL_SEQ:1EAE",
+  "box": "22,12,7,2",
+  "ja": "サタン様は　あ\nたしのものよ！{clr}{w:1}あきらめて帰り\nなさい。",
+  "en": "Lord Satan\nbelongs to me!{clr}{w:1}Give up and\ngo home."
+ },
+ {
+  "id": "LUL_SEQ:1EEE",
+  "box": "8,15,4,1",
+  "ja": "ルルー？",
+  "en": "Rulue?"
+ },
+ {
+  "id": "LUL_SEQ:1EFC",
+  "box": "22,12,7,2",
+  "ja": "ここから先へは\n行かせないわ。",
+  "en": "I won't let you\ngo past here."
+ },
+ {
+  "id": "LUL_SEQ:1F20",
+  "box": "14,12,12,2",
+  "ja": "{q:72}サタン様とは\n{w:16}あたしが結婚するのよッ！",
+  "en": "{q:72}The one marrying\n{w:16}Lord Satan is me!!"
+ },
+ {
+  "id": "LUL_SEQ:1F50",
+  "box": "8,15,4,1",
+  "ja": "サタン？",
+  "en": "Satan?"
+ },
+ {
+  "id": "LUL_SEQ:1F5E",
+  "box": "14,12,12,2",
+  "ja": "{q:73}とぼけたってムダよ！\n{w:16}ゆるせないわあああ！！！",
+  "en": "{q:73}Playing dumb is useless!\n{w:16}I'll never forgive yooou!!!"
+ },
+ {
+  "id": "LUL_SEQ:1F96",
+  "box": "6,15,8,1",
+  "ja": "あ、{w:10}あのお・・・",
+  "en": "Um,{w:10} uhhh..."
+ },
+ {
+  "id": "LUL_SEQ:1FAE",
+  "box": "20,15,6,1",
+  "ja": "問答無用ッ！",
+  "en": "Enough talk!!"
+ },
+ {
+  "id": "LUL_SEQ:1FC0",
+  "box": "13,9,12,3",
+  "ja": "{q:73}サタン様に会いたければ、\n{w:15}あたしを倒して行くことね\nっ！",
+  "en": "{q:73}If you want to see\n{w:15}Lord Satan, you'll have to\nget past me first!"
+ },
+ {
+  "id": "SAT1_SEQ:26DC",
+  "box": "10,11,10,2",
+  "ja": "{q:90}ほう、{w:24}よくここまで来\nることができたな。",
+  "en": "{q:90}Oho. {w:24}You did well\nto make it this far."
+ },
+ {
+  "id": "SAT1_SEQ:270E",
+  "box": "8,11,13,2",
+  "ja": "{q:90}少々、みくびっていた・・・\n{w:45}というところか。",
+  "en": "{q:90}I suppose I...\n{w:45}underestimated you a little."
+ },
+ {
+  "id": "SAT1_SEQ:2744",
+  "box": "16,14,5,1",
+  "ja": "{q:56}まあいい。",
+  "en": "{q:56}Oh well."
+ },
+ {
+  "id": "SAT1_SEQ:2756",
+  "box": "14,11,8,2",
+  "ja": "{q:56}ここは、ひとまず\nひきさがろう",
+  "en": "{q:56}I shall withdraw\nfor the time being."
+ },
+ {
+  "id": "SAT1_SEQ:277C",
+  "box": "12,11,8,2",
+  "ja": "{q:76}だが、{w:25}私は何倍も\n強いぞ。",
+  "en": "{q:76}But {w:25}I am many\ntimes stronger."
+ },
+ {
+  "id": "SAT1_SEQ:27A0",
+  "box": "10,11,11,2",
+  "ja": "私をたおしたくば\n{w:47}おいかけてくるがよい。",
+  "en": "If you wish to defeat me,\n{w:47}then come after me."
+ },
+ {
+  "id": "SAT2_SEQ:28CC",
+  "box": "13,6,8,4",
+  "ja": "ほお、\n{w:34}私の仕掛けていた\n罠に耐えぬいて\n{w:30}ここまで来たか。",
+  "en": "Oho.\n{w:34}So you withstood\nthe traps I had set\n{w:30}and came this far."
+ },
+ {
+  "id": "SAT2_SEQ:2910",
+  "box": "4,11,8,2",
+  "ja": "そ・・・\n{w:24}そのセリフはっ！",
+  "en": "Th...\n{w:24}That line...!"
+ },
+ {
+  "id": "SAT2_SEQ:2932",
+  "box": "15,8,11,3",
+  "ja": "うううむ。\n{w:26}ぷよぷよ地獄をぬけて来\nるとは{w:24}　さすがだな！",
+  "en": "Hmmmm.\n{w:26}You made it out of\nPuyo Puyo Hell.{w:24} Impressive!"
+ },
+ {
+  "id": "SAT2_SEQ:2974",
+  "box": "9,14,4,1",
+  "ja": "サンタ！",
+  "en": "Santa!"
+ },
+ {
+  "id": "SAT2_SEQ:2982",
+  "box": "17,14,9,1",
+  "ja": "ちっがーーう！！！",
+  "en": "Wrooooong!!!"
+ },
+ {
+  "id": "SAT2_SEQ:299A",
+  "box": "3,8,11,3",
+  "ja": "サタン！\n{w:40}やっぱりあんたが\n仕掛けた罠だったのね！",
+  "en": "Satan!\n{w:40}So it was your trap\nafter all!"
+ },
+ {
+  "id": "SAT2_SEQ:29D4",
+  "box": "21,14,7,1",
+  "ja": "そのとおりっ！",
+  "en": "Precisely!"
+ },
+ {
+  "id": "SAT2_SEQ:29E8",
+  "box": "3,11,12,2",
+  "ja": "な、なんで\n{w:14}こんなことするのよっ！？",
+  "en": "Wh-Why\n{w:14}would you do such a thing?!"
+ },
+ {
+  "id": "SAT2_SEQ:2A14",
+  "box": "20,14,8,1",
+  "ja": "たんなる趣味だ。",
+  "en": "It's merely a hobby."
+ },
+ {
+  "id": "SAT2_SEQ:2A2A",
+  "box": "6,14,5,1",
+  "ja": "だあああ！",
+  "en": "Gaaah!"
+ },
+ {
+  "id": "SAT2_SEQ:2A3A",
+  "box": "13,8,12,3",
+  "ja": "では、\n{w:14}最強最新のぷよぷよ地獄に\n埋まって朽ちはてよっ！",
+  "en": "Now then,\n{w:14}be buried in the strongest,\nnewest Puyo Puyo Hell and rot!"
+ }
+]

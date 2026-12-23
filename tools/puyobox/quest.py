@@ -129,22 +129,14 @@ def put_exe_messages(x, rows):
             e += b'\x1f\xff' + struct.pack('<I', end); a = x.alloc(len(e)); x.put(a, e); x.put(va, b'\x1f\xff' + struct.pack('<I', a))
 
 
-def build(D):
-    exe0 = D.get('QUEST/QUEST.EXE'); refs = exetext.Refs(exe0); x = cpatch.Exe(exe0, 'QUEST'); info = {}
-    G = Archive('QUEST/RPG_GRP.VDD', D.get('QUEST/RPG_GRP.VDD')); Q = Archive('QUEST/RPG_SEQ.VDD', D.get('QUEST/RPG_SEQ.VDD'))
+def build(C):
+    x = C.exe('QUEST'); refs = C.refs('QUEST'); G = C.arc('QUEST/RPG_GRP.VDD'); Q = C.arc('QUEST/RPG_SEQ.VDD'); info = C.info
     # two uses of the object particle: "Arle used the X!!" and "Arle gave up on the X."
     dot = x.alloc(4); x.put(dot, b'.\0\0\0')
     x.put(0x80061900, struct.pack('<H', dot + 0x8000 >> 16)); x.put(0x80061908, struct.pack('<H', dot & 0xffff))
     refs.pairs[0x800be1f0] = [p for p in refs.pairs[0x800be1f0] if p[1] != 0x80061908]
-    info['moved strings'] = exestr.put(x, refs, rows('exe_quest'), enc)
+    info['quest strings'] = exestr.put(x, refs, rows('exe_quest'), enc)
     G.set('RPG_FNT1', build_font(G.get('RPG_FNT1'), x)); patch_exe(x, refs); put_exe_messages(x, rows('quest_exe'))
     for i, n in enumerate(N, 1):
-        d, k = put_messages(Q.get(i), rows('quest_' + n.lower()), SEQ_BASE, 0x8000); Q.set(i, d); info[n] = (k, len(d))
-    Q.set('ITEM_DAT', put_items(Q.get('ITEM_DAT'), rows('quest_items'))); info['items'] = len(Q.get('ITEM_DAT'))
-    out = {A.name: A.finish(x.d) for A in (G, Q)}; out['QUEST/QUEST.EXE'] = bytes(x.d); info['code left'] = x.left()
-    return out, info
-
-
-if __name__ == '__main__':
-    import sys
-    D = disc.Disc(sys.argv[1]); out, info = build(D); print(info); print(D.write(sys.argv[2], out))
+        d, k = put_messages(Q.get(i), rows('quest_' + n.lower()), SEQ_BASE, 0x8000); Q.set(i, d); info['quest ' + n] = (k, len(d))
+    Q.set('ITEM_DAT', put_items(Q.get('ITEM_DAT'), rows('quest_items'))); info['quest items'] = len(Q.get('ITEM_DAT'))

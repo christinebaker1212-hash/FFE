@@ -46,7 +46,7 @@ def expand(t):
         if m: out += '«' + '\u3000' * len(m[1]) + m[2] + ': "' + ('»' if m[3] == ':' else ''); open_ = True; i += m.end(); continue
         c = t[i]
         if c == '¬': open_ = False; i += 1; continue
-        if open_ and (t.startswith('▼◇', i) or c == '◇' or re.match(r'▼(\{18:0000\}|\{10:0000\}|&)*◇|▼\{06|▼/?$|\{x\}|▼/\{06|\{18:0000\}\{10:0000\}◇', t[i:])): out += '"'; open_ = False
+        if open_ and (t.startswith('▼◇', i) or c == '◇' or re.match(r'▼(\{18:0000\}|\{10:0000\}|&)*◇|▼(\{18:0000\})?\{06|▼/?$|\{x\}|▼/\{06|\{18:0000\}\{10:0000\}◇', t[i:])): out += '"'; open_ = False
         out += c; i += 1
         if c == '/' and open_ and t[i:i + 1] not in '_/': out += IND
     if open_: out += '"'

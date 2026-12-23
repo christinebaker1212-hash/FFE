@@ -50,3 +50,24 @@ class Fit:
             a = g[0] + align - 1 & -align
             if a + len(b) <= g[0] + g[1]: s.d[a:a + len(b)] = b; e = a + len(b) + 1 & ~1; g[1] = g[0] + g[1] - e; g[0] = e; return s.base + a
         s.d += bytes(-len(s.d) % align); a = len(s.d); s.d += b + bytes(len(b) & 1); assert len(s.d) <= s.limit, ('buffer full', len(s.d), s.limit); return s.base + a
+
+
+class Ctx:
+    """one build: programs and archives, opened once and shared by all modules"""
+    def __init__(s, D): s.D = D; s.X = {}; s.A = {}; s.R = {}; s.files = {}; s.info = {}
+    def exe(s, n):
+        import cpatch, exetext
+        if n not in s.X:
+            f = n if n.startswith('SLPS') else '%s/%s.EXE' % (n, n); d = s.D.get(f); s.X[n] = cpatch.Exe(d, n); s.X[n].file = f; s.R[n] = exetext.Refs(d)
+        return s.X[n]
+    def refs(s, n): s.exe(n); return s.R[n]
+    def arc(s, path):
+        if path not in s.A: s.A[path] = Archive(path, s.D.get(path))
+        return s.A[path]
+    def finish(s):
+        for p, a in s.A.items():
+            if a.new:
+                n = p.split('/')[0] if '/' in p else 'SLPS_031.14'; s.files[p] = a.finish(s.exe(n).d)
+        for n, x in s.X.items():
+            if bytes(x.d) != s.D.get(x.file): s.files[x.file] = bytes(x.d); s.info[n + ' code left'] = x.left()
+        return s.files, s.info
