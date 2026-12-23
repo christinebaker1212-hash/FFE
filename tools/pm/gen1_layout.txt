@@ -101,6 +101,12 @@ end
 # cursor distance: two rows, one row in the lists of moves
 help 0 MenuPitch
  push af
+ ld a,[cc29]
+ cp a,91
+ ld bc,0014
+ jr z,.end
+ cp a,a1
+ jr z,.end
  ld a,[cc25]
  dec a
  jr nz,.two
@@ -398,3 +404,16 @@ help 3a BoxEnd
 end
 {yellow} 3a:521b ld hl,c40d => ld hl,c411
 {red,green,blue} 15:7ce4 ld hl,c3fe => ld hl,c402
+# trade center: the two parties one above the other, one row for each name
+1:55bb ld hl,c3b4 ; ld b,0c ; ld c,08 => ld hl,c3a0 ; ld b,06 ; ld c,12
+1:55c5 ld hl,c3be ; ld b,0c ; ld c,08 => ld hl,c42c ; ld b,06 ; ld c,12
+1:55cf ld hl,c3b7 => ld hl,c3a3
+1:55d8 ld hl,c3c1 => ld hl,c42f
+1:55e1 ld hl,c3df => ld hl,c3b6
+1:55ea ld hl,c3e9 => ld hl,c442
+1:560a ld bc,0028 => ld bc,0014
+1:53d0 ld a,03 ; ld [cc24],a ; ld a,02 => ld a,01 ; ld [cc24],a ; ld a,01
+1:5367 ld a,03 ; ld [cc24],a ; ld a,0c => ld a,08 ; ld [cc24],a ; ld a,01
+1:5593 ld hl,c3e8 ; ld bc,0028 => ld hl,c441 ; ld bc,0014
+1:5574 ld hl,c4cc ; ld b,01 ; ld c,09 => ld hl,c4cc ; ld b,01 ; ld c,0d
+1:49ed ld hl,c46b ; ld b,01 ; ld c,0b => ld hl,c46b ; ld b,01 ; ld c,0d

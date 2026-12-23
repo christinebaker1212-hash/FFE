@@ -135,7 +135,7 @@ class Gen1(build.Build):
         for i in range(8):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
-            if i in(1,2,4,5,6): s.put(q+1,b'\5','width')
+            if i in(1,2,4,5,6): s.put(q,b'\6','width')
         # words that no pointer of their bank leads to, or that a loop counts
         F={'つづきから/さいしょから':'Continue/New Game','トレードセンター/コロシアム/コロシアム2/やめる':'Trade Center/Colosseum/Colosseum 2/Quit','…　300まい':'- 300 Coins','…　100まい':'- 100 Coins','…　　　8まい':'-   8 Coins','…　　15まい':'-  15 Coins','しんきとうろく':'New Entry'}
         for ja,en in F.items():
