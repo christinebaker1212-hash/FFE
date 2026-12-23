@@ -26,7 +26,7 @@
 4199=The stairs to the basement have been discovered...
 4200=Heh heh heh! The experiment's a huge success!|@Koiking won't sell, but @Gyarados will make good merchandise.
 4201=Ugh...|His Dragon Pokémon... are too strong...
-4202=Wataru: "@Kairyu, [Destruction Beam]!"
+4202=Wataru: "@Kairyu, [Destruction Ray]!"
 4203="You're late, <P>!|Just as I thought, the strange signal is being sent from here.
 4204=The stairs are right here!"
 4205=Wataru: "<P>! Let's split up and search the place!\I'll go first!"
@@ -131,8 +131,8 @@
 4305=Do your Pokémon already know the move for crossing the sea with people on their backs?
 4306=The @Butterfree I got from my boyfriend abroad was holding some Mail!|Do you want to know what it said? Let me see...|No, it's a s-e-c-r-e-t!
 4307=Where did you come from?|What, Wakaba Town!?|Ah, that's the town where Professor Utsugi lives, isn't it?\You came from quite far away.
-4308=Moomoo isn't feeling well...|I have to give her lots of berries...
-4309=I'm feeding Moomoo!
+4308=Moo-Moo isn't feeling well...|I have to give her lots of berries...
+4309=I'm feeding Moo-Moo!
 4310=@Miltank: "...Mmoo."
 4311=Its cry sounds weak...
 4312=@Miltank: "Mmm-moo!"
@@ -144,7 +144,7 @@
 4318=<P> doesn't have any berries.
 4319=<P> didn't give it a berry. The @Miltank has a sad look in its eyes...
 4320=My @Miltank's stopped givin' milk.|The milk from my farm's famous. Everybody says they wanna drink it...|If I could feed her lots of berries, she'd get her energy back\and give us lots of tasty milk, but...
-4321=Want some Moomoo Milk, the pride of the farm?|Give it to your Pokémon and it'll get its strength back!|Right now, it's 500 yen!
+4321=Want some Moo-Moo Milk, the pride of the farm?|Give it to your Pokémon and it'll get its strength back!|Right now, it's 500 yen!
 4322=Drink your fill!
 4323=Oh my, you don't have enough money!
 4324=Oh my, your bags are full!

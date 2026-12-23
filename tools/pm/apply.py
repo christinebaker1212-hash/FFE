@@ -22,7 +22,7 @@ LOC[('pokemon','Nidoran')]='Nidoran'
 def names(s,loc):
     """resolve @Pokemon and [Move] for one build"""
     s=SPRE.sub(lambda m: LOC[('pokemon',m[1])] if loc else m[1],s)
-    return re.sub(r'\[([^\]]+)\]',lambda m: LOC[('moves',m[1])] if loc else m[1],s)
+    return re.sub(r'\[([^\]]+)\]',lambda m: LOC.get(('moves',m[1]),'BADNAME '+m[1]) if loc else m[1],s)
 TOK=re.compile(r'\{[A-Z0-9]+\}|<[A-Z]+>')
 ALLOWED=re.compile(r"^[A-Za-z0-9é .,!?'\"\-:;()/%&+*♂♀¥×|\\_~^\n]*$")
 W={'<PLAYER>':7,'<RIVAL>':7,'<PLAYERKUN>':7,'<USER>':17,'<TARGET>':17,'<ENEMY>':17,'<MOM>':7,'<RED>':7,'<GREEN>':7}
