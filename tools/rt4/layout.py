@@ -105,7 +105,7 @@ WIN={
  # "set to" stands before ON / OFF
  ('5',0x801ba070):dict(cw=8,w=23,ok=1,x1={0x801ba000:3},x2={0x801ba000:-7}),
  # values that are filled in at run time
- ('6',0x801a7e3c):dict(cw=13,w=20,ok=1),('6',0x801a983c):dict(cw=9,w=13,ok=1),('6',0x801a6e24):dict(cw=7,w=13,ok=1),
+ ('6',0x801a7e3c):dict(cw=13,w=20,ok=1),('6',0x801a983c):dict(cw=9,w=13,ok=1),('6',0x801a6e24):dict(cw=7,w=15,ok=1,x1={0x801a6c40+0x24*i:4 for i in range(8)}),
  ('3',0x80181838):dict(cw=12,w=24,ok=1),('exe',0x800379bc):dict(cw=10,w=17,ok=1),
  # effect position: names on two lines
  ('6',0x801a3448):dict(cw=5,w=25,rh=2,h=7),
