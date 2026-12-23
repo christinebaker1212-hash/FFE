@@ -99,6 +99,8 @@ WIN={
  ('5',0x801b6c7c):dict(cw=12,w=25,x=4,ok=1,x2={0x801b6c00:-6}),
  # elements and weak elements side by side
  ('1',0x80199c38):dict(cw=6,w=13,ok=1),
+ # permission list: the game swaps its heading for "Special Move Permission"
+ ('1',0x8019a3fc):dict(cw=11,w=12,curw=11,ok=1),
  # event pages: clear of the picture preview on the left
  ('5',0x801b7fa0):dict(cw=9,w=20,x=64,ok=1),('5',0x801b7fdc):dict(cw=9,w=20,x=64,ok=1),('5',0x801b80e8):dict(cw=9,w=20,x=64,ok=1),('5',0x801b8230):dict(cw=7,w=20,x=64,ok=1),
  ('5',0x801b8624):dict(cw=6,w=14,ok=1),('5',0x801b6008):dict(cw=8,w=11,ok=1),('5',0x801ba80c):dict(cw=13,w=15,ok=1),
