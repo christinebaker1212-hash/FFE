@@ -169,6 +169,10 @@ class Store:
         gaps = [i for i, c in enumerate(cov) if not c]; assert len(gaps) <= 2 and all(p.jp[s.at + i] == 0 for i in gaps)
         p.d[s.at:s.end] = b'\xFF' * (s.end - s.at); s.at = (s.at + 15) & ~15
         s.heads = [h for c in (False, True) for l in gfx.headers(p.jp, c) for h in l]; s.used = {}
+        # the objects' own table (bank 3F, 3 bytes: bank and mode, address; always 32 tiles): the entry
+        # of the era / season signs gives its place
+        q, i = (b'\x6A\x53\x57', 0x70) if p.name == 'ages' else (b'\xE8\x7F\x97', 0x55); f = 0x3F * 0x4000
+        k = p.jp.index(q, f); assert p.jp.find(q, k + 1) < 0; s.objects = k - 3 * i, {'ages': 0xE0, 'seasons': 0xC7}[p.name]
     def add(s, data):
         if s.at // 0x4000 != (s.at + len(data) - 1) // 0x4000: s.at = (s.at // 0x4000 + 1) * 0x4000
         o = s.at; s.at = (s.at + len(data) + 15) & ~15; assert s.at <= s.end and o // 0x4000 <= 0x3F
@@ -182,6 +186,11 @@ class Store:
             assert n * 16 <= max(len(data), n * 16) and len(data) <= 0x800, (hex(a), n); k += 1
             s.p.d[o:o + 3] = bytes([b, t >> 8, t & 255]); s.p.d[o + 5] = s.p.d[o + 5] & 0x80 | (len(data) // 16 - 1)
         assert k, 'no header loads %02X:%04X' % (bank, a)
+        o, n = s.objects
+        for i in range(o, o + 3 * n, 3):
+            if (s.p.jp[i] & 0x3F, s.p.jp[i + 1] << 8 | s.p.jp[i + 2]) != (bank, a): continue
+            full = data + s.get(bank, a, s.p.jp[i] & 0xC0, 32)[len(data):]; b, t = s.add(full)
+            s.p.d[i:i + 3] = bytes([b, t >> 8, t & 255]); s.objs = getattr(s, 'objs', []) + [(i - o) // 3]
     def same(s, data):
         """(bank, address) of the header entry with this content"""
         for o, bk, m, src, dst, v, n in s.heads:

@@ -213,6 +213,7 @@ def build(paths, out, partial=False):
         ja = {e['id']: e['ja'] for e in extract.rows(rom)}; assert all(ja[e['id']] == e['ja'] for e in rows) and len(ja) == len(rows)
         p = Patch(n, rom.d); vwf(p); fixedfont(p); k = text(p, rom, rows, partial)
         st = lettering.Store(p, rom); lettering.draw(p, st, roms['ages'].d); lettering.title(p, st); nocolour(p, st); entry(p, st)
+        assert st.objs == [{'ages': 0x70, 'seasons': 0x55}[n]], st.objs
         finish(p); open(os.path.join(out, n + '_en.gbc'), 'wb').write(p.d)
         print(n, 'text %d bytes, SHA-1 %s' % (k, hashlib.sha1(p.d).hexdigest()))
 if __name__ == '__main__':

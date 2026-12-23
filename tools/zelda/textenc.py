@@ -29,11 +29,15 @@ def units(s, st, callw):
         else:
             if m[6] not in CODE: raise LayoutError('character %r' % m[6])
             toks.append((' ',) if m[6] == ' ' else ('ch', m[6]))
+    # an opening quote or bracket takes the colour of what it opens
+    for i in range(1, len(toks)):
+        if toks[i][0] == 't' and toks[i][1] == 9 and pal(toks[i][2]) and toks[i - 1] in (('ch', '"'), ('ch', '(')) and (i < 2 or toks[i - 2][0] != 'ch'):
+            toks[i - 1], toks[i] = toks[i], toks[i - 1]
     # a change of palette back to the text colour waits until after the punctuation that follows
     i = 0
     while i < len(toks):
         t = toks[i]
-        if t[0] == 't' and t[1] == 9 and pal(t[2]) != pal(st[0]) and i + 1 < len(toks):
+        if t[0] == 't' and t[1] == 9 and pal(t[2]) != pal(st[0]) and 0 < i < len(toks) - 1 and toks[i - 1][0] in ('ch', 'd'):
             j = i + 1
             while j < len(toks) and (toks[j][0] == 'd' or toks[j][0] == 'ch' and (toks[j][1] in '.,!?;:)"\'-~' or toks[j][1] == 's' and toks[j - 1] == ('ch', "'"))): j += 1
             if j > i + 1: toks[i:j] = toks[i + 1:j] + [t]; i = j - 1; continue
@@ -67,7 +71,7 @@ def units(s, st, callw):
 def setline(items, colour, options=None):
     """-> (bytes, width, colour after).  Widens the spaces before a change of palette so that the
     change falls on a cell edge (a cell has one palette)."""
-    out = []; pen = 0; cellpal = {}; spaces = []; ipal = colour; no = 0; centre = False
+    out = []; pen = 0; cellpal = {}; spaces = []; ipal = colour; no = 0; centre = False; lastpal = None; loose = False
     items = list(items)
     if items and items[0] == ('c',): centre = True; items = items[1:]
     if centre: pen = (LINE + 1 - setline(items, colour)[1]) // 2
@@ -88,13 +92,15 @@ def setline(items, colour, options=None):
                 P = pal(ipal) if pl == 'c' else pl
                 if pen & 7 and cellpal.get(pen >> 3, P) != P:
                     g = 8 - (pen & 7)
-                    if spaces:
+                    if loose: g = 7          # behind a name or a number the game itself makes the gap
+                    elif spaces:
                         n = len(spaces)
                         for k, x in enumerate(spaces): out[x] += g // n + (k >= n - g % n)
-                    pen += g
-                    if spaces: spaces = []
+                    pen += g; spaces = []
+                if lastpal not in (None, P): spaces = []      # what is settled before a change stays
+                lastpal = P
                 for c in range(pen >> 3, (pen + max(w - 2, 0) >> 3) + 1): cellpal[c] = P
-            out.append(b); pen += w
+            out.append(b); pen += w; loose |= tx in ('Name', '000', 'PASSW', '<call>')
     r = b''
     for x in out:
         if x is None: r += bytes([2, start]) if start else b''
