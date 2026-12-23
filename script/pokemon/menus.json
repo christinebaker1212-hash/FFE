@@ -1,0 +1,1890 @@
+[
+{
+"id": 0,
+"ja": "やめる",
+"en": "Quit",
+"where": {
+"red": [
+"1a95"
+],
+"green": [
+"1a95",
+"79cc"
+],
+"blue": [
+"2ff0"
+],
+"yellow": [
+"2f27",
+"1ff34"
+]
+}
+},
+{
+"id": 1,
+"ja": "つうしんたいきちゅう!",
+"en": "Link standby!",
+"where": {
+"red": [
+"4a10"
+],
+"green": [
+"4a11"
+],
+"blue": [
+"4b7f"
+],
+"yellow": [
+"4af9"
+]
+}
+},
+{
+"id": 2,
+"ja": "つうしんじゅんびちゅう!",
+"en": "Preparing link!",
+"where": {
+"red": [
+"530c"
+],
+"green": [
+"530d"
+],
+"blue": [
+"547d"
+],
+"yellow": [
+"54ff"
+]
+}
+},
+{
+"id": 3,
+"ja": "ステイタスをみる　　こうかんにだす",
+"en": "Status    Trade",
+"where": {
+"red": [
+"54e3"
+],
+"green": [
+"54e4"
+],
+"blue": [
+"5654"
+],
+"yellow": [
+"56dd"
+]
+}
+},
+{
+"id": 4,
+"ja": "こうかんちゅうし",
+"en": "Cancel Trade",
+"where": {
+"red": [
+"5587"
+],
+"green": [
+"5588"
+],
+"blue": [
+"56f7"
+],
+"yellow": [
+"577f"
+]
+}
+},
+{
+"id": 5,
+"ja": "こうかんしゅうリょう!",
+"en": "Trade complete!",
+"where": {
+"red": [
+"5805"
+],
+"green": [
+"5806"
+],
+"blue": [
+"5974"
+],
+"yellow": [
+"5a10"
+]
+}
+},
+{
+"id": 6,
+"ja": "ざんねんながら/こうかんは　キャンセルされました",
+"en": "Unfortunately,~the trade was~canceled.",
+"where": {
+"red": [
+"5811"
+],
+"green": [
+"5812"
+],
+"blue": [
+"5980"
+],
+"yellow": [
+"5a1c"
+]
+}
+},
+{
+"id": 7,
+"ja": "つづきからはじめる/さいしょからはじめる/せっていを　かえる",
+"en": "Continue/New Game/Change Settings",
+"where": {
+"red": [
+"5b7a"
+],
+"green": [
+"5b7b"
+],
+"blue": [
+"5ce8"
+],
+"yellow": [
+"5c3e"
+]
+}
+},
+{
+"id": 8,
+"ja": "さいしょからはじめる/せっていを　かえる",
+"en": "New Game/Change Settings",
+"where": {
+"red": [
+"5b84"
+],
+"green": [
+"5b85"
+],
+"blue": [
+"5cf2"
+],
+"yellow": [
+"5c48"
+]
+}
+},
+{
+"id": 9,
+"ja": "トレードセンター/コロシアム/やめる",
+"en": "Trade Center/Colosseum/Quit",
+"where": {
+"red": [
+"5b99"
+],
+"green": [
+"5b9a"
+],
+"blue": [
+"5d07"
+]
+}
+},
+{
+"id": 10,
+"ja": "トレードセンター/コロシアム/コロシアム2/やめる",
+"en": "Trade Center/Colosseum/Colosseum 2/Quit",
+"where": {
+"yellow": [
+"f4e2d"
+]
+}
+},
+{
+"id": 11,
+"ja": "しゅじんこう/もっているバッジ　　　　こ/ポケモンずかん　　　　ひき/プレイじかん",
+"en": "Hero~Badges Held~Encyclopedia~Play Time",
+"where": {
+"red": [
+"5c61"
+],
+"green": [
+"5c62"
+],
+"blue": [
+"5dcf"
+],
+"yellow": [
+"5d2a"
+]
+}
+},
+{
+"id": 12,
+"ja": "はなしの　はやさ/　はやい　　　　ふつう　　　　おそい",
+"en": "Talk Speed/_Fast Normal Slow",
+"where": {
+"red": [
+"5dae"
+],
+"green": [
+"5daf"
+],
+"blue": [
+"5f1c"
+]
+}
+},
+{
+"id": 13,
+"ja": "せんとう　アニメーション/　じっくリ　みる　　とばして　みる",
+"en": "Battle Animation/_Watch It Skip It",
+"where": {
+"red": [
+"5dca"
+],
+"green": [
+"5dcb"
+],
+"blue": [
+"5f38"
+]
+}
+},
+{
+"id": 14,
+"ja": "しあいの　ルール/　いれかえタイプ　　かちぬきタイプ",
+"en": "Match Rules/_Switch   Knockout",
+"where": {
+"red": [
+"5de9"
+],
+"green": [
+"5dea"
+],
+"blue": [
+"5f57"
+]
+}
+},
+{
+"id": 15,
+"ja": "おわリ",
+"en": "Done",
+"where": {
+"red": [
+"5e04"
+],
+"green": [
+"5e05"
+],
+"blue": [
+"5f72"
+],
+"yellow": [
+"4374a"
+]
+}
+},
+{
+"id": 16,
+"ja": "にゅうリょく",
+"en": "_",
+"where": {
+"red": [
+"674e"
+],
+"green": [
+"674f"
+],
+"blue": [
+"68bc"
+],
+"yellow": [
+"662f"
+]
+}
+},
+{
+"id": 17,
+"ja": "あなた",
+"en": "Your",
+"where": {
+"red": [
+"6865"
+],
+"green": [
+"6866"
+],
+"blue": [
+"69d3"
+],
+"yellow": [
+"6746"
+]
+}
+},
+{
+"id": 18,
+"ja": "ライバル",
+"en": "Rival's",
+"where": {
+"red": [
+"6869"
+],
+"green": [
+"686a"
+],
+"blue": [
+"69d7"
+],
+"yellow": [
+"674a"
+]
+}
+},
+{
+"id": 19,
+"ja": "のなまえは?",
+"en": "_Name?",
+"where": {
+"red": [
+"686e"
+],
+"green": [
+"686f"
+],
+"blue": [
+"69dc"
+],
+"yellow": [
+"674f"
+]
+}
+},
+{
+"id": 20,
+"ja": "ニックネームは?",
+"en": "Nickname?",
+"where": {
+"red": [
+"6875"
+],
+"green": [
+"6876"
+],
+"blue": [
+"69e3"
+],
+"yellow": [
+"6756"
+]
+}
+},
+{
+"id": 21,
+"ja": "なまえこうほ",
+"en": "Names",
+"where": {
+"red": [
+"69e9"
+],
+"green": [
+"69ea"
+],
+"blue": [
+"6b57"
+],
+"yellow": [
+"68cb"
+]
+}
+},
+{
+"id": 22,
+"ja": "ずかん",
+"en": "Encyclopedia",
+"where": {
+"red": [
+"437f",
+"72e9"
+],
+"green": [
+"437f",
+"72ea"
+],
+"blue": [
+"7457"
+],
+"yellow": [
+"4604",
+"72c9"
+]
+}
+},
+{
+"id": 23,
+"ja": "どうぐ",
+"en": "Items",
+"where": {
+"red": [
+"72ef"
+],
+"green": [
+"72f0"
+],
+"blue": [
+"745d"
+],
+"yellow": [
+"72cf"
+]
+}
+},
+{
+"id": 24,
+"ja": "レポート",
+"en": "Report",
+"where": {
+"red": [
+"72f3"
+],
+"green": [
+"72f4"
+],
+"blue": [
+"7461"
+],
+"yellow": [
+"72d3"
+]
+}
+},
+{
+"id": 25,
+"ja": "リセット",
+"en": "Reset",
+"where": {
+"red": [
+"72f8"
+],
+"green": [
+"72f9"
+],
+"blue": [
+"7466"
+],
+"yellow": [
+"72d8"
+]
+}
+},
+{
+"id": 26,
+"ja": "とじる",
+"en": "Close",
+"where": {
+"red": [
+"72fd"
+],
+"green": [
+"72fe"
+],
+"blue": [
+"746b"
+],
+"yellow": [
+"72dd"
+]
+}
+},
+{
+"id": 27,
+"ja": "せってい",
+"en": "Settings",
+"where": {
+"red": [
+"7301"
+],
+"green": [
+"7302"
+],
+"blue": [
+"746f",
+"70411"
+],
+"yellow": [
+"72e1"
+]
+}
+},
+{
+"id": 28,
+"ja": "もちもの",
+"en": "Items",
+"where": {
+"red": [
+"776b"
+],
+"green": [
+"776c"
+],
+"blue": [
+"77cc"
+],
+"yellow": [
+"76a3"
+]
+}
+},
+{
+"id": 29,
+"ja": "つづきから/さいしょから",
+"en": "Continue/New Game",
+"where": {}
+},
+{
+"id": 30,
+"ja": "つかう/すてる",
+"en": "Use/Toss",
+"where": {
+"red": [
+"774d"
+],
+"green": [
+"774e"
+],
+"blue": [
+"77ae"
+],
+"yellow": [
+"7685"
+]
+}
+},
+{
+"id": 31,
+"ja": "きろく/メッセージ",
+"en": "Record/Message",
+"where": {
+"red": [
+"7755"
+],
+"green": [
+"7756"
+],
+"blue": [
+"77b6"
+],
+"yellow": [
+"768d"
+]
+}
+},
+{
+"id": 32,
+"ja": "はやい/おそい",
+"en": "Fast/Slow",
+"where": {
+"red": [
+"775f"
+],
+"green": [
+"7760"
+],
+"blue": [
+"77c0"
+],
+"yellow": [
+"7697"
+]
+}
+},
+{
+"id": 33,
+"ja": "かいに　きた/うリに　きた/べつに　いいです",
+"en": "Buying/Selling/Nothing",
+"where": {
+"red": [
+"7735"
+],
+"green": [
+"7736"
+],
+"blue": [
+"7796"
+],
+"yellow": [
+"766d"
+]
+}
+},
+{
+"id": 34,
+"ja": "おかね",
+"en": "Money",
+"where": {
+"red": [
+"7767"
+],
+"green": [
+"7768"
+],
+"blue": [
+"77c8"
+],
+"yellow": [
+"769f"
+]
+}
+},
+{
+"id": 35,
+"ja": "たたかう　どうぐ/ポケモン　にげる",
+"en": "Fight   Items/Pokémon Run",
+"where": {
+"red": [
+"777d"
+],
+"green": [
+"777e"
+],
+"blue": [
+"77de"
+],
+"yellow": [
+"76b5"
+]
+}
+},
+{
+"id": 36,
+"ja": "サファリボール×　　　エサをなげる/いしをなげる　　　　　にげる",
+"en": "Balls  ×   Throw~___________Bait~Throw Rock Run",
+"where": {
+"red": [
+"778c"
+],
+"green": [
+"778d"
+],
+"blue": [
+"77ed"
+],
+"yellow": [
+"76c4"
+]
+}
+},
+{
+"id": 37,
+"ja": "とリかえる/つよさをみる/キャンセル",
+"en": "Switch/Stats/Cancel",
+"where": {
+"red": [
+"77ad"
+],
+"green": [
+"77ae"
+],
+"blue": [
+"780e"
+],
+"yellow": [
+"76e5"
+]
+}
+},
+{
+"id": 38,
+"ja": "アッ!",
+"en": "Ah!",
+"where": {
+"red": [
+"77c0"
+],
+"green": [
+"77c1"
+],
+"blue": [
+"7821"
+],
+"yellow": [
+"76f8"
+]
+}
+},
+{
+"id": 39,
+"ja": "データをみる/なきごえ/ぶんぷをみる/キャンセル",
+"en": "Data/Cry/Area/Cancel",
+"where": {
+"red": [
+"77c4"
+],
+"green": [
+"77c5"
+],
+"blue": [
+"7825"
+],
+"yellow": [
+"76fc"
+]
+}
+},
+{
+"id": 40,
+"ja": "つよさをみる/ならびかえ/キャンセル",
+"en": "Stats/Reorder/Cancel",
+"where": {
+"red": [
+"7a7c"
+],
+"green": [
+"7a7d"
+],
+"blue": [
+"7add"
+],
+"yellow": [
+"79b1"
+]
+}
+},
+{
+"id": 41,
+"ja": "どうぐを　ひきだす/どうぐを　あずける/どうぐを　すてる/スイッチを　きる",
+"en": "Take Items/Leave Items/Toss Items/Switch Off",
+"where": {
+"red": [
+"7da7"
+],
+"green": [
+"7da8"
+],
+"blue": [
+"7e08"
+],
+"yellow": [
+"7cdb"
+]
+}
+},
+{
+"id": 42,
+"ja": "ボール　　　こ",
+"en": "Ball",
+"where": {
+"red": [
+"cbb7"
+],
+"green": [
+"cbb7"
+],
+"blue": [
+"c5a9"
+],
+"yellow": [
+"c2bc"
+]
+}
+},
+{
+"id": 43,
+"ja": "タイプ1／/タイプ2／/』・／/おや／/",
+"en": "Type 1÷/Type 2÷/ID No.÷/Parent÷",
+"where": {
+"red": [
+"137ef"
+],
+"green": [
+"137ef"
+],
+"blue": [
+"12e93"
+],
+"yellow": [
+"11a60"
+]
+}
+},
+{
+"id": 44,
+"ja": "じょうたい／",
+"en": "Status÷",
+"where": {
+"red": [
+"13804"
+],
+"green": [
+"13804"
+],
+"blue": [
+"12ea8"
+],
+"yellow": [
+"11a75"
+]
+}
+},
+{
+"id": 45,
+"ja": "ふつう",
+"en": "Normal",
+"where": {
+"red": [
+"1380b"
+],
+"green": [
+"1380b"
+],
+"blue": [
+"12eaf"
+],
+"yellow": [
+"11a7c",
+"434e9"
+]
+}
+},
+{
+"id": 46,
+"ja": "こうげき/ぼうぎょ/すばやさ/とくしゅ",
+"en": "Attack/Defense/Speed/Special",
+"where": {
+"red": [
+"13882"
+],
+"green": [
+"13882"
+],
+"blue": [
+"12f26"
+],
+"yellow": [
+"11af1",
+"e9cef"
+]
+}
+},
+{
+"id": 47,
+"ja": "けいけんち／/あと",
+"en": "Experience÷/Needs",
+"where": {
+"red": [
+"139f3"
+],
+"green": [
+"139f3"
+],
+"blue": [
+"13097"
+],
+"yellow": [
+"11c61"
+]
+}
+},
+{
+"id": 48,
+"ja": "おぼえられる",
+"en": "Can Learn",
+"where": {
+"red": [
+"13ad1"
+],
+"green": [
+"13ad1"
+],
+"blue": [
+"13175"
+],
+"yellow": [
+"11d55"
+]
+}
+},
+{
+"id": 49,
+"ja": "おぼえられない",
+"en": "Can't Learn",
+"where": {
+"red": [
+"13ad8"
+],
+"green": [
+"13ad8"
+],
+"blue": [
+"1317c"
+],
+"yellow": [
+"11d5c"
+]
+}
+},
+{
+"id": 50,
+"ja": "つかえる",
+"en": "Can Use",
+"where": {
+"red": [
+"13b36"
+],
+"green": [
+"13b36"
+],
+"blue": [
+"131da"
+],
+"yellow": [
+"11dba"
+]
+}
+},
+{
+"id": 51,
+"ja": "つかえない",
+"en": "Can't Use",
+"where": {
+"red": [
+"13b3b"
+],
+"green": [
+"13b3b"
+],
+"blue": [
+"131df"
+],
+"yellow": [
+"11dbf"
+]
+}
+},
+{
+"id": 52,
+"ja": "なまえ／/おこづかい／/プレイじかん／",
+"en": "Name÷/Money÷/Time÷",
+"where": {
+"red": [
+"12086"
+],
+"green": [
+"12086"
+],
+"blue": [
+"13aa3"
+],
+"yellow": [
+"12674"
+]
+}
+},
+{
+"id": 53,
+"ja": "あなたの　かち",
+"en": "You Win!",
+"where": {
+"red": [
+"13d66"
+],
+"green": [
+"13d66"
+],
+"blue": [
+"13d73"
+],
+"yellow": [
+"13d5c"
+]
+}
+},
+{
+"id": 54,
+"ja": "あなたの　まけ",
+"en": "You Lose",
+"where": {
+"red": [
+"13d6e"
+],
+"green": [
+"13d6e"
+],
+"blue": [
+"13d7b"
+],
+"yellow": [
+"13d64"
+]
+}
+},
+{
+"id": 55,
+"ja": "　　ひきわけ",
+"en": "__Draw",
+"where": {
+"red": [
+"13d76"
+],
+"green": [
+"13d76"
+],
+"blue": [
+"13d83"
+],
+"yellow": [
+"13d6c"
+]
+}
+},
+{
+"id": 56,
+"ja": "じてんしゃ　1000000円/かわない",
+"en": "Bicycle 1000000¥/Don't Buy",
+"where": {
+"red": [
+"1dca0"
+],
+"green": [
+"1dca0"
+],
+"blue": [
+"1dca0"
+],
+"yellow": [
+"1dd4b"
+]
+}
+},
+{
+"id": 57,
+"ja": "イーブイ/ブースター/サンダース/シャワーズ/みるのを　やめる",
+"en": "@Eevee/@Booster/@Thunders/@Showers/Stop Looking",
+"where": {
+"red": [
+"1fee7"
+],
+"green": [
+"1fee7"
+],
+"blue": [
+"1fee8"
+],
+"yellow": [
+"1ff18"
+]
+}
+},
+{
+"id": 58,
+"ja": "だれかの　パソコン",
+"en": "Someone's PC",
+"where": {
+"red": [
+"200c3"
+],
+"green": [
+"200c3"
+],
+"blue": [
+"2148b"
+],
+"yellow": [
+"21438"
+]
+}
+},
+{
+"id": 59,
+"ja": "マサキの　パソコン",
+"en": "Masaki's PC",
+"where": {
+"red": [
+"200ca"
+],
+"green": [
+"200ca"
+],
+"blue": [
+"21492"
+],
+"yellow": [
+"2143f"
+]
+}
+},
+{
+"id": 60,
+"ja": "の　パソコン",
+"en": "'s PC",
+"where": {
+"red": [
+"200cd",
+"200d1"
+],
+"green": [
+"200cd",
+"200d1"
+],
+"blue": [
+"21499"
+],
+"yellow": [
+"21446",
+"2144e"
+]
+}
+},
+{
+"id": 61,
+"ja": "オーキドの　パソコン",
+"en": "Okido's PC",
+"where": {
+"red": [
+"200d5"
+],
+"green": [
+"200d5"
+],
+"blue": [
+"2149d"
+],
+"yellow": [
+"2144a"
+]
+}
+},
+{
+"id": 62,
+"ja": "ポケモン　リーグ",
+"en": "Pokémon League",
+"where": {
+"red": [
+"200dd"
+],
+"green": [
+"200dd"
+],
+"blue": [
+"214a5"
+],
+"yellow": [
+"21452"
+]
+}
+},
+{
+"id": 63,
+"ja": "スイッチを　きる",
+"en": "Switch Off",
+"where": {
+"red": [
+"200e6"
+],
+"green": [
+"200e6"
+],
+"blue": [
+"214ae"
+],
+"yellow": [
+"2145b"
+]
+}
+},
+{
+"id": 64,
+"ja": "ポケモンを　つれていく/ポケモンを　あずける/ポケモンを　にがす/ボックスを　かえる/さようなら",
+"en": "Take Pokémon/Leave Pokémon/Release Pokémon/Change Box/Goodbye",
+"where": {
+"red": [
+"202f2"
+],
+"green": [
+"202f2"
+],
+"blue": [
+"216ba"
+]
+}
+},
+{
+"id": 65,
+"ja": "ポケモンを　つれていく/ポケモンを　あずける/ポケモンを　にがす/ボックスを　かえる/ボックスを　プリント/さようなら",
+"en": "Take Pokémon/Leave Pokémon/Release Pokémon/Change Box/Print Box/Goodbye",
+"where": {
+"yellow": [
+"216f3"
+]
+}
+},
+{
+"id": 66,
+"ja": "いまのボックス",
+"bank": 8,
+"en": "Current Box",
+"where": {
+"red": [
+"2031a"
+],
+"green": [
+"2031a"
+],
+"blue": [
+"216e2"
+],
+"yellow": [
+"21726"
+]
+}
+},
+{
+"id": 67,
+"ja": "いまのボックス",
+"bank": 28,
+"en": "Current~Box",
+"where": {
+"red": [
+"73e94"
+],
+"green": [
+"73e94"
+],
+"blue": [
+"73e89"
+],
+"yellow": [
+"73978"
+]
+}
+},
+{
+"id": 68,
+"ja": "あずける",
+"en": "Leave",
+"where": {
+"red": [
+"203d0"
+],
+"green": [
+"203d0"
+],
+"blue": [
+"21798"
+],
+"yellow": [
+"217db"
+]
+}
+},
+{
+"id": 69,
+"ja": "ひきとる",
+"en": "Take",
+"where": {
+"red": [
+"203d5"
+],
+"green": [
+"203d5"
+],
+"blue": [
+"2179d"
+],
+"yellow": [
+"217e0"
+]
+}
+},
+{
+"id": 70,
+"ja": "つよさをみる/キャンセル",
+"en": "Stats/Cancel",
+"where": {
+"red": [
+"203da"
+],
+"green": [
+"203da"
+],
+"blue": [
+"217a2"
+],
+"yellow": [
+"217e5"
+]
+}
+},
+{
+"id": 71,
+"ja": "3まい/2まい/1まい",
+"en": "×3/×2/×1",
+"where": {
+"red": [
+"37510"
+],
+"green": [
+"37510"
+],
+"blue": [
+"37470"
+],
+"yellow": [
+"37694"
+]
+}
+},
+{
+"id": 72,
+"ja": "どのわざを/ものまねする?",
+"en": "_Mimic which move?~__________________~__________________~__________________",
+"where": {
+"red": [
+"3d4e9"
+],
+"green": [
+"3d4e9"
+],
+"blue": [
+"3d4e6"
+],
+"yellow": [
+"3d5e3"
+]
+}
+},
+{
+"id": 73,
+"ja": "ふうじられている!",
+"en": "Disabled",
+"where": {
+"red": [
+"3d694"
+],
+"green": [
+"3d694"
+],
+"blue": [
+"3d691"
+],
+"yellow": [
+"3d801"
+]
+}
+},
+{
+"id": 74,
+"ja": "わざタイプ",
+"en": "Type÷",
+"where": {
+"red": [
+"3d69e"
+],
+"green": [
+"3d69e"
+],
+"blue": [
+"3d69b"
+],
+"yellow": [
+"3d80b"
+]
+}
+},
+{
+"id": 75,
+"ja": "ーーーーー",
+"en": "-----",
+"where": {
+"red": [
+"401d6"
+],
+"green": [
+"401d6"
+],
+"blue": [
+"401d4"
+],
+"yellow": [
+"402c3"
+]
+}
+},
+{
+"id": 76,
+"ja": "みつけたかず",
+"en": "Found",
+"where": {
+"red": [
+"40281"
+],
+"green": [
+"40281"
+],
+"blue": [
+"4027f"
+],
+"yellow": [
+"40241"
+]
+}
+},
+{
+"id": 77,
+"ja": "つかまえたかず",
+"en": "Caught",
+"where": {
+"red": [
+"40288"
+],
+"green": [
+"40288"
+],
+"blue": [
+"40286"
+],
+"yellow": [
+"40248"
+]
+}
+},
+{
+"id": 78,
+"ja": "もくじ",
+"en": "Contents",
+"where": {
+"red": [
+"40290"
+],
+"green": [
+"40290"
+],
+"blue": [
+"4028e"
+],
+"yellow": [
+"40250"
+]
+}
+},
+{
+"id": 79,
+"ja": "データをみる/なきごえ/ぶんぷをみる/やめる",
+"en": "Data/Cry/Area/Quit",
+"where": {
+"red": [
+"40294"
+],
+"green": [
+"40294"
+],
+"blue": [
+"40292"
+]
+}
+},
+{
+"id": 80,
+"ja": "データをみる/なきごえ/ぶんぷをみる/プリント/やめる",
+"en": "Data/Cry/Area/Print/Quit",
+"where": {
+"yellow": [
+"40254"
+]
+}
+},
+{
+"id": 81,
+"ja": "たかさ　　???m/おもさ　　???kg",
+"en": "Height ???m~Weight~______???kg",
+"where": {}
+},
+{
+"id": 82,
+"ja": "ポケモン",
+"bank": 16,
+"en": "_",
+"where": {
+"red": [
+"4043d"
+],
+"green": [
+"4043d"
+],
+"blue": [
+"4043a"
+],
+"yellow": [
+"4037d"
+]
+}
+},
+{
+"id": 83,
+"ja": "おこづかい",
+"en": "Money",
+"where": {
+"red": [
+"49e12"
+],
+"green": [
+"49e12"
+],
+"blue": [
+"49e0e"
+],
+"yellow": [
+"49d07"
+]
+}
+},
+{
+"id": 84,
+"ja": "コイン",
+"en": "Coins",
+"where": {
+"red": [
+"49e18",
+"53c5c"
+],
+"green": [
+"49e18",
+"53c5c"
+],
+"blue": [
+"376be",
+"49e14",
+"53c5e"
+],
+"yellow": [
+"49d0d",
+"53a6d"
+]
+}
+},
+{
+"id": 85,
+"ja": "　　　　　まい",
+"en": "_______",
+"where": {
+"red": [
+"49e24"
+],
+"green": [
+"49e24"
+],
+"blue": [
+"49e20"
+],
+"yellow": [
+"49d19"
+]
+}
+},
+{
+"id": 86,
+"ja": "　　　　まい",
+"en": "______",
+"where": {
+"red": [
+"53c60"
+],
+"green": [
+"53c60"
+],
+"blue": [
+"53c62"
+],
+"yellow": [
+"53a71"
+]
+}
+},
+{
+"id": 87,
+"ja": "いらない",
+"en": "No Thanks",
+"where": {
+"red": [
+"53c0b"
+],
+"green": [
+"53c0b"
+],
+"blue": [
+"53c0d"
+],
+"yellow": [
+"53a11"
+]
+}
+},
+{
+"id": 88,
+"ja": "ケーブルで　あそぶには/コロシアム/トレード　センター/よむ　の　やめる",
+"en": "Playing by Cable/Colosseum/Trade Center/Stop Reading",
+"where": {
+"red": [
+"5faa5"
+],
+"green": [
+"5faa5"
+],
+"blue": [
+"5faa5"
+],
+"yellow": [
+"5f8d3"
+]
+}
+},
+{
+"id": 89,
+"ja": "　ねむリ/　どく/　マヒ",
+"en": "_Sleep/_Poison/_Numb",
+"where": {
+"red": [
+"5fc50"
+],
+"green": [
+"5fc50"
+],
+"blue": [
+"5fc50"
+],
+"yellow": [
+"5fa80"
+]
+}
+},
+{
+"id": 90,
+"ja": "　やけど/　こおリ/　やめる",
+"en": "_Burn/_Frozen/_Quit",
+"where": {
+"red": [
+"5fc5d"
+],
+"green": [
+"5fc5d"
+],
+"blue": [
+"5fc5d"
+],
+"yellow": [
+"5fa8d"
+]
+}
+},
+{
+"id": 91,
+"ja": "でんどう　いリ　おめでとう!",
+"en": "Congratulations on~entering the Hall~of Fame!",
+"where": {
+"red": [
+"70790"
+],
+"green": [
+"70790"
+],
+"blue": [
+"70781"
+],
+"yellow": [
+"7026f"
+]
+}
+},
+{
+"id": 92,
+"ja": "　レべル／/タイプ1／/タイプ2／",
+"en": "Level÷~Type 1÷/Type 2÷",
+"where": {
+"red": [
+"70850"
+],
+"green": [
+"70850"
+],
+"blue": [
+"70841"
+],
+"yellow": [
+"70354"
+]
+}
+},
+{
+"id": 93,
+"ja": "プレイじかん",
+"en": "Play Time",
+"where": {
+"red": [
+"70910"
+],
+"green": [
+"70910"
+],
+"blue": [
+"70901"
+],
+"yellow": [
+"7041a",
+"e93a1"
+]
+}
+},
+{
+"id": 94,
+"ja": "のこった　おこづかい",
+"en": "Money Left",
+"where": {
+"red": [
+"70917"
+],
+"green": [
+"70917"
+],
+"blue": [
+"70908"
+],
+"yellow": [
+"70421"
+]
+}
+},
+{
+"id": 95,
+"ja": "の　すみか",
+"en": "'s Nest",
+"where": {
+"red": [
+"714f8"
+],
+"green": [
+"714f8"
+],
+"blue": [
+"714e7"
+],
+"yellow": [
+"7100e"
+]
+}
+},
+{
+"id": 96,
+"ja": "へ　とぶ",
+"en": "_",
+"where": {
+"red": [
+"715e2"
+],
+"green": [
+"715e2"
+],
+"blue": [
+"715d1"
+],
+"yellow": [
+"710ff"
+]
+}
+},
+{
+"id": 97,
+"ja": "　　　　",
+"bank": 28,
+"en": "Fly to~___________________",
+"where": {
+"red": [
+"715e7"
+],
+"green": [
+"715e7"
+],
+"blue": [
+"715d6"
+],
+"yellow": [
+"71104"
+]
+}
+},
+{
+"id": 98,
+"ja": "　せいそくち　ふめい",
+"en": "Habitat Unknown",
+"where": {
+"red": [
+"717e9"
+],
+"green": [
+"717e9"
+],
+"blue": [
+"717d8"
+],
+"yellow": [
+"71304"
+]
+}
+},
+{
+"id": 99,
+"ja": "ボックス1/ボックス2/ボックス3/ボックス4/ボックス5/ボックス6/ボックス7/ボックス8",
+"en": "Box 1/Box 2/Box 3/Box 4/Box 5/Box 6/Box 7/Box 8",
+"where": {
+"red": [
+"73e64"
+],
+"green": [
+"73e64"
+],
+"blue": [
+"73e59"
+],
+"yellow": [
+"73948"
+]
+}
+},
+{
+"id": 100,
+"ja": "おいしいみず　200円/サイコソーダ　300円/ミックスオレ　350円/いらない",
+"en": "Tasty Water  200¥/Psycho Soda  300¥/Mix au Lait  350¥/No Thanks",
+"where": {
+"red": [
+"74f01"
+],
+"green": [
+"74f01"
+],
+"blue": [
+"74f01"
+],
+"yellow": [
+"74f0c"
+]
+}
+},
+{
+"id": 101,
+"ja": "だい　　　かい　でんどういリ",
+"en": "Hall of Fame~No",
+"where": {
+"red": [
+"77d3b"
+],
+"green": [
+"77d3b"
+],
+"blue": [
+"77d3e"
+],
+"yellow": [
+"77ba3"
+]
+}
+}
+]

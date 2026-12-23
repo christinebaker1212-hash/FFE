@@ -1,0 +1,106 @@
+"""Apply a list of code changes written for one game (the reference) to it and its sister games."""
+import re,os,asm
+def syntax(i):
+    """disassembly notation (hexadecimal without prefix) -> assembler"""
+    i=i.strip()
+    if re.match(r'(add|sbc|adc) hl,(bc|de|hl|sp)$',i) or i.startswith(('db ','dw ','.')) or i.endswith(':'): return i
+    i=re.sub(r'\[([0-9a-f]{4})\]',r'[$\1]',i)
+    i=re.sub(r'(?<=,)([0-9a-f]{4}|[0-9a-f]{2})$',r'$\1',i)
+    i=re.sub(r'^(call|jp|jr|sub|and|xor|or|cp|add|adc|sbc) ([0-9a-f]{4}|[0-9a-f]{2})$',lambda m:m[1]+' $'+m[2],i)
+    i=re.sub(r'^(sub|and|xor|or|cp) (\$[0-9a-f]{2})$',r'\1 a,\2',i)
+    return i
+class Layout:
+    def __init__(s,build,path):
+        s.b=build; s.map={}; s.warn=[]
+        s.helps={}; s.items=[]; cur=None
+        for n,l in enumerate(open(path),1):
+            l=l.split('#')[0].rstrip()
+            if cur is not None:
+                if l.strip()=='end': cur=None
+                elif l.strip(): cur.append(l)
+                continue
+            if not l.strip(): continue
+            t=l.split()
+            if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur)
+            elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
+            elif t[0]=='raw': s.items.append((n,'raw',t[1],t[2],t[4]))
+            else:
+                m=re.match(r'(?:\{([\w,]+)\} )?(\S+) (.*?) => (.*)$',l); assert m,(n,l)
+                if m[1] and build.game not in m[1].split(','): continue
+                s.items.append((n,'code',m[2],m[3],m[4]))
+    def place(s,a,n=24):
+        b,x=(int(v,16) for v in a.split(':')); return b,x
+    def ins(s,text,pc,defs):
+        """list of (bytes, operand address or None)"""
+        out=[]
+        for i in text.split(';'):
+            c,_=asm.assemble(syntax(i),pc,defs); op=c[0]
+            out.append((bytes(c),len(c)==3 and op!=0xcb)); pc+=len(c)
+        return out
+    def run(s):
+        """changes in place; returns helper sources to be placed"""
+        B=s.b; todo=[]
+        for it in s.items:
+            n,kind,a=it[:3]; b,x=s.place(a)
+            try:
+                if kind=='raw':
+                    old=bytes.fromhex(it[3]); r=[i for i in range(len(B.src)) if B.src.startswith(old,i)] if B.game not in('red','gold') else [b*0x4000+(x&0x3fff) if b else x]
+                    r=[i for i in r if i//0x4000==b or len(r)==1]; assert len(r)==1,('raw',len(r)); B.put(r[0],bytes.fromhex(it[4]),'layout %d'%n,old); continue
+                dummy={k:0x4000 for k in s.helps}
+                if kind=='asm':
+                    b2,y=s.place(it[3]); o=B.find(b,x,24); room=y-x
+                    todo.append((n,o,'\n'.join(syntax(l) for l in it[4]),room)); continue
+                old=s.ins(it[3],x,dummy); size=sum(len(c) for c,_ in old)
+                o=B.locate(b,x,size); p=o; mp={}
+                for c,wide in old:
+                    t=B.src[p:p+len(c)]
+                    if t!=c:
+                        v=c[1]|c[2]<<8 if wide else 0; w=t[1]|t[2]<<8 if wide else 0
+                        assert wide and t[0]==c[0] and not 0xc3a0<=v<0xc508,'%s: found %s at %x, not %s'%(it[3],t.hex(),p,c.hex())
+                        if s.map.setdefault(v,w)!=w: s.warn.append('line %d: %04x is %04x and %04x'%(n,v,s.map[v],w))
+                        mp[v]=w
+                    elif wide:
+                        v=c[1]|c[2]<<8; s.map.setdefault(v,v); mp[v]=v
+                    p+=len(c)
+                todo.append((n,o,(it[4],x,mp,size),None))
+            except AssertionError as e: raise AssertionError('layout line %d: %s'%(n,e))
+        s.todo=todo
+    def operand(s,v,mp={}):
+        if 0xc3a0<=v<0xc508 or v<0x100 or v>=0xff80: return v
+        if v in mp: return mp[v]
+        if v in s.map: return s.map[v]
+        if s.b.game in('red','gold'): return v
+        k=s.b.operand(v)
+        if k is None: s.warn.append('no address for %04x'%v); return v
+        s.map[v]=k; return k
+    def fix(s,src,mp={}):
+        src=re.sub(r'\[(\w+):(\w+)\]',lambda m:'$%04x'%(0x4000+s.b.locate(int(m[1],16),int(m[2],16),20)%0x4000 if int(m[1],16) else s.b.locate(0,int(m[2],16),20)),src)
+        def one(l):
+            if re.match(r'\s*(ld|call|jp)\b',l): return re.sub(r'\$([0-9a-f]{4})',lambda m:'$%04x'%s.operand(int(m[1],16),mp),l)
+            return l
+        return '\n'.join(one(l) for l in src.split('\n'))
+    def finish(s):
+        B=s.b; defs=dict(B.defs)
+        src={}
+        for k,(b,lines) in s.helps.items():
+            t='\n'.join(re.sub(r'\[(\w+):(\w+)\]',lambda m:'['+m[1]+'~'+m[2]+']',l) if 0 else l for l in lines)
+            src[k]='\n'.join(l if '[' in l and re.search(r'\[\w+:\w+\]',l) else syntax(l) for l in lines)
+        used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
+        for k in src:
+            if not re.search(r'\b%s\b'%k,used): continue
+            b=s.helps[k][0]; t=s.fix(src[k]); c,_=asm.assemble(t,0x4000,dict(defs,**{j:0x4000 for j in src}))
+            o=B.alloc(b,len(c)); a=o if b==0 else 0x4000+o%0x4000; defs[k]=a; src[k]=(t,a,o,len(c))
+        for k,v in src.items():
+            if isinstance(v,tuple): c,_=asm.assemble(v[0],v[1],defs); assert len(c)==v[3]; B.put(v[2],c,'helper '+k)
+        for n,o,what,room in s.todo:
+            if room is not None:
+                c,_=asm.assemble(s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
+                B.put(o,c+bytes(room-len(c)),'layout %d'%n); continue
+            text,x,mp,size=what; out=b''; pc=x
+            for i in text.split(';'):
+                t=syntax(i)
+                if t.split()[0]!='jr': t=s.fix(t,mp)
+                c,_=asm.assemble(t,pc,defs); out+=bytes(c); pc+=len(c)
+            assert len(out)==size,'layout line %d: %d bytes for %d'%(n,len(out),size)
+            B.put(o,out,'layout %d'%n)
+        s.defs=defs

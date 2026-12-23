@@ -1,0 +1,249 @@
+# Screen layouts of the Generation 1 games: code changes at addresses of Red (Rev 1).
+#   bank:address  old instructions => new instructions        (looked up in the other games)
+#   help bank name / instructions / end                       (new routine in the padding of that bank)
+# numbers are hexadecimal; C3A0 + 20*y + x is the screen position x,y
+
+# main menu: 16 letters
+1:5907 ld hl,c3a0 ; ld b,06 ; ld c,0d => ld hl,c3a0 ; ld b,06 ; ld c,10
+1:591c ld hl,c3a0 ; ld b,04 ; ld c,0d => ld hl,c3a0 ; ld b,04 ; ld c,10
+# link menu
+1:59f2 ld hl,c470 ; ld b,06 ; ld c,0a => ld hl,c46c ; ld b,06 ; ld c,0e
+1:59ff ld hl,c49a => ld hl,c496
+1:5a12 ld [hl+],a ; ld a,09 ; ld [hl+],a => ld [hl+],a ; ld a,05 ; ld [hl+],a
+1:5a9d ld [c499],a ; ld a,c ; ld [c4c1],a ; ld a,d ; ld [c4e9],a => ld [c495],a ; ld a,c ; ld [c4bd],a ; ld a,d ; ld [c4e5],a
+# record of the saved game: four rows
+1:5baf ld hl,c430 ; ld b,08 ; ld c,0d => ld hl,c42c ; ld b,05 ; ld c,12
+1:5bb9 ld hl,c459 => ld hl,c455
+1:5bc2 ld hl,c461 => ld hl,c460
+1:5bcb ld hl,c48a => ld hl,c479
+1:5bd1 ld hl,c4b1 => ld hl,c48c
+1:5bd7 ld hl,c4d8 => ld hl,c49d
+1:5be9 ld hl,c3a5 ; ld b,08 ; ld c,0d => ld hl,c3a0 ; ld b,05 ; ld c,12
+1:5bf9 ld hl,c3ce => ld hl,c3c9
+1:5c02 ld hl,c3d5 => ld hl,c3d4
+1:5c0b ld hl,c3ff => ld hl,c3ed
+1:5c11 ld hl,c426 => ld hl,c400
+1:5c17 ld hl,c44d => ld hl,c411
+# settings: the three speeds are at columns 1, 6 and 13
+1:5d81 cp a,01 ; jr z,5d92 ; sub a,07 => call SpeedLeft ; nop ; nop ; nop
+1:5d8c cp a,0f ; jr z,5d92 ; add a,07 => call SpeedRight ; nop ; nop ; nop
+help 1 SpeedLeft
+ cp a,0d
+ ld a,06
+ ret z
+ ld a,01
+ ret
+end
+help 1 SpeedRight
+ cp a,01
+ ld a,06
+ ret z
+ ld a,0d
+ ret
+end
+raw 1:5e7f 0f0508030101 => 0d0506030101
+# start menu
+1:7273 ld hl,c3ac ; ld b,0c ; ld c,06 => ld hl,c3a5 ; ld b,0c ; ld c,0d
+1:7287 ld a,0d => ld a,06
+1:729e ld hl,c3d6 => ld hl,c3cf
+# name lists
+1:69b3 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,09
+# the name of a Pokémon that gets a nickname
+1:684f add hl,bc ; ld [hl],c9 => add hl,bc ; ld [hl],7f
+# menu of a Pokémon in the party
+1:79e8 ld hl,c487 ; ld b,05 ; ld c,07 ; call 03d2 ; call 0eab ; jr 7a44 => ld hl,c486 ; ld b,05 ; ld c,08 ; call 03d2 ; jp PartyMenu ; nop ; nop
+help 1 PartyMenu
+ call [1:79f0]
+ ld hl,c49c
+ jp [1:7a47]
+end
+1:79f0 ld hl,c487 ; ld b,05 ; ld c,07 => ld hl,c47e ; ld b,05 ; ld c,10
+1:7a0b ld hl,c49d => ld hl,c494
+1:7a44 ld hl,c49d => nop ; nop ; nop
+4:5b5c ld a,0c ; ld [hl+],a => call PartyCursor
+help 4 PartyCursor
+ ld a,b
+ cp a,03
+ ld a,0b
+ jr c,.a
+ ld a,03
+.a:
+ ld [hl+],a
+ ret
+end
+# item PC
+1:7bcc ld hl,c3a0 ; ld b,08 ; ld c,0a => ld hl,c3a0 ; ld b,08 ; ld c,0c
+# list window: names (13 letters, two rows), number, price or level in the second row
+0:1766 ld a,ed ; ld [c3f5],a => ld a,ed ; ld [c3e1],a
+0:1774 ld hl,c3f5 => ld hl,c3e1
+0:173f ld a,04 ; ld [cc24],a => ld a,03 ; ld [cc24],a
+0:197e ld hl,c3f6 => ld hl,c3e2
+0:19e0 ld bc,0006 ; add hl,bc ; ld c,83 ; call 2fb2 => ld bc,001c ; add hl,bc ; ld c,82 ; call ItemPrice
+0:1a27 ld bc,0006 ; add hl,bc ; call 2ef0 => ld bc,001a ; add hl,bc ; call 2ef0
+0:1a49 ld bc,0009 ; add hl,bc ; ld a,f1 => ld bc,001d ; add hl,bc ; ld a,f1
+0:1a86 ld bc,fff8 ; add hl,bc ; ld a,ee => ld bc,000c ; add hl,bc ; ld a,ee
+4:5e23 ld a,7f ; ld [c3f5],a ; ld [c41d],a ; ld [c445],a ; ld [c46d],a => ld a,7f ; ld [c3e1],a ; ld [c409],a ; ld [c431],a ; ld [c459],a
+# status, first page
+4:7726 ld hl,c472 ; ld de,77ef => ld hl,c45e ; ld de,77ef
+4:7748 ld hl,c428 ; ld de,780b => ld hl,c424 ; ld de,780b
+4:773d ld hl,c428 ; ld de,cf83 => ld hl,c424 ; ld de,cf83
+4:7751 ld hl,c422 ; ld de,7804 => ld hl,c40e ; ld de,7804
+4:775a ld hl,c3c4 => ld hl,c3d8
+4:777a ld hl,c477 => ld hl,c473
+4:778a ld hl,c3bf => ld hl,c3bc
+4:7798 ld hl,c4ee => ld hl,c4ec
+4:7837 ld hl,c469 ; ld bc,0005 => ld hl,c455 ; ld bc,0019
+4:784c ld hl,c3fb ; ld bc,0004 => ld hl,c3e7 ; ld bc,0018
+# second page
+4:78d6 ld hl,c46a => ld hl,c456
+4:7965 ld hl,c412 ; ld [hl],e5 ; ld hl,c426 ; ld [hl],c3 => ld hl,c427 ; ld [hl],a8 ; ld hl,c426 ; ld [hl],ad
+4:798b ld hl,c41f => ld hl,c41e
+4:7996 ld hl,c3ab ; call 79fd ; ld hl,c3bf ; call 79fd => ld hl,c3bc ; call 79fd ; ld hl,c3bc ; call 79fd
+4:79a7 ld hl,c3bf => ld hl,c3bc
+4:79fd ld bc,0005 => ld bc,000b
+# party list: name and level, below them strength and the line
+4:7a2f ld hl,c3b7 => ld hl,c3a3
+4:7a66 push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; dec hl ; dec hl ; dec hl ; ld a,ec ; ld [hl+],a ; inc hl ; inc hl => push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; call PartySwap ; nop ; nop ; nop ; nop ; nop
+help 4 PartySwap
+ push hl
+ ld bc,0011
+ add hl,bc
+ ld [hl],ec
+ pop hl
+ ret
+end
+4:7a88 push hl ; ld bc,fff1 => push hl ; ld bc,000e
+4:7a94 push hl ; ld bc,fff4 => push hl ; ld bc,0015
+4:7ab5 push hl ; ld bc,0009 => push hl ; ld bc,0015
+4:7abe pop hl ; ld bc,0005 => pop hl ; ld bc,000b
+4:7b28 pop hl ; push hl ; ld bc,0009 => pop hl ; push hl ; ld bc,0015
+# trainer card
+4:6047 ld hl,c45a ; ld de,609a => ld hl,c456 ; ld de,609a
+4:6053 ld hl,c3ce => ld hl,c3cf
+4:6069 ld hl,c421 => ld hl,c41f
+# battle: names in the row above the level
+f:4ff2 push de => ret
+f:4ed4 ld hl,c44a ; call 4ff2 ; call 0405 ; push bc => ld hl,c435 ; call 0405 ; ld bc,c44f ; push bc
+f:4f5a ld hl,c3b6 ; call 4ff2 ; call 0405 ; ld h,b ; ld l,c => ld hl,c3a1 ; call 0405 ; ld hl,c3bb ; nop ; nop
+# battle menu
+f:504e ld hl,c4c2 => ld hl,c4bd
+f:5057 ld hl,c4c7 => ld hl,c4c5
+f:508c ld [c4c7],a ; ld [c4ef],a ; ld b,0a => ld [c4c5],a ; ld [c4ed],a ; ld b,05
+f:50cb ld [c4c2],a ; ld [c4ea],a ; ld b,0f => ld [c4bd],a ; ld [c4e5],a ; ld b,0d
+# moves in battle: one row each
+f:53a4 ld hl,c440 ; ld b,08 ; ld c,08 ; ld a,[ccdb] ; cp a,02 ; jr nz,53b9 ; ld hl,c44a ; ld b,08 ; ld c,08 => ld hl,c490 ; ld b,04 ; ld c,12 ; ld a,[ccdb] ; and a,a ; nop ; jr z,53b9 ; ld hl,c418 ; ld b,04 ; ld c,12
+f:53bc ld hl,c46a ; ld a,[ccdb] ; cp a,02 ; jr nz,53c9 ; ld hl,c474 => ld hl,c4a6 ; ld a,[ccdb] ; and a,a ; nop ; jr z,53c9 ; ld hl,c42e
+f:53d8 ld b,0b ; ld hl,cc24 ; ld a,08 ; ld [hl+],a => ld b,01 ; ld hl,cc24 ; call MovesTop
+help f MovesTop
+ ld a,[ccdb]
+ and a,a
+ ld a,0c
+ jr z,.a
+ ld a,06
+.a:
+ ld [hl+],a
+ ret
+end
+f:5429 ld hl,c4c3 => ld hl,c4a5
+f:5446 ld hl,c469 ; dec a ; ld bc,0028 => ld hl,c4a5 ; dec a ; ld bc,0014
+f:55f8 ld hl,c499 ; ld b,04 ; ld c,09 => ld hl,c440 ; ld b,03 ; ld c,08
+f:5613 ld hl,c4d6 ; ld de,5694 => ld hl,c469 ; ld de,5694
+f:5657 ld hl,c4d6 ; ld de,569e ; call 0405 ; ld hl,c4b4 ; ld [hl],f3 ; ld hl,c4ee ; ld [hl],f3 ; ld hl,c4b2 => ld hl,c455 ; ld de,569e ; call 0405 ; ld hl,c481 ; ld [hl],f3 ; ld hl,c481 ; ld [hl],f3 ; ld hl,c47f
+f:5676 ld hl,c4b5 => ld hl,c482
+f:5685 ld hl,c4ef => ld hl,c469
+0:3bd2 ld bc,0028 => call MenuPitch
+0:3be9 ld bc,0028 => call MenuPitch
+# status words of three letters
+0:2ed0 ld a,cb ; ld [hl+],a ; ld a,de ; ld [hl+],a ; ld [hl],bc => ld a,85 ; ld [hl+],a ; ld a,8d ; ld [hl+],a ; ld [hl],93
+asm 1e:4000 1e:403b
+ ld a,[de]
+ and 7f
+ ret z
+ push de
+ push bc
+ ld de,.words-3
+ ld b,05
+ add a,a
+.l:
+ inc de
+ inc de
+ inc de
+ dec b
+ jr z,.w
+ add a,a
+ jr nc,.l
+.w:
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[de]
+ ld [hl],a
+ pop bc
+ pop de
+ or a,h
+ ret
+.words:
+ db $8f,$80,$91,$85,$91,$99,$81,$91,$8d,$8f,$92,$8d,$92,$8b,$8f
+end
+# types: the second label is one row above its value
+9:7def ld a,7f ; ld bc,0011 ; add hl,bc ; ld [hl],a ; inc bc ; add hl,bc ; ld bc,0005 => ld a,7f ; ld bc,0013 ; add hl,bc ; nop ; nop ; nop ; ld bc,0007
+# encyclopedia list
+10:4108 ld hl,c44b ; ld b,08 ; ld c,07 => ld hl,c44d ; ld b,08 ; ld c,05
+10:4112 ld hl,c3aa ; ld [hl],71 ; ld hl,c3be => ld hl,c3ac ; ld [hl],71 ; ld hl,c3c0
+10:411b ld hl,c45e => ld hl,c460
+10:4149 ld hl,c3d4 => ld hl,c3d5
+10:4152 ld hl,c410 => ld hl,c411
+10:4164 ld hl,c475 => ld hl,c477
+10:409c ld a,0a ; ld [hl+],a ; ld a,0c => ld a,0a ; ld [hl+],a ; ld a,0e
+10:4186 ld hl,c3cd ; ld bc,0e05 => ld hl,c3c9 ; ld bc,0e0b
+10:418f ld hl,c3dd => ld hl,c3c9
+10:41e2 pop hl ; inc hl ; call 0405 => pop hl ; nop ; call DexName
+help 10 DexName
+ push de
+ ld de,0011
+ add hl,de
+ pop de
+ jp 0405
+end
+# encyclopedia entry
+10:4332 ld hl,c421 => ld hl,c420
+10:433e ld hl,c3d1 => ld hl,c3bc
+10:4356 ld hl,c3f9 => ld hl,c3e4
+10:4396 ld hl,c425 ; ld bc,0103 ; call 3c7d ; ld hl,c426 => ld hl,c426 ; ld bc,0103 ; call 3c7d ; ld hl,c427
+10:43e7 ld hl,c47d => ld hl,c469
+# PC
+8:4022 ld hl,c3a0 ; ld b,06 ; ld c,0d => ld hl,c3a0 ; ld b,06 ; ld c,0f
+8:402b ld hl,c3a0 ; ld b,0a ; ld c,0d => ld hl,c3a0 ; ld b,0a ; ld c,0f
+8:412a ld hl,c3a0 ; ld b,0a ; ld c,0c => ld hl,c3a0 ; ld b,0a ; ld c,10
+8:415e ld hl,c4c1 ; ld b,02 ; ld c,09 => ld hl,c4bd ; ld b,02 ; ld c,0d
+8:4172 ld hl,c4ea => ld hl,c4e6
+1c:7e1c ld a,[d51f] ; and a,7f ; add a,f7 ; ld [c3d1],a ; ld hl,c3c9 => ld a,[d51f] ; and a,7f ; add a,f7 ; ld [c3d1],a ; ld hl,c3b5
+# hall of fame
+1c:4747 ld hl,c4a6 ; ld b,03 ; ld c,0e => ld hl,c4a4 ; ld b,03 ; ld c,12
+1c:4751 ld hl,c4cf => ld hl,c4b9
+1c:4817 ld hl,c3dc ; ld b,08 ; ld c,09 => ld hl,c3dc ; ld b,08 ; ld c,0b
+1c:482a ld hl,c406 => ld hl,c405
+1c:4843 ld hl,c45a => ld hl,c456
+1c:4893 ld hl,c410 => ld hl,c411
+1d:7d1f ld hl,c4cf => ld hl,c4bb
+# maps
+1c:54e5 ld hl,c3b9 => ld h,b ; ld l,c ; nop
+# shops, prizes, counters
+7:5c63 ld hl,c3a0 ; ld b,04 ; ld c,0f => ld hl,c3a0 ; ld b,04 ; ld c,10
+7:7e85 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,0d
+1d:4e64 ld hl,c3dc ; ld b,08 ; ld c,0c => ld hl,c3dc ; ld b,08 ; ld c,12
+14:7adc ld a,04 ; ld [cc24],a => ld a,03 ; ld [cc24],a
+14:7b82 ld hl,c3f2 => ld hl,c3de
+14:7b91 ld hl,c41a => ld hl,c406
+14:7ba0 ld hl,c442 => ld hl,c42e
+14:7bb1 ld hl,c3f2 => ld hl,c3de
+14:7bc0 ld hl,c41a => ld hl,c406
+14:7bcf ld hl,c442 => ld hl,c42e
+14:7bd5 ld hl,c46a => ld hl,c456
+17:7a26 ld hl,c3a0 ; ld b,08 ; ld c,0c => ld hl,c3a0 ; ld b,08 ; ld c,11
+17:7b8a ld hl,c3a0 ; ld bc,0609 => ld hl,c3a0 ; ld bc,0612
+17:7b9c ld hl,c3ce => ld hl,c3d2
+17:7bc0 ld a,06 => ld a,0a

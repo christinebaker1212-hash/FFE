@@ -7,6 +7,7 @@ import sys,re,warnings
 warnings.filterwarnings('ignore')
 from pyboy import PyBoy
 from PIL import Image
+STUB=0xde80
 def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
     import tempfile,shutil,os
     t=tempfile.mkdtemp(); r=os.path.join(t,os.path.basename(rom)); shutil.copy(rom,r)
@@ -25,6 +26,14 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
         elif w.startswith('wr:'):
             a,v=w[3:].split('='); 
             for i,x in enumerate(bytes.fromhex(v)): p.memory[int(a,16)+i]=x
+        elif w.startswith('call:'):      # call:ADDR[,b=..,c=..,a=..]  a routine of bank 0, from WRAM
+            f=w[5:].split(','); r=dict((x.split('=')[0],int(x.split('=')[1],16)) for x in f[1:]); a=int(f[0],16); R=p.register_file
+            code=bytes([0,0xfb,0xf5,0xc5,0xd5,0xe5]); 
+            for k,op in(('b',6),('c',0xe),('d',0x16),('e',0x1e),('h',0x26),('l',0x2e),('a',0x3e)):
+                if k in r: code+=bytes([op,r[k]])
+            code+=bytes([0xcd,a&255,a>>8,0xf3,0xe1,0xd1,0xc1,0xf1,0xc9]); stub=STUB
+            for i,x in enumerate(code): p.memory[stub+i]=x
+            sp=R.SP-2; p.memory[sp]=R.PC&255; p.memory[sp+1]=R.PC>>8; R.SP=sp; R.PC=stub
         elif w.startswith('mash'):
             m=re.match(r'mash(s?)(b?):(\d+)(?::(\d+))?',w)
             for _ in range(int(m[3])):
