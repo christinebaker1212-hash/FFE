@@ -340,7 +340,7 @@
 {"id": "8001a7b8", "ja": "スクロールボタン\nデータの一覧をスクロールさせます。", "en": "Scroll Button\nScrolls the list of data.", "slot": 52, "ref": "ptr", "px": 250, "lines": 4},
 {"id": "8001a7ec", "ja": "オーケーボタン\nロードを開始する時に押します。", "en": "OK Button\nPress this to start loading.", "slot": 48, "ref": "ptr", "px": 250, "lines": 4},
 {"id": "8001a81c", "ja": "キャンセルボタン\nロードしないで終了する時に押します。", "en": "Cancel Button\nPress this to finish without loading.", "slot": 56, "ref": "ptr", "px": 250, "lines": 4},
-{"id": "8001a8d8", "ja": "しばらくおまちください", "en": "Please wait a moment.", "slot": 24, "ref": "code"},
+{"id": "8001a8d8", "ja": "しばらくおまちください", "en": "Ｐｌｅａｓｅ　ｗａｉｔ\n　　ａ　ｍｏｍｅｎｔ", "slot": 24, "ref": "code"},
 {"id": "8001ab8c", "ja": "ロード中・・・", "en": "Loading...", "slot": 16, "ref": "code"},
 {"id": "8001aba8", "ja": "ロード中　残り%2dブロック", "en": "Loading... Blocks Left: %2d", "slot": 28, "ref": "code"},
 {"id": "8001abc4", "ja": "ロード中　残り　０ブロック", "en": "Loading... Blocks Left:  0", "slot": 28, "ref": "code"},

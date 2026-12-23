@@ -52,7 +52,7 @@ for i in range(16): P.append((0x800a4de8+4*i,'.word rt2_blocks_%d'%i))
 SCRIPTS=[(0x800a336c,0x800a43e0),(0x800a4e28,0x800a58a8),(0x800a623c,0x800a641c)]
 LOCATE,PRINT=0x80090084,0x8008fb74
 # the same with the column set in line: li a1,column -> string
-INLINE={0x80056ed0:0x800192e4,0x80057924:0x800192e4,0x80057944:0x800190a0,0x800591c0:0x80019f1c,0x80059f24:0x8001a150,0x8005a00c:0x8001a16c,0x8005b478:0x8001a8d8,0x8005bf54:0x8001aba8}
+INLINE={0x80056ed0:0x800192e4,0x80057924:0x800192e4,0x80057944:0x800190a0,0x800591c0:0x80019f1c,0x80059f24:0x8001a150,0x8005a00c:0x8001a16c,0x8005bf54:0x8001aba8}
 COUNT=(18,9)           # "４ブロック必要です" -> "4 blocks."
 DYN={0x80057560:(26,24),0x8005a1b0:(0,0)}   # text made at run time
 SLOT=(24,20)           # "(メモリーカード差込口１)" -> "(Memory Card Slot 1)"
@@ -94,6 +94,7 @@ def columns(m,T,width=34):
     R=[(f+4,struct.pack('<I',0x24020000|x)) for f,(o,x,n) in out.items() if x!=o]
     for a,s in INLINE.items():
         w=m.u32(a); assert w>>16==0x2405,hex(a); x=shift(w&0xffff,cols(T[s][0]),cols(T[s][1])); R.append((a,struct.pack('<I',0x24050000|x)))
+    R.append((0x8005b478,struct.pack('<I',0x24050001)))     # "Please wait / a moment", full-width letters, 24 columns
     R.append((0x800591e0,struct.pack('<I',0x24050000|shift(8,*COUNT))))
     if __import__('os').environ.get('RT4_COLS'):
         for f,(o,x,n) in sorted(out.items()): print('%x col %d -> %d width %d centre %.1f'%(f,o,x,n,x+n/2))
