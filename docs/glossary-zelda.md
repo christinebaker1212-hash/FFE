@@ -129,3 +129,12 @@ Deku Nut shopkeepers end ッピ = "pi" · Zora royalty end ゾラ = "zora" · mo
 ウーラコクホウ Ura's National Treasure · すもぐりめいじん Master Diver · ゴロンちょうろう Goron Elder · 結界 barrier ·
 闇のしさい Priestess of Darkness · あいことばのへや Chamber of Secret Words · リペアワールド トロッコでボン Repair World: Mine Cart Boom ·
 ようせいのこな Fairy Powder · ドアのしゅうりだい door repair fee
+
+## Chapter of the Earth: places and people
+ねっこのダンジョン Root Dungeon · へびのなきがら Snake's Remains · どくがのすあな Poison Moth's Lair · りゅうのまうダンジョン Dungeon of the Dancing Dragon ·
+いっかくじゅうのどうくつ Unicorn's Cave · こだいのいせき Ancient Ruins · ぼうけん者のはか Adventurer's Tomb · 剣とたてのダンジョン Sword and Shield Dungeon ·
+ゴルゴンじょう / ゴルゴンのしろ Gorgon's Castle · しんでんあと Temple Ruins · まよいのもり Lost Woods · ホロドラムへいげん Holodrum Plain ·
+西 / 東の海がん Western / Eastern Coast · 水門かんり人 Floodgate Keeper · ホーリー Holly · インゴー Ingo · ふうしゃごや Windmill · とけいや Clock Shop ·
+ウーラ火山ちたい Ura Volcanic Zone · オタカラのもり Treasure Forest · ウーラぼち Ura Graveyard · ウーラ海がん Ura Coast · ヨーガン池 Lava Lake ·
+ウーラしげみ Ura Thicket · 春夏秋冬の塔 Spring / Summer / Autumn / Winter Tower · ウーラマーケット Ura Market · ヨウコウロ Smelter · かじや Smithy ·
+かんばんウーラ Signboard Ura · 四季のせいれい Spirits of the Seasons (Spirit of Spring, ...) · かいてんぎり Spin Slash · サブがめん subscreen

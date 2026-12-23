@@ -7328,7 +7328,7 @@
   "same": [],
   "off": "7BD40",
   "ja": "{09:01}ハートのかけら{09:00}を手に入れた!\n{0C:28}\n4つあつめれば\n{09:01}ハートのうつわ{09:00}が1つふえる!\nサブがめんでかくにんできるよ",
-  "en": "You got a {09:01}Piece of Heart{09:00}!\n{0C:28}\nCollect four of them and you gain one {09:01}Heart Vessel{09:00}! Check them on the sub-screen."
+  "en": "You got a {09:01}Piece of Heart{09:00}!\n{0C:28}\nCollect four of them and you gain one {09:01}Heart Vessel{09:00}! Check them on the subscreen."
  },
  {
   "id": "0418",
@@ -8188,7 +8188,7 @@
   "same": [],
   "off": "7C96E",
   "ja": "{0A:00}\n{09:03}レンヌのまち{09:00}の　{09:03}マカの木{09:00}に\nあいにいって　もらえるかい?{0C:18}\n{09:03}マカの木{09:00}は　この{09:03}ラブレンヌ{09:00}の\nまもりがみ\nきっと　なんとかしてくれるハズさ\nこのもりの　東のはずれには\n{09:03}ネールさまのいえ{09:00}が　あるんだ\nわたしゃ　しばらく\nそこに　いることにするよ",
-  "en": "{0A:00}, would you go and see the {09:03}Maka Tree{09:00} in {09:03}Renne Town{09:00} for me?{0C:18}\nThe {09:03}Maka Tree{09:00} is the guardian deity of {09:03}Labrenne{09:00}. I'm sure she'll find a way to help. On the eastern edge of this forest is {09:03}Lady Nayru's House{09:00}. I'll be staying there for a while."
+  "en": "{0A:00}, would you go and see the {09:03}Maka Tree{09:00} in {09:03}Renne Town{09:00} for me?{0C:18}\nThe {09:03}Maka Tree{09:00} is the guardian deity of {09:03}Labrenne{09:00}. I'm sure she'll find a way to help. On the eastern edge of this forest is Lady {09:03}Nayru's House{09:00}. I'll be staying there for a while."
  },
  {
   "id": "0518",
@@ -16700,7 +16700,7 @@
   "same": [],
   "off": "868E7",
   "ja": "{0C:23}3つの炎が　そろい\n「聖なるイケニエ」をささげたとき\n闇をさまよう大魔王が\nこのあかりを目ざし　よみがえる!",
-  "en": "{0C:23}When three flames are joined and we offer the \"sacrifice,\" the Great Demon King shall rise from the dark, by their light!"
+  "en": "{0C:23}When three flames are joined and we offer the \"sacrifice,\" the Demon King, lost in the dark, shall rise by their light!"
  },
  {
   "id": "2C1E",
@@ -17875,7 +17875,7 @@
   ],
   "off": "88537",
   "ja": "{0C:22}ワイは{09:03}ベラン{09:00}さま　いちのコブン\n{09:03}バイア{09:00}さまやー!!\n{09:03}ベラン{09:00}さまを　ジャマするヤツが\nおるらしいと　きいて　きてみれば\nこんな　おチビちゃん　ですやん!{0C:18}\nヨロシイ!\nワイが　かるーくもんだりまひょ!",
-  "en": "{0C:22}I'm {09:03}Lady Belan{09:00}'s number-one henchman, the great {09:03}Baia{09:00}!! I heard some punk was gettin' in {09:03}Lady Belan{09:00}'s way, so I come to have a look, an' it's just a little squirt!{0C:18}\nAll righty! I'll rough ya up a bit, nice an' easy!"
+  "en": "{0C:22}I'm Lady {09:03}Belan{09:00}'s number-one henchman, the great {09:03}Baia{09:00}!! I heard some punk was gettin' in Lady {09:03}Belan{09:00}'s way, so I come to have a look, an' it's just a little squirt!{0C:18}\nAll righty! I'll rough ya up a bit, nice an' easy!"
  },
  {
   "id": "3313",
@@ -17910,14 +17910,14 @@
   "same": [],
   "off": "88629",
   "ja": "{0C:38}イタタ・・・!{0C:18}\nあまく見てたら　エラい目に\nあってしもうた・・・\nこのことは　かえって\n{09:03}ベラン{09:00}さまに　ごホウコクや",
-  "en": "{0C:38}Owowow...!{0C:18}\nI took ya too lightly an' I paid for it... I'm goin' back an' tellin' {09:03}Lady Belan{09:00} all about this!"
+  "en": "{0C:38}Owowow...!{0C:18}\nI took ya too lightly an' I paid for it... I'm goin' back an' tellin' Lady {09:03}Belan{09:00} all about this!"
  },
  {
   "id": "3318",
   "same": [],
   "off": "8865F",
   "ja": "{0C:38}さ・・・さすがでおますなぁ・・・\nいちどならず　にどまでも・・・\n{09:03}ベラン{09:00}さま　{09:03}ゴルゴン{09:00}さま・・・\nすんまへん・・・\nほな　サイナラー!",
-  "en": "{0C:38}Y... Ya really are somethin'... Not just once, but twice, even...\n{09:03}Lady Belan{09:00}, {09:03}Lord Gorgon{09:00}... I'm real sorry... Welp, sayonara!"
+  "en": "{0C:38}Y... Ya really are somethin'... Not just once, but twice, even...\nLady {09:03}Belan{09:00}, {09:03}Lord Gorgon{09:00}... I'm real sorry... Welp, sayonara!"
  },
  {
   "id": "3319",
@@ -18123,7 +18123,7 @@
   "same": [],
   "off": "88B44",
   "ja": "世の中には　ふしぎな力をもった\n{09:01}ゆびわ{09:00}が　イッパイあるニョロ\nでも　その力をつかうには\n手に入れるだけじゃ、ダメニョロ{0C:18}\nかんていしてもらって\nその{09:01}ゆびわ{09:00}のもつ力を\n見きわめてからじゃないと\nつかえないニョロよ{0C:18}\nかんていは　そこの{09:03}カーノ{09:00}が\nやってくれるニョロ\nかんていしたら　リストから\n{09:01}ゆびわの小ばこ{09:00}に入れておくニョロ{0C:18}\nつかいたい{09:01}ゆびわ{09:00}は\nわすれずに　そうびするニョロ\nながくなったけど　いじょうニョロ{0C:18}\n{07:16}",
-  "en": "There are {09:01}Rings{09:00} in the world with mysterious powers, nyoro! But just getting them isn't enough to use them, nyoro.{0C:18}\nYou can't use a {09:01}Ring{09:00} until you get it appraised and find out what power it has, nyoro.{0C:18}\n{09:03}Kano{09:00} over there does the appraising, nyoro. Once it's appraised, put it in your {09:01}Ring Box{09:00} from the list, nyoro.{0C:18}\nDon't forget to equip a {09:01}Ring{09:00} to use it, nyoro. That was long, but that's all, nyoro.{0C:18}\n{07:16}"
+  "en": "There are {09:01}Rings{09:00} with mysterious powers in the world, nyoro! But just having them isn't enough, nyoro.{0C:18}\nYou can't use a {09:01}Ring{09:00} until you get it appraised and find out what power it has, nyoro.{0C:18}\n{09:03}Kano{09:00} over there does the appraising, nyoro. Once it's appraised, put it in your {09:01}Ring Box{09:00} from the list, nyoro.{0C:18}\nDon't forget to equip a {09:01}Ring{09:00} to use it, nyoro. That was long, but that's it, nyoro.{0C:18}\n{07:16}"
  },
  {
   "id": "340C",
@@ -18458,7 +18458,7 @@
   "same": [],
   "off": "893FA",
   "ja": "　　ゆびわうらないについて{0C:18}\n{09:03}ゆびわうらない{09:00}というのは\nあなたのゲームボーイカラーと\nトモダチのゲームボーイカラーを{0C:18}\nゲームボーイシリーズせんよう\nつうしんケーブルでつないで\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}をゲットする{09:03}うらない{09:00}です{0C:18}\nうらなう　ほうほうは\n2つのゲームボーイカラーを\nケーブルでつないでから\n{09:03}ブルースネーク{09:00}に\nはなしかけてください{0C:18}\n{09:03}うらない{09:00}がおわると\n2人のあいしょうに見あった\n{09:01}ゆびわ{09:00}がプレゼントされます{0C:18}\n　　　　ーちゅうい!!ー\n1人ではできません{0C:18}\nトモダチが　あそんだ\nカセットとでないと　できません{0C:18}\nほかにも　よもうか?\n　　{0C:10}よむ　{0C:10}よまない",
-  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's Game Boy Color{0C:18}\nare connected with a Link Cable made for the Game Boy series, and you get a {09:01}Ring{09:00} that matches how well the two of you get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you're both given a {09:01}Ring{09:00} that matches how well you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
+  "en": "{CENTER}About Ring Fortunes{0C:18}\nIn a {09:03}Ring Fortune{09:00}, your Game Boy Color and a friend's Game Boy Color{0C:18}\nare connected with a Link Cable made for the Game Boy series, and you get a {09:01}Ring{09:00} that matches how well you two get along.{0C:18}\nTo get your fortune, link the two Game Boy Colors by cable, then talk to {09:03}Blue Snake{09:00}.{0C:18}\nWhen the {09:03}Fortune{09:00} is done, you're both given a {09:01}Ring{09:00} that matches how well you get along.{0C:18}\n{CENTER}- Caution!! -\nIt can't be done alone.{0C:18}\nIt only works with a cartridge a friend has played.{0C:18}\nWill you read anything else?\n {0C:10}Read {0C:10}Don't read"
  },
  {
   "id": "343E",
@@ -19083,7 +19083,7 @@
   "same": [],
   "off": "897B0",
   "ja": "かいてんぎりが　はやくたまる",
-  "en": "Your spin attack charges faster."
+  "en": "Your Spin Slash charges faster."
  },
  {
   "id": "3497",
@@ -19258,7 +19258,7 @@
   "same": [],
   "off": "898D5",
   "ja": "かいてんぎりが\n2かいてんぎりになる",
-  "en": "Your spin attack turns into a double spin attack."
+  "en": "Your Spin Slash turns into a double Spin Slash."
  },
  {
   "id": "34B0",
@@ -19272,7 +19272,7 @@
   "same": [],
   "off": "898F0",
   "ja": "かいてんぎりのかわりに\n剣ビームが出る",
-  "en": "Fires a sword beam in place of a spin attack."
+  "en": "Fires a sword beam in place of a Spin Slash."
  },
  {
   "id": "34B2",
@@ -19475,21 +19475,21 @@
   "same": [],
   "off": "89BD4",
   "ja": "{0E:C7}へいわな世の中だからこそ\n心おきなく　おどれるゴロ!",
-  "en": "{0E:C7}We can dance to our hearts' content because the world's at peace, goro!"
+  "en": "{0E:C7}We can dance in peace since the world's at peace, goro!"
  },
  {
   "id": "350E",
   "same": [],
   "off": "89BEF",
   "ja": "{0E:C7}{09:03}ゴロゴロ山{09:00}では　ダンスのほかに\nマトあてが　大リュウコウ　ゴロ!",
-  "en": "{0E:C7}On {09:03}Mt. Goro-Goro{09:00}, besides dancing, target shooting's a huge hit, goro!"
+  "en": "{0E:C7}On {09:03}Mt. Goro-Goro{09:00}, targets are a hit too, goro!"
  },
  {
   "id": "350F",
   "same": [],
   "off": "89C0C",
   "ja": "{0E:C7}このあいだ　トロッコゲームで\nサイコウきろくを　出したゴロ!",
-  "en": "{0E:C7}The other day, I set a new record in the mine cart game, goro!"
+  "en": "{0E:C7}I set a new record in the mine cart game, goro!"
  },
  {
   "id": "3510",
@@ -19524,7 +19524,7 @@
   "same": [],
   "off": "89CDD",
   "ja": "{0E:C7}{09:03}ボスブリンようさい{09:00}を\nこわしてくれたゴロか?\nありがとうゴロ!{0C:18}\nこれで東の山にいる　ほかの\nゴロンたちに　あえるゴロ!",
-  "en": "{0E:C7}Did you smash up {09:03}Bossblin's Fortress{09:00}, goro? Thank you, goro!{0C:18}\nNow I can see the other Gorons on the east mountain, goro!"
+  "en": "{0E:C7}Did you smash {09:03}Bossblin's Fortress{09:00}, goro? Thanks, goro!{0C:18}\nNow I can see the Gorons on the east mountain, goro!"
  },
  {
   "id": "3515",
@@ -19538,7 +19538,7 @@
   "same": [],
   "off": "89D61",
   "ja": "{0E:C7}やぁゴロ!　あの{09:03}ボスブリン{09:00}たち\n気がつけば　{09:03}ゴロゴロ山{09:00}から\nいなくなっていたゴロ\nシンパイして　ソンしたゴロ",
-  "en": "{0E:C7}Hi, goro! {09:03}Bossblin{09:00} and his gang were gone from {09:03}Mt. Goro-Goro{09:00} before we knew it, goro. I worried for nothing, goro."
+  "en": "{0E:C7}Hi, goro! {09:03}Bossblin{09:00}'s gang was gone from {09:03}Mt. Goro-Goro{09:00} before I knew it! I worried for nothing, goro."
  },
  {
   "id": "3517",
@@ -19552,14 +19552,14 @@
   "same": [],
   "off": "89DA9",
   "ja": "{0E:C7}ゴロンの{09:01}キョーダイのあかし{09:00}を\nキチンと　もっているゴロ?\nいつ　いかなるときも\nだいじにしなきゃダメゴロ",
-  "en": "{0E:C7}Do you have your Goron {09:01}Brotherhood Badge{09:00} with you, goro? You've got to treasure it any time and any place, goro."
+  "en": "{0E:C7}Do you have your Goron {09:01}Brotherhood Badge{09:00}, goro? You've got to treasure it any time, any place, goro."
  },
  {
   "id": "3519",
   "same": [],
   "off": "89DD3",
   "ja": "{0E:C7}よう　キョーダイ!　きょうも\nげんきに　おどっているゴロ?",
-  "en": "{0E:C7}Hey, brother! Are you dancing your heart out today too, goro?"
+  "en": "{0E:C7}Hey, brother! Are you dancing hard today, goro?"
  },
  {
   "id": "351A",
@@ -19587,7 +19587,7 @@
   "same": [],
   "off": "89E45",
   "ja": "{0E:C7}世の中には　ゴロンのカゼに\nよくきく　{09:01}ヨウガンスープ{09:00}と\nいうスープがあるらしいゴロ\nいちど　のんでみたいゴロ",
-  "en": "{0E:C7}I hear there's a {09:01}Lava Soup{09:00} somewhere in the world that works great on Goron colds, goro. I'd like to try it once, goro."
+  "en": "{0E:C7}I hear there's a {09:01}Lava Soup{09:00} somewhere that works great on Goron colds, goro. I'd like to try it once, goro."
  },
  {
   "id": "351E",
@@ -19615,7 +19615,7 @@
   "same": [],
   "off": "89EEE",
   "ja": "{0E:C7}ここを出て　東へいったトコロでは\nゴロンダンスが　大はやりゴロ!\nうまくおどれないと　なかまに\n入れてもらえないゴロよ",
-  "en": "{0E:C7}Go out of here and east, and there the Goron Dance is all the rage, goro! If you can't dance it well, they won't let you join them, goro."
+  "en": "{0E:C7}Go out of here and east, and the Goron Dance is a hit, goro! If you can't dance it well, they won't let you join them, goro."
  },
  {
   "id": "3522",
@@ -19657,7 +19657,7 @@
   "same": [],
   "off": "89FBD",
   "ja": "{0E:C7}フードをかぶった　この人たちは\nいったい　ナニモノ　ゴロ?\nさっきも　ゴロンダンスのことを\nねっしんに　ききまわっていたゴロ",
-  "en": "{0E:C7}Just who are these people in the hoods, goro? They were going around asking about the Goron Dance before, too, and really keenly, goro."
+  "en": "{0E:C7}Who are these hooded people, goro? They kept asking about the Goron Dance before, and so keenly, goro."
  },
  {
   "id": "3528",
@@ -19685,7 +19685,7 @@
   ],
   "off": "8A0A2",
   "ja": "{0E:C7}おお　いつぞやの少年ゴロ!\nこんなトコロで　であうとは\nきぐうゴロ{0C:18}\nいまワシは　ゴロンぞくのための\n{09:01}あいことば{09:00}を　かんがえておるゴロ\nなにか　いいのはないゴロか?\n　　{0C:10}ある　{0C:10}ない",
-  "en": "{0E:C7}Ohh, it's the boy from back then, goro! What a coincidence to meet you in a place like this, goro.{0C:18}\nRight now, I'm thinking up a {09:01}secret word{09:00} for the Gorons, goro. Do you have a good one, goro?\n {0C:10}I do {0C:10}I don't"
+  "en": "{0E:C7}Ohh, it's the boy from before, goro! Fancy meeting you in a place like this, goro.{0C:18}\nI'm thinking up a {09:01}secret word{09:00} for the Gorons now, goro. Got a good one, goro?\n {0C:10}I do {0C:10}I don't"
  },
  {
   "id": "3531",
@@ -19811,84 +19811,84 @@
   "same": [],
   "off": "8A30A",
   "ja": "ひでん{09:01}勇者のワザ{09:00}　知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know the secret {09:01}Hero's Move{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know the secret {09:01}Hero's Move{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3601",
   "same": [],
   "off": "8A320",
   "ja": "{09:01}たて{09:00}のつかいかた　知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know how to use a {09:01}Shield{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know how to use a {09:01}Shield{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3602",
   "same": [],
   "off": "8A333",
   "ja": "{09:01}ふしぎの木の実{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about {09:01}Mysterious Fruit{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about {09:01}Mysterious Fruit{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3603",
   "same": [],
   "off": "8A33A",
   "ja": "{09:01}バクダン{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about {09:01}Bombs{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about {09:01}Bombs{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3604",
   "same": [],
   "off": "8A341",
   "ja": "{09:01}アイテム{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about {09:01}Items{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about {09:01}Items{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3605",
   "same": [],
   "off": "8A34C",
   "ja": "{09:01}地図{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about the {09:01}Map{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about the {09:01}Map{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3606",
   "same": [],
   "off": "8A357",
   "ja": "{09:01}セーブ{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about {09:01}Saving{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about {09:01}Saving{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3607",
   "same": [],
   "off": "8A361",
   "ja": "{09:01}いま{09:00}と{09:01}むかし{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about the {09:01}Present{09:00} and {09:01}Past{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know {09:01}Present{09:00} from {09:01}Past{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3608",
   "same": [],
   "off": "8A371",
   "ja": "{09:01}サブがめん{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about the {09:01}Subscreen{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about the {09:01}Subscreen{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "3609",
   "same": [],
   "off": "8A37A",
   "ja": "{09:01}ことわり{09:00}について知りたい?\n　　{0C:10}うん　{0C:10}べつに",
-  "en": "Want to know about the {09:01}Laws{09:00}?\n {0C:10}Yeah {0C:10}Not really"
+  "en": "Know about the {09:01}Laws{09:00}?\n {0C:10}Tell me {0C:10}No thanks"
  },
  {
   "id": "360A",
   "same": [],
   "off": "8A383",
   "ja": "勇気ある者だけが　つかえる\n勇者のワザ{0C:18}\n{09:01}剣{09:00}をもっているほうのボタンを\nおしつづけ　力を　ためるんだ\nためてから　ボタンを　はなせば\nかいてんぎりだ!!",
-  "en": "The Hero's Move, for the brave alone!{0C:18}\nHold down the button you have the {09:01}Sword{09:00} on and build up power. Let go of the button once it's built up, and it's a spin attack!!"
+  "en": "The Hero's Move, for the brave alone!{0C:18}\nHold down the button the {09:01}Sword{09:00} is on to build up power. Let go once it's built up, and it's a Spin Slash!!"
  },
  {
   "id": "360B",
   "same": [],
   "off": "8A3C6",
   "ja": "{09:01}たて{09:00}をもっているほうのボタンを\nおしつづければ、そのあいだ\nテキのこうげきを　ふせいだり\nはじいたりもできるんだ",
-  "en": "Hold down the button you have the {09:01}Shield{09:00} on, and for that long you can block or even bounce back enemy attacks."
+  "en": "Hold down the button the {09:01}Shield{09:00} is on, and all that time you block or even bounce back enemy attacks."
  },
  {
   "id": "360C",
@@ -19930,7 +19930,7 @@
   "same": [],
   "off": "8A560",
   "ja": "いまと　むかしは　おたがいに\nかんけいが　あるみたいだよ\nむかしで　あるコトを　すると\nいまで　なにかが　おこったり\nぎゃくに　いまにしか\nないようなモノを\nむかしへ　もっていって\nつかったりね!",
-  "en": "The present and the past seem to be tied to each other. If you do something in the past, something might happen in the present, or the other way around, you might take a thing that's only in the present back to the past and use it there!"
+  "en": "The present and the past seem to be tied together. Do something in the past, and something might happen in the present. Or you might take a thing that's only in the present back to the past and use it there!"
  },
  {
   "id": "3612",
@@ -19960,7 +19960,7 @@
   "same": [],
   "off": "8A653",
   "ja": "{09:03}レンヌノマチ{09:00}　{09:03}ネール{09:00}ノトコロ\n{09:03}ゼルダ{09:00}　ムカウ\n{09:03}ゼルダ{09:00}　ムカウ!",
-  "en": "Renne Town! Nayru's place! Zelda on her way! Zelda on her way!"
+  "en": "{09:03}Renne Town{09:00}! {09:03}Nayru{09:00}'s place! {09:03}Zelda{09:00} on her way! {09:03}Zelda{09:00} on her way!"
  },
  {
   "id": "3617",
@@ -19974,7 +19974,7 @@
   "same": [],
   "off": "8A67D",
   "ja": "ここは{09:03}メガネじま　としょかん{09:00}\nおくには　{09:01}ようせいのこな{09:00}が\nほかんされておる・・・らしい\nワシもまだ　見たことはないんじゃ",
-  "en": "This is the {09:03}Glasses Island Library{09:00}. At the back, they keep the {09:01}Fairy Powder{09:00}... or so I hear. I haven't seen it yet myself."
+  "en": "This is the {09:03}Glasses Island Library{09:00}. They keep the {09:01}Fairy Powder{09:00} at the back... or so I hear. I haven't seen it yet."
  },
  {
   "id": "3701",
@@ -20023,7 +20023,7 @@
   "same": [],
   "off": "8A81C",
   "ja": "まさか　ふういんをとく者が\nあらわれるとは・・・\nたりなかった　{09:01}ふういんの本{09:00}は\nどこから　もってきたんじゃ?",
-  "en": "I never dreamed that someone would undo the seal... Where did you bring that missing {09:01}Book of Seals{09:00} from?"
+  "en": "I never dreamed someone would undo the seal... Where did you find that missing {09:01}Book of Seals{09:00}?"
  },
  {
   "id": "3708",
@@ -20098,7 +20098,7 @@
   ],
   "off": "8A989",
   "ja": "{09:03}ホロドラム{09:00}でも　{09:01}たて{09:00}をもらえる\nように　{09:01}あいことば{09:00}を　さずけよう{0C:18}\n{0A:02}{0C:18}\n{09:01}あいことば{09:00}をわすれたときは\nまたくるがよい!\nだが　タゴンはムヨウじゃぞ",
-  "en": "I grant you a {09:01}secret word{09:00} so you can get this {09:01}Shield{09:00} in {09:03}Holodrum{09:00}, too.{0C:18}\n{0A:02}{0C:18}\nIf you forget the {09:01}secret word{09:00}, you may come again! But breathe not a word of it!"
+  "en": "I grant you a {09:01}secret word{09:00} to get a {09:01}Shield{09:00} in {09:03}Holodrum{09:00}, too.{0C:18}\n{0A:02}{0C:18}\nIf you forget the {09:01}secret word{09:00}, you may come again! But breathe not a word of it!"
  },
  {
   "id": "3715",
@@ -20168,21 +20168,21 @@
   "same": [],
   "off": "8AA9B",
   "ja": "ウウ　ヒドイあじ　ゾラ・・・{0C:18}\nん?　おお!　どうしたことゾラ!\nカラダが　アワのようにかるいゾラ\nこれで　王けも　アンタイ　ゾラ{0C:18}\nそちのほう　なは　なんと?{0C:18}\nヌヌ　{0A:00}とな\n{0A:00}よ　れいをいうゾラ{0C:18}\nさいきん　東のほうから\nくさった水が　ながれてくるゾラ\nよの　やまいも　おそらくは\nそれによるものだったゾラ\nこのおんは　まつだいまで\nわすれないゾラ{0C:18}\nところで　{0A:00}よ\nなにか　のぞみは　あるゾラか?{0C:18}\nゾラ?　大きな　おサカナ?\nもしや・・・\n{09:03}ジャブジャブさま{09:00}のことゾラ?{0C:18}\nジャ、{09:03}ジャブジャブさま{09:00}は　われら\nゾーラの　まもりがみ　ゾラ!\nおサカナなどとは　ぶれいゾラ!\nコトバには　気をつけるゾラ!",
-  "en": "Urgh. What an awful taste, zora...{0C:18}\nHm? Ohh! What's this, zora!? My body's as light as a bubble, zora! Now the royal house is safe and sound, zora.{0C:18}\nYou there, what is your name?{0C:18}\nHmm, {0A:00}, is it? {0A:00}, you have my thanks, zora.{0C:18}\nLately, putrid water has been flowing here from the east, zora. My sickness was most likely caused by that too, zora. I won't forget this kindness for all generations to come, zora.{0C:18}\nBy the way, {0A:00}, is there anything you wish for, zora?{0C:18}\nZora? A great big fish? Could you mean... {09:03}Lord Jabu-Jabu{09:00}, zora?{0C:18}\nL-{09:03}Lord Jabu-Jabu{09:00} is the guardian god of us Zoras, zora! It's an insult to call him a fish, zora! Do mind your words, zora!"
+  "en": "Urgh. What an awful taste, zora...{0C:18}\nHm? Ohh! What's this, zora!? My body's as light as a bubble, zora! Now the royal house is safe and sound, zora.{0C:18}\nYou there, what is your name?{0C:18}\nHmm, {0A:00}, is it? {0A:00}, you have my thanks, zora.{0C:18}\nLately, putrid water has come from the east, zora. No doubt that's what caused my sickness, zora. I won't forget this kindness for generations to come, zora.{0C:18}\nBy the way, {0A:00}, is there anything you wish for, zora?{0C:18}\nZora? A great big fish? Could you mean... {09:03}Lord Jabu-Jabu{09:00}, zora?{0C:18}\nL-{09:03}Lord Jabu-Jabu{09:00} is our guardian god, zora! It's an insult to call him a fish, zora! Do mind your words, zora!"
  },
  {
   "id": "3805",
   "same": [],
   "off": "8AB63",
   "ja": "さいきん　東のほうから\nくさった水が　ながれてくるゾラ\nよの　やまいも　おそらくは\nそれによるものだったゾラ\nこのおんは　まつだいまで\nわすれないゾラ",
-  "en": "Lately, putrid water has been flowing here from the east, zora. My sickness was most likely caused by that too, zora. I won't forget this kindness for all generations to come, zora."
+  "en": "Lately, putrid water has come from the east, zora. No doubt that's what caused my sickness, zora. I won't forget this kindness for generations to come, zora."
  },
  {
   "id": "3806",
   "same": [],
   "off": "8AB7B",
   "ja": "なんと　そちが　このうつくしい\n海を　とりもどしてくれたのか!\nあらためて　れいをいうゾラ\nゾラ?　{09:03}ジャブジャブさま{09:00}の中に\n入りたいとゾラ?\nくるしゅうナイ　スキにするゾラ\nといいたいのは　やまやまじゃが\n{09:03}ジャブジャブさま{09:00}は　まだ　こども\n小さすぎて　中になど入れないゾラ\nわるいが　あきらめるゾラ",
-  "en": "What! You brought this lovely sea back to us!? Once again, you have my thanks, zora. Zora? You want to go inside {09:03}Lord Jabu-Jabu{09:00}, zora? I'd dearly love to say \"Very well, do as you like, zora,\" but {09:03}Lord Jabu-Jabu{09:00} is still a child, too small for anyone to go inside, zora. I'm sorry, but do give it up, zora."
+  "en": "What! You brought our lovely sea back!? You have my thanks once again, zora. Zora? You want to go inside {09:03}Lord Jabu-Jabu{09:00}, zora? I'd love to say \"Very well, as you like, zora,\" but {09:03}Lord Jabu-Jabu{09:00} is but a child, too small to go inside, zora. I'm sorry, but do give up, zora."
  },
  {
   "id": "3807",
@@ -20224,14 +20224,14 @@
   "same": [],
   "off": "8AD1F",
   "ja": "それは　ここから東の海にある\n{09:03}メガネじま　としょかん{09:00}の\n入口の{09:01}カギ{09:00}ゾラ\nとても　ふるい{09:03}としょかん{09:00}ゾラから\nいまでも　その{09:01}カギ{09:00}で　入れるか\nどうか　わからないゾラが\nそこでしらべれば　海がくさった\nげんいんが　わかるかもゾラ\n{09:03}ジャブジャブさま{09:00}をすくうため\nヨロシク　たのんだゾラ",
-  "en": "That's the {09:01}Key{09:00} to the {09:03}Glasses Island Library{09:00}, out in the sea to the east of here, zora. It's a very old {09:03}library{09:00}, zora, so I can't say if you can still get in with that {09:01}Key{09:00}, zora. But if you look into it there, you may learn why the sea went putrid, zora. To save {09:03}Lord Jabu-Jabu{09:00}, I'm counting on you, zora."
+  "en": "That's the {09:01}Key{09:00} to the {09:03}Glasses Island Library{09:00}, in the sea east of here, zora. It's a very old {09:03}library{09:00}, zora, so I can't say if you can still get in with that {09:01}Key{09:00}, zora. But look into it there and you may learn why the sea went putrid, zora. To save {09:03}Lord Jabu-Jabu{09:00}, I'm counting on you, zora."
  },
  {
   "id": "380D",
   "same": [],
   "off": "8AD93",
   "ja": "そちのおかげで　もとの\nうつくしい海が　もどったゾラ\n{09:03}ジャブジャブさま{09:00}も\nげんきになって\nよも　ひとあんしんゾラ{0C:18}\nよのコトバに　にごんはないゾラ\nそちを　ゾーラの勇者とみとめ\n{09:03}ジャブジャブさま{09:00}の中へ　入るのを\nトクベツに　ゆるすゾラ\nさあ　{09:03}ジャブジャブさま{09:00}のもとへ\nいってみるがよいゾラ",
-  "en": "Thanks to you, our lovely sea has come back, zora. {09:03}Lord Jabu-Jabu{09:00} is well again, and that's a relief to me too, zora.{0C:18}\nI am true to my word, zora. I recognize you as a hero of the Zoras, and as a special favor I permit you to go inside {09:03}Lord Jabu-Jabu{09:00}, zora. Now, you may go to {09:03}Lord Jabu-Jabu{09:00}, zora."
+  "en": "Thanks to you, our lovely sea is back, zora. {09:03}Lord Jabu-Jabu{09:00} is well again, and I'm relieved too, zora.{0C:18}\nI am true to my word, zora. I recognize you as a Zora hero, and as a special favor I let you go inside {09:03}Lord Jabu-Jabu{09:00}, zora. Now, go to {09:03}Lord Jabu-Jabu{09:00}, zora."
  },
  {
   "id": "380E",
@@ -20418,7 +20418,7 @@
   ],
   "off": "8B163",
   "ja": "おお!　よくやってくれたね!{0C:18}\n海もキレイになったし\nこれで　ボクたちもひとあんしんだ\nおれいといっては　なんだけれど\nゾーラにつたわる　勇者のあかし\n{09:01}ゾーラのうろこ{09:00}を\nうけとってくれ!",
-  "en": "Ohh! You did it!{0C:18}\nThe sea is clean, so now we can rest easy, too. It's not much of a thank-you, but please take the mark of a hero that's handed down among the Zoras, the {09:01}Zora Scale{09:00}!"
+  "en": "Ohh! You did it!{0C:18}\nThe sea is clean, so now we can rest easy, too. It's not much, but take the mark of a hero handed down by the Zoras, the {09:01}Zora Scale{09:00}!"
  },
  {
   "id": "3831",
@@ -20432,7 +20432,7 @@
   "same": [],
   "off": "8B1D7",
   "ja": "!　ソレは　{09:01}ゾーラのうろこ{09:00}!\nじゃ　アナタは　{0A:00}さん!\nここを　とおられるのですね!\nナニがあるかは　わかりませんが\nあえて　りゆうは　ききません\nお気をつけていってらっしゃいませ",
-  "en": "! That's a {09:01}Zora Scale{09:00}! Then you must be {0A:00}! You'll be passing through here! I don't know what lies ahead, but I won't ask you why you're going. Please take care on your way."
+  "en": "! That's a {09:01}Zora Scale{09:00}! So you're {0A:00}! You'll be passing through here! I don't know what lies ahead, but I won't ask why you're going. Please take care on your way."
  },
  {
   "id": "3833",
@@ -20496,14 +20496,14 @@
   ],
   "off": "8B355",
   "ja": "海がくさってしまって　ゲホッ\nおちおち　およげなくて　ゴホッ",
-  "en": "The sea's gone putrid... *hack* ...so I can't swim in peace... *cough*"
+  "en": "The putrid sea... *hack* ...I can't swim in it... *cough*"
  },
  {
   "id": "3841",
   "same": [],
   "off": "8B374",
   "ja": "海がキレイになって　ハハッ!\nスイスイおよげるよ　ヘヘッ!",
-  "en": "The sea's all clean, ha ha! Now I can glide right along, heh heh!"
+  "en": "A nice clean sea, ha ha! I glide right along, heh heh!"
  },
  {
   "id": "3842",
@@ -20601,7 +20601,7 @@
   "same": [],
   "off": "8B523",
   "ja": "{09:01}ガチャのタネ{09:00}を　うえられるぞ\n　　{0C:10}うえる　{0C:10}うえない",
-  "en": "You can plant a {09:01}Gacha Seed{09:00} here!\n {0C:10}Plant it {0C:10}Don't"
+  "en": "Plant a {09:01}Gacha Seed{09:00} here?\n {0C:10}Plant it {0C:10}Don't"
  },
  {
   "id": "3901",
@@ -20727,7 +20727,7 @@
   "same": [],
   "off": "8B72F",
   "ja": "まいっちゃったなぁ　ココで\nなんにち　ただよってんの?",
-  "en": "We're in a real mess. How many days have we been drifting here?"
+  "en": "What a mess. How many days have we been drifting here?"
  },
  {
   "id": "3A09",
@@ -20741,14 +20741,14 @@
   "same": [],
   "off": "8B764",
   "ja": "東の{09:03}かえらずの海{09:00}　にゃ\nデッカイいせきが　あるってさ",
-  "en": "They say there's a huge ruin in the {09:03}Sea of No Return{09:00} to the east."
+  "en": "There's a huge ruin in the {09:03}Sea of No Return{09:00}, they say."
  },
  {
   "id": "3A0B",
   "same": [],
   "off": "8B77D",
   "ja": "東のいせきへは　いったがさいご\nにどと　かえれねえらしいぞ",
-  "en": "I hear if you go to the eastern ruins, you never come back again."
+  "en": "Go to the eastern ruins and you never come back, I hear."
  },
  {
   "id": "3A0C",
@@ -20762,7 +20762,7 @@
   "same": [],
   "off": "8B803",
   "ja": "めだまのトコロが　くぼんでいる\nなにかが　入りそうだけど・・・?",
-  "en": "There's a hollow where the eye should be. It looks like something would fit in it, but...?"
+  "en": "There's a hollow for an eye. Would something fit in it...?"
  },
  {
   "id": "3B00",
@@ -20799,7 +20799,7 @@
   ],
   "off": "8B88D",
   "ja": "ゆびわかんていやで　かんてい\nしてもらうのを　おわすれなく",
-  "en": "Please don't forget to have it appraised at the ring appraisal shop."
+  "en": "Do remember to have the ring appraiser look at it."
  },
  {
   "id": "3B06",
@@ -20873,7 +20873,7 @@
   "same": [],
   "off": "8BBC1",
   "ja": "まごの　げんきなすがたを見るのが\nなが生きの　ヒケツですじゃ!",
-  "en": "Seeing my grandson hale and hearty is my secret to a long life!"
+  "en": "Seeing my grandson so lively is my secret to a long life!"
  },
  {
   "id": "3D00",
@@ -20887,14 +20887,14 @@
   "same": [],
   "off": "8BBF2",
   "ja": "トゲヲモツマモノヘノ\nボウギョハ　サイダイノ　コウゲキ",
-  "en": "Against a foe with spikes, defense is the greatest offense."
+  "en": "Against spiked foes, defense is the greatest offense."
  },
  {
   "id": "3D02",
   "same": [],
   "off": "8BC0E",
   "ja": "イニシエノ　コトダマヲ\nオサメルトキ　ミチハ　ヒラカレン",
-  "en": "When thou offerest the ancient words, the way shall open."
+  "en": "Offer the ancient words, and the way shall open."
  },
  {
   "id": "3D03",
@@ -21048,7 +21048,7 @@
   ],
   "off": "8BE4F",
   "ja": "{0C:20}{09:03}ゼルダ{09:00}さま!　よくごぶじで\nほんとうに　よかった・・・\n{0A:00}!\nさすが　わたしの見こんだ男だよ\nわたしは　しんじていたよ!",
-  "en": "{0C:20}{09:03}Lady Zelda{09:00}! You're safe! I'm so glad, I really am... {0A:00}! You're just the man I took you for! I believed in you all along!"
+  "en": "{0C:20}Lady {09:03}Zelda{09:00}! You're safe! I'm so glad, I really am... {0A:00}! You're just the man I took you for! I believed in you all along!"
  },
  {
   "id": "4109",
@@ -21066,7 +21066,7 @@
   ],
   "off": "8BEA2",
   "ja": "{0C:20}おかえりなさい\n{09:03}ゼルダ{09:00}さま\nそして　{0A:00}も{0C:18}\nすべて　おわったのですね",
-  "en": "{0C:20}Welcome back, {09:03}Lady Zelda{09:00}. And you too, {0A:00}.{0C:18}\nIt's all over, isn't it?"
+  "en": "{0C:20}Welcome back, Lady {09:03}Zelda{09:00}. And you too, {0A:00}.{0C:18}\nIt's all over, isn't it?"
  },
  {
   "id": "410C",
@@ -21075,7 +21075,7 @@
   ],
   "off": "8BEBB",
   "ja": "{0C:20}{0A:00}{0C:18}\nあなたの左手の甲の　3つの▲は\n力・知恵・勇気をあらわし\n{09:03}ハイラル{09:00}のへいわが　みだれるとき\nかならず　あらわれるという\n勇者のあかしなのです{0C:18}\n{09:01}「大地と時空のことわり」{09:00}を知り{0C:18}\nその勇気をもって　邪悪なるものを\nしりぞけたあなたは\nトライフォースのみちびきにより\nでんせつの勇者となったのです\nありがとう　{0A:00}\nあなたのおかげです!",
-  "en": "{0C:20}{0A:00}.{0C:18}\nThe three ▲ on the back of your left hand stand for power, wisdom, and courage. They're the mark of the hero, said to appear without fail when the peace of {09:03}Hyrule{09:00} is disturbed.{0C:18}\nYou learned the {09:01}\"Laws of the Earth and of Time and Space\"{09:00},{0C:18}\nand with your courage you drove back the evil ones. Led by the Triforce, you've become the legendary hero. Thank you, {0A:00}. It's all thanks to you!"
+  "en": "{0C:20}{0A:00}.{0C:18}\nThe three ▲ on the back of your left hand mean power, wisdom, and courage. They are the hero's mark, said to appear when {09:03}Hyrule{09:00}'s peace is disturbed.{0C:18}\nYou learned the {09:01}\"Laws of the Earth and of Time and Space\"{09:00},{0C:18}\nand with your courage you drove back the evil ones. Led by the Triforce, you've become the legendary hero. Thank you, {0A:00}. It's all thanks to you!"
  },
  {
   "id": "410E",
@@ -21096,7 +21096,7 @@
   "same": [],
   "off": "8BF8D",
   "ja": "{0C:22}キズとつかれを　いやしましょう\n少しのあいだ　目をとじて・・・",
-  "en": "{0C:22}I shall heal your wounds and your weariness. Close your eyes a little while..."
+  "en": "{0C:22}I shall heal your weary wounds. Now, close your eyes..."
  },
  {
   "id": "4501",
@@ -21255,7 +21255,7 @@
   "same": [],
   "off": "8C2CF",
   "ja": "{09:01}ガチャの実{09:00}から出てくるモノ?\nなんといっても　{09:01}ゆびわ{09:00}だよ!\nふしぎな力が　やどっているんだ\nハートやルピーのときもあるけどね",
-  "en": "What comes out of {09:01}Gacha Fruit{09:00}? {09:01}Rings{09:00} are the best of all! They hold mysterious powers. Though there are times when you get Hearts or Rupees."
+  "en": "From {09:01}Gacha Fruit{09:00}? {09:01}Rings{09:00} are the best! They hold mysterious powers. Sometimes it's Hearts or Rupees, though."
  },
  {
   "id": "470B",
@@ -21465,21 +21465,21 @@
   "same": [],
   "off": "8C723",
   "ja": "{09:03}{0A:01}{09:00}ったら、\nげんきすぎて　たいへんよ!{0C:18}\n{0A:00}が　こどものころは\nどんな　コだったのかしら?\nおなじようにげんきだった?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "{09:03}{0A:01}{09:00} is so full of energy that it's hard work!{0C:18}\nWhat kind of boy were you when you were a child, {0A:00}? Were you full of energy like that, too?\n {0C:10}Yes {0C:10}No"
+  "en": "{09:03}{0A:01}{09:00} is so full of energy, it's hard work!{0C:18}\nWhat were you like as a child, {0A:00}? Were you full of energy like that, too?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "481A",
   "same": [],
   "off": "8C74C",
   "ja": "{09:03}{0A:01}{09:00}は　とてもハズカシがり{0C:18}\n{0A:00}が　こどものころは\nどんな　コだったのかしら?\nげんきなこだった?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "{09:03}{0A:01}{09:00} is terribly shy.{0C:18}\nWhat kind of boy were you when you were a child, {0A:00}? Were you full of energy?\n {0C:10}Yes {0C:10}No"
+  "en": "{09:03}{0A:01}{09:00} is terribly shy.{0C:18}\nWhat were you like as a child, {0A:00}? Were you full of energy?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "481B",
   "same": [],
   "off": "8C76E",
   "ja": "{09:03}{0A:01}{09:00}は　とてもかわっていて\nいろんなことに　キョウミをもつの{0C:18}\n{0A:00}が　こどものころは\nどんな　コだったのかしら?\nげんきなこだった?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "{09:03}{0A:01}{09:00} is quite an odd boy, and curious about all sorts of things.{0C:18}\nWhat kind of boy were you when you were a child, {0A:00}? Were you full of energy?\n {0C:10}Yes {0C:10}No"
+  "en": "{09:03}{0A:01}{09:00} is quite odd, and curious about everything.{0C:18}\nWhat were you like as a child, {0A:00}? Were you full of energy?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "481C",
@@ -21507,7 +21507,7 @@
   "same": [],
   "off": "8C7D2",
   "ja": "もしかして、ヘンなコだった?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "Could it be you were a strange boy?\n {0C:10}Yes {0C:10}No"
+  "en": "Then were you a strange boy?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "4820",
@@ -21542,7 +21542,7 @@
   "same": [],
   "off": "8C82B",
   "ja": "{09:03}{0A:01}{09:00}ったら、ヘンなコよ\nしょうらいは　大モノになるわ!",
-  "en": "{09:03}{0A:01}{09:00} is such a strange boy. He'll be somebody big one day!"
+  "en": "{09:03}{0A:01}{09:00} is such a strange boy. He'll be big one day!"
  },
  {
   "id": "4825",
@@ -21922,14 +21922,14 @@
   "same": [],
   "off": "8CE2B",
   "ja": "もってうまれた　さいのうですか?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "Is it the talent you're born with?\n {0C:10}Yes {0C:10}No"
+  "en": "Is it the talent you have?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "4E03",
   "same": [],
   "off": "8CE3B",
   "ja": "人を　あいする心ですか?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "Is it a heart that loves people?\n {0C:10}Yes {0C:10}No"
+  "en": "Is it a loving heart?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "4E04",
@@ -22139,7 +22139,7 @@
   "same": [],
   "off": "8D18A",
   "ja": "{09:03}ホロドラム{09:00}の　ウーラの村にある\n3つの{09:03}ウーラ火山{09:00}の　ほこらに\nオラの　アニキがいるウラ\nこれからいう　{09:01}あいことば{09:00}を\nそのアニキに　つたえるウラ\nきっと　いいコトあるウラよ!\nわかったウラか?\n　　{0C:10}わかった　{0C:10}もういちど",
-  "en": "My big brother is in the shrine of the three {09:03}Ura Volcanoes{09:00} in Ura Village in {09:03}Holodrum{09:00}, ura. Tell the {09:01}secret word{09:00} I'm about to say to that brother of mine, ura. I'm sure something good will happen, ura! Got it, ura?\n {0C:10}Got it {0C:10}Once more"
+  "en": "My brother is in the shrine of the three {09:03}Ura Volcanoes{09:00} in Ura Village in {09:03}Holodrum{09:00}, ura. Tell that brother of mine the {09:01}secret word{09:00} I'm about to say, ura. I'm sure something good will come of it, ura! Got it, ura?\n {0C:10}Got it {0C:10}Once more"
  },
  {
   "id": "510D",
@@ -22285,7 +22285,7 @@
   "same": [],
   "off": "8D450",
   "ja": "「♪いっそ~タネまであいしてェ」\nオレたちデクナッツのあいだで\nいま大人気の{09:01}あいことば{09:00}\n「タネまであいして」だッピ\nつづきをきくッピ?\n　　{0C:10}きく　{0C:10}きかない",
-  "en": "\"♪Love me trueee, seeds and all...\" It's the {09:01}secret word{09:00} that's all the rage among us Deku Nuts now! \"Love Me, Seeds and All,\" pi! Will you hear the rest, pi?\n {0C:10}Yes {0C:10}No"
+  "en": "\"♪Love me, seeds and all...\" It's the {09:01}secret word{09:00} that's a smash with us Deku Nuts now! \"Love Me, Seeds and All,\" pi! Want to hear the rest, pi?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "5124",
@@ -22301,7 +22301,7 @@
   ],
   "off": "8D48E",
   "ja": "「♪いっそタネまであいして・・」\nで　つづきはこうだッピ{0C:18}\n{0A:02}{0C:18}\nおぼえたッピ?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "\"♪Love me true, seeds and all...\" And the rest goes like this, pi.{0C:18}\n{0A:02}{0C:18}\nHave you learned it, pi?\n {0C:10}Yes {0C:10}No"
+  "en": "\"♪Love me, seeds and all...\" And the rest goes like this, pi.{0C:18}\n{0A:02}{0C:18}\nHave you learned it, pi?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "5127",
@@ -22315,7 +22315,7 @@
   "same": [],
   "off": "8D4F3",
   "ja": "りょうてもちの　大剣\n{09:01}ダイゴロンとう{09:00}をきたえるのは\nなみのゴロンには　ムリゴロ\n山のように大きいゴロンが\n{09:03}ホロドラム{09:00}にいるという\nウワサ　ゴロが・・・\nこころあたり　あるゴロか?\n　　{0C:10}ある　{0C:10}ない",
-  "en": "To forge the two-handed great sword, the {09:01}Daigoron Blade{09:00}, is more than an ordinary Goron can do, goro. There's a rumor of a Goron as big as a mountain in {09:03}Holodrum{09:00}, goro... Does that ring a bell, goro?\n {0C:10}Yes {0C:10}No"
+  "en": "To forge the two-handed great sword, the {09:01}Daigoron Blade{09:00}, is too much for most Gorons, goro. There's a rumor of a Goron as big as a mountain in {09:03}Holodrum{09:00}, goro... Ring a bell, goro?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "5129",
@@ -22662,7 +22662,7 @@
   "same": [],
   "off": "8D837",
   "ja": "かいてんぎりが　はやくたまる",
-  "en": "Your spin attack charges faster."
+  "en": "Your Spin Slash charges faster."
  },
  {
   "id": "5817",
@@ -22837,7 +22837,7 @@
   "same": [],
   "off": "8D94C",
   "ja": "かいてんぎりが\n2かいてんぎりになる",
-  "en": "Your spin attack turns into a double spin attack."
+  "en": "Your Spin Slash turns into a double Spin Slash."
  },
  {
   "id": "5830",
@@ -22851,14 +22851,14 @@
   "same": [],
   "off": "8D966",
   "ja": "かいてんぎりのかわりに\n剣ビームが出る",
-  "en": "Fires a sword beam in place of a spin attack."
+  "en": "Fires a sword beam in place of a Spin Slash."
  },
  {
   "id": "5832",
   "same": [],
   "off": "8D972",
   "ja": "剣のふりおろしに　力をこめれるが\nそのぶん　ハートがへってしまう",
-  "en": "Puts power into your sword swings, but it costs you Hearts."
+  "en": "Puts power into your sword swings, but it costs Hearts."
  },
  {
   "id": "5833",
@@ -23024,7 +23024,7 @@
   "same": [],
   "off": "8DBB9",
   "ja": "その{09:01}あいことば{09:00}は　この地ではなく\n{09:03}ホロドラム{09:00}で　いってみてください",
-  "en": "Please try saying that {09:01}secret word{09:00} not in this land, but in {09:03}Holodrum{09:00}."
+  "en": "Say that {09:01}secret word{09:00} not in this land, but in {09:03}Holodrum{09:00}."
  },
  {
   "id": "590C",
@@ -23192,7 +23192,7 @@
   "same": [],
   "off": "8DE44",
   "ja": "{0C:20}そのとおり!\nたいしたもんだよ!　アンタ!!\nさすがはうた姫・・・\nいや!　時のみこ{09:03}ネール{09:00}!!\nとても　悪いことが　おきるのさ!\nいま!　オマエの目のまえでね!",
-  "en": "{0C:20}That's right! You're quite something!! I'd expect no less of a songstress... No! Of the Oracle of Time, {09:03}Nayru{09:00}!! Something very bad is about to happen! Now! Right before your eyes!"
+  "en": "{0C:20}That's right! You're quite something!! What a songstress... No! What an Oracle of Time, {09:03}Nayru{09:00}!! Something very bad is about to happen! Now! Right before your eyes!"
  },
  {
   "id": "5A07",
@@ -23297,14 +23297,14 @@
   "same": [],
   "off": "8E0EE",
   "ja": "カ、カラダが　くずれていく・・・\nけど　もう　おそいよ\nアタシのやくめは\n時のながれを　くるわせ\nニンゲンどもを　なげきのそこに\nしずめてしまうこと・・・\n世界をおおった　なげきの心は\nこの塔をとおして\nすでに　{09:03}ツインローバ{09:00}さまのもとへ\nおくられてしまったんだからね!\n　　アタシには　見えるよ!\n　　　あおく　もえさかる\n　　「なげきの炎」がね!!{0C:18}\n　　　ハーッハッハッハ!!",
-  "en": "M-My body is... falling apart... But you're already too late. My role was to throw the flow of time into chaos and sink the humans to the depths of sorrow... The hearts in sorrow that cover the world have already been sent, through this tower, to {09:03}Lady Twinroba{09:00}! I can see it! Blazing high and blue, the \"Flame of Sorrow\"!!{0C:18}\n{CENTER}Haah ha ha ha ha!!"
+  "en": "M-My body is... falling apart... But you're already too late. My role was to throw the flow of time into chaos and sink the humans to the depths of sorrow... The hearts in sorrow that cover the world have already been sent, through this tower, to Lady {09:03}Twinroba{09:00}! I can see it! Blazing high and blue, the \"Flame of Sorrow\"!!{0C:18}\n{CENTER}Haah ha ha ha ha!!"
  },
  {
   "id": "5A16",
   "same": [],
   "off": "8E17E",
   "ja": "{0F:15}\n{0A:00}　ひとあしさきに\nじごくで　まってるよ・・・\nだ、大魔王{09:03}ガノン{09:00}よ・・・\n世界に　や・・・み・・を・・・!",
-  "en": "{0F:15}\n{0A:00}, I'm off to hell a step ahead. I'll be waiting... G-Great Demon King {09:03}Ganon{09:00}... Bring... dark...ness... to the world...!"
+  "en": "{0F:15}\n{0A:00}, I'll be waiting in hell a step ahead... G-Great Demon King {09:03}Ganon{09:00}... Bring... dark...ness... to the world...!"
  },
  {
   "id": "5B00",
@@ -23409,7 +23409,7 @@
   "same": [],
   "off": "8E2F6",
   "ja": "世界はへいわだぞウッキー\nユートピアづくりに　はげムッキー",
-  "en": "The world's at peace, ook! Let's get to wook on our utopia!"
+  "en": "The world's at peace, ook! Let's wook on our utopia!"
  },
  {
   "id": "5B0F",
@@ -23423,7 +23423,7 @@
   "same": [],
   "off": "8E332",
   "ja": "世界はへいわ　くうきはウマい\nまるで　ユメのよウッキー!",
-  "en": "The world's at peace, the air is sweet, it's a dream-ook-ook!"
+  "en": "The world's at peace, the air's sweet, it's a dream-ook-ook!"
  },
  {
   "id": "5B11",
@@ -23458,7 +23458,7 @@
   "same": [],
   "off": "8E3AC",
   "ja": "{09:03}ネール{09:00}のうたが　きけないウッキー\nざんねんで　たまらないウッキー!",
-  "en": "I can't hear {09:03}Nayru{09:00}'s song, ook! It's an awful shame, ook-ook!"
+  "en": "No {09:03}Nayru{09:00}'s song to hear! It's an awful shame, ook-ook!"
  },
  {
   "id": "5B16",
@@ -23528,7 +23528,7 @@
   "same": [],
   "off": "8E4AA",
   "ja": "フム　フム　なーるほど\nその{09:01}{0F:FF}{09:00}を\nなおしてほしいとな{0C:18}\n“ふくげんのぎしき”を\nおこなえば　なおせんこともないが\n・・・ちょうせんしてみるかの?\n　　{0C:10}はい　{0C:10}いいえ",
-  "en": "Hm, hm, I seeee. You want your {09:01}{0F:FF}{09:00} fixed, is that it?{0C:18}\nIt's not that I can't fix it if we hold the \"Rite of Restoration\"... Well, will you take it on?\n {0C:10}Yes {0C:10}No"
+  "en": "Hm, hm, I seeee. You want your {09:01}{0F:FF}{09:00} fixed?{0C:18}\nI could fix it if we hold the \"Rite of Restoration\"... Well, will you take it on?\n {0C:10}Yes {0C:10}No"
  },
  {
   "id": "5C05",
@@ -23619,7 +23619,7 @@
   "same": [],
   "off": "8E7E1",
   "ja": "ワシに　なおせないモノはない!\nふくげん仙人{09:03}リペア{09:00}さまじゃ!",
-  "en": "There's nothing I can't fix! I'm the hermit of restoration, the great {09:03}Repair{09:00}!"
+  "en": "There's nothing I can't fix! I'm the great hermit {09:03}Repair{09:00}!"
  },
  {
   "id": "5C12",
