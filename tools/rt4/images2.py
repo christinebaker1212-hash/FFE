@@ -2,7 +2,8 @@
  DATA.NPK 3   title logo キャラクターツクール, ten pieces that drop in one after the other -> CHARACTER MAKER
               (C H AR AC TE R / M A KE R; the same bounce animation, ANM_TTL.APK gets the new cut-outs)
  DATA.NPK 5   blurred title picture behind the main menu, with the same logo
- DATA.NPK 33  pose names of the copy screen, two columns of 112 dots (4 unused between them)"""
+ DATA.NPK 33  pose names of the copy screen, two columns of 112 dots (4 unused between them)
+  DATA.NPK 34  background of the test screen (box behind the pose list a little wider)"""
 import os,sys,struct,math
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H)
 import npk,font
@@ -151,13 +152,19 @@ def poses(d):
     for y in range(224):
         for x in range(0,W,2): d[o+y*116+x//2]=P[y][x]|P[y][x+1]<<4
     return bytes(d)
+def testbox(d):
+    """background of the test screen: the black box behind the pose list gets 3 more columns"""
+    d=bytearray(d); o=8+524+12; n=0
+    for y in range(240):
+        if d[o+y*320+129]==255 and d[o+y*320+22]==255 and 20<y<220: d[o+y*320+130:o+y*320+133]=b'\xff'*3; n+=1
+    assert n>180,n; return bytes(d)
 def apply(d,m,F):
     """replace members in place; a member keeps its first sector, the table gets the new packed size"""
     lba,size=F['/DATA.NPK;1']; ent=lambda i: [m.u32(TABLE+i*12+k) for k in(0,4,8)]; N=[ent(i+3) for i in range(43)]
     get=lambda i: npk.decompress(d.read(lba+N[i][0]//2048,N[i][1]+1024))[0]
-    old=get(3); new,cuts=logo(old); R={3:new,5:blurred(get(5),get(2),old,new,cuts),33:poses(get(33))}
+    old=get(3); new,cuts=logo(old); R={3:new,5:blurred(get(5),get(2),old,new,cuts),33:poses(get(33)),34:testbox(get(34))}
     end=lambda i: min([e[0] for e in N if e[0]>N[i][0]]+[size]); raw=lambda i: d.read(lba+N[i][0]//2048,N[i][1])
-    for grp in((3,4,5),(33,)):                    # 5 grows a little, so 4 and 5 start a sector earlier
+    for grp in((3,4,5),(33,),(34,)):                    # 5 grows a little, so 4 and 5 start a sector earlier
         pack=[npk.compress(R[i]) if i in R else raw(i) for i in grp]; p=N[grp[0]][0]
         for i,c in zip(grp,pack):
             assert len(c)<=end(i)-N[i][0] or len(grp)>1; assert npk.decompress(c+bytes(1024))[0]==(R[i] if i in R else get(i)) and p+len(c)<=end(grp[-1])

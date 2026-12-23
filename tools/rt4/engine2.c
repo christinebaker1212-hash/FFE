@@ -4,9 +4,11 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32;
 #define LINE   ((u8 *)0x801f1f60)               /* 4-bit line buffer, 0x280 bytes a row */
 #define strstr_ ((char *(*)(const char *,const char *))0x8005c718)
 extern const u8 font_cells[], font_adv[], font2_cells[], font2_adv[];
-int rt2_cond;                                   /* the running call uses the condensed letters */
+int rt2_cond;                                   /* the running call uses the condensed letters; 2: narrower gaps too */
 static int lead(u8 c){ return (u8)(c+0x7f)<0x1f || (u8)(c+0x20)<0x1d; }
 static int adv(int c,int cond){
+    if(cond==2 && c==' ') return 2;
+    if(cond==2 && c=='/') return 3;
     if(cond && font2_adv[c-0x20]) return font2_adv[c-0x20];
     return font_adv[c-0x20];
 }
@@ -18,7 +20,7 @@ int rt2_half(int c,int x){
     g=(cond && font2_adv[c-0x20])? font2_cells : font_cells;
     g+=(c-0x20)*22;
     for(r=0;r<11;r++,g+=2){
-        u32 b=g[0]<<8|g[1]; u8 *p=LINE+(r+2)*0x280;
+        u32 b=g[0]<<8|g[1]; if(b && cond==2 && c=='/') b=r<5? 0x4000 : 0x8000; u8 *p=LINE+(r+2)*0x280;
         for(i=x;b&0xffff;b<<=1,i++) if(b&0x8000){ u8 *q=p+(i>>1); *q=i&1? (*q&15)|col<<4 : (*q&0xf0)|col; }
     }
     return x+w;
@@ -40,11 +42,14 @@ static char *put(char *d,const char *s){ while((*d=*s)) d++,s++; return d; }
 static char pose[48];
 void rt2_pose(char *d,const char *s){ d[0]=1; d[1]=0; put(pose,s); }
 void rt2_poseadd(char *d,const char *s){ char *p=pose; while(*p) p++; put(p,s); }
-/* before a string is drawn: returns the text. The pose label is 128 pixels wide, longer names use condensed letters. */
+/* before a string is drawn: returns the text. The pose label is 128 pixels wide, a line of the list on the test screen (its
+   texture lies below y 0x100) 110; longer names use condensed letters. */
 const u8 *rt2_begin(int obj,int x,int y,const u8 *s){
+    int max=y>=0x100? 110 : 128;
     rt2_cond=0;
     if(*s!=1) return s;
-    s=(const u8 *)pose; rt2_cond=measure(14,s,0)>129;       /* the last column is a gap */
+    s=(const u8 *)pose;
+    while(rt2_cond<2 && measure(14,s,rt2_cond)-1>max) rt2_cond++;       /* the last column is a gap */
     return s;
 }
 void rt2_copyto(char *d,const char *pose){ put(put(d,"Copy to "),pose); }
