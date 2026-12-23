@@ -209,8 +209,8 @@ f:50cb ld [c4c2],a ; ld [c4ea],a ; ld b,0f => ld [c4bd],a ; ld [c4e5],a ; ld b,0
 {red,green,blue} f:53a4 ld hl,c440 ; ld b,08 ; ld c,08 ; ld a,[ccdb] ; cp a,02 ; jr nz,53b9 ; ld hl,c44a ; ld b,08 ; ld c,08 => ld hl,c490 ; ld b,04 ; ld c,12 ; ld a,[ccdb] ; and a,a ; nop ; jr z,53b9 ; ld hl,c418 ; ld b,04 ; ld c,12
 f:53bc ld hl,c46a ; ld a,[ccdb] ; cp a,02 ; jr nz,53c9 ; ld hl,c474 => ld hl,c4a6 ; ld a,[ccdb] ; and a,a ; nop ; jr z,53c9 ; ld hl,c42e
 f:53c9 ld de,d0be ; call 0405 => ld de,d0be ; call MoveList
-1:6f4d ld hl,c44a ; ld b,08 ; ld c,08 => ld hl,c418 ; ld b,04 ; ld c,12
-1:6f57 ld hl,c474 ; ld de,d0be ; call 0405 => ld hl,c42e ; ld de,d0be ; call MoveList
+1:6f4d ld hl,c44a ; ld b,08 ; ld c,08 => ld hl,c404 ; ld b,04 ; ld c,12
+1:6f57 ld hl,c474 ; ld de,d0be ; call 0405 => ld hl,c41a ; ld de,d0be ; call MoveList
 1:6f63 ld a,0a ; ld [hl+],a ; ld a,0b => ld a,06 ; ld [hl+],a ; ld a,01
 f:53d8 ld b,0b ; ld hl,cc24 ; ld a,08 ; ld [hl+],a => ld b,01 ; ld hl,cc24 ; call MovesTop
 help f MovesTop

@@ -34,6 +34,12 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
             code+=bytes([0xcd,a&255,a>>8,0xf3,0xe1,0xd1,0xc1,0xf1,0xc9]); stub=STUB
             for i,x in enumerate(code): p.memory[stub+i]=x
             sp=R.SP-2; p.memory[sp]=R.PC&255; p.memory[sp+1]=R.PC>>8; R.SP=sp; R.PC=stub
+        elif re.match(r'txt\d?:',w):       # Generation 1: a map text of these bytes (FE.. shop, F9 Pokémon Center PC, FC items PC, F5 vending ...)
+            n=int(w[3]) if w[3]!=':' else 1; x=bytes.fromhex(w.split(':')[1]); d=open(rom,'rb').read(0x4000); a=re.search(rb'(?s)\xf0\xb8\xf5\x06\x01\x21..\xcd..\x21\x0c\xcf',d).start(); R=p.register_file; B=0xde40
+            for i,v in enumerate(bytes([B+2*n&255,B>>8])*n+x): p.memory[B+i]=v
+            p.memory[0xd2eb]=B&255; p.memory[0xd2ec]=B>>8; p.memory[0xff8c]=n; p.memory[0xd460]=0
+            for i,v in enumerate(bytes([0,0xfb,0xf5,0xc5,0xd5,0xe5,0xcd,a&255,a>>8,0xf3,0xe1,0xd1,0xc1,0xf1,0xc9])): p.memory[STUB+i]=v
+            sp=R.SP-2; p.memory[sp]=R.PC&255; p.memory[sp+1]=R.PC>>8; R.SP=sp; R.PC=STUB
         elif w.startswith('mash'):
             m=re.match(r'mash(s?)(b?):(\d+)(?::(\d+))?',w)
             for _ in range(int(m[3])):

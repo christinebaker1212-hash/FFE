@@ -73,6 +73,16 @@ if __name__=='__main__':
             if not((v['ref'] and v['kana']>=2 and sc(v['ja'])>-6.5) or (sc(v['ja'])>-4.6 and v['kana']>=5)): continue
             r=rows.setdefault(v['ja'],dict(id=0,ja=v['ja'],en='',where={}))
             r['where'].setdefault(g,[]).append('%x'%o)
+    for g,f in GAMES.items():           # texts that code also enters in the middle (ld hl,xxxx): the rest is a text of its own
+        d=open(os.path.join(sys.argv[1],f),'rb').read(); refs=set()
+        for i in range(len(d)-2):
+            if d[i]==0x21: refs.add((i>>14,d[i+1]|d[i+2]<<8))
+        for o,v in sorted(A[g].items()):
+            if v['ja'] not in rows: continue
+            for x in range(o+1,o+v['len']-1):
+                if d[x-1]==0x50 and d[x]==0 and (x>>14,x&0x3fff|(0x4000 if x>>14 else 0)) in refs and x not in A[g]:
+                    m=stream(d,x,g); r=rows.setdefault(m['ja'],dict(id=0,ja=m['ja'],en='',where={}))
+                    if '%x'%x not in r['where'].setdefault(g,[]): r['where'][g].append('%x'%x)
     nid=max([r['id'] for r in old.values()],default=0)
     used=set()
     for ja,r in rows.items():

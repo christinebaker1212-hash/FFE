@@ -7,7 +7,7 @@
 ; hLSL/hLSH  start of the line (menu mode)
 ;
 ; codes in a text: 00 xx extended command, 01-0F commands, 10-1F xx names, 20/21 xx xx text
-; number, 22 xx short text number, 23-FF letters and groups of letters, 50 end
+; number, 22 xx short text number, 25 xx the same for the text box, 23-FF letters and groups of letters, 50 end
 
 Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl = position
   ld a,d
@@ -16,6 +16,8 @@ Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl =
   cp cU
   jp z,MenuText
   cp cV
+  jr z,.short
+  cp cW
   jr z,.short
   cp cSNL
   jr nz,Single
@@ -34,7 +36,14 @@ Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl =
   ld a,>SHORTBASE
   adc 0
   ld b,a
+  ld a,d
+  cp cW
+  jr z,.box
   call MenuText
+  jr .s1
+.box:
+  call BoxText
+.s1:
   ld e,1
   ret
 Single:                 ; a name code, or an old one byte word

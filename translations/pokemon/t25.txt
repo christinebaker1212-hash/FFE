@@ -1,0 +1,4 @@
+# texts that the games enter in the middle
+8072= went up!
+8073= went down!
+8074= got %1 experience points!

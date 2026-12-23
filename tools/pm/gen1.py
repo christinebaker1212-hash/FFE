@@ -162,14 +162,16 @@ class Gen1(build.Build):
     def abilities(s):
         """abilities and badges that are copied into the texts"""
         W={'たいリょく':'strength','こうげきリょく':'attack','ぼうぎょリょく':'defense','すばやさ':'speed','とくしゅのうリょく':'Special power','めいちゅうリつ':'accuracy','かいひリつ':'evasion'}; n=0
-        for o in s.lookfor('こうげきリょく',0,None):
+        for o in s.lookfor('こうげきリょく',0,None):      # the game counts the 50s: no filler between the words
             for q in range(o-8,o):
-                r=T.chars(s.src,q,s.C); ja=r and r[0]
-                if ja=='たいリょく': s.replace(q,'words','ability',W[ja])
+                r=T.chars(s.src,q,s.C)
+                if r and r[0]=='たいリょく': o=q; break
+            L=[]; e=o
             while True:
-                r=T.chars(s.src,o,s.C)
+                r=T.chars(s.src,e,s.C)
                 if not r or r[0] not in W: break
-                o=s.replace(o,'words','ability',W[r[0]]); n+=1
+                L.append(W[r[0]]); e=s.jstr(e)[1]
+            t=b''.join(s.token('words',x)+b'\x50' for x in L); assert len(t)<=e-o; s.put(o,t+bytes(e-o-len(t)),'abilities'); n+=len(L)
         B={'グリーン':'Green','クリムゾン':'Crimson','ゴールド':'Gold','ピンク':'Pink','レインボー':'Rainbow','オレンジ':'Orange','ブルー':'Blue'}
         o=[x for x in s.lookfor('グリーン',0,None) if s.jstr(s.jstr(x)[1])[0]=='クリムゾン']; assert len(o)==1; o=o[0]
         for i in range(7): o=s.replace(o,'words','badge',B[s.jstr(o)[0]])
@@ -284,8 +286,13 @@ class Gen1(build.Build):
         for c in(0x54,0x5b,0x5c,0x5d,0x5e,0x56,0x59,0x5a):
             i,_=s.jz(c); s.put(i,bytes([L['Hook']&255,L['Hook']>>8]),'word code')
         return
+    def bits(s):
+        """two texts of one letter behind a name: name『 (words after a battle) and nameは (got experience points)"""
+        for c,after,why,end in((0x72,s.words(':')+s.coder.text(' '),'name: words after a battle',0x4000),(0xca,b'','name got experience points',None)):
+            i=[m.start() for m in re.finditer(rb'(?s)\x01..\x00'+bytes([c])+rb'\x50\x08',s.src[:end])]; assert len(i)==1; i=i[0]
+            s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+b'\x50\0\x50',why)
     def patches(s):
-        s.home(); s.names(); s.credits(); s.diploma(); s.halltime(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

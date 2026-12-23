@@ -551,8 +551,8 @@
 {"id": 551, "ja": "カギが　おいてある……/きっと　これは　だれかの　だいだ!<DONE>", "en": "A key has been left here... I bet this is somebody's machine!<DONE>", "where": {"red": ["37fe2"], "green": ["37fe2"], "blue": ["37f0a"], "yellow": ["37fa2"]}},
 {"id": 552, "ja": "{RAM}は/{RAM2}をひっこめた!<PROMPT>", "en": "{RAM} withdrew {RAM2}!<PROMPT>", "where": {"red": ["3aaf2"], "green": ["3aaf2"], "blue": ["3aaf2"], "yellow": ["3ab88"]}},
 {"id": 553, "ja": "{RAM}は　{RAM2}に/{RAM3}を　つかった<PROMPT>", "en": "{RAM} used {RAM3} on {RAM2}.<PROMPT>", "where": {"red": ["3abc3"], "green": ["3abc3"], "blue": ["3abc3"], "yellow": ["3ac59"]}},
-{"id": 554, "ja": "おめでとう!　{RAM}は<DONE>", "en": "Congratulations! {RAM}<DONE>", "where": {"red": ["3b2d1"], "green": ["3b2d1"], "blue": ["3b2d1"], "yellow": ["3b36e"], "gold": ["425dd"], "silver": ["425dd"], "crystal": ["425e1"]}},
-{"id": 555, "ja": "/{RAM}に　しんかした<DONE>", "en": " evolved into {RAM}.<DONE>", "where": {"red": ["3b2e0"], "green": ["3b2e0"], "blue": ["3b2e0"], "yellow": ["3b37d"], "gold": ["425ec"], "silver": ["425ec"], "crystal": ["425f0"]}},
+{"id": 554, "ja": "おめでとう!　{RAM}は<DONE>", "en": "Congratulations!/{RAM}<DONE>", "where": {"red": ["3b2d1"], "green": ["3b2d1"], "blue": ["3b2d1"], "yellow": ["3b36e"], "gold": ["425dd"], "silver": ["425dd"], "crystal": ["425e1"]}},
+{"id": 555, "ja": "/{RAM}に　しんかした<DONE>", "en": "//evolved into {RAM}.<DONE>", "where": {"red": ["3b2e0"], "green": ["3b2e0"], "blue": ["3b2e0"], "yellow": ["3b37d"], "gold": ["425ec"], "silver": ["425ec"], "crystal": ["425f0"]}},
 {"id": 556, "ja": "あれ……?/{RAM}の　へんかが　とまった!<PROMPT>", "en": "Huh...? {RAM}'s change has stopped!<PROMPT>", "where": {"red": ["3b2ef"], "green": ["3b2ef"], "blue": ["3b2ef"], "yellow": ["3b38c"], "gold": ["425fb"], "silver": ["425fb"], "crystal": ["425ff"]}},
 {"id": 557, "ja": "……　おや!?/{RAM}の　ようすが……!<DONE>", "en": "...Oh?! Something about {RAM}...!<DONE>", "where": {"red": ["3b307"], "green": ["3b307"], "blue": ["3b307"], "yellow": ["3b3a4"], "gold": ["42610"], "silver": ["42610"], "crystal": ["42614"]}},
 {"id": 558, "ja": "<USER>は/ねむリはじめた!<DONE>", "en": "<USER> fell asleep!<DONE>", "where": {"red": ["3be6d"], "green": ["3be6d"], "blue": ["3be6d"], "yellow": ["f567c"], "gold": ["3b9b4"], "silver": ["3b9b4"], "crystal": ["80d9c"]}},
@@ -2864,7 +2864,7 @@
 {"id": 2894, "ja": "それいじょう　もてんぞい<PROMPT>", "en": "You can't hold any more.<PROMPT>", "where": {"gold": ["17185"], "silver": ["17185"], "crystal": ["17067"]}},
 {"id": 2895, "ja": "かねが　たらんぞい<PROMPT>", "en": "You don't have enough money.<PROMPT>", "where": {"gold": ["17193"], "silver": ["17193"], "crystal": ["17075"]}},
 {"id": 2896, "ja": "そうか　それじゃ<PROMPT>", "en": "I see. Well then,<PROMPT>", "where": {"gold": ["1719d"], "silver": ["1719d"], "crystal": ["1707f"]}},
-{"id": 2897, "ja": "また　きなさいよ<DONE>", "en": "come again.<DONE>", "where": {"gold": ["171a7"], "silver": ["171a7"], "crystal": ["17089", "57ea3"]}},
+{"id": 2897, "ja": "また　きなさいよ<DONE>", "en": "come again.<DONE>", "where": {"gold": ["171a7"], "silver": ["171a7"], "crystal": ["17089", "57ea3"], "red": ["5752a"], "green": ["5752a"], "blue": ["577f0"], "yellow": ["5783b"]}},
 {"id": 2898, "ja": "まだだよ<DONE>", "en": "Not yet.<DONE>", "where": {"gold": ["171bf"], "silver": ["171bf"], "crystal": ["170a1"]}},
 {"id": 2899, "ja": "おお!　あんたか|あずかっていた　ポケモンを/そだてていたら……なんと!|ポケモンが　タマゴを/もっておったんじゃ!|どこから　もってきたか　わからんが/あんたの　ポケモンが　もってたんじゃ\\やっぱリ　ほしいじゃろ?<DONE>", "en": "Oh! It's you.|We were raising the Pokémon you left with us, and... believe it or not!|The Pokémon had an egg!|We don't know where it got it from, but your Pokémon had it.\\You want it, don't you?<DONE>", "where": {"gold": ["1720f"], "silver": ["1720f"], "crystal": ["170f1"]}},
 {"id": 2900, "ja": "<PLAYER>は　そだてやさんから/タマゴを　うけとった!<DONE>", "en": "<PLAYER> got the egg from the breeder!<DONE>", "where": {"gold": ["17272"], "silver": ["17272"], "crystal": ["17154"]}},
@@ -8027,5 +8027,8 @@
 {"id": 8068, "ja": "れ♀ばん　どうろＳＬポケモン<ENEMY>パ<DEX>", "en": "", "where": {"crystal": ["10c850"]}},
 {"id": 8069, "ja": "サの　9ガぅ9<DEX>", "en": "", "where": {"crystal": ["139f01"]}},
 {"id": 8070, "ja": "たびは　つづいているか?|わしの　しゅぎょうは/ずっと　つづいているぞ!　とぅあー!<DONE>", "en": "Does your journey go on?|My training is going on all the while! Tohhh-yaaah!<DONE>", "where": {"crystal": ["177a7a"]}},
-{"id": 8071, "ja": "{BUTTON}4ピへぅ4プへＨゴゴご<DEX>", "en": "", "where": {"crystal": ["17e649"]}}
+{"id": 8071, "ja": "{BUTTON}4ピへぅ4プへＨゴゴご<DEX>", "en": "", "where": {"crystal": ["17e649"]}},
+{"id": 8072, "ja": "　あがった!<PROMPT>", "en": " went up!<PROMPT>", "where": {"red": ["3f890"], "green": ["3f890"], "blue": ["3f887"], "yellow": ["3f846"], "gold": ["36509"], "silver": ["36509"], "crystal": ["363ee"]}},
+{"id": 8073, "ja": "　さがった!<PROMPT>", "en": " went down!<PROMPT>", "where": {"red": ["3f9d9"], "green": ["3f9d9"], "blue": ["3f9d0"], "yellow": ["3f98f"], "gold": ["36546"], "silver": ["36546"], "crystal": ["3642b"]}},
+{"id": 8074, "ja": "/{NUM}　けいけんちを　もらった!<PROMPT>", "en": " got {NUM} experience points!<PROMPT>", "where": {"red": ["57c6c"], "green": ["57c6c"], "blue": ["554e5"], "yellow": ["554f9"], "gold": ["3ef7e"], "silver": ["3ef7e"], "crystal": ["3f147"]}}
 ]

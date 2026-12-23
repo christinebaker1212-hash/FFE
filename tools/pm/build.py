@@ -13,7 +13,7 @@ SHA={'red':'ef74c79cded14204ac79e77f4964d9cb25003120','green':'4b97cd44aa3f0dd29
 PM=lambda *p: os.path.join(R,'script/pokemon',*p)
 NAMES=json.load(open(PM('names.json')))
 # codes PlaceString hands to the engine
-cT,cU,cV,cNOP=0x20,0x21,0x22,0x23
+cT,cU,cV,cNOP,cW=0x20,0x21,0x22,0x23,0x25
 KIND={'pokemon':0,'moves':1,'items':2,'classes':3,'places':4,'people':5,'types':6,'words':7}
 CMD=dict(NL=1,PARA=2,CONT=3,RAM=4,NUM=5,BCD=6,NATIVE=7,PLAYER=8,RIVAL=9,USERC=10,USER=11,TARGETC=12,TARGET=13,AN=14,NBSP=15)
 class Build:
@@ -87,9 +87,9 @@ class Build:
         return s.tid[blob]
     def ref2(s,blob,code):
         n=s.text(blob); return bytes([code,n&255,n>>8])
-    def shortref(s,blob):
+    def shortref(s,blob,code=cV):
         if blob not in s.short: s.short.append(blob); assert len(s.short)<=256
-        return bytes([cV,s.short.index(blob)])
+        return bytes([code,s.short.index(blob)])
     def words(s,t):
         """plain text -> codes; leading and double spaces become hard spaces"""
         t=A.names(t,s.loc); out=b''
@@ -111,6 +111,7 @@ class Build:
         """English of a stream (with tokens) -> codes for the engine"""
         out=bytearray(); pos=0
         en=en.replace('{LOW}','')
+        if en[:1]==' ' and en[1:2]!=' ': out+=s.coder.text(' '); en=en[1:]      # goes on behind another text: may break there
         toks=re.split(r'(\{[A-Z0-9]+\}|<[A-Z]+>|[|/\\^])',en); start=True
         for k,t in enumerate(toks):
             if not t: continue
@@ -166,7 +167,8 @@ class Build:
                 o=int(h,16); st=T.stream(s.src,o,s.game); assert st and st['ja']==r['ja'],(r['id'],h)
                 ivs.append((o,o+st['len'],r['id'],st,r['en']))
         ivs.sort(); E=0
-        for (o,e,i,st,en) in ivs:
+        for k,(o,e,i,st,en) in enumerate(ivs):
+            if k+1<len(ivs) and o<ivs[k+1][0]<e and ivs[k+1][1]==e: e=ivs[k+1][0]     # the game also enters this text in the middle
             if o<E: s.log.append('overlap: row %d at %x'%(i,o)); continue
             E=e
             z,toks=s.edge(o); lead=''.join(toks)
@@ -179,7 +181,7 @@ class Build:
             if end in('<DONE>','<PROMPT>'): b=ref+bytes([0x57 if end=='<DONE>' else 0x58])
             elif end=='{ASM}':
                 b=ref+b'\x50'; p=room-len(b)
-                if p==1 or p==-1: b=b'\0'+s.shortref(blob)+b'\x50'; p=room-len(b)
+                if p==1 or p==-1: b=b'\0'+s.shortref(blob,cW)+b'\x50'; p=room-len(b)
                 if p%2 and p>=3: b+=bytes([0,cNOP,0x50]); p-=3
                 assert p>=0 and p%2==0,('no room',i,hex(o),room)
                 b+=b'\0\x50'*(p//2)
@@ -217,7 +219,7 @@ class Build:
         s.put(idx*0x4000,index,'index'); s.last=bank
         assert len(index)<=0x4000
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
-        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cSNL=0x24,cHYPHEN=enc.CODE['-'],
+        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
         D.update(LENTAB=0x4600,EXPLO=0x4700,EXPHI=0x4800,NAMETABS=0x4c00)
         words=s.engine_strings(); w=b''; ws={}
