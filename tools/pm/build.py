@@ -131,7 +131,11 @@ class Build:
             if not t: continue
             if t=='|': out.append(2); start=True; continue
             if t=='/': out.append(1); start=True; continue
-            if t=='\\': out.append(3); start=False; continue
+            if t=='\\':          # wait for a button; within a sentence the line goes on where it is
+                b=re.sub(r'\{(?!RAM|NUM|BCD|BUF|DAY)[A-Z0-9]+\}','',''.join(x for x in toks[:k] if x)).rstrip(' ")')
+                if b[-1:] in '.!?:|/\\' or toks[k+1:k+2] and toks[k+1][:1]==' ' or not ''.join(toks[k+1:]).strip(): out.append(3)
+                else: out+=b'\0\3'+s.coder.text(' ')
+                start=False; continue
             if t=='^': out+=b'\0\1'; continue
             if t[0]=='<':
                 n=t[1:-1]
@@ -251,7 +255,7 @@ class Build:
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
         D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
-        D.update(LENTAB=0x4600,EXPLO=0x4700,EXPHI=0x4800,NAMETABS=0x4c00)
+        D.update(LENTAB=0x4700,EXPLO=0x4800,EXPHI=0x4900,NAMETABS=0x4d00)
         words=s.engine_strings(); w=b''; ws={}
         code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
@@ -260,10 +264,10 @@ class Build:
         old=b''.join(bytes([c,ws[k]&255,ws[k]>>8]) for c,k in s.oldwords.items())+b'\0'
         D.update(ws,EXTSTR=EXT,OLDWORDS=EXT+len(ext))
         code,L=asm.assemble(src,0x4000,D); full=code+w+ext+old
-        assert len(full)<=0x600,len(full)
-        tabs=s.coder.tables(0x4600); assert 0x4600+len(tabs)<=0x4c00,hex(len(tabs))
-        nt=s.name_tables(0x4c00); assert 0x4c00+len(nt)<=0x8000,hex(len(nt))
-        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0x600,tabs,'tables'); s.put(eng*0x4000+0xc00,nt,'names')
+        assert len(full)<=0x700,len(full)
+        tabs=s.coder.tables(0x4700); assert 0x4700+len(tabs)<=0x4d00,hex(len(tabs))
+        nt=s.name_tables(0x4d00); assert 0x4d00+len(nt)<=0x8000,hex(len(nt))
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0x700,tabs,'tables'); s.put(eng*0x4000+0xd00,nt,'names')
         s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt),len(alltexts),bank,s.size//0x4000-1))
     def header(s):
         n=0; k=len(s.d)

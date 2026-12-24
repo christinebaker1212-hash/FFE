@@ -24,10 +24,13 @@ class Gen1(build.Build):
         p=jz(0x59)[1]; assert s.src[p]==0xf0; s.defs['hTURN']=0xff00|s.src[p+1]
         q=jz(0x5a)[1]; assert s.src[q+6]==0x11 or s.src[q+5]==0x11
         i=s.src.index(b'\x11',q); s.defs['wMYMON']=s.w16(i+1); i=s.src.index(b'\x11',i+3); i=s.src.index(b'\x11',i+3); s.defs['wENMON']=s.w16(i+1)
-        s.defs.update(xSTRINGS=3)
+        s.defs.update(xSTRINGS=4)
         s.extstr=['sAC']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS'}
     def engine_extra(s): return '''ArrowWait:
+  ldh a,[hFL]
+  and $f7
+  ldh [hFL],a
   push hl
   push de
   push bc

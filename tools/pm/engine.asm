@@ -2,7 +2,8 @@
 ; the home routine Fetch.  Assembled by tools/pm/asm.py with the addresses of each game.
 ;
 ; hl = position on the screen, b = columns left in the row, de = text, hTB = bank of the text
-; hFL  bit 0: letter parity (the pause comes after every second letter), bit 1: menu mode
+; hFL  bit 0: letter parity (the pause comes after every second letter), bit 1: menu mode,
+;      bit 3: the text before has been read, the box may move up
 ; hTL  letters that follow the inserted string being printed, up to the next space
 ; hLSL/hLSH  start of the line (menu mode)
 ;
@@ -702,7 +703,7 @@ Extended:
   cp 1
   jr z,.scroll
   cp 2
-  ret nz
+  jr nz,.soft
   ld bc,sAC             ; article at the start of a sentence
   jr Art
 .str:
@@ -711,6 +712,15 @@ Extended:
   ld a,$ff
   call Resolve
   jr PrintRes
+.soft:                  ; wait for a button within a sentence and go on in the same row
+  call ArrowWait
+  ld a,l
+  cp <ROW2-1
+  ret c
+  ldh a,[hFL]           ; when that row is full, the box moves up without another wait
+  or 8
+  ldh [hFL],a
+  ret
 .half:                  ; next row of the screen (menu mode)
   ld bc,20
   jp NextLine
@@ -806,7 +816,11 @@ BoxLine:
 .ok:
   jp ColsLeft
 Cont3:
-  call ArrowWait
+  ldh a,[hFL]
+  xor 8
+  ldh [hFL],a
+  bit 3,a
+  call nz,ArrowWait
 Scroll2:
   push de
   call SCROLL1
