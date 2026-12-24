@@ -1912,6 +1912,8 @@ tra_go:     ld hl, sav_opt
 .n:         ld [gm_top], a
             ld a, 15                        ; (the rooms' music's delay)
             ld [sv_ct2], a
+            ld hl, room_tick                ; (the act has had the variables: the pointer is stale)
+            call set_tick
             ld hl, tra_main
             jr room_sel.t1
 ; (troom.s tm_play) the act cur_level of gmode: Normal, with Time Over
