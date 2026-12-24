@@ -2622,7 +2622,7 @@
 "id": 160,
 "ja": "わざマシン",
 "bank": 0,
-"en": "Move Machine",
+"en": "Move Machine{s}",
 "where": {
 "gold": [
 "1139",
@@ -2642,7 +2642,7 @@
 "id": 161,
 "ja": "ひでんマシン",
 "bank": 0,
-"en": "Secret Machine",
+"en": "Secret Machine{s}",
 "where": {
 "gold": [
 "3681"

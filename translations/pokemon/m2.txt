@@ -15,8 +15,8 @@
 ここは　@0=Here,_
 いいえ@0=No
 いいえ@1=No
-わざマシン@0=Move Machine
-ひでんマシン@0=Secret Machine
+わざマシン@0=Move Machine{s}
+ひでんマシン@0=Secret Machine{s}
 つうしんたいきちゅう!=Link standby!
 つづきから　はじめる=Continue
 さいしょから　はじめる=New Game

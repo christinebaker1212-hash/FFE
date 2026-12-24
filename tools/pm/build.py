@@ -113,7 +113,7 @@ class Build:
             elif seg: out+=s.coder.text(seg)
         return out
     def menuwords(s,p):
-        P=re.split(r'(`|\{\d+\}|\{j\})',A.names(p,s.loc).replace('_',' ').replace('÷','/')); return b''.join(b'\0\5' if x=='`' else b'\0\7' if x=='{j}' else bytes([0,6,int(x[1:-1])]) if x[:1]=='{' else (s.coder.text(' ')+s.words(x[1:],False,k==len(P)-1 or P[k+1]!='`')) if k and P[k-1]=='{j}' and x[0]==' ' else s.words(x,k==0 or P[k-1]!='`' and P[k-1]!='{j}',k==len(P)-1 or P[k+1]!='`') for k,x in enumerate(P) if x)        # ` = one column of pixels closer (condensed letters)
+        P=re.split(r'(`|\{\d+\}|\{[js]\})',A.names(p,s.loc).replace('_',' ').replace('÷','/')); return b''.join(b'\0\5' if x=='`' else b'\0\7' if x=='{j}' else s.coder.text(' ') if x=='{s}' else bytes([0,6,int(x[1:-1])]) if x[:1]=='{' else (s.coder.text(' ')+s.words(x[1:],False,k==len(P)-1 or P[k+1]!='`')) if k and P[k-1]=='{j}' and x[0]==' ' else s.words(x,k==0 or P[k-1]!='`' and P[k-1]!='{j}',k==len(P)-1 or P[k+1]!='`') for k,x in enumerate(P) if x)        # ` = one column of pixels closer (condensed letters)
     def menu(s,t):
         """a text for a list or window: / = next line (two rows down), ~ = next row"""
         out=b''
@@ -131,7 +131,7 @@ class Build:
             else: x+=sum(enc.width(c) if c!='`' else -1 for c in seg)
         return x-(t[-1:]!=' ')
     def plainrows(s,t):
-        t=re.sub(r'<[A-Z]+>','AAAAA',A.names(t,s.loc)).replace('_',' ').replace('{j}','')
+        t=re.sub(r'<[A-Z]+>','AAAAA',A.names(t,s.loc)).replace('_',' ').replace('{j}','').replace('{s}',' ')
         return [x.replace('÷','/') for x in re.split('[/~]',t)]
     @staticmethod
     def wrap(t,px=144):

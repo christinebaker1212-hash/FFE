@@ -509,7 +509,7 @@ Line:
                     if s.src[o] in s.oldwords or s.src[o]==0x36: continue     # the engine writes these; 36 is code
                     if en!='_': s.moved(o,en); n+=1; continue
                 m=re.match(r'(@[A-Za-z-]+|Machine \d+) +(\d+)$',en)
-                if m: en=A.names(m[1],s.loc)+('{11}````' if len(m[2])==3 else '{10}')+m[2]       # prizes: names and prices
+                if m: en=A.names(m[1],s.loc)+('{10}{s}' if len(m[2])==3 else '{10}')+m[2]       # prizes: names and prices
                 s.menuat(o,e-o,en if en!='_' else ' '); n+=1
         s.log.append('%d words of menus'%n)
     def tm(s,x,y): return (0xc4a0 if s.c else 0xc3a0)+20*y+x
