@@ -83,7 +83,7 @@ def build(C):
             l = R[i]['en'].split('\n'); n = share(l, R[i]['cells']); p = [q for t, k in zip(l, n) for q in cut(t, k)]; assert len(p) == R[i]['cells'] and len(l) < 9
             t = bytes([T[i][0], *n]); x.put(TABLE + i * 10, t + bytes(10 - len(t))); todo += [(T[i][0] + k, q) for k, q in enumerate(p)]
         room = [0] * 16
-        for q in sorted({q for _, q in todo}, key=lambda q: -wid(q)):       # best fit, the widest first
+        for q in sorted({q for _, q in todo}, key=lambda q: (-wid(q), q)):       # best fit, the widest first
             w = wid(q); r = min((r for r in range(16) if room[r] + w <= 256), key=lambda r: 256 - room[r] - w); at[q] = (room[r], r * 16); a[r * 16:r * 16 + 16, room[r]:room[r] + w] = letters(q); room[r] += w
         for k, q in todo:
             o = sheet + 12 + k * 12; assert struct.unpack_from('<6h', s, o)[2:] == (16, 16, 0, 0); struct.pack_into('<4H', s, o, *at[q], wid(q), 16)

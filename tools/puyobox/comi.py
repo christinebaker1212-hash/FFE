@@ -21,6 +21,10 @@ OLD = 0x2cfc, 0x508c                          # where the Japanese texts are
 NEW = {0x60: "'", 0x90: '"', 0xc0: '&'}
 CODE = {**{c: ord(c) for c in 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789:@_ '}, **{v: k for k, v in NEW.items()},
         '!': 0x3e, '?': 0x3f, '/': 0x1f, '(': 0x1a, ')': 0x1b, '+': 0x1c, '-': 0x1d, '.': 0x1e, ',': 0xc4, '~': 0x5e, '★': 0xbe, '♥': 0xbf, '・': 0xc5}
+# five codes whose letter exists a second time (katakana he, be, pe, ri = hiragana; the wave dash) become cells of two letters, so
+# that names longer than their field are still spelled out; the keyboard gives the twin instead
+PAIR = {0xed: 'uk', 0x7e: 'ai', 0x83: 'an', 0xf8: 'le', 0xfe: 'as'}
+TWIN = {0xed: 0xad, 0x7e: 0x13, 0x83: 0x18, 0xf8: 0xb8, 0xfe: 0x5e}
 PDA = {'PDA': 0, 'PDA_DBG': -0x24}      # the pictures of the test version are 0x24 bytes earlier
 
 
@@ -54,8 +58,20 @@ PJA = dict(title='ぷよぷよＢＯＸ「ぷよコミ！」', pick='えらん�
            noport='にがおえは\nありません', nomess='メッセージは\nありません', getting='じゅしん中', sending='そうしん中', have='すでにある\nデータだよ', cancel='キャンセル\nしました', battery='でんちがきれ\nちゃうよ!!')
 
 
+def pack(s, n):
+    """a name in n cells: pairs of letters share a cell only if it would not fit otherwise"""
+    q = list(s)
+    for c, p in PAIR.items():
+        i = 0
+        while len(q) > n and i < len(q) - 1:
+            if q[i:i + 2] == list(p) and i: q[i:i + 2] = [c]
+            i += 1
+    assert len(q) <= n, (s, n); return bytes(c if isinstance(c, int) else CODE[c] for c in q)
+
+
 def cells(t, s):
     """the bytes of a text; a line that ends early is filled with spaces"""
+    if CELLS[t] <= 10: return pack(s, CELLS[t])
     o = b''; L = s.split('\n')
     for i, l in enumerate(L):
         q = b''; n = 0; k = 0
@@ -103,7 +119,7 @@ def check():
             s = r['en'].split('|')[-1]; assert s, r
             try: cells(n[k], s)
             except AssertionError as e: bad += 1; print(r['id'], e)
-        if k == 'message': assert 0 < len(r['en'].split('|')[0]) <= 5, r
+        if k == 'message': assert pack(r['en'].split('|')[0], 5), r
         if k == 'full style': assert r['en'].count('\n') < 12, r
     assert not bad
 
@@ -114,6 +130,11 @@ S5 = {c: v.split() for c, v in dict(A='010 101 111 101 101', B='110 101 110 101 
       U='101 101 101 101 111', V='101 101 101 101 010', W='10001 10001 10101 11011 10001', X='101 101 010 101 101', Y='101 101 010 010 010').items()}
 S5.update({'!': '1 1 1 0 1'.split(), '?': '110 001 010 000 010'.split(), ' ': ['00'] * 5, '>': '100 110 111 110 100'.split(), "'": '1 1 0 0 0'.split()})
 S7 = {"'": '00100 00100 01000 00000 00000 00000 00000', '"': '01010 01010 01010 00000 00000 00000 00000', '&': '01000 10100 10100 01000 10101 10010 01101'}
+
+
+P5 = {'u': '000 000 101 101 101 011', 'k': '100 100 101 110 110 101', 'a': '000 000 011 101 101 011', 'i': '10 00 10 10 10 10', 'n': '000 000 110 101 101 101', 'l': '1 1 1 1 1 1',
+      'e': '000 000 010 111 100 011', 's': '000 000 011 100 001 110'}
+P5 = {k: v.split() for k, v in P5.items()}
 
 
 def width(s): return sum(len(S5[c][0]) + 1 for c in s) - 1
@@ -152,6 +173,8 @@ def pocket(b, d, T):
     set_(0x31b8, m); set_(0x3238, ~m)
     f = FONT + d                              # 256 letters of 8x8
     for c, v in NEW.items(): assert not any(b[f + 8 * c:f + 8 * c + 8]), hex(c); b[f + 8 * c:f + 8 * c + 7] = bytes(int(r[::-1], 2) for r in S7[v].split())
+    for c, p in PAIR.items():
+        g = [a + '0' * (6 - len(a) - len(z)) + z for a, z in zip(P5[p[0]], P5[p[1]])]; assert all(len(r) == 6 for r in g); b[f + 8 * c:f + 8 * c + 8] = bytes([0, 0]) + bytes(int(r[::-1], 2) for r in g)
     p, o, s = (T['pocket:' + k]['en'] for k in ('pick', 'own', 'saved')); s = s.replace('\n', ''); assert len(p) == 5 and len(o) == 4 and len(s) == 6
     assert b[0x1244:0x1249] == bytes.fromhex('94b7bd0ea8') and b[0x1fbc:0x1fc8] == bytes.fromhex('0712bda99a91b8af9d000000')
     b[0x1244:0x1249] = bytes(CODE[c] for c in p); b[0x1fbc:0x1fc6] = bytes(CODE[c] for c in o + s)
@@ -173,11 +196,15 @@ def build(C):
         p = struct.unpack_from('<I', b, 4 * t)[0] - BASE
         for i in range(n):
             s = T['%s:%d' % (WHAT[t], i)]['en']; q = b''
-            if t == 3: k, s = s.split('|'); q = bytes(CODE[c] for c in k) + b'\0'
+            if t == 3: k, s = s.split('|'); q = pack(k, 5) + b'\0'
             struct.pack_into('<I', F.d, p + 4 * i, add(q + cells(t, s) + b'\0'))
     p = struct.unpack_from('<I', b, 8)[0] - BASE
     for i in (0, 1, 3): struct.pack_into('<I', F.d, p + 4 * i, add(bytes(CODE[c] for c in T['label:%d' % i]['en']) + b'\0'))
     k = struct.unpack_from('<I', b, 0)[0] - BASE + 2 * 0x70 + 4 * 16 + 11; assert F.d[k:k + 3] == b'   '; F.d[k:k + 3] = bytes(NEW)
+    k = struct.unpack_from('<I', b, 0)[0] - BASE; n = 0
+    for i in range(k, k + 0x150):
+        if F.d[i] in TWIN: F.d[i] = TWIN[F.d[i]]; n += 1
+    assert n == 7, n
     A.set(MEM, F.d); C.info['Puyo Comi texts'] = '%d of 40960 bytes' % len(F.d)
     A = C.arc('PCOMI/PC1_GRP.VDD')
     for n, d in PDA.items(): A.set(n, pocket(A.get(n), d, T))

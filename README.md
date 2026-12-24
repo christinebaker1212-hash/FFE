@@ -1,4 +1,4 @@
-# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom)
+# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom) and Puyo Puyo Box (PlayStation)
 
 A from-scratch English translation of the three Famicom Final Fantasy games,
 done directly from the Japanese ROM text. It does not use any existing human
@@ -10,6 +10,12 @@ ROM images are **not** included and must never be committed. The patches target:
 |---|---|---|
 | Final Fantasy I・II (Japan) | `Final Fantasy I, II (Japan).nes` | `4b22c2c88fc71eacf270ea51ef218944bb4c536a` |
 | Final Fantasy III (Japan) | `Final Fantasy III (Japan).nes` | `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` |
+
+| Game | Disc image (raw MODE2/2352 `.bin`) | SHA-1 |
+|---|---|---|
+| Puyo Puyo Box (Japan) | `Puyo Puyo Box (Japan).bin` | `ca01a98ccc5ca796df082782a6dd1adee856c064` |
+
+Disc images are not included either and must never be committed.
 
 ## Translation rules (set by the project owner — binding)
 
@@ -32,6 +38,10 @@ ROM images are **not** included and must never be committed. The patches target:
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
+  - `puyobox/` — Puyo Puyo Box (PlayStation): `build.py` builds the English disc, `verify.py` checks it,
+    `bpsdisc.py` makes the patch; extractors, archives, pictures, and `duck.py`/`duckd.py`, which drive
+    DuckStation for tests. Start with `docs/puyobox-text-engine.md`
+- `assets/puyobox/fonts/` — fonts of the redrawn lettering, with their licences
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

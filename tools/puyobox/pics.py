@@ -779,6 +779,9 @@ def pcomi03(a, S):
     for i, c in enumerate('\'"&'):
         m, o = rings(c, 'roboto-condensed-500', 14, 16, 16, 8, 8, 1.15, 1.1); g = np.where(m > .1, np.clip(np.round(3 + 10 * m), 5, 13), np.where(o > .5, 1, 0))
         for x, y in ((0, 96 + 48 * i), (256 + 176 + 16 * i, 192)): assert not np.isin(a[y:y + 16, x:x + 16], range(1, 16)).any(), (c, x, y); a[y:y + 16, x:x + 16] = g
+    import comi
+    for n, p in comi.PAIR.items():
+        m, o = rings(p, 'roboto-condensed-500', 17, 16, 16, 8, 7.5, .88, 1.1); a[n // 16 * 16:n // 16 * 16 + 16, n % 16 * 16:n % 16 * 16 + 16] = np.where(m > .1, np.clip(np.round(3 + 10 * m), 5, 13), np.where(o > .5, 1, 0))
     return a
 
 

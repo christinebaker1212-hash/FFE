@@ -110,7 +110,7 @@ def put_items(d, rows, base=qt.ITEM_BASE, limit=0x6000):
         todo.append((o, enc(en) + b'\0' if k == 'name' else encode(en)))
     seen = {}; F.join()
     stat = encode('\nATK')                                # the numbers line: one copy for all items that share it
-    for t in sorted({e[e.index(stat):] for _, e in todo if stat in e}, key=len): seen[t] = F.add(t)
+    for t in sorted({e[e.index(stat):] for _, e in todo if stat in e}, key=lambda t: (len(t), t)): seen[t] = F.add(t)
     for o, e in sorted(todo, key=lambda t: -len(t[1])):
         if stat in e: k = e.index(stat); e = e[:k] + b'\x1f\xff' + struct.pack('<I', seen[e[k:]])
         if e not in seen: seen[e] = F.add(e)
