@@ -294,7 +294,7 @@ ArrowWait:
             s.put(o,bytes([s.src[o],a&255,a>>8,s.src[o+3],0x30,0x8e,1])+(b'\xe8\0' if m[1] else b'\x1d\4'),'font loading')
             s.log.append('font loading at %x'%o)
     def powerpoints(s):
-        for m in re.finditer(bytes.fromhex('3e3e22222e2e28282828383800000000'),s.src):          # the tile is in two sets
+        for m in re.finditer(re.escape(bytes.fromhex('3e3e22222e2e28282828383800000000')),s.src):          # the tile is in two sets
             s.put(m.start(),b''.join(bytes([sum(v<<7-x|v<<3-x for x,v in enumerate(r))])*2 for r in enc.NARROW['P']),'PP')
     def keyboards(s):
         up=s.KEYS; lo=[k.lower() if i<3 else k for i,k in enumerate(up)]
