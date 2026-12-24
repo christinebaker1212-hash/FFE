@@ -1073,6 +1073,9 @@ k6_dw2:     call s4_tdn
             call ozf
             bit 1, [hl]
             jr z, .ne
+            ld a, [gmode]                   ; (not in a trial)
+            and 3
+            jr nz, .ne
             push hl
             ld e, SV_EMR
             ld hl, sav_rd

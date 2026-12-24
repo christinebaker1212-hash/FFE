@@ -288,7 +288,14 @@ fd_step:    ldh a, [fd_f]
             ld b, a
             ldh a, [rSVBK]
             push af
-            ld a, 6
+            ldh a, [bo_v]                   ; (a boss's map: made again, its row colours at the new level, also
+            rra                             ;   when nothing moves: Tails's plane after a life)
+            jr nc, .nb
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, $FF
+            ld [bw_last], a
+.nb:        ld a, 6
             ldh [rSVBK], a
             ld hl, FD_BUF
             ld c, 64

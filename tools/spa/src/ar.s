@@ -4303,6 +4303,35 @@ pq_tune:    ld a, [fc_tick]
 .st:        ld a, 4
             ldh [rSVBK], a
             ld b, NOBJ
+            ld a, [hud_kp]                  ; (the HUD borrowing: every other time it is the first tried)
+            and $84
+            cp $84
+            jr nz, .l
+            ld a, [fc_tick]
+            and 4
+            jr nz, .l
+            push hl
+            ld hl, OBJS
+.hu:        ld a, [hl+]
+            cp low(hud_run)
+            ld a, [hl-]
+            jr nz, .hn
+            cp high(hud_run)
+            jr z, .hg
+.hn:        ld a, l
+            add a, $80
+            ld l, a
+            jr nc, .hu
+            inc h
+            ld a, h
+            cp high(OBJS + NOBJ * $80)
+            jr c, .hu
+            pop hl
+            jr .l
+.hg:        ld a, l
+            or $27
+            ld l, a
+            pop de
 .l:         ld a, [hl]
             cp $FF
             jr z, .b

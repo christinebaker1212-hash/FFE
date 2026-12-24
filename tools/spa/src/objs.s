@@ -1283,12 +1283,12 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld [hl+], a
             ld [hl], a
             call hud_reset
-            ld hl, .run
+            ld hl, hud_run
             ld a, OBJB
             jp obj_setprg
 ; (the digits' sprites are worked out only when the values change: hud_dt time, hud_dr rings, hud_dl
 ; lives; the requests go to HUDQ, ospr.s hud_go shows them)
-.run:       ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its palettes freed, its OAM entries
+hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its palettes freed, its OAM entries
             and a                           ;   left to the next sprite build, the object gone)
             jr z, .on
             xor a

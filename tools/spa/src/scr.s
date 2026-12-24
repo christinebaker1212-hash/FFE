@@ -1065,6 +1065,8 @@ scr_title:  ld sp, $C800
             ld a, SCR_BANK                  ; (far_call comes back to it)
             ldh [hbank], a
             call vec_init
+            xor a                           ; (a boss level left: no uploads, no row colours of its map, main.s bo_vblk)
+            ldh [bo_v], a
             ld a, [gmode]                   ; (a trial's act over: back into its room)
             and a
             jp nz, tra_go
