@@ -484,3 +484,6 @@ end
 end
 # naming: the question one column further left
 1:681e ld hl,c3c9 => ld hl,c3c8
+1:6765 ld hl,c3d5 => ld hl,c3d6
+1:676e ld hl,c3e9 => ld hl,c3ea
+1:678f ld hl,c3e9 => ld hl,c3ea
