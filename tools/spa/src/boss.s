@@ -903,7 +903,7 @@ bw_arm0:    push hl                         ; (rw_arm: registers and the WRAM ba
 bw_arm:     ldh a, [rLY]
             sub 144
             cp 8
-            ret nc
+            jp nc, bw_arml
             xor a
             ldh [rw_ln], a
             ld a, [D_GCF]
@@ -5802,20 +5802,23 @@ bo_tup:     ldh a, [bo_v]                   ; (bw_tup: only when due, bo_v bit 3
             ldh [rSVBK], a
             ret
 ; (bow.s, here for room; WRAM 7 mapped) until the map copy in flight is shown (an H-Blank copy does not run halted)
-bw_wait:    ld a, [hd_attr]
+bw_wait:    di                              ; (as main.s wait_chg)
+            ld a, [hd_attr]
             ld b, a
             ld a, [hd_rem]
             or b
             ld b, a
             ldh a, [map_fl]
             or b
-            ret z
+            jr z, .x
             ldh a, [rHDMA5]                 ; (an H-Blank copy does not run while halted)
             bit 7, a
-            jr z, bw_wait
+            jr z, .c
             halt
             nop
+.c:         ei
             jr bw_wait
+.x:         reti
 ; (bow.s, here for room) the last step's entries back into the mirror
 bw_rest:    ld a, [bw_np]
             and a

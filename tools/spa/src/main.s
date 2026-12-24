@@ -428,20 +428,34 @@ wait_vbl:   call oq_idle                    ; (released lines' counts in the spa
             call idle_up
             pop bc
             jr .b
-.h:         halt
+.h:         di                              ; (as wait_chg)
+            ldh a, [vbl_cnt]
+            cp b
+            jr z, .hx
+            halt
+            nop
+.hx:        ei
 .b:         ldh a, [vbl_cnt]
             cp b
             jr nz, .w
 .go:        ld a, b
             ldh [vbl_last], a
             ret
+; until the V-Blanks' count is no longer B (the count tested with the interrupts off: a V-Blank between the test and
+; the halt would be slept through; a halt with them off still wakes) -> A the count
+wait_chg:   di
+            ldh a, [vbl_cnt]
+            cp b
+            jr nz, .x
+            halt
+            nop
+            ei
+            jr wait_chg
+.x:         reti
 ; wait for the next V-Blank only (loads, screens outside the game step)
 wait_one:   ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ldh [vbl_last], a
             ret
 

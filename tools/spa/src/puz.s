@@ -668,10 +668,7 @@ scrc:       ld a, SCR_BANK
 ; a frame: the V-Blank's work, the map shown and the camera, the pad
 pzl_fr:      ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ld a, [pzl_sx]
             ldh [rSCX], a
             ld hl, scr_vbl

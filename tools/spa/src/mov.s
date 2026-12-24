@@ -212,10 +212,15 @@ mv_play:    ld [mv_kd], a
             ld [mv_v + 1], a
             ld a, 1
             ld [mv_rdy], a
-.w:         halt
+.w:         di                              ; (as main.s wait_chg)
             ld a, [mv_rdy]
             and a
-            jr nz, .w
+            jr z, .wx
+            halt
+            nop
+            ei
+            jr .w
+.wx:        ei
             ld a, [mv_f]
             rrca
             jr nc, .nq

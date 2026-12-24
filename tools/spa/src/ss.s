@@ -193,13 +193,17 @@ ss_wait:
             ld a, [ss_vl]
             add a, 2
             ld b, a
-.w:         ldh a, [vbl_cnt]
+.w:         di                              ; (no V-Blank between the check and the halt)
+            ldh a, [vbl_cnt]
             sub b
             bit 7, a
             jr z, .go
             halt
+            nop
+            ei
             jr .w
-.go:        cp 2                            ; (a step a frame late: the next one starts at once, on the
+.go:        ei
+            cp 2                            ; (a step a frame late: the next one starts at once, on the
             jr nc, .rs                      ;   steps' time again when it is lighter; later: from now)
             ld a, b
             ld [ss_vl], a
@@ -217,13 +221,17 @@ ss_half:
             ld a, [ss_vl]
             inc a
             ld b, a
-.w:         ldh a, [vbl_cnt]
+.w:         di                              ; (no V-Blank between the check and the halt)
+            ldh a, [vbl_cnt]
             sub b
             bit 7, a
             jr z, .go
             halt
+            nop
+            ei
             jr .w
-.go:        ld a, [ss_st]
+.go:        ei
+            ld a, [ss_st]
             cp SS_FADEIN
             ret c
             cp SS_DONE
@@ -248,13 +256,17 @@ ss_half:
             ret
 
 ; until the uploads and the flip are over
-ss_idle:    ld a, [ss_jn]
+ss_idle:    di                              ; (as main.s wait_chg)
+            ld a, [ss_jn]
             ld b, a
             ld a, [ss_flip]
             or b
-            ret z
+            jr z, .x
             halt
+            nop
+            ei
             jr ss_idle
+.x:         reti
 
 ; ---- a step: SpcStg's states, the fade, the tube
 ss_step:    ld a, [ss_st]

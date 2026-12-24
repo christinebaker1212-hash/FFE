@@ -144,23 +144,31 @@ ssr_run:
             ld a, [sr_done]
             and a
             jr z, .loop
-.w:         ld a, [sr_nf]                   ; (the last one up)
+.w:         di                              ; (as main.s wait_chg)
+            ld a, [sr_nf]                   ; (the last one up)
             and a
-            ret z
+            jr z, .wx
             halt
+            nop
+            ei
             jr .w
+.wx:        reti
 
 ; the step's V-Blank (every second one: 30 steps a second)
 sr_wait:    ld a, [sr_vl]
             add a, 2
             ld b, a
-.w:         ldh a, [vbl_cnt]
+.w:         di                              ; (no V-Blank between the check and the halt)
+            ldh a, [vbl_cnt]
             sub b
             bit 7, a
             jr z, .go
             halt
+            nop
+            ei
             jr .w
-.go:        cp 2
+.go:        ei
+            cp 2
             jr nc, .rs
             ld a, b
             ld [sr_vl], a

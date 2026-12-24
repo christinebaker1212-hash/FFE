@@ -98,6 +98,7 @@ game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the
             call hd_pause
             call prof_mk
             call pres_mid                   ; the step's VRAM work, in the V-Blank (main.s: the picture between)
+            call pres_scr                   ; (its scroll at once: the uploads can run into the picture)
             call spr_upload                 ; (Sonic's frame first: a late step's V-Blank work starts late)
             ldh a, [fd_f]                   ; (the fade after an act: its palettes only, bgc.s fd_vbl)
             and a
@@ -127,7 +128,6 @@ game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the
             and a
             call nz, rs_glk + 1
             call map_copy                   ; (after every general DMA: one would stop it)
-            call pres_scr
             call rw_arm
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
@@ -746,10 +746,7 @@ lv_vbl:     ldh a, [rLCDC]
             ret z
             ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ret
 ; the queued tiles and the map mirror into VRAM: at once with the display off; else in V-Blanks (the
 ; tiles as many as fit each; the map's tiles, then its attributes, a V-Blank each)

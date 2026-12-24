@@ -283,6 +283,20 @@ the owner's ROM byte for byte.
   profile by routine / stage / object program; `--heavy N` only the long steps), `profobj.py` (a `--profobj`
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
+### Pictures torn or wrong for a sixtieth of a second (2026-12-24)
+Found with `test/flash.py` (patches of the screen that differ in one picture only; sprite motion shows up too: look at
+the pictures) and SameBoy's write watch on the scroll register:
+- The step's V-Blank wrote the scroll last, after every upload: long ones left the top lines at the scroll before
+  (the boss fights: a tear in up to 1 picture of 15). Now with the sprites, first (`game.s`, `pres_scr` after `pres_mid`).
+- A race in every wait for a V-Blank: the interrupt landing between the check and the `halt` was slept through, to the
+  HUD's line 32 (a tear down to there) or, on screens without line interrupts, for a whole frame. The check is now made
+  with the interrupts off and the `halt` wakes with them off (`main.s wait_chg`, and the waits of the special stage,
+  its results, the movies, the boss compositor). Use `wait_chg` for new waits.
+- Chaotic Space: a V-Blank past line 151 left the bands' line interrupt at the scroll before: a strip of the horizon's
+  colour a few lines too high in every other picture of a climb or dive. `chaos.s bw_arml` sets the line of this
+  picture's scroll when `bw_arm` comes late (row-coloured arenas too).
+- A star post restart under water starts in the water's palette (`plr.s plr_init`, `card.s gc_play`).
+
 ### Late steps (2026-12-24)
 A step that runs over its V-Blank by less than a frame no longer costs a frame: the next step begins at once on the
 same clock (`tails.s late_chk`, from `game.s game_loop`), and the V-Blank in its middle does the late step's V-Blank
@@ -451,7 +465,7 @@ rough play, eight bots: 431 -> 66.
   the air count with its jingle, number, drowning; bubble spouts (Obj3C) and the big bubble that fills the air;
   Sonic's underwater palettes. Checked against the NGPC with the water poked over NSI 1 (564 steps identical, then the
   NGPC drops a frame) and AR 1 (same air count, drowned on the same step). The lives icon shares Sonic's palette, so it
-  turns too (no spare object palette); a star post restart under water shows the dry palette until the first change.
+  turns too (no spare object palette); a star post restart under water: fixed (2026-12-24), only the card's fade-in still shows the dry colours.
 - Known: only four OBJ palettes for objects (four are Sonic's): with more palette ids on screen the
   newest objects borrow the nearest palette. Speed: see "60 pictures a second" above.
 - Space: bank 0 is full (see above); the NGPCODE table must stay last in bank 8.
@@ -1092,8 +1106,8 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   the boss's parts).
 - Not done: the original's object pool (30 records, a LIFO free list, records not cleared: a reused record
   keeps stale fractions, which a Spiny's shot shows as a sub-pixel difference); children run in the step
-  that makes them (the original inserts them after their maker); Secret Plant 2's second Spiny fires a
-  straight shot the port lacks (loc_3D3A83); a flags difference in Secret Plant 2 at step 400; the death
+  that makes them (the original inserts them after their maker); (Secret Plant 2's straight Spiny shot is in
+  since the objects' pass;) a flags difference in Secret Plant 2 at step 400; the death
   sequence a step early.
 - Lag after these changes: period 31, level 0: 1 frame (step 224); was 0.
 
@@ -1146,7 +1160,7 @@ checked off with what was done.
    Select. Checked: title -> GO TO ROOM -> B / EXIT -> title, Puzzle Room -> B -> Room Select. (Trial / Duel Room and
    the Puzzle Room's Build / View / Initialize still come back to their menu: item 5.)
 5. [ ] Every "later" / unfinished item, level by level from NSI 1: the single-step comparison's tabled items
-   (object pool, SP 2's straight Spiny shot, the death a step early), water (SP 2, AR), the objects still to port,
+   (object pool, SP 2's straight Spiny shot [x], the death a step early), water (SP 2, AR), the objects still to port,
    ring scatter [x], shield / invincibility visuals [x] (the shoes have none), the title's load (8 frames for 2), the card's Sonic after a
    reload, the last lag in bomb bends, the intro, saves / CONTINUE / options kept, the rooms (Trial,
    Puzzle Build / View / Initialize, Ranking), the Game Option's SPECIAL STAGE.

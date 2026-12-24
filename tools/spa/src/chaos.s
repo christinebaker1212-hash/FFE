@@ -3460,4 +3460,90 @@ cs_arm:     ldh a, [bo_v]
             jr nz, .c
             dec c
             ret
+; (bw_arm past line 151: the step's V-Blank work took longer) the palettes stay as the V-Blank's start set them, but the
+; rows' lines are this picture's scroll's: only rw_ln / rw_p, with three lines at least before the first (else as they were)
+bw_arml:    ld a, [D_GCF]
+            and a
+            ret z
+            cp 2
+            jr z, .cs
+            ld a, [bw_pal]
+            cp 3
+            ret z
+            ld hl, BW_RS
+            ld a, [bw_rs]
+            and a
+            jr z, .s0
+            ld l, low(BW_RS + 90)
+.s0:        ld a, [hl+]
+            add a, a
+            add a, a
+            add a, a
+            ld b, a
+            ldh a, [rSCY]
+            cpl
+            inc a
+            add a, b
+            ld d, a                         ; D = row 0's line
+            ld a, l
+            add a, 18
+            ld l, a
+.r:         ld a, [hl]
+            inc a
+            ld e, 0
+            jr z, .set                      ; (no row more: none)
+            ld a, d
+            add a, 8
+            ld d, a
+            cp 3
+            jr c, .n
+            cp $C8
+            jr nc, .n
+            cp 144
+            jr nc, .set
+            dec a
+            ld e, a
+            jr .set
+.n:         ld a, l
+            add a, 10
+            ld l, a
+            jr .r
+.cs:        ldh a, [bo_v]                   ; (Chaotic Space's bands, as cs_arm)
+            bit 1, a
+            ret nz
+            ld a, [cs_on]
+            dec a
+            ret nz
+            ldh a, [rSCY]
+            ld e, a
+            ld a, 119
+            sub e
+            ld e, a
+            ld hl, CS_EV
+; E: the first line (0 none), HL: its record
+.set:       ldh a, [rLY]
+            add a, 3
+            ld d, a
+            cp 144
+            jr nc, .ok
+            ldh a, [rw_ln]                  ; (the one set before still to come)
+            and a
+            jr z, .o0
+            cp d
+            ret c
+.o0:        ld a, e
+            and a
+            jr z, .ok
+            cp d
+            ret c
+.ok:        di
+            ld a, e
+            ldh [rw_ln], a
+            ld a, l
+            ldh [rw_p], a
+            ld a, h
+            ldh [rw_p + 1], a
+            ldh a, [fx_lyc]
+            call set_lyc
+            reti
 cs_arm_end:

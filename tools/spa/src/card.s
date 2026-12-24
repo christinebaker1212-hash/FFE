@@ -994,7 +994,13 @@ gc_play:    call cs_vw
             ld [lvl_state], a               ; (the HUD shown from the next step: DoHUD_Main, byte_6714 = 1; objs.s hud_go)
             inc a
             ld [cd_hud], a
-            call cd_6714
+            ld hl, SUP_PS                   ; (a start under water: Sonic's palettes for it once more over the
+            ld a, [hl]                      ;   card's fade, which ends in the dry ones: plr.s death_chk)
+            and $F0
+            jr z, .dry
+            or $0F
+            ld [hl], a
+.dry:       call cd_6714
             ld a, [cur_level]               ; (Chaotic Space: this object, the first, is the level's: chaos.s)
             cp 13 - LVL_BASE
             ld hl, cs_lobj

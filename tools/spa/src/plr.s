@@ -53,6 +53,7 @@ plr_init:   ld hl, PL
             ld [scr_y + 1], a
             ld [scr_y1 + 1], a
             call plr_endpos
+            call wtr_pal                    ; (FadeInLevelPal: a restart under water in the water's palette)
             ld hl, p_stop                   ; (loc_3997A3: standing, then Plr_Stop)
             jp set_state
 

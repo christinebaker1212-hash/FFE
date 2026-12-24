@@ -402,10 +402,7 @@ hm_fr:      ld a, [hm_go]
 .c:         call hm_stc
 .w0:        ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ld a, [hm_go]
             and a
             jr z, .v

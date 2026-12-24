@@ -593,10 +593,7 @@ ss_pz:      call pz_pad
             call snd_play
 .lp:        ldh a, [vbl_cnt]                ; (a frame: the V-Blank's uploads and sound go on)
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             call pz_pad
             ld a, b
             and a

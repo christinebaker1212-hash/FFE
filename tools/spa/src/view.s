@@ -1102,10 +1102,7 @@ tq_drain:   push bc
             jr z, .off
             ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ld hl, tq_late
             inc [hl]
             call hd_pause

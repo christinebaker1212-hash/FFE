@@ -76,11 +76,7 @@ bd_scr:     ld a, SCR_BANK
 ; a frame: the V-Blank's work once, a part of the next phase put together if the frame has time
 bd_fr:      ld a, [bd_vc]
             ld b, a
-.w:         ldh a, [vbl_cnt]
-            cp b
-            jr nz, .v
-            halt
-            jr .w
+            call wait_chg
 .v:         ld [bd_vc], a
             ldh a, [rLY]                    ; (late: this one's work in the next)
             cp 144

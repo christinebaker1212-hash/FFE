@@ -344,10 +344,7 @@ tr_step:    call tr_oam
             jp scrc
 tr_fr:      ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             ld hl, scr_vbl
             call scrc
             ld a, [tr_rq]                   ; a pose of the run (5 lines), if the V-Blank has the time

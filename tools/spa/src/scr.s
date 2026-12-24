@@ -121,10 +121,7 @@ section bank SCR_BANK, $4000
 ; ---- a frame: the V-Blank's work, the pad
 scr_frame:  ldh a, [vbl_cnt]
             ld b, a
-.w:         halt
-            ldh a, [vbl_cnt]
-            cp b
-            jr z, .w
+            call wait_chg
             call scr_vbl
             ld hl, sv_fr
             inc [hl]

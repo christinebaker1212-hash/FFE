@@ -366,6 +366,9 @@ work remaining, scope and plan. Commit and push it with the work.
   place (`test/sndcmp.py`): the item box's icons and the pipes' entry sound added; Sky Chase's lag halved.
   Then (2026-12-24): a step over by less than a frame keeps the game's pace, only its in-between picture left out (tails.s
   late_chk / late_pres; docs/spa-plan.md "Late steps"): lag on the bot's routes about 70 -> 15 frames of 31200.
+  Then (2026-12-24): torn pictures in boss fights (the scroll written after the uploads; V-Blanks slept through between a
+  check and its `halt`: use `main.s wait_chg` for waits) and Chaotic Space's horizon strip fixed; found with
+  `test/flash.py` (docs/spa-plan.md "Pictures torn ...").
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
