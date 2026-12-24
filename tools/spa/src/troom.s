@@ -606,6 +606,7 @@ bd_open:    ld [bd_k], a
             ld [sv_hc], a                   ; (no per-line program: scr.s)
             ld [sv_hc + 1], a
             ld [sv_hcw], a
+            ld [sv_hcon], a                 ; (after an act: the level's data there; hc_sw would take the vectors back)
             ld [sv_nq], a
             ldh [rSCX], a
             ld [bd_p], a
@@ -624,8 +625,9 @@ bd_open:    ld [bd_k], a
             ld a, b
             ldh [rSCY], a
             ld [sv_scy], a
-            ldh a, [rLCDC]                  ; (main.s vbl_isr takes bit 0 away)
-            or 1
+            ldh a, [rLCDC]                  ; (main.s vbl_isr takes bit 0 away, the act results the sprites)
+            and %11011111
+            or 3
             ldh [rLCDC], a
             ei
             ld a, TRMB_D                    ; the palettes (still black): the board's 64 bytes, its second B's
@@ -2158,7 +2160,7 @@ tm_lsto:    call tm_anim
             jr nc, .l
             jp tm_oe
 tm_lab:     db "1-1", 0, 0, 0, "1-2", 0, 0, 0, "2-1", 0, 0, 0, "2-2", 0, 0, 0, "3-1", 0, 0, 0, "3-2", 0, 0, 0
-            db "4-1", 0, 0, 0, "4-2", 0, 0, 0, "5-1", 0, 0, 0, "5-1", 0, 0, 0, "6-1", 0, 0, 0, "6-2", 0, 0, 0
+            db "4-1", 0, 0, 0, "4-2", 0, 0, 0, "5-1", 0, 0, 0, "5-2", 0, 0, 0, "6-1", 0, 0, 0, "6-2", 0, 0, 0
             db "FIN", 0, 0, 0
 
 ; ---- an act's five best (r0F_Top5_*): after an act (tm_new: the new one's place, blinking) A goes on; else left /
