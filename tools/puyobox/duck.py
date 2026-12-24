@@ -7,6 +7,7 @@ import atexit, os, re, signal, socket, subprocess, time
 
 KEYS = dict(cross='x', circle='c', square='s', triangle='d', start='Return', select='space', up='Up', down='Down',
             left='Left', right='Right', l1='q', r1='w', l2='e', r2='r')
+KEYS2 = dict(cross='1', circle='2', square='3', triangle='4', start='5', select='6', up='i', down='k', left='j', right='l')          # second pad: key('2')...
 QT = {'Return': 'Return', 'space': 'Space', 'Up': 'UpArrow', 'Down': 'DownArrow', 'Left': 'LeftArrow', 'Right': 'RightArrow'}
 
 INI = """[Main]
@@ -46,6 +47,9 @@ Card2Type = None
 [Pad1]
 Type = AnalogController
 {pad}
+[Pad2]
+Type = DigitalController
+{pad2}
 [Hotkeys]
 FastForward = Keyboard/Tab
 FrameStep = Keyboard/F5
@@ -101,7 +105,8 @@ class Duck:
     def __init__(self, cue, bios, root, disp=77, port=2345, speed=1.0, extra=()):
         self.root = os.path.abspath(root); data = self.root + '/duckstation'; os.makedirs(data, exist_ok=True)
         pad = '\n'.join('%s = Keyboard/%s' % (n[0].upper() + n[1:], QT.get(k, k.upper())) for n, k in KEYS.items())
-        open(data + '/settings.ini', 'w').write(INI.format(speed=speed, bios=bios, port=port, pad=pad))
+        pad2 = '\n'.join('%s = Keyboard/%s' % (n[0].upper() + n[1:], k.upper()) for n, k in KEYS2.items())
+        open(data + '/settings.ini', 'w').write(INI.format(speed=speed, bios=bios, port=port, pad=pad, pad2=pad2))
         self.env = dict(os.environ, DISPLAY=':%d' % disp)
         self.x = subprocess.Popen(['Xvfb', ':%d' % disp, '-screen', '0', '1024x800x24', '-nolisten', 'tcp'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

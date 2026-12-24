@@ -705,13 +705,14 @@ def ks_spr(a, S):
     q = Part(a, (256, 120, 96, 40), pal(7)); q.wipe((30, 10, 58, 22), white, 2.3); q.text(T('KS:streak'), B, 14, 58, 21); q.done()
     for k, y, h, t in (('fight', 0, 32, 15), ('data2', 40, 40, 19.5), ('matches', 80, 64, 23)): q = Part(a, (368, y, 56, h), pal(1)); q.wipe((4, int(t) - 11, 45, 23), lambda lo, hi: (lo > 215) | (hi < 70), 1.6); q.text(T('KS:' + k), B, 16 if k != 'matches' else 13.5, 25.5, t, squeeze=1. if k != 'matches' else .8); q.done()
     q = Part(a, (512, 0, 200, 160), pal(14)); q.wipe((8, 6, 184, 44), white, 2.3)
-    c = q.P.c[60:160]; c[:, 30:110] = c[:, 110:190][:, ::-1].copy(); c[:, 12:30] = c[:, 30:48][:, ::-1].copy(); q.P.touched[60:160, 12:110] = True      # the right half has no letters
+    c = q.P.c[60:160]; c[:, 30:110] = c[:, 110:190][:, ::-1].copy(); c[:, 12:30] = c[:, 30:48][:, ::-1].copy(); q.P.touched[60:160, 12:110] = a[60:160, 524:622] > 0      # the right half has no letters
     left = lambda t, z, x, y: q.text(t, B, z, x + L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(t) * z / 200, y)
     left(T('KS:skill'), 15, 15, 18.5); q.text(T('KS:kyu'), B, 13, 177, 18.5, squeeze=.95)
-    for k, x in (('games', 65), ('won', 122), ('lost', 178)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.86)
-    for k, y in (('maxchain', 74), ('row', 107), ('shortest', 140)): left(T('KS:' + k), 15, 15, y)
+    for k, x in (('games', 68), ('won', 122), ('lost', 178)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.8 if k == 'games' else .86)
+    for k, y in (('maxchain', 74), ('row', 107)): left(T('KS:' + k), 15, 15, y)
+    n = L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(T('KS:shortest')) * .135; q.text(T('KS:shortest'), B, 13.5, 15 + 46.5, 140.5, squeeze=93 / n)      # the clock starts at 112
     q.done(); q = Part(a, (512, 160, 224, 56), pal(14)); q.wipe((32, 5, 184, 46), white, 2.3); q.text(T('KS:vs'), B, 14, 47, 17)
-    for k, x in (('games', 89), ('won', 146), ('lost', 202)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.86)
+    for k, x in (('games', 92), ('won', 146), ('lost', 202)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.8 if k == 'games' else .86)
     q.done(); q = Part(a, (256, 160, 160, 48), pal(7)); q.P.c[8:35, 11:142] = q.P.c[9, 12]; q.P.touched[8:35, 11:142] = True; q.text(T('KS:sign'), 'lilita-one', 18.5, 76, 22, ((0, 0, 8),) * 2, (), squeeze=.9); q.done()
     z = a[218:238, 290:349]; dark = z <= 2; q = Part(a, (288, 216, 64, 40), pal(1)); q.wipe((3, 3, 56, 18), lambda lo, hi: hi < 90, 1.4); q.text(T('KS:back'), 'lilita-one', 17, 31, 12, ((0, 0, 8),) * 2, ()); q.done()
     for k, x, y, w in (('begin', 768, 0, 144), ('canmake', 768, 16, 144), ('cansee', 768, 32, 224)): speech(a, T('KS:' + k), x, y, w, pal(15))
