@@ -573,9 +573,9 @@ p_path:     ld a, [PL + $0D]                ; PathMove_Init
             ld [P_GSP + 1], a
             ld hl, ANI_PIPE
             call set_ani
-.loop:      ld hl, .run
+.loop:      ld hl, p_pathr
             call set_state
-.run:       ld a, [P_INV + 1]               ; SetInvulTimeMin 2
+p_pathr:    ld a, [P_INV + 1]               ; SetInvulTimeMin 2
             and a
             jr nz, .iv
             ld a, [P_INV]
@@ -1889,7 +1889,10 @@ plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the
             jr nz, .u
             ld hl, 2                        ; (tempo 100 %)
             call snd_play
-.u:         ld hl, P_HURT
+.u:         ld a, [wtr_lvl]                 ; CheckWater (ar.s), not on a path (Plr_PathMoving)
+            and a
+            call nz, w_tail
+            ld hl, P_HURT
             ld a, [hl]
             and a
             jr z, .bk
@@ -1907,10 +1910,64 @@ plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the
             set 1, [hl]
             ret
 
+w_tail:     ld a, [P_STATE]
+            cp low(p_pathr)
+            jr nz, .c
+            ld a, [P_STATE + 1]
+            cp high(p_pathr)
+            ret z
+.c:         ld hl, wtr_chk
+            ld a, OBJ3B
+            jp far_call
+; DoPlrPal_Normal (wtr_pal), DoPlrPal_SpDsh (plr_pal with A 1): Sonic's palettes, under the water its own (the
+; sets of bank 2's SUP_PALS); Super Sonic keeps his (BC kept)
+wtr_pal:    xor a
+plr_pal:    push bc
+            ld c, a
+            ld a, [SUP_ON]
+            and a
+            jr nz, .x
+            call in_wtr
+            sbc a, a
+            ld b, a
+            ld a, c
+            and a
+            jr z, .n
+            ld a, 6                         ; the spin dash's: 6, 7
+            sub b
+            jr .s
+.n:         ld a, b                         ; 0, 5
+            and 5
+.s:         call sup_pal
+.x:         pop bc
+            ret
+; GetAirBubble (ar.s, a bubble breathed), Plr_BubbleWait: until the script's end, then off the ground, still
+plr_bub:    call hb_unroll
+            ld hl, $9F
+            call snd_play
+            ld hl, ANI_BUBBLE
+            call set_ani
+            ld hl, .run
+            jp set_state
+.run:       call setup_ani
+            ret nc
+            ld a, $FF
+            ld [P_ANI], a
+            ld [P_ANI + 1], a
+            ld hl, P_XSP
+            xor a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            ld hl, p_leave
+            jp set_state
+
 ; ---- hit boxes
 hb_unroll:  ld a, [P_BOX]
             and a
             ret z
+            call wtr_pal
 hb_set0:    xor a
             ld [P_BOX], a
             ld [sup_jf], a
@@ -1938,6 +1995,11 @@ hb_small:   xor a
             ret z
             ld a, b
             ld [P_BOX], a
+            sub 2                           ; (DoPlrPal_SpDsh for the spin dash, else DoPlrPal_Normal)
+            sub 1
+            sbc a, a
+            call plr_pal
+            ld a, b
             ld hl, HB_ROLL                  ; rolling: body = attack HbBdy_3993A4; spindash
             ld de, HB_ROLL                  ;   HbBdy_3993AA / HbAtk_3993B0; crouching HbBdy_3993B6
             dec a
@@ -1994,8 +2056,11 @@ p_hurt:     ld hl, ANI_HURT
             ld [P_XSP + 1], a
             xor a
             ld [P_YSP], a
+            call in_wtr
             ld a, 6
-            ld [P_YSP + 1], a
+            jr nc, .nw
+            ld a, 3
+.nw:        ld [P_YSP + 1], a
             call hb_unroll
             ld a, 60
             ld [P_HURT], a
@@ -2254,8 +2319,20 @@ p_spdash_l: ld a, [P_3C]                    ; Plr_SpdshCharge: the charge decays
             ld de, T_SPDASH
             add hl, de
             ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call in_wtr                     ; (in the water: s / 2 + s / 4)
+            jr nc, .nw
+            srl h
+            rr l
+            ld d, h
+            ld e, l
+            srl d
+            rr e
+            add hl, de
+.nw:        ld a, l
             ld [P_GSP], a
-            ld a, [hl]
+            ld a, h
             ld [P_GSP + 1], a
             ld hl, p_roll
             jp set_state
@@ -2322,6 +2399,29 @@ p_roll_l:   ld hl, $90
 .g:         call check_nogr
             call check_jump
             jp setup_ani
+
+; IsPlayerInWater: carry when the player's Y + 8 is not above the water's level (wtr_lvl, 0: none; all but A, flags kept)
+in_wtr:     ld a, [wtr_lvl]                 ; (no level's low byte is 0)
+            and a
+            ret z
+            push hl
+            push bc
+            ld hl, P_Y
+            ld a, [hl+]
+            add a, 7
+            ld c, a
+            ld a, [hl]
+            adc a, 0
+            ld b, a
+            ld hl, wtr_lvl
+            ld a, c
+            sub [hl]
+            inc hl
+            ld a, b
+            sbc a, [hl]
+            pop bc
+            pop hl
+            ret
 
 ; Plr_CheckStop: carry when slow enough to stand
 check_stop: ld a, [P_FL]
@@ -2449,6 +2549,11 @@ slope:      ld a, [P_ANG]
             ld d, h
             ld e, l
 .m:         call smul                       ; (BC * factor) >> 8
+            call in_wtr
+            jr nc, .nw
+            sra h
+            rr l
+.nw:
             ld a, [P_FL]
             bit 2, a
             jr z, .sub
@@ -2486,7 +2591,15 @@ slope:      ld a, [P_ANG]
             ret
 
 ; sub_399443: HL = top speed, DE = acceleration, BC = deceleration (negative)
-accel:      ld a, l
+accel:      call in_wtr                     ; (in the water: all three halved)
+            jr nc, .nw
+            sra h
+            rr l
+            sra d
+            rr e
+            sra b
+            rr c
+.nw:        ld a, l
             ld [ac_top], a
             ld a, h
             ld [ac_top + 1], a
@@ -3361,7 +3474,13 @@ p_jump:     ld hl, $85                      ; (Jump)
             ld [sn_f], a
             ld a, $0B
             ld [sn_f + 1], a
-.j:         ld a, [P_ANG]
+.j:         call in_wtr                     ; (in the water: $490)
+            jr nc, .nw
+            ld a, $90
+            ld [sn_f], a
+            ld a, $04
+            ld [sn_f + 1], a
+.nw:        ld a, [P_ANG]
             add a, $40
             call sine_lk
             ld a, [sn_c]
@@ -3392,11 +3511,14 @@ p_jump_l:   ld a, [jhold]                   ; Plr_Jump_Up: released: Y speed at 
             ld a, [P_YSP + 1]
             ld h, a
             ld de, $400
-            call sle
+            call in_wtr                     ; (in the water: $2E0)
+            jr nc, .nw
+            ld de, $2E0
+.nw:        call sle
             jr c, .s
-            xor a
+            ld a, e
             ld [P_YSP], a
-            ld a, 4
+            ld a, d
             ld [P_YSP + 1], a
 .s:         ld hl, p_float
             call set_state
@@ -3429,13 +3551,21 @@ p_float:    call sup_chk                    ; (Super Sonic: the jump pressed aga
             call set_state
             xor a
             ld [P_YSP], a
-            ld a, $06
+            ld de, $6C0
+            call in_wtr
+            jr nc, .rw
+            ld de, $370
+.rw:        ld a, d
             ld [P_YSP + 1], a
-            ld a, $C0
+            ld a, e
             ld [P_YSP], a
 .nr:        call air_drag
-            ld a, [P_YSP]                   ; gravity $80, at most -$F00
-            sub $80
+            ld e, $80
+            call in_wtr
+            jr nc, .gw
+            ld e, $20
+.gw:        ld a, [P_YSP]                   ; gravity $80 ($20 in the water), at most -$F00
+            sub e
             ld [P_YSP], a
             ld l, a
             ld a, [P_YSP + 1]
@@ -3504,7 +3634,11 @@ air_drag:   ld a, [P_HURT]
             jr nz, .n
             ld bc, $100
             ld de, $D55
-.n:         ld a, [jhold]
+.n:         call in_wtr                     ; (in the water: half the top speed)
+            jr nc, .nw
+            srl d
+            rr e
+.nw:        ld a, [jhold]
             bit 3, a
             jr z, .left
             ld a, [P_SF]
@@ -4301,8 +4435,11 @@ p_death:    call sup_die                    ; (Super Sonic: Sonic's palettes aga
             ld [P_XSP], a
             ld [P_XSP + 1], a
             ld [P_YSP], a
+            call in_wtr                     ; (in the water: 4)
             ld a, 8
-            ld [P_YSP + 1], a
+            jr nc, .nw
+            ld a, 4
+.nw:        ld [P_YSP + 1], a
             xor a                           ; (sprite flags $18: no mirroring, in front)
             ld [P_SF], a
             ldh a, [rLCDC]                  ; (BG priority off: the player over the foreground)
@@ -4326,6 +4463,33 @@ p_death_l:  ld a, [P_YSP]
             ld a, high(-$F00)
             ld [P_YSP + 1], a
 .g:         call add_speed
+            jp setup_ani
+
+; DoDeath 3 (ar.s): Death_Drown, Death_DrownSink: still, then sinking ($40 a step, at most $780)
+p_drown:    call p_death
+            xor a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld hl, ANI_DROWN
+            call set_ani
+            ld hl, .run
+            jp set_state
+.run:       ld a, [P_YSP]
+            sub $40
+            ld l, a
+            ld a, [P_YSP + 1]
+            sbc 0
+            ld h, a
+            ld de, -$780
+            call scmp
+            jr nc, .g
+            ld h, d
+            ld l, e
+.g:         ld a, l
+            ld [P_YSP], a
+            ld a, h
+            ld [P_YSP + 1], a
+            call add_speed
             jp setup_ani
 
 ; Plr_KnuxHold (Knux_Intro, once the player lands): its waiting script, the standing box, facing right, its
@@ -5124,7 +5288,7 @@ sup_norm:   ld a, [SUP_ON]
             ret
 sup_die:    xor a
             ld [SUP_ON], a
-            jr sup_pal
+            jp wtr_pal                      ; (Sonic's, under the water its own)
 ; the ground's speeds for Super Sonic (p_walk_l: HL top, DE acceleration, BC deceleration; speed shoes: DE $40)
 sup_acc:    ld a, [SUP_ON]
             cp 2

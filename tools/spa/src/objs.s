@@ -680,8 +680,7 @@ m_item:     cp 2
             jp play_inv
 .shoe:      ld a, 40
             ld [P_SHOES], a
-            ld hl, 1                        ; (tempo 150 %)
-            jp snd_play
+            jp shoe_snd                     ; (tempo 150 %)
 .ring:      ld hl, 10
             jp add_rings
 
@@ -7174,8 +7173,9 @@ osc_t:      ds 1
 blk_seg:    ds 8
 t29:        ds 56
 p29_t:      ds 1
-p29_x:      ds 2
-p29_n:      ds 1
+drn:        ds 1                            ; (ar.s) the drowning's jingle: 1 on, 2 its end
+air_on:     ds 1                            ; (ar.s) the air object's slot + 1, 0 none
+            ds 1
 wtr_lvl:    ds 2                            ; curWaterLevel (0: none)
 hud_pal:    ds 1
 hud_red:    ds 1

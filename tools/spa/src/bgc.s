@@ -864,6 +864,11 @@ lv_set:     ld hl, OAMBUF
             ld [lvl_state], a
             ld [bgm_cnt], a                 ; (ResetLvlCntrs)
             ld [bgm_lock], a
+            ld hl, OAMBUF + $56             ; (curWaterLevel)
+            ld a, [hl+]
+            ld [wtr_lvl], a
+            ld a, [hl]
+            ld [wtr_lvl + 1], a
             ret
 ; ---- a level's load: first white palettes (the original's load behind white, MakeScreenWhite, which its title
 ; card starts from) and no sprites, in a V-Blank, then the display off (a Game Boy Color shows white): the tiles and
@@ -1125,7 +1130,10 @@ samp_isr:   push hl                         ; (main.s $0050 pushed AF and mapped
 #endif
 
 ; (game.s restore_bgm / play_inv)
-rbgm_b:     ld a, [bgm_lock]
+rbgm_b:     ld a, [drn]                     ; (the drowning's jingle on: the music waits, ar.s air_main)
+            dec a
+            ret z
+            ld a, [bgm_lock]
             and a
             ret nz
             ld a, [P_FL]
@@ -1142,7 +1150,10 @@ rbgm_b:     ld a, [bgm_lock]
             ld hl, 1                        ; (tempo 150 %)
             jp snd_play
 ; PlayInvincMusic (sound group 3, song $23; Super Sonic: Chaotic Space's, group $1D, song $3F: plr.s sup_chk)
-pinv_b:     xor a
+pinv_b:     ld a, [drn]
+            dec a
+            ret z
+            xor a
             ld [bgm_cnt], a
             ld hl, $23
             ld a, [SUP_ON]
@@ -1152,6 +1163,23 @@ pinv_b:     xor a
             ld a, $1D
             ld l, $3F
 .g:         call snd_group
+            jp snd_play
+xlife_b:    ld hl, lives
+            inc [hl]
+            ld a, [drn]
+            dec a
+            ret z
+            ld a, 2
+            call snd_group
+            ld hl, $22
+            call snd_play
+            ld a, 120
+            ld [bgm_cnt], a
+            ret
+shoe_b:     ld a, [drn]
+            dec a
+            ret z
+            ld hl, 1
             jp snd_play
 bgc_end:
 

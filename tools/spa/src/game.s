@@ -486,15 +486,12 @@ play_inv:   ld hl, pinv_b
             ld a, 2
             jp far_call
 ; DoExtraLife: a life, the 1-up jingle (group 2, $22), the level music back after 120 steps
-extra_life: ld hl, lives
-            inc [hl]
+extra_life: ld hl, xlife_b
             ld a, 2
-            call snd_group
-            ld hl, $22
-            call snd_play
-            ld a, 120
-            ld [bgm_cnt], a
-            ret
+            jp far_call
+shoe_snd:   ld hl, shoe_b
+            ld a, 2
+            jp far_call
 
 ; CheckTimeOver: the level's time (steps, at most 17999: 10 minutes; reaching it, the time over)
 ; GlobalTimer (+1 a step) and the level's own counters (LvlInit_SP1 / SP2: loc_3DA2D1, word_6930 mod

@@ -1644,7 +1644,7 @@ ngp_3CFE21: call o_ent
             ld hl, p_path
             call .eq
             ret c
-            ld hl, p_path.run
+            ld hl, p_pathr
 .eq:        ld a, l
             cp e
             jr nz, .ne

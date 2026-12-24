@@ -32,9 +32,12 @@ coll_find:  ld a, d                         ; (past the collection, or odd: none
             rlca
             rlca
             and 3
-            add a, CIDX_BANK
+            add a, CIDX_BANK                ; (banks 256 and up: cur_rbh)
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
+            ld a, 1
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
             ld a, d
             and $3F
             or $40
@@ -43,6 +46,10 @@ coll_find:  ld a, d                         ; (past the collection, or odd: none
             ld a, [hl+]
             ld h, [hl]
             ld l, a
+            xor a
+            ldh [cur_rbh], a
+            ld [MBC5_BANKH], a
+            ld a, l
             or h
             scf
             ret z

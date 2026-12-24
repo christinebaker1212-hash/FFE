@@ -63,6 +63,7 @@ BOSSB = 15                                       # the bosses' code (boss.s); bo
 CARDB = 14                                       # the title cards (card.s)
 SS2B = 255                                       # the special stage's objects (ss2.s)
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
+OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
 TAB = 0x6800                                     # bank 1 tables (with the player)
@@ -681,6 +682,8 @@ def _level_banks(rom, index, bank0):
     L.start = (sxp, start_y)
     hdr[14:16] = bytes([sxp & 255, sxp >> 8])
     hdr[0x50:0x52] = bytes([start_y & 255, start_y >> 8])
+    assert lv['water'] == 0 or lv['water'] & 255      # (plr.s in_wtr looks at the low byte alone)
+    hdr[0x56:0x58] = bytes([lv['water'] & 255, lv['water'] >> 8])
     banks[bank0] = hdr
     bd = boss.boss_data(L, index, cell_id)
     low = max(banks)
@@ -1243,7 +1246,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1257,8 +1260,6 @@ def main():
     for n in range(ncoll):
         o = cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8
         cidx[o:o + 2] = struct.pack('<H', n + 1)
-    cidx_bank = nxt
-    nxt += 4
     chunks = ngp_chunks(rom)                         # original data, by 16 KB chunk
     chunkmap = bytearray(128)
     for k, c in enumerate(chunks):
@@ -1267,7 +1268,7 @@ def main():
     nxt += len(chunks)
     lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
     syn = sonic.synth_sprites(rom)
-    syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'CIDX_BANK': cidx_bank, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
+    syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
@@ -1299,9 +1300,10 @@ def main():
     ani_dir, ani_banks = anitab.pack(atab, ani_bank)
     assert ani_bank >= 256 and ani_bank + 1 + len(ani_banks) <= BOSS_BANK0, 'no room for the scripts\' table: %d' % ani_bank
     syms['ANI_BANK'] = ani_bank & 255
+    syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= OBJ2B, 'the low banks: %d' % nxt
+    assert nxt <= OBJ3B, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
@@ -1312,7 +1314,9 @@ def main():
     syms['SS_BDB'] = SS_BDB & 255
     syms['SS2B'] = SS2B
     syms['OBJ2B'] = OBJ2B
+    syms['OBJ3B'] = OBJ3B
     syms.update(cc_tabs(rom))
+    syms['AR_DNUM'] = rom.b[0x19DBAF:0x19DBAF + 12]                  # DrownNumSprOfs (ar.s)
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
     sv = [int.from_bytes(syms['SS_SINE'][2 * i:2 * i + 2], 'little', signed=True) for i in range(320)]
@@ -1427,6 +1431,8 @@ def main():
     mix = lambda a, b, w: sum(((a >> s) & 15) + (((b >> s) & 15) - ((a >> s) & 15)) * w // 4 << s for s in (0, 4, 8))
     for w in (1, 2):
         sets.append([[mix(a, b, w) for a, b in zip(p1, p2)] for p1, p2 in zip(sets[1], sets[2])])
+    uw = (0xFB, 0xFC, 0xFD)                          # then PlrPal_UWater, SpDshPal_AWater, SpDshPal_UWater (plr.s
+    sets += [sonic.obj_palettes(rom, ids) for ids in ((uw[0], uw[1]), (0, 1), (uw[0], uw[2]))]     # plr_pal)
     for ps in sets:
         for p in ps:
             for c in [p[0]] + p:
@@ -1452,14 +1458,16 @@ def main():
         banks[k] = bytearray(v)
     for k, d in enumerate(cbanks):
         banks[coll_bank + k] = bytearray(d)
-    for k in range(4):
-        banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for k, c in enumerate(chunks):
         banks[ngp_bank + k] = syn_chunk(rom) if c == SYN_AT >> 14 else bytearray(rom.b[c << 14:(c + 1) << 14])
     sup0 = ani_bank + 1 + len(ani_banks)             # Super Sonic's frames' tiles (spr.s: banks 256 +)
     assert sup0 >= 256 and sup0 + len(supbanks) <= SS_BANK0, 'Super Sonic\'s frames: banks %d-' % sup0
     for k, d in enumerate(supbanks):
         banks[sup0 + k] = d
+    cidx_bank = sup0 + len(supbanks)                 # (ospr.s coll_find: banks 256 and up)
+    assert cidx_bank + 4 <= SS_BANK0, 'the sprites\' offset table: banks %d-' % cidx_bank
+    for k in range(4):
+        banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for fid in range(supsheet.NEXTRA):               # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
         d = banks[SPR_BANK]
         d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255

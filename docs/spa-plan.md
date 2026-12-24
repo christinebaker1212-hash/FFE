@@ -284,20 +284,21 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Objects still to port, by zone (structure name, program address): Secret Plant 2E bullet arc
-  (3DADD7, level 3 only); Cosmic Casino 31 elevator, 32/33/34/36 bumpers, 35/4C flippers, 4A charge
-  spring, 4B, 4D conveyor belt, 4E points, 68 moving spikes; Aquatic Relix 39 Grounder, 3A ChopChop,
-  3B Whisp, 3C bubbles, 3D/3E platforms (3D: Obj25's circle with chains), 3F pillar, 40 arrow
-  launcher, 41 Grounder wall, 42 platform (Obj27), 43 breakable pillar, 44 springboard, 49; Sky Chase
-  65 Nebula, 66 Balkiry, 67 rings, 68; Aerobase 69, 6C/6D (done), 71-79; Gigantic Angel 4F piston,
-  50 side spring, 51/52 crushers, 53 arrow, 54-57 platforms, 5A/5B switches, 5C, 5D, 60 lava, 61
-  corkscrew, 62 Shellcracker, 63 Slicer, 64 Asteron; all zones: 10 capsule, 11 special-stage ring,
-  12 bosses (BG composite, see above), 27 platform (NSI 2).
+- Objects still to port (exact, 2026-12-24; type, program address, count per act). Complete: NSI 1, SP 1,
+  CC 1-2, Sky Chase, LU. NSI 2: 27 3DA486. SP 2: 2E 3DADD7. AR 1 / 2: 39 3DF1CE, 3A 3DF33C, 3B 3DF456,
+  3D 3D9D87, 3E 3D9E7D, 3F 3DF7BC, 40 3E04FC, 41 3E03A0, 42 3DA486, 43 3DA582, 44 3E07D0, 49 3E065E.
+  AB: 69 3E2DB0, 71 3D0FDF, 72 3D10B2, 73 3D1112, 74 3D11C2, 75 3E3B9A, 76 3E3DAA, 77 3E3FDE, 78 3E3ED8,
+  79 3E4062. GA 1 / 2: 4F 3E08B8, 50 3E0A6C, 51 / 52 3E8358, 53 3E0AD4, 54 3DA06C, 55 3DA109, 56 3DA720,
+  57 3DA65C, 5A / 5B 3E1310, 5C 3E1AD6, 5D 3E1BD4, 60 3E2280, 61 3D0EB0, 62 3E0BFC, 63 3E0E94, 64 3E1066.
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
   left still); their object updaters (loc_3D9F2F AR, loc_3E3106 / sub_3D06DE CC, loc_3E0BAE GA,
   loc_3E3F68 / sub_3E402E AB) - not yet.
-- Water (curWaterLevel: SP 2, AR 1-2): IsPosInWater is a stub (wtr_lvl = 0); the player's water
-  physics, drowning, the water surface.
+- Water (2026-12-24; `src/ar.s` bank 253, `plr.s in_wtr` / `w_tail`): the level's water height (level header +$56);
+  speeds halved on the way in, doubled out, the slower accel / jump / gravity / hurt / rebound values, splash,
+  the air count with its jingle, number, drowning; bubble spouts (Obj3C) and the big bubble that fills the air;
+  Sonic's underwater palettes. Checked against the NGPC with the water poked over NSI 1 (564 steps identical, then the
+  NGPC drops a frame) and AR 1 (same air count, drowned on the same step). The lives icon shares Sonic's palette, so it
+  turns too (no spare object palette); a star post restart under water shows the dry palette until the first change.
 - Known: only four OBJ palettes for objects (four are Sonic's): with more palette ids on screen the
   newest objects borrow the nearest palette. Speed: see "60 pictures a second" above.
 - Space: bank 0 is full (see above); the NGPCODE table must stay last in bank 8.
