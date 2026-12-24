@@ -1339,5 +1339,35 @@
   "id": "KUDAKE:ho",
   "ja": "ホ",
   "en": "Ho"
+ },
+ {
+  "id": "NOMI:here",
+  "ja": "ここにいる",
+  "en": "I'm here"
+ },
+ {
+  "id": "NOMI:happy",
+  "ja": "よろこんでる",
+  "en": "I'm happy"
+ },
+ {
+  "id": "NOMI:ugh",
+  "ja": "うっ・・・・!",
+  "en": "Ugh....!"
+ },
+ {
+  "id": "NOMI:yay",
+  "ja": "やった!",
+  "en": "Yay!"
+ },
+ {
+  "id": "NOMI:sign",
+  "ja": "ここに\nいる",
+  "en": "I'm\nhere"
+ },
+ {
+  "id": "NOMI:lost",
+  "ja": "ばたん\nきゅ~",
+  "en": "Ker-\nplop..."
  }
 ]

@@ -473,6 +473,49 @@ def soft(a, text, x, y, w, h, thin, full, font='baloo-2-800', size=15, dy=0, squ
     m = cover(hires(w, h, [(text, font, size, w / 2, h / 2 + dy, 0, squeeze)])); q = a[y:y + h, x:x + w]; q[:] = 0; q[m > .28] = thin; q[m > .6] = full; assert not (m[:, 0] > .28).any() and not (m[:, -1] > .28).any(), text
 
 
+def bits(s): return np.array([[int(c) for c in r] for r in s.split()])
+
+
+# Nomi is a flea: a dot, an arrow and lettering 8 pixels high in the tiles of the battle portrait
+NOMI = {'I': '11 11 11 11 11 11 00 00', "'": '11 11 00 00 00 00 00 00', 'm': '00000000 11111110 11011011 11011011 11011011 11011011 00000000 00000000', 'h': '11000 11110 11011 11011 11011 11011 00000 00000',
+        'e': '00000 01110 11011 11111 11000 01111 00000 00000', 'r': '0000 1101 1111 1100 1100 1100 0000 0000', 'a': '00000 01110 00011 01111 11011 01111 00000 00000', 'p': '00000 11110 11011 11011 11011 11110 11000 11000',
+        'y': '00000 11011 11011 11011 11011 01111 00011 11110', 'U': '11011 11011 11011 11011 11011 01110 00000 00000', 'g': '00000 01111 11011 11011 11011 01111 00011 11110'}
+
+
+def flea(a, text, x, y, fill):
+    for c in text:
+        if c == ' ': x += 3; continue
+        g = bits(NOMI[c]); q = a[y:y + 8, x:x + g.shape[1]]; q[g > 0] = fill; x += g.shape[1] + 1
+    return x - 1
+
+
+def nomi(a, x, y, fill):
+    """the portrait line at (x, y), then the tiles that replace it when something happens"""
+    a[y:y + 8, x:x + 42] = 0; flea(a, T('NOMI:here'), x, y, fill); a[0:8, 160:200] = 0; flea(a, T('NOMI:here'), 160, 1, 10)
+    for y, c in ((16, 6), (24, 10)): a[y:y + 8, 160:208] = 0; assert flea(a, T('NOMI:happy'), 160, y, c) < 208
+    a[32:40, 160:177] = 0; assert T('NOMI:ugh')[3:] == '....!' and flea(a, 'Ugh', 160, 32, 9) <= 177
+    for y, c in ((40, 8), (56, 6)): a[y:y + 16, 160:201] = 0; assert T('NOMI:yay')[3:] == '!'; mono(a, 'Yay', 164, y, 37, 16, c, 'baloo-2-800', 20, dy=-1)
+    return a
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'NOMI', 128)
+def nomi2(a, S): return nomi(a, 20, 9, 10)
+@pic('PUYO1/PP1_GRP.VDD', 'NOMI', 128)
+def nomi1(a, S): return nomi(a, 104, 24, 10)
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'MD_NOMI', 128)
+def md_nomi(a, S):
+    """the two signs of the flea in the entrance and result scenes"""
+    for k, x, y, w, sizes, C in (('sign', 34, 7, 44, (19, 20), (1, 4, 8, 10)), ('lost', 82, 0, 45, (17, 17), (1, 2, 5, 6))):
+        a[y:y + 33 - (k == 'lost'), x:x + w] = 0
+        for i, t in enumerate(T('NOMI:' + k).split('\n')):
+            h = 17; q = a[y + 16 * i:y + 16 * i + h, x:x + w]; f = sizes[i]; sq = min(1, (w - 3) / L.ImageFont.truetype(os.path.join(L.HERE, 'baloo-2-800.ttf'), f).getlength(t))
+            m = cover(hires(w, h, [(t, 'baloo-2-800', f, w / 2, h / 2 + (1 if i == 0 else -.5), 0, sq)])); q[(L.grow(m > .3, 1.5)) & (q == 0)] = C[0]
+            for v, c in ((.2, C[1]), (.45, C[2]), (.7, C[3])): q[m > v] = c
+    return a
+
+
 MENU2 = 'PUYO1/PP1_GRP.VDD', 'PUYO2/PP2_GRP.VDD'
 SECRETS = 'controls over chain nuisance offset clear turn'.split()
 
@@ -758,7 +801,6 @@ def rpg_sys1(a, S):
     return a
 
 
-def bits(s): return np.array([[int(c) for c in r] for r in s.split()])
 
 
 @pic('QUEST/RPG_GRP.VDD', 'TOWN0_E', 128)
