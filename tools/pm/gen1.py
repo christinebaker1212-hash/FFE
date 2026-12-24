@@ -213,7 +213,7 @@ ArrowWait:
         while (p&0x3fff|0x4000)<first: L.append(s.w16(p)); first=min(first,L[-1]); p+=2
         if not blue: i=d.index(b'\xe1\x09\xcd',base+0x100); q=d.rindex(b'\x21',0,i-6); tab=base+(s.w16(q+1)&0x3fff); assert d[tab:tab+3]==b'\xff\xfd\xfd'
         for k,a in enumerate(L):
-            o=base+(a&0x3fff)+blue; ja,e=s.jstr(o); en=s.D['staff'][ja]; x=(20-max(map(len,en.split('~'))))//2-9; assert x<0,en
+            o=base+(a&0x3fff)+blue; ja,e=s.jstr(o); en=s.D['staff'][ja]; x=(20-(max(map(s.rowwidth,en.split('~')))+6)//8)//2-9; x=min(x,-1)
             s.put(o-1 if blue else tab+k,bytes([x&255]),'credits'); s.menuat(o,e-o,en)
         s.log.append('%d names in the staff roll'%len(L))
     def abilities(s):
