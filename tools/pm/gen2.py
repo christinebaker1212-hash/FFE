@@ -735,7 +735,7 @@ Num:
                 s.put(a,c.data(),'leader')
             a=q+0x500; c=L.Canvas.tiles(s.src[a:a+0x60],6); c.box(0,1,48,7,0); c.text(1,1,'Leaɡue Badɡe',3,room=47); s.put(a,c.data(),'card')
         # status screen: page
-        p=at(0x3e,0x4ac2-16,0x30); c=L.Canvas(3,1); c.text(0,0,'Page',3,room=24,center=True); s.put(p,c.data(),'page')
+        p=at(0x3e,0x4ac2-16,0x40); c=L.Canvas.tiles(s.src[p:p+0x40],4); c.box(6,0,20,8,0); c.text(5,0,'Page',3,room=22,center=True); s.put(p,c.data(),'page')
         # encyclopedia: labels at the edge
         o=lzat(0x10,0x5245); b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16)
         for k,n,t in((0x13,4,'Options'),(0x1a,4,'Search'),(0x20,4,'Print'),(0x24,3,'Habitat'),(0x27,4,'Cry')):
