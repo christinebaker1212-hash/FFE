@@ -595,6 +595,17 @@ go_next:    pop hl
             ld l, a
             ld a, OBJ3B
             jp obj_setprg
+; the program from the next step on (dw); this step goes on after it
+go_set:     pop hl
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            push hl
+            ld h, d
+            ld l, e
+            ld a, OBJ3B
+            jp obj_setprg
 ; the script after the call (dw low, db high)
 scr3:       pop de
             ld a, [de]
@@ -2758,6 +2769,1143 @@ ngp_3E07D0: call go_on
             ld a, high(p_board)
             ld [P_STATE + 1], a
             ret
+; ==== Aerobase (zone_aerobase.c): Sonic's states with the booster, the fans and the boxes, then the objects
+; ---- the states' bodies (plr.s p_far: bank 1 has no room; P_3C, else the look up's count, is the state's number).
+; They run in the player's stage; HL routines of the player's bank through ps1
+PS_BGRAB   = 0                              ; Plr_BoosterGrab, Ride, Shot
+PS_BRIDE   = 1
+PS_BSHOT   = 2
+PS_FSTART  = 3                              ; Plr_FanStart, FanFloat
+PS_FFLOAT  = 4
+PS_WSTART  = 5                              ; Plr_WindStart, WindBlown
+PS_WBLOWN  = 6
+PS_XGRAB   = 7                              ; Plr_GrabBox, HoldBox
+PS_XHOLD   = 8
+ps_run:     ld a, [P_3C]
+            add a, a
+            add a, low(ps_tab)
+            ld l, a
+            ld a, high(ps_tab)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp hl
+ps_tab:     dw ps_bgrab, ps_bride, ps_bshot, ps_fstart, ps_ffloat, ps_wstart, ps_wblown, ps_xgrab, ps_xhold
+ps1:        ld a, 1
+            jp far_call
+ps_ani:     ld a, l                         ; (set_ani)
+            ld [P_ANI], a
+            ld a, h
+            ld [P_ANI + 1], a
+            xor a
+            ld [P_ANT], a
+            ld [P_ANT + 1], a
+            ret
+; the player in the state A (these), and from an object: ps_set; ps_is: in the state B of these? Z
+ps_set:     ld [P_3C], a
+            ld a, low(p_far)
+            ld [P_STATE], a
+            ld a, high(p_far)
+            ld [P_STATE + 1], a
+            ret
+ps_is:      ld a, [P_STATE]
+            cp low(p_far)
+            ret nz
+            ld a, [P_STATE + 1]
+            cp high(p_far)
+            ret nz
+            ld a, [P_3C]
+            cp b
+            ret
+ps_leave:   ld a, [death]                   ; SetPlrLeaveGnd
+            and a
+            ret nz
+            ld a, low(p_leave)
+            ld [P_STATE], a
+            ld a, high(p_leave)
+            ld [P_STATE + 1], a
+            ret
+ps_bgrab:   ld hl, ANI_WAITING
+            call ps_ani
+            ld hl, hb_unroll
+            call ps1
+            ld a, PS_BRIDE
+            ld [P_3C], a
+ps_bride:   ld hl, setup_ani
+            call ps1
+            ld hl, check_jump
+            jr ps1
+ps_bshot:   ld hl, ANI_WAITING
+            call ps_ani
+            xor a
+            ld [P_YSP], a
+            ld a, 5
+            ld [P_YSP + 1], a
+            ld a, $14                       ; (the pad locked 20 steps)
+            ld [P_HURT], a
+            ld hl, p_leave
+            jr ps1
+ps_fstart:  ld a, [P_MOVE]
+            cp $0A
+            jr z, .on
+            ld hl, ANI_FAN
+            call ps_ani
+            xor a
+            ld [PL + $0D], a
+.on:        ld hl, $CC
+            call snd_play
+            ld hl, hb_unroll
+            call ps1
+            ld a, PS_FFLOAT
+            ld [P_3C], a
+ps_ffloat:  ld a, [PL + $0D]                ; Y speed: a sine, 3 px more when under 72 px over the fan
+            add a, 8
+            ld [PL + $0D], a
+            ld de, $80
+            call o_sine
+            ld a, e
+            ld [P_YSP], a
+            ld a, d
+            ld [P_YSP + 1], a
+            ld a, $16
+            call ps_link
+            ld bc, $48
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, [P_Y]
+            ld l, a
+            ld a, [P_Y + 1]
+            ld h, a
+            call cps
+            jr nc, .hi
+            ld hl, P_YSP + 1
+            inc [hl]
+            inc [hl]
+            inc [hl]
+.hi:        ld a, [P_XSP]                   ; $40 a step left / right, $10 slower, at most 3 px
+            ld l, a
+            ld a, [P_XSP + 1]
+            ld h, a
+            ld bc, $40
+            ld a, [jhold]
+            bit 3, a
+            jr z, .nr
+            add hl, bc
+.nr:        ld bc, -$40
+            bit 2, a
+            jr z, .nl
+            add hl, bc
+.nl:        ld bc, -$10
+            bit 7, h
+            jr z, .p
+            ld bc, $10
+.p:         add hl, bc
+            ld de, $300
+            call sle_
+            jr c, .c1
+            ld h, d
+            ld l, e
+.c1:        ld de, -$300
+            call cps
+            jr nc, .c2
+            ld h, d
+            ld l, e
+.c2:        ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+ps_fly:     ld hl, on_ground
+            call ps1
+            ld hl, setup_ani
+            jp ps1
+; HL <= DE (signed): carry
+sle_:       push de
+            inc de
+            call cps
+            pop de
+            ret
+; the word at A of the object the player is tied to (+40) -> HL
+ps_link:    ld l, a
+            ldh a, [rSVBK]
+            push af
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, [P_40]
+            or l
+            ld l, a
+            ld a, [P_40 + 1]
+            ld h, a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            pop af
+            ldh [rSVBK], a
+            ret
+; Y speed 1 px a step by up / down
+ps_updn:    ld b, 0
+            ld a, [jhold]
+            bit 0, a
+            jr z, .d
+            inc b
+.d:         bit 1, a
+            jr z, .s
+            ld b, $FF
+.s:         xor a
+            ld [P_YSP], a
+            ld a, b
+            ld [P_YSP + 1], a
+            ret
+ps_wstart:  ld hl, $CC
+            call snd_play
+            ld hl, ANI_FAN
+            call ps_ani
+            ld a, PS_WBLOWN
+            ld [P_3C], a
+ps_wblown:  call ps_updn
+            ld a, $F8
+            ld [P_XSP + 1], a
+            xor a
+            ld [P_XSP], a
+            call ps_fly
+            ld hl, P_HURT                   ; (2 from each step's touch of the wind, Obj73)
+            ld a, [hl]
+            ld [hl], 0
+            and a
+            ret nz
+            jp ps_leave
+ps_xgrab:   ld hl, $B4
+            call snd_play
+            ld hl, ANI_GRAB
+            call ps_ani
+            ld hl, P_SF
+            set 7, [hl]
+            ld a, $12
+            call ps_link
+            ld a, l
+            sub $12
+            ld [P_X], a
+            ld a, h
+            sbc a, 0
+            ld [P_X + 1], a
+            ld a, PS_XHOLD
+            ld [P_3C], a
+ps_xhold:   call .tied
+            jr z, .a
+            call ps_updn
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld hl, add_speed
+            call ps1
+            ld a, $16                       ; within 8 px of the box's height
+            call ps_link
+            ld de, -8
+            add hl, de
+            ld d, h
+            ld e, l
+            call .py
+            call cps
+            jr c, .set
+            ld hl, 16
+            add hl, de
+            ld d, h
+            ld e, l
+            call .py
+            call sle_
+            jr c, .a
+.set:       ld a, e
+            ld [P_Y], a
+            ld a, d
+            ld [P_Y + 1], a
+.a:         ld hl, setup_ani
+            call ps1
+            call .tied
+            jr z, .off
+            ld a, [jpress]
+            and $30
+            ret z
+.off:       xor a
+            ld [P_40], a
+            ld [P_40 + 1], a
+            ld a, [death]
+            and a
+            ret nz
+            ld a, PS_WSTART
+            ld [P_3C], a
+            ret
+.tied:      ld a, [P_40]
+            ld l, a
+            ld a, [P_40 + 1]
+            or l
+            ret
+.py:        ld a, [P_Y]
+            ld l, a
+            ld a, [P_Y + 1]
+            ld h, a
+            ret
+
+; ChkPosOffScrn: the object, C px higher, within DE px across and B px up / down of the view (carry)
+in_scr:     push bc
+            push de
+            ld a, $12
+            call og16
+            ld a, [ncam_x]
+            ld c, a
+            ld a, [ncam_x + 1]
+            ld b, a
+            pop de
+            add hl, de                      ; X - camera + DE < 160 + 2 DE
+            ld a, l
+            sub c
+            ld c, a
+            ld a, h
+            sbc b
+            ld b, a
+            ld h, d
+            ld l, e
+            add hl, hl
+            ld de, 160
+            add hl, de
+            ld a, c
+            sub l
+            ld a, b
+            sbc h
+            pop de                          ; (D: up / down, E: higher)
+            ret nc
+            push de
+            ld a, $16
+            call og16
+            pop bc
+            push bc
+            ld a, [ncam_y]
+            ld e, a
+            ld a, [ncam_y + 1]
+            ld d, a
+            ld a, c
+            add a, b
+            ld c, a
+            ld b, 0
+            add hl, bc
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            pop bc
+            ld a, h
+            and a
+            ret nz
+            ld a, b                         ; (152 + 2 B: below 256)
+            add a, a
+            add a, 152
+            ld c, a
+            ld a, l
+            cp c
+            ret
+
+; ---- Obj69: the propeller platforms: by GlobalTimer flat and solid 124 steps, turning 4, edge-on 124, turning 4;
+; the kind (entry +6) its phase
+SPR_PPH    = $6508
+SPR_PPV    = $6534
+SPR_PPD    = $651E
+HB_PP      = $3E2FD1
+ngp_3E2DB0: call ab_palc0
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $3E
+            call os8
+            ld hl, HB_PP & $FFFF
+            ld b, HB_PP >> 16
+            ld a, $2E
+            call ar_set3
+            call rset
+            db $32, 0, $33, 0, $34, 0, $14, $10, $FF
+            call go_on
+            dw .run
+.run:       ld a, $3E
+            call og8
+            ld c, a
+            ld a, [g_timer]
+            bit 0, c
+            jr z, .e
+            add a, $40
+.e:         ld b, a
+            and $7F
+            cp $7C
+            ld de, SPR_PPD
+            jr nc, .d
+            ld a, c                         ; kinds 0, 3: flat first; 1, 2: edge-on first
+            rrca
+            xor c
+            rrca
+            and $80
+            xor b
+            rla
+            ld de, SPR_PPV
+            jr c, .d
+            ld de, SPR_PPH
+            call .put
+            ld a, 1
+            call pb_add
+            jp obj_offkill
+.d:         call .put
+            jp obj_offkill
+.put:       ld a, $14
+            call og8
+            ld bc, 0
+            jp spr_at
+ab_palc0:   ld hl, $C0
+            xor a
+            jp o_pal
+
+; ---- Obj71: the speed booster: Sonic on it is carried off to the right ever faster, thrown up after 64 px
+SPR_BST    = $654A
+HB_BST     = $3D0FD0
+ngp_3D0FDF: ld hl, HB_BST & $FFFF
+            ld b, HB_BST >> 16
+            ld a, $2E
+            call ar_set3
+            ld a, $12
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            call ab_palc0
+            call rset
+            db $14, $10, $0E, $FF, $0F, $1F, $FF
+            call go_on
+            dw .run
+.run:       call obj_offkill
+            call .show
+            ld a, [P_FL]
+            bit 1, a
+            ret nz
+            call o_touch
+            ret nc
+            ld a, PS_BGRAB                  ; PlacePlrAtObj
+            call ps_set
+            ld hl, P_SF
+            res 7, [hl]
+            call .at
+            ld de, 0
+            ld a, $1A
+            call os16
+            call go_next
+            dw .go
+.go:        call .show
+            ld a, $1B
+            call ozf
+            ld a, [hl]
+            add a, 4
+            ld [hl], a
+            call obj_addspd
+            ld b, PS_BRIDE
+            call ps_is
+            jr nz, .nr
+            call .at
+            ld a, $1A
+            call og16
+            ld a, l
+            ld [P_XSP], a
+            ld a, h
+            ld [P_XSP + 1], a
+.nr:        ld a, $3E                       ; 64 px from its start
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $12
+            call og16
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            bit 7, a
+            ret nz
+            and a
+            jr nz, .far
+            ld a, l
+            cp $40
+            ret c
+.far:       ld b, PS_BRIDE
+            call ps_is
+            jr nz, .off
+            ld a, [death]
+            and a
+            jr nz, .off
+            ld a, PS_BSHOT                  ; DoSpeedBooster
+            call ps_set
+            ld hl, $97
+            call snd_play
+.off:       call go_next
+            dw .done
+.done:      call obj_offkill
+.show:      ld a, $14
+            call og8
+            ld de, SPR_BST
+            ld bc, 0
+            jp spr_at
+.at:        ld a, $12                       ; the player on it: 4 px right, 17 up
+            call og16
+            ld de, 4
+            add hl, de
+            ld a, l
+            ld [P_X], a
+            ld a, h
+            ld [P_X + 1], a
+            ld a, $16
+            call og16
+            ld de, $11
+            add hl, de
+            ld a, l
+            ld [P_Y], a
+            ld a, h
+            ld [P_Y + 1], a
+            ret
+
+; ---- Obj72: a fan's lift: Sonic in it floats, out of its (taller) box he falls
+HB_FAN     = $3D10A6
+HB_FANT    = $3D10AC
+ngp_3D10B2: call go_on
+            dw .run
+.run:       call obj_offkill
+            ld hl, HB_FAN & $FFFF
+            call .box
+            ret nc
+            ld a, [death]                   ; Plr_StartFan
+            and a
+            ret nz
+            ld b, PS_FFLOAT
+            call ps_is
+            ret z
+            ld a, PS_FSTART
+            call ps_set
+            call ps_tie
+            call go_next
+            dw .in
+.in:        ld hl, HB_FANT & $FFFF
+            call .box
+            ret c
+            call ps_leave
+            call go_next
+            dw .run
+.box:       ld b, HB_FAN >> 16
+            ld a, $2E
+            call ar_set3
+            jp o_touch
+; the player tied to this object
+ps_tie:     ldh a, [oz]
+            ld [P_40], a
+            ldh a, [oz + 1]
+            ld [P_40 + 1], a
+            ret
+
+; ---- Obj73: the wind that blows Sonic left
+HB_WIND    = $3F4208                        ; (HbBdy_3D110C begins as a list's end does: build.py syn_chunk)
+ngp_3D1112: ld hl, HB_WIND & $FFFF
+            ld b, HB_WIND >> 16
+            ld a, $2E
+            call ar_set3
+            call go_on
+            dw .run
+.run:       call obj_offkill
+            call px_rel                     ; (a box of 256 x 256: the middle and well outside told from the
+            call .ax                        ;   distance alone)
+            ret c
+            push af
+            call py_rel
+            call .ax
+            pop bc
+            ret c
+            or b
+            jr z, .in
+            call o_touch
+            ret nc
+.in:        ld a, [PL + $30]
+            and a
+            ret z
+            ld a, [death]                   ; Plr_FanPush
+            and a
+            ret nz
+            ld b, PS_XHOLD
+            call ps_is
+            ret z
+            ld b, PS_XGRAB
+            call ps_is
+            ret z
+            ld a, 2
+            ld [P_HURT], a
+            ld b, PS_WBLOWN
+            call ps_is
+            ret z
+            ld a, PS_WSTART
+            jp ps_set
+; HL (a distance) -> A 0: within 104, 1: between; carry: over 160
+.ax:        ld de, 160
+            add hl, de
+            ld a, h
+            cp 2
+            jr nc, .o
+            and a
+            ld a, l
+            jr z, .lo
+            cp 8
+            jr c, .i
+            cp 64
+            jr nc, .o
+.b:         ld a, 1
+            and a
+            ret
+.lo:        cp 56
+            jr c, .b
+.i:         xor a
+            ret
+.o:         scf
+            ret
+
+; ---- Obj74: four boxes in the wind that Sonic can hold on to; after 60 steps, or let go, they fly off one by one
+HB_BOX     = $3D1144
+BOXANI     = $3D114A
+BOXANI2    = $3D1164
+BOXANI3    = $3D116A
+ngp_3D11C2: call rset
+            db $14, $10, $0E, 0, $0F, $10, $FF
+            call .pals
+            ld hl, HB_BOX & $FFFF
+            ld b, HB_BOX >> 16
+            ld a, $2E
+            call ar_set3
+            call scr3
+            dw BOXANI & $FFFF
+            db BOXANI >> 16
+            call go_on
+            dw .run
+.run:       call obj_offkill
+            call o_anim
+            call o_touch
+            ret nc
+            ld a, [death]                   ; Obj74_GrabPlr
+            and a
+            ret nz
+            ld b, PS_WBLOWN
+            call ps_is
+            ret nz
+            ld a, PS_XGRAB
+            call ps_set
+            call ps_tie
+            ld a, $3E
+            call ozf
+            ld [hl], $3C
+            call go_next
+            dw .held
+.held:      call o_anim
+            call on_me
+            jr nc, .brk
+            ld a, $3E
+            call tdec
+            ret nz
+            xor a
+            ld [P_40], a
+            ld [P_40 + 1], a
+.brk:       ld a, $0E
+            call ozf
+            ld [hl], $0A
+            ld bc, $08E8                    ; (B up, C across)
+            ld a, 10
+            call .one
+            ld bc, $F8E8
+            ld a, 7
+            call .one
+            ld bc, $08F8
+            ld a, 4
+            call .one
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            call obj_deact
+            ld a, $12
+            call .m8
+            ld a, $16
+            call .m8
+            ld a, $3E
+            call ozf
+            ld [hl], 1
+            ld hl, $8D
+            call snd_play
+            call go_next
+            dw .box
+.m8:        push af
+            call og16
+            ld de, -8
+            add hl, de
+            ld d, h
+            ld e, l
+            pop af
+            jp os16
+.one:       push af
+            push bc
+            ld hl, .box
+            ld a, OBJ3B
+            call obj_newa
+            pop bc
+            jr c, .no
+            call ar_cpos
+            pop af
+            ld c, a
+            ld a, e
+            or $3E
+            ld l, a
+            ld h, d
+            ld [hl], c
+            call cset
+            db $0E, 9, $0F, $10, $FF
+            ret
+.no:        pop af
+            ret
+.pals:      call ab_palc0
+            ld hl, $C7
+            ld a, 1
+            jp o_pal
+.box:       call .pals                      ; ABBox_Flying
+            call scr3
+            dw BOXANI2 & $FFFF
+            db BOXANI2 >> 16
+            call go_on
+            dw .dly
+.dly:       call o_anim
+            ld a, $3E
+            call tdec
+            ret nz
+            ld [hl], $3C
+            call scr3
+            dw BOXANI3 & $FFFF
+            db BOXANI3 >> 16
+            ld de, -$A00
+            ld a, $1A
+            call os16
+            call go_next
+            dw .fly
+.fly:       ld a, $1A
+            call og16
+            ld de, -$80
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $1A
+            call os16
+            call obj_addspd
+            call o_anim
+            ld a, $3E
+            call tdec
+            ret nz
+            jp obj_kill
+
+; ---- Obj75: the hidden turret: opens once in view (its script opens out a part and lets it shoot), a shot a second
+; straight ahead. +3E the shot's wait, +3F shooting, +41 facing left
+TURANI     = $3E3D1C
+TURPART    = $3E3D60
+TURSHOT    = $3E3D80
+ngp_3E3B9A: call rset
+            db $14, $10, $0E, $4C, $0F, 4, $3E, 1, $3F, 0, $41, 0, $FF
+            call px_rel                     ; (the player's X - its X <= 0: left)
+            jr c, .l
+            ld a, h
+            or l
+            jr nz, .r
+.l:         call rset
+            db $14, $90, $41, 1, $FF
+.r:         call go_on
+            dw .wt
+.wt:        ld bc, 0                        ; ChkObjInView
+            ld d, b
+            ld e, b
+            call in_scr
+            jr nc, .run
+            call scr3
+            dw TURANI & $FFFF
+            db TURANI >> 16
+            call go_on
+            dw .run
+.run:       ld a, $3F
+            call og8
+            dec a
+            jr nz, .ns
+            ld a, $3E
+            call tdec
+            jr nz, .ns
+            ld [hl], $3C
+            call .shot
+.ns:        call obj_offkill
+            call b_coll
+            jp o_anim
+.shot:      ld hl, proj_ang
+            ld a, OBJB
+            call obj_newa
+            ret c
+            ld a, $14
+            call og8
+            ld bc, $FC0C
+            rla
+            jr nc, .sr
+            ld c, -$0C
+.sr:        call ar_cpos
+            ld a, $14
+            call og8
+            and $C0
+            xor $10
+            ld b, a
+            ld a, e
+            or $14
+            ld l, a
+            ld h, d
+            ld [hl], b
+            call cset
+            db $10, 0, $18, $80, $19, 3, $38, $33, $39, 1, $3A, $FF, $3B, $FF, $3E, $FF, $3F, $FF
+            db $0E, 0, $0F, 9, $40, TURSHOT & 255, $41, (TURSHOT >> 8) & 255, $42, TURSHOT >> 16, $FF
+            ret
+; (its opening script calls these) shooting from now on; the part it opens out
+ngp_3E3C92: ld e, 1
+            ld a, $3F
+            jp os8
+ngp_3E3C97: ld hl, .part
+            ld a, OBJ3B
+            call obj_newa
+            ret c
+            ld a, $14
+            call og8
+            ld b, a
+            ld a, e
+            or $14
+            ld l, a
+            ld h, d
+            ld [hl], b
+            ret
+.part:      ld hl, $133
+            xor a
+            call o_pal
+            ld hl, $134
+            ld a, 1
+            call o_pal
+            call rset
+            db $0E, $E8, $0F, 3, $FF
+            ld a, 8
+            call og16
+            push hl
+            ld de, $12
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, $12
+            call os16
+            pop hl
+            ld de, $16
+            add hl, de
+            ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, $16
+            call os16
+            call scr3
+            dw TURPART & $FFFF
+            db TURPART >> 16
+            call go_on
+            dw .prun
+.prun:      ld a, 8                         ; until the turret is gone (its program another one: destroyed)
+            call og16
+            ld a, [hl+]
+            cp low(ngp_3E3B9A.run)
+            jp nz, obj_kill
+            ld a, [hl]
+            cp high(ngp_3E3B9A.run)
+            jp nz, obj_kill
+            jp o_anim
+
+; ---- Obj76: a platform that runs entry +6 px up (+7 = 1) or down, a pixel a step, vanishes and starts again. +3E
+; the middle of its run (its place for the unload), +40 its height, +42 the steps left, +44 the run
+ngp_3E3DAA: call rset
+            db $14, $10, $0E, 0, $0F, $20, $1A, 0, $1B, 0, $1C, 0, $1D, 1, $FF
+            ld hl, $141
+            ld a, 1
+            call o_pal
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $40
+            call os16
+            call o_ent
+            ld a, [t_ent + 6]
+            ld e, a
+            ld a, $44
+            call os8
+            ld a, [t_ent + 6]               ; half its run
+            srl a
+            ld e, a
+            ld d, 0
+            ld a, [t_ent + 7]
+            and a
+            jr nz, .up
+            ld a, $1D
+            call ozf
+            ld [hl], $FF
+            ld a, [t_ent + 6]               ; (-run >> 1: rounded down)
+            cpl
+            inc a
+            ld e, a
+            ld d, $FF
+            jr nz, .n0
+            ld d, 0
+.n0:        sra d
+            rr e
+.up:        ld a, $16
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+.rst:       ld a, $42
+            call ozf
+            ld [hl], 2
+            call go_on
+            dw .hid
+.hid:       ld a, $42
+            call tdec
+            ret nz
+            ld [hl], 3
+            ld b, $28
+            call .pal
+            ld a, $40
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call go_set
+            dw .app
+            jr .sol
+.app:       call o_anim
+            ld a, $42
+            call tdec
+            jr nz, .sol
+            ld b, $27
+            call .pal
+            ld a, $44
+            call og8
+            ld e, a
+            ld a, $42
+            call os8
+            call go_set
+            dw .mov
+            jr .sol
+.mov:       call o_anim
+            call obj_addspd
+            ld a, $42
+            call tdec
+            jr nz, .sol
+            ld [hl], 3
+            ld b, $28
+            call .pal
+            call go_set
+            dw .van
+            jr .sol
+.van:       call o_anim
+            ld a, $42
+            call tdec
+            jr nz, .sol
+            call go_set
+            dw .rst
+.sol:       ld a, 1                         ; Obj76_Solid
+            call pb_add
+            ld a, $16
+            call og16
+            push hl
+            ld a, $3E
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call obj_blk
+            pop de
+            jr c, .out
+            ld a, $16
+            jp os16
+.out:       call obj_deact
+            jp obj_kill
+.pal:       ld a, b
+            call og8
+            ld e, a
+            ld a, $26
+            jp os8
+
+; ---- Obj77: the propeller: hurts; its sound once a second for all of them (AB_PSND: the time of the last)
+AB_PSND    = $DCF2                          ; (WRAM 6, 2)
+ngp_3E3FDE: call rset
+            db $14, $18, $0E, $64, $0F, $20, $FF
+            call go_on
+            dw .run
+.run:       ld a, 6
+            ldh [rSVBK], a
+            ld a, [AB_PSND]
+            ld e, a
+            ld a, [AB_PSND + 1]
+            ld d, a
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, [g_timer]
+            sub e
+            ld e, a
+            ld a, [g_timer + 1]
+            sbc d
+            jr nz, .due
+            ld a, e
+            cp 60
+            jr c, .q
+.due:       ld bc, $3008
+            ld de, $18
+            call in_scr
+            jr nc, .q
+            ld hl, $CB
+            call snd_play
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [g_timer]
+            ld [AB_PSND], a
+            ld a, [g_timer + 1]
+            ld [AB_PSND + 1], a
+            ld a, 4
+            ldh [rSVBK], a
+.q:         call o_anim
+            call o_hurt
+            jp obj_offkill
+
+; ---- Obj78: the rocket's flame (drawn by the level's palettes): burns for the first 96 steps of the zone's 160 (ctr_a);
+; +44 half its width. Its box: build.py syn_chunk (the length, entry +6)
+SYNFLM     = $3F4180
+ngp_3E3ED8: call o_ent
+            ld a, [t_ent + 6]
+            add a, a
+            ld c, a
+            add a, a
+            add a, c                        ; (6 bytes each)
+            add a, low(SYNFLM)
+            ld l, a
+            ld a, high(SYNFLM & $FFFF)
+            adc a, 0
+            ld h, a
+            ld b, SYNFLM >> 16
+            ld a, $32
+            call ar_set3
+            ld a, [t_ent + 6]
+            swap a
+            and $F0
+            and $7F
+            ld e, a
+            ld a, $44
+            call os8
+            ld d, 0
+            ld a, $12
+            call og16
+            add hl, de
+            ld de, -15
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $12
+            call os16
+            ld a, $16
+            call og16
+            ld de, -$14
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call rset
+            db $14, $10, $FF
+            call go_on
+            dw .run
+.run:       ld a, [ctr_a]
+            and a
+            jr nz, .q
+            ld a, $44
+            call og8
+            ld e, a
+            ld d, 0
+            ld hl, $10
+            add hl, de
+            ld d, h
+            ld e, l
+            ld bc, $2000
+            call in_scr
+            jr nc, .q
+            ld hl, $B8
+            call snd_play
+.q:         ld a, [ctr_a]
+            cp $60
+            call c, o_hurt
+            jp obj_offkill
+
+; ---- Obj79: a platform sliding out and in by the zone's second counter (ctr_b, of 152) and its phase (entry +6 x 38):
+; +40 its frame (for its script), solid on top only while out
+ngp_3E4062: call rset
+            db $14, $10, $0E, $9C, $0F, $1F, $FF
+            call o_ent
+            ld a, [t_ent + 6]
+            ld b, a
+            xor a
+            inc b
+            jr .m
+.ml:        add a, $26
+.m:         dec b
+            jr nz, .ml
+            ld e, a
+            ld a, $3E
+            call os8
+            call .frm
+            call go_on
+            dw .run
+.run:       call o_anim
+            call .frm
+            and a
+            ld a, 1
+            call nz, pb_add
+            jp obj_offkill
+.frm:       ld a, $3E                       ; Obj79_GetFrame -> A: solid
+            call og8
+            ld b, a
+            ld a, [ctr_b]
+            add a, b
+            jr c, .w
+            cp $98
+            jr c, .n
+.w:         sub $98
+.n:         ld hl, ab_79f
+.l:         cp [hl]                         ; (limits: words below 256)
+            inc hl
+            inc hl
+            jr c, .f
+            inc hl
+            inc hl
+            jr .l
+.f:         ld a, [hl+]
+            ld e, a
+            ld d, [hl]
+            ld a, $40
+            call os8
+            ld a, d
+            ret
+ab_79f:     incbin_bytes AB_79F
+
 ; ---- the objects' palettes: the NGPC has 16 sprite palettes, the Game Boy Color 4 for the objects (GBC OBJ palettes
 ; 4-7, Sonic's 0-3). An object that finds no slot free takes one none of whose users is near the view, else borrows
 ; the loaded palette nearest in colour (bit 7); what it really wants is kept in PQ_WANT (WRAM 6: an id for each

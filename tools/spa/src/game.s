@@ -510,6 +510,8 @@ lvl_tick:   ld hl, g_timer
             jr c, .x
             cp 4
             jr c, .sp
+            cp 9                            ; (LvlInit_AB: AB_CycleTimer, word_6930 mod 160, word_6932 mod $98)
+            jr z, .ab
             cp 8                            ; (LvlInit_AR: loc_3D9F2F, word_6930 mod $74)
             ret nc
             cp 6
@@ -521,6 +523,11 @@ lvl_tick:   ld hl, g_timer
             ld b, $C0
             call .one
             ld b, $F8
+            jr .a
+.ab:        ld hl, ctr_b
+            ld b, $98
+            call .one
+            ld b, 160
 .a:         ld hl, ctr_a
 .one:       inc [hl]                        ; (counters below 256)
             ld a, [hl]

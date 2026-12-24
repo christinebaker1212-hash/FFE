@@ -55,7 +55,9 @@ for i in range(60):
     if o.time()<p.time(): o.step('')
     elif o.time()>p.time(): p.step('')
     else: break
-g=o.mem(GTIMER,2); e.P(0,R['g_timer'],g.hex()); hold(); cam=None; same=0
+g=o.mem(GTIMER,2); e.P(0,R['g_timer'],g.hex())
+if lv in (9,10,11): e.P(0,R['ctr_a'],o.mem(0x6930,4).hex())      # (the zone's two counters)
+hold(); cam=None; same=0
 for i in range(600):
     ostep(''); pstep('')
     if '--hd' in a:
@@ -74,9 +76,9 @@ for i in range(400):
     hold()
 print('times',o.time(),p.time())
 print('settled',i,'cam',val(cam,0,2),val(cam,2,2),'port',val(e.r(R['scam_x'],2),0,2),val(e.r(R['scam_y'],2),0,2))
-import os; PID=os.getpid(); TO=[]; TP=[]; om0=lambda v:(o.e.P(0x2,0xD000+0x708+0x3E,v),e.P(0,0xC400+0x3E,v)); om0('0100'); nb=0; n=0; last={}; frames=[]
+import os; PID=os.getpid(); TO=[]; TP=[]; om0=lambda v:(o.e.P(0x2,0xD000+0x708+0x3E,v),e.P(0,0xC400+0x3E,v)); om0('0100'); PA=[]; PB=[]; nb=0; n=0; last={}; frames=[]
 for k in keys:
-    A=ostep(k); B=pstep(k); n+=1; d=[]
+    A=ostep(k); B=pstep(k); n+=1; d=[]; PA.append(bytes(A[:20])+bytes([A[20]&0xC0])+bytes(A[21:])); PB.append(bytes(B[:20])+bytes([B[20]&0xC0])+bytes(B[21:]))
     for f,of,c in FIELDS:
         va,vb=(int.from_bytes(x[of:of+c],'little')&MASK.get(f,-1) for x in (A,B))
         if va!=vb: d.append('%s %X/%X'%(f,va,vb))
@@ -122,6 +124,18 @@ for l in sorted(set().union(*TO,*TP)):
         if best is None or k<best[0]-1e-9: best=(k,sh,len(pr),len(bad),bad[:1])
     b=ROMB[l-0x200000]; ex=int.from_bytes(ROMB[l-0x200000+2:l-0x200000+4],'little'),int.from_bytes(ROMB[l-0x200000+4:l-0x200000+6],'little')
     print('PATH %02X.%d @%d,%d'%(b,ROMB[l-0x200000+1],*ex),('n/a orig %d port %d'%(sum(map(bool,a1)),sum(map(bool,b1)))) if best is None else 'shift %d, %d steps, %d differ %s'%best[1:])
+def ppath():                                    # the player's path at its best shift
+    f=[(0x12,2),(0x16,2),(0x1A,2),(0x1C,2),(0x14,1),(0x49,1)]; best=None
+    for sh in sorted(range(-6,7),key=abs):
+        bad=[]; m=0
+        for i,u in enumerate(PA):
+            if not 0<=i+sh<len(PB): continue
+            m+=1
+            if not any(0<=i+sh+j<len(PB) and all(u[x:x+c]==PB[i+sh+j][x:x+c] for x,c in f) for j in (0,-1,1,-2,2)):
+                v=PB[i+sh]; bad.append((i+1,' '.join('%02X %s/%s'%(x,u[x:x+c][::-1].hex(),v[x:x+c][::-1].hex()) for x,c in f if u[x:x+c]!=v[x:x+c])))
+        if best is None or len(bad)<best[2]: best=(sh,m,len(bad),bad[:2])
+    print('PLAYERPATH shift %d, %d steps, %d differ %s'%best)
+ppath()
 print('end times',o.time(),p.time(),'steps',n,'viol',e.v(),'lag',e.r(R['lag_n'],1)[0]-p.lag0)
 if pic:
     from PIL import Image

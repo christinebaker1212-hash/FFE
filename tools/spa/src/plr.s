@@ -2110,6 +2110,9 @@ cc_grab:    ld a, $FF
             ld [hl+], a
             ld [hl], a
             ret
+p_far:      ld hl, ps_run                   ; (Aerobase's states: ar.s)
+            ld a, OBJ3B
+            jp far_call
 p_card:     ret                             ; (the title card: the player not run yet, card.s)
 p_stop:     xor a
             ld hl, P_GSP

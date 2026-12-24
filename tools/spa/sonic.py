@@ -45,11 +45,12 @@ SCRIPTS = {
     'arwalk': 0x198C20, 'arrecoil': 0x198CB9, 'arlie': 0x198CBF, 'arstand': 0x198CC5,
     'arlook': 0x198CD1, 'arwalkk': 0x198CD7, 'arpunch': 0x198D1B,   # the Knuckles cutscene (Plr_AR*)
     'scpunch': 0x198A7F, 'scplane': 0x19876C,      # the scene before Sky Chase (Plr_SCPunched, Plr_SCFallToPln)
+    'fan': 0x198BE8, 'grab': 0x198C0D,              # Aerobase's fans, its boxes (Plr_FanStart, Plr_GrabBox)
     'corkr': 0x19A014, 'corkl': 0x19A0D5,        # PAniList_CorkR / L: 16 entries of 5 bytes
 }
 
 # composite colour codes: 1-3 part 1 (palette colours 1-3), 4-6 part 2
-OBJ_PALS = [(1, 2, 3), (4, 5, 6), (1, 3, 5), (2, 3, 4)]
+OBJ_PALS = [(1, 2, 3), (4, 5, 6), (1, 5, 3), (2, 3, 4)]   # (the third as palette $20, white red black: build.py pal_canon)
 
 
 def s8(v):

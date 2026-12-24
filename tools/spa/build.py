@@ -160,6 +160,11 @@ def syn_chunk(rom):
         c = 16 * n & 255
         a = c >> 1
         b[12 * n:12 * n + 12] = bytes([-a & 255, 0, c, 24, 0x80, 0x80, -(a - 2) & 255, 23, c - 4 & 255, 3, 0x80, 0x80])
+    for n in range(16):                              # Obj78_Load's flame, n x 32 px long: at +$180, 6 bytes each
+        c = 32 * n & 255
+        b[0x180 + 6 * n:0x186 + 6 * n] = bytes([-(c >> 1) - 1 & 255, 0xEC, c, 0x28, 0x80, 0x80])
+    assert bytes(rom.b[0x1D110C:0x1D1112]) == b'\x80\x80\xff\xff\x80\x80'     # Obj73's box starts as an end mark does
+    b[0x208:0x212] = b'\x81\x80\xfe\xff\x80\x81\xff\xfe\x80\x80'           #   (it is read): two in its place
     return b
 
 
@@ -390,8 +395,14 @@ def level_banks(rom, index, bank0, hb):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('convert.py', 'build.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py', 'results.py'):
-        h.update(open(os.path.join(HERE, f), 'rb').read())
+    for f in ('convert.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py', 'results.py'):
+        t = open(os.path.join(HERE, f), encoding='utf-8').read()
+        if f == 'sonic.py':                         # (not the scripts' list: nothing of the levels)
+            t = t.split('SCRIPTS = {')[0] + t.split('\n}\n', 1)[1]
+        h.update(t.encode())
+    t = open(os.path.abspath(__file__), encoding='utf-8').read()     # (this file: the levels' part only, up to cond)
+    a, c = t.index('def ngp_chunks('), t.index('def gb_idx(')
+    h.update((t[:a] + t[c:t.index('def cond(')]).encode())
     h.update(rom.b[:0x1000] + bytes([index]))
     h.update(repr(card.TEST_POS).encode())        # (a test build's --pos: the card's start)
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -1323,6 +1334,7 @@ def main():
     syms['AR_CRUMB'] = rom.b[0x1E0776:0x1E0776 + 6]                  # Obj49_Delays, _Sprites, _Falls
     syms['AR_CRUMBS'] = b''.join(rom.b[0x1E077D + 3 * i:][:2] for i in range(6))
     syms['AR_CRUMBF'] = rom.b[0x1E078F:0x1E078F + 47]
+    syms['AB_79F'] = rom.b[0x1E40EC:0x1E40EC + 24]                  # Obj79_Frames
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
     sv = [int.from_bytes(syms['SS_SINE'][2 * i:2 * i + 2], 'little', signed=True) for i in range(320)]

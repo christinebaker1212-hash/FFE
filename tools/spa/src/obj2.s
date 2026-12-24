@@ -272,7 +272,9 @@ do_anim:    xor a
             and 7
             cp 4
             jr z, .k1
-            ld b, a
+            jr c, .kb
+            dec a                           ; (5: four)
+.kb:        ld b, a
 .kp:        push bc
             ld de, AN_CMD + 1               ; (ff, the sprite, the offsets)
             ld b, 5

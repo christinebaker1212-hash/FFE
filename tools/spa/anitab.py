@@ -8,10 +8,10 @@ places not found here go to the interpreter.
 
 A step is kept when from its place it comes, through jumps (02), up to two writes to the object (05 / 06 / 07)
 and at most one test of an object byte (the condition 0A, or the frame choice 08), to one sprite command 01, or
-to 1-3 sprite commands (04 / 0E, or the one 08 chose) and their wait (03); with the wait lasting, or just over.
+to 1-4 sprite commands (04 / 0E, or the one 08 chose; 4: no writes) and their wait (03); with the wait lasting, or just over.
 One entry for each case: the test's outcomes, the wait lasting / just over.
 
-Entry: +0 the place (3), +3 the kind (bits 0-2: the sprite commands 1-3, 4 the command 01; bit 7 the wait just
+Entry: +0 the place (3), +3 the kind (bits 0-2: the sprite commands 1-3, 5 four of them, 4 the command 01; bit 7 the wait just
 over, bit 6 and the script ended there; bit 5 a test, bit 4 its outcome), +4 the wait, +5 the script pointer
 after the step (3), +8 the test (the object byte's offset, the comparison with the writes' number in bits 4-5,
 the value), +11 the sprites' reach for the off-screen test, +15 the sprites (5 bytes each), +30 the writes
@@ -177,7 +177,7 @@ class Tab:
                 test = (oo, 5, nn, True)                # (nn or more, unsigned: none)
                 q = past
             elif c in (4, 0x0E):
-                if len(sprites) >= 3:
+                if len(sprites) >= (3 if writes else 4):        # (a fourth's bytes run into the writes' place)
                     return
                 sprites = sprites + [self._spr(q)]
                 q += SIZE[c]
@@ -195,9 +195,12 @@ class Tab:
                 if not sprites:
                     return
                 dd = self.rd(q + 1)
-                out.append(self._entry(p0, len(sprites), dd, st, test, writes, sprites, None))
+                if writes and len(sprites) > 3:
+                    return
+                n = len(sprites) if len(sprites) < 4 else 5      # (the kind's number)
+                out.append(self._entry(p0, n, dd, st, test, writes, sprites, None))
                 if dd:
-                    k = 0x80 | len(sprites) | (0x40 if self.rd(q + 2) == 0 else 0)
+                    k = 0x80 | n | (0x40 if self.rd(q + 2) == 0 else 0)
                     out.append(self._entry(p0, k, dd, q + 2, test, writes, sprites, None))
                 return
             else:

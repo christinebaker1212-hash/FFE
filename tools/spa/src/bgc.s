@@ -761,7 +761,20 @@ pal_canon:  ld a, [pa_id + 1]
             and a
             ret
 .son:       ld a, e
-            scf
+            cp 2
+            jr nz, .s
+            ld a, [wtr_lvl]                 ; (red, white and black: not Sonic's where the water turns his colours: their
+            ld l, a                         ;   lowest id's)
+            ld a, [wtr_lvl + 1]
+            or l
+            ld a, e
+            jr z, .s
+            ld a, $20
+            ld [pa_id], a
+            xor a
+            ld [pa_id + 1], a
+            ret
+.s:         scf
             ret
 ; (game.s level_load) the level's RAM cleared: counters, hit box cache, work RAM, map mirror, tile queue
 lv_clr:
