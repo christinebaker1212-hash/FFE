@@ -52,6 +52,7 @@ import sstage                               # noqa: E402
 import crush                                # noqa: E402
 import voice                                # noqa: E402
 import trial                                # noqa: E402
+import movie                                 # noqa: E402
 import puzzle                               # noqa: E402
 
 LVL_BANK0 = 16
@@ -69,7 +70,8 @@ SS2B = 255                                       # the special stage's objects (
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
 SAVEB = 251                                      # the save, Zone Select, the continue screen (save.s)
 VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
-OBJ5B = 249                                      # Last Utopia's bad ending (bend.s)
+OBJ5B = 249                                       # Last Utopia's bad ending in the level (bend.s)
+MOVB = 248                                       # the endings' and the docking's player (mov.s; movie.py)
 OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
@@ -110,7 +112,7 @@ def cached(name, rom, fn):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_'):
+    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_') + ('movie.py', 'ending.py') * name.startswith('mov'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + name.encode())
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -1517,7 +1519,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1575,7 +1577,9 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= OBJ5B, 'the low banks: %d' % nxt
+    assert nxt <= MOVB, 'the low banks: %d' % nxt
+    mbanks, msyms = cached('mov%d' % hb, rom, lambda: movie.build(rom, range(hb, 512)))    # the endings (mov.s)
+    syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
@@ -1593,6 +1597,7 @@ def main():
     syms['OBJ3B'] = OBJ3B
     syms['OBJ4B'] = OBJ4B
     syms['OBJ5B'] = OBJ5B
+    syms['MOVB'] = MOVB
     syms['VOICEB'] = VOICEB
     syms['SAVEB'] = SAVEB
     syms['FONT8'] = bytes(font)
@@ -1780,6 +1785,7 @@ def main():
     ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
     assert ani_bank + 1 + len(ani_banks) <= SS_BANK0 and max(ssb) < BOSS_BANK0, 'the special stage\'s banks'
     banks.update(ssb)
+    banks.update(mbanks)
     assert max(ssb) < SS_PJB, 'the special stage\'s banks run into the projection table'
     for k in range(4):                          # (ss2.s ss_proj0, ss.s pj_tl: n x 50 / (300 - d), at most 255, as
         banks[SS_PJB + k] = bytearray(          #   s2m50 / s2sd give it, for d, n < 256: d >> 6 the bank)

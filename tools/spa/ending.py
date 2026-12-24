@@ -202,7 +202,7 @@ def falling(rom):
         spr = [s for o in objs for s in o.sprites()]
         cross.x -= 1                                # (drawn, then moved)
         cross2.x -= 1
-        steps.append(step((fire, cam[0], -cam[1]), (sky, 0, 0), last, 0, (0, max(0, 14 - i)), snd, blank=done))
+        steps.append(step((fire, cam[0], -cam[1]), (sky, 0, 0), [] if done else last, 0, (0, max(0, 14 - i)), snd))
         cam1, cam, last = cam, (cx, cy), spr
         i += 1
     a = dict(states=[st0], steps=steps, name='fall')

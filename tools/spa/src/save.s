@@ -265,6 +265,15 @@ sv_cfg:     ld hl, SV_A + SV_EMR
             ldh [rSVBK], a
             ret
 
+; an ending seen (B: its bit; SetSeenBadEnd / SetSeenGoodEnd, SaveConfigData)
+mv_seen:    call sav_on
+            ld hl, SV_A + SV_SEEN
+            ld a, [hl]
+            or b
+            ld [hl], a
+            call sv_commit
+            jp sav_off
+
 ; ---- after an act (Game_ActResult; game.s game_loop): the parts found kept, the save (SaveActResult: the next level,
 ; the highest of them), the special stage if won and the save again (Game_AfterSS); cur_level the next one
 act_done:   ld a, [dm_on]

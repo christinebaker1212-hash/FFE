@@ -226,9 +226,16 @@ game_loop:  call wait_vbl
             call z, snd_pre
             jp game_loop
 .clear:     ld hl, act_done                 ; (save.s: the save, the special stage; cur_level the next)
+            ld a, [cur_level]               ; (after Last Utopia an ending: mov.s; not back)
+            cp 12 - LVL_BASE
+            push af
             ld a, SAVEB
             call far_call
-            jp level_new
+            pop af
+            jp nz, level_new
+            ld hl, mv_end
+            ld a, MOVB
+            jp far_call
 .next:      ld a, [lives]                   ; after a death (the life lost as the player left the screen): again,
             bit 7, a                        ;   or from the start
             jp z, level_load
