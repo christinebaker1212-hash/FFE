@@ -141,12 +141,13 @@ class Composer:
         drop = {y for _, y in sorted(sc)[:h - 144]}
         return [y for y in range(h) if y not in drop]
 
-    def build_groups(self, groups, rows=None, states=(), hc=None):
+    def build_groups(self, groups, rows=None, states=(), hc=None, ok=None):
         """a screen whose parts (groups) each have states: groups = [[apply(canvas), ...], ...]
         (state 0 the composed one). For each GBC row, the groups touching it and a variant of the
         row for every combination of their states (all packed with the screen). -> build()'s dict,
         rowvars: [(row, [(group, multiplier)], [map row + attribute row of each combination])]; hc: build_hc's
-        arguments (its palettes line by line) instead of build's"""
+        arguments (its palettes line by line) instead of build's; ok({group: state}): False for a combination
+        that is never shown (no picture made for it)"""
         from itertools import product
         one = []
         for g in groups:
@@ -171,6 +172,9 @@ class Composer:
             lst = []
             for st in product(*[range(len(groups[g])) for g in reversed(gs)]):
                 st = st[::-1]                       # (the first group's state varies fastest)
+                if ok and not ok(dict(zip(gs, st))):
+                    lst.append(-1)
+                    continue
                 c = self.copy()
                 for g, k in zip(gs, st):
                     groups[g][k](c)
@@ -410,7 +414,7 @@ class Composer:
         # tiles (deduplicated, left-right flips too), maps
         tiles, tid, maps, wrong = [], {}, [], 0
         for ci, ck in enumerate(cells):
-            mp, at = bytearray(), bytearray()
+            mp, at = [], []
             for cy in range(18):
                 for cx in range(20):
                     k = ck[cy][cx]
@@ -435,10 +439,12 @@ class Composer:
                         n, fl = len(tiles), 0
                         tid[ix] = n
                         tiles.append(ix)
-                    assert n < 512, 'a screen has more than 512 tiles'
-                    mp.append(n & 255 ^ 0x80)
-                    at.append(s | (8 if n >= 256 else 0) | fl)
-            maps.append(bytes(mp) + bytes(at))
+                    mp.append(n)
+                    at.append(s | fl)
+            maps.append((mp, at))
+        if len(tiles) > 512:
+            tiles = Composer._merge_tiles(tiles, maps, state, d0)
+        maps = [bytes(n & 255 ^ 0x80 for n in mp) + bytes(a | (8 if n >= 256 else 0) for n, a in zip(mp, at)) for mp, at in maps]
         tb = bytearray()
         for t in tiles:
             for row in t:
@@ -543,6 +549,51 @@ class Composer:
                         break
             assert 'blank' in out, 'no backdrop cell in the last row'
         return out
+
+    @staticmethod
+    def _merge_tiles(tiles, maps, state, d0):
+        """build_hc's tiles brought down to 512: the ones nearest another (over the places they stand in, with the
+        palettes there) take that one's picture; maps: (tiles, attributes) of each, changed"""
+        import numpy as np
+        T = np.array(tiles, np.uint8)                   # (n, 8, 8)
+        n = len(T)
+        ctx = {}                                        # tile -> {(row, palette, flip): places}
+        for i, (mp, at) in enumerate(maps):
+            for q, (t, a) in enumerate(zip(mp, at)):
+                k = (q // 20, a & 7)
+                ctx.setdefault(t, Counter())[k] += 4 if i == 0 else 1
+        lut = {}
+        for c in ctx.values():
+            for cy, p in c:
+                if (cy, p) not in lut:                  # (line, index, other index -> distance)
+                    lut[cy, p] = np.array([[[d0(a & 0xFFF, b & 0xFFF) for b in state[8 * cy + y][p]] for a in state[8 * cy + y][p]]
+                                           for y in range(8)], np.float32)
+        M = np.full((n, 2, n), 1e12, np.float32)
+        yy = np.arange(8)[:, None]
+        for a in range(n):
+            for f in range(2):
+                B = T[:, :, ::-1] if f else T
+                M[a, f] = sum(w * lut[k][yy, T[a], B].sum((1, 2)) for k, w in ctx.get(a, {}).items())
+            M[a, :, a] = 1e12
+        to, alive = {}, set(range(n))
+        cost = 0
+        while len(alive) > 512:
+            fixed = {b for b, _ in to.values()}         # (a tile another one took stays)
+            best = min(((M[a, f, b], a, int(b), f) for a in alive - fixed for f in range(2) for b in [M[a, f].argmin()]))
+            c, a, b, f = best
+            cost += c
+            to[a] = (b, f)
+            alive.discard(a)
+            M[:, :, a] = 1e12
+        ix = {t: i for i, t in enumerate(sorted(alive))}
+        for mp, at in maps:
+            for q, t in enumerate(mp):
+                if t in to:
+                    t, f = to[t]
+                    at[q] ^= 0x20 * f
+                mp[q] = ix[t]
+        Composer.merged = (n, float(cost))
+        return [tiles[t] for t in sorted(alive)]
 
     @staticmethod
     def _share_tiles(bg):
@@ -906,7 +957,8 @@ def zone_page(rom, lv):
                 rest(c)
                 vs.append(c)
     rows = Composer.fit_rows(vs)
-    d = vs[0].build(variants=tuple(vs[1:]), rows=rows)
+    d = vs[0].build_hc(variants=tuple(vs[1:]), rows=rows)
+    d['hma'] = line_colours(d)
     if lv == 0:
         tb, fr = obj_frames(rom, [ZS_CUR])
         d['obj'] = dict(tiles=tb, frames=fr, pals=(obj_pal(rom, 0xDF) + obj_pal(rom, 0xDB)).ljust(64, b'\0'))
@@ -1125,6 +1177,22 @@ OPT_SEL_Y = (0x1F, 0x2F, 0x3F, 0x4F, 0x5F, 0x6F, 0x8F)          # OptScr_SelPos
 OPT_SEL_SPR, OPT_SEL_PAL = 0x77C6, 0x21F                       # Spr_048A_77C6 at x $48
 
 
+def line_colours(d, nst=1, colf=lambda k, s: k & 0xFFF):
+    """what changes the colours of a screen with per-line palettes (menu.s hm_comp: fades, its states' colours colf(key,
+    state)): how many colours, how many places of the program they stand in, the 32 of line 0 (2 x the colour), the places
+    (address, 2 x the colour), then each state's colours"""
+    start = [k for p in d['state'][0] for k in p]
+    cols = sorted(set(start) | set(d['skeys']))
+    assert len(cols) <= 64 and len(d['sites']) < 256 and len(d['hc']) - 67 <= 0xA00, (len(cols), len(d['sites']), len(d['hc']))
+    ix = {k: 2 * i for i, k in enumerate(cols)}
+    hm = bytes([len(cols), len(d['sites'])] + [ix[k] for k in start])
+    hm += b''.join(struct.pack('<HB', a, ix[k]) for a, k in zip(d['sites'], d['skeys']))
+    for s in range(nst):
+        hm += b''.join(struct.pack('<H', rgb555(colf(k, s))) for k in cols)
+    assert len(hm) <= 0x500, len(hm)
+    return hm
+
+
 def menu_screen(c, states):
     """a rooms' menu (menu.s): the canvas with its palettes line by line (build_hc), and 'hm', what changes its colours
     (fades; states: the items' highlights, {line: 3 colours}): how many colours, how many places of the program they
@@ -1142,16 +1210,7 @@ def menu_screen(c, states):
     rows = Composer.fit_rows([c])
     d = c.build_hc(rows=rows, key=key)
     back = {i: a for a, i in ids.items()}
-    start = [k for p in d['state'][0] for k in p]
-    cols = sorted(set(start) | set(d['skeys']))
-    assert len(cols) <= 64 and len(d['sites']) < 256 and len(d['hc']) - 67 <= 0xA00, (len(cols), len(d['sites']), len(d['hc']))
-    ix = {k: 2 * i for i, k in enumerate(cols)}
-    hm = bytes([len(cols), len(d['sites'])] + [ix[k] for k in start])
-    hm += b''.join(struct.pack('<HB', a, ix[k]) for a, k in zip(d['sites'], d['skeys']))
-    for s in range(len(states) + 1):
-        hm += b''.join(struct.pack('<H', rgb555(back[k >> 12][s - 1] if s and k >> 12 else k & 0xFFF)) for k in cols)
-    assert len(hm) <= 0x500, len(hm)
-    d['hm'] = hm
+    d['hm'] = line_colours(d, len(states) + 1, lambda k, s: back[k >> 12][s - 1] if s and k >> 12 else k & 0xFFF)
     return d
 
 
@@ -1201,8 +1260,9 @@ def options_screen(rom):
         def sel(c, i=i):
             c.sprite(OPT_SEL_SPR, 0x48, OPT_SEL_Y[i], OPT_SEL_PAL, plane=2)
         groups.append(list(vals) + [lambda c, f=f, s=sel: (f(c), s(c)) for f in vals])
-    d = b.build_groups(groups)
-    d['nvals'] = [len(v) for v in lines]
+    nv = [len(v) for v in lines]                    # (one line selected at a time)
+    d = b.build_groups(groups, hc={}, ok=lambda st: sum(k >= nv[g] for g, k in st.items()) < 2)
+    d['nvals'] = nv
     return d
 
 
@@ -1307,7 +1367,8 @@ def all_clear(rom):
     for o, p in AC_SON:
         c.sprite(o, 0x4C, 0x88, p)
     rows = Composer.fit_rows([c])
-    d = c.build(rows=rows)
+    d = c.build_hc(rows=rows)
+    d['hma'] = line_colours(d)
     at = {y: i for i, y in enumerate(rows)}
     e = Composer(rom)                               # the emerald, by its palette's indices
     e.sprite(AC_EMR, 80, 80, 0x1A0)
@@ -1370,7 +1431,8 @@ def name_entry(rom):
                 for y in range(136, 144):
                     c.p1[y][8 * a:8 * b] = [q.get(v, v) for v in c.p1[y][8 * a:8 * b]]
     buttons(c, 0)
-    d = c.build_groups([[lambda c, k=k: buttons(c, k) for k in range(3)]])
+    d = c.build_groups([[lambda c, k=k: buttons(c, k) for k in range(3)]], hc={})
+    d['hma'] = line_colours(d)
     al = [rom.b[NE_ALPHA + 2 * i] for i in range(48)]
     tb = bytearray()
     for k in al:

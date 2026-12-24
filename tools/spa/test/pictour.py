@@ -75,8 +75,15 @@ res = []
 todo = [(X, Y, 0) for X, Y in P]                                    # (killed on the way: another way: 1 Y first, 2 X first)
 while todo:
     X, Y, way = todo.pop(0)
-    dead = False
+    dead, held = False, 0
     for i in range(900):
+        q = o.mem(0x6708, 0x50)                                     # (held by an object, a jump of 128 on being let go
+        ox, oy = val(q, 0x12, 2), val(q, 0x16, 2)                   #   would turn the original's camera round: from there)
+        if i and max(abs(ox - x), abs(oy - y)) > 40:
+            x, y, held = ox, oy, held + 1
+            if held > 60:
+                dead = True
+                break
         ox, oy = x, y
         if way != 1 or oy == Y: x += max(-12, min(12, X - x))
         if way != 2 or ox == X: y += max(-12, min(12, Y - y))

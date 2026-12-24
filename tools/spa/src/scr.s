@@ -56,6 +56,8 @@ sv_npre    = $CFC3                 ; (no ta_pre this step)
 sv_code    = SCRW + $FE            ; (t_code: the title code's keys so far; after hc_stub's copy at HC_RAM,
 tc_on      = SCRW + $FF            ;   below SCRQ) $A5: the title code taken (scr_step1)
 sv_fst     = $CFC4                 ; (the fade state staged at SCRF: ta_pre)
+sv_hm      = $CFCB                 ; $5A: the per-line palettes fade too (scr_hm; menu.s hm_*)
+sv_hma     = $CFCC                 ; its colours' places: bank (- 256), address, bytes (after sv_mbk in its table)
 HC_ST      = $CF80                 ; the V-Blank's start: line 0's palettes, the first write's index, the
                                    ;   first piece (67 bytes; 64-aligned; screens.py HC_ST)
 HC_RAM     = SCRW + $80            ; the program's fixed-RAM routines (hc_stub: 128 bytes at most)
@@ -119,13 +121,19 @@ scr_end0:
 
 section bank SCR_BANK, $4000
 ; ---- a frame: the V-Blank's work, the pad
-scr_frame:  ldh a, [vbl_cnt]
+scr_frame:  ld a, [sv_hm]
+            cp $5A
+            jr z, .hm
+            ldh a, [vbl_cnt]
             ld b, a
             call wait_chg
             call scr_vbl
             ld hl, sv_fr
             inc [hl]
             jp read_pad
+.hm:        ld hl, hm_fr
+scr_mb:     ld a, MOVB
+            jp far_call
 ; the V-Blank's work for a screen: OAM, palettes, the staged map rectangles
 scr_vbl:    call hram_dma
             call hc_sw
@@ -418,16 +426,36 @@ scr_q:      ld [sv_qa], a
 ; ---- a screen loaded with the LCD off; HL = its table (this bank; words: tiles, bank 0 bytes, bank 1
 ; bytes, maps (720 bytes each: map, attributes), palette states (64 bytes each), OBJ tiles, their
 ; bytes, OBJ palettes; then the data's bank, the states); variant 0, state 0; black until shown
-scr_load:   ldh a, [rLCDC]                  ; (the display on: the program goes off in the V-Blank
+scr_load:   xor a
+            ld [sv_hm], a
+            ldh a, [rLCDC]                  ; (the display on: the program goes off in the V-Blank
             bit 7, a                        ;   that brings black, scr_lon)
             call z, hc_kill
-            call .ld
-            jp hc_load
-.ld:        ld de, sv_tab
+            call scr_ld
+            call hc_load
+; its colours' places (screens.py line_fades; bank - 256, address, bytes): its per-line palettes go through the fades,
+; from black on (fade_set, scr_frame)
+scr_hm:     ld hl, sv_hma + 3
+            ld a, [hl+]
+            or [hl]
+            ret z
+            ld hl, sv_hma
+            ld de, SCRF + 5                 ; (menu.s hm_db)
+            ld bc, 5
+            call memcpy
+            ld hl, hm_ini
+            call scr_mb
+            ld a, $5A
+            ld [sv_hm], a
+            ret
+scr_ld:     ld de, sv_tab
             ld bc, 18
             call memcpy
             ld de, sv_hc                    ; (then the per-line palette program: address, bytes, bank;
             ld bc, 6                        ;   the maps' bank)
+            call memcpy
+            ld de, sv_hma
+            ld bc, 5
             call memcpy
             xor a
             ld [sv_scy], a
@@ -788,8 +816,17 @@ fade_set:   ld a, [sv_lvl]                  ; DE = fade_tab + 32 level (32-align
             jr nz, .c
             ld a, 1
             ld [sv_dirty], a
-; the per-line palettes wanted: the screen has a program and shows whole (level 15)
-hc_want:    ld hl, sv_hc
+; the per-line palettes wanted: the screen has a program and shows whole (level 15); or it fades with them (scr_hm: off at
+; level 0)
+hc_want:    ld a, [sv_hm]
+            cp $5A
+            jr nz, .p
+            ld hl, hm_comp
+            ld a, [sv_lvl]
+            and a
+            jr nz, scr_mb
+            ld [sv_hm], a
+.p:         ld hl, sv_hc
             ld a, [hl+]
             or [hl]
             jr z, .n

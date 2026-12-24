@@ -311,6 +311,10 @@ vbl_isr:    push af
             ldh [rLCDC], a
             ld a, HUD_TOP
             call set_lyc
+            xor a
+            call hud_dry
+            xor a                           ; (still banks 0-255)
+            ld [MBC5_BANKH], a
             ldh a, [in_step]                ; the V-Blank in the middle of a step: tile uploads
             and a                           ;   (view.s flush; the staging ring is in WRAM: no ROM
             jr z, .x                        ;   bank needed; WRAM and VRAM banks kept). The first after in_step was

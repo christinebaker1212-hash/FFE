@@ -328,6 +328,17 @@ fades, cards, results, deaths, behind a level's black start, nor with Start down
 frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
 rough play, eight bots: 431 -> 66.
 
+### Menu screens, openings, rings, the HUD's colours (2026-12-24)
+- Game Option, Zone Select, ALL CLEAR and the name entry have the NGPC's colours line by line (`screens.py build_hc` through
+  `line_colours`; fades by the rooms' menus' routine: `scr.s sv_hm / sv_hma`, `menu.s hm_*`). A screen with too many tiles has
+  its nearest ones made one (`Composer._merge_tiles`). Wrong pixels: options 4535 -> 315, Zone Select up to 1006 -> 0-5,
+  ALL CLEAR 2677 -> 457, name entry 142 -> 12. The continue screen stays a shade off (its program is over the fades' limits).
+- A level's first screens weigh more in the choice of the colours (`regions.py START_W / START_X`: NSI 1's hills are the right
+  brown), and ring pixels too (`convert.py RING_WS`, from a sweep): no blue or dull rings before water and sky.
+- The HUD keeps its colours while Sonic has others (under water, Super): in the HUD's lines his palettes 0 and 3 are the plain
+  ones (`bgc.s hud_dry_b`, `res.s hud_dry`: V-Blank, line 32, line 128); the ring icon is yellow when the HUD has lent its palette.
+- `pictour.py`: a jump of 160 pixels in a step (let go by a box) turned the original's camera round; the tour goes on from there.
+
 ### Whole places in wrong colours; the launchers' heads (2026-12-24)
 - After a heavy step the region's palettes (`regpal.s rgn_vbl`) were written with the V-Blank already over: the Color drops such
   writes, and the place kept another region's colours until the next border (a spike pit green on blue in Cosmic Casino 2; 8 such
@@ -377,7 +388,7 @@ rough play, eight bots: 431 -> 66.
   UPDATE (the link cable's).
 - The rooms' menus (2026-12-24, `screens.py menu_screen`, `src/menu.s`, bank MOVB): colours line by line as the NGPC's: two
   copies of the palette program (WRAM 5 / 6), the hidden one composed with the highlight and the fade's level, shown whole
-  at a V-Blank. Still plain eight-palette screens, shades off by a step: Game Option, Zone Select, continue screen.
+  at a V-Blank. Still a plain eight-palette screen, shades off by a step: the continue screen.
 - Found with the trials (2026-12-24): (1) the act menu crashed after a death in any act but the first (the screens' per-step
   routine pointer stale: `scr.s tra_go` sets it). (2) A freeze of up to 256 frames in any level: a step's V-Blank work that ran
   past the next V-Blank left `in_step` set until the 8-bit frame count came round (`main.s vbl_isr` now clears it at the

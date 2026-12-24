@@ -1809,6 +1809,8 @@ stat_k:     ldh a, [rLYC]
             ldh [rLCDC], a
             ld a, 72
             call set_lyc
+            ld a, 1
+            call hud_dry
             xor a                           ; (the sound's banks: 0-255; cur_rbh)
             ld [MBC5_BANKH], a
             ei                              ; the frame's sound (snd.s), the line 72 interrupt
@@ -1824,6 +1826,8 @@ stat_k:     ldh a, [rLYC]
             ldh [rLCDC], a
             ld a, 200                       ; (none: the boss's rows only)
             call set_lyc
+            ld a, 2
+            call hud_dry
             pop af
             reti
 .at:        ld a, HUD_BOT

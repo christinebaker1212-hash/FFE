@@ -3660,6 +3660,33 @@ rs_late:    push bc
             ld b, CARDB
             ld hl, rslate
             jp bv_go
+; (bgc.s hud_dry_b) A: 0 the V-Blank, 1 HUD_TOP, 2 HUD_BOT; nothing while Sonic has his own palettes and the HUD its own
+hud_dry:    push bc
+            ld b, a
+            ld a, [hud_kp]                  ; (bit 7: lent)
+            and $80
+            ld c, a
+            ld a, [SUP_PS]
+            and $0F
+            or c
+            ld a, b
+            pop bc
+            ret z
+            push bc
+            push hl
+            ld c, a
+            xor a
+            ld [MBC5_BANKH], a
+            ld a, 2
+            ld [MBC5_BANKL], a
+            call hud_dry_b
+            ldh a, [cur_rb]
+            ld [MBC5_BANKL], a
+            ldh a, [cur_rbh]
+            ld [MBC5_BANKH], a
+            pop hl
+            pop bc
+            ret
 
 
 section wram, $C372                 ; (after obj.s's po_t; CK8 from $C380)

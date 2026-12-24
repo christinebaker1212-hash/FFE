@@ -235,7 +235,8 @@ class Level:
     CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
     RING_W = 5                                  # (a ring pixel's error counts this much more)
-    RING_WS = {9: 16, 10: 6}                    # (levels where the rings lose their yellow otherwise)
+    RING_WS = {0: 8, 1: 8, 2: 16, 3: 16, 6: 16, 7: 16, 9: 16, 10: 8, 11: 16}   # (measured: every ring golden, the
+                                                #   background as good as with the others)
     STARTS = (1, 4, 18, 60)                     # (the search begun from the palettes of these ring weights: the best kept)
     RING_C = 3                                  # (and, in a cell with cycling colours, the ring itself this much
                                                 #   more than what is behind it: a ring keeps its colours there,

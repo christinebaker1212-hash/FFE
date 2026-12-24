@@ -18,6 +18,7 @@ import convert
 SQ, MARGIN = 64, 24
 VAR = 40                                            # (the variant's number in the plane-2 entry)
 W, H = 160, 144
+START_W, START_X = 4, 720                           # (how much more, how far right of the first camera)
 
 
 class Regions:
@@ -39,6 +40,7 @@ class Regions:
                 self.pos[k].append((cx, cy))
                 self.key_at[cx, cy] = k
         self.rw = set(L.rings) | set(L.walls)
+        self.at0 = [c for c in dcams][:1]           # (the level's opening: the first of them)
         self.deflt = set()                          # the squares of the default islands
         for x, y in dcams:
             for gx in range(max(0, int(x - 40) // SQ), min(self.nx - 1, int(x + 40) // SQ) + 1):
@@ -138,6 +140,8 @@ class Regions:
                 pk.append(self.kix[k]); pc.append(c); pw.append(1.0); pu.append(0)
                 if k in self.rw or c in self.under_at and k[0] and (0, k[1]) in self.kix:
                     pk.append(self.kix[0, k[1]]); pc.append(c); pw.append(.5); pu.append(1)
+        for x, y in self.at0:                       # (everyone sees a level's opening: its places weigh more)
+            pw = [w * (START_W if x - 40 <= 8 * c[0] < x + START_X and y - 72 <= 8 * c[1] < y + 216 else 1) for w, c in zip(pw, pc)]
         self.pk, self.pw, self.pc, self.pu = np.array(pk), np.array(pw), pc, pu
         E = [self.err_pal(p) for p in self.pals]    # (palette -> every key's error)
         self.E = E

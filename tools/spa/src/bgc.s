@@ -364,6 +364,94 @@ fd_dk:      ld a, b
             jr nz, .l
             ret
 
+; (interrupts: res.s hud_dry) the HUD keeps its colours while Sonic has others (under water, Super): in its lines (to
+; HUD_TOP, from HUD_BOT on) his palettes 0 and 3 are as they are without (the lives; the digits and the ring while the
+; HUD has lent its palette); and the lent HUD's ring icon is yellow, not his palette 3's gold (not with him up there).
+; C: 0 the V-Blank, 1 HUD_TOP (his own again), 2 HUD_BOT (palette 0)
+hud_dry_b:  ldh a, [fd_f]                   ; (a fade: it writes them all)
+            rlca
+            ret c
+            ld a, [hud_on]
+            and a
+            ret z
+            ld a, [stat_vec + 1]            ; (the levels' line interrupt only: not the pause's, the results')
+            cp low(stat_isr)
+            ret nz
+            ld a, [stat_vec + 2]
+            cp high(stat_isr)
+            ret nz
+            ld a, [SUP_PS]
+            and $0F
+            jr z, .y
+            swap a
+            add a, a
+            ld l, a
+            ld h, high(SUP_PALS)
+            dec c
+            jr z, .o                        ; (1: his set's)
+            ld l, 0
+.o:         inc c
+            ld b, $80
+            push bc
+            call .p
+            pop bc
+            bit 1, c
+            ret nz
+            ld a, l
+            add a, 16
+            ld l, a
+            ld b, $80 | 24
+            push bc
+            call .p
+            pop bc
+            bit 0, c
+            ret nz
+.y:         ld a, [hud_kp]
+            rlca
+            ret nc
+            ld b, $80 | 30
+            ld hl, SUP_PALS + 30            ; (palette 3's gold)
+            dec c
+            jr z, .h1
+            inc c
+            ret nz
+            ld a, [spr_sy + 1]              ; (he is above line 56: his colours)
+            and a
+            jr nz, .yy
+            ld a, [spr_sy]
+            cp 56
+            ret c
+.yy:        ld hl, .yel
+            jr .h1
+.yel:       dw HUD_YEL
+.p:         call .h
+.h:         call .w                         ; two colours: in the V-Blank, or the next H-Blank
+            ld a, [hl+]
+            ldh [rOCPD], a
+            ld a, [hl+]
+            ldh [rOCPD], a
+            jr .c
+.h1:        call .w
+.c:         ld a, [hl+]
+            ldh [rOCPD], a
+            ld a, [hl+]
+            ldh [rOCPD], a
+            ret
+.w:         ldh a, [rLY]
+            cp 144
+            jr nc, .g
+.a:         ldh a, [rSTAT]
+            and 3
+            jr z, .a
+.b:         ldh a, [rSTAT]
+            and 3
+            jr nz, .b
+.g:         ld a, b
+            ldh [rOCPS], a
+            add a, 4
+            ld b, a
+            ret
+
 ; the step's V-Blank (game.s, while fd_f is set): the palettes read (bit 0) or the darkened ones written (bit 1)
 fd_vbl:     ldh a, [fd_f]                   ; (bit 6: Super Sonic's palettes, plr.s sup_pal: OBJ 0-3 from SUP_PALS
             bit 6, a                        ;   set SUP_PS; not while a fade is on, which writes them)

@@ -622,7 +622,7 @@ KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
 # palettes by region (regions.py, src/regpal.s): Sky Chase has its own way, Last Utopia no need
 NO_REGIONS = {8, 12}
 RGN_BANK, RGN_AT, RGN_D = 1023, 0x6A80, 0x5900       # (assembled as bank 1023; in the header banks its code, a level's data)
-REG_FIT = {1: (980, 3000), 9: (1980, 1005)}       # (level: its most cells and merged blocks)
+REG_FIT = {1: (980, 3000), 7: (1024, 3000), 9: (1980, 1005)}       # (level: its most cells and merged blocks)
 REG = {}                                            # level -> its data (regions.py Regions.table)
 
 
@@ -861,6 +861,8 @@ def _level_banks(rom, index, bank0):
     # the grid: a row of words a level row of blocks, each at the first place left in the level's banks (a bank more
     # for those left over); its bank and address at $4E00 + 3 y
     tail = {k: len(banks[k]) for k in range(mb_bank, ring_bank)}
+    banks[ring_bank] = rb[:0x1200 + 64 * len(L.rings)]
+    tail[ring_bank] = len(banks[ring_bank])
     tail[ring_bank + 1] = len(banks[ring_bank + 1])
 
     def put_row(row):
@@ -1322,6 +1324,11 @@ def screen_data(sd, syms, bank, last):
             tabs.append('            dw 0, 0')
             tabs.append('            db 0')
         tabs.append('            db %d' % (mbank - 256))
+        if d.get('hma'):                             # (its colours' places for its fades: scr.s scr_hm)
+            ab = alloc(d['hma'], 'SCR_%s_HA' % name.upper(), 'scr_%s_ha' % name)
+            tabs += ['            db %d' % (ab - 256), '            dw scr_%s_ha, %d' % (name, len(d['hma']))]
+        else:
+            tabs += ['            db 0', '            dw 0, 0']
         if d.get('hm'):                              # (a menu's colours: menu.s)
             syms['SCRB_%s_HM' % name.upper()] = alloc(d['hm'], 'SCR_%s_HM' % name.upper(), 'scr_%s_hm' % name) - 256
             syms['SCRN_%s_HM' % name.upper()] = len(d['hm'])
@@ -1840,7 +1847,8 @@ def main():
             'SL_STRIP': rom.b[0x1D06A2:0x1D06C2], 'SL_PRIZE': rom.b[0x1D068A:0x1D06A2],      # (the reels' strip, SlotTriples, SlotPairs)
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
-            'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00, 'T_SUPB': TAB + 0xC20, 'SUP_PALS': SUP_PALS}
+            'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00, 'T_SUPB': TAB + 0xC20, 'SUP_PALS': SUP_PALS,
+            'HUD_YEL': rgb555(rom.palette(8)[1])}                  # (the HUD's yellow)
     sc = rom.b[0x3A1FFB - 0x200000:0x3A1FFB - 0x200000 + 22]   # AniScr_3A1FFB (boss 1's platform: boss.s b1_pdraw)
     assert sc[0:2] == b'\x07\x2e' and sc[6:8] == b'\x07\x32' and sc[12:14] == b'\x0e\x00' and sc[16:18] == b'\x0e\x01' \
         and sc[20] == 3 and sc[21] == 0, 'boss 1 platform script: not as expected'
@@ -1882,7 +1890,7 @@ def main():
     rdata, rtabs, rfit = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
     sfit = Fit(SSR_B, SSR_B, 'the special stage\'s results\' bank')
     sfit.used = [SSR_LEN]
-    mfit = Fit(max(mbanks), max(mbanks), 'the endings\' last bank')
+    mfit = Fit(max(mbanks), TROOM_BANK0 - 1, 'the endings\' last banks')    # (and the empty ones up to the Trial Room's)
     mfit.used = [len(mbanks[max(mbanks)])]
     adir = len(ani_dir.rstrip(b'\0')) + 15 & ~15     # (the scripts' directory: its bank's free end)
     afit = Fit(ani_bank, ani_bank, 'the scripts\' directory\'s bank')
