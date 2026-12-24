@@ -3,15 +3,19 @@
 `en` uses the tokens of `ja`: `\\n` line, `{PAGE}`, `{NAME}`, `{END}`, `{ASK}`, arrows, `{ICON:xx}`;
 in addition `{X:n}` moves to pixel n of the line, and `{1}` and `{2}` stand before the two answers of a choice."""
 import re
-from font import GLYPH, width, SPACE, DOT
+import font
+DOT = font.DOT; FONT = font            # build.py puts font_ex here for the EX version
+def width(c): return FONT.width(c)
 WIDTH = 128; MAXLINES = 3           # a third line ends one pixel earlier: the arrow of a full page reaches in there
 ARROWS = {'{UP}': 1, '{DOWN}': 2, '{LEFT}': 3, '{RIGHT}': 4}
 TOK = re.compile(r'\{[^}]*\}|.', re.S)
+SPACE = 3
 NAMEW = 5 * 7                       # widest name: five cells of a wide letter
 def toks(s): return TOK.findall(s.replace('...', DOT * 3))
 def tw(t):
     if t in ARROWS or t.startswith('{ICON'): return 9
     if t == '{NAME}': return NAMEW
+    if t == '\x07': return SPACE - 1
     return width(t)
 def linew(l):
     x = 0
@@ -46,14 +50,26 @@ SCROLL = 10
 def enc_line(l):
     out = b''; g = 0
     for t in toks(l):
-        if t == ' ': out += b' '
+        if t in ' \x07': out += t.encode()
         elif t == '{NAME}': out += b'\x05'; g += 5
         elif t.startswith('{X:'): out += bytes([6, int(t[3:-1])])
         elif t in ARROWS: out += bytes([ARROWS[t]]); g += 1
         elif t.startswith('{ICON:'): out += bytes([0x80 + int(t[6:8], 16) - 0xD6]); g += 1
         else:
-            assert t in GLYPH, 'no glyph for %r in %r' % (t, l); out += t.encode(); g += 1
+            assert t in FONT.GLYPH, 'no glyph for %r in %r' % (t, l); out += t.encode(); g += 1
     return out, g
+def squeeze(l, most):
+    """EX: a line that is a little too wide gets some of its spaces one pixel narrower (code 7), the last ones first"""
+    if FONT is font: return l
+    m = re.fullmatch(r'\{X:(\d+)\}([^{]*)', l)       # placed lines: centred or flush right in the DX letters, so here too
+    if m and int(m[1]):
+        x = int(m[1]); w = sum(font.width(t) for t in toks(m[2])) - 1; d = linew(m[2]) - w; right = 128 - x - w
+        if abs(right - x) <= 2: l = '{X:%d}%s' % (max(0, x - (d + 1) // 2), m[2])
+        elif right <= 2: l = '{X:%d}%s' % (max(0, x - d), m[2])
+    n = linew(l) - most; s = [i for i, c in enumerate(l) if c == ' ' and '{' not in l[l.rfind('}', 0, i) + 1:i]]
+    if n <= 0 or n > len(s): return l
+    step = len(s) / n; pick = {s[int(k * step)] for k in range(n)}; assert len(pick) == n
+    return ''.join('\x07' if i in pick else c for i, c in enumerate(l))
 def encode(en, ja, check=True):
     P, end = pages(en); J, jend = japages(ja); err = []
     if end != jend: err.append('end token differs')
@@ -70,6 +86,7 @@ def encode(en, ja, check=True):
                 e1, g1 = enc_line(a); e2, g2 = enc_line(b)
                 body += bytes([6, x]) + e1 + bytes([6, y]) + e2; glyphs += g1 + g2; tail = bytes([x + 16, y + 16])
             else:
+                l = squeeze(l, WIDTH - (k == 2))
                 if linew(l) > WIDTH - (k == 2): err.append('page %d line %d: %d px: %s' % (n + 1, k + 1, linew(l), l))
                 e, g = enc_line(l); body += e; glyphs += g
         layout, turn = len(lines), 5

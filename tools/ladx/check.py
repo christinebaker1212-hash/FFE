@@ -1,12 +1,12 @@
 """Check a built English ROM against the script.
-usage: check.py JP.gbc EN.gbc PATCH.bps
+usage: check.py [--ex] JP.gbc EN.gbc PATCH.bps
 
 Works from the finished ROM, not from the builder's data: walks the text table, decodes every entry and
 compares it with script/ladx/dialogue.json; checks limits, characters, page counts, header and patch."""
 import sys, os, json, hashlib, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 import bps, build, textenc as X, font, extract
-jp, en, patch = (open(a, 'rb').read() for a in sys.argv[1:4]); bad = []
+jp, en, patch = (open(a, 'rb').read() for a in [x for x in sys.argv[1:] if x != '--ex'][:3]); bad = []; EX = '--ex' in sys.argv
 def check(name, ok, note=''):
     print('%-62s %s' % (name, 'ok' if ok else 'FAILED'), note)
     if not ok: bad.append(name)
@@ -20,8 +20,11 @@ check('header checksum', x == en[0x14D])
 check('global checksum', (sum(en) - en[0x14E] - en[0x14F]) & 0xFFFF == en[0x14E] << 8 | en[0x14F])
 check('size byte matches the file', len(en) == 0x8000 << en[0x148])
 check('script: the Japanese is what the ROM holds', all(extract.decode(extract.raw(jp, int(e['id'], 16))[2]) == e['ja'] for e in rows))
+if EX:
+    import font_ex; X.FONT = font_ex
+    check('header: colour only, no Super Game Boy', en[0x143] == 0xC0 and en[0x146] == 0 and en[0x134:0x13F].rstrip(b'\0') == b'ZELDA EX')
 # ---- walk the table in the built ROM
-rom, r = build.build(jp); check('build is reproducible', rom == en)
+rom, r = build.build(jp, ex=EX); check('build is reproducible', rom == en)
 tab = 0x40 * 0x4000 + r.labels['TextTable'] - 0x4000; inv = {v: k for k, v in X.ARROWS.items()}
 def walk(i):
     b, p = en[tab + 3 * i], en[tab + 3 * i + 1] | en[tab + 3 * i + 2] << 8
@@ -40,7 +43,7 @@ def walk(i):
             assert o < end, 'entry %03X runs out of its bank' % i
         out.append((layout, s)); t = en[o]; o += 1
         if t != 0x0C: return out, t
-def norm(s): return s.replace(X.DOT, '.')
+def norm(s): return s.replace(X.DOT, '.').replace('\x07', ' ')
 wrong = []; wide = []; chars = set(); npages = 0
 for e in rows:
     pg, end = walk(int(e['id'], 16)); src = byid[e.get('same_as', e['id'])]
@@ -49,9 +52,9 @@ for e in rows:
         l = list(l)
         if n == len(P) - 1 and tok == '{ASK}':
             a, b, x1, x2 = X.ask(l[-1]); l[-1] = '{X:%d}%s{X:%d}%s' % (x1, a, x2, b)
-        want.append('\n'.join(l))
-        for q in l:
-            if X.linew(q) > X.WIDTH: wide.append((e['id'], q))
+        want.append('\n'.join(norm(X.squeeze(q, X.WIDTH - (k == 2))) if not (tok == '{ASK}' and n == len(P) - 1 and k == len(l) - 1) else q for k, q in enumerate(l)))
+        for k, q in enumerate(l):
+            if X.linew(X.squeeze(q, X.WIDTH - (k == 2))) > X.WIDTH: wide.append((e['id'], q))
     if [norm(s) for _, s in pg] != want or end != (0x0E if tok == '{ASK}' else 0x0F): wrong.append(e['id'])
     if len(P) != len(X.pages(src['ja'])[0]): wrong.append(e['id'] + ' pages')
     if len(max(P, key=len)) > X.MAXLINES: wide.append((e['id'], 'lines'))

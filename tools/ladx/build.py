@@ -1,6 +1,6 @@
 """Build the English ROM of Yume o Miru Shima DX.
-usage: build.py JP.gbc OUT.gbc [OUT.bps]"""
-import sys, os, json, hashlib
+usage: build.py [--ex] JP.gbc OUT.gbc [OUT.bps]     --ex: the Game Boy Color only version (ex.py)"""
+import sys, os, json, hashlib, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 from asm_sm83 import asm
 import font, textenc
@@ -8,7 +8,19 @@ SHA1 = '5fdffae3caef63a9fb295bcbd38f923190254e01'
 SCRIPT = os.path.join(H, '../../script/ladx')
 def off(b, a): return a if a < 0x4000 else b * 0x4000 + a - 0x4000
 def db(d): return '\n'.join(' db ' + ','.join('$%02X' % x for x in d[i:i + 32]) for i in range(0, len(d), 32))
-def build(jp, partial=False, over={}):
+def version(src, ex):
+    """keep the lines of one version: `;#DX` / `;#EX` ... `;#END`"""
+    out = []; on = None
+    for l in src.split('\n'):
+        m = re.fullmatch(r';#(DX|EX|END)', l)
+        if m: assert (m[1] != 'END') or on; on = None if m[1] == 'END' else m[1]
+        elif on in (None, 'EX' if ex else 'DX'): out.append(l)
+    assert on is None; return '\n'.join(out)
+def build(jp, partial=False, over={}, ex=False):
+    if not ex: return _build(jp, partial, over, False)
+    import ex as E
+    with E.style(): return _build(jp, partial, over, True)
+def _build(jp, partial, over, ex):
     assert hashlib.sha1(jp).hexdigest() == SHA1, 'not the Japanese Rev 2 ROM'
     rom = bytearray(jp) + bytearray(len(jp)); touched = []
     def put(b, a, data, old=None):
@@ -34,14 +46,15 @@ def build(jp, partial=False, over={}):
     tab = bytearray()
     for e in rows: b, a = where[e.get('same_as', e['id'])]; tab += bytes([b, a & 255, a >> 8])
     # ---- engine
-    g, w = font.table(); icons = bytearray()
+    g, w = textenc.FONT.table(); icons = bytearray()
     conv = {k: i for i, k in enumerate(range(0xD6, 0xF0))}
     from table import T
     rev = {v: k for k, v in T.items()}
     for c in list(range(0xD6, 0xF0)) + [rev[x] for x in ('{UP}', '{DOWN}', '{LEFT}', '{RIGHT}')]:
-        o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += jp[o:o + 16]
-    src = open(H + '/engine.s').read()
-    for n, d in (('TextTable', tab), ('SkipTable', jp[off(0x1C, 0x4841):][:len(rows)]), ('Font', g), ('Widths', w), ('Icons', icons)):
+        o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += b'\xFF\xFF' * ex + jp[o:o + 16] + b'\xFF\xFF' * ex
+    src = version(open(H + '/engine.s').read(), ex)
+    if ex: import ex as E; notice = E.notice()
+    for n, d in (('TextTable', tab), ('SkipTable', jp[off(0x1C, 0x4841):][:len(rows)]), ('Font', g), ('Widths', w), ('Icons', icons)) + ((('NoticeTiles', notice[0]), ('NoticeMap', notice[1])) if ex else ()):
         src += '\n%s:\n%s\n' % (n, db(d))
     r = asm(src); L = r.labels
     b0 = r.banks[0]
@@ -55,6 +68,7 @@ def build(jp, partial=False, over={}):
     put(0, 0x04AE, lo8('VScrollA'), b'\x16\x27'); put(0, 0x04C4, lo8('VScrollB'), b'\x6A\x27')
     put(0, 0x01A8, b'\xCD' + lo8('BootHook') + b'\0\0\0', bytes.fromhex('cd1041cdcb2b'))
     put(0x20, 0x6673, b'\xCD' + lo8('LcdOff') + b'\0' * 4, bytes.fromhex('fafdd6e67fe040'))
+    if ex: E.patches(jp, put, L)
     # ---- menus and pictures
     import menus
     assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
@@ -71,13 +85,14 @@ def build(jp, partial=False, over={}):
     # ---- header
     rom[0x148] = 6                                 # 2 MB
     rom[0x142] = ord('E'); rom[0x14A] = 1; rom[0x14C] = 0   # English, not for Japan, first version
+    if ex: E.header(rom)
     x = 0
     for i in range(0x134, 0x14D): x = (x - rom[i] - 1) & 255
     rom[0x14D] = x; rom[0x14E:0x150] = b'\0\0'; s = sum(rom) & 0xFFFF; rom[0x14E:0x150] = bytes([s >> 8, s & 255])
     return bytes(rom), r
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('-')]
-    jp = open(a[0], 'rb').read(); rom, r = build(jp, '--partial' in sys.argv)
+    jp = open(a[0], 'rb').read(); rom, r = build(jp, '--partial' in sys.argv, ex='--ex' in sys.argv)
     open(a[1], 'wb').write(rom); print('built', hashlib.sha1(rom).hexdigest())
     if len(a) > 2:
         import bps

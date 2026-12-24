@@ -4,6 +4,8 @@
 ;
 ; GBC: a 128x40 bitmap in WRAM bank 6, shown through 80 tiles in VRAM bank 1 ($9000-$94FF; the game
 ; never uses tiles of that bank). GB / SGB: the game's own 32 tiles ($8D00-$8EFF), two rows at a time.
+;
+; Lines between `;#DX` or `;#EX` and `;#END` are for one version only (build.py). EX = colour only, letters of 10 rows.
 
 wState  = $C19F
 wIdxLo  = $C170
@@ -131,6 +133,43 @@ LcdOff:
  and $FE                   ; this VBlank is over: its interrupt must not come late
  ldh [$FF0F], a
  ret
+;#EX
+; colour only: anything but a Game Boy Color / Advance shows a notice and stays there
+Entry:
+ cp $11
+ jp z, $0150
+ di
+ ld a, bank(NoColour)
+ ld [$2100], a
+ jp NoColour
+; the game's own screen-off routine (00:28CB): it waited for line $91 and then wrote LCDC, and any other interrupt
+; between the two could push the write out of VBlank. The last look and the write are now one piece.
+ScreenOff:
+ ldh a, [$FFFF]
+ ldh [$FFD2], a
+ ldh a, [$FF40]
+ rla
+ ret nc                    ; off already
+.again:
+ ldh a, [$FFD2]
+ and $FE
+ ldh [$FFFF], a
+.wait:
+ ldh a, [$FF44]
+ cp $91
+ jr nz, .wait
+ xor a
+ ldh [$FFFF], a
+ ldh a, [$FF44]
+ cp $91
+ jr nz, .again
+ ldh a, [$FF40]
+ and $7F
+ ldh [$FF40], a
+ ldh a, [$FFD2]
+ ldh [$FFFF], a
+ ret
+;#END
 ; start-up: the Japanese turned the screen on and then copied tiles, which the LCD blocks a third of the
 ; time (they are loaded again before anything shows). Here the copy comes first.
 BootHook:
@@ -500,7 +539,12 @@ LineY:                     ; vY = y of the current line inside the box
  ld [vY], a
  ret
 ; 1, 2 lines: the Japanese rows; 3 lines: 12 px apart; 4: one line under the last line of the page before
-LineYTab: db 8, 24, 24, 8, 24, 24, 4, 16, 28, 24, 24, 24
+LineYTab:
+;#DX
+ db 8, 24, 24, 8, 24, 24, 4, 16, 28, 24, 24, 24
+;#EX
+ db 6, 22, 22, 6, 22, 22, 2, 14, 26, 22, 22, 22      ; top row of the letters; every line covers two rows of tiles
+;#END
 
 GBNewRow:                  ; clear the composing ring
  ldh a, [hCGB]
@@ -732,8 +776,18 @@ DrawNext:
  cp $06
  jr z, .pos
  jr c, .arrow
+;#EX
+ cp $07
+ jr z, .thin
+;#END
  ld [vEnd], a
  ret
+;#EX
+.thin:                     ; space of 2 pixels, in lines that need every one
+ ld a, [vPen]
+ add a, 2
+ jr .move
+;#END
 .space:
  ld a, [vPen]
  add a, 3
@@ -757,10 +811,20 @@ DrawNext:
 DrawIcon:                  ; 8x8 picture, a = number
  ld l, a
  ld h, 0
+;#EX
+ add hl, hl
+ add hl, hl
+ ld d, h
+ ld e, l
+ add hl, hl
+ add hl, hl
+ add hl, de                ; 20 bytes each
+;#DX
  add hl, hl
  add hl, hl
  add hl, hl
  add hl, hl
+;#END
  ld de, Icons
  add hl, de
  ld d, h
@@ -829,9 +893,18 @@ DrawGlyph:                 ; a = character $21-$7F
  push af
  ld h, 0
  ld l, c
+;#EX
+ add hl, hl
+ ld d, h
+ ld e, l
+ add hl, hl
+ add hl, hl
+ add hl, de                ; 10 bytes each
+;#DX
  add hl, hl
  add hl, hl
  add hl, hl
+;#END
  ld de, Font
  add hl, de
  ld d, h
@@ -858,12 +931,16 @@ Blit:
  srl a
  srl a
  ld [vRow], a
+;#EX
+ ld a, 2
+;#DX
  ld a, b
  and 7
  ld a, 1
  jr z, .one
  inc a
 .one:
+;#END
  ld [vRows], a
  ld a, [vPen]
  and 7
@@ -952,7 +1029,11 @@ Half:
  ld a, 6
  ldh [$FF70], a
 .go:
+;#EX
+ ld a, 10
+;#DX
  ld a, 8
+;#END
 .row:
  push af
  ld a, c
@@ -1226,7 +1307,11 @@ StChoice:
  and $10
  ret z
  ld a, [vY]                ; the pointer stands beside the last line
+;#EX
+ sub 23
+;#DX
  sub 24
+;#END
  ld c, a
  ldh a, [hCGB]
  and a
@@ -1425,3 +1510,58 @@ VScroll:                   ; the page moves up one tile: five steps clear the bo
 .d:
  ld [wDelay], a
  ret
+;#EX
+; ---- the notice on machines without colour (nothing of the game has run yet; interrupts are off)
+NoColour:
+ ld sp, $DFFF
+ ldh a, [$FF40]
+ rla
+ jr nc, .off
+.wait:
+ ldh a, [$FF44]
+ cp $91
+ jr nz, .wait
+ xor a
+ ldh [$FF40], a
+.off:
+ xor a
+ ldh [$FF42], a
+ ldh [$FF43], a
+ ldh [$FF26], a            ; sound off
+ ld hl, $8000
+ ld de, NoticeTiles
+ ld bc, NoticeMap-NoticeTiles
+.t:
+ ld a, [de]                ; 1 bit per pixel
+ inc de
+ ld [hl+], a
+ ld [hl+], a
+ dec bc
+ ld a, b
+ or c
+ jr nz, .t
+ ld hl, $9800
+ ld b, 18
+.r:
+ ld c, 20
+.c:
+ ld a, [de]
+ inc de
+ ld [hl+], a
+ dec c
+ jr nz, .c
+ ld a, l
+ add a, 12
+ ld l, a
+ jr nc, .n
+ inc h
+.n:
+ dec b
+ jr nz, .r
+ ld a, $E4
+ ldh [$FF47], a
+ ld a, $91
+ ldh [$FF40], a
+.stay:
+ jr .stay
+;#END
