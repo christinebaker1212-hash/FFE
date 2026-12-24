@@ -328,6 +328,16 @@ fades, cards, results, deaths, behind a level's black start, nor with Start down
 frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
 rough play, eight bots: 431 -> 66.
 
+### Whole places in wrong colours; the launchers' heads (2026-12-24)
+- After a heavy step the region's palettes (`regpal.s rgn_vbl`) were written with the V-Blank already over: the Color drops such
+  writes, and the place kept another region's colours until the next border (a spike pit green on blue in Cosmic Casino 2; 8 such
+  places on one flight over that level). Now each palette looks at the line first and stays due if it is too late; the level's
+  other palette cycles (`bgc.s bgc_vbl`) too. `test/regchk.py` checks it: numbers against the camera, the console's palette
+  memory against the ROM's colours. 0 on every level (the boss arenas of NSI 2 and SP 2 report their own palettes).
+- Cosmic Casino's launchers had no head: a script address with the bank $3D for $3C (`objcc.s ngp_3CFE21`). `test/scrchk.py`
+  looks at every object of a level for a script pointer that is none: 0 now on every level.
+- Lesson: small scores of `pictour.py` (4 cells) can be real faults, not only Sonic a few pixels off: look at each.
+
 ### Object colours, Cosmic Casino's machine (2026-12-24)
 - Colours that objects had borrowed came back very slowly on every level: `ar.s pq_tune`'s round stopped at the first object
   with its own colours (a carry left set). Fixed. A palette held only by borrowers no longer counts as in use (`pq_used`).

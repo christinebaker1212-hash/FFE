@@ -140,6 +140,10 @@ bgc_st:     push bc
 bgc_vbl:    ld hl, rgn_vbl
             call rg_call
             ret c
+            ldh a, [rLY]                    ; (too late in the V-Blank: they stay due)
+            sub 144
+            cp 7
+            ret nc
             ld a, [cur_level]
             add a, a
             ld l, a

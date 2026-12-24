@@ -301,6 +301,10 @@ rgn_vbl:    ldh a, [rSVBK]
             ld d, a
 .s:         srl e
             jr nc, .nx
+            ldh a, [rLY]                    ; (the V-Blank nearly over: the Color drops palette writes while a line is drawn;
+            sub 144                         ;   this one and those after it stay due)
+            cp 8
+            jr nc, .late
             ld a, d
             ld hl, bgc_lim
             cp [hl]
@@ -379,6 +383,24 @@ rgn_vbl:    ldh a, [rSVBK]
 .nx:        inc d
             bit 3, d
             jr z, .s
+            pop af
+            ldh [rSVBK], a
+            scf
+            ret
+.late:      scf                             ; E, a bit for each palette after this one: back to its place
+            rl e
+            ld a, d
+            and a
+            jr z, .l1
+.l0:        sla e
+            dec a
+            jr nz, .l0
+.l1:        ld hl, RG_DUE
+            ld a, [hl]
+            or e
+            ld [hl], a
+            ld a, $80
+            ld [bgc_pend], a
             pop af
             ldh [rSVBK], a
             scf

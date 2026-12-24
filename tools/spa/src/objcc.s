@@ -1364,7 +1364,7 @@ ngp_3CFE21: call o_ent
             ld a, $46
             call os16
             pop hl
-            ld b, $3D
+            ld b, $3C
             ld a, $32
             call cc_set3
             pop hl
