@@ -471,6 +471,7 @@ class Composer:
                         v = rgb555(colf(col))
                         if sites is not None:
                             sites.append(len(c) + 1)
+                            skeys.append(col)
                         c += bytes([0x36, v & 255, 0x36, v >> 8])
                 if any(x > b for x in lb):              # (the next writes' index: set here, out of
                     c += bytes([0x3E, first(b), 0xE0, 0x68])                           # their window)
@@ -506,10 +507,11 @@ class Composer:
             assert len(img) - 67 <= 0x1000, 'a screen\'s palette program is over 4 KB: %d' % (len(img) - 67)
             return bytes(img)
         final = lambda c: c & 0xFFF
-        sites, line_of = [], {}
+        sites, line_of, skeys = [], {}, []
         img = image(final, sites)
+        skeys = skeys[:len(sites)]
         out = dict(tiles=bytes(tb), ntiles=len(tiles), maps=maps, pals=img[:64], states=[img[:64]], rows=rows,
-                   hc=img, state=state, slot_of=slot_of, hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
+                   hc=img, state=state, slot_of=slot_of, sites=sites, skeys=skeys, hc_stat=dict(loads=len(loads), late=late, wrong=wrong, most=max(cost(p) for p in prog)))
         if states:
             ims = [image(f) for f in states] + [img]
             ch = lambda o, d: any(m[o] != img[o] or m[o + d] != img[o + d] for m in ims)
@@ -798,7 +800,7 @@ def all_screens(rom):
     c.plane(1, ROOM_MAP1)
     c.sprite(0x2E1E, 0x60, 0x98, 0x6E)
     states = [{ln: rom.palette(hp)} for ln, hp, *_ in ROOM_ITEMS]
-    out['room'] = c.build(states=states, rows=Composer.fit_rows([c]))
+    out['room'] = menu_screen(c, states)
     out['room_items'] = ROOM_ITEMS
     out['opt'] = options_screen(rom)
     # Puzzle Room (loc_3E414E: stru_3E42C7; the two Sonics: Spr_053E / 053F at (80, 152), palettes
@@ -810,20 +812,17 @@ def all_screens(rom):
     c.plane(1, PUZ_MAP1)
     c.sprite(0x94C6, 0x50, 0x98, 0xA7)
     c.sprite(0x9514, 0x50, 0x98, 0xA8)
-    out['puz'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in PUZ_ITEMS],
-                         rows=Composer.fit_rows([c]))
+    out['puz'] = menu_screen(c, [{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in PUZ_ITEMS])
     out['puz_items'] = PUZ_ITEMS
     # the Trial Room's menu (TrialRoom_Load: its Sonic with it), RANKING (rank_room: RankRoom_Set, no sprite)
     c = Composer(rom, anim={ln for st, *_ in TRL_ITEMS for ln in st})
     tile_set(c, TRL_SET)
     c.sprite(0x32DA, 0x50, 0x4C, 0xA7)
     c.sprite(0x3340, 0x50, 0x4C, 0xA8)
-    out['trl'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in TRL_ITEMS],
-                         rows=Composer.fit_rows([c]))
+    out['trl'] = menu_screen(c, [{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in TRL_ITEMS])
     c = Composer(rom, anim={ln for st, *_ in RNK_ITEMS for ln in st})
     tile_set(c, RNK_SET)
-    out['rnk'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in RNK_ITEMS],
-                         rows=Composer.fit_rows([c]))
+    out['rnk'] = menu_screen(c, [{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in RNK_ITEMS])
     for i, lv in enumerate(ZS_PAGES):
         out['zs%d' % i] = zone_page(rom, lv)
     out['zs0_obj'] = out['zs0']['obj']
@@ -1124,6 +1123,36 @@ OPT_LIVES = {1: 0x07A252, 3: 0x07A258, 5: 0x07A25E}
 OPT_SNTST, OPT_SPCST = 0x07A264, 0x07A2B0
 OPT_SEL_Y = (0x1F, 0x2F, 0x3F, 0x4F, 0x5F, 0x6F, 0x8F)          # OptScr_SelPos
 OPT_SEL_SPR, OPT_SEL_PAL = 0x77C6, 0x21F                       # Spr_048A_77C6 at x $48
+
+
+def menu_screen(c, states):
+    """a rooms' menu (menu.s): the canvas with its palettes line by line (build_hc), and 'hm', what changes its colours
+    (fades; states: the items' highlights, {line: 3 colours}): how many colours, how many places of the program they
+    stand in, the 32 of line 0 (2 x the colour), the places (address, 2 x the colour), then each state's colours"""
+    base = {ln: list(cs) for ln, cs in c.lines.items()}
+    ids = {}
+
+    def acts(v):                                    # a tagged pixel's colours in the states
+        ln, col = (v >> 12) - 1, v & 0xFFF
+        return tuple(st[ln][base[ln].index(col)] if ln in st and col in base[ln] else col for st in states)
+
+    def key(v):
+        a = acts(v)
+        return v & 0xFFF | (0 if all(x == v & 0xFFF for x in a) else ids.setdefault(a, len(ids) + 1)) << 12
+    rows = Composer.fit_rows([c])
+    d = c.build_hc(rows=rows, key=key)
+    back = {i: a for a, i in ids.items()}
+    start = [k for p in d['state'][0] for k in p]
+    cols = sorted(set(start) | set(d['skeys']))
+    assert len(cols) <= 64 and len(d['sites']) < 256 and len(d['hc']) - 67 <= 0xA00, (len(cols), len(d['sites']), len(d['hc']))
+    ix = {k: 2 * i for i, k in enumerate(cols)}
+    hm = bytes([len(cols), len(d['sites'])] + [ix[k] for k in start])
+    hm += b''.join(struct.pack('<HB', a, ix[k]) for a, k in zip(d['sites'], d['skeys']))
+    for s in range(len(states) + 1):
+        hm += b''.join(struct.pack('<H', rgb555(back[k >> 12][s - 1] if s and k >> 12 else k & 0xFFF)) for k in cols)
+    assert len(hm) <= 0x500, len(hm)
+    d['hm'] = hm
+    return d
 
 
 def options_screen(rom):

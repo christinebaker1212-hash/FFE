@@ -1845,127 +1845,12 @@ t_ys:       db MENU_Y1, MENU_Y1, MENU_Y2, MENU_Y0, MENU_Y1, MENU_Y2
 ; item's row (KeyMask2Dir: up, right, down, left), Cursor Move; A: Menu Select, the item flashes 30
 ; steps (on at (count & 3) = 2, off at 0), faded out: A = its code; B: Menu Cancel, faded out: A =
 ; the B code. The screen's tick (scr_tickf) runs each step
-pmenu:      ld [sv_cur], a
-            ld a, [hl+]
-            ld e, a
-            ld a, [hl+]
-            ld d, a
-            ld a, [hl+]
-            ld [sv_it], a
-            ld a, [hl+]
-            ld [sv_it + 1], a
-            ld a, [hl]
-            ld [sv_cc], a
-            ld h, d
-            ld l, e
-            call scr_load
-            xor a
-            ld [sv_ct], a
-            call fade_in
-.m:         call scr_step
-            call scr_tick
-            ld a, [sv_sp]
-            and $0F
-            jr z, .k
-            call pm_dir
-            jr .m
-.k:         ld a, [sv_sp]
-            bit 4, a
-            jr nz, .a
-            bit 5, a
-            jr z, .bl
-            ld hl, $81                      ; (Menu Cancel)
-            call snd_play
-            call fade_out
-            ld a, [sv_cc]
-            scf                             ; (carry: B, which the fade's steps took out of sv_sp)
-            ret
-.bl:        ld hl, sv_ct                    ; the blink
-            inc [hl]
-            ld a, [hl]
-            cp 10
-            jr c, .b5
-            ld [hl], 0
-            xor a
-            call scr_pst
-            jr .m
-.b5:        cp 5
-            jr nz, .m
-            ld a, [sv_cur]
-            inc a
-            call scr_pst
-            jr .m
-.a:         ld hl, $80                      ; (Menu Select)
-            call snd_play
-            ld a, 30
-            ld [sv_ct], a
-.f:         call scr_step
-            call scr_tick
-            ld hl, sv_ct
-            dec [hl]
-            ld a, [hl]
-            and 3
-            cp 2
-            jr nz, .f0
-            ld a, [sv_cur]
-            inc a
-            call scr_pst
-            jr .fc
-.f0:        and a
-            jr nz, .fc
-            xor a
-            call scr_pst
-.fc:        ld a, [sv_ct]
-            and a
-            jr nz, .f
-            call fade_out
-            call pm_item
-            ld a, [hl]
-            and a
-            ret
-; HL = the item's row of the table (5 bytes)
-pm_item:    ld a, [sv_cur]
-            ld c, a
-            add a, a
-            add a, a
-            add a, c
-            ld c, a
-            ld b, 0
-            ld hl, sv_it
-            ld a, [hl+]
-            ld h, [hl]
-            ld l, a
-            add hl, bc
-            ret
-; a move: the item's row (KeyMask2Dir: up 1, right 2, down 3, left 4); the old item plain, the new
-; one's blink restarted (on at the next step)
-pm_dir:     ld b, 1
-            bit 2, a
-            jr nz, .d
-            inc b
-            bit 0, a
-            jr nz, .d
-            inc b
-            bit 3, a
-            jr nz, .d
-            inc b
-.d:         push bc
-            call pm_item
-            pop bc
-            ld c, b
-            ld b, 0
-            add hl, bc
-            ld a, [hl]
-            cp $FF
-            ret z
-            ld [sv_cur], a
-            xor a
-            call scr_pst
-            ld hl, $82                      ; (Cursor Move)
-            call snd_play
-            ld a, 4
-            ld [sv_ct], a
-            ret
+pmenu:      ld b, a                         ; (menu.s)
+            ld d, h
+            ld e, l
+            ld hl, hm_menu
+            ld a, MOVB
+            jp far_call
 
 ; ---- GO TO ROOM (ShowGoToRoom: the Options music after 15 steps, group $0F $31, DoDelayedBGM) and its
 ; rooms (RoomJumpTbl): Room Select (loc_3CCBF4: B to the title), Game Option (r1B), Puzzle Room (r1D);
@@ -2048,12 +1933,6 @@ trm_pm:     ld hl, room_tick
             jp z, pmenu
             ld hl, pm_rnk
             jp pmenu
-pm_trl:     dw SCRT_TRL, trl_tab
-            db 0
-pm_rnk:     dw SCRT_RNK, rnk_tab
-            db 0
-trl_tab:    incbin_bytes TRL_TAB
-rnk_tab:    incbin_bytes RNK_TAB
 puz_room:   ld hl, room_tick
             call set_tick
             ld hl, pm_puz
@@ -2069,10 +1948,6 @@ puz_room:   ld hl, room_tick
 scr_ldde:   ld h, d
             ld l, e
             jp scr_load
-pm_room:    dw SCRT_ROOM, room_tab
-            db $FF
-pm_puz:     dw SCRT_PUZ, puz_tab
-            db 1
 ; a GO TO ROOM step: the Options music, its delay (DoDelayedBGM)
 room_tick:  ld hl, sv_ct2
             ld a, [hl]
@@ -2084,8 +1959,6 @@ room_tick:  ld hl, sv_ct2
             call snd_group
             ld hl, $31
             jp snd_play
-puz_tab:    incbin_bytes PUZ_TAB
-room_tab:   incbin_bytes ROOM_TAB
 
 ; ---- a row for the next V-Blank: HL = its 20 map bytes, then 20 attribute bytes (the data bank),
 ; B = the BG row (staged as scr_q's entries)

@@ -1473,8 +1473,32 @@ trm_go:     ld e, SV_NAME                   ; (no name yet: r11 first; B there: 
             ret z
             ld a, 3
             jr .rb
-.pm:        ld hl, trm_pm
-            jp bd_scr
+.pm:        push bc                         ; (its line 0's palettes stand where the rooms' variables do: HC_ST)
+            push de
+            call .sv
+            call memcpy
+            ld a, 1
+            ldh [rSVBK], a
+            pop de
+            pop bc
+            ld hl, trm_pm
+            call bd_scr
+            push af
+            call .sv
+            ld h, d
+            ld l, e
+            ld de, TMV
+            call memcpy
+            ld a, 1
+            ldh [rSVBK], a
+            pop af
+            ret
+.sv:        ld a, WB_SAV
+            ldh [rSVBK], a
+            ld hl, TMV
+            ld de, $DFC0
+            ld bc, 64
+            ret
 
 ; a screen of trial.s (HL)
 tm_far:     ld a, SAVEB
