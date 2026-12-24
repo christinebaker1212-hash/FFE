@@ -331,7 +331,12 @@ work remaining, scope and plan. Commit and push it with the work.
   into another (xbank_check). Then (2026-12-24): water (src/ar.s, bank 253): underwater physics, air, drowning, bubbles,
   palettes, identical to the NGPC's. Then: Aquatic Relix's objects, NSI 2's and SP 2's last ones (paths identical to the
   NGPC's, tools/spa/test/objcmp.py), object palettes given back their own colours as slots free up (ar.s pq_*), the full
-  build in 14 s. Next in item 5: Aerobase's and Gigantic Angel's objects (exact list: docs/spa-plan.md "Work list").
+  build in 14 s. Then (2026-12-24): Aerobase's and Gigantic Angel's objects
+  (src/ar.s, src/ga.s) and Sonic's states there, paths identical to the NGPC's: every level's object list is complete but
+  GA 2's scene (with boss 5). Fixed with them on every level: solid objects' tops tested before the ground (coll.s
+  chk4), platforms showing over walls (convert.py priority), wide objects cut at 10 sprites (objs.s sp_ovf), ring colours.
+  Next in item 5: the rest of docs/spa-plan.md "Work list" (CC's updaters, title / card loads, SEGA voice, intro, saves,
+  rooms), lag (Sky Chase, GA 2), then items 8 and 9.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

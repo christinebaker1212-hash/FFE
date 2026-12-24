@@ -281,6 +281,9 @@ c_none:     ldh a, [hbank]                  ; nothing in the background: the pus
             ld h, b
             ld l, c
             ret
+pb_no0:     ld hl, 0
+            and a
+            ret
 ; the scan's kind A and start (for the push boxes)
 c_mark:     ld [c_kind], a
             ldh a, [c_x]
@@ -462,6 +465,11 @@ chk4:       xor a
             ldh [c_d], a
             ld a, 4
             call c_mark
+            ld a, [pb_n]                    ; (here the push boxes' tops come first, over the background)
+            and a
+            jr z, .t
+            call c_none
+            ret c
 .t:         call c_ptr_v
             ld a, c                         ; B = 7 - (Y & 7)
             cpl
@@ -478,7 +486,7 @@ chk4:       xor a
 .no:        ldh a, [c_n]
             dec a
             ldh [c_n], a
-            jr z, c_none2
+            jr z, .none
             ld a, l
             sub 8
             ld l, a
@@ -494,9 +502,9 @@ chk4:       xor a
             ldh a, [c_n]
             sub b
             ldh [c_n], a
-            jr z, c_none2
+            jr z, .none
             bit 7, a
-            jr nz, c_none2
+            jr nz, .none
             ldh a, [c_d]
             add a, b
             ldh [c_d], a
@@ -508,6 +516,11 @@ chk4:       xor a
             inc a
             ldh [c_y + 1], a
             jr .t
+
+.none:      ldh a, [hbank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            jp pb_no0
 
 c_xdec:     ldh a, [c_x]
             sub 1

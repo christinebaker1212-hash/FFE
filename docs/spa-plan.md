@@ -284,10 +284,22 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Objects still to port (exact, 2026-12-24; type, program address). Complete: NSI 1-2, SP 1-2, CC 1-2, AR 1-2, Sky
-  Chase, LU. AB: 69 3E2DB0, 71 3D0FDF, 72 3D10B2, 73 3D1112, 74 3D11C2, 75 3E3B9A, 76 3E3DAA, 77 3E3FDE, 78 3E3ED8,
-  79 3E4062. GA 1 / 2: 4F 3E08B8, 50 3E0A6C, 51 / 52 3E8358, 53 3E0AD4, 54 3DA06C, 55 3DA109, 56 3DA720,
-  57 3DA65C, 5A / 5B 3E1310, 5C 3E1AD6, 5D 3E1BD4, 60 3E2280, 61 3D0EB0, 62 3E0BFC, 63 3E0E94, 64 3E1066.
+- Objects of the level lists: complete on every level (2026-12-24) but Gigantic Angel 2's scene (Obj7A, with boss 5).
+- Aerobase's objects and Sonic's states there (`src/ar.s`), Gigantic Angel's (`src/ga.s`, same bank): pistons, side springs,
+  crushers, wall arrows, sliding / two-part / rising / sinking / circling platforms and platform loops, switches with
+  their platforms, lava, corkscrews that carry Sonic, Shellcrackers, Slicers, Asterons; the zone's 272-step counter
+  (game.s lvl_tick). Boxes of a length from the level list: made at build time (build.py syn_chunk).
+  Each compared with the NGPC (`objcmp.py`): paths identical.
+- Found with them (2026-12-24), every zone: `coll.s chk4` looked at solid objects' tops after the ground; the NGPC
+  before it (a switch's 3 px plate on the floor was not stood on). `convert.py priority`: a foreground cell with a few
+  pixels on colour 0 had no BG priority at all, so platforms showed over walls; now it has, unless half its pixels are.
+  `objs.s sp_ovf`: an object wider than 10 sprites takes turns with itself (it lost its end for good).
+- Background colours: the packing also starts from ring-heavy palettes (`STARTS`), a weight a level for the rings
+  (`RING_WS`); the HUD's zero-rings red on every level. Idea for the audit (item 8): palettes by place: a palette
+  whose cells are nowhere near changed by the camera's place (LOCAL_PALS made general): GA's slopes (dark blue
+  steps), its conveyor wheels, dull rings in AR.
+- Lag to look at: GA 2 when the springs throw Sonic at full camera speed (12 frames in the bot's 2400: objects 160-220
+  lines + scrolling 90-110), with Sky Chase and the general speed pass.
 - Aquatic Relix's objects (2026-12-24, `src/ar.s`; also NSI 2's Obj27, SP 2's Obj2E; Obj29 / 2C moved there): Grounders,
   Chop Chop, Whisp, arrow launchers, pillars, circling / swinging platforms, falling blocks, crumbling floors, spring
   boards. Checked with `tools/spa/test/objcmp.py` (both games held at a place, then the same input; every object's path
@@ -300,8 +312,8 @@ the owner's ROM byte for byte.
 - Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
 - Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase.
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
-  left still); their object updaters (AR's done: game.s lvl_tick; loc_3E3106 / sub_3D06DE CC, loc_3E0BAE GA,
-  loc_3E3F68 / sub_3E402E AB) - not yet.
+  left still); their object updaters (AR's, AB's, GA's done: game.s lvl_tick; loc_3E3106 / sub_3D06DE CC)
+  - not yet.
 - Water (2026-12-24; `src/ar.s` bank 253, `plr.s in_wtr` / `w_tail`): the level's water height (level header +$56);
   speeds halved on the way in, doubled out, the slower accel / jump / gravity / hurt / rebound values, splash,
   the air count with its jingle, number, drowning; bubble spouts (Obj3C) and the big bubble that fills the air;

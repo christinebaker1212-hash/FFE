@@ -194,7 +194,7 @@ obj_tick:   call ngp_cam
 #if T_PROFO
 ; test builds (--profobj): the object's lines added up by program (plr.s prof_o1b, bank 1)
 prof_o1:    ld hl, prof_o1b
-            ld a, 1
+            ld a, OBJ3B
             jp far_call
 #else
 prof_o0:

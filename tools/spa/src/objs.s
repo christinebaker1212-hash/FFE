@@ -1919,11 +1919,17 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             sub 3
             cp b
             jr nc, .ue
+            dec e                           ; (10 entries at most: a wider object, Gigantic Angel's long platforms,
+            ld a, [de]                      ;   takes turns with itself)
+            inc e
+            add a, 43
+            cp l
+            jr z, .us
             ld a, [hl]
             and $10
             cp c
             jr z, .ur
-            ld a, l
+.us:        ld a, l
             and $FC
             ld l, a
             jr .un

@@ -9,18 +9,22 @@ pic=a[a.index('--pic')+1] if '--pic' in a else None; ev=int(a[a.index('--pic')+2
 rom=a[a.index('--rom')+1] if '--rom' in a else ROOT+'/build/spa.gbc'
 o=Orig(lv,120); p=Port(rom,lv,120); e=p.e; R=p.R
 PX,PY=None,None
+WAY=int(os.environ.get('OBJCMP_WAY','0'))     # the way to the place: 0 both axes at once, 1 Y first, 2 X first
 def hold():
     global PX,PY
     if PX is None:
         q=o.mem(0x6708,0x50); PX,PY=val(q,0x12,2),val(q,0x16,2)
-    if PX!=X: PX+=max(-12,min(12,X-PX))
-    if PX==X or 1: PY+=max(-12,min(12,Y-PY))
+    if WAY!=1 or PY==Y: PX+=max(-12,min(12,X-PX))
+    if WAY!=2 or PX==X: PY+=max(-12,min(12,Y-PY))
     hold1(PX,PY)
 def hold1(X,Y):
     h='%02X%02X'%(X&255,X>>8); hy='%02X%02X'%(Y&255,Y>>8)
     def om(ad,hx): i=ad-0x4000; o.e.P(i>>12,0xD000+(i&0xFFF),hx)
     for off,v in ((0x11,'00'),(0x12,h),(0x15,'00'),(0x16,hy),(0x18,'000000000000'),(0x3A,hy),(0x3E,'7800')):
         om(0x6708+off,v); e.P(0,0xC400+off,v)
+    if o.mem(0x67AE)[0] or e.r(R['death'],1)[0]:     # killed on the way (DeathMode): again by another way
+        if WAY==2: sys.exit('killed on every way')
+        os.environ['OBJCMP_WAY']=str(WAY+1); os.execv(sys.executable,[sys.executable]+sys.argv)
 OB=[(0x12,2),(0x16,2),(0x14,1),(0x1A,2),(0x1C,2)]+[(i,1) for i in (0x10,0x3E,0x3F,0x40,0x41,0x42,0x43,0x44,0x45,0x46,0x47,0x48,0x49,0x4A)]
 def oobj():
     d={}; ad=int.from_bytes(o.mem(0x4020,2),'little'); seen=set()
@@ -76,7 +80,7 @@ for i in range(400):
     hold()
 print('times',o.time(),p.time())
 print('settled',i,'cam',val(cam,0,2),val(cam,2,2),'port',val(e.r(R['scam_x'],2),0,2),val(e.r(R['scam_y'],2),0,2))
-import os; PID=os.getpid(); TO=[]; TP=[]; om0=lambda v:(o.e.P(0x2,0xD000+0x708+0x3E,v),e.P(0,0xC400+0x3E,v)); om0('0100'); PA=[]; PB=[]; nb=0; n=0; last={}; frames=[]
+import os; PID=os.getpid(); TO=[]; TP=[]; om0=lambda v:(o.e.P(0x2,0xD000+0x708+0x3E,v),e.P(0,0xC400+0x3E,v)); om0('0100'); o.e.P(0x2,0xD000+0x7A8,'32'); e.P(0,R['rings'],'32'); PA=[]; PB=[]; nb=0; n=0; last={}; frames=[]
 for k in keys:
     A=ostep(k); B=pstep(k); n+=1; d=[]; PA.append(bytes(A[:20])+bytes([A[20]&0xC0])+bytes(A[21:])); PB.append(bytes(B[:20])+bytes([B[20]&0xC0])+bytes(B[21:]))
     for f,of,c in FIELDS:

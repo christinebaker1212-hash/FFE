@@ -165,6 +165,13 @@ def syn_chunk(rom):
         b[0x180 + 6 * n:0x186 + 6 * n] = bytes([-(c >> 1) - 1 & 255, 0xEC, c, 0x28, 0x80, 0x80])
     assert bytes(rom.b[0x1D110C:0x1D1112]) == b'\x80\x80\xff\xff\x80\x80'     # Obj73's box starts as an end mark does
     b[0x208:0x212] = b'\x81\x80\xfe\xff\x80\x81\xff\xfe\x80\x80'           #   (it is read): two in its place
+    for n in range(32):                              # Obj50_Load's spring (n x 24 px high) at +$220, Obj60_Load's lava
+        b[0x220 + 6 * n:0x226 + 6 * n] = bytes([0, 0xF8, 8, 24 * n & 255, 0x80, 0x80])      # (n x 8 px long) at +$2E0
+        c = 8 * n & 255
+        b[0x2E0 + 6 * n:0x2E6 + 6 * n] = bytes([-(c >> 1) & 255, 0xFA, c, 8, 0x80, 0x80])
+    for n in range(8):                               # Obj51_Load's crushers, n x 24 px: at +$3A0 (down), +$3D0 (up)
+        b[0x3A0 + 6 * n:0x3A6 + 6 * n] = bytes([0xF4, 0, 24 * n & 255, 8, 0x80, 0x80])
+        b[0x3D0 + 6 * n:0x3D6 + 6 * n] = bytes([0xF4, 0xF8, 24 * n & 255, 8, 0x80, 0x80])
     return b
 
 
@@ -1257,7 +1264,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1334,6 +1341,10 @@ def main():
     syms['AR_CRUMB'] = rom.b[0x1E0776:0x1E0776 + 6]                  # Obj49_Delays, _Sprites, _Falls
     syms['AR_CRUMBS'] = b''.join(rom.b[0x1E077D + 3 * i:][:2] for i in range(6))
     syms['AR_CRUMBF'] = rom.b[0x1E078F:0x1E078F + 47]
+    syms['GA_PIST'] = rom.b[0x1E0945:0x1E0945 + 3]                   # Obj4F_OfsY, Obj53_Ways, Obj55_Slide (ga.s)
+    syms['GA_WAYS'] = rom.b[0x1E0BC2:0x1E0BC2 + 8]
+    syms['GA_SLIDE'] = rom.b[0x1DA1BA:0x1DA1BA + 7]
+    syms['GA_CORK'] = b''.join(rom.b[0x1D0E3A + 4 * i:][:2] for i in range(8))      # Corkscr_FrmLst: its sprites
     syms['AB_79F'] = rom.b[0x1E40EC:0x1E40EC + 24]                  # Obj79_Frames
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)

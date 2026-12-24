@@ -463,7 +463,7 @@ samp_init:  ret
 ; 64 x (address, bank, 0, lines, steps))
 #if T_PROF
 prof_end:   ld hl, prof_endb                ; (plr.s: here for room)
-            ld a, 1
+            ld a, OBJ3B
             jp far_call
 #else
 #if T_SAMP
@@ -512,6 +512,10 @@ lvl_tick:   ld hl, g_timer
             jr c, .sp
             cp 9                            ; (LvlInit_AB: AB_CycleTimer, word_6930 mod 160, word_6932 mod $98)
             jr z, .ab
+            cp 10                           ; (LvlInit_GA: GA_CycleTimer, word_6930 mod $110)
+            jr z, .ga
+            cp 11
+            jr z, .ga
             cp 8                            ; (LvlInit_AR: loc_3D9F2F, word_6930 mod $74)
             ret nc
             cp 6
@@ -535,6 +539,22 @@ lvl_tick:   ld hl, g_timer
             ret c
             ld [hl], 0
 .x:         ret
+.ga:        ld hl, ctr_a
+            inc [hl]
+            jr nz, .g1
+            inc hl
+            inc [hl]
+            ret
+.g1:        ld a, [hl+]
+            cp $10
+            ret nz
+            ld a, [hl]
+            and a
+            ret z
+            xor a
+            ld [hl-], a
+            ld [hl], a
+            ret
 time_tick:  ld a, [death]
             and a
             ret nz

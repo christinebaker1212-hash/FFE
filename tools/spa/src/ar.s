@@ -2781,6 +2781,7 @@ PS_WSTART  = 5                              ; Plr_WindStart, WindBlown
 PS_WBLOWN  = 6
 PS_XGRAB   = 7                              ; Plr_GrabBox, HoldBox
 PS_XHOLD   = 8
+PS_SPR3    = 9                              ; Plr_SpringJump3 (ga.s)
 ps_run:     ld a, [P_3C]
             add a, a
             add a, low(ps_tab)
@@ -2792,7 +2793,7 @@ ps_run:     ld a, [P_3C]
             ld h, [hl]
             ld l, a
             jp hl
-ps_tab:     dw ps_bgrab, ps_bride, ps_bshot, ps_fstart, ps_ffloat, ps_wstart, ps_wblown, ps_xgrab, ps_xhold
+ps_tab:     dw ps_bgrab, ps_bride, ps_bshot, ps_fstart, ps_ffloat, ps_wstart, ps_wblown, ps_xgrab, ps_xhold, ps_spr3
 ps1:        ld a, 1
             jp far_call
 ps_ani:     ld a, l                         ; (set_ani)

@@ -89,6 +89,7 @@ def reduce4(px, counts, wcnt=None):
 class Level:
     def __init__(self, rom, index):
         self.rom = rom
+        self.index = index
         self.lv = lv = rom.level(index)
         self.tiles, self.n = rom.level_tiles(lv)
         self.p1 = rom.level_pals(lv, 1)
@@ -229,7 +230,9 @@ class Level:
     RING_PAL = False
     CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
-    RING_W = 4                                  # (a ring pixel's error counts this much more)
+    RING_W = 5                                  # (a ring pixel's error counts this much more)
+    RING_WS = {9: 16, 10: 6}                    # (levels where the rings lose their yellow otherwise)
+    STARTS = (1, 4, 18, 60)                     # (the search begun from the palettes of these ring weights: the best kept)
     RING_C = 3                                  # (and, in a cell with cycling colours, the ring itself this much
                                                 #   more than what is behind it: a ring keeps its colours there,
                                                 #   the cell may stand still)
@@ -346,7 +349,16 @@ class Level:
                 self.cell_pal[key] = min(range(min(ak, len(self.pals)) if key in arena else len(self.pals)), key=lambda i: sum(
                     n * min(dist(c, k) for k in self.pals[i]) for c, n in cnt.items()))
         if getattr(self, 'REFINE', Level.REFINE):
-            Level._refine(self)
+            w = Level.RING_WS.get(getattr(self, 'index', None), Level.RING_W)
+            pals, best = self.pals, None
+            for w0 in Level.STARTS:
+                self.pals, self.RING_W = [list(p) for p in pals], w0
+                Level._refine(self)
+                self.RING_W = w
+                t = Level._refine(self)
+                if best is None or t < best[0]:
+                    best = (t, self.pals, self.cell_pal)
+            _, self.pals, self.cell_pal = best
         return self
 
     def _refine(self):
@@ -426,6 +438,7 @@ class Level:
             s = self.colsets[key]
             exact = [i for i, p in enumerate(self.pals) if s <= set(p) and (key not in arena or i < ak)]
             self.cell_pal[key] = exact[0] if exact else int(E[r].argmin())
+        return total
 
     def priority(self):
         """the GBC's BG priority for the foreground: a cell with plane-1 pixels gets it (its colours
@@ -457,11 +470,11 @@ class Level:
             if len(pal) < 4 and frnt[i][pal[0]]:
                 pal.append(pal[0])
                 self.dup[i] = len(pal) - 1
-        for k, pr in self.prio.items():         # a foreground pixel left on colour 0: no priority
-            if pr and self.cell_pal[k] not in self.dup:
+        for k, pr in self.prio.items():         # half the foreground's pixels or more left on colour 0: no priority
+            if pr and self.cell_pal[k] not in self.dup:    # (fewer: the sprites behind show through those alone)
                 pal = self.pals[self.cell_pal[k]]
-                if any(self.front[k][y][x] and self._near(self.cells[k][y][x], pal) == 0
-                       for y in range(8) for x in range(8)):
+                fr = [self._near(self.cells[k][y][x], pal) for y in range(8) for x in range(8) if self.front[k][y][x]]
+                if 2 * fr.count(0) >= len(fr):
                     self.prio[k] = False
         return self
 
@@ -502,7 +515,7 @@ class Level:
             for x, c in enumerate(row):
                 i = self._near(c, pal)
                 if pr and i == 0 and self.front[key][y][x]:
-                    i = self.dup[p]
+                    i = self.dup.get(p, 0)
                 r.append(i)
             out.append(r)
         return out
