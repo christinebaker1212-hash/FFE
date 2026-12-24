@@ -7,7 +7,7 @@ the same 42-byte format; do_anim looks a place up in this table first (no decodi
 places not found here go to the interpreter.
 
 A step is kept when from its place it comes, through jumps (02), up to two writes to the object (05 / 06 / 07)
-and at most one test of an object byte (the condition 0A, or the frame choice 08), to one sprite command 01, or
+and at most one test of an object byte (the condition 0A, or the frame choice 08; more of the same byte's value), to one sprite command 01, or
 to 1-4 sprite commands (04 / 0E, or the one 08 chose; 4: no writes) and their wait (03); with the wait lasting, or just over.
 One entry for each case: the test's outcomes, the wait lasting / just over.
 
@@ -159,14 +159,28 @@ class Tab:
                 st = q
             elif c == 0x0A:
                 oo = self.rd(q + 1)
-                if test or any(o <= oo < o + len(v) for o, v in writes):
+                if (test and not (self.rd(q + 2) == 8 and test[0] == oo and test[1] == 8 and not test[3])) or any(o <= oo < o + len(v) for o, v in writes):
                     return
                 op, vv = self.rd(q + 2), self.rd(q + 3)
+                if test and op == 8 and test[0] == oo and test[1] == 8 and not test[3]:
+                    ex = test[4] if len(test) > 4 else (test[2],)       # (a chain of "byte = value": equal to this one,
+                    if vv in ex:                        # so none before; or, after them all, none of them)
+                        return
+                    self._walk(p0, self.p24(q + 4), self.p24(q + 4), writes, (oo, 8, vv, True), sprites, jumps + 1, out)
+                    test = (oo, 8, vv, False, ex + (vv,))
+                    q += 7
+                    continue
                 self._walk(p0, self.p24(q + 4), self.p24(q + 4), writes, (oo, op, vv, True), sprites, jumps + 1, out)
                 test = (oo, op, vv, False)
                 q += 7
             elif c == 8:
                 oo, nn, k = self.rd(q + 1), self.rd(q + 2), self.rd(q + 3)
+                if test and test[3] and test[0] == oo and k in (4, 0x0E) and len(sprites) < 3 and \
+                        (test[1] == 8 and test[2] < nn or test[1] == 5 and test[2] >= nn):
+                    if test[1] == 8:                    # (a second choice by the same byte: the case is known)
+                        sprites = sprites + [self._spr(q + 3 + test[2] * SIZE[k])]
+                    q += 3 + nn * SIZE[k]
+                    continue
                 if test or any(o <= oo < o + len(v) for o, v in writes) or k not in (4, 0x0E):
                     return
                 past = q + 3 + nn * SIZE[k]
@@ -213,6 +227,8 @@ class Tab:
         return (0x0E, self.rd(e + 1), self.rd(e + 2), self.rd(e + 3), 0, 0)
 
     def _entry(self, p0, kind, dd, after, test, writes, sprites, s01):
+        if test and len(test) > 4:                   # (none of a chain's values: no test, after the others: pack)
+            test = None
         e = bytearray(ENTRY)
         e[0:3] = struct.pack('<I', p0)[:3]
         e[3] = kind | ((0x20 | (0x10 if test[3] else 0)) if test else 0)
@@ -276,7 +292,8 @@ def pack(tab, bank0):
     bank's last entry stops it there"""
     by = {}
     for p in sorted(tab):
-        by.setdefault(p & 0x3FF, []).extend(sorted(tab[p], key=lambda e: e[3] >> 7))   # (lasting waits first)
+        t = any(e[3] & 0x20 for e in tab[p])         # (lasting waits first, but of 1; what a chain of tests leaves, last)
+        by.setdefault(p & 0x3FF, []).extend(sorted(tab[p], key=lambda e: (t and not e[3] & 0x20, (e[3] >> 7) ^ (e[4] == 1))))
     d = bytearray(0x4000)
     PER = 0x4000 // 256 * 6                          # (the entries a bank holds)
     banks, cur, pos = [], bytearray(0x4000), 0

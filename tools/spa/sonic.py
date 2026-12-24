@@ -451,10 +451,17 @@ def boss6_masked(rom):
 
 
 def boss6_masks(rom):
-    """utopia.s k6_mask's list: picture x 2 + r, the sprite, the one to show instead; $FF"""
+    """utopia.s k6_mask's lists: for picture x 2 + r (14) its list's place from the table's start (a word); a list:
+    its length, then the sprite and the one to show instead"""
     last = collection_offsets(rom)[-1]
-    return b''.join(struct.pack('<BHH', k, spr, last + 6 + 2 * i)
-                    for i, (k, spr, _) in enumerate(boss6_masked(rom))) + b'\xff'
+    ls = {k: [] for k in range(14)}
+    for i, (k, spr, _) in enumerate(boss6_masked(rom)):
+        ls[k].append(struct.pack('<HH', spr, last + 6 + 2 * i))
+    out = bytearray(28)
+    for k in ls:
+        out[2 * k:2 * k + 2] = struct.pack('<H', len(out))
+        out += bytes([len(ls[k])]) + b''.join(ls[k])
+    return bytes(out)
 
 
 # the special stage's message letters and clear signs (SSMsg_AddLtrs' tables, AniScr_3D455F / 3D4563): drawn in

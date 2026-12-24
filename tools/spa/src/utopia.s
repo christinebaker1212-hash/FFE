@@ -1247,65 +1247,94 @@ k6m_kbb:    ld a, [sprq_n]
             ld [k6_sq], a
             call kbb
 ; the sprites asked for since k6_sq: on the boss's map, so with the pixels it covers left out (build.py K6_MASKS:
-; picture x 2 + 1 when it lies the other way round than the map, the sprite, the one instead)
-k6_mask:    ld a, $3A
+; picture x 2 + 1 when it lies the other way round than the map: a list: the sprite, the one instead)
+k6_mask:    ld a, [k6_sq]
+            ld b, a
+            ld a, [sprq_n]
+            sub b
+            ret z                           ; (none)
+            ld b, a
+            ld a, $3A
             call kcr
             and a
             ret z                           ; (no map)
-            ld b, a
-            ld a, $14
-            call og8
-            xor b
+            ld c, a
+            ldh a, [oz]
+            or $14
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [hl]
+            xor c
             rlca
             and 1
-            ld c, a
-            ld a, b
+            ld l, a
+            ld a, c
             and 7
             add a, a
-            or c
-            ld b, a                         ; B = the picture's entries
-            ld a, [k6_sq]
-            ld c, a
-.q:         ld a, [sprq_n]
-            cp c
+            or l
+            add a, a
+            add a, low(k6_mtab)
+            ld l, a
+            ld h, high(k6_mtab)
+            jr nc, .h
+            inc h
+.h:         ld a, [hl+]
+            ld h, [hl]
+            add a, low(k6_mtab)
+            ld l, a
+            ld a, h
+            adc a, high(k6_mtab)
+            ld h, a                         ; HL = the picture's list
+            ld a, [hl]
+            and a
             ret z
-            ld a, c
-            inc c
+            ld a, [k6_sq]
             add a, a
             add a, a
             add a, a
             ld e, a
             ld d, high(SPRQ)
-            ld hl, k6_mtab - 4
-.l:         inc hl
-            inc hl
-            inc hl
-            inc hl
-            ld a, [hl+]
-            cp b
-            jr z, .p
-            inc a
-            jr z, .q
-            jr .l
-.p:         ld a, [de]
-            cp [hl]
-            jr nz, .l
-            inc e
-            inc hl
+.q:         push bc
+            push hl
             ld a, [de]
-            cp [hl]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld b, a
+            ld a, [hl+]
+            push de
+            ld d, a
+.l:         ld a, [hl+]
+            cp c
+            jr nz, .n
+            ld a, [hl]
+            cp b
             jr z, .f
-            dec hl
-            dec e
-            jr .l
-.f:         inc hl
+.n:         inc hl
+            inc hl
+            inc hl
+            dec d
+            jr nz, .l
+            pop de
+            jr .e
+.f:         pop de
+            inc hl
             inc hl
             ld a, [hl-]
             ld [de], a
             dec e
             ld a, [hl]
             ld [de], a
-            jr .q
+            inc e
+.e:         ld a, e
+            add a, 7
+            ld e, a
+            pop hl
+            pop bc
+            dec b
+            jr nz, .q
+            ret
 k6_mtab:    incbin_bytes K6_MASKS
 ; o_anim, masked
 k6_anim:    ld a, [sprq_n]
