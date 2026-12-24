@@ -34,9 +34,12 @@ ring_init:  ld a, [lvl_bank]
             ld a, 2
             call far_call
             ld [rings], a
-            xor a
+            ld a, [g_timer]
+            rrca
+            rrca
+            and 3
             ld [ring_fr], a
-            ld [ring_t], a
+            xor a
             ld [rp_n], a
             ld a, 5
 .b:         ldh [rSVBK], a
@@ -246,10 +249,9 @@ b2_step:    call dm_tick                    ; (bgc.s: the demo's end)
             call far_call
 .nl:
             call bgc_tick                   ; (bgc.s: the level's palette cycles, a step)
-ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring cells looked at:
-            inc [hl]                        ;   those with a slot the drawn map uses go on the
-            ld a, [hl]                      ;   list; every 4th step the next frame for the list)
-            and 3
+ring_anim:  ld a, [g_timer]                 ; (DoRingAnimation: by GlobalTimer, as the HUD's; each step a quarter of the
+            and 3                           ;   ring cells looked at: those with a slot the drawn map uses go on the
+                                            ;   list; every 4th step the next frame for the list)
             ld [ra_q], a
             ld a, [lv_nring]                ; (the level's ring cells only)
             and a
@@ -336,8 +338,9 @@ ring_anim:  ld hl, ring_t                    ; (each step a quarter of the ring 
 .x:         ld a, 1
             ldh [rSVBK], a
             ret
-.adv:       ld a, [ring_fr]
-            inc a
+.adv:       ld a, [g_timer]
+            rrca
+            rrca
             and 3
             ld [ring_fr], a
             ld a, [rp_n]
@@ -779,7 +782,6 @@ ra_n:       ds 1
 rbw:        ds 2
 rings:      ds 2
 ring_fr:    ds 1
-ring_t:     ds 1
 ra_w:       ds 1                            ; (ring_anim: the steps the next frame has waited)
 
 section wram, $C492                 ; (after coll.s's variables; the level's RAM: cleared at each load)

@@ -4287,7 +4287,7 @@ pq_rec:     ld a, [pa_slot]
             ret
 .o:         set 7, [hl]
             jp pq_put
-; every 4th step (game.s): one borrower near the view gets its own colours, when a slot can be had
+; every 4th step (game.s): one borrower in the view (else one near it) gets its own colours, when a slot can be had
 pq_tune:    ld a, [fc_tick]
             and 3
             ret nz
@@ -4326,7 +4326,7 @@ pq_tune:    ld a, [fc_tick]
             ld hl, OBJS + $27
 .st:        ld a, 4
             ldh [rSVBK], a
-            ld b, NOBJ
+            ld b, NOBJ | $80                ; (bit 7: those in the view)
             ld a, [hud_kp]                  ; (the HUD borrowing: every other time it is the first tried)
             and $84
             cp $84
@@ -4377,8 +4377,13 @@ pq_tune:    ld a, [fc_tick]
             jr c, .done
 .n:         call .nx
             dec b
+            ld a, b
+            and $7F
             jr nz, .l
-            jr .e
+            bit 7, b
+            jr z, .e
+            ld b, NOBJ
+            jr .l
 .done:      call .nx
 .e:         ld d, h
             ld e, l
@@ -4430,6 +4435,8 @@ pq_tune:    ld a, [fc_tick]
             call .nr
             ld a, 65
             jr c, .see
+            bit 7, b
+            ret nz
             ld a, 64
             ld [ps_k], a
             call .nr

@@ -287,6 +287,21 @@ the owner's ROM byte for byte.
 - Order from here (2026-12-24, later): boss 6, Chaotic Space, the endings and the Trial Room are done; next the lag
   pass (Sky Chase about 60 lag frames of 2400, Last Utopia 30, GA 2 17, AR 2 7, boss fights in rough play) and the 1:1
   audit's rest. The Duel Room needs the link cable: last.
+- The audit's background colours (2026-12-24, `convert.py`, `regions.py`, `src/regpal.s` in each level's header bank, `test/pictour.py`):
+  the NGPC has 32 background lines of 3 colours, the Color 8 palettes of 4. (1) Priority chosen by what a cell loses, ring
+  cells' palettes by the ring's own pixels, cells and blocks that look alike stored once (30-60 % fewer cells). (2) **Palettes
+  by region**: a hardware palette can have other colours in parts of a level more than a screen apart. `regions.py` splits
+  the packed palettes into islands of 64 px camera squares, fits each island's four colours, moves the borders, tries
+  palettes of their own for badly drawn places (`search`), and makes a cell needed with two palettes two cells (as many as
+  fit, `REG_FIT`); `regpal.s` loads the palettes of the camera's square in V-Blank and runs the palette cycles. Places with
+  the title card, the results or a boss keep the header's palettes. Colour error, all levels: about a half to a sixth of
+  before (NSI 2 7072 -> 2700 M, SP 2 2786 -> 460, CC 2 8475 -> 2370, GA 2 2634 -> 850). Not on Sky Chase and Last Utopia. The rings turn by GlobalTimer, in step with the HUD's icon. Known: one
+  totem pole of NSI 2 (X 3632) and those by its boss stay brown (all 8 palettes needed near them). (3) `pictour.py`: the original
+  and the port side by side at every place of a level (a cell counts as wrong only if no pair of 8 steps matches);
+  differences left are mostly places where the two games' Sonics stand a few pixels apart.
+- Cosmic Casino's slot machines (2026-12-24, `src/slot.s`): missing until the audit; all six prizes pay as the NGPC's.
+- Secret Plant 2's pink water (2026-12-24), Sonic behind foreground cells, object palettes given back as soon as a slot frees
+  up, those in the view first (`ar.s pq_tune`).
 - Trial Room (2026-12-24, `trialroom.py`, `src/troom.s`, `src/nent.s`, `src/tend.s`, bank TROOMB 240): TIME TRIAL and ADVANCED
   (50 rings to count), act select, act details, the act with the trial's HUD (hundredths, no lives) and pause box (TRY AGAIN /
   RETIRE), the trial's end card (time, rank, RANK UP, NOT ENOUGH RINGS), top five, best times, the act menu (TRY AGAIN /
@@ -343,9 +358,7 @@ the owner's ROM byte for byte.
   eight scans run only there and with a solid object's box within 16 px. Checked with GA's crushers: dead on the NGPC's
   step and place. Found with it: `ar.s in_scr` overflowed 8 bits, so the crushers never pushed at all.
 - Background colours: the packing also starts from ring-heavy palettes (`STARTS`), a weight a level for the rings
-  (`RING_WS`); the HUD's zero-rings red on every level. Idea for the audit (item 8): palettes by place: a palette
-  whose cells are nowhere near changed by the camera's place (LOCAL_PALS made general): GA's slopes (dark blue
-  steps), its conveyor wheels, dull rings in AR.
+  (`RING_WS`); the HUD's zero-rings red on every level. (Superseded: palettes by region, below / above.)
 - Lag to look at: GA 2 when the springs throw Sonic at full camera speed (12 frames in the bot's 2400: objects 160-220
   lines + scrolling 90-110), with Sky Chase and the general speed pass.
 - Aquatic Relix's objects (2026-12-24, `src/ar.s`; also NSI 2's Obj27, SP 2's Obj2E; Obj29 / 2C moved there): Grounders,

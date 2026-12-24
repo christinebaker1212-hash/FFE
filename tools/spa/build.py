@@ -24,6 +24,8 @@ Level data layout (per level, from LVL_BANK0 on):
 Fixed data: bank 1 $7000-$7FFF with the player's code (sine, arc tangent, Sonic's angled animation tables, scripts, OBJ
 palettes; tools/spa/sonic.py), bank 3 the collision lines, banks 4-7 Sonic's sprite frames.
 """
+import os
+os.environ.setdefault('OPENBLAS_NUM_THREADS', '1')         # (a process each level: regions.py)
 import collections
 import os
 import re
@@ -40,6 +42,7 @@ import asm_sm83                             # noqa: E402
 from rom import Rom, DEFAULT_ROM, ROM_BASE  # noqa: E402
 from convert import Level                   # noqa: E402
 import convert                              # noqa: E402
+import regions                              # noqa: E402
 import sonic                                # noqa: E402
 import supsheet                             # noqa: E402
 import ssres                                # noqa: E402
@@ -550,7 +553,7 @@ def level_banks(rom, index, bank0, hb):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('convert.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py', 'results.py'):
+    for f in ('convert.py', 'rom.py', 'sonic.py', 'boss.py', 'card.py', 'results.py', 'regions.py'):
         t = open(os.path.join(HERE, f), encoding='utf-8').read()
         if f == 'sonic.py':                         # (not the scripts' list: nothing of the levels)
             t = t.split('SCRIPTS = {')[0] + t.split('\n}\n', 1)[1]
@@ -566,17 +569,16 @@ def level_banks(rom, index, bank0, hb):
         rel, info, n, start, loc = pickle.load(open(cf, 'rb'))
         if 'slots' in loc:                          # (Cosmic Casino's slot machines: their symbols' cells)
             SLOT_IDS[index] = loc['slots']
-        else:
-            LOCAL.update(loc)                       # (the assembler's constants of its local palette)
     else:
         rel, info, n, start = _level_banks(rom, index, 0)
-        loc = dict(LOCAL) if index in LOCAL_PALS else {'slots': SLOT_IDS[index]} if index in SLOT_IDS else {}
+        loc = {'slots': SLOT_IDS[index]} if index in SLOT_IDS else {}
         os.makedirs(cdir, exist_ok=True)
         pickle.dump((rel, info, n, start, loc), open(cf, 'wb'))
     banks = {}
     rel = dict(rel)
     TRIAL_CARDS[index] = rel.pop(2000)
     N50_CARDS[index] = rel.pop(2001)
+    REG[index] = rel.pop(2002)
     nb = sum(1 for k in rel if k >= 1000)
     hk = [0] + ([rel[0][0x58]] if rel[0][0x58] != 0xFF else [])     # (the header; Last Utopia: the bad ending's too)
     for h0 in (rel[k] for k in hk):
@@ -617,10 +619,11 @@ def level_banks(rom, index, bank0, hb):
 KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
 
 
-# a place whose colours the level's 8 palettes leave out, in cells (x0, y0, x1, y1), and the cycle its colours move with:
-# (NSI 1: the tan line at the foot of the big waterfall)
-LOCAL_PALS = {0: (92, 67, 112, 68, 0)}
-LOCAL = {}                                          # (the assembler's constants for bgc.s bgc_tick)
+# palettes by region (regions.py, src/regpal.s): Sky Chase has its own way, Last Utopia no need
+NO_REGIONS = {8, 12}
+RGN_BANK, RGN_AT, RGN_D = 1023, 0x6A80, 0x5900       # (assembled as bank 1023; in the header banks its code, a level's data)
+REG_FIT = {1: (980, 3000), 9: (1980, 1005)}       # (level: its most cells and merged blocks)
+REG = {}                                            # level -> its data (regions.py Regions.table)
 
 
 # Cosmic Casino's slot machines (Obj4E, entry +6 set; slot.s): each of the three windows of 3 x 3 cells shows a symbol
@@ -649,45 +652,6 @@ def slot_keys(rom, L, index):
         assert [L.tiles[t0 + i] for i in range(9)] == px[9 * q:9 * q + 9]
         out.append([(e1, rom.u16(SLOT_PALS + 2 * q) & 0x1E00 | t0 + i) for i in range(9)])
     return out
-
-
-def _local_pal(L, index):
-    """the place's cells on a palette hardly used within a screen of it (its few cells there on their next best),
-    whose colours are swapped for the place's while the camera shows it"""
-    from itertools import combinations
-    x0, y0, x1, y1, k = LOCAL_PALS[index]
-    dist = convert.dist
-    place = {L.entry(cx, cy) for cy in range(y0, y1) for cx in range(x0, x1)}
-    W, H = L.lv['size_x'] * 4, L.lv['size_y'] * 4
-    near = [L.entry(cx, cy) for cy in range(max(0, y0 - 19), min(H, y1 + 19)) for cx in range(max(0, x0 - 21), min(W, x1 + 21))]
-    for cy in range(H):                             # (its cells nowhere else)
-        for cx in range(W):
-            assert L.entry(cx, cy) not in place or (x0 <= cx < x1 and y0 <= cy < y1), (cx, cy)
-
-    def err(key, pal):
-        return sum(min(dist(c, x) for x in pal) for row in L.cells[key] for c in row)
-
-    def move(p):                                    # (the cells near on palette p: the best other palette for each)
-        ks = {e for e in near if L.cell_pal[e] == p and e not in place}
-        return {e: min((q for q in range(len(L.pals)) if q != p), key=lambda q: err(e, L.pals[q])) for e in ks}
-    p = min(range(len(L.pals)), key=lambda p: sum(err(e, L.pals[q]) - err(e, L.pals[p]) for e, q in move(p).items()) +
-            1e6 * sum(1 for e in near if L.cell_pal[e] == p and e not in place))
-    mv = move(p)
-    L.cell_pal.update(mv)
-    px = collections.Counter(c for e in place for row in L.cells[e] for c in row)
-    best = min(combinations(sorted(px), min(4, len(px))), key=lambda q: sum(n * min(dist(c, x) for x in q) for c, n in px.items()))
-    fr = collections.Counter(c for e in place for y in range(8) for x, c in enumerate(L.cells[e][y]) if L.front[e][y][x])
-    best = sorted(best, key=lambda c: fr[c])        # (colour 0: the least of the foreground's, as Level.priority)
-    L.loc = (p, best, k)
-    L.pal_over = {**getattr(L, 'pal_over', {}), **{e: best for e in place}}
-    L.cell_pal.update({e: p for e in place})
-    L.pals[p] = (list(L.pals[p]) + [L.pals[p][0]] * 4)[:4]
-    for e in place | set(mv):                       # (a foreground pixel on colour 0: no priority)
-        if L.prio.get(e) and (e in place or L.cell_pal[e] not in L.dup):
-            pal = L.pal_of(e)
-            L.prio[e] = not any(L.front[e][y][x] and L._near(L.cells[e][y][x], pal) == 0 for y in range(8) for x in range(8))
-    LOCAL.update(LOC_LV=index, LOC_X=max(0, x0 * 8 - 168), LOC_Y=max(0, y0 * 8 - 152))
-    LOCAL.update(LOC_W=x1 * 8 + 8 - LOCAL['LOC_X'], LOC_H=y1 * 8 + 8 - LOCAL['LOC_Y'])
 
 
 def _sc_merge(L):
@@ -740,11 +704,23 @@ def _level_banks(rom, index, bank0):
         L.arena = {L.entry(cx, cy) for cx in range(L.lv['size_x'] * 4)  # the title card's own cells free)
                    for cy in range(L.lv['size_y'] * 4)}
         L.arena_k = 3
-    L.pack_palettes().priority()
+    L.pack_palettes()
+    rg = None
+    if index not in NO_REGIONS:
+        ec = results.end_camera(rom, L, LVLOBJLIST, index)
+        cams = list(tcard.cams) + ([ec] if ec else [])
+        W, H = L.lv['size_x'] * 4, L.lv['size_y'] * 4
+        under = {(c, r) for x, y in cams for r in range(max(0, y >> 3), min(H, (y >> 3) + 20))
+                 for c in range(max(0, x >> 3), min(W, (x >> 3) + 22))}
+        keep = {k for q in slots for k in q}
+        dc = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index])) if index in boss.LEVEL_BOSS else set()
+        dc |= {(cx, cy) for cy in range(H) for cx in range(W) if L.entry(cx, cy) in keep}
+        rg = regions.Regions(L, cams, dc, under, keep).fit(*REG_FIT.get(index, (1980, 3000))).apply()
+    L.priority()
+    if rg:
+        rg.finish()
     if index == boss.PLANE_LEVEL:                    # (the sky's two small palettes, the girders' and the Aerobase
         _sc_merge(L)    #   bridge's, on one swapped by the camera: the plane 2-7)
-    if index in LOCAL_PALS:
-        _local_pal(L, index)
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
     # the cells, those that look the same once (different tiles or palette lines of the NGPC's, one picture here); the
@@ -763,6 +739,7 @@ def _level_banks(rom, index, bank0):
     ct = [lv_u16 for lv_u16 in (L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n))]
 
     def cline(e):
+        e &= (1 << regions.VAR) - 1                  # (a region's variant)
         if e >> 16:                                  # (the capsule's panels: plane 1 empty)
             e = 0
         t = e & 0x1FF
@@ -814,23 +791,6 @@ def _level_banks(rom, index, bank0):
             for p, k, traj in aff:
                 v = rgb555(traj[j])
                 cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
-    if getattr(L, 'loc', None):                     # (the local palette: its cycle's states, then the level's own)
-        p, lp, kc = L.loc
-        assert kc == 0 and ncy < 4 and len(pals[p]) == 4
-        st = L.cyc_states[kc]
-        n = 1 + max(q for _, q in st)
-        LOCAL.update(LOC_K=ncy, LOC_N=len(st))
-        cy += bytes([len(st) + 1, 4]) + b''.join(bytes([255, q]) for _, q in st) + bytes([255, n])
-        for j in range(n + 1):
-            for k in range(4):
-                c = pals[p][k] if j == n else lp[k]
-                if c >> 12:
-                    g, traj = L.cyc_tags[(c >> 12) - 1]
-                    assert g == kc and j < n
-                    c = traj[j]
-                v = rgb555(c)
-                cy += bytes([0x80 | 8 * p + 2 * k, v & 255, v >> 8])
-        ncy += 1
     if getattr(L, 'pal_alt', None):                 # (Sky Chase's swapped palette: a cycle of two states, the
         dp, alt, _ = L.pal_alt                       #   camera choosing the state: bgc.s bgc_scsw; the last)
         assert ncy == 0, 'Sky Chase: bgc_scsw takes the swap for cycle 0'
@@ -840,6 +800,8 @@ def _level_banks(rom, index, bank0):
             for k in range(4):
                 v = rgb555(pal[k])
                 cy += bytes([0x80 | 8 * dp + 2 * k, v & 255, v >> 8])
+    if rg:                                           # (regpal.s has them)
+        ncy, cy = 0, b''
     assert len(cy) < 0x4F0
     hdr[0x900] = ncy
     hdr[0x901:0x901 + len(cy)] = cy
@@ -1041,6 +1003,7 @@ def _level_banks(rom, index, bank0):
     n5 = results.pack_n50(rom, L, index, LVLOBJLIST)        # (NOT ENOUGH RINGS: n50_cards)
     assert list(n5) == [0]
     banks[2001] = n5[0]
+    banks[2002] = rg.table() if rg else None                # (the palettes by region: reg_banks)
     if hdr[0x58] != 0xFF:
         banks[hdr[0x58]][0x54:0x56] = hdr[0x54:0x56]
     banks[bank0] = hdr
@@ -1048,6 +1011,28 @@ def _level_banks(rom, index, bank0):
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
         lv['index'], sx, sy, len(cell_keys), len(blk_look), L.stats(), bank0, last)
     return banks, info, last + 1, L.start
+
+
+def reg_banks(code, blob, lb, hdr_banks, first):
+    """regpal.s (its code) and the level's palettes by region (regions.py data) into each level's header bank"""
+    code = bytes(code[RGN_AT - 0x4000:]).rstrip(b'\xff')
+    assert RGN_AT + len(code) <= 0x6D0A, 'regpal.s to $%04X' % (RGN_AT + len(code))      # (where Chaotic Space has room)
+    top = 0
+    for i, hb in enumerate(hdr_banks, first):
+        v = regions.data(REG[i], rgb555, RGN_D) if REG.get(i) else bytes(3)
+        c = code
+        if i == chaos.LEVEL:                        # (its header has other things at RGN_D: rgn_blob xor a / ret)
+            v, c = b'', code[:blob - RGN_AT] + b'\xAF\xC9' + code[blob - RGN_AT + 2:]
+        e = RGN_D - 0x4000 + len(v)
+        for h in {hb} | ({lb[hb][0x58]} if i == boss.END_LEVEL else set()):
+            d = bytearray(lb[h]).ljust(0x4000, b'\xff')
+            for a, t in ((RGN_AT - 0x4000, c), (RGN_D - 0x4000, v)):
+                assert a + len(t) <= (0x3000 if t is c else RGN_AT - 0x4000) and set(d[a:a + len(t)]) <= {0, 255}, \
+                    'regpal.s: level %d, $%04X-$%04X' % (i, 0x4000 + a, 0x4000 + a + len(t))
+                d[a:a + len(t)] = t
+            lb[h] = d
+        top = max(top, e)
+    print('the palettes by region: header banks to $%04X' % (0x4000 + top))
 
 
 # the object programs' field accessors (oapi.s og8 / os8 / og16 / os16 / ozf after "ld a, offset")
@@ -1815,7 +1800,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1841,7 +1826,7 @@ def main():
     syms = {'SPR_COL2': hk[0], 'SPR_COL2R': hk[1], 'SPR_OK': hk[2], 'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
-            **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
+            'RGN_BANK': RGN_BANK, 'RGN_AT': RGN_AT, 'RGN_D': RGN_D,
             'NGPCODE': b'\xff\xff', 'NGP_N': 0, 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
             'SL_IDS': b''.join(struct.pack('<6H', *SLOT_IDS.get(i, [0] * 6)) for i in (4, 5)), 'SLOT_N': SLOT_N,
             'SL_STRIP': rom.b[0x1D06A2:0x1D06C2], 'SL_PRIZE': rom.b[0x1D068A:0x1D06A2],      # (the reels' strip, SlotTriples, SlotPairs)
@@ -2072,6 +2057,7 @@ def main():
     fb[SUP_PALS - 0x4000:SUP_PALS - 0x4000 + len(sp)] = sp
     assert not any(fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)]), 'bank 2: code over BGC_TAB'
     fb[BGC_TAB - 0x4000:BGC_TAB - 0x4000 + len(bgc)] = bgc
+    reg_banks(banks.pop(RGN_BANK), r.labels['rgn_blob'], lb, hdr_banks, first)
     dm = demo_tab(rom)                               # bank 2 DEMO_TAB: the demos (bgc.s dm_*)
     assert BGC_TAB + len(bgc) <= DEMO_TAB and not any(fb[DEMO_TAB - 0x4000:DEMO_TAB - 0x4000 + len(dm)])
     fb[DEMO_TAB - 0x4000:DEMO_TAB - 0x4000 + len(dm)] = dm

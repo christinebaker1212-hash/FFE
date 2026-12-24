@@ -266,3 +266,10 @@ SLM_R      = $DFBE                 ; the row codes: window 1's rows from the top
 SLM_X      = $DFBC                 ; the machine's windows: the first cell's column, row
 SLM_Y      = $DFBA
 SLM_I      = $DFAE                 ; the six symbols' first cells (words)
+; regpal.s, the palettes by region (WRAM 6)
+RG_CUR     = $DDA8                 ; the palette number each hardware palette holds (8)
+RG_DUE     = $DDB0                 ; those whose colours are due (a bit each)
+RG_SX      = $DDB1                 ; the camera's square last looked at
+RG_SY      = $DDB2
+RG_PN      = $DDB3                 ; each cycle's palette number now (4)
+RG_H       = $DDB7

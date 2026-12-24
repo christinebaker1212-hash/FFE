@@ -358,6 +358,10 @@ work remaining, scope and plan. Commit and push it with the work.
   game can be finished both ways (docs/spa-plan.md "Chaotic Space and the endings").
   Then (2026-12-24): the Trial Room (both trials, end cards, top five, name entry: `troom.s`, `nent.s`, `tend.s`), the rooms'
   menus in the NGPC's colours line by line (`menu.s`); a freeze of up to 4 seconds in any level fixed (`main.s in_step`).
+  Then (2026-12-24, the audit): Gigantic Angel 2's opening scene, the skid's dust and Cosmic Casino's slot machines were
+  missing: added, checked with the NGPC's. Background colours: palettes by region (`regions.py`, `src/regpal.s`): each hardware
+  palette has its own colours in different parts of a level; the levels' pictures compared with the NGPC's all over the
+  maps (`test/pictour.py`): most places now show no wrong cell.
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

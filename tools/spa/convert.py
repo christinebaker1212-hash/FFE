@@ -458,7 +458,7 @@ class Level:
             e = [sum(n * min(dist(c, q) for q in pal) for c, n in w.items()) if k not in arena or i < ak else 1e18
                  for i, pal in enumerate(self.pals)]
             p = self.cell_pal[k]
-            q = min(range(len(e)), key=lambda i: (e[i], i != p))
+            q = min(getattr(self, 'allow', {}).get(k, range(len(e))), key=lambda i: (e[i], i != p))
             if e[q] < e[p]:
                 self.cell_pal[k] = q
                 self.cells[k] = px
@@ -474,6 +474,7 @@ class Level:
         # best; and again. (A palette of 3 colours takes colour 0's copy: its foreground is never on colour 0)
         rings = set(getattr(self, 'rings', ()))
         arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 0)
+        al = getattr(self, 'allow', {})             # (regions.py: the palettes a cell may have)
         keys = [k for k, pr in self.prio.items() if pr and k not in rings]
         cc = {}
 
@@ -503,7 +504,8 @@ class Level:
             for k in keys:
                 p = self.cell_pal[k]
                 if self.colsets[k] <= set(self.pals[p]):
-                    ok = [i for i, pal in enumerate(self.pals) if self.colsets[k] <= set(pal) and (k not in arena or i < ak)]
+                    ok = [i for i, pal in enumerate(self.pals) if self.colsets[k] <= set(pal) and
+                          (i in al[k] if k in al else k not in arena or i < ak)]
                     q = min(ok, key=lambda i: (cost(k, i, self.pals[i][0]), i != p))
                     mv += q != p
                     self.cell_pal[k] = q
@@ -571,7 +573,7 @@ class Level:
             for x, c in enumerate(row):
                 i = self._near(c, pal)
                 if pr and i == 0 and self.front[key][y][x]:
-                    i = self.dup.get(p, 0)
+                    i = getattr(self, 'dup_over', {}).get(key, self.dup.get(p, 0))
                 r.append(i)
             out.append(r)
         return out
@@ -581,8 +583,7 @@ class Level:
         (4 tiles of 16 bytes: tiles 1-4) in place of plane 1's tile, over plane 2"""
         e1, e2 = key
         t1 = e1 & 0x1FF
-        p = self.cell_pal[key]
-        pal = self.pals[p]
+        pal = self.pal_of(key)
         out = []
         for f in range(4):
             tp = self.rom.tile_px(frames[64 * f + 16 * (t1 - 1):64 * f + 16 * t1])
@@ -597,8 +598,6 @@ class Level:
                     v = tp[sy][sx]
                     c = (self.p1[c1][v - 1] if c1 < len(self.p1) else 0) if v else base[y][x]
                     i = self._near(c, pal)
-                    if self.prio.get(key) and v and i == 0:
-                        i = self.dup.get(p, i)
                     row.append(i)
                 ix.append(row)
             out.append(ix)

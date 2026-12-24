@@ -404,6 +404,11 @@ def boss_data(L, li, cell_id, end=False):
     # the arena: each area cell in each boss palette (nearest colour of 4), and the area's grid of them
     area = {(cx, cy): L.entry(cx, cy) for cy in range(END_AREA[1], END_AREA[3]) for cx in range(END_AREA[0], END_AREA[2])
             } if end else area_keys(L, li, bid)
+    look, rep = {}, {}                          # (cells that look the same: one)
+    for k in sorted(set(area.values())):
+        pal = L.pal_of(k)
+        rep[k] = look.setdefault(tuple(pal[i] & 0xFFF for row in L.gbc_index(k) for i in row), k)
+    area = {c: rep[k] for c, k in area.items()}
     keys = sorted(set(area.values()))
     altn = altf = 0xFF
     if bid in FREE:                             # (the cells nearer palette 1's colour 0 last, all of it the very last)

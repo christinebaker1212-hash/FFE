@@ -19,6 +19,9 @@ bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palett
             add a, LVL_BASE
             cp 8
             jr z, bgc_scsw
+            ld hl, rgn_tick                 ; (a level with palettes by region: its cycles with them, regpal.s)
+            call rg_call
+            ret c
             ld a, [cur_level]
             add a, a
             ld l, a
@@ -79,43 +82,10 @@ bgc_tick:   ld a, [cd_on]                   ; (not while the title card's palett
             sla c
             dec b
             jr nz, .c
-            ld a, [cur_level]               ; the level's local palette (build.py _local_pal): its cycle LOC_K in the
-            add a, LVL_BASE                 ;   water cycle's state while its place is in the view, else in its
-            cp LOC_LV                       ;   last state (the level's own colours)
-            ret nz
-            ld a, [cam_x]
-            sub LOC_X & 255
-            ld l, a
-            ld a, [cam_x + 1]
-            sbc a, LOC_X >> 8
-            ld h, a
-            ld a, l
-            sub LOC_W & 255
-            ld a, h
-            sbc a, LOC_W >> 8
-            jr nc, .out
-            ld a, [cam_y]
-            sub LOC_Y & 255
-            ld l, a
-            ld a, [cam_y + 1]
-            sbc a, LOC_Y >> 8
-            ld h, a
-            ld a, l
-            sub LOC_H & 255
-            ld a, h
-            sbc a, LOC_H >> 8
-            jr nc, .out
-            ld a, [bgc_s]
-            jr .set
-.out:       ld a, LOC_N
-.set:       ld hl, bgc_s + LOC_K
-            cp [hl]
-            ret z
-            ld [hl], a
-            ld a, [bgc_pend]
-            or 1 << LOC_K
-            ld [bgc_pend], a
             ret
+; HL: a routine of regpal.s, in the level's header bank
+rg_call:    ld a, [lvl_bank]
+            jp far_call
 
 ; Sky Chase: its one cycle is palette 1 swapped by the camera (build.py _sc_merge): the grey girders' colours, from
 ; the camera X in the states' step bytes on the Aerobase bridge's
@@ -167,7 +137,10 @@ bgc_st:     push bc
             ret
 
 ; in the V-Blank (game.s bgc_go: bgc_pend set, the level shown): the due cycles' colours
-bgc_vbl:    ld a, [cur_level]
+bgc_vbl:    ld hl, rgn_vbl
+            call rg_call
+            ret c
+            ld a, [cur_level]
             add a, a
             ld l, a
             ld h, high(BGC_TAB)
