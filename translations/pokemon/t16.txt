@@ -170,13 +170,13 @@
 5686=That is sooo amazing, yes!
 5687=Is that sooo! Then you must studyyy!\Weeell then, follow me, yes!
 5688=I am the teacherrr here!|It would be good if you study here, yes!
-5689=There's a rumor that ghosts come out at Madatsubomi Tower when night falls.|And they say even if you fight them with Pokémon,\Normal-type moves don't work on them at all.
+5689=There's a rumor that ghosts come out at @Madatsubomi Tower when night falls.|And they say even if you fight them with Pokémon,\Normal-type moves don't work on them at all.
 5690=Oh, a Pokémon Trainer?|If you can beat this town's Gym Leader, I guess you'd be a real Trainer.
 5691=Hayato of the Kikyo Pokémon Gym is a Trainer of amazing skill!|They took over from their father and are doing a fine job of protecting the Gym!
 5692=I saw a moving tree up ahead!|When you touch it, it starts dancing and swaying! It's really fun!
 5693=This is Kikyo City/A town with the scent of days gone by
 5694=Kikyo City Pokémon Gym/Leader: Hayato/The elegant user of Flying Pokémon!
-5695=This is Madatsubomi Tower/Come and train your Pokémon
+5695=This is @Madatsubomi Tower/Come and train your Pokémon
 5696=Mr. Giovanni's Pokémon Cram School
 5697=... ... ...|...Oh, it's you again.|Why are you on your guard? I don't fight weaklings like you.|Speaking of weak, the Gym Leader here is gone, too.|They say she's looking after a weakened Pokémon at the lighthouse.|...Hmph! How ridiculous! You should just leave a weakened Pokémon alone.|A Pokémon that can't fight isn't worth a thing.|Why don't you go train at the lighthouse?|Who knows, you might even get a little stronger.
 5698=Dark roads at night are dangerous! The dark sea is full of dangers, too!|Without the light of the lighthouse, ships can't sail.

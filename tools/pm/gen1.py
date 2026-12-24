@@ -44,6 +44,8 @@ class Gen1(build.Build):
         s.lists={k:[''] for k in KIND}
         N=NAMES; sp=[b for a,b in N['pokemon_localized' if s.loc else 'pokemon']]; mv=[b for a,b in N['moves_localized' if s.loc else 'moves']]
         s.lists['pokemon']=['']+sp; s.lists['moves']=['']+mv
+        if s.loc:
+            for k in('pokemon','moves'): s.D[k]=dict(map(tuple,N[k+'_localized']))
         s.C=T.codes(s.game)
     def token(s,kind,en):
         L=s.lists[kind]

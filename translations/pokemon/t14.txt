@@ -29,7 +29,7 @@
 4832=There are lots of magazines from all over the world!|... ... You can't read the titles...
 4833=It's a big computer! ...It seems to be broken.
 4834=There are lots of coins you've never seen before scattered around!\Are they some other country's money?
-4835=Oh, boy! Have you been to see Madatsubomi Tower?
+4835=Oh, boy! Have you been to see @Madatsubomi Tower?
 4836=I've come sooo far away! I'm going to phone home!
 4837=You crossed that sea? That must have been hard.|It'd be easy if your Pokémon knew the move for flying through the sky...
 4838=You can't use it without the Gym Badge.\If you beat this town's Gym Leader, come and see me again.\I'll give you something nice.

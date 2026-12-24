@@ -179,7 +179,7 @@
 2622=Your bags are full, that they are.
 2623=<P> found &1 coins!
 2624=There's no Pokémon in it!
-2625=@Lucky: "Lucky."
+2625=@Lucky: "@Lucky."
 2626=What's this!? Did you come to see me show you how to catch one again?
 2627=Hohhoh! Then... I suppose I'll show you how it's done!
 2628=I see...... Well, I'm not very good at it.

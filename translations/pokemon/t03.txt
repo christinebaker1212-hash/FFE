@@ -326,7 +326,7 @@
 1228=As you sow, so shall you reap
 1229=Sekiei Plateau/Pokémon League Headquarters
 1230=This is Route 2/Tokiwa City - Nibi City
-1231=This is Digda's Hole
+1231=This is @Digda's Hole
 1232=Whew... I think I'll... take a rest around here.|I came through the cave from Hanada City, so... I'm tired.
 1233=Y-you! We met in Tokiwa Forest, too!
 1234=I hate to say it, but I lost.

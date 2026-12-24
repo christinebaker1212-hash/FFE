@@ -226,7 +226,7 @@
 4400=Th-thank youuu!
 4401=All living things help each other to live...|We must not forget to be grateful.
 4402=Only those who climb to the very top can receive the secret move.
-4403=This Madatsubomi Tower was built long ago for Pokémon training.
+4403=This @Madatsubomi Tower was built long ago for Pokémon training.
 4404=It's said that the body of a giant @Madatsubomi, 30 meters tall,|became the pillar in the center of the tower.
 4405=You see how the pillar sways ever so slightly? The monks must be training up there.
 4406=Pokémon are enshrined here... It feels divine somehow.
@@ -239,7 +239,7 @@
 4413=Elder: "Your strength is the real thing indeed.|As promised, I shall give you this Secret Machine.|But you ought to take a little better care of your Pokémon.|The way you fight is too harsh. Pokémon are not tools for fighting..."
 4414=... ... ...|...Hmph! For someone called the Elder, he was no challenge at all.|...Of course he wasn't.\I'd never lose to people who say soft things, like be kind to Pokémon.|The only ones I take care of are strong Pokémon that can win.|I don't care about any other Pokémon.
 4415=<R> used the Escape Rope!
-4416="You have done well to come this far!|This Madatsubomi Tower is a place of training, where one makes sure\whether Pokémon and people can build a bright future.|And the last trial is myself.|Well then, let me make sure of the bond between you and your Pokémon!"
+4416="You have done well to come this far!|This @Madatsubomi Tower is a place of training, where one makes sure\whether Pokémon and people can build a bright future.|And the last trial is myself.|Well then, let me make sure of the bond between you and your Pokémon!"
 4417="Mmm, splendid."
 4418="You and your Pokémon should be able to master this secret, too.|Take this Secret Machine of [Flash] with you!
 4419=If you teach a Pokémon [Flash], you can light up any place, however dark!|But to use it when you are not fighting, you need the Badge\that you can get at the Kikyo Gym.

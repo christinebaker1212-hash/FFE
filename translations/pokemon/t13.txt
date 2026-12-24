@@ -130,7 +130,7 @@
 4630=Our grandma is crazy about driving out evil spirits.\I'm sorry she startled you.
 4631=Kaaah!! Haaalt!!
 4632=You're <P>, aren't you?\There was a man in glasses looking for you.|He should be waiting for you at the Pokémon Center.\Go and see him!
-4633=Have you been to Madatsubomi Tower? When you come to Kikyo,\you train at Madatsubomi Tower.|Isn't that common sense for a Trainer? Go there!
+4633=Have you been to @Madatsubomi Tower? When you come to Kikyo,\you train at @Madatsubomi Tower.|Isn't that common sense for a Trainer? Go there!
 4634=Have you been to the Pokémon Gym? You stop by the Pokémon Gym\and train yourself and your Pokémon.|Isn't that common sense for a Trainer? Go there!
 4635=Mm, you have good Pokémon with you. It must all be because\you trained in so many ways in Kikyo.|The training at the Pokémon Gym above all must have done you good.|All right! To remember your visit to Kikyo, take this with you!|Have a Pokémon hold it, and it raises the power of Grass-type moves!
 4636=Your experience in Kikyo will serve you well on your journey.

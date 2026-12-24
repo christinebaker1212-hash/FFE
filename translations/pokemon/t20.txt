@@ -205,7 +205,7 @@
 7004=Okido: "Hoho! So you're <PLAYERKUN>!|I'm Okido, the Pokémon researcher!|I was visiting my old friend Grandpa Pokémon,\and I heard someone was coming\from Utsugi on an errand,\so I waited for you!|Ohoho! You have a rare Pokémon there!|And... ...|Hmm, I see!|Now I understand why Utsugi gave you a Pokémon\and asked you to run this errand!|To researchers like Utsugi and me, Pokémon are precious friends!|He must have thought you would raise a Pokémon with care.|...I know!|Since I see promise in you, let me ask you a favor, too!|You see...|Here! This Pokémon Encyclopedia!|It's a high-tech encyclopedia that automatically writes in\the data of the Pokémon you find\and gains more pages!
 7005=Meet lots of Pokémon, and make this encyclopedia perfect!|Oops! I've stayed too long!|I have to go to Kogane City now and record\my usual radio program!|Well then, <PLAYERKUN>! I'm counting on you!"
 7006=Hm? That scale... What! A red @Gyarados!?|T-that's rare! I w-want it...|<PLAYERKUN>, won't you trade it for this Learning Device\that I got from Professor Okido?
-7007=Oh, did you see the sights of Madatsubomi Tower?
+7007=Oh, did you see the sights of @Madatsubomi Tower?
 7008=Ubame Forest is stirring! What is going on!?
 7009=<P>! I'll give the GS Ball back to you!
 7010=Won't you go find out why Ubame Forest is stirring?
