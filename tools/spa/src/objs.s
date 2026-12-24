@@ -1815,6 +1815,14 @@ ngp_39FB34: call o_ent
 ; the step left too little of it (that step's pictures keep the order). DE kept; leaves WRAM 1.
 SPL_CNT    = $D400                          ; (WRAM 6, 256 bytes: zero between calls)
 SPL_U      = $D500                          ; (WRAM 6) the units' first entries
+sp_ovt:     call sp_ovf                     ; (the call from game.s; then, with many tiles waiting (after a launch; the
+            ld a, [co_st]                   ;   map waits for them), those before the next step's work)
+            cp 2
+            ret z
+            ld a, [tq_n]
+            cp 12
+            ret c
+            jp idle_up
 sp_ovf:     ld a, [cur_level]               ; (Cosmic Casino's slot machines turning: their windows, slot.s)
             sub 4 - LVL_BASE
             cp 2

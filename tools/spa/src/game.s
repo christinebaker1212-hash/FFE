@@ -211,7 +211,7 @@ game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the
 .nr:
             call prof_mk
             call prof_end
-            ld hl, sp_ovf                   ; (a line with more than 10 sprites: objs.s, in the spare time)
+            ld hl, sp_ovt                   ; (a line with more than 10 sprites: objs.s, in the spare time)
             ld a, OBJB
             call far_call
             ld a, [co_st]                   ; (the sound's coroutine left stopped: its rest now, while the step
