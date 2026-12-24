@@ -760,6 +760,21 @@ Num:
         import lz,lettering as L
         def big(c,t,x,w,y,fill,rings): g=L.caps(t); n=len(rings); assert len(g[0])+2*n<=w,(t,len(g[0])); put(c,g,x+(w-len(g[0]))//2,y+n,fill,rings)
         def pic(n): return [[c not in'.' for c in l.rstrip('\n')] for l in open(L.G+n+'.txt')]
+        def letters():
+            g=pic('title_yellow'); H,W=len(g),len(g[0]); body=[[False]*W for _ in g]; seen=set()
+            for y in range(H):            # the letters without their outline: the pieces that do not touch the background
+                for x in range(W):
+                    if not g[y][x] or(x,y) in seen: continue
+                    todo=[(x,y)]; part=set(todo)
+                    while todo:
+                        X,Y=todo.pop()
+                        for i,j in((1,0),(-1,0),(0,1),(0,-1)):
+                            q=(X+i,Y+j)
+                            if q not in part and 0<=q[0]<W and 0<=q[1]<H and g[q[1]][q[0]]: part.add(q); todo.append(q)
+                    seen|=part
+                    if min(p[0] for p in part)>3 and len(part)>20 and len(part)<250:
+                        for X,Y in part: body[Y][X]=True
+            return body
         def put(c,g,x0,y0,fill,rings):
             """letters g with rings of colours around them (from the outside in)"""
             h,w=len(g),len(g[0]); n=len(rings); S={(x,y) for y in range(h) for x in range(w) if g[y][x]}
@@ -799,19 +814,7 @@ Num:
             t=0x62 if s.game=='gold' else 0x72; M=[[0xe,t,t+1]+[0xe]*15]+[[*range(16*k,16*k+16),*((0x40,0xe),(0x50,0x51),(0x60,0x61),(0x70,0x71))[k]] for k in range(4)]
             if s.game=='silver': M[1][14]=0x74; M[1][17]=0x75
             order=sum(M,[]); c=L.Canvas.tiles(b,18,order); c.box(0,7,144,33,2); c.box(16,0,16,8,2)
-            g=pic('title_yellow'); H,W=len(g),len(g[0]); body=[[False]*W for _ in g]; seen=set()
-            for y in range(H):            # the letters without their outline: the pieces that do not touch the background
-                for x in range(W):
-                    if not g[y][x] or(x,y) in seen: continue
-                    todo=[(x,y)]; part=set(todo)
-                    while todo:
-                        X,Y=todo.pop()
-                        for i,j in((1,0),(-1,0),(0,1),(0,-1)):
-                            q=(X+i,Y+j)
-                            if q not in part and 0<=q[0]<W and 0<=q[1]<H and g[q[1]][q[0]]: part.add(q); todo.append(q)
-                    seen|=part
-                    if min(p[0] for p in part)>3 and len(part)>20 and len(part)<250:
-                        for X,Y in part: body[Y][X]=True
+            body=letters()
             put(c,body,-1,7,lambda x,y:1,(3,0))
             put(c,pic('title_'+s.game),113,17,lambda x,y:0 if 21<=y<=23 else 1,(3,))
             new=c.data(); out=bytearray(b)
@@ -821,6 +824,11 @@ Num:
                 out[16*k:16*k+16]=t
             s.lzput(o,bytes(out),'title')
         else:
+            # the screen on a Game Boy without colour
+            o=0x13*0x4000+0x2a63; b=lz.unpack(s.src,o)[0]; order=[*range(8,0x40)]; c=L.Canvas.tiles(b,14,order); tm=[r[100:111] for r in c.p[25:30]]; c.box(0,0,112,32,0)
+            put(c,letters(),0,0,lambda x,y:1 if y<8 or 15<y<24 else 2 if (x+y)%2 or 11<y<16 or y>27 else 1,(3,))
+            for y,r in enumerate(tm): c.p[8+y][99:110]=r
+            b=b[:0x80]+c.data()+b[0x400:]; s.lzput(o,b,'title')
             o=0x43*0x4000+0x332b; b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16)
             mark=[r[119:127] for r in c.p[35:43]]
             c.box(0,8,128,40,0); c.box(24,48,80,16,0)
