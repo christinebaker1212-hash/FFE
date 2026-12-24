@@ -112,3 +112,15 @@ help 4 PowerPoints
  jr nz,PowerPoints
  ret
 end
+# card of the trainer: the sign for yen stands right behind the last digit
+4:6064 call 2fb2 ; ld [hl],f0 => call CardMoney ; ld [hl],f0
+help 4 CardMoney
+ call 2fb2
+.l:
+ dec hl
+ ld a,[hl]
+ cp a,7f
+ jr z,.l
+ inc hl
+ ret
+end
