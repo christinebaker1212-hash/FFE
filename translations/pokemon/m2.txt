@@ -702,8 +702,8 @@
 みはっけん=Not found
 グループから　いれかえたい/たんごを　えらんでください=_
 6つのことばを　くみあわせます/かえたいところを　えらぶと　でてくる/ことばのグループから　いれかえたい/たんごを　えらんでください=You put six words together./Choose the part you want to/change, then swap in a word/from the groups that appear.
-ぜんぶけす　やめる　　　けってい=Clear Quit  Done
-けす　　　　モード　　　やめる=Erase Mode  Quit
+ぜんぶけす　やめる　　　けってい=Clear All{6}Quit{12}Done
+けす　　　　モード　　　やめる=Erase{6}Mode{12}Quit
 まえ=Prev
 とうろくちゅうの　あいさつを　ぜんぶ/けしても　よろしいですか?=Erase the whole greeting/you have so far?
 あいさつの　とうろくを　ちゅうし/しますか?=Stop making the greeting?

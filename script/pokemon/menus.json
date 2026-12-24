@@ -12786,7 +12786,7 @@
 {
 "id": 847,
 "ja": "ぜんぶけす　やめる　　　けってい",
-"en": "Clear Quit  Done",
+"en": "Clear All{6}Quit{12}Done",
 "where": {
 "crystal": [
 "11c4d2"
@@ -12796,7 +12796,7 @@
 {
 "id": 848,
 "ja": "けす　　　　モード　　　やめる",
-"en": "Erase Mode  Quit",
+"en": "Erase{6}Mode{12}Quit",
 "where": {
 "crystal": [
 "11c5e1"

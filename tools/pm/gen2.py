@@ -509,7 +509,7 @@ Line:
                     if s.src[o] in s.oldwords or s.src[o]==0x36: continue     # the engine writes these; 36 is code
                     if en!='_': s.moved(o,en); n+=1; continue
                 m=re.match(r'(@[A-Za-z-]+|Machine \d+) +(\d+)$',en)
-                if m: en=A.names(m[1],s.loc)+'{10}'+' '*(4-len(m[2]))+m[2]       # prizes: names and prices
+                if m: en=A.names(m[1],s.loc)+('{11}````' if len(m[2])==3 else '{10}')+m[2]       # prizes: names and prices
                 s.menuat(o,e-o,en if en!='_' else ' '); n+=1
         s.log.append('%d words of menus'%n)
     def tm(s,x,y): return (0xc4a0 if s.c else 0xc3a0)+20*y+x
@@ -923,20 +923,31 @@ Line:
         order=sorted(W,key=lambda w:(group(w[1]),w[1].lower(),w[0])); count=[0]*45
         for i,(o,en) in enumerate(order):
             count[group(en)]+=1; s.put(o,s.ref2(s.menu(en),cU)+b'\x50\x50'+bytes([2*i&255,2*i>>8]),'greeting word')
-        t=b''; n=0
-        for c in count: t+=bytes([2*n&255,2*n>>8,c,0]); n+=c
+        # each letter stands in a cell of the original grid; the cursor goes from letter to letter
+        ROWS=[[*range(5),*range(20,25)],[*range(5,10),*range(25,30)],[*range(10,15),30,44]]; CELL=[c for r in ROWS for c in r]; at=s.CELLS=[CELL.index(c) if c in CELL else None for c in range(45)]
+        t=b''; start=[sum(count[:i]) for i in range(46)]
+        for g in at: t+=bytes([2*start[g]&255,2*start[g]>>8,count[g],0]) if g is not None else bytes(4)
+        J=0x47*0x4000+0xe70; assert s.src[J:J+4]==b'\xff\x01\x05\xff'; L=[list(s.src[J+4*i:J+4*i+4]) for i in range(48)]; no=0xff       # up, right, down, left
+        for y,r in enumerate(ROWS):
+            for x,c in enumerate(r):
+                up=no if y==0 else ROWS[y-1][x] if c!=44 else 29; down=ROWS[y+1][min(x,5)] if y<2 else 45 if x<5 else 46 if x==5 else 47
+                L[c]=[up,r[x+1] if x+1<len(r) else no,down,r[x-1] if x else no]
+        for b,c in((45,10),(46,30),(47,44)): L[b][0]=c
+        s.put(J,bytes(v for x in L for v in x),'cursor of the letters')
         s.put(0x11ef79,t,'greeting words by letter')
         assert [s.src[0x11ef5d+2*i] for i in range(2)]==[18,36]
         s.put(0x11ef5d,bytes(x for i in range(14) for x in(s.src[0x11ef5d+2*i],(s.src[0x11ef5d+2*i]-1)//7)),'pages of the greeting words')
-        s.put(0x11cf30,b'\x4e'.join(enc.plain(' '.join(r)) for r in('ABCDEFGHI','JKLMNOPQR','STUVWXYZ?')).ljust(59,b'\x50')+b'\x50','letters of the greeting words')
+        k2=lambda r,c0: ''.join('{%d}%s'%(c0+i,x) if c0+i else x for i,x in enumerate(r))
+        s.put(0x11cf30,(s.ref2(s.menu(k2('ABCDE',0)+k2('FGHIJ',6)+'/'+k2('KLMNO',0)+k2('PQRST',6)+'/'+k2('UVWXY',0)+k2('Z',6)+'{12}Other'),cU)+b'\x50').ljust(60,b'\x50'),'letters of the greeting words')
         # the Pokémon under each letter
         N=json.load(open(PM('names.json')))['pokemon_localized' if s.loc else 'pokemon']; N=dict(N); L=[[] for _ in range(27)]
         for i in sorted(range(1,252),key=lambda i:s.species(i,N).lower()): L[group(s.species(i,N))].append(i)
         a=0x550f; ptr=[]; out=b''
         for i in range(45):
-            if i<27 and L[i]: ptr.append(a+len(out)); out+=bytes(L[i])+b'\xff'
+            g=s.CELLS[i]
+            if g is not None and L[g]: ptr.append(a+len(out)); out+=bytes(L[g])+b'\xff'
             else: ptr.append(None)
-        if None in ptr[:27] or 1: ptr=[x if x else a+len(out)-1 for x in ptr]
+        ptr=[x if x else a+len(out)-1 for x in ptr]
         assert len(out)<=0x5635-0x550f; s.put(0x11d4b5,b''.join(bytes([x&255,x>>8]) for x in ptr)+out,'Pokémon by letter')
         assert k==747
     KEYS=['ABCDE FGHIJ KLM !','NOPQR STUVW XYZ ?',"01234 56789 é.,-'",'♂♀():  ;/&+% *"×¥ ']
