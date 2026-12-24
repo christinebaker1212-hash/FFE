@@ -952,6 +952,14 @@ Extended:
   call Resolve
   jp PrintRes
 .soft:                  ; wait for a button within a sentence and go on in the same row
+  ld a,l
+  cp <ROW3-1
+  jr nc,.last
+  ld a,[WMODE]          ; not yet in the last row: the wait before the box moves will do
+  or a
+  ret z
+  jp ArrowWait
+.last:
   call ArrowWait
   ldh a,[hFL]           ; when the box is full, it moves up without another wait
   or 8

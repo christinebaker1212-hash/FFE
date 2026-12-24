@@ -47,7 +47,7 @@ p=PyBoy(R,window='null',sound_emulated=False); p.set_emulation_speed(0); st=open
 src=open(orig,'rb').read(); d0=open(rom,'rb').read(0x4000)
 PT={'red':0x3c67,'green':0x3c67,'blue':0x3c8d,'yellow':0x3c42}.get(game)
 if gen==1: g=re.search(rb'(?s)\xf0[\xf3\xf4]\xd5\xa7\x20.\x11(..)\x18.\x11..\xcd..\x60\x69\x11(..)',src[:0x4000]); NICK=[int.from_bytes(x,'little') for x in g.groups()]
-else: NICK=[0xcafc,0xcaf6] if not crystal else [0xc616,0xc61c]
+else: NICK=[0xcafc,0xcaf6,0xcb2a] if not crystal else [0xc616,0xc61c,0xc64c]
 MAP=0xc4a0 if crystal else 0xc3a0
 def start(o,args):
     b,a=o>>14,o%0x4000+(0x4000 if o>=0x4000 else 0)
