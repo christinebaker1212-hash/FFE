@@ -1305,3 +1305,5 @@ end
 {crystal} 22:6b67 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
 {crystal} 22:6b6d ld de,c4fb => ld de,c4fc
 {crystal} 22:6b90 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
+38:698b ld hl,c3af => ld hl,c3ad
+38:6764 ld hl,c3b1 => ld hl,c3ad

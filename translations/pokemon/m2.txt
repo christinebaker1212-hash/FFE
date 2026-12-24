@@ -209,7 +209,7 @@
 　　ひきわけ=__Draw
 の　たいせん　せいせき=: Match Record
 かち　　　まけ　　ひきわけ=Won Lost Draw
-アンノーン　ずかん=@Unknown Encyclopedia
+アンノーン　ずかん=@Unknown Volume
 けんさくタイプ　1/けんさくタイプ　2=Type 1/Type 2
 けんさく　スタート!!/やっぱリ　やめる=Start Search!!/Never Mind
 けんさく　けっか/　　タイプ/　　　　しゅるい　みつかった!=Search Results~Type~~~____kinds found!
@@ -314,7 +314,7 @@
 さま=_
 しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します=For splendidly~completing the~new Pokémon~Encyclopedia,~this great~achievement is~certified here.
 とったもの=Caught
-あと　かい=____left
+あと　かい=__left
 ようすを　みる=See Status
 にがす=Release
 ひきとる=Take

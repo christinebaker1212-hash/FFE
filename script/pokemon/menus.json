@@ -6082,7 +6082,7 @@
 {
 "id": 354,
 "ja": "アンノーン　ずかん",
-"en": "@Unknown Encyclopedia",
+"en": "@Unknown Volume",
 "where": {
 "gold": [
 "407c8"
@@ -7787,7 +7787,7 @@
 {
 "id": 459,
 "ja": "あと　かい",
-"en": "____left",
+"en": "__left",
 "where": {
 "gold": [
 "e29a2"
