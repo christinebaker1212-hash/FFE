@@ -284,8 +284,9 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Order from here (2026-12-24, later): boss 6 (Last Utopia), Chaotic Space, the endings (the game cannot be
-  finished without them), then the Trial Room, then the 1:1 audit's rest. The Duel Room needs the link cable: last.
+- Order from here (2026-12-24, later): boss 6, Chaotic Space and the endings are done; next the Trial Room, then the lag
+  pass (Sky Chase about 60 lag frames of 2400, Last Utopia 30, GA 2 17, AR 2 7, boss fights in rough play) and the 1:1
+  audit's rest. The Duel Room needs the link cable: last.
 - Puzzle Room (2026-12-24, `puzzle.py`, `trial.py`, `src/puz.s`, `src/trial.s`, bank SAVEB): Build, View, Initialize as the
   NGPC's; the parts found in the acts, the finished boards and pictures in the save.
 - The Game Option's unlocked lines (2026-12-24, `screens.py sound_test / all_clear`, `src/opt.s`): SOUND TEST from three
@@ -901,6 +902,25 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   while the step was writing the queue, so a half-written frame went up and stayed as garbage while shown (Sonic's ball);
   now locked (`FC_BZ`, fcb.s fc_new2). And Sonic's second colour layer, its tiles not up yet, showed his first one's in
   the wrong colours for a step (a maker number of its own now, ss2.s).
+
+### Chaotic Space and the endings (chaos.py, src/chaos.s, src/csend.s, ending.py, movie.py, src/mov.s)
+- Last Utopia won: the act results, then the scene of the breaking platform and the bad ending; with every Emerald the wall
+  opens, Sonic turns Super and the docking movie leads to Chaotic Space (level 13). Both endings, the credits and the docking
+  are movies computed at build time from the owner's ROM (`ending.py` runs the scenes' objects, `movie.py` packs tiles, maps
+  and palettes into banks 488-511 and the free ends of others; `mov.s` in bank MOVB 248 plays them; WRAM 7 and 2 as buffers).
+- The fight (`chaos.s`, bank CHAOSB 247, full): the mech is drawn into the background map as runs of cells copied over a
+  mirror of the moving space (`cs_build`), its colours and the horizon's bands by line interrupts (`cs_ram`, WRAM 7).
+  Identical to the NGPC's step for step (scratch csc.py: seeds, no input, scripted). What it took: the original links
+  a new object right after its creator and never clears a record it uses again (`obj_newa`, start values kept), and draws
+  random numbers in that order.
+- Object palettes 1-3 are fixed there (`oapi.s pq_fix`: slots $81-$83), 4-7 shared as elsewhere.
+- The end (`csend.s`, bank MOVB): Eggman's pod as sprites from behind the mech (the mech's cells over it get BG priority),
+  the results' words as cells and their numbers as sprites, the plane as cells, its blades and the emeralds as sprites
+  before / behind Sonic (two lists in WRAM 2, `ce_oam`), the fade to white, `mv_good`. Stage lengths as the NGPC's to a step
+  or two. Running out of rings (death 4): step for step.
+- Shared changes made for it: `pal_vbl` keeps a palette write it is too late for (it was lost); red / white / black objects
+  get a slot of their own while Sonic is Super (they shared his palette); `sp_ovf` never cuts Sonic's own sprites there.
+- Limit: the pod, Eggman and Sonic are over 10 sprites a line for some steps: they take turns.
 
 ### Sky Chase (tails.s; the plane through the boss compositor)
 - Tails's plane is the NGPC's scroll plane 1, drawn into the background by the boss compositor (bow.s / boss.s, the

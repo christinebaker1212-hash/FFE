@@ -1050,7 +1050,7 @@ def screen_data(sd, syms, bank, last):
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
         return b
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(8)):
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -1164,7 +1164,7 @@ def screen_data(sd, syms, bank, last):
     syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
     for i, y in enumerate(sd['title_obj']['ys']):
         syms['MENU_Y%d' % i] = y
-    zs = [sd['zs%d' % i] for i in range(8)]          # Zone Select: the act lines' rows, the cursor
+    zs = [sd['zs%d' % i] for i in range(len(screens.ZS_PAGES))]          # Zone Select: the act lines' rows, the cursor
     zr = [r for z in zs for r in diff_rows(z['maps'], range(1, len(z['maps'])))
           if r > 2]                                  # (the header's rows: the variants without the arrows only)
     syms.update(ZS_R0=min(zr), ZS_NR=max(zr) - min(zr) + 1, ZS_Y0=zs[0]['cy'][0], ZS_Y1=zs[0]['cy'][1])

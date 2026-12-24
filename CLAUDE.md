@@ -351,8 +351,13 @@ work remaining, scope and plan. Commit and push it with the work.
   next one uploads (ospr.s fc_prev), sprite uploads in the middle V-Blank too (fl_mid).
   Then (2026-12-24): boss 5 (Gigantic Angel 2, src/angel.s in bank 250) as the NGPC's; the ROM's room (the special stage's
   parts kept once: 41 banks freed); two sprite faults in the special stage fixed (garbled Sonic for moments).
-  Next: boss 6, Chaotic Space, the endings; then the Trial Room, the rest of docs/spa-plan.md
-  "Work list" (title / card loads, intro), lag (Sky Chase, GA 2), item 8.
+  Then (2026-12-24): boss 6, Last Utopia (its fight, results, the bad ending's scene), both ending movies (made at build
+  time from the owner's ROM: `ending.py`, `movie.py`, `src/mov.s`), the way to Chaotic Space with every Emerald (Sonic
+  turns Super, the docking movie), Chaotic Space (`chaos.py`, `src/chaos.s`, its end `src/csend.s`): the fight identical to
+  the NGPC's step for step, the act results, Tails's plane, the emeralds, the good ending; Zone Select's page for it. The
+  game can be finished both ways (docs/spa-plan.md "Chaotic Space and the endings").
+  Next: the Trial Room, the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last
+  Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

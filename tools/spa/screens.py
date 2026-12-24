@@ -843,7 +843,7 @@ def tile_set(c, o):
 
 # ---- Zone Select (CONTINUE: ContSel_*): a page for each zone's level (ContSel_Draw), the act lines (cells 12,4 and
 # 12,6: palettes 2 lit, 1 dim) as variants; the act cursor a sprite (Spr_0540 at x $58, palettes $DF / $DB)
-ZS_PAGES = (0, 2, 4, 6, 8, 9, 10, 12)
+ZS_PAGES = (0, 2, 4, 6, 8, 9, 10, 12, 13)
 ZS_ONE = (8, 9, 12, 13)
 ZS_SET = 0x1E498A                                                # ContSel_Set
 ZS_CUR = 0x956A                                                  # Spr_0540

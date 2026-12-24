@@ -141,17 +141,19 @@ zone_sel:   ld a, 15                        ; (ShowContLvlSel: the options' musi
 zs_rd:      ld hl, sav_rd
             ld a, SAVEB
             jp far_call
-; Z: a zone of a single level (Sky Chase, Aerobase, Last Utopia)
+; Z: a zone of a single level (Sky Chase, Aerobase, Last Utopia, Chaotic Space)
 zs_acts:    ld a, [zs_lv]
             cp 8
             ret z
             cp 9
             ret z
             cp 12
+            ret z
+            cp 13
             ret
 ; the next / the last zone from this one (ContSel_Run)
 zs_right:   ld a, [zs_lv]
-            cp 12                           ; (Chaotic Space: not yet)
+            cp 13
             jr z, .z
             cp 8
             jr nc, .o
@@ -160,6 +162,8 @@ zs_right:   ld a, [zs_lv]
             cp 8
             jr z, .p1
             cp 9
+            jr z, .p1
+            cp 12
             jr z, .p1
             and $FE
             inc a
@@ -175,6 +179,8 @@ zs_right:   ld a, [zs_lv]
 zs_left:    ld a, [zs_lv]
             cp 9
             jr z, .m1
+            cp 13
+            jr z, .m1
             and $FE
             jr z, .end
             cp 10                           ; (Gigantic Angel: Aerobase)
@@ -189,7 +195,7 @@ zs_left:    ld a, [zs_lv]
 .n:         cp 9
             ret z
             cp 12
-            ret z
+            ret nc
             and $FE
             ret
 ; A = the page's variant with the chosen act's line lit
@@ -290,8 +296,8 @@ zs_tick:    call room_tick
             dec b
             jr nz, .o
             ret
-zs_pg:      db 0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 6, 7
-zs_tabs:    dw SCRT_ZS0, SCRT_ZS1, SCRT_ZS2, SCRT_ZS3, SCRT_ZS4, SCRT_ZS5, SCRT_ZS6, SCRT_ZS7
+zs_pg:      db 0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6, 6, 7, 8
+zs_tabs:    dw SCRT_ZS0, SCRT_ZS1, SCRT_ZS2, SCRT_ZS3, SCRT_ZS4, SCRT_ZS5, SCRT_ZS6, SCRT_ZS7, SCRT_ZS8
 zs_cc:      incbin_bytes ZS_CC
 
 ; ---- the continue screen (Game_Continue: the lives gone, continues left): the count from 10 seconds, B hurries it;
