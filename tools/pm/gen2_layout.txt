@@ -1438,3 +1438,7 @@ dec de
 ld [de],a
 jp 0454
 end
+# Battle Tower, former leaders: level, room and heading in rows of their own
+{crystal} 5c:4558 ld hl,c4dd => ld hl,c4c9
+{crystal} 5c:4561 ld hl,c4e0 => ld hl,c4ce
+{crystal} 5c:456a ld hl,c4e4 => ld hl,c4dd

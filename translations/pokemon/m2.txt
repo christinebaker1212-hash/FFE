@@ -734,6 +734,7 @@
 むすび=Endings
 あれこれ=This÷That
 ルーム=_Room
+ルーム@5c=Room
 れきだいリーダーいちらん=Past Leaders
 モバイルアダプタに/せつぞく　しています/しばらく　おまちください=Connecting to the~Mobile Adapter.~Please wait
 モバイルセンターを　けってい/しました=The Mobile Center~has been set
