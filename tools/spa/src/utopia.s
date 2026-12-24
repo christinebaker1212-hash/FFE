@@ -2118,10 +2118,12 @@ k6_over:    ld a, [lim_x0]
             sbc d
             ld h, a
             bit 7, h
-            ret nz                          ; (no carry: rl / sbc left it set only below 0 ..)
+            jr nz, .in
             or l
             ret z
             scf
+            ret
+.in:        and a                           ; (inside: the borrow of the subtraction is no edge)
             ret
 
 ; ---- Eggman (Boss6_EggRise ..): up from the wreck, off to the right ahead of the player, waits; touched, he goes down

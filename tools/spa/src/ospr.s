@@ -343,59 +343,7 @@ fc_upload:  ld a, [upq_n]
             ldh [rSVBK], a
             ret
 
-; ---- the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry)
-; The table full last step (sp_end; more sprites than 40): every other step the second half of the requests first, so
-; what does not fit changes (flicker) instead of the same pieces missing (from an object's first request: fc_own)
-spr_objs:   ld a, [sprq_n]
-            ld c, a
-            ld hl, SPRQ
-            ld a, [sp_end]
-            cp 160
-            jr c, .all
-            ld a, [g_timer]
-            rra
-            jr nc, .all
-            ld a, 4
-            ldh [rSVBK], a
-            ld a, c
-            and $FE
-            add a, a
-            add a, a
-            add a, low(SPRQ) + 7            ; (request n / 2's palette byte: its object, bits 3-7)
-            ld l, a
-            ld b, [hl]
-.al:        ld a, l
-            cp 8
-            jr c, .al0
-            sub 8
-            ld l, a
-            ld a, [hl]
-            xor b
-            and $F8
-            jr z, .al
-            ld a, l
-            add a, 8
-            ld l, a
-.al0:       ld a, 1
-            ldh [rSVBK], a
-            ld a, l
-            and $F8
-            ld l, low(SPRQ)
-            sub l
-            rrca
-            rrca
-            rrca
-            ld b, a                         ; (its number)
-            push bc
-            ld a, c
-            ld [so_n], a
-            cp b
-            ld a, b
-            call nz, spr_qi
-            pop bc
-            ld c, b
-            ld hl, SPRQ
-.all:       ld a, c
+; ---- the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry): ar.s so_objs
 ; the requests (so_n = A) at HL (one page) into OAM at DE
 spr_q:      and a
             ret z
@@ -671,7 +619,7 @@ spr_qi:     ld [so_i], a
             jr .k2
 .c:         ld a, e
             cp 160
-            jr nc, .nx2
+            jr nc, .cut
             ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
             xor [hl]
             inc hl
@@ -733,6 +681,8 @@ spr_qi:     ld [so_i], a
             dec a
             ldh [s_cnt], a
             jp nz, .c
+            jr .nx2
+.cut:       ldh [s_cnt], a                  ; (bit 7: the table full, cells left: so_objs)
 .nx2:       ld a, [so_mid]
             and a
             call nz, mid_seg
@@ -751,6 +701,8 @@ spr_qi:     ld [so_i], a
 fc_get_r:   call fc_get
             jp rbank
 spr_q_r:    call spr_q
+            jp rbank
+spr_qi_r:   call spr_qi
             jp rbank
 
 ospr_end:

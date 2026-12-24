@@ -4503,4 +4503,130 @@ pq_tune:    ld a, [fc_tick]
             ld h, a
             and a
             ret
+; ---- (spr.s spr_build) the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry). More sprites than
+; the 40: those over it are made too, and take the places from entry SO_X0 on in the picture between (OAMMID), the
+; step's own picture keeping what was there: each of them shows in every other picture (30 times a second, on the Color's
+; screen nearly steady), nothing is gone for longer. More than fit there too (SO_EX): every other step the second half
+; of the requests first (from an object's first request: ospr.s fc_own)
+SO_EX      = $DDA2                          ; (WRAM 6, after hud_rb)
+SO_X0      = 160 - 12 * 4
+so_objs:    ld a, 6
+            ldh [rSVBK], a
+            ld hl, SO_EX
+            ld b, [hl]
+            ld [hl], 0
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, [sprq_n]
+            ld c, a
+            ld hl, SPRQ
+            ld a, b
+            and a
+            jr z, .all
+            ld a, [g_timer]
+            rra
+            jr nc, .all
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, c
+            and $FE
+            add a, a
+            add a, a
+            add a, low(SPRQ) + 7            ; (request n / 2's palette byte: its object, bits 3-7)
+            ld l, a
+            ld b, [hl]
+.al:        ld a, l
+            cp 8
+            jr c, .al0
+            sub 8
+            ld l, a
+            ld a, [hl]
+            xor b
+            and $F8
+            jr z, .al
+            ld a, l
+            add a, 8
+            ld l, a
+.al0:       ld a, 1
+            ldh [rSVBK], a
+            ld a, l
+            and $F8
+            ld l, low(SPRQ)
+            sub l
+            rrca
+            rrca
+            rrca
+            ld b, a                         ; (its number)
+            push bc
+            ld a, c
+            ld [so_n], a
+            cp b
+            ld a, b
+            call nz, spr_qi_r
+            pop bc
+            ld c, b
+            ld hl, SPRQ
+.all:       ld a, c
+            call spr_q_r
+            ld a, e
+            cp 160
+            ret c
+            ld a, [so_n]                    ; full: a request cut (s_cnt bit 7), or some not begun
+            ld b, a
+            ld a, [so_i]
+            ld c, a
+            ldh a, [s_cnt]
+            rla
+            jr nc, .nc
+            ld a, c
+            and a
+            jr z, .nc
+            dec c
+.nc:        ld a, c
+            cp b
+            ret nc
+            ld b, 6                         ; the step's entries from SO_X0 on aside, those over in their place, for the
+            call .cp                        ;   picture between only (mid_seg)
+            push bc
+            ld e, SO_X0
+            ld a, c
+            ld hl, SPRQ
+            call spr_qi_r
+            pop bc
+            ld a, e
+            cp 160
+            jr c, .fit
+            ld a, 6
+            ldh [rSVBK], a
+            ld [SO_EX], a
+.fit:       ld b, 0
+.cp:        ld a, 6                         ; B <> 0: OAMBUF from SO_X0 -> HUD_TMP, 0: back; WRAM 1, E 160
+            ldh [rSVBK], a
+            ld hl, HUD_TMP
+            ld de, OAMBUF + SO_X0
+            ld a, b
+            and a
+            jr z, .b
+.a:         ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, e
+            cp 160
+            jr c, .a
+            jr .r
+.b:         ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, e
+            cp 160
+            jr c, .b
+.r:         ld a, 1
+            ldh [rSVBK], a
+            ret
 ar_end:

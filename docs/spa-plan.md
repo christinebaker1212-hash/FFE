@@ -308,6 +308,16 @@ the pictures) and SameBoy's write watch on the scroll register:
 - `tools/spa/test/mapchk.py`: every frame, the map on screen against the mirror's last 8 states. `tools/spa/test/side.py`: the
   original above the port at the same steps.
 
+### Last Utopia's Emerald, more than 40 sprites (2026-12-24)
+
+- The Emerald knocked loose stuck to the screen's right edge: utopia.s k6_over returned the borrow of "inside" as "past the
+  edge". Fixed; its path (out, off the edge, bounces, taken by Sonic) and the moment it is taken are the NGPC's step for step.
+- More than 40 sprites (Last Utopia about a third of the fight, GA 2, Secret Plant's fight): a whole figure (Eggman's coat) was
+  gone for two pictures of four. ar.s so_objs: those over the 40 are made too and take the last places in the picture between, so
+  each is gone for one picture at most (30 times a second: on the Color's screen nearly steady).
+- 12 or more background tiles waiting (after a launch) go to VRAM before the next step's work (objs.s sp_ovt): the map waited
+  for them up to 20 frames in Gigantic Angel 2.
+
 ### Late steps (2026-12-24)
 A step that runs over its V-Blank by less than a frame no longer costs a frame: the next step begins at once on the
 same clock (`tails.s late_chk`, from `game.s game_loop`), and the V-Blank in its middle does the late step's V-Blank

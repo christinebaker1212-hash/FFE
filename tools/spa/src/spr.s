@@ -345,7 +345,9 @@ spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's fr
             call cs_oamf
             ld a, 1
             ld [so_mid], a
-            call spr_objs                   ; the objects' sprites
+            ld hl, so_objs                  ; the objects' sprites (ar.s)
+            ld a, OBJ3B
+            call far_call
             ld b, low(CE_LB)
             call cs_oamf
             xor a
