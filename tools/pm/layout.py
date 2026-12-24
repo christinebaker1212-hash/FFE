@@ -123,7 +123,7 @@ class Layout:
     def fix(s,src,mp={}):
         src=re.sub(r'\[(\w+):(\w+)\]',lambda m:'%d'%(0x4000+s.b.locate(int(m[1],16),int(m[2],16),20)%0x4000 if int(m[1],16) else s.b.locate(0,int(m[2],16),20)),src)
         def one(l):
-            if re.match(r'\s*(ld|call|jp)\b',l) and not re.match(r'\s*ld bc,\$(?:[01]|c107)',l): return re.sub(r'\$([0-9a-f]{4})',lambda m:'$%04x'%s.operand(int(m[1],16),mp),l)
+            if re.match(r'\s*(ld|call|jp)\b',l) and not re.match(r'\s*ld bc,\$(?:[01]|c107|c807)',l): return re.sub(r'\$([0-9a-f]{4})',lambda m:'$%04x'%s.operand(int(m[1],16),mp),l)
             return l
         return '\n'.join(one(l) for l in src.split('\n'))
     def finish(s):
