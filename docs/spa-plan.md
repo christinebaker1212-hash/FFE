@@ -347,13 +347,19 @@ the owner's ROM byte for byte.
     behind the words also when he lands after they came in (`rs_sbm`). The score's digits show on a line full of sprites
     (AR 2: every other frame first, `rsplan`). Filmed: all signpost acts, levels 1, 3, 5, 7. To film: level 8.
   - `test/psamp.py`: where the time goes in a build as shipped (sampled by the emulator, one sample a line).
-  - Sky Chase's lag is open: 269 of 2400 frames (208 before the plane's cells were put right). A step there needs ~330
-    lines of its 308; the plane's compositor is ~70 of them, spread over many small parts.
+  - Sky Chase's lag: 48 of 2400 frames (was 297; `lag.py --steps`). What took it down: its rings' quick tests (`tails.s
+    ngp_3E292E`), sprites on the screen placed in 8 bits (`ospr.s spr_q`, `spr.s spr_build`), the line counts skipped
+    when no 16-line band can have more than 10 sprites (`objs.s sp_ovf`), no collision scan where the map has none near
+    (header flag, `coll.s c_mark`), an object's program found by halves (`objs.s code_find_b`), and the plane's picture
+    left as it is for a step that could only end late with it made (`bow.s bw_build`, `BW_LATE`; never two steps
+    running: then the plane is a step behind for one picture). These help every level: AR 2 7 -> 4, GA 2 15 -> 13. What
+    is left is in the plane's compositor (~70 lines of a late step).
+  - Play began a step after the NGPC's: Sonic has the keys from the card's last step on now.
   - The state at each step's end is the NGPC's on levels 0-9 (`osnap.py`). GA 1 differs from step 0 (the original a step
     ahead), GA 2 has no scene yet, Last Utopia compares only one step: to look at.
   - Seen, to do: NSI 1's palm trunk behind THROUGH / TIME BONUS turns partly black for a few frames while words pass.
 - Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
-- Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase.
+- Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase (48 of 2400), GA 2 (13).
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
   left still); their object updaters (AR's, AB's, GA's done: game.s lvl_tick; CC's counter, slot reels too)
   - done.

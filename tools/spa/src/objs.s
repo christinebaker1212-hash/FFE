@@ -2431,41 +2431,55 @@ hud_reset:  ld hl, HUDB
             jp rbank
 
 ; ---- obj2.s code_find's search: the original address cf_a -> DE our routine, A its bank (carry: none). NGP_CODE
-; (build.py): entries of 6 bytes sorted by address: address (3), routine (2), bank; the table ends with $FFFF
-code_find_b:
-            ld hl, ngp_code
-.l:         ld a, [hl]
-            cp $FF
-            jr nz, .c
-            inc hl
-            ld a, [hl]
-            dec hl
-            cp $FF
-            jr nz, .c
-            scf
-            ret
-.c:         push hl
-            ld de, cf_a
-            ld b, 3
-.m:         ld a, [de]
+; (build.py): NGP_N entries of 6 bytes sorted by address: address (3), routine (2), bank
+code_find_b:                                ; (by halves: linear, it was up to 20 lines when an object loads)
+            ld bc, NGP_N                    ; B = the first, C = past the last still possible
+.s:         ld a, b
+            cp c
+            ccf
+            ret c                           ; (none)
+            add a, c
+            rra
+            ld e, a                         ; E = the middle one: HL = its address' high byte
+            ld l, a
+            ld h, 0
+            ld d, h
+            add hl, hl
+            add hl, de
+            add hl, hl
+            ld a, e
+            ld de, ngp_code + 2
+            add hl, de
+            ld e, a
+            ld a, [cf_a + 2]
             cp [hl]
-            jr nz, .x
+            jr c, .lo
+            jr nz, .hi
+            dec hl
+            ld a, [cf_a + 1]
+            cp [hl]
+            jr c, .lo
+            jr nz, .hi
+            dec hl
+            ld a, [cf_a]
+            cp [hl]
+            jr c, .lo
+            jr nz, .hi
             inc hl
-            inc de
-            dec b
-            jr nz, .m
+            inc hl
+            inc hl
             ld a, [hl+]
             ld e, a
             ld a, [hl+]
             ld d, a
             ld a, [hl]
-            pop hl
             and a
             ret
-.x:         pop hl
-            ld de, 6
-            add hl, de
-            jr .l
+.lo:        ld c, e
+            jr .s
+.hi:        ld b, e
+            inc b
+            jr .s
 
 ; obj2.s an_keep: the step kept: B = the kind; the place: an_k
 an_keep_b:  ld a, b

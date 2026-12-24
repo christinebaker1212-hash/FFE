@@ -1360,7 +1360,7 @@ def main():
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
-            'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
+            'NGPCODE': b'\xff\xff', 'NGP_N': 0, 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00, 'T_SUPB': TAB + 0xC20, 'SUP_PALS': SUP_PALS}
@@ -1485,6 +1485,8 @@ def main():
     if code:                                        # our routines by original address (code_find)
         syms['NGPCODE'] = b''.join(struct.pack('<I', o)[:3] + struct.pack('<HB', a, b)
                                    for o, a, b in code) + b'\xff\xff'
+        syms['NGP_N'] = len(code)
+        assert len(code) < 256
         r = asm(src, syms=syms, promote=r.promote)
         moved = [n for o, a, b in code for n in ['ngp_%06X' % o] if r.labels[n] != a]
         assert not moved, 'routines moved once the program table had its length (it must be the last thing ' \

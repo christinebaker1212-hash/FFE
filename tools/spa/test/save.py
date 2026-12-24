@@ -1,5 +1,5 @@
 """Sonic Pocket Adventure (GBC port) tests: the save (src/save.s). A new cart, a damaged copy put right from the other,
-both damaged (the message, erased on A), an act's end saved, the title's CONTINUE. save.py [ROM]"""
+both damaged (the message, erased on A), an act's end saved, the title's CONTINUE. save.py [ROM [PICTURE]]"""
 import struct
 import sys
 
@@ -41,7 +41,8 @@ check('B damaged: from A', whole(e, 0x1000) and e.c(0x1000, LEN + 2) == a)
 e.C(4, '05')
 e.C(0x1004, '05')
 reset(e)
-e.shot('/tmp/claude-0/s/387704742963/scratchpad/dmg.png', 2)
+if len(sys.argv) > 2:                              # (the message's picture)
+    e.shot(sys.argv[2], 2)
 check('both damaged: kept until A', not whole(e, 0) and not whole(e, 0x1000))
 e.f(5, 'a')
 e.f(400)

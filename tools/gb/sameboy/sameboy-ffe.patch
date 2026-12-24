@@ -199,10 +199,10 @@ index 752311c1..61970d6b 100644
      GB_apu_vgm_advance(gb, cycles);
      
 diff --git a/libretro/libretro.c b/libretro/libretro.c
-index 2cb699e0..e58c139c 100644
+index 2cb699e0..5865d531 100644
 --- a/libretro/libretro.c
 +++ b/libretro/libretro.c
-@@ -707,6 +707,79 @@ static void retro_set_memory_maps(void)
+@@ -707,6 +707,83 @@ static void retro_set_memory_maps(void)
      environ_cb(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &mmaps);
  }
  
@@ -241,7 +241,7 @@ index 2cb699e0..e58c139c 100644
 +}
 +/* SB_SAMP=FILE: once a line, where the CPU is (none while it is halted): 10 bytes: frame (2), LY, WRAM bank,
 +   ROM bank (2), PC (2), the word on the stack (2) */
-+static FILE *samp_f; static int samp_ly = -1; static uint16_t samp_fr;
++static FILE *samp_f; static int samp_ly = -1; static uint16_t samp_fr, samp_o;
 +static void samp_cb(GB_gameboy_t *gb, uint16_t address, uint8_t opcode)
 +{
 +    if (gb->current_line == samp_ly) return;
@@ -249,6 +249,10 @@ index 2cb699e0..e58c139c 100644
 +    samp_ly = gb->current_line;
 +    uint16_t v[5] = {samp_fr, samp_ly | (gb->cgb_ram_bank << 8), address < 0x4000 ? 0 : gb->mbc_rom_bank, address,
 +                     GB_safe_read_memory(gb, gb->sp) | GB_safe_read_memory(gb, gb->sp + 1) << 8};
++    if (samp_o) {
++        uint8_t o = GB_safe_read_memory(gb, samp_o);
++        v[4] = o < 28 ? gb->ram[0x4100 + o * 0x80] | gb->ram[0x4101 + o * 0x80] << 8 : 0;
++    }
 +    fwrite(v, 2, 5, samp_f);
 +}
 +/* SB_TRAP=1: the last 60000 instructions (bank:PC, SP, AF, HL, LY) before the first one at $0038 (rst $38: a jump into
@@ -282,7 +286,7 @@ index 2cb699e0..e58c139c 100644
  static void init_for_current_model(unsigned id)
  {
      unsigned i = id;
-@@ -752,6 +825,27 @@ static void init_for_current_model(unsigned id)
+@@ -752,6 +829,28 @@ static void init_for_current_model(unsigned id)
  
      /* todo: attempt to make these more generic */
      GB_set_vblank_callback(&gameboy[0], (GB_vblank_callback_t) vblank1);
@@ -299,6 +303,7 @@ index 2cb699e0..e58c139c 100644
 +    }
 +    if (getenv("SB_SAMP")) {
 +        samp_f = fopen(getenv("SB_SAMP"), "wb");
++        if (getenv("SB_SAMPO")) samp_o = strtoul(getenv("SB_SAMPO"), 0, 16);
 +        GB_set_execution_callback(&gameboy[0], samp_cb);
 +    }
 +    if (getenv("SB_TRAP")) GB_set_execution_callback(&gameboy[0], trap_cb);

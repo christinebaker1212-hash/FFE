@@ -99,7 +99,24 @@ bw_build:
             ld a, [dr0]
             ld [bw_last + 6], a
             ret
-.on:        ld hl, bo_v                     ; (the last tiles still in the buffer: they go up with
+.on:        ldh a, [vbl_last]               ; (a step that would end late with the picture made, and in time without:
+            ld b, a                         ;   the last one stays for this step, a pixel off; never two in a row)
+            ldh a, [vbl_cnt]
+            sub b
+            dec a
+            jr nz, .go
+            ldh a, [rLY]
+            cp 144
+            jr nc, .sk
+            cp BW_LATE
+            jr nc, .go
+.sk:        ld a, 0                         ; (patched: skipped last time)
+            cpl
+            ld [.sk + 1], a
+            ld [bw_last], a                 ; ($FF: the next step makes it whatever moved)
+            and a
+            ret nz
+.go:        ld hl, bo_v                     ; (the last tiles still in the buffer: they go up with
 .ub:        bit 3, [hl]                     ;   the flip)
             jr nz, .ub
             ld hl, bw_mx                    ; (kept for the next step's check)
