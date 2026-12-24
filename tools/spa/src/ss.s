@@ -31,6 +31,7 @@ SS_DONE    = 5
 ss_run:     xor a
             ld [ss_go], a
             ld a, [cur_level]               ; (Game_ActResult: Signal = CurLevel / 2; LoadSpcStage: 8 and up 0)
+            res 7, a                        ; (bit 7: played from the Game Option, opt.s)
             srl a
             cp 8
             jr c, .s
@@ -63,6 +64,15 @@ ss_run:     xor a
             ld hl, SSV2
             ld bc, ssv2_end - SSV2
             call memclr
+            ld a, 6                         ; (the sprites' frame cache, ospr.s: nothing in the tiles yet; what the
+            ldh [rSVBK], a                  ;   act or the results before left there was taken for Sonic's frames)
+            ld hl, FC_OWN0
+            ld bc, $E000 - FC_OWN0
+            call memclr
+            xor a
+            ld [upq_n], a
+            inc a
+            ldh [rSVBK], a
             ld hl, OAMBUF
             ld bc, 160
             call memclr
@@ -167,6 +177,9 @@ ss_run:     xor a
             ld a, 1
             ldh [rSVBK], a
             ei
+            ld a, [cur_level]               ; (from the Game Option: black stays)
+            rlca
+            ret c
             ld hl, lv_white
             ld a, 2
             jp far_call
@@ -617,9 +630,9 @@ ss_ctl:     ld a, [ss_ph]
             jp .ph
 .gete:      call .sig                       ; SpcStg_GetEmr: the stage's emerald (below 6, not from the Game
             ret z                           ;   Option), then the fade out
-            ld a, [ssp_nofl]
-            and a
-            jr nz, .ge
+            ld a, [cur_level]
+            rla
+            jr c, .ge
             ld a, [ss_stg]
             cp 6
             jr nc, .ge

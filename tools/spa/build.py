@@ -852,22 +852,41 @@ def inline_fields(text):
         i += 1
     return '\n'.join(out)
 
+class Fit:
+    """data into banks first .. last, each piece at the first place it fits (16-aligned)"""
+
+    def __init__(self, first, last, what):
+        self.first, self.last, self.what, self.used = first, last, what, []
+
+    def place(self, size):
+        assert size <= 0x4000, self.what
+        for i, u in enumerate(self.used):
+            u = (u + 15) & ~15
+            if u + size <= 0x4000:
+                break
+        else:
+            i, u = len(self.used), 0
+            self.used.append(0)
+            assert self.first + i <= self.last, self.what
+        self.used[i] = u + size
+        return self.first + i, 0x4000 + u
+
+    @property
+    def end(self):
+        return self.first + len(self.used) - 1
+
+
 def puzzle_data(pd, vs, tr, syms, bank, last):
     """the Puzzle Room's (puzzle.py) as source: its data in whole banks from `bank`; the tables for its code's bank,
     the viewer's screens' for scr.s's"""
     out, code, tabs = [], [], []
-    used = 0
+    fit = Fit(bank, last, 'puzzle data banks')
     def alloc(data, label):
-        nonlocal bank, used
-        used = (used + 15) & ~15
-        if used + len(data) > 0x4000:
-            bank, used = bank + 1, 0
-        assert bank <= last, 'puzzle data banks'
-        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
+        b, at = fit.place(len(data))
+        out.append('section bank %d, $%04X' % (b, at))
         syms['PZD_' + label.upper()] = data
         out.append('%s: incbin_bytes %s' % (label, 'PZD_' + label.upper()))
-        used += len(data)
-        return bank - 256
+        return b - 256
     pb = [alloc(d.ljust(0x4000, b'\xff') if i == 0 else d, 'pzd_part%d' % i) for i, d in enumerate(pd['chunks'])]
     assert pb[1] == pb[0] + 1
     syms['PZ_PB'] = pb[0]
@@ -920,7 +939,7 @@ def puzzle_data(pd, vs, tr, syms, bank, last):
     syms['TRT_RECS'] = b''.join(d['recs'])
     code.append('tr_rect: dw ' + ', '.join('tr_recs + %d' % sum(map(len, d['recs'][:i])) for i in range(len(d['recs']))))
     syms.update(PZD_INFO=puzzle.INFO, PZD_SITES=puzzle.SITES, PZD_PROG=puzzle.PROG, PZD_HELDT=puzzle.HELD_T,
-                PZ_LBANK=bank)
+                PZ_LBANK=fit.end)
     return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
 
 
@@ -928,20 +947,15 @@ def screen_data(sd, syms, bank, last):
     """the screens' data (screens.py) as source: each screen's data in banks from `bank` (up to
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
     out, tabs = [], []
-    used = 0
+    fit = Fit(bank, last, 'screen data banks')
     def alloc(data, sym, label):
-        """data at the next place in the banks (a part whole in one bank); its bank"""
-        nonlocal bank, used
-        assert len(data) <= 0x4000, label
-        if used + len(data) > 0x4000:
-            bank, used = bank + 1, 0
-        assert bank <= last, 'screen data banks'
-        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
-        used += len(data)
+        """data at the first place it fits (a part whole in one bank); its bank"""
+        b, at = fit.place(len(data))
+        out.append('section bank %d, $%04X' % (b, at))
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
-        return bank
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont') + tuple('zs%d' % i for i in range(8)):
+        return b
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(8)):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -949,25 +963,28 @@ def screen_data(sd, syms, bank, last):
         parts = [('t', d['tiles']), ('m', maps), ('p', b''.join(d['states']))] + (
             [('ot', ob['tiles']), ('op', ob['pals'])] if ob else []) + [
             ('r%d' % i, data) for i, (r, mult, data) in enumerate(rv)]
+        if name == 'snt':                            # (the row variants in a bank of their own: opt.s)
+            data = b''.join(x[2] for x in rv)
+            syms['SNT_RB'] = alloc(data, 'SCR_SNT_R', 'scr_snt_r') - 256
+            at_ = 0
+            for i, x in enumerate(rv):
+                out.append('scr_snt_r%d = scr_snt_r + %d' % (i, at_))
+                at_ += len(x[2])
+            parts = [x for x in parts if x[0][0] != 'r']
         size = sum(len(x) for _, x in parts)
         if size > 0x4000:                            # (the maps in a bank of their own: scr.s sv_mbk)
             parts = [x for x in parts if x[0] != 'm']
             size -= len(maps)
         assert size <= 0x4000, name
-        used = (used + 15) & ~15                     # (the tiles 16-aligned: the DMA)
-        if used + size > 0x4000:
-            bank, used = bank + 1, 0
-        assert bank <= last, 'screen data banks'
-        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
-        used += size
+        dbank, at = fit.place(size)                  # (the tiles 16-aligned: the DMA)
+        out.append('section bank %d, $%04X' % (dbank, at))
         for part, data in parts:
             k = 'SCR_%s_%s' % (name.upper(), part.upper())
             syms[k] = data
             out.append('scr_%s_%s: incbin_bytes %s' % (name, part, k))
-        dbank = bank
         mbank = dbank if any(x[0] == 'm' for x in parts) else alloc(maps, 'SCR_%s_M' % name.upper(),
                                                                      'scr_%s_m' % name)
-        t0 = min(d['ntiles'], 256) * 16
+        t0 = 0 if d.get('bank1') else min(d['ntiles'], 256) * 16
         tabs.append('SCRT_%s: dw scr_%s_t, %d, %d, scr_%s_m, scr_%s_p, %s, %d, %s' % (
             name.upper(), name, t0, len(d['tiles']) - t0, name, name,
             'scr_%s_ot' % name if ob else 0, len(ob['tiles']) if ob else 0,
@@ -1021,7 +1038,6 @@ def screen_data(sd, syms, bank, last):
                 tabs.append('            db %d, %d, %s' % (r, len(mult), ', '.join('%d, %d' % x for x in gm)))
                 tabs.append('            dw scr_%s_r%d' % (name, i))
             tabs.append('            db $FF')
-    syms['SCR_LBANK'] = bank
 
     def diff_rows(m, vs, base=0):
         return [r for r in range(18) if any(m[v][r * 20 + c] != m[base][r * 20 + c] or
@@ -1061,19 +1077,22 @@ def screen_data(sd, syms, bank, last):
     cc = sd['zs0_obj']['frames'][screens.ZS_CUR]
     syms.update(ZS_NC=len(cc), ZS_CC=bytes(v & 255 for c in cc for v in c))
     c = sd['cont']                                   # the continue screen: Sonic's sprites, his steps
-    bank, used = bank + 1, 0
-    fb = set()
+    fb, at = fit.place(sum(map(len, c['frames'])))
+    out.append('section bank %d, $%04X' % (fb, at))
     ft = []
     for i, f in enumerate(c['frames']):
-        fb.add(alloc(f, 'SCR_CONT_F%d' % i, 'scr_cont_f%d' % i))
+        syms['SCR_CONT_F%d' % i] = f
+        out.append('scr_cont_f%d: incbin_bytes SCR_CONT_F%d' % (i, i))
         ft.append('scr_cont_f%d' % i)
         assert len(f) % 16 == 0
-    assert len(fb) == 1
     tabs.append('cs_ft: dw ' + ', '.join(ft))
-    syms['CS_FB'] = fb.pop() - 256
+    syms['CS_FB'] = fb - 256
     syms.update(CS_WA=bytes(c['wait']), CS_WO=bytes(c['worry']), CS_OUTP=c['out'], CS_GONE=c['out'] + 1,
                 CS_RT=bytes(v for x in c['run'] for v in x) + b'\xff')
-    syms['SCR_LBANK'] = bank
+    syms['SCR_LBANK'] = fit.end
+    n = sd['snt']                                    # the sound test, ALL CLEAR (opt.s)
+    syms.update(SNT_HAND=n['hand'], SNT_CURX=n['curx'], SNT_SONGS=n['songs'], CLR_AT=sd['clr']['at'],
+                CLR_ST=sd['clr']['start'], CLR_EX=sd['clr']['extra'])
     syms['OPT_NV'] = bytes(sd['opt']['nvals'])
     syms['ROOM_TAB'] = bytes(b for *_, code, dirs in sd['room_items']
                              for b in [code] + [0xFF if v is None else v for v in dirs])
@@ -1404,7 +1423,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1467,7 +1486,7 @@ def main():
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
                                       cached('tr_rst', rom, lambda: trial.reset_screens(rom)), syms, pzb, SS_BANK0 - 1)
-    src += sdata + pdata + 'section bank SAVEB, tr_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
+    src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB

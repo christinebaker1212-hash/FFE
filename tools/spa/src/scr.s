@@ -2100,6 +2100,7 @@ scr_qrow:   ld a, [sv_nq]                   ; (8 entries staged: the V-Blanks ta
             jp dcopy
 ; the rows of group A ($FF: all) staged as its state (and the other groups' on them) is now
 ; (build.py: SCRR_ tables: row, groups, 3 x (group, multiplier), variants' data)
+scr_grpb:   ld a, b                         ; (by far_call: the group in B)
 scr_grp:    ld [sv_t + 1], a
             ld hl, sv_rv
             ld a, [hl+]
@@ -2195,13 +2196,16 @@ opt_room:   ld hl, scr_none
             ld [sv_rv + 1], a
             xor a
             ld [sv_cur], a
-            ld [sv_ct], a                   ; (the extra lines unlocked: 0 none; not yet)
+            ld hl, opt_unl                  ; the extra lines unlocked (sv_ct), new ones flashing (sv_t2: opt.s)
+            ld a, SAVEB
+            call far_call
             call opt_states
             ld a, $FF
             call scr_grp
             call scr_frame
             call scr_show
-.l:         call scr_step
+.l:         call opt_fl
+            call scr_step
             ld a, [sv_sp]
             ld b, a
             and $0C                         ; up / down: Cursor Move
@@ -2290,7 +2294,19 @@ opt_room:   ld hl, scr_none
             ld a, [sv_cur]
             cp 6
             jr z, .out
-            jp .l                           ; (sound test, special stage: with their unlocks)
+            push af                         ; the sound test, the special stages (from white), then this screen again
+            cp 5                            ;   (opt.s)
+            call nz, scr_black
+            pop af
+            ld b, a
+            ld hl, opt_far
+            ld a, SAVEB
+            call far_call
+            ld a, $0F                       ; (OptScr_Return: the options' music)
+            call snd_group
+            ld hl, $31
+            call snd_play
+            jp opt_room
 .nb:        bit 5, b
             jp z, .l
             ld hl, $81                      ; (Menu Cancel)
@@ -2301,6 +2317,20 @@ opt_room:   ld hl, scr_none
             call far_call
             ld a, 3
             jp room_sel
+; the new lines' flash (MenuFlash_SnRun, _SpRun): two steps each colour
+opt_fl:     ld a, [sv_ct2]
+            and a
+            ret z
+            ld hl, sv_at
+            inc [hl]
+            ld a, [hl]
+            and 1
+            ret nz
+            call opt_states
+            ld a, 4
+            call scr_grp
+            ld a, 5
+            jp scr_grp
 ; the groups' states from the options and the cursor; their rows staged
 opt_upd:    call opt_states
             ld a, $FF
@@ -2330,12 +2360,16 @@ opt_states: ld hl, sv_gs
             ld a, 0
             jr z, .s4
             inc a
+            ld c, 1
+            call .new
 .s4:        ld [hl+], a
             ld a, [sv_ct]
             cp 2
             ld a, 0
             jr c, .s5
             inc a
+            ld c, 2
+            call .new
 .s5:        ld [hl+], a
             xor a                           ; 6: exit
             ld [hl], a
@@ -2353,6 +2387,17 @@ opt_states: ld hl, sv_gs
 .k:         ld a, [de]
             add a, [hl]
             ld [hl], a
+            ret
+.new:       ld b, a                         ; (a line just unlocked, bit C of sv_ct2: its other colour)
+            ld a, [sv_ct2]
+            and c
+            ld a, b
+            ret z
+            ld a, [sv_at]
+            and 2
+            ld a, b
+            ret nz
+            inc a
             ret
 .nv:        incbin_bytes OPT_NV
 scr_code_end:

@@ -638,9 +638,9 @@ sso_init:   ld a, $45
             ld de, $06AA                    ; ssobj_SetStart: depth $32, speed $6AA, radius $68
             ld b, $68
             jr .set
-.flw:       ld a, [ssp_nofl]                ; a flower (none in a stage from the Game Option: SpcStg +3B)
-            and a
-            jp nz, sso_kill
+.flw:       ld a, [cur_level]               ; a flower (none in a stage from the Game Option: SpcStg +3B;
+            rla                             ;   opt.s: bit 7)
+            jp c, sso_kill
             ld hl, $A2AD                    ; AniScr_3CA2AD, palette $9E
             ld b, $3C
             call ssp_scr
@@ -4785,7 +4785,6 @@ ssr_k:      ds 2
 ssr_x:      ds 1
 ssp_dg:     ds 5
 ssp_p6:     ds 1                            ; word_6906's low byte (the objects' parity)
-ssp_nofl:   ds 1                            ; SpcStg +3B: no flowers (the Game Option's stage)
 ssp_flw:    ds 1                            ; SpcStg's Angle: a flower got (a continue)
 ssp_on:     ds 1                            ; byte_6909: the ring count shown
 ssp_dn:     ds 1

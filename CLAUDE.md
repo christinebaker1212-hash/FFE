@@ -343,8 +343,10 @@ work remaining, scope and plan. Commit and push it with the work.
   missing after most fights, a rare freeze at their start: fixed. Still in the audit: cards, special stages, bosses 0-3, sound.
   Then (2026-12-24): the save (src/save.s: two checked copies in cart RAM: progress, Emeralds, options, puzzle parts), the title's
   CONTINUE with the original's Zone Select, the continue screen after a game over (src/cont.s; docs/spa-plan.md).
-  Next in item 5: the rest of docs/spa-plan.md "Work list" (title / card loads, intro,
-  rooms), lag (Sky Chase, GA 2), then items 8 and 9.
+  Then (2026-12-24): the Puzzle Room (Build, View, Initialize: src/puz.s, src/trial.s), the Game Option's unlocked lines
+  (Sound Test, Special Stage play, ALL CLEAR!: src/opt.s), a special-stage fault fixed (Sonic garbled when a stage follows
+  a stage). Next: bosses 4-6 with GA 2's scene, Chaotic Space, the endings; then the Trial Room, the rest of docs/spa-plan.md
+  "Work list" (title / card loads, intro), lag (Sky Chase, GA 2), item 8.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

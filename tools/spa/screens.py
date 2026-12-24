@@ -13,6 +13,7 @@ tiles, a frame table (per frame: cells (dy, dx, tile)), OBJ palettes.
 """
 import struct
 from collections import Counter
+from itertools import permutations
 
 import sonic
 from convert import Level, reduce4
@@ -140,11 +141,12 @@ class Composer:
         drop = {y for _, y in sorted(sc)[:h - 144]}
         return [y for y in range(h) if y not in drop]
 
-    def build_groups(self, groups, rows=None, states=()):
+    def build_groups(self, groups, rows=None, states=(), hc=None):
         """a screen whose parts (groups) each have states: groups = [[apply(canvas), ...], ...]
         (state 0 the composed one). For each GBC row, the groups touching it and a variant of the
         row for every combination of their states (all packed with the screen). -> build()'s dict,
-        rowvars: [(row, [(group, multiplier)], [map row + attribute row of each combination])]"""
+        rowvars: [(row, [(group, multiplier)], [map row + attribute row of each combination])]; hc: build_hc's
+        arguments (its palettes line by line) instead of build's"""
         from itertools import product
         one = []
         for g in groups:
@@ -175,7 +177,8 @@ class Composer:
                 lst.append(len(canv))
                 canv.append(c)
             combos.append((r, gs, lst))
-        d = self.build(variants=tuple(canv), states=states, rows=rows)
+        d = (self.build_hc(variants=tuple(canv), states=states, rows=rows, **hc) if hc is not None else
+             self.build(variants=tuple(canv), states=states, rows=rows))
         maps = d['maps']
         out = []
         for r, gs, lst in combos:
@@ -215,6 +218,7 @@ class Composer:
             bg.cells[key] = px
             bg.colsets[key] = frozenset(c for r in px for c in r)
         Level.pack_palettes(bg)
+        self._share_tiles(bg)
         # tiles, deduplicated with flips (a cell is its palette's indices)
         tiles, tid = [], {}
         maps = []
@@ -539,6 +543,40 @@ class Composer:
         return out
 
     @staticmethod
+    def _share_tiles(bg):
+        """more than 512 tiles: the palettes' colours in the order that lets the most cells of different palettes
+        share a tile"""
+        cells = [set() for _ in bg.pals]
+        for key in bg.uses:
+            ix = tuple(v for r in Level.gbc_index(bg, key) for v in r)
+            cells[bg.cell_pal[key]].add(ix)
+
+        def tiles(i, perm):
+            out = set()
+            for ix in cells[i]:
+                t = bytes(perm[v] for v in ix)
+                h = b''.join(t[8 * y:8 * y + 8][::-1] for y in range(8))
+                out.add(min(t, t[::-1], h, h[::-1]))
+            return out
+        order = [tuple(range(4)) for _ in bg.pals]
+        now = [tiles(i, o) for i, o in enumerate(order)]
+        if len(set().union(*now)) <= 512:
+            return
+        forms = [{q: tiles(i, q) for q in permutations(range(4))} for i in range(len(cells))]
+        best, again = len(set().union(*now)), True
+        while again:
+            again = False
+            for i, f in enumerate(forms):
+                rest = set().union(*(t for j, t in enumerate(now) if j != i))
+                for q, t in f.items():
+                    n = len(rest) + len(t - rest)
+                    if n < best:
+                        best, again, order[i], now[i] = n, True, q, t
+        for i, q in enumerate(order):                # (colour v at place q[v])
+            pal = (list(bg.pals[i]) + [bg.pals[i][-1]] * 4)[:4]
+            bg.pals[i] = [pal[q.index(k)] for k in range(4)]
+
+    @staticmethod
     def _map(bg, keys, tiles, tid, mp, at):
         for key in keys:
             p = bg.cell_pal[key]
@@ -780,6 +818,8 @@ def all_screens(rom):
     out['zs0_obj'] = out['zs0']['obj']
     for i in range(1, len(ZS_PAGES)):
         out['zs%d_obj' % i] = out['zs0_obj']
+    out['snt'], out['snt_obj'] = sound_test(rom)
+    out['clr'], out['clr_obj'] = all_clear(rom)
     out['cont'] = continue_screen(rom)
     out['cont_obj'] = dict(tiles=b'', pals=out['cont']['fpals'])
     return out
@@ -1102,8 +1142,10 @@ def options_screen(rom):
         [lambda c, v=v: onoff(c, v, 5) for v in (1, 0)],
         [lambda c, v=v: c.plane(1, OPT_LIVES[v], 18, 7, w=1, h=1) for v in (3, 1, 5)],
         [lambda c, v=v: onoff(c, v, 9) for v in (1, 0)],
-        [lambda c: None, lambda c: c.plane(1, OPT_SNTST, 1, 11, w=10, h=1)],
-        [lambda c: None, lambda c: c.plane(1, OPT_SPCST, 1, 13, w=18, h=1)],
+        [lambda c: None, lambda c: c.plane(1, OPT_SNTST, 1, 11, w=10, h=1),            # (new: MenuFlash_*)
+         lambda c: c.plane(1, OPT_SNTST, 1, 11, w=10, h=1, line=4)],
+        [lambda c: None, lambda c: c.plane(1, OPT_SPCST, 1, 13, w=18, h=1),
+         lambda c: c.plane(1, OPT_SPCST, 1, 13, w=18, h=1, line=4)],
         [lambda c: None]]
     groups = []
     for i, vals in enumerate(lines):                # state = value + values x selected
@@ -1119,3 +1161,135 @@ def options_screen(rom):
 def gby(rows, y):
     """the GBC line showing NGPC line y (the nearest kept one)"""
     return min(range(len(rows)), key=lambda i: abs(rows[i] - y))
+
+
+# ---- the sound test (SndTest_*): the song's title in the bubble, Sonic at the turntable, five buttons
+ST_TILES, ST_MAP2, ST_MAP1 = 0x07AF7E, 0x07C6A0, 0x07C99C       # TDat_27AF7E
+ST_PALS, ST_PALS2, ST_CURX = 0x1E57E2, 0x1E580E, 0x1E5812       # MusRoom_*
+ST_TITLES, ST_SONGS, ST_FRAMES, ST_CHARS = 0x1E5834, 0x1E58B8, 0x1E58D9, 0x1E591B
+ST_GROUPS, ST_HAND, ST_HPAL = 0x1E593C, 0x3462, 0xC7
+ST_N = 33
+FONT = 0x03F5CA                                                 # (the font's tiles, by character code)
+ST_BODY = ((0xA7C0, 0x212), (0xA7DE, 0x211), (0xA7F4, 0x219))   # (SndTest_Load: back to front)
+ST_ARM = ((0xA89C, 0xA812), (0xA8A6, 0xA848), (0xA8B0, 0xA87A))  # (AniScr_3E603F's three)
+
+
+def sound_test(rom):
+    """groups: 0 the song's title, 1 the arm, 2 the buttons (+ 6 x the one pressed: the last one lit, its sign orange;
+    0 none); states: the backdrop when playing, stopped (the program's own); and the hand"""
+    c = Composer(rom, anim={48})
+    c.load_tiles(ST_TILES)
+    c.load_pals(ST_PALS)
+    c.load_pals(ST_PALS2)
+    c.plane(2, ST_MAP2)
+    c.plane(1, ST_MAP1)
+    for o, p in ST_BODY:
+        c.sprite(o, 0x50, 0x4C, p)
+
+    def title(c, k):
+        o, x, y, s = rom.u32(ST_TITLES + 4 * k) - 0x200000, 5, 1, []
+        while rom.b[o]:
+            s.append(rom.b[o])
+            o += 1
+        if k == 26:                                 # (EXTRA's logo: DrawLargeNumber's $1B5, 7 letters)
+            s += [1] + list(range(0x1B5, 0x1BC))
+        for ch in s:
+            if ch == 1:
+                x, y = 5, y + 1
+                continue
+            t = rom.tile_px(rom.b[FONT + 16 * ch:FONT + 16 * ch + 16])
+            for j in range(8):
+                for i in range(8):
+                    c.p1[8 * y + j][8 * x + i] = c.lines[25][t[j][i] - 1] if t[j][i] else None
+            x += 1
+
+    def arm(c, k):
+        c.sprite(ST_ARM[k][1], 0x50, 0x4C, 0x218)
+        c.sprite(ST_ARM[k][0], 0x50, 0x4C, 0x217)
+
+    def recol(c, n, m, line, pid):
+        """the cells of plane n's map in a palette line drawn with palette pid"""
+        dst, base, pal = (c.p1, 16, rom.palette(pid)) if n == 1 else (c.p2, 32, rom.palette(pid))
+        for cy, row in enumerate(tmap(rom, m)):
+            for cx, e in enumerate(row):
+                if (e >> 9 & 15) + base == line:
+                    t = c.tiles[e & 0x1FF]
+                    for y in range(8):
+                        for x in range(8):
+                            v = t[7 - y if e & 0x4000 else y][7 - x if e & 0x8000 else x]
+                            if v and 8 * cy + y < 152:
+                                dst[8 * cy + y][8 * cx + x] = pal[v - 1]
+
+    def but(c, k):
+        if k % 6:
+            recol(c, 2, ST_MAP2, 35 + k % 6, 0x23A)
+        if k // 6:
+            recol(c, 1, ST_MAP1, 19 + k // 6, 0x23B)
+    title(c, 0)
+    arm(c, 0)
+    d = c.build_groups([[lambda c, k=k: title(c, k) for k in range(ST_N)], [lambda c, k=k: arm(c, k) for k in range(3)],
+                        [lambda c, k=k: but(c, k) for k in range(36)]],
+                       states=[lambda v: rom.palette(0x23D)[0] if v >> 12 else v & 0xFFF],
+                       hc=dict(key=lambda v: (v & 0xFFF) | (0x1000 if v >> 12 else 0)))
+    tb, fr = obj_frames(rom, [ST_HAND])
+    y = gby(d['rows'], 0x84)
+    d['hand'] = bytes([len(fr[ST_HAND])]) + bytes(v & 255 for dy, dx, t in fr[ST_HAND] for v in (y + dy + 16, dx + 8, t))
+    d['curx'] = bytes(rom.b[ST_CURX + 2 * i] for i in range(5))
+    d['songs'] = b''.join(bytes([rom.b[ST_GROUPS + i], rom.b[ST_SONGS + i], rom.b[ST_CHARS + i], 0]) +
+                          rom.b[ST_FRAMES + 2 * i:ST_FRAMES + 2 * i + 2] for i in range(ST_N))
+    return d, dict(tiles=tb, pals=obj_pal(rom, ST_HPAL))
+
+
+# ---- ALL CLEAR! (AllClear_*): Sonic, the seven emeralds round him (angle + 2 a step; behind him on the upper half)
+AC_PALS, AC_ANGLES, AC_EPALS = 0x1E55D6, 0x1E55EE, 0x1E55F5
+AC_TILES1, AC_MAP2, AC_TILES2, AC_MAP1 = 0x042542, 0x050B36, 0x04FB26, 0x056966
+AC_EMR, AC_SON = 0x77B4, ((0xBFAC, 0x362), (0xBF9A, 0x361))
+
+
+def all_clear(rom):
+    """-> the screen, its sprites: 'at': for each of the 128 steps of a turn the emerald's y, x (OAM's) and tile (behind
+    Sonic: cut to the front plane and his sprites), 'start' the seven's first steps, 'extra' cells for colours the background lacks"""
+    c = Composer(rom)
+    c.load_tiles(AC_TILES1)
+    c.load_tiles(AC_TILES2, 0x96)
+    c.load_pals(AC_PALS)
+    c.plane(2, AC_MAP2, dy=4)
+    c.plane(1, AC_MAP1)
+    for o, p in AC_SON:
+        c.sprite(o, 0x4C, 0x88, p)
+    rows = Composer.fit_rows([c])
+    d = c.build(rows=rows)
+    at = {y: i for i, y in enumerate(rows)}
+    e = Composer(rom)                               # the emerald, by its palette's indices
+    e.sprite(AC_EMR, 80, 80, 0x1A0)
+    idx = {v: i + 1 for i, v in enumerate(rom.palette(0x1A0))}
+    E = {(x - 80, y - 80): idx[e.p1[y][x]] for y in range(152) for x in range(160) if e.p1[y][x] is not None}
+    x0, y0 = min(x for x, _ in E), min(y for _, y in E)
+    assert max(x for x, _ in E) - x0 < 16 and max(y for _, y in E) - y0 < 16
+    tiles, tid, pos = [], {}, bytearray()
+    for k in range(128):
+        sin = lambda a: struct.unpack_from('<h', rom.b, sonic.SINE + 2 * a)[0]
+        px, py = 0x50 + (sin(2 * k + 64) * 0x3000 >> 16), 0x60 - (sin(2 * k) * 0x1000 >> 16)
+        t = tuple(tuple(0 if k < 64 and c.p1[py + y0 + y][px + x0 + x] is not None else E.get((x + x0, y + y0), 0)
+                        for x in range(16)) for y in range(16))
+        if t not in tid:
+            tid[t] = 4 * len(tiles)
+            tiles.append(t)
+        assert at[py + y0] + 15 == at[py + y0 + 15]
+        pos += bytes([at[py + y0] + 16, px + x0 + 8, tid[t] & 255, tid[t] >> 8 << 3])
+    tb = b''.join(sonic.gb_rows([r[8 * h:8 * h + 8] for r in t]) for t in tiles for h in range(2))
+    miss = (0xB20, 0x070, 0xADF)                    # (Sonic's colours the background's eight palettes leave out)
+    P = {(x, at[y]): c.p1[y][x] for y in rows for x in range(160) if c.p1[y][x] == 0x070}         # (his eye)
+    cells, _ = min((cover_cells(P, ox, oy, [miss]) for ox in range(-8, 0) for oy in range(-16, 0)),
+                   key=lambda r: (len(r[0]), r[1]))
+    ex = bytearray([len(cells)])
+    for y, x, _, r in cells:
+        ex += bytes([y + 16, x + 8, len(tb) // 16])
+        tb += sonic.gb_rows(r)
+    d['extra'] = bytes(ex)
+    d['maps'] = [bytes(m[:360]) + bytes(a | 8 for a in m[360:]) for m in d['maps']]    # (VRAM bank 1: scr.s, after the
+    assert d['ntiles'] <= 256 and len(tb) <= 4096                                       #   sprites' in bank 0)
+    d['bank1'] = True
+    d['at'], d['start'] = bytes(pos), bytes(rom.b[AC_ANGLES + i] // 2 for i in range(7))
+    return d, dict(tiles=tb, pals=b''.join(obj_pal(rom, rom.u16(AC_EPALS + 2 * i)) for i in range(7)) +
+                   struct.pack('<4H', *(rgb555(v) for v in (0,) + miss)))

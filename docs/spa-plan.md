@@ -284,6 +284,17 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
+- Order from here (2026-12-24): bosses 4-6 with Gigantic Angel 2's scene, Chaotic Space, the endings (the game cannot be
+  finished without them), then the Trial Room, then the 1:1 audit's rest. The Duel Room needs the link cable: last.
+- Puzzle Room (2026-12-24, `puzzle.py`, `trial.py`, `src/puz.s`, `src/trial.s`, bank SAVEB): Build, View, Initialize as the
+  NGPC's; the parts found in the acts, the finished boards and pictures in the save.
+- The Game Option's unlocked lines (2026-12-24, `screens.py sound_test / all_clear`, `src/opt.s`): SOUND TEST from three
+  finished pictures (all 33 songs, the arm's beat by song, the backdrop green / orange by patching the per-line palettes),
+  SPECIAL STAGE from six with the first emerald (stage after stage as long as each is cleared and the next one's emerald is
+  held; no flowers, no emerald recorded: `cur_level` bit 7), ALL CLEAR! after the sixth; a line shown for the first
+  time flashes. Found with it: the special stage did not clear the sprites' frame cache (`ospr.s` FC), so tiles left by the
+  results could be taken for Sonic's frames (seen when a stage follows a stage).
+- ROM room: the screens' and the puzzle's data now go to the first bank with room (`build.py Fit`).
 - Objects of the level lists: complete on every level (2026-12-24) but Gigantic Angel 2's scene (Obj7A, with boss 5).
 - Aerobase's objects and Sonic's states there (`src/ar.s`), Gigantic Angel's (`src/ga.s`, same bank): pistons, side springs,
   crushers, wall arrows, sliding / two-part / rising / sinking / circling platforms and platform loops, switches with
@@ -415,7 +426,8 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
 - [ ] Special stages (6, Sonic 2 style half-pipe: rings, bombs, 3 checkpoints, sparkling flowers =
   continues) through the big ring with 50 rings at an act 1 goal; Chaos Emeralds; the 7th from the
   LU boss; Chaotic Space only with all 7; good / bad endings, credits
-- [~] Rooms ("GO TO ROOM"): Room Select [x], Game Option [x] (values not saved yet), Puzzle Room menu [x];
+- [~] Rooms ("GO TO ROOM"): Room Select [x], Game Option [x] with its unlocked lines (Sound Test, Special Stage, ALL
+  CLEAR!) [x], Puzzle Room [x] (Build, View, Initialize); still to do:
   Trial Room (Time Trial, Advanced: 50 rings to count; name entry;
   medals bronze / silver / gold / platinum), Ranking (personal / all-time best, replays, Data
   Initialize), Puzzle Room (96 photo pieces, 6 puzzles of 16: Build, View, Puzzle Initialize; 3
