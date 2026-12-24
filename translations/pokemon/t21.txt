@@ -1,8 +1,8 @@
 7059=Are you sure you want to throw it away?
-7060=The Business Card Folder was thrown away!|
-7061=There is a Business Card Folder from your earlier adventure.|Will you open it?
-7062=Then may the earlier Business Card Folder be thrown away?
-7063=Will you finish registering business cards?
+7060=The Card Folder was thrown away!|
+7061=There is a Card Folder from your earlier adventure.|Will you open it?
+7062=Then may the earlier Card Folder be thrown away?
+7063=Will you finish registering cards?
 7064=$1. Is that all right?
 7065=Yes, here you are!|
 7066=You don't have enough points.|
@@ -20,11 +20,11 @@
 7078=Please enter any 4-digit number you like.
 7079=To confirm it, please enter the same number again.
 7080=It isn't the same number.|
-7081=Your PIN number has been set!|From now on, enter this number\when you open your Business Card Folder.|
+7081=Your PIN number has been set!|From now on, enter this number\when you open your Card Folder.|
 7082=0000 can't be used!|
-7083=Please enter the PIN number of your Business Card Folder.
+7083=Please enter the PIN number of your Card Folder.
 7084=The PIN number is wrong!|
-7085=The Business Card Folder was opened!
+7085=The Card Folder was opened!
 7095=Minaki: "Hey, <P>.|Just now... wasn't that @Suikun?|I only caught a glimpse of it, but it looked like\@Suikun was running over the sea...|@Suikun is beautiful and gallant.|And it races through towns and roads at incredible speed.|It's wonderful.|I'd like to see @Suikun from closer up, too, but...|All right!|I'll fight you, a Trainer, and make @Suikun accept me, too.|Let's have a match right away! Here I come, <P>!"
 7096=It's frustrating, but I lose!
 7097=You're amazing, <P>!|No wonder it's always around you, <P>...|I see.|I'm going to look for @Suikun.|We'll meet again, I'm sure. So long!

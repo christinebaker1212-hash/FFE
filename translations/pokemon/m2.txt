@@ -562,7 +562,7 @@
 この　ともだちに　でんわを/かけますか?=Call this friend~on the phone?
 この　めいしを　けして/いれかえますか?=Delete this card~and put the other~in its place?
 おともだちの　なまえを/のこして　おきますか?=Keep the name of~your friend?
-ポイント=Points
+ポイント=Pts.
 めいしを　えらんでください=Choose a card
 どの　めいしと　いれかえますか?=Replace which card?
 あいてを　えらんでください=Choose the other~trainer

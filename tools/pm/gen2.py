@@ -634,7 +634,9 @@ Num:
         en_=X.encoder(s.game); n=0
         for ja,en,(lo,hi),o in sorted(R,key=lambda r:-len(r[0])):
             rx=re.compile(b'(?s)'+b'\x51'.join(X.regex(p,en_).pattern[7:-2] if p else b'' for p in ja.split('|'))+(b'\x57' if o.get('end')=='57' else b'\x50')); k=0
+            en0=en
             for m in rx.finditer(s.src,lo,hi):
+                en=en0
                 a,e=m.start(),m.end()
                 if any(i in s.owner for i in range(a,e)): continue
                 k+=1
@@ -707,6 +709,52 @@ Num:
  jp PLACE
 .table:
  db """+','.join(map(str,t+b'\0')),NUM=num,PLACE=s.ps)
+    def quizmenus(s):
+        """Crystal: windows with the answers of the radio quiz, list of the prizes for points"""
+        if not s.c: return
+        d=s.src; at=lambda b,a: b*0x4000+a-0x4000; js=json.load(open(PM('names.json'))); suf='_localized' if s.loc else ''
+        def items():
+            o=0x70fa; L=['']
+            while len(L)<256:
+                ja,e=T.chars(d,o,s.C)[0],s.jstr(o)[1]; L.append(s.D['items'].get(ja,'?')); o=e
+            return L
+        I=items(); mv=[e for _,e in js['moves'+suf]]
+        W=[]
+        for i in range(11):
+            o=at(0x2e,s.w16(at(0x2e,0x5359)+2*i)); k,n=d[o],d[o+1]; q=d[o+2:o+5]
+            if k==0: L=[s.species(x,s.D['pokemon']) for x in q]
+            elif k==1: L=[I[x] for x in q]
+            elif k==2: L=[mv[x-1] for x in q]
+            else:
+                L=[]; a=o+2
+                for _ in range(3): L.append(A.names(s.enat[a],s.loc)); a=s.jstr(a)[1]
+            w=max(map(len,L)); assert w<=17,L; W.append(L)
+            if w>n: s.put(o+1,bytes([w]),'quiz')
+        s.log.append('answers of the quiz: %s'%W)
+        # prizes: names of nine columns in two rows
+        t=b''
+        for q in range(9):
+            en=I[d[at(0x22,0x7307)+2*q]]; en={'Indomethacin':'Indo-~methacin','Bromhexine':'Brom-~hexine'}.get(en) or '~'.join(textwrap.wrap(en,9)); assert max(map(len,en.split('~')))<=9,en
+            t+=s.ref2(s.menu(en),cU)+b'\x50'
+        a,_=s.helper(0x22,"""
+ ld a,[ROW]
+ dec a
+ ld h,d
+ ld l,e
+ push hl
+ ld l,a
+ ld h,0
+ add hl,hl
+ add hl,hl
+ ld de,.table
+ add hl,de
+ ld d,h
+ ld e,l
+ pop hl
+ jp PLACE
+.table:
+ db """+','.join(map(str,t)),ROW=0xcf68,PLACE=s.ps)
+        s.put(at(0x22,0x72dd),bytes([0xc3,a&255,a>>8]),'prizes')
     def lzput(s,o,b,why):
         """compressed graphics, in the place of the original"""
         import lz
@@ -997,7 +1045,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
+        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.quizmenus(); s.graphics(); s.alphabet()
         s.narrow(); s.movewords()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn

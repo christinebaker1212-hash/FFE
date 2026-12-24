@@ -250,8 +250,8 @@
 7049=There's no time left for today!
 7050=Which bonguri shall I make it from?
 7051=How many shall I make?
-7054=In the Business Card Folder, you can put\your friends' business cards and your own.|A business card is a card with things on it like your name,\phone number and self-introduction.|
-7055=This is your business card!|If you put in your phone number, you can trade business cards\with your friends.|
-7056=If you have a friend's business card,\then when you use Mobile to communicate\on the second floor of a Pokémon Center,\you can choose who to call from the cards.|
-7057=Then to protect your business cards and your friends' business cards,\let's make a PIN number for your Business Card Folder.|
-7058=If you throw away your Business Card Folder, all of the business cards\you have now and your PIN number will be gone.|Once it's thrown away, a Business Card Folder can't be restored.|Will you throw away your Business Card Folder?
+7054=In the Card Folder, you can put\your friends' cards and your own.|A card has things on it like your name,\phone number and self-introduction.|
+7055=This is your card!|If you put in your phone number, you can trade cards\with your friends.|
+7056=If you have a friend's card,\then when you use Mobile to communicate\on the second floor of a Pokémon Center,\you can choose who to call from the cards.|
+7057=Then to protect your cards and your friends' cards,\let's make a PIN number for your Card Folder.|
+7058=If you throw away your Card Folder, all of the cards\you have now and your PIN number will be gone.|Once it's thrown away, a Card Folder can't be restored.|Will you throw away your Card Folder?
