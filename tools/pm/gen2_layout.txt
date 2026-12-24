@@ -1359,3 +1359,9 @@ end
 4:761b ld hl,c3de => ld hl,c3ca
 4:757c inc bc ; ld bc,0103 ; ld b,b => ld [bc],a ; ld bc,0103 ; ld b,b
 4:76a8 ld hl,c4b9 => ld hl,c4a5
+# Hall of Fame: species in the first row, nickname in the second
+21:6949 ld hl,c4b9 ; ld a,74 => ld hl,c4a5 ; ld a,74
+21:6951 ld hl,c4bb => ld hl,c4a7
+21:6960 ld hl,c4bf => ld hl,c4ab
+21:697b ld hl,c4c4 ; ld [hl+],a ; ld a,f3 ; ld [hl+],a => ld hl,c4b6 ; ld [hl],a ; ld hl,c4bf
+21:698e ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; ld a,74 ; ld [hl+],a ; ld [hl],f3 ; ld hl,c4ea => ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; inc a ; ld [hl+],a ; ld a,f3 ; ld [hl+],a ; ld [c4be],a
