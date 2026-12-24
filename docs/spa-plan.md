@@ -347,13 +347,18 @@ the owner's ROM byte for byte.
     behind the words also when he lands after they came in (`rs_sbm`). The score's digits show on a line full of sprites
     (AR 2: every other frame first, `rsplan`). Filmed: all signpost acts, levels 1, 3, 5, 7. To film: level 8.
   - `test/psamp.py`: where the time goes in a build as shipped (sampled by the emulator, one sample a line).
-  - Sky Chase's lag: 48 of 2400 frames (was 297; `lag.py --steps`). What took it down: its rings' quick tests (`tails.s
+  - Sky Chase's lag: 48 of 2400 frames (was 297; `lag.py --steps`; now 42, below). What took it down: its rings' quick tests (`tails.s
     ngp_3E292E`), sprites on the screen placed in 8 bits (`ospr.s spr_q`, `spr.s spr_build`), the line counts skipped
     when no 16-line band can have more than 10 sprites (`objs.s sp_ovf`), no collision scan where the map has none near
     (header flag, `coll.s c_mark`), an object's program found by halves (`objs.s code_find_b`), and the plane's picture
     left as it is for a step that could only end late with it made (`bow.s bw_build`, `BW_LATE`; never two steps
     running: then the plane is a step behind for one picture). These help every level: AR 2 7 -> 4, GA 2 15 -> 13. What
     is left is in the plane's compositor (~70 lines of a late step).
+  - The boss fights played roughly (`psamp.py --fight`: to and fro with jumps, hit often): NSI 58 -> 33 lag frames of 2400,
+    SP 99 -> 82, Sky Chase 48 -> 42. The scattered rings share the first one's animation step (`objcc.s lr_main`), and
+    every object's scan stops at once where no block near has collision (`coll.s c_mark`: a bit a block at $5000 of the
+    level's header bank). To do: the rest, 5-60 lines over in a step with 8 rings, the platforms and three shots.
+  - Scattered rings in the boss fights were red and green (Sonic's shoe palette was the nearest): the HUD's ring palette.
   - Play began a step after the NGPC's: Sonic has the keys from the card's last step on now.
   - The state at each step's end is the NGPC's on levels 0-9 (`osnap.py`). GA 1 differs from step 0 (the original a step
     ahead), GA 2 has no scene yet, Last Utopia compares only one step: to look at.

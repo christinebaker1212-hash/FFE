@@ -294,28 +294,33 @@ c_mark:     ld [c_kind], a
             ld [pb_y], a
             ldh a, [c_y + 1]
             ld [pb_y + 1], a
-            ld a, [lv_cfr]                  ; (Sky Chase: no collision within 32 px, by the table at $4060 of
-            and a                           ;   128 px squares: the scan finds nothing: out of it, to its end)
+            ldh a, [hbank]                  ; no collision in the point's block or those round it (a bit a block, 32
+            dec a                           ;   bytes a row of blocks from the bottom up, at $5000 of the level's header
+            jr nz, .go                      ;   bank: build.py): the scan finds nothing: out of it, to its end. Not for
+            ld a, [lv_cfr]                  ;   the player (bank 1; the ground is nearly always near), but in Sky Chase
+            and a
             ret z
-            ldh a, [c_x]
-            rla
-            ldh a, [c_x + 1]
-            rla
-            cp 64
-            ret nc
-            add a, $60
+.go:        ldh a, [c_y]
+            and $E0
             ld l, a
-            ld h, $40
+            ldh a, [c_y + 1]
+            cp 16
+            ret nc
+            add a, $50
+            ld h, a
+            ldh a, [c_x + 1]
+            cp 32
+            ret nc
+            add a, l
+            ld l, a
             ld a, [lvl_bank]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld b, [hl]
-            ldh a, [c_y]
-            rla
-            ldh a, [c_y + 1]
-            rla
-            cp 8
-            ret nc
+            ldh a, [c_x]
+            swap a
+            rrca
+            and 7
             inc a
 .b:         srl b
             dec a
@@ -595,7 +600,7 @@ coll_end:
 
 section wram, $C480
 c_kind:     ds 1
-lv_cfr:     ds 1                ; the level has the table of its places with collision (build.py)
+lv_cfr:     ds 1                ; the player's scans look at the places without collision too (Sky Chase; c_mark)
             ds 5
 lv_h:       ds 2
 lv_w:       ds 2

@@ -670,21 +670,17 @@ def _level_banks(rom, index, bank0):
                 blk = L.block(k)
                 d += bytes(cline(blk[r][c]) for r in range(4) for c in range(4))
         banks[coll_bank + m0 // 512] = d
-    # Sky Chase: where its sky has any collision (coll.s c_mark: no scan elsewhere), a byte a column of 128 px, a bit
-    # a row of 128 px from the bottom up, each with 32 px round it (the scans go 16)
-    hdr[4] = 0
-    if index == boss.PLANE_LEVEL:
-        assert sx <= 256 and sy <= 32
-        solid = {pairs[p] for p in pl if any(cline(e) > 1 for k in p for r in L.block(k) for e in r)}
-        hdr[4] = 1
-        hdr[0x60:0xA0] = bytes(64)
-        for y, row in enumerate(grid):
-            for x, v in enumerate(row):
-                if v in solid:
-                    b0 = 32 * (sy - 1 - y)
-                    for c in range(max(0, 32 * x - 32) // 128, (32 * x + 63) // 128 + 1):
-                        for r in range(max(0, b0 - 32) // 128, min(7, (b0 + 63) // 128) + 1):
-                            hdr[0x60 + c] |= 1 << r
+    # where the level has any collision (coll.s c_mark: no scan elsewhere): a bit a block, set when it or one round it
+    # has some (the scans go 16 px), 32 bytes a row of blocks from the bottom up, $FF past the level ($5000)
+    hdr[4] = 1 if index == boss.PLANE_LEVEL else 0
+    assert sx <= 256 and sy <= 96
+    solid = {pairs[p] for p in pl if any(cline(e) > 1 for k in p for r in L.block(k) for e in r)}
+    near = {(x + a, y + b) for y, row in enumerate(grid) for x, v in enumerate(row) if v in solid
+            for a in (-1, 0, 1) for b in (-1, 0, 1)}
+    for y in range(sy):
+        for x in range(sx):
+            if (x, y) not in near:
+                hdr[0x1000 + 32 * (sy - 1 - y) + (x >> 3)] &= ~(1 << (x & 7)) & 255
     ring_bank = coll_bank + (len(pl) + 511) // 512   # rings (see the module notes)
     rb = bytearray(b'\xff' * 0x4000)
     frames = rom.b[RING_TILES:RING_TILES + 256]

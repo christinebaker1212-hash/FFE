@@ -1,8 +1,10 @@
 """Where a release build's time goes, sampled by the emulator (SameBoy with SB_SAMP: one sample a line, none while the
 CPU halts), so the game runs exactly as shipped, on any level, bosses too.
     python3 tools/spa/test/psamp.py ROM LEVEL [FRAMES] [--in NAME] [--lag] [--top N] [--byobj] [--prog ADDR] [--from FRAME]
+    [--fight]
 The bot of lag.py; by routine: lines a step (2 frames), or with --in NAME by the routine's local labels. --lag: only the
-frames of steps that lagged. RAM code (bow.s, WRAM 7) by build.py's BOW labels in the .sym file."""
+frames of steps that lagged. --fight: ROM a one-level build at a boss (build.py --one --level L --pos X,Y): to and fro
+in the arena with jumps, 50 rings always. RAM code (bow.s, WRAM 7) by build.py's BOW labels in the .sym file."""
 import bisect
 import collections
 import os
@@ -24,6 +26,8 @@ def main():
     lagm = '--lag' in a
     a = [x for x in a if x != '--lag']
     rom, lv, n = a[0], int(a[1]), int(a[2]) if len(a) > 2 else 1500
+    fight = '--fight' in a
+    a = [x for x in a if x != '--fight']
     byobj = '--byobj' in a                          # (by the object program running: its address at the slot)
     a = [x for x in a if x != '--byobj']
     fn = tempfile.mktemp()
@@ -33,9 +37,14 @@ def main():
         os.environ['SB_SAMPO'] = '%X' % R['oi']
     top, loc = symbols(rom)
     e = Emu(rom, core=os.path.join(ROOT, 'build', 'sameboy_samp.so'))
-    e.start(R, lv)
-    e.f(200)
-    e.f(int(opt.get('--from', 0)), 'r')
+    if fight:
+        e.start()
+        e.f(400)
+        e.f(240 + int(opt.get('--from', 0)), 'r')
+    else:
+        e.start(R, lv)
+        e.f(200)
+        e.f(int(opt.get('--from', 0)), 'r')
     marks, bsteps, btk = [], 0, e.r(R['fc_tick'], 1)[0]
     lg = e.r(R['lag_n'], 1)[0]
     lags = []
@@ -43,7 +52,12 @@ def main():
         t = e.r(R['fc_tick'], 1)[0]
         bsteps += (t - btk) & 255
         btk = t
-        e.f(1, 'r' if i % 90 < 80 else 'ra')
+        if fight:
+            e.f(1, ('r' if i % 160 < 80 else 'l') + ('a' if i % 44 < 6 else ''))
+            if i % 30 == 0:
+                e.P(0, R['rings'], '3200')
+        else:
+            e.f(1, 'r' if i % 90 < 80 else 'ra')
         l = e.r(R['lag_n'], 1)[0]
         if l != lg:
             lags.append(i)

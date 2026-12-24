@@ -1,5 +1,8 @@
 ; the objects' scratch (within one object's run): WRAM 4 (mapped while objects run), the boss scratch BO_T
 ; (boss.s $DFF2: only the boss objects use it, within their own runs); the fixed work RAM has no room left
+LR_C       = $50                            ; (the slot's bytes +50..+66: before 8, after 8, sprite known, +14, sprite 2, dx, dy, flags)
+lr_ct      = $DFF0                          ; (WRAM 4, only these)
+lr_cp      = $DFF1
 cc_fv      = $DFF2
 cc_tv      = $DFF3
 cc_pv      = $DFF4
@@ -2801,16 +2804,249 @@ lr_main:    ldh a, [oz + 1]                 ; (up to 8 of them a step: straight 
             and $E7
             or b
             ld [hl], a
-            ld a, b
+            ; the animation. The rings of one hit are all at the same place of the script: worked out by the first
+            ; (and by the first one shown, for the sprite), its bytes +1E..+25 before and after kept in its slot
+            ; (LR_C), the others take them. lr_cp: that slot (bit 5: the page's second half), lr_ct: its step
+            push bc
+            ldh a, [fstep]
+            ld c, a
+            ld a, [lr_ct]
+            cp c
+            jr nz, .full
+            ld a, [lr_cp]                   ; the same bytes before?
+            ld d, a
+            res 5, d
+            and $20
+            add a, a
+            add a, a
+            or LR_C
+            ld e, a
+            ld a, l
+            and $80
+            or $1E
+            ld l, a
+            ld b, 8
+.cp:        ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            dec b
+            jr nz, .cp
+            pop bc
+            push bc
+            bit 4, b
+            jr z, .take
+            ld a, e                         ; (shown: its sprite known? and the facing the same)
+            add a, 8
+            ld e, a
+            ld a, [de]
             and a
-            jp nz, o_anim
+            jr z, .full
+            inc e
+            ld a, l
+            and $80
+            or $14
+            ld l, a
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            ld a, e
+            sub 9
+            ld e, a
+.take:      ld a, l                         ; its bytes after
+            and $80
+            or $1E
+            ld l, a
+            ld b, 8
+.tk:        ld a, [de]
+            ld [hl+], a
+            inc e
+            dec b
+            jr nz, .tk
+            pop bc
+            bit 4, b
+            ret z
+            inc e                           ; the sprite: as do_sprite_anim, at the place on the screen
+            inc e
+            ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld b, a
+            push bc
+            inc e
+            ld a, [de]
+            ld [an_dx], a
+            inc e
+            ld a, [de]
+            ld [an_dy], a
+            inc e
+            ld a, [de]
+            ld [an_f], a
+            ld a, [hl]                      ; (+26: its own palette)
+            ld [an_pl], a
+            ld a, l
+            and $80
+            or $12
+            ld l, a
+            pop de
+            jp an_putw
+.full:      ldh a, [oz + 1]                 ; its bytes before
+            ld h, a
+            ldh a, [oz]
+            ld e, a
+            or $1E
+            ld l, a
+            ld a, e
+            or LR_C
+            ld e, a
+            ld d, h
+            ld b, 8
+.f1:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .f1
+            pop bc
+            push bc
             ld a, [sprq_n]                  ; (priority bits 0: the NGPC shows no sprite: the animation's step only,
             push af                         ;   the requests refused as if the list were full)
+            bit 4, b
+            jr nz, .f2
             ld a, SPRQ_MAX
             ld [sprq_n], a
-            call o_anim
-            pop af
+.f2:        call o_anim
+            pop de                          ; (D: the requests before)
+            pop bc
+            bit 4, b
+            jr nz, .f3
+            ld a, d
             ld [sprq_n], a
+.f3:        push bc
+            push de
+            ldh a, [oz + 1]                 ; its bytes after
+            ld h, a
+            ld d, a
+            ldh a, [oz]
+            ld e, a
+            or $1E
+            ld l, a
+            ld a, e
+            or LR_C + 8
+            ld e, a
+            ld b, 8
+.f4:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .f4
+            ldh a, [fstep]
+            ld [lr_ct], a
+            ld a, l
+            and $80
+            rrca
+            rrca
+            or d
+            ld [lr_cp], a
+            pop bc                          ; (B: the requests before)
+            pop hl
+            bit 4, h
+            ld h, 0
+            jr z, .f5
+            ld a, [sprq_n]                  ; one request made: its sprite kept
+            dec a
+            cp b
+            jr nz, .f5
+            inc h
+.f5:        ld a, h
+            ld [de], a
+            and a
+            ret z
+            inc e
+            ld a, e
+            and $80
+            or $14
+            ld l, a
+            ld h, d
+            ld a, [hl]
+            ld [de], a
+            inc e
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            ld l, a
+            ld h, high(SPRQ)
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            inc e
+            ld a, [an_dx]
+            ld [de], a
+            inc e
+            ld a, [an_dy]
+            ld [de], a
+            inc e
+            ld a, [an_f]
+            ld [de], a
+            ret
+
+; an_put of the sprite DE with an_dx .. an_pl set, HL = the object's +12: its place made the screen's meanwhile (as
+; do_sprite_anim; objcc.s lr_main)
+an_putw:    ld a, [hl]
+            ld c, a
+            ld a, [scam_x]
+            cpl
+            scf
+            adc a, c
+            ld [hl+], a
+            ld a, [hl]
+            ld b, a
+            push bc
+            ld a, [scam_x + 1]
+            cpl
+            adc a, b
+            ld [hl+], a
+            inc hl
+            inc hl
+            ld c, [hl]
+            inc hl
+            ld b, [hl]
+            push bc
+            ld a, [scam_y + 1]
+            ld b, a
+            ld a, [scam_y]
+            add a, 151
+            jr nc, .n
+            inc b
+.n:         sub c
+            dec hl
+            ld [hl+], a
+            ld a, b
+            pop bc
+            push bc
+            sbc a, b
+            ld [hl], a
+            call an_put
+            pop bc
+            ldh a, [oz]
+            or $17
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, b
+            ld [hl-], a
+            ld [hl], c
+            pop bc
+            ld a, l
+            sub 3
+            ld l, a
+            ld a, b
+            ld [hl-], a
+            ld [hl], c
             ret
 
 ; ---- the rings' colours (palette $1B: scattered rings, sparkles; or the power-up's, $9B) with the four object palettes taken: the NGPC has

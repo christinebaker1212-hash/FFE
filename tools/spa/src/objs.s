@@ -3021,6 +3021,26 @@ pal_nearc:  ld a, [pa_id]                   ; (the rings' colours: a palette len
             ld a, OBJ2B
             call far_call
             ret c
+            ld a, [pa_id]                   ; none to lend: the rings as the HUD's ring, when its palette (8: white,
+            cp $1B                          ;   yellow and black for their brown) is loaded
+            jr nz, .nl
+            ld hl, pal_ids
+            ld c, 4
+.hu:        ld a, [hl+]
+            cp 8
+            ld a, [hl+]
+            jr nz, .hn
+            and a
+            jr nz, .hn
+            ld a, [hl]
+            and a
+            ld a, c
+            ret nz
+.hn:        inc hl
+            inc c
+            ld a, c
+            cp 8
+            jr nz, .hu
 .nl:        ld hl, pal_ids                  ; the loaded ids as when the answer was kept?
             ld de, pnc_ids
             ld b, 4
