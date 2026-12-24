@@ -256,3 +256,4 @@ CE_BUF     = $D460
 CE_LST     = $D6E0
 CE_SET0    = 160
 CE_SET1    = 208
+gm_top     = $CF8B                 ; (troom.s's TMV + 11) the trial just over: its time's place among the act's five best (5: none)

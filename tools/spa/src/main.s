@@ -7,7 +7,7 @@ section bank 0, $0000
 prof_go:    xor a
             ld [prof_i], a
 prof_mk:    ld a, [prof_i]
-            cp 18
+            cp 17
             ret nc
             inc a
             ld [prof_i], a

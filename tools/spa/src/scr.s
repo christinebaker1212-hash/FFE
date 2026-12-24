@@ -66,7 +66,9 @@ SCRF       = $CC00                 ; (a fade state's records: scr.s ta_fade; up 
 
 section bank 0, snd_end0
 ; title_far: the SEGA screen, the title and its menu (bank SCR_BANK); it ends in game_start
-title_far:  call oam_init                   ; (the OAM DMA routine in HRAM; it maps bank 1)
+title_far:  ld hl, rLCDC                    ; (no sprites meanwhile: oam_init sets Sonic's palettes at once)
+            res 1, [hl]
+            call oam_init                   ; (the OAM DMA routine in HRAM; it maps bank 1)
             ld a, SCR_BANK
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -895,6 +897,7 @@ hc_kill:    xor a
 ; the interrupts' routines in RAM (main.s $40, $48): the game's
 vec_init:   xor a                           ; (no boss rows: view.s rw_ev)
             ldh [rw_k], a
+            ldh [rs_mc], a                  ; (nor an act's card: res.s)
             ld a, $C3
             ld [stat_vec], a
             ldh [vbl_vec], a
@@ -1062,6 +1065,9 @@ scr_title:  ld sp, $C800
             ld a, SCR_BANK                  ; (far_call comes back to it)
             ldh [hbank], a
             call vec_init
+            ld a, [gmode]                   ; (a trial's act over: back into its room)
+            and a
+            jp nz, tra_go
             ld a, $A5
             ld [tc_on], a                   ; (the title code from here: scr_step1, t_code)
             xor a
@@ -1983,13 +1989,53 @@ room_sel:   ld hl, room_tick
             jp sw_title
 .r:         cp $02
             jr nz, .du
-            ld hl, trm_go                   ; (the Trial Room: troom.s)
-            ld a, TROOMB
+.tr:        ld hl, trm_go                   ; (the Trial Room: troom.s)
+.t1:        ld a, TROOMB
             call far_call
             xor a
             jr room_sel
 .du:        ld a, [sv_cur]                  ; (Duel Room: not yet)
             jr room_sel
+; from a trial's act (gmode: scr_title): the options as set, the time kept, the Trial Room
+tra_go:     ld hl, sav_opt
+            ld a, SAVEB
+            call far_call
+            ld a, [lvl_state]               ; cleared: its time kept (ADVANCED: with 50 rings)
+            cp 4
+            ld a, 5
+            jr nz, .n
+            ld a, [gmode]
+            and 3
+            dec a
+            ld b, a
+            jr z, .s
+            ld hl, rings
+            ld a, [hl+]
+            sub 50
+            ld a, [hl]
+            sbc 0
+            ld a, 5
+            jr c, .n
+.s:         ld a, [cur_level]
+            add a, LVL_BASE
+            ld e, a
+            ld hl, sav_trt
+            ld a, SAVEB
+            call far_call
+.n:         ld [gm_top], a
+            ld a, 15                        ; (the rooms' music's delay)
+            ld [sv_ct2], a
+            ld hl, tra_main
+            jr room_sel.t1
+; (troom.s tm_play) the act cur_level of gmode: Normal, with Time Over
+trm_play:   ld sp, $C800
+            ld a, SCR_BANK
+            ldh [hbank], a
+            ld a, 1
+            ld [opt_diff], a
+            ld [opt_tmo], a
+            call scr_black
+            jp game_start
 ; (troom.s: its menu D (0 the room's, 1 RANKING), first item B -> A the item's code; carry: B Button)
 trm_pm:     ld hl, room_tick
             call set_tick

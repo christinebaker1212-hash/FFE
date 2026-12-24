@@ -33,6 +33,13 @@ LABELS = ((10, list(range(0x110, 0x116))),          # TCard_Text1-3: the lines' 
           (15, list(range(0x119, 0x11F))))
 NUM_COL, NUM_LEN = 10, 8                # the numbers: plane-1 column 10, 8 digits (PrintBCDNum)
 LBL_PAL, NUM_PAL = 13, 14
+# the Trial Room's card (TrClr_*, time_trial.c): the same words, its own bands, TIME (16 lines high) and RANK; the
+# time, the time to the next rank or RANK UP and the rank's name are sprites (tend.s; column, row of each below)
+TR_BANDS, TR_PALS = 0x3D7CDB, 0x3D7CF0
+TR_TIME, TR_RANK = (4, 10, 0x13C), (4, 15, b'RANK')
+TR_NUMS = ((9, 10), (8, 12), (8, 15))
+TR_NAMES = 0x3D7D0D                     # (RankList2: PLATINUM .. NO RANK, after a control byte)
+TR_PAL, TR_PAL2 = 13, 10                # (palette lines: the time's, its blink's)
 
 
 def p24(rom, o):
@@ -45,9 +52,9 @@ def dist0(a, b):
     return (ra - rb) ** 2 * 3 + (ga - gb) ** 2 * 4 + (ba - bb) ** 2 * 2
 
 
-def bands_in(rom):
+def bands_in(rom, tr=False):
     """(first line, [(delay, speed, X, lines)])"""
-    o = BANDS_IN - ROM_BASE
+    o = (TR_BANDS if tr else BANDS_IN) - ROM_BASE
     first, out = rom.u8(o), []
     o += 1
     while True:
@@ -58,9 +65,9 @@ def bands_in(rom):
             return first, out
 
 
-def slide(rom):
+def slide(rom, tr=False):
     """the bands' X after each step of SlideBands_In, until all are 0 (the last state: all 0)"""
-    _, bands = bands_in(rom)
+    _, bands = bands_in(rom, tr)
     bands = [list(b) for b in bands]
     out = []
     while True:
@@ -104,9 +111,9 @@ def slide_out(rom):
     return out
 
 
-def band_of(rom, y):
+def band_of(rom, y, tr=False):
     """the band whose X a screen line shows (lines above the first band: the last band's, set last)"""
-    first, bands = bands_in(rom)
+    first, bands = bands_in(rom, tr)
     first -= 1                              # (the timer's count: its interrupt at the end of line first - 1)
     if y < first:
         return len(bands) - 1
@@ -117,7 +124,7 @@ def band_of(rom, y):
     return len(bands) - 1
 
 
-def text_layer(rom):
+def text_layer(rom, tr=False):
     """the card's letters on plane 1 at rest: {(x, y): (12-bit colour, kind)} (kind 'P' / 'Q'); and the numbers'
     places [(x, y)] (8 digits from x)"""
     o = TCARD_PTS - ROM_BASE
@@ -151,6 +158,19 @@ def text_layer(rom):
                             if c:
                                 px[((c0 + x) * 8 + xx, (r0 + y) * 8 + yy)] = (pal[pn][c - 1], 'P' if pn == 15 else 'Q')
         o += 2
+    if tr:
+        pal.update({ln - 16: rom.palette(pid) for ln, pid in rom.pal_list(TR_PALS - ROM_BASE)})
+        c0, r0, t0 = TR_TIME
+        tx = [(c0 + i % 4, r0 + i // 4, t0 + i % 4 + 16 * (i // 4), TR_PAL) for i in range(8)]
+        tx += [(TR_RANK[0] + i, TR_RANK[1], c, 11) for i, c in enumerate(TR_RANK[2])]
+        for c, r, code, pn in tx:
+            g = rom.tile_px(rom.b[FONT + 16 * code:FONT + 16 * code + 16])
+            for yy in range(8):
+                for xx in range(8):
+                    if g[yy][xx]:
+                        v = g[yy][xx]           # (TIME's third colour, a light blue at a few edges: white here)
+                        px[(c * 8 + xx, r * 8 + yy)] = (pal[pn][0 if v == 2 else v - 1], 'P')
+        return px, [(c * 8, r * 8) for c, r in TR_NUMS], pal
     for row, codes in LABELS:
         for k, code in enumerate(codes):
             g = rom.tile_px(rom.b[FONT + 16 * code:FONT + 16 * code + 16])
@@ -175,8 +195,8 @@ SKIP = 2        # the slide's first pictures left out: over before the original'
 
 
 class Results:
-    def __init__(self, rom, L, cam, sign=None, out=False):
-        self.rom, self.L = rom, L
+    def __init__(self, rom, L, cam, sign=None, out=False, tr=False, split=False):
+        self.rom, self.L, self.tr, self.split = rom, L, tr, split
         self.cx, self.cy = cam
         # the signpost at rest (sign: its object's place on the screen), drawn into the pictures: with Sonic beside it
         # its sprites are up to 13 on a line, and the Color shows 10 (objs.s takes them off once a picture is up)
@@ -194,8 +214,8 @@ class Results:
             if y <= sign[1] - 8:
                 self.scells[((y + fy) // 8, (x + fx) // 8)] = 'P' if x < sign[0] else 'Q'
         self.slines = (sign[1] - 23, sign[1] - 16, sign[1] - 9) if sign else ()     # (colour lines of its own)
-        self.px, self.nums, self.pal = text_layer(rom)
-        self.states = slide(rom)[SKIP:]
+        self.px, self.nums, self.pal = text_layer(rom, tr)
+        self.states = slide(rom, tr)[SKIP:]
         self.nin = len(self.states)         # (then, for the card that slides out again (Silver Sonic's act), those,
         if out:                             #   the last with nothing left: the level's own cells)
             self.states += slide_out(rom)
@@ -227,12 +247,12 @@ class Results:
         """a state's letters on the screen {(x, y): (colour, kind)} and the numbers' screen x (None: off)"""
         out = {}
         for (x, y), v in self.px.items():
-            sx = (x - xs[band_of(self.rom, y)]) & 255
+            sx = (x - xs[band_of(self.rom, y, self.tr)]) & 255
             if sx < 160 and y < 144:
                 out[(sx, y)] = v
         nx = []
         for (x, y) in self.nums:
-            sx = (x - xs[band_of(self.rom, y)]) & 255
+            sx = (x - xs[band_of(self.rom, y, self.tr)]) & 255
             nx.append(sx if sx < 160 or sx > 256 - 64 else None)
         return out, nx
 
@@ -260,7 +280,7 @@ class Results:
         for xs in self.states:
             s, nx = self.screen(xs)
             for i, (x, y) in enumerate(self.nums):
-                if 0xB0 <= xs[band_of(rom, y)] < 0xBD:
+                if 0xB0 <= xs[band_of(rom, y, self.tr)] < 0xBD:
                     shown[i] = True
             scr.append((s, [x if shown[i] else None for i, x in enumerate(nx)]))
         self.scr = scr
@@ -352,6 +372,13 @@ class Results:
                         cut.append(sg)
                     out = [[self.top, lim, [c & 0xFFF for c in own], (), True]] + cut
             segs[X] = out
+            if X == 'P' and self.tr:
+                y = TR_TIME[1] * 8 + 4
+                sg = next(sg for sg in out if sg[0] <= y < sg[1])
+                self.time_seg = sg[:2]
+                if self.split:                  # (in two where the level behind changes: water, then grass)
+                    y = self.split_at(sg)
+                    out[out.index(sg):out.index(sg) + 1] = [[sg[0], y] + sg[2:], [y, sg[1]] + sg[2:]]
         # the level's colours: the pixels each segment draws (all states), the nearest kept
         fx = self.cx & 7
         if not hasattr(self, 'gcache'):
@@ -404,6 +431,27 @@ class Results:
                 err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
         self.segs = segs
         return err
+
+    def split_at(self, sg):
+        """the line where two sets of the level's colours beside the letters' in P's segment sg fit best"""
+        fx, fy = self.cx & 7, self.cy & 7
+        lines = {y: Counter() for y in range(*sg[:2])}
+        s = self.scr[self.nin - 1][0]
+        for (r, c), X in self.pics[self.nin - 1].items():
+            if X != 'P':
+                continue
+            g = self.bgcell(r, c)
+            for yy in range(8):
+                y = r * 8 - fy + yy
+                if y in lines:
+                    lines[y].update(g[yy][xx] for xx in range(8) if (c * 8 - fx + xx, y) not in s)
+
+        def cost(a, b):
+            h = sum((lines[y] for y in range(a, b)), Counter())
+            cand = [c for c, _ in h.most_common(8)] or [0]
+            return min(sum(w * min(dist0(c, x) for x in s2 + tuple(sg[3])) for c, w in h.items())
+                       for s2 in combinations(cand + cand[:1], 2))
+        return min(range(sg[0] + 1, sg[1]), key=lambda y: cost(sg[0], y) + cost(y, sg[1]))
 
     def tiles(self):
         """per state {(r, c): (kind, 16 bytes GB tile)}"""
@@ -488,13 +536,16 @@ class Results:
         self.alloc_states = states
         return states
 
+    @staticmethod
+    def c15(c):
+        r, g, b = c & 15, (c >> 4) & 15, (c >> 8) & 15
+        f = lambda v: v * 2 + (v >> 3)
+        return f(r) | f(g) << 5 | f(b) << 10
+
     def events(self):
         """the palette writes along the lines: [(line, [(palette, first colour, [RGB555 ..])])] from the first
         band's line to the last's end (the level's colours back there): at most one run of colours a palette"""
-        def c15(c):
-            r, g, b = c & 15, (c >> 4) & 15, (c >> 8) & 15
-            f = lambda v: v * 2 + (v >> 3)
-            return f(r) | f(g) << 5 | f(b) << 10
+        c15 = self.c15
         pals = self.L.pals + [self.L.pals[0]] * (8 - len(self.L.pals))
         orig = {X: [c15(c) for c in (list(pals[pn]) + [pals[pn][0]] * 4)[:4]]
                 for X, pn in (('P', self.P), ('Q', self.Q))}
@@ -605,7 +656,7 @@ def gb_tile(rows):
     return bytes(out)
 
 
-def line_events(recs):
+def line_events(recs, tr=False):
     """the colour lines' records with the HUD's and the digits' (res.s rsisr): the attributes' copy merged into a
     colour line's at 65-80 if any; the HUD's bottom; the digits' OAM jobs (kind 3: entries at most, one a line,
     and the phase: 0 from line 34 the HUD rows' entries, 1 from line 64 any) in the lines no other record needs"""
@@ -620,7 +671,8 @@ def line_events(recs):
         r[0], r[1] = ln, kind
         recs.append(r)
     taken = sorted({r[0] for r in recs})
-    for lo, hi, ph in ((34, 47, 0), (64, 80, 1)):   # (digits from line 80: the jobs end before)
+    # (digits from line 80: the jobs end before; the trial's rank from line 120: one more)
+    for lo, hi, ph in ((34, 47, 0), (64, 80, 1)) + (((97, 118, 1),) if tr else ()):
         pts = [lo] + [ln for ln in taken if lo < ln < hi] + [hi]
         for a, b in zip(pts, pts[1:]):
             if b - a - 2 >= 1:
@@ -631,7 +683,6 @@ def line_events(recs):
     end = bytearray(EV_LEN)
     end[0], end[1] = 0xFF, 0xFF
     recs.append(end)
-    assert len(recs) * EV_LEN <= 0x1C0
     return recs
 
 
@@ -646,12 +697,18 @@ def pack(rom, L, index, lvlobjlist):
     return make(rom, L, index, end_camera(rom, L, lvlobjlist, index), lvlobjlist)
 
 
+def pack_trial(rom, L, index, lvlobjlist):
+    """the same for the Trial Room's card: no numbers' tiles, no tally's tables; at $4028 (the way out's bands there) the
+    places in the events ($4040 on) of TIME's white, which blinks (words, $FFFF the end)"""
+    return make(rom, L, index, end_camera(rom, L, lvlobjlist, index), lvlobjlist, True, True)
+
+
 def bare(rom, index):
     """an act without pictures: bank 0 alone"""
     return make(rom, None, index, None, None)[0]
 
 
-def make(rom, L, index, cam, lvlobjlist):
+def make(rom, L, index, cam, lvlobjlist, tr=False, split=False):
     o = TCARD_PTS - ROM_BASE
     pl = p24(rom, o)
     digit_pid = dict(rom.pal_list(pl))[16 + NUM_PAL]
@@ -664,10 +721,10 @@ def make(rom, L, index, cam, lvlobjlist):
         digit_pid = ACT_PID
     ani = rom.b[LVL_ANI - ROM_BASE + index]
     script = ANI_TAB + rom.u16(ANI_TAB - ROM_BASE + 2 * ani)
-    first, bands = bands_in(rom)
+    first, bands = bands_in(rom, tr)
     bb = bytes([first]) + b''.join(bytes(b) for b in bands)
     assert len(bb) <= 0x18
-    bb = bb.ljust(0x18, b'\0') + b''.join(bytes(b) for b in bands_out(rom))    # ($4028: the way out)
+    bb = bb.ljust(0x18, b'\0') + (b'' if tr else b''.join(bytes(b) for b in bands_out(rom)))    # ($4028: the way out)
     assert len(bb) <= 0x2C
     # the time bonus tables (TCard_TimeLims to $FFFF, TCard_TimeBonus: bonus, step) at $43A0 / $43C0
     lims = bytearray()
@@ -684,6 +741,8 @@ def make(rom, L, index, cam, lvlobjlist):
     # the digits' tiles at $4400 (res.s rs_digs: 8x16 sprites, the font's tile and a blank one)
     dg = b''.join(gb_tile(rom.tile_px(rom.b[FONT + 16 * (0x30 + d):FONT + 16 * (0x30 + d) + 16]))
                   + bytes(16) for d in range(10))
+    if tr:
+        digit_pid, dg, lims, tbon = dict(rom.pal_list(TR_PALS - ROM_BASE))[16 + TR_PAL], b'', b'', b''
     if cam is None:                             # (no picture: the numbers and the act sprite only)
         b0 = bytearray(0x4400)
         b0[0:16] = bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, digit_pid & 255, digit_pid >> 8, script & 255,
@@ -695,7 +754,7 @@ def make(rom, L, index, cam, lvlobjlist):
         b0[0x3C0:0x3C0 + len(tbon)] = tbon
         return {0: bytes(b0[:0x400]) + dg}
     s = signpost(rom, lvlobjlist, index) if index in RES_LEVELS else None
-    res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]), index in OUT_LEVELS)
+    res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]), index in OUT_LEVELS and not tr, tr, split)
     res.build()
     res.tiles()
     sts = res.alloc()
@@ -720,7 +779,17 @@ def make(rom, L, index, cam, lvlobjlist):
             for i, v in enumerate(cur[X]):
                 r[o + 1 + 2 * i:o + 3 + 2 * i] = bytes([v & 255, v >> 8])
         recs.append(r)
-    recs = line_events(recs)
+    recs = line_events(recs, tr)
+    if len(recs) * EV_LEN > 0x1C0 and split:    # (no room for the split of TIME's colours)
+        return make(rom, L, index, cam, lvlobjlist, tr)
+    assert len(recs) * EV_LEN <= 0x1C0
+    if tr:                                      # (TIME's white, colour 1 of its line of palettes)
+        w15 = res.c15(res.pal[TR_PAL][0])
+        places = [EV_LEN * n + 4 + 2 * i | (0x8000 if r[0] + 1 >= TR_TIME[1] * 8 + 8 else 0) for n, r in enumerate(recs) if r[1] & 15 == 0 and r[2] & 1
+                  and r[0] + 1 < TR_TIME[1] * 8 + 16 for i in range(4)
+                  if res.time_seg[0] <= r[0] + 1 < res.time_seg[1] and r[4 + 2 * i] | r[5 + 2 * i] << 8 == w15]
+        assert 1 <= len(places) <= 8, 'results: TIME'
+        bb = bb[:0x18] + b''.join(bytes([v & 255, v >> 8]) for v in places) + b'\xff\xff'
     # the header
     rt = res.rows[0]
     nrows = res.rows[-1] - rt + 1
@@ -788,7 +857,8 @@ def make(rom, L, index, cam, lvlobjlist):
     first_num = next((k for k, (_, nx) in enumerate(res.scr) if any(x is not None for x in nx)), len(sts))
     dgs = min((k for k in range(1, max(2, min(first_num - 2, len(sts)))) if k < len(sts) and sts[k]['ups']),
               key=lambda k: len(sts[k]['ups']), default=0)
-    b0[15] = dgs
+    b0[15] = 0xFF if tr else dgs
+    dgs = None if tr else dgs
     for k, st in enumerate(sts):
         tiles = b''.join(b for _, b in st['ups']) + (dg if k == dgs else b'')
         tb, ta = put(tiles, 16) if tiles else (0, 0x4000)
@@ -798,3 +868,21 @@ def make(rom, L, index, cam, lvlobjlist):
                                                    ca & 255, ca >> 8, ncl[k], 0])
     n = max(banks) + 1
     return {k: bytes(banks[k][:used[k]] if k == n - 1 else banks[k]) for k in range(n)}
+
+
+def trial_text(rom):
+    """tend.s: the ranks' names (RankList2, 8 letters each), the font: ASCII $20-$5F ($22, $27: the times' marks, letters
+    $101 and $100), the high digits (letters $132 + d, their lower halves $10 on); TE_BLK the blink's white"""
+    names = b''.join(rom.b[p24(rom, TR_NAMES - ROM_BASE + 4 * i) - ROM_BASE:][:9] for i in range(5))
+    assert all(names[9 * i] == 4 for i in range(5)), 'results: the ranks\' names'
+    names = b''.join(names[9 * i + 1:9 * i + 9] for i in range(5))
+
+    def g(c):
+        return gb_tile(rom.tile_px(rom.b[FONT + 16 * c:FONT + 16 * c + 16]))
+    font = b''.join(g({0x22: 0x101, 0x27: 0x100}.get(c, c)) for c in range(0x20, 0x60))
+    font += b''.join(g(0x132 + d) + g(0x142 + d) for d in range(10))
+    bl = rom.palette(dict(rom.pal_list(TR_PALS - ROM_BASE))[16 + TR_PAL2])   # (the blink: also the ring's, 8)
+    return {'TE_NAMES': names, 'TE_FONTD': font,
+            **{'TE_PB%d' % (i + 1): Results.c15(c) for i, c in enumerate(bl)},
+            **{'TE_PR%d' % (i + 1): Results.c15(c) for i, c in enumerate(rom.palette(8))},
+            'TE_BLK': Results.c15(bl[0]), 'TE_BLK2': Results.c15(bl[1])}

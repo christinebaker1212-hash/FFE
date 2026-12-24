@@ -783,11 +783,18 @@ o_set3:     push hl
             ld [hl], b
             ret
 
+; an object not in the Trial Room's acts (GetGameMode in Obj0D, 0E, 11): gone, its loader left
+tr_gone:    ld a, [gmode]
+            and a
+            ret z
+            pop af
+            jp obj_kill
 ; ---- Obj0E: star post (Obj0E_Load). Entry +6: its number, +7: the camera side on a restart; the
 ; top spins round once when touched (8 px about the post, steps of $20), then blinks
 POSTSCR    = $3D938D               ; AniScr_3D938D: the post
 POSTTOP    = $2A1C                 ; Spr_01B5_2A1C: the top
-ngp_3D9278: ld hl, $85
+ngp_3D9278: call tr_gone
+            ld hl, $85
             ld a, 1
             call o_pal
             ld e, $40
@@ -1419,8 +1426,19 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_chg
             inc [hl]
 .k1:        call hud_trd
+            ld a, [hud_fr]
+            push af
             call hud_tm
-            ld a, [g_timer]                 ; (GlobalTimerLo: ShowHUDRingIcon, the zero rings flash)
+            pop bc
+            ld a, [gmode]                   ; (a trial's: the hundredths too, new each step)
+            and a
+            jr z, .k3
+            ld a, [hud_fr]
+            cp b
+            jr z, .k3
+            ld a, 1
+            ld [hud_chg], a
+.k3:        ld a, [g_timer]                 ; (GlobalTimerLo: ShowHUDRingIcon, the zero rings flash)
             and $0C
             ld hl, hud_kf
             cp [hl]
@@ -1447,7 +1465,21 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld a, 1
             ld [hud_red], a
             jr .rn
-.rf:        ldh a, [hud_tp]                 ; (the time's red from 9:00 needs it too)
+.rf:        ld a, [gmode]                   ; (ADVANCED: with 50 rings OK! in turn with the count)
+            cp 2
+            jr nz, .r5
+            ld a, h
+            and a
+            jr nz, .ok
+            ld a, l
+            cp 50
+            jr c, .r5
+.ok:        ld a, [g_timer]
+            and $10
+            jr z, .r5
+            ld a, 2
+            ld [hud_red], a
+.r5:        ldh a, [hud_tp]                 ; (the time's red from 9:00 needs it too)
             and a
             jr z, .rr
             push hl
@@ -1480,11 +1512,19 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_dt
             ld c, 15
             call hud_q
-            ld de, HUDCOLON
             ldh a, [hud_tr]
             and a
+            ld a, [gmode]                   ; (a trial's: both ':' in one)
+            jr nz, .tr
+            and a
+            ld de, HUDCOLON
             jr z, .tc
+            ld de, SPR_COL2
+            jr .tc
+.tr:        and a
             ld de, HUDCOLR
+            jr z, .tc
+            ld de, SPR_COL2R
 .tc:        ld c, 23
             call hq_put
             ld hl, hud_dt + 2
@@ -1493,6 +1533,9 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_dt + 4
             ld c, 39
             call hud_q
+            ld a, [gmode]
+            and a
+            call nz, hud_hh
             ld a, $27                       ; the rings: icon at (15, 31), 3 digits from 23 (the HUD's
             call og8                        ;   palette again after the time's red)
             ld [hud_pal], a
@@ -1514,8 +1557,8 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld c, 15
             call hq_put
             ld a, [hud_red]
-            and a
-            jr z, .nr
+            dec a
+            jr nz, .nr
             ld a, $28
             call og8
             ld [hud_pal], a
@@ -1528,7 +1571,9 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld hl, hud_dr + 4
             ld c, 39
             call hud_q
-            xor a
+            ld a, [gmode]                   ; (no lives in a trial)
+            and a
+            jp nz, hud_go
             ld [hud_pal], a                 ; the lives: icon (15, 140), the count at 27; palette id 0
             ld a, 140                       ;   (Sonic's part 1: GBC OBJ palette 0)
             ld [o_sy], a
@@ -1539,6 +1584,30 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld c, 27
             call hud_q
             jp hud_go
+; a trial's hundredths (ShowHUD_TimeMS; FramesToTimeBCD: the step in the second x 3), at 55 and 63; at 10 minutes 99
+hud_hh:     ld a, [lvl_time]
+            sub low(18000)
+            ld a, [lvl_time + 1]
+            sbc high(18000)
+            ld l, 99
+            jr nc, .h
+            ld a, [hud_fr]
+            ld l, a
+            add a, a
+            add a, l
+            ld l, a
+.h:         ld h, 0
+            ld c, 10
+            call div16
+            push af
+            ld a, l
+            call hud_tdp
+            ld c, 55
+            call hq_put
+            pop af
+            call hud_tdp
+            ld c, 63
+            jp hq_put
 ; the request for the sprite at [HL] at x C
 hud_q:      ld a, [hl+]
             ld e, a
@@ -1586,7 +1655,13 @@ hud_tm:     ld a, [lvl_time]
             ld a, l
             cp 10
             jr c, .m
-            ld a, 9
+            ld a, [gmode]                   ; (a trial's time over: 9:59:99)
+            and a
+            jr z, .m9
+            pop af
+            ld a, 59
+            push af
+.m9:        ld a, 9
 .m:         call hud_tdp
             ld hl, hud_dt
             call hud_st
@@ -1627,6 +1702,9 @@ hud_rg:     ld a, [hud_red]
             ld [hud_rk], a
             ld a, h
             ld [hud_rk + 1], a
+            ld a, b
+            cp 2
+            jr z, .ok
             ld c, 100
             call div16
             push af
@@ -1647,6 +1725,17 @@ hud_rg:     ld a, [hud_red]
             pop af
             call hud_dgp
             ld hl, hud_dr + 4
+            jr hud_st
+.ok:        ld de, SPR_OK                   ; (OK!: its pieces)
+            ld hl, hud_dr
+            call hud_st
+            inc hl
+            inc de
+            inc de
+            call hud_st
+            inc hl
+            inc de
+            inc de
             jr hud_st
 ; the lives' digit when they changed
 hud_lv:     ld a, [lives]
@@ -3638,7 +3727,8 @@ w_dinit:    ld hl, $81
             jp o_putspr
 
 ; ---- Obj0D: a puzzle part (Obj0D_Load; story mode). Entry +6: its number; gone when found already
-ngp_3D70D4: call o_ent
+ngp_3D70D4: call tr_gone
+            call o_ent
             ld a, [t_ent + 6]
             call puz_chk
             jr z, .new
@@ -3701,7 +3791,8 @@ ring_sparkle:
 ; with 50 its palette ($1B), drawn and touchable (WaitClear); from the act's clear on (GetClearTime: the signpost's
 ; DoActClear, lvl_state 2) 30 steps more (Show), then 30 steps shown by the bits of +3E shifted out (Flicker),
 ; then gone for good. Touched (DoSSRingWarp): the special stage's sound ($A5), the ring's sparkles
-ngp_3DB098: ld de, $9AA4                    ; (+3E: the flicker's bits $E3999AA4)
+ngp_3DB098: call tr_gone
+            ld de, $9AA4                    ; (+3E: the flicker's bits $E3999AA4)
             ld a, $3E
             call os16
             ld de, $E399

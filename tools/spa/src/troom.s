@@ -1392,6 +1392,20 @@ bd_ram_end:
 
 ; ==== the rooms
 ; the Trial Room (scr.s room_sel), back at Room Select with B
+; back from a trial's act (scr.s tra_go): cleared (its time kept: sav_trt) or not
+tra_main:   ld a, [cur_level]
+            add a, LVL_BASE
+            ld [tm_act], a
+            ld a, [gmode]
+            and 3
+            dec a
+            ld [tm_mode], a
+            xor a
+            ld [gmode], a
+            call tm_get
+            ld a, [tm_mode]
+            ld b, a
+            jr trm_go.m
 trm_go:     call tm_get
             ld b, 0
 .m:         ld d, 0
@@ -1910,8 +1924,11 @@ tm_dtl:     xor a
             jr .l
 .ch:        dec [hl]
             jr nz, .l
-            call bd_out
-            jp bd_close
+            call bd_out                     ; the act (r08: SetGameMode, AddObject LoadLevel)
+            call bd_close
+            xor a
+            ld [gm_from], a
+            jp tm_play
 .bk:        ld hl, $81
             call snd_play
             jp bd_out
@@ -2133,6 +2150,15 @@ tm_diff:    ld a, [tm_gl]
             daa
             ld [tm_gl + 2], a
             ret
+; the act tm_act played in the mode tm_mode (not back here: scr.s tra_go, tra_main)
+tm_play:    ld a, [tm_act]
+            ld [cur_level], a
+            ld a, [tm_mode]
+            inc a
+            ld [gmode], a
+            ld hl, trm_play
+            ld a, SCR_BANK
+            jp far_call
 ; HL = the act A's five best (tm_mode), in the save's copy
 tm_t5:      ld b, a
             ld a, [tm_mode]
@@ -2182,6 +2208,25 @@ trm_ci:     incbin_bytes TRM_CI
 trm_cb:     incbin_bytes TRM_CB
 trm_fr:     incbin_bytes TRM_FR
 trm_mv:     incbin_bytes TRM_MV
+; (tend.s) the goals of act B (+ 14: ADVANCED's) at DE
+tm_gls:     ld a, b
+            add a, a
+            add a, b
+            add a, a
+            add a, a
+            ld c, a
+            ld b, 0
+            jr nc, .c
+            inc b
+.c:         ld hl, trm_goal
+            add hl, bc
+            ld b, 12
+.l:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .l
+            ret
 trm_goal:   incbin_bytes TRM_GOAL
 trm_topd:   incbin_bytes TRM_TOPD
 trm_dtld:   incbin_bytes TRM_DTLD

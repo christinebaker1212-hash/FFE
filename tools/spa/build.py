@@ -77,6 +77,7 @@ OBJ5B = 249                                       # Last Utopia's bad ending in 
 CHAOSB = 247                                    # Chaotic Space (chaos.py, chaos.s)
 MOVB = 248                                       # the endings' and the docking's player (mov.s; movie.py)
 TROOMB = 240                                     # the Trial Room (troom.s)
+TRIAL_B = range(241, 247)                         # its cards at the acts' ends (results.py pack_trial, tend.s)
 TROOM_BANK0 = 501                                # its boards' tiles, all their phases, and the rest (trialroom.py): to 511
 OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
@@ -439,6 +440,52 @@ def bow_code(flags, syms):
     return bytes(a)
 
 
+TRIAL_CARDS = {}                                    # {level: its Trial Room card (results.py pack_trial), at $4000}
+
+
+def card_ends():
+    """banks of code with room at their end for the Trial Room's cards: from where"""
+    return {OBJ5B: 0xF00, VOICEB: 0x1D00}
+
+
+def trial_cards(lb, hdr_banks, first):
+    """the Trial Room's cards into banks TRIAL_B and the ends of card_ends()'s (each at a multiple of 256; its addresses
+    moved there); in the level's header(s) $4059 the page, the bank"""
+    room = {k: 64 for k in TRIAL_B}                 # (pages; they fit only just: searched)
+    room.update({k: 64 - (v >> 8) for k, v in card_ends().items()})
+    todo = sorted(((-(-len(d) // 256), i) for i, d in TRIAL_CARDS.items()), reverse=True)
+
+    def place(n):
+        if n == len(todo):
+            return {}
+        tried = set()
+        for k in sorted(room, key=lambda k: room[k]):
+            if room[k] >= todo[n][0] and room[k] not in tried:
+                tried.add(room[k])
+                at = 64 - room[k]
+                room[k] -= todo[n][0]
+                r = place(n + 1)
+                if r is not None:
+                    return dict(r, **{str(todo[n][1]): (k, at << 8)})
+                room[k] += todo[n][0]
+    pl = place(0)
+    assert pl, 'the Trial Room\'s cards: no room for %s pages' % [n for n, _ in todo]
+    for i, d in sorted(TRIAL_CARDS.items()):
+        k, at = pl[str(i)]
+        d = bytearray(d)
+        for n in range(d[0]):                       # (the pictures' tiles, their numbers, their cells)
+            o = 0x200 + 10 * n
+            assert d[o] == 0
+            for p in (1, 4, 6):
+                d[o + p + 1] += at >> 8
+        lb.setdefault(k, bytearray(0x4000))[at:at + len(d)] = d
+        hb = hdr_banks[i - first]
+        for h in {hb} | ({lb[hb][0x58]} if i == boss.END_LEVEL else set()):
+            v = bytearray(lb[h])
+            v[0x59], v[0x5A] = 0x40 + (at >> 8), k
+            lb[h] = v
+
+
 def level_banks(rom, index, bank0, hb):
     """{bank: 16 KB} for one level and the info line (cached in build/spa_cache by the ROM and the
     converter's sources; the bank numbers are relative inside the cache); the boss's data goes to
@@ -467,6 +514,8 @@ def level_banks(rom, index, bank0, hb):
         os.makedirs(cdir, exist_ok=True)
         pickle.dump((rel, info, n, start, loc), open(cf, 'wb'))
     banks = {}
+    rel = dict(rel)
+    TRIAL_CARDS[index] = rel.pop(2000)
     nb = sum(1 for k in rel if k >= 1000)
     hk = [0] + ([rel[0][0x58]] if rel[0][0x58] != 0xFF else [])     # (the header; Last Utopia: the bad ending's too)
     for h0 in (rel[k] for k in hk):
@@ -887,6 +936,9 @@ def _level_banks(rom, index, bank0):
     for j, v in rb.items():
         banks[rk + j] = v
     hdr[0x55] = rk - 1000 if rb else 0xFF
+    tr = results.pack_trial(rom, L, index, LVLOBJLIST)      # (the Trial Room's card: placed by main, trial_cards)
+    assert list(tr) == [0]
+    banks[2000] = tr[0]
     if hdr[0x58] != 0xFF:
         banks[hdr[0x58]][0x54:0x56] = hdr[0x54:0x56]
     banks[bank0] = hdr
@@ -1346,6 +1398,28 @@ def pause_data(rom):
     return out
 
 
+def pause_duel(rom):
+    """the trials' pause box (LoadPause_Duel): 5 rows; its tiles (the small font's space, the cursor, then its texts'
+    letters), then its map: a tile's number for each of the 20 x 5 cells (TRY AGAIN on the 2nd row, RETIRE on the
+    4th, both from cell 6; the cursor's place cell 4)"""
+    font = rom.tiles(0x240ECA - 0x200000, 11)                     # SmallFnt_Cursr: the cursor, the letters, 8 the space
+    used, cells = [8, 0], [0] * 100
+    for row, a in ((1, 0x23BC86), (3, 0x23BC90)):
+        o, x = a - 0x200000, 6
+        while rom.b[o]:
+            if rom.b[o] not in used:
+                used.append(rom.b[o])
+            cells[20 * row + x] = used.index(rom.b[o])
+            o, x = o + 1, x + 1
+    out = b''
+    for c in used:
+        for row in font[c]:
+            out += bytes([sum((v & 1) << (7 - x) for x, v in enumerate(row)),
+                          sum((v >> 1) << (7 - x) for x, v in enumerate(row))])
+    assert len(used) == 10
+    return out + bytes(cells)
+
+
 def cc_tabs(rom):
     """Cosmic Casino's objects' tables (objcc.s), from the owner's ROM"""
     r = lambda a, n: bytes(rom.b[a - 0x200000:a - 0x200000 + n])
@@ -1531,6 +1605,8 @@ def main():
         lb.update(b)
         hdr_banks.append(nxt)
         nxt = nxt2
+    trial_cards(lb, hdr_banks, first)
+    cards5 = {k: lb.pop(k) for k in card_ends() if k in lb}
     convert.TRAJ.clear()                            # (the last level's cycle tags: not for the screens)
     from concurrent.futures import ProcessPoolExecutor
     lines = bytes(sonic.coll_lines(rom))
@@ -1599,7 +1675,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1621,7 +1697,8 @@ def main():
     nxt += len(chunks)
     lol = [rom.u32(LVLOBJLIST + 4 * min(i, 12)) for i in ([first] if only else range(14))]     # (13: none, card.s)
     syn = sonic.synth_sprites(rom)
-    syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
+    hk = sonic.hud_keys(rom)
+    syms = {'SPR_COL2': hk[0], 'SPR_COL2R': hk[1], 'SPR_OK': hk[2], 'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
@@ -1657,7 +1734,7 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= CHAOSB, 'the low banks: %d' % nxt
+    assert nxt <= TROOMB, 'the low banks: %d' % nxt
     part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
     mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
                           lambda: movie.build(rom, [298, 299, 335] + list(range(hb, TROOM_BANK0)), part))    # the endings (mov.s)
@@ -1684,6 +1761,7 @@ def main():
     syms['OBJ4B'] = OBJ4B
     syms['OBJ5B'] = OBJ5B
     syms['MOVB'] = MOVB
+    syms.update(results.trial_text(rom))
     syms['CHAOSB'] = CHAOSB
     syms.update(csyms)
     syms['VOICEB'] = VOICEB
@@ -1732,6 +1810,7 @@ def main():
         syms['SSR_' + k.upper()] = v
     syms['SSR_B'] = SSR_B & 255
     syms['PZ_DAT'] = pause_data(rom)
+    syms['PZ_DATD'] = pause_duel(rom)
     syms['SSR_NT'] = srn
     syms['SS_OSZ'] = rom.b[0x1C9FEA:0x1C9FEA + 24]                 # SSObjSizes (depth limit, size)
     syms['SS_RING'] = ss_ring_sprites(rom)
@@ -1855,6 +1934,10 @@ def main():
         banks[k] = d
     for k, v in lb.items():
         banks[k] = bytearray(v)
+    for k, v in cards5.items():
+        d, a = bytes(banks[k]), card_ends()[k]
+        assert not any(d[a:]), 'bank %d: code over the Trial Room\'s cards' % k
+        banks[k] = bytearray(d[:a].ljust(a, b'\0') + v[a:0x4000])
     for k, d in enumerate(cbanks):
         banks[coll_bank + k] = bytearray(d)
     for k, c in enumerate(chunks):

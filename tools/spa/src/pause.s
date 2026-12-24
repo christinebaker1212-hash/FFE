@@ -11,16 +11,24 @@ section bank CARDB, ssr_end
 ; priority over the sprites, and BG palette 7 swapped for the box's colours (the level's plane-2 palette 0:
 ; white, grey, black) in the H-Blank before line 64 and back after line 87.
 
-PZ_SAV     = $D600                  ; (WRAM 2: the card's / the act results' room, unused while the level plays)
-PZ_PAL     = $D670                  ; the slots' tiles as they were (7 x 16), palette 7 as it was
+PZ_SAV     = $D700                  ; (WRAM 2: the card's / the act results' room, unused while the level plays)
+PZ_PAL     = $D670                  ; (PZ_SAV: the slots' tiles as they were, 7 or 10 x 16); palette 7 as it was
 PZ_BOX     = $D678                  ; the box's palette
-PZ_SL      = $D680                  ; the 7 slots: tile, attribute bank bit (8: VRAM bank 1)
+PZ_SL      = $D680                  ; the slots: tile, attribute bank bit (8: VRAM bank 1)
 PZ_BM      = $D6A0                  ; the slots the screen's cells use (512 bits)
 PZ_K       = $D6E0                  ; (scratch)
 PZ_T       = $D6E1
 PZ_RAM     = $D800                  ; the line interrupt's copy
-PZ_Y0      = 64                     ; the box's lines
-PZ_Y1      = 87
+PZ_N       = $D6E2                  ; the box (pz_sty / pz_dul, 7 bytes): its slots, its map's cells, its first line,
+PZ_CN      = $D6E3                  ;   its last, its tiles, its map (duel only)
+PZ_Y0      = $D6E4
+PZ_Y1      = $D6E5
+PZ_TI      = $D6E6
+pz_hf      = $D6E8                  ; (the step's half)
+pz_cr      = $D6E9                  ; Pause_SelEntry
+; The trials' box (LoadPause_Duel, PauseMenu_Duel, PModeDuel_Confirm): five rows (the timer at line 57), TRY AGAIN and
+; RETIRE; up / down (sound $85) go round, A (sound $84): 40 steps, the cursor flashing, black over the last 15 (the
+; story's fade, bgc.s fd_step), then the act again or its end (byte_67D3 5 / 6)
 pz_isr     = PZ_RAM + pzisr - pzram
 
 ; game.s game_loop, after the step's wait for its V-Blank: Option pressed -> the pause, until pressed again
@@ -184,9 +192,19 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             inc d
             dec b
             jr nz, .r
-            ld hl, PZ_BM                    ; the first 7 slots none of them uses
+            ld hl, pz_sty                   ; (the box: the story's or the trials')
+            ld a, [gmode]
+            and a
+            jr z, .bx
+            ld hl, pz_dul
+.bx:        ld de, PZ_N
+            ld bc, 6
+            call memcpy
+            ld hl, PZ_BM                    ; the first slots none of them uses
             ld de, PZ_SL
-            ld bc, 7 << 8                   ; (B to find, C the tile)
+            ld a, [PZ_N]
+            ld b, a                         ; (B to find, C the tile)
+            ld c, 0
 .fy:        ld a, l
             sub low(PZ_BM)
             and 32
@@ -234,9 +252,12 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ld e, a
             ld d, high(PZ_SAV)              ; (PZ_SAV + 16 k)
             push hl
-            ld hl, pz_dat + 8
-            ld b, 0
             ld c, a
+            ld hl, PZ_TI
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld b, 0
             add hl, bc
             ld b, h
             ld c, l
@@ -264,52 +285,42 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ldh [rVBK], a
             ld hl, PZ_K
             inc [hl]
-            ld a, [hl]
-            cp 7
-            jr c, .t
-            ldh a, [map_bk]                 ; the window's cells: rows 0-2 of the hidden map
+            ld a, [PZ_N]
+            cp [hl]
+            jr nz, .t
+            ldh a, [map_bk]                 ; the window's cells: rows 0-2 (0-4) of the hidden map
             ld h, a
             ld l, 0
-            ld d, 0                         ; (D the row, E the column)
-.wr:        ld e, 0
-.wc:        xor a                           ; (the cell's tile: the space, PAUSE's six in the middle row's 7-12)
-            dec d
-            jr nz, .w0
-            ld a, e
-            sub 6
-            jr c, .w1
+            ld d, 0                         ; (D the cell)
+.wc:        ld e, 0                         ; (its tile: the space, PAUSE's six in the middle row's 7-12)
+            ld a, [gmode]
+            and a
+            jr nz, .wd
+            ld a, d
+            sub 26
             cp 7
-            jr c, .w0b
-.w1:        xor a
-            jr .w0b
-.w0:        xor a
-.w0b:       inc d
-            add a, a
-            add a, low(PZ_SL)
+            jr nc, .w0
+            ld e, a
+            jr .w0
+.wd:        ld a, low(pz_datd + 160)        ; (the trials': its map)
+            add a, d
             ld c, a
-            ld b, high(PZ_SL)
-            call pz_vw
+            ld a, high(pz_datd + 160)
+            adc a, 0
+            ld b, a
             ld a, [bc]
-            ld [hl], a
-            inc bc
-            ld a, 1
-            ldh [rVBK], a
-            ld a, [bc]
-            or $87                          ; (priority, palette 7)
-            ld [hl+], a
-            xor a
-            ldh [rVBK], a
-            ei
-            inc e
-            ld a, e
+            ld e, a
+.w0:        call pz_cel
+            inc d
+            ld a, l
+            and 31
             cp 20
-            jr c, .wc
+            jr nz, .wn
             ld bc, 12
             add hl, bc
-            inc d
-            ld a, d
-            cp 3
-            jr c, .wr
+.wn:        ld a, [PZ_CN]
+            cp d
+            jr nz, .wc
             ld e, 0                         ; palette 7 as it is
             ld hl, PZ_PAL
 .pl:        call pz_vw
@@ -337,8 +348,13 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ld de, stat_vec
             ld bc, pzent_end - pzent
             call memcpy
-            ld a, PZ_Y0
+            ld a, [PZ_Y0]
             ldh [rWY], a
+            xor a
+            ld [pz_cd], a
+            ld [pz_cr], a
+            ld [pz_hf], a
+            call pz_cur
             ld a, 7
             ldh [rWX], a
             ldh a, [map_bk]
@@ -353,11 +369,19 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ldh a, [rLCDC]
             set 5, a
             ldh [rLCDC], a
-            call pz_pad
+            ld a, [gmode]
+            and a
+            jr z, .st
+            call pz_men
+            jr c, .un
+            ld a, [pz_cd]                   ; (a choice made: nothing stops it)
+            and a
+            jr nz, .lp
+.st:        call pz_pad
             ld a, b
             and a
             jr z, .lp
-            ldh a, [rLCDC]                  ; UnpauseGame: the window off, palette 7, the line interrupt, the slots
+.un:        ldh a, [rLCDC]                  ; UnpauseGame: the window off, palette 7, the line interrupt, the slots
             and $9F
             ldh [rLCDC], a
             ld a, $80 | $38
@@ -402,16 +426,153 @@ pz_go:      ld hl, $88                      ; PlaySound $88
             ldh [rHDMA5], a
             ld hl, PZ_K
             inc [hl]
-            ld a, [hl]
-            cp 7
-            jr c, .g
+            ld a, [PZ_N]
+            cp [hl]
+            jr nz, .g
             xor a
             ldh [rVBK], a
+            ld a, [pz_cd]                   ; (a trial's choice: its count over)
+            and a
+            jr nz, .ch
             ldh a, [vbl_cnt]                ; (the step goes on in this V-Blank)
             ldh [vbl_last], a
             pop af
             ldh [rSVBK], a
             ret
+.ch:        ld sp, $C800
+            xor a
+            ld [pz_cd], a
+            ld a, SCR_BANK
+            ldh [hbank], a
+            ld a, [pz_cr]                   ; byte_67D3: 5 the level from its start, 6 Game_End (scr.s tra_go)
+            ld b, a
+            ld a, 1
+            ldh [rSVBK], a
+            ld a, b
+            and a
+            jp z, level_new
+            jp title_far
+; the box's cell at HL (the next one after): its tile's slot E
+pz_cel:     ld a, e
+            add a, a
+            add a, low(PZ_SL)
+            ld c, a
+            ld b, high(PZ_SL)
+            call pz_vw
+            ld a, [bc]
+            ld [hl], a
+            inc bc
+            ld a, 1
+            ldh [rVBK], a
+            ld a, [bc]
+            or $87                          ; (priority, palette 7)
+            ld [hl+], a
+            xor a
+            ldh [rVBK], a
+            ei
+            ret
+; the trials' cursor (ShowPauseCursor) at the line pz_cr (bit 7: none shown)
+pz_cur:     ld a, [gmode]
+            and a
+            ret z
+            ld d, 0
+.l:         ld a, [pz_cr]
+            xor d
+            ld e, 0
+            jr nz, .n
+            inc e
+.n:         ld a, d                         ; (rows 1 and 3, column 4)
+            and a
+            ld l, $24
+            jr z, .a
+            ld l, $64
+.a:         ldh a, [map_bk]
+            ld h, a
+            call pz_cel
+            inc d
+            bit 1, d
+            jr z, .l
+            ret
+; a frame of the trials' menu (a step: two): carry when a choice's count is over
+pz_men:     ld hl, pz_hf
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            jr nz, .k
+            ld a, [pz_cd]                   ; the step's second frame: the fade's next step, below the box's lines
+            and a
+            ret z
+            cp $10
+            ret nc
+.w:         ldh a, [rLY]
+            ld hl, PZ_Y1
+            cp [hl]
+            jr c, .w
+            cp 143
+            jr nc, .w
+            ld hl, fd_step
+            ld a, [pz_cd]
+            cp $0F
+            jr z, .f
+            xor a                           ; (one step darker each step)
+            ldh [fd_t], a
+.f:         ld a, 2
+            call far_call
+            xor a
+            ret
+.k:         ld a, [pz_cd]
+            and a
+            jr nz, .c
+            call read_pad
+            ldh a, [pad_new]
+            ld b, a
+            bit 4, b
+            jr z, .m
+            ld hl, $84                      ; (A: the choice)
+            call snd_play
+            ld a, $28
+            ld [pz_cd], a
+            and a
+            ret
+.m:         ld a, b                         ; (up / down: round)
+            and $0C
+            ret z
+            ld hl, pz_cr
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            ld hl, $85
+            call snd_play
+            call pz_cur
+            and a
+            ret
+.c:         ld hl, fd_vbl                   ; PModeDuel_Confirm (the V-Blank: the fade's palettes)
+            ld a, [pz_cd]
+            cp $0F
+            jr nc, .c1
+            ld a, 2
+            call far_call
+.c1:        ld hl, pz_cr
+            ld a, [pz_cd]
+            rra
+            jr c, .c2
+            set 7, [hl]
+.c2:        call pz_cur
+            ld hl, pz_cr
+            res 7, [hl]
+            ld hl, pz_cd
+            ld a, [hl]
+            dec a
+            jr z, .e
+            ld [hl], a
+            and a
+            ret
+.e:         scf                             ; (pz_cd 1: a choice)
+            ret
+pz_sty:     db 7, 60, 64, 87                ; (the NGPC's timers at lines 65 and 57)
+            dw pz_dat + 8
+pz_dul:     db 10, 100, 56, 95
+            dw pz_datd
 
 ; ---- the special stage's pause (ShowPause_Spc: its box on plane 1, which the NGPC does not show over the tube:
 ; the stage stops with its sound, the music goes on): ss.s ss_run after the step's wait
@@ -464,11 +625,13 @@ pzisr:      ldh a, [rLYC]
             push bc
             push de
             push hl
-            cp PZ_Y0 - 1
+            ld b, a
+            ld a, [PZ_Y1]
+            ld c, a
+            cp b
             ldh a, [rLCDC]
             ld hl, PZ_BOX
-            ld c, PZ_Y1
-            jr z, .p
+            jr nz, .p
             res 5, a
             ld hl, PZ_PAL
             ld c, HUD_BOT
@@ -510,7 +673,8 @@ pzisr:      ldh a, [rLYC]
 .top:       ldh a, [rLCDC]
             set 0, a
             ldh [rLCDC], a
-            ld a, PZ_Y0 - 1
+            ld a, [PZ_Y0]
+            dec a
             ldh [rLYC], a
             xor a                           ; (the sound's banks: 0-255; cur_rbh)
             ld [MBC5_BANKH], a
@@ -594,8 +758,10 @@ soft_rst:   ld sp, $C800
             jp start
 
 pz_dat:     incbin_bytes PZ_DAT             ; the box's palette (8 bytes), its 7 tiles
+pz_datd:    incbin_bytes PZ_DATD            ; the trials' box's 10 tiles, its map
 pz_end:
 
 section wram, $C1FC                 ; (after obj2.s's section at $C1EC)
 pz_prv:     ds 1                            ; Start held at the last look
+pz_cd:                                      ; Pause_Cntdown: the trials' choice's steps left (0: none made)
 pz_req:     ds 1                            ; a press waiting for a map copy to end

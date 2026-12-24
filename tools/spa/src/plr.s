@@ -4988,7 +4988,9 @@ sup_chk:    ld hl, sup_jf
             and $30
             jr z, .no
             ld a, [SUP_ON]
-            ld hl, dm_on                    ; (not in the demo)
+            ld hl, dm_on                    ; (not in the demo, not in a trial)
+            or [hl]
+            ld hl, gmode
             or [hl]
             ld hl, death
             or [hl]

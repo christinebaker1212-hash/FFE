@@ -801,8 +801,9 @@ lvl_state:  ds 1
 g_timer:    ds 2                            ; GlobalTimer
 ctr_a:      ds 2                            ; word_6930, word_6932
 ctr_b:      ds 2
-prof_i:     ds 1
-prof_r:     ds 1
+gmode:      ds 1                            ; bits 0-1 GameMode: 0 the story, 1 TIME TRIAL, 2 ADVANCED (the Trial Room's:
+                                            ;   troom.s, tend.s); bit 7: its times done with (tend.s)
+gm_from:    ds 1                            ; where the trial began: 0 the act's details, 1 the best times
 rc_r:       ds 1
 rc_c:       ds 1
 rc_n:       ds 1
@@ -813,7 +814,9 @@ opt_lives:  ds 1                            ;   LifeCntOption (1, 3, 5)
 opt_apo:    ds 1                            ;   AutoPowerOff (1 on)
 
 section wram, $C4D8                 ; (after AN_CMD; it lay over ospr.s's HUD variables at $C1C8)
-prof_t:     ds 36                           ; (test builds' stage times)
+prof_t:     ds 34                           ; (test builds' stage times)
+prof_i:     ds 1
+prof_r:     ds 1
 
 section wram, $C4FC                 ; (the level's RAM, cleared at each load; IDBUF from $C500)
 co_st:      ds 1                            ; pre_run's coroutine: 0 none, 1 running, 2 stopped, 3 running again

@@ -410,7 +410,27 @@ def synth_sprites(rom):
     split = xs[gap]
     return [(last + 2, cut_cells({k: v for k, v in px.items() if k[0] < split}, True)),
             (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))] + [
-                (last + 6 + 2 * i, cut_cells(px)) for i, (_, _, px) in enumerate(boss6_masked(rom))]
+                (last + 6 + 2 * i, cut_cells(px)) for i, (_, _, px) in enumerate(boss6_masked(rom))] + [
+                    (k, cut_cells(px)) for k, px in zip(hud_keys(rom), hud_px(rom))]
+
+
+# the trials' HUD (objs.s hud_*): the time's two ':' as one sprite (the HUD's ten places: no eleventh), white and red;
+# OK! (Spr_002C_03D6) in three pieces for the ring digits' places
+HUD_COLON, HUD_COLR, HUD_OK = 0x02D2, 0x03D0, 0x03D6
+
+
+def hud_keys(rom):
+    k = collection_offsets(rom)[-1] + 6 + 2 * len(boss6_masked(rom))
+    return [k + 2 * i for i in range(5)]
+
+
+def hud_px(rom):
+    out = []
+    for s in (HUD_COLON, HUD_COLR):
+        px = sprite_px(rom, s)
+        out.append({(x + d, y): v for (x, y), v in px.items() for d in (0, 24)})
+    ok = sprite_px(rom, HUD_OK)
+    return out + [{(x - 8 - 8 * k, y): v for (x, y), v in ok.items() if (x - 1) // 8 == k} for k in range(3)]
 
 
 # Last Utopia's boss (boss.py Utopia): the sprites that go with it lie behind its tile map on the NGPC (their priority

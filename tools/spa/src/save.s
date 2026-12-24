@@ -241,6 +241,217 @@ sav_get:    call sav_on
             dec b
             jr nz, .p
             jp sav_off
+; ---- the trials' times (hundredths, seconds, minutes, packed decimal)
+; the act's time (lvl_time: 30 steps a second; FramesToTimeBCD) -> E, D, C
+tim_bcd:    ld a, [lvl_time]
+            ld e, a
+            ld a, [lvl_time + 1]
+            ld d, a
+            ld bc, 0
+.m:         ld a, e
+            sub low(1800)
+            ld l, a
+            ld a, d
+            sbc high(1800)
+            jr c, .s
+            ld d, a
+            ld e, l
+            inc c
+            jr .m
+.s:         ld a, e
+            sub 30
+            ld l, a
+            ld a, d
+            sbc 0
+            jr c, .h
+            ld d, a
+            ld e, l
+            inc b
+            jr .s
+.h:         ld a, e                         ; (the step in the second x 3)
+            add a, a
+            add a, e
+            call .d
+            ld e, a
+            ld a, b
+            call .d
+            ld d, a
+            ret
+.d:         ld h, 0
+.t:         sub 10
+            jr c, .u
+            inc h
+            jr .t
+.u:         add a, 10
+            swap h
+            or h
+            ret
+; the best time of act E in mode B (0 TIME TRIAL, 1 ADVANCED) -> E, D, C
+sav_tt:     call sav_on
+            call sv_ttp
+            ld e, [hl]
+            inc l
+            ld d, [hl]
+            inc l
+            ld c, [hl]
+            jp sav_off
+; HL = its place in the save (the RAM on)
+sv_ttp:     ld a, b
+            and a
+            ld a, SV_TT
+            jr z, .t
+            ld a, SV_ADV
+.t:         add a, e
+            add a, e
+            add a, e
+            add a, e
+            ld l, a
+            ld h, high(SV_A)
+            ret
+; act E of mode B over (SaveActResult: SaveTrialTime, SaveTop5Time): its time the best one if below it, and among the
+; five best with the player's name -> A its place (0-4; 5: not among them)
+sav_trt:    push bc
+            push de
+            call tim_bcd
+            ld hl, rs_t1
+            ld [hl], e
+            inc hl
+            ld [hl], d
+            inc hl
+            ld [hl], c
+            pop de
+            pop bc
+            call sav_on
+            call sv_ttp
+            push de
+            ld de, rs_t1
+            call .lt
+            pop de
+            jr nc, .t
+            push bc
+            push de
+            ld de, rs_t1
+            ld c, 3
+            call .cp
+            pop de
+            pop bc
+.t:         ld a, b                         ; the act's five (20 bytes each: the name, the time)
+            and a
+            ld a, e
+            jr z, .a
+            add a, 14
+.a:         ld hl, SV_A + SV_TOP
+            ld bc, 100
+            and a
+            jr z, .p
+.m:         add hl, bc
+            dec a
+            jr nz, .m
+.p:         ld b, 0                         ; B: the place: after those below it
+.k:         push hl
+            ld de, 16
+            add hl, de
+            ld de, rs_t1
+            call .ge
+            pop hl
+            jr nc, .in
+            ld de, 20
+            add hl, de
+            inc b
+            ld a, b
+            cp 5
+            jr nz, .k
+            jr .w
+.in:        push bc                         ; the ones from there on down one (the last is dropped)
+            push hl
+            ld a, 4
+            sub b
+            jr z, .n
+            ld c, a                         ; (20 x those, from the end)
+            add a, a
+            add a, a
+            add a, c
+            add a, a
+            add a, a
+            ld c, a
+            ld b, 0
+            add hl, bc
+            ld d, h
+            ld e, l
+            ld a, e
+            add a, 20
+            ld e, a
+            jr nc, .nd
+            inc d
+.nd:        dec hl
+            dec de
+            ld a, [hl]
+            ld [de], a
+            dec c
+            jr nz, .nd
+.n:         pop hl
+            ld de, SV_A + SV_NAME           ; the name (InitSRAMData's before one is given: SONIC), the time
+            ld a, [de]
+            and a
+            jr nz, .nn
+            ld de, sv_son
+.nn:        ld c, 16
+            call .cp
+            ld de, rs_t1
+            ld c, 3
+            call .cp
+            ld [hl], 0
+            pop bc
+.w:         push bc
+            call sv_commit
+            call sav_off
+            pop bc
+            ld a, b
+            ret
+.cp:        ld a, [de]
+            inc de
+            ld [hl+], a
+            dec c
+            jr nz, .cp
+            ret
+; carry: the time at DE below the one at HL (.lt) / the one at HL below that at DE (.ge); HL, DE kept
+.lt:        push hl
+            push de
+            push bc
+            ld b, 3
+            and a
+.l:         ld a, [hl+]
+            ld c, a
+            ld a, [de]
+            inc de
+            sbc a, c
+            dec b
+            jr nz, .l
+            jr .r
+.ge:        push hl
+            push de
+            push bc
+            ld b, 3
+            and a
+.g:         ld a, [de]
+            ld c, a
+            inc de
+            ld a, [hl+]
+            sbc a, c
+            dec b
+            jr nz, .g
+.r:         pop bc
+            pop de
+            pop hl
+            ret
+sv_son:     db "SONIC", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+; the difficulty and Time Over as the player set them (a trial has its own)
+sav_opt:    call sav_on
+            ld a, [SV_A + SV_DIF]
+            ld [opt_diff], a
+            ld a, [SV_A + SV_TMO]
+            ld [opt_tmo], a
+            jp sav_off
 ; the settings, the emeralds and the puzzle's parts into the save (SaveConfigData)
 sav_cfg:    ld b, 0
 sav_cfb:    call sav_on
@@ -289,7 +500,10 @@ mv_seen:    call sav_on
 
 ; ---- after an act (Game_ActResult; game.s game_loop): the parts found kept, the save (SaveActResult: the next level,
 ; the highest of them), the special stage if won and the save again (Game_AfterSS); cur_level the next one
-act_done:   ld a, [dm_on]
+act_done:   ld a, [gmode]                   ; (a trial: back to its room, scr.s tra_go)
+            and a
+            jp nz, title_far
+            ld a, [dm_on]
             and a
             jr nz, .nx
             ld a, 1

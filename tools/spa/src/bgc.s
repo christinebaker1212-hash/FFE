@@ -293,7 +293,15 @@ fd_step:    ldh a, [fd_f]
             ld hl, FD_BUF
             ld c, 64
             call fd_dk
-            ldh a, [rs_mc]                  ; the act results' line colours (WRAM 2 RS_EV: 24 bytes a record, P's
+            ld a, [pz_cd]                   ; (a trial's pause, pause.s: palette 7 and the box's)
+            and a
+            jr z, .np
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, $D670                    ; (PZ_PAL, PZ_BOX)
+            ld c, 8
+            call fd_dk
+.np:        ldh a, [rs_mc]                  ; the act results' line colours (WRAM 2 RS_EV: 24 bytes a record, P's
             and a                           ;   4 colours at +4, Q's at +13; kinds 0 and $10; the end: line $FF)
             jr z, .nr
             ld a, 2
@@ -683,10 +691,14 @@ dth_step:
             ld hl, dth_t
             dec [hl]
             jr nz, .nc
+            ld a, [gmode]                   ; (never GAME OVER in a trial)
+            and a
+            jr nz, .tr
             ld a, [lives]
             bit 7, a
             ld bc, $01D2                    ; (B: GAME OVER, C: 210 steps)
             jr nz, .tx
+.tr:
             ld a, [death]
             cp 2
             jr nz, .fade
@@ -737,7 +749,15 @@ dth_step:
             ld [dth_st], a
             jr .nc
 .s4:        call dth_spr
-            jp fd_step
+            call fd_step
+            ret nc
+            ld a, [gmode]                   ; (a trial: back to its room, scr.s tra_go)
+            and a
+            jr z, .r
+            ld a, $80
+            ld [lives], a
+.r:         scf
+            ret
 ; the death text's requests (WRAM 4 SPRQ, as objects' o_putspr; no object: they stand on the screen). GAME OVER as
 ; its two words (build.py / sonic.py synth_sprites: 11 cells on a line), told apart for objs.s sp_ovf by the
 ; object number's parity (bits 3-7 of the palette byte: $1E, $1F)
@@ -1413,7 +1433,21 @@ pinv_b:     ld a, [drn]
             ld l, $3F
 .g:         call snd_group
             jp snd_play
-xlife_b:    ld hl, lives
+; the rings at a level's start -> A: 50 with the title code (scr.s t_code), not in the demo, not in a trial
+ring_st:    ld a, [dm_on]
+            ld hl, gmode
+            or [hl]
+            ld a, 0
+            ret nz
+            ld a, [ss_emr]
+            add a, a
+            sbc a                           ; (bit 7: $FF)
+            and 50
+            ret
+xlife_b:    ld a, [gmode]                   ; (DoExtraLife: not in a trial)
+            and a
+            ret nz
+            ld hl, lives
             inc [hl]
             ld a, [drn]
             dec a

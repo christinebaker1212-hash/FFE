@@ -33,6 +33,8 @@ RS_EVP     = $DDB3                 ; the next event (2)
 RS_CX8     = $DDB5                 ; the camera's cell column, row (& 31)
 RS_CY8     = $DDB6
 RS_RB      = $DDB7                 ; the first bank (low byte; 256 +)
+RS_BP      = $DDD6                 ;   and its page (then RS_HB: rs_cp)
+RS_HB      = $DDD7                 ; 1: banks 256 +, 0: a trial's card (banks below 256)
 RS_K1      = $DDB9                 ; the pool's first slot in VRAM bank 1 (its number; the pool in slot order)
 RS_UQ      = $DDBA                 ; the pictures whose tiles are queued
 RS_QN      = $DDBB                 ; the tile runs still to upload (rsvbl), their ROM bank (256 +), the next's place
@@ -67,12 +69,26 @@ RS_DP      = $DDC9                 ; the next digit's entry (low byte)
 RS_PH      = $DDCA                 ; (rsoam: the record's phase)
 RS_TT      = $DEA0                 ; the time limits (to $FFFF), then at + 32 the bonus entries (bonus, step)
 RS_ST      = $DF00                 ; a picture's record (10 bytes)
-RS_DGA     = $DF10                 ; the digits' lists (a count, then up to 17 OAM entries: y, x, tile, attribute)
-RS_DGB     = $DF58
-RS_OW      = $DFA0                 ; the frame's OAM plan: the entries the digits take (low bytes)
-RS_DT      = $DFC0                 ; the digits' tiles (8x16 pairs: the glyph, a blank tile), their VRAM banks (8: 1)
-RS_DA      = $DFCA
-RS_DN      = 17                    ; (digits at most)
+RS_DGA     = $DF10                 ; the digits' lists (a count, then up to 24 OAM entries: y, x, tile, attribute)
+RS_DGB     = $DF72
+RS_OW      = $DFD4                 ; the frame's OAM plan: the entries the digits take (low bytes)
+RS_DT      = $DFEC                 ; the digits' tiles (8x16 pairs: the glyph, a blank tile), their VRAM banks (8: 1)
+RS_DA      = $DFF6
+RS_DN      = 24                    ; (digits at most; a trial's card: letters, tend.s)
+; the Trial Room's card (tend.s)
+TE_DT      = $DEA0                 ; (WRAM 2, in RS_TT's room: the tally's tables, none here) the letters' tiles (8x16
+TE_DA      = $DEB8                 ;   pairs), their VRAM banks (8: 1; $FF none): res.s rs_digs
+TE_G       = $DED0                 ; the letters: 0 none, 1-10 the high digits, else the small font's (ASCII)
+TE_GO      = $DEE8                 ; the act's goals: platinum, gold, silver, bronze (3 bytes each: hundredths, seconds,
+TE_T       = $DEF4                 ;   minutes, packed decimal); the act's time, the best one so far, the goal of the rank
+TE_BT      = $DEF7                 ;   after the best one's
+TE_UG      = $DEFA
+TE_RK      = $DEFD                 ; the time's rank (0 platinum - 4 none)
+TE_UP      = $DEFE                 ; 1: a better rank than the best one's
+TE_BK      = $DEFF                 ; the blink's step
+TE_BP      = TE_GO                 ; (after te_calc) the blink's object palette
+TE_RT      = TE_GO + 1             ; the time's first letter in the list (te_nums)
+TE_N       = 24
 ; WRAM 7 (free on a level without a boss)
 RS_SAVE    = $D400                 ; the rows' mirror cells under the pictures (tile, attribute; 21 a row)
 
@@ -234,24 +250,49 @@ rs_cp:      ld a, 2
             ld de, RS_SEGC
             ld bc, rssegc_end - rssegc
             call memcpy
-            ld a, [lvl_bank]                ; the first bank (the level header's $4055)
+            ld a, 1                         ; the first bank (the level header's $4055, 256 +) and page
+            ld [RS_HB], a
+            ld a, $40
+            ld [RS_BP], a
             ld hl, $4055
             ld de, RS_RB
             ld bc, 1
+            ld a, [gmode]                   ; (a trial's card: $4059, the page and the bank)
+            and 3
+            jr z, .st
+            ld l, $59
+            ld de, RS_BP
+            inc c
+.st:        ld a, [lvl_bank]
             call bo_bcopy
             ld a, 2
             ldh [rSVBK], a
-            ld hl, $4000                    ; the header, the bands, the time tables
+            ld a, [gmode]
+            and 3
+            jr z, .s1
+            ld hl, RS_HB                    ; (= RS_BP + 1: the bank for now)
+            ld a, [hl]
+            ld [RS_RB], a
+            ld [hl], 0
+.s1:
+            ld l, 0                         ; the header, the bands, the time tables
+            ld a, [RS_BP]
+            ld h, a
             ld de, RS_HDR
             ld bc, $40
             ld a, [RS_RB]
             call rs_rcopy
-            ld hl, $43A0
+            ld a, [RS_BP]
+            add a, 3
+            ld h, a
+            ld l, $A0
             ld de, RS_TT
             ld bc, $60
             ld a, [RS_RB]
             call rs_rcopy
-            ld hl, $4040                    ; the events
+            ld a, [RS_BP]                   ; the events
+            ld h, a
+            ld l, $40
             ld de, RS_EV
             ld bc, $1C0
             ld a, [RS_RB]
@@ -312,12 +353,22 @@ rs_ld2:     ld a, [RS_HDR + H_SCR]
             ld [RS_PRP], a
             ld a, 4
             ldh [rSVBK], a
+            ld a, [gmode]                   ; (a trial's card: tend.s)
+            and 3
             ld hl, rs_text
             ld a, CARDB
+            jp z, obj_setprg
+            ld hl, te_text
+            ld a, MOVB
             jp obj_setprg
 
 ; TCard_Text: (the font, the lines: in the pictures) the numbers' palette; SlideIn at once
-rs_text:    ld hl, RS_HDR + H_DPAL
+rs_text:    call rs_textp
+            ld hl, rs_slide
+            ld a, CARDB
+            call obj_setprg
+            jr rs_slide
+rs_textp:   ld hl, RS_HDR + H_DPAL
             ld a, 2
             ldh [rSVBK], a
             ld a, [hl+]
@@ -338,36 +389,14 @@ rs_text:    ld hl, RS_HDR + H_DPAL
             call far_call
             pop hl
             ld a, 1
-            call o_pal
-            ld hl, rs_slide
-            ld a, CARDB
-            call obj_setprg
-            ; (fall through)
+            jp o_pal
 ; TCard_SlideIn: the bands a step; the picture; ACT; each line's number printed while its band is at
 ; 176-188 (TCard_ChkBand)
-rs_slide:   call rs_hd
-            call rs_bands
-            jr nc, .m
+rs_slide:   call rs_sl1
+            jr nc, .na
             ld hl, rs_send
             ld a, CARDB
             call obj_setprg
-.m:         call rs_pic
-            ld a, F_J
-            call og8
-            inc [hl]
-            ld a, 1                         ; TCard_ShowSpr: X = $80 - band 1's X, animated at $50-$9F
-            call rs_bx
-            cpl
-            add a, $81
-            ld e, a
-            ld d, 0
-            ld a, $12
-            call os16
-            ld a, e
-            cp $50
-            jr c, .na
-            cp $A0
-            call c, cd_danim
 .na:        ld a, 2                         ; the time bonus's band
             call rs_chk
             jr nc, .nt
@@ -388,6 +417,33 @@ rs_slide:   call rs_hd
             call c, rs_pscore
             jp rs_nums
 
+; (tend.s too: carry: the bands at their places)
+rs_sl1:     call rs_hd
+            call rs_bands
+            push af
+            call rs_pic
+            ld a, F_J
+            call og8
+            inc [hl]
+            ld a, 1                         ; TCard_ShowSpr: X = $80 - band 1's X, animated at $50-$9F
+            call rs_bx
+            cpl
+            add a, $81
+            ld e, a
+            ld d, 0
+            ld a, $12
+            call os16
+            ld a, e
+            cp $50
+            jr c, .n1
+            cp $A0
+            call c, cd_danim
+.n1:        pop af
+            ret
+; a step at rest (tend.s)
+rs_hp:      call rs_hd
+            call rs_pic
+            jp cd_danim
 ; TCard_SlideEnd: a second's wait (StopScrlBands: nothing here)
 rs_send:    call rs_hd
             ld e, 60
@@ -690,7 +746,10 @@ rs_pq:      ld a, 2
             ld a, [RS_PV]
             and a
             jr z, .x
-            ld hl, $4390
+            ld a, [RS_BP]
+            add a, 3
+            ld h, a
+            ld l, $90
             ld de, RS_CEL
             ld bc, 16
             ld a, [RS_RB]
@@ -1698,6 +1757,16 @@ rs_take:    ld [hl], $FF
 ; blank tile into them (results.py: at $4400, 32 bytes each), as tile runs (WRAM 2 mapped)
 rs_digs:    ld hl, SLOT_REF + 128
             ld de, RS_DT
+            ld bc, (low(RS_DT + 10) << 8) | 10
+            ld a, [gmode]                   ; (a trial's: 24 letters, tend.s)
+            and 3
+            jr z, .g
+            ld de, TE_DT
+            ld bc, (low(TE_DT + TE_N) << 8) | TE_N
+.g:         ld a, b                         ; (the list's end, its banks' place from it)
+            ld [rs_t5], a
+            ld a, c
+            ld [rs_t6], a
 .l:         ld a, [hl+]
             or [hl]
             jr nz, .n
@@ -1709,8 +1778,8 @@ rs_digs:    ld hl, SLOT_REF + 128
             ld a, l
             ld [de], a
             push de
-            ld a, e
-            add a, RS_DA - RS_DT
+            ld a, [rs_t6]
+            add a, e
             ld e, a
             ld a, h
             sub high(SLOT_REF)
@@ -1721,8 +1790,8 @@ rs_digs:    ld hl, SLOT_REF + 128
             pop de
             inc hl
             inc e
-            ld a, e
-            cp low(RS_DT + 10)
+            ld a, [rs_t5]
+            cp e
             jr z, .q
 .n:         inc hl
             ld a, l
@@ -1732,7 +1801,19 @@ rs_digs:    ld hl, SLOT_REF + 128
             ld a, h
             cp high(SLOT_REF) + 2
             jr c, .l
-.f:         ld a, [RS_DT]                   ; (not 10 pairs free: the rest as the first)
+.f:         ld a, [rs_t6]                   ; (a trial's: none for the rest)
+            cp TE_N
+            jr nz, .f1
+            add a, e
+            ld e, a
+.fn:        ld a, $FF
+            ld [de], a
+            inc e
+            ld a, e
+            cp low(TE_DA + TE_N)
+            jr nz, .fn
+            ret
+.f1:        ld a, [RS_DT]                   ; (not 10 pairs free: the rest as the first)
             ld [de], a
             push de
             ld a, e
@@ -1744,8 +1825,11 @@ rs_digs:    ld hl, SLOT_REF + 128
             inc e
             ld a, e
             cp low(RS_DT + 10)
-            jr nz, .f
-.q:         ld a, [RS_PV]                   ; (with pictures: with picture H_DGS's tiles, rs_ups)
+            jr nz, .f1
+.q:         ld a, [rs_t6]
+            cp TE_N
+            ret z
+            ld a, [RS_PV]                   ; (with pictures: with picture H_DGS's tiles, rs_ups)
             and a
             ret nz
             ld hl, RS_RUN                   ; the runs: one a digit (2 tiles)
@@ -2128,8 +2212,10 @@ rs_ldr:     ld l, a
             add hl, hl
             add hl, hl
             add hl, de
-            ld de, $4200
-            add hl, de
+            ld a, [RS_BP]
+            add a, 2
+            add a, h
+            ld h, a
             ld de, RS_ST
             ld bc, 10
             ld a, [RS_RB]
@@ -2518,7 +2604,7 @@ rsvbl:      ld a, [RS_DGP]
             push af
             ld a, [RS_QB]
             ld [MBC5_BANKL], a
-            ld a, 1
+            ld a, [RS_HB]
             ld [MBC5_BANKH], a
             ld a, [RS_QP]
             ld l, a
@@ -2657,7 +2743,30 @@ rsoam:      ld a, [hl+]
             ld [RS_DP], a
             dec b
             jr nz, .l
-.dn:        jp rs_nx
+.dn:        ld hl, RS_EVP                   ; (tend.s te_opal: then an object palette's colours: its index, 6 bytes)
+            ld a, [hl+]
+            ld h, [hl]
+            sub 20
+            ld l, a
+            jr nc, .nb
+            dec h
+.nb:        ld a, [hl+]
+            and a
+            jr z, .x
+            ldh [rOCPS], a
+            ld bc, 6 << 8 | low(rOCPD)
+.o3:        ldh a, [rSTAT]
+            and 3
+            cp 3
+            jr nz, .o3
+.o0:        ldh a, [rSTAT]
+            and 3
+            jr nz, .o0
+.o:         ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .o
+.x:         jp rs_nx
 ; the frame's plan: the digits shown, each with an OAM entry free from line 34 (y 33 or less, or hidden), then those
 ; free from line 65 (y 64 or less)
 rsplan:     ld a, 1
@@ -2730,7 +2839,7 @@ rsplan:     ld a, 1
             ret
 rsrc:       ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, 1
+            ld a, [RS_HB]
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
 .c:         ld a, [hl+]
@@ -2755,7 +2864,7 @@ rsram_end:
 ; bank 1); HL after the list's end, B, C kept
 rspq:       ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, 1
+            ld a, [RS_HB]
             ldh [cur_rbh], a
             ld [MBC5_BANKH], a
 .g:         ld a, [hl+]
@@ -2898,7 +3007,10 @@ rs_gone:    ldh a, [rs_mc]
             ld a, [RS_PV]                   ; P's and Q's own colours into the fade's (bgc.s FD_ORG, WRAM 6: the
             and a                           ;   colour lines can leave the card's there, results.py wrap)
             jr z, .nw
-            ld hl, $4390
+            ld a, [RS_BP]
+            add a, 3
+            ld h, a
+            ld l, $90
             ld de, RS_CEL
             ld bc, 16
             ld a, [RS_RB]
