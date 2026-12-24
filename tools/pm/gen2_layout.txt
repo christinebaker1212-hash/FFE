@@ -212,6 +212,9 @@ end
  call 32c5
  jp 669b
 end
+{crystal} map 581a 5671
+{crystal} map 5cfb 5b52
+{crystal} map 539d 5445
 5:580b call 1dbe => call PCAgain
 help 5 PCAgain
  call 1dbe
@@ -264,7 +267,7 @@ end
 # trainer card: the figures of the time are written again only when a minute is over
 9:52a0 call 5382 => call CardTime
 help 9 CardTime
- ldh a,[ff9d]
+ ldh a,[hFRAME]
  and 1f
  ret nz
  ld a,[d1e1]

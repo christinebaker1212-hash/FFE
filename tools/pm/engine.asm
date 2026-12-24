@@ -1402,9 +1402,9 @@ Half:                   ; four rows from hl to the address on the stack: four re
   ld a,[hl+]
   ld h,[hl]
   ld l,a
-  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  ldh a,[$ff]           ; no interrupt in between
   push af
-  and $fd
+  xor a
   ldh [$ff],a
 .w:
   ldh a,[$41]
@@ -1523,9 +1523,9 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   push bc
   push de
   ld e,a
-  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  ldh a,[$ff]           ; no interrupt in between
   push af
-  and $fd
+  xor a
   ldh [$ff],a
 .w:
   ldh a,[$41]
@@ -1573,9 +1573,9 @@ Planes:                 ; colours of the letters: the long dash (e3) of the font
   ret
 .do:
   ld hl,$8e38
-  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  ldh a,[$ff]           ; no interrupt in between
   push af
-  and $fd
+  xor a
   ldh [$ff],a
 .w:
   ldh a,[$41]

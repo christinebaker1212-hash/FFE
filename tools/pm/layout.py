@@ -26,6 +26,9 @@ class Layout:
             t=l.split(); own_asm=None
             if t[1]=='asm' and t[0][0]=='{': own_asm=build.game in t[0][1:-1].split(','); t=t[1:]
             if m and build.game not in m[1].split(','): cur=[]; continue
+            if len(t)==4 and t[1]=='map':          # {game} map ADDRESS ITS_ADDRESS: when the code does not show it
+                if build.game in t[0][1:-1].split(','): s.map[int(t[2],16)]=int(t[3],16)
+                continue
             if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur); s.own=getattr(s,'own',set())|({t[2]} if m and m[1]=='crystal' else set())      # {crystal} help: its own addresses
             elif t[0]=='asm':          # {crystal} asm: its own addresses
                 cur=[]
@@ -123,7 +126,11 @@ class Layout:
         if v in s.map: return s.map[v]
         if s.b.game in('red','gold'): return v
         k=s.b.operand(v)
-        if k is None: s.warn.append('no address for %04x'%v); return v
+        if k is None:            # nothing in the ROM points there: a place within a routine of the same bank
+            for n in(24,16,12,9):
+                try: o=s.b.locate(s.bank if v>=0x4000 else 0,v,n); k=0x4000+o%0x4000 if v>=0x4000 else o; break
+                except AssertionError: pass
+            else: raise AssertionError('no address for %02x:%04x'%(s.bank,v))
         s.map[v]=k; return k
     def fix(s,src,mp={}):
         src=re.sub(r'\[(\w+):(\w+)\]',lambda m:'%d'%(0x4000+s.b.locate(int(m[1],16),int(m[2],16),20)%0x4000 if int(m[1],16) else s.b.locate(0,int(m[2],16),20)),src)
@@ -139,20 +146,21 @@ class Layout:
             src[k]='\n'.join(l if '[' in l and re.search(r'\[\w+:\w+\]',l) else syntax(l) for l in lines)
         for n,o,what,room in s.todo:          # new versions of whole routines: what is left over is free
             if room is not None:
+                s.bank=o>>14
                 f=lambda D,n=n,o=o,what=what: asm.assemble(what if n in getattr(s,'raw',()) else s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,D)[0]
                 c=f(dict(defs,**{j:0x4000 for j in src})); assert len(c)<=room,(n,len(c),room)
                 B.put(o,bytes(room),'layout %d'%n); B.free(o+len(c),room-len(c)); blocks.append((o,f,len(c),n))
         used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
         for k in src:
             if not re.search(r'\b%s\b'%k,used): continue
-            b=s.helps[k][0]; t=src[k] if k in s.own else s.fix(src[k]); c,_=asm.assemble(t,0x4000,dict(defs,**{j:0x4000 for j in src}))
+            b=s.bank=s.helps[k][0]; t=src[k] if k in s.own else s.fix(src[k]); c,_=asm.assemble(t,0x4000,dict(defs,**{j:0x4000 for j in src}))
             o=B.alloc(b,len(c)); a=o if b==0 else 0x4000+o%0x4000; defs[k]=a; src[k]=(t,a,o,len(c))
         for k,v in src.items():
             if isinstance(v,tuple): c,_=asm.assemble(v[0],v[1],defs); assert len(c)==v[3]; B.put(v[2],c,'helper '+k)
-        for o,f,k,n in blocks: c=f(defs); assert len(c)==k; B.d[o:o+k]=c
+        for o,f,k,n in blocks: s.bank=o>>14; c=f(defs); assert len(c)==k; B.d[o:o+k]=c
         for n,o,what,room in s.todo:
             if room is not None: continue
-            text,x,mp,size=what; out=b''; pc=x
+            text,x,mp,size=what; s.bank=o>>14; out=b''; pc=x
             for i in text.split(';'):
                 t=syntax(i)
                 if t.split()[0]!='jr' and mp is not None: t=s.fix(t,mp)
