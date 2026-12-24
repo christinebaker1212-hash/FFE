@@ -683,3 +683,107 @@ end
  ld [cfc0],a
  ret
 end
+
+# Check of nicknames: letters that no name can have become question marks (against changed save files).
+# Name codes 10-1f and the byte after them are right; the rest is checked as before.
+asm 1:6a71 1:6ab0
+ push bc
+ push de
+ ld b,06
+.l:
+ ld a,[de]
+ cp 50
+ jr z,.end
+ sub 10
+ cp 10
+ jr c,.name
+ ld a,[de]
+ cp 7f
+ jr nc,.ok
+ ld hl,.t
+.n:
+ cp [hl]
+ jr c,.bad
+ inc hl
+ cp [hl]
+ jr c,.ok
+ inc hl
+ jr .n
+.bad:
+ ld a,e6
+ ld [de],a
+ jr .ok
+.name:
+ inc de
+ dec b
+ jr z,.none
+.ok:
+ inc de
+ dec b
+ jr nz,.l
+.none:
+ pop hl
+ push hl
+ ld [hl],e6
+ inc hl
+ ld [hl],50
+.end:
+ pop de
+ pop bc
+ ret
+.t:
+ db 26
+ db 35
+ db 3a
+ db 3f
+ db 40
+ db 49
+ db 7f
+end
+# the same for names in mail and of opponents in the Battle Tower; c = letters, carry: not a name
+{crystal} asm 5f:5073 5f:50b3
+.l:
+ ld a,[de]
+ inc de
+ and a,a
+ jr z,.ok
+ cp 50
+ jr z,.end
+ cp 60
+ jr nc,.ok
+ cp 4e
+ jr z,.ok
+ cp 10
+ jr c,.low
+ cp 20
+ jr c,.name
+ cp 26
+ jr c,.bad
+ cp 35
+ jr c,.ok
+ cp 3a
+ jr c,.bad
+ cp 3f
+ jr c,.ok
+ cp 40
+ jr c,.bad
+ cp 49
+ jr c,.ok
+.bad:
+ scf
+ ret
+.low:
+ cp 05
+ jr nc,.ok
+ jr .bad
+.name:
+ inc de
+ dec c
+ jr z,.end
+.ok:
+ dec c
+ jr nz,.l
+.end:
+ and a,a
+ ret
+end
