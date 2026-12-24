@@ -320,3 +320,10 @@
 じゅうたん=Carpet
 [gold,silver,crystal 502ec-502fc]
 ……ふめい=Unknown
+[crystal 4f3e2-4f3ed]
+くん=
+ちゃん=
+[crystal 4f368-4f375]
+あさ=Morn
+ひる=Day
+よる=Night
