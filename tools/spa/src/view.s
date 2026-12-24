@@ -644,7 +644,12 @@ line_out_n: ld c, a                          ; (column: + 32 wrapping in the 1 K
             ret
 
 ; column vx placed: rows dr0 .. dr0 + RH - 1
-put_col:    ld c, 32
+put_col:    call .go
+            ret nc                          ; (carry: a slot taken twice, line_put: the line once again)
+            ld a, 32
+            ld b, RH
+            call line_out_n
+.go:        ld c, 32
             call oq_conf
             ld a, [dr0]
             ld [vy], a
@@ -655,7 +660,12 @@ put_col:    ld c, 32
             ld b, RH
             jr line_put
 ; row vy placed: columns dc0 .. dc0 + RW - 1
-put_rowr:   ld c, 1
+put_rowr:   call .go
+            ret nc
+            ld a, 1
+            ld b, RW
+            call line_out_n
+.go:        ld c, 1
             call oq_conf
             ld a, [dc0]
             ld [vx], a
@@ -668,7 +678,15 @@ put_rowr:   ld c, 1
 ; the line's cells (IDBUF, $FFFF: none) on the map from (vx, vy), A = 32 (down) or 1 (right), B
 ; cells: first (WRAM 1) each cell's slot into IDBUF (a new one: its tile queued; slot low, attribute
 ; | in use; none: 0, 0), then (WRAM 2) the slots' counts up, the map's slots and the map mirror
+; Carry: a cell found its old slot with no map cell on it, and a new cell later in the line took that very slot (few
+; are free in a big boss's arena): the caller releases the line and puts it again
 line_put:   ldh [t_step], a
+            ld a, [slot_rr]
+            ldh [lp_rr], a
+            ld a, [slot_rr + 1]
+            ldh [lp_rr + 1], a
+            xor a
+            ldh [lp_bad], a
             ld a, b
             add a, a
             ldh [t_end], a                  ; (IDBUF is page-aligned: the line's end)
@@ -717,8 +735,9 @@ line_put:   ldh [t_step], a
             ld a, [de]
             ld e, a
             ld d, b
-            call slot_new
+.rnew:      call slot_new
             pop de
+            set 5, b                        ; (lp_z: not an old one)
             jr .ak
 .ring:      ld a, e                         ; (the cell's number along the line, for its level position)
             srl a
@@ -745,9 +764,6 @@ line_put:   ldh [t_step], a
             ldh a, [t_rk]
             cp 184
             call c, ring_fresh
-            pop de
-            jr .ak
-.rnew:      call slot_new
             pop de
             jr .ak
 .map:       call map_ofs                    ; then the map (WRAM 2: SLOT_REF; the mirror MAPT + ofs, its
@@ -785,6 +801,8 @@ line_put:   ldh [t_step], a
             inc a                           ; (255 sticks: a cell on 255+ map places keeps its slot;
             jr z, .bco                      ;   8 bits would wrap and free it while in use)
             ld [bc], a
+            dec a
+            call z, lp_z
 .bco:       ld a, e                         ; (down: + 32, wrapping in the 1024)
             add a, 32
             ld e, a
@@ -829,6 +847,8 @@ line_put:   ldh [t_step], a
             inc a
             jr z, .bro
             ld [bc], a
+            dec a
+            call z, lp_z
 .bro:       res 2, d                        ; (right: + 1 in the row of 32)
             ld a, e
             inc a
@@ -842,6 +862,8 @@ line_put:   ldh [t_step], a
 .bx:        ld a, 1
             ldh [rSVBK], a
             ld [map_dirty], a
+            ldh a, [lp_bad]
+            add a, $FF
             ret
 .brn:       set 2, d
             ld a, [de]
@@ -881,6 +903,44 @@ line_put:   ldh [t_step], a
             inc a
             ldh [t_wx + 1], a
 .pd:        pop hl
+            ret
+
+; (line_put) slot BC - SLOT_REF had no map cell: an old one (IDBUF's bit 5 clear, before HL) among those this line took
+; (after lp_rr to slot_rr) is another cell's now: lp_bad. BC changed
+lp_z:       dec l
+            ld a, [hl]
+            inc l                           ; (its Z is not the bit's)
+            bit 5, a
+            ret nz
+            push hl
+            push de
+            ld hl, lp_rr
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a                         ; DE = the last one before
+            ld a, [slot_rr]                 ; HL = how many were passed
+            sub e
+            ld l, a
+            ld a, [slot_rr + 1]
+            sbc d
+            and 1
+            ld h, a
+            ld a, c                         ; BC = this one's place after it - 1
+            scf
+            sbc e
+            ld c, a
+            ld a, b
+            sbc d
+            and 1
+            cp h
+            jr nz, .c
+            ld a, c
+            cp l
+.c:         jr nc, .n
+            ld a, 1
+            ldh [lp_bad], a
+.n:         pop de
+            pop hl
             ret
 
 ; a slot for cell DE (HL = its CELL_SLOT + 1, WRAM 1): the next one round the 512 with no map cell;
@@ -1872,11 +1932,11 @@ section hram, $FFD0
 t_flall:    ds 1
 t_step:     ds 1
 t_n:        ds 1
-t_ofs:      ds 2
+lp_rr:      ds 2                ; (line_put) slot_rr at the line's start; a slot taken twice
 t_cc:       ds 1
 t_c2:       ds 1
 t_bx:       ds 2
-t_by:       ds 1
+lp_bad:     ds 1
 t_gb:       ds 1                ; (fetch_row: the grid row's bank, address)
 t_ga:       ds 2
 t_end:      ds 1                ; (line_put: the line's end in IDBUF)

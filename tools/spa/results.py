@@ -575,8 +575,8 @@ CAP_CAMS = {1: (5920, 550), 3: (5280, 740), 5: (5280, 1435)}
 # camera at screen Y $7B; measured in play: the right end, where the fight mostly ends)
 # Sky Chase: the camera stops at the level's right end (X width - 224), Y where TlsPln_ToEnd's plane holds
 # it (measured in play, the original and the port alike); the plane has flown off (bo_off) before the results
-BOSS_CAMS = {7: (6352, 497), 8: (3744, 107), 9: (4304, 230), 11: (3872, 230)}
-OUT_LEVELS = (9,)                       # (the card slides out again: TCardOut_Load)
+BOSS_CAMS = {7: (6352, 497), 8: (3744, 107), 9: (4304, 230), 11: (3872, 230), 12: (880, 64)}
+OUT_LEVELS = (9, 12)                     # (the card slides out again: TCardOut_Load)
 
 
 def end_camera(rom, L, lvlobjlist, index):

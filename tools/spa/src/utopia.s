@@ -1150,10 +1150,10 @@ k6_aft:     ld a, $0C
             ld a, h
             ld [lim_x0 + 1], a
             ld a, [lv_w]
-            sub 160 + 64 + $30
+            sub low(160 + 64 + $30)
             ld [lim_x1], a
             ld a, [lv_w + 1]
-            sbc 0
+            sbc high(160 + 64 + $30)
             ld [lim_x1 + 1], a
             ld hl, lim_en
             set 0, [hl]

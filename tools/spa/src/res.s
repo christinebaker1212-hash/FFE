@@ -202,6 +202,8 @@ rs_pull:    ld a, [cur_level]
             dw RC_Y9
             db 11
             dw RC_Y11
+            db 12
+            dw RC_Y12
             db $FF
 
 ; ---- the copies of rs_load, made ahead (objs.s: the signpost's wait, 20 steps before; the step's load

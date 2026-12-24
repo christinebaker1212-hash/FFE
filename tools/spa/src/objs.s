@@ -1384,6 +1384,14 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld e, $18
             ld a, $14
             call os8
+            xor a                           ; (no creator: its slot goes to another object, and a boss that lands
+            call ozf                        ;   there would take the HUD away with its own: boss.s bo_kids)
+            ld a, l
+            or 8
+            ld l, a
+            xor a
+            ld [hl+], a
+            ld [hl], a
             call hud_reset
             ld hl, .run
             ld a, OBJB
