@@ -364,6 +364,8 @@ work remaining, scope and plan. Commit and push it with the work.
   maps (`test/pictour.py`): most places now show no wrong cell.
   Then (2026-12-24, the audit, later): every level's state compared with the NGPC's: identical on all 13; the sounds compared place by
   place (`test/sndcmp.py`): the item box's icons and the pipes' entry sound added; Sky Chase's lag halved.
+  Then (2026-12-24): a step over by less than a frame keeps the game's pace, only its in-between picture left out (tails.s
+  late_chk / late_pres; docs/spa-plan.md "Late steps"): lag on the bot's routes about 70 -> 15 frames of 31200.
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

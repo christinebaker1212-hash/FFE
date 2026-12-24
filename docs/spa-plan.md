@@ -283,6 +283,16 @@ the owner's ROM byte for byte.
   profile by routine / stage / object program; `--heavy N` only the long steps), `profobj.py` (a `--profobj`
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
+### Late steps (2026-12-24)
+A step that runs over its V-Blank by less than a frame no longer costs a frame: the next step begins at once on the
+same clock (`tails.s late_chk`, from `game.s game_loop`), and the V-Blank in its middle does the late step's V-Blank
+work and shows its picture (`late_pres`, `in_step` = 2 till then). The game keeps its pace; the picture between is left
+out (with a boss in the background, whose map only goes up then, the picture between is shown and the step's own left
+out). `lag_n` counts only steps over by a frame or more, `late_n` these late pictures (`test/lag.py` shows both). Not in
+fades, cards, results, deaths, behind a level's black start, nor with Start down. The bot's routes over 13 levels, 2400
+frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
+rough play, eight bots: 431 -> 66.
+
 ### Work list (kept current)
 - Order from here (2026-12-24, later): boss 6, Chaotic Space, the endings and the Trial Room are done; next the lag
   pass (Sky Chase about 60 lag frames of 2400, Last Utopia 30, GA 2 17, AR 2 7, boss fights in rough play) and the 1:1
@@ -458,33 +468,26 @@ session: a JavaScript bot challenge, and the Internet Archive's web host fails t
 and the Sonic Fandom wiki's article (read through its MediaWiki API); every mechanic is checked
 against the disassembly before it is written. Status: [x] done, [~] partly, [ ] to do.
 - [x] Sonic's moves and physics (spin jump, Sonic spin, spin dash), rings, 100 rings = 1UP, lives,
-  star posts, item boxes (Super Ring, Shield, 1UP, Power Sneaker, Invincible Protect) [~ visuals of
-  shield / invincibility / sneakers], ring loss on a hit [x], time over at 10 min
-- [x] Music and sound effects (our driver; title, levels, jingles) [~ objects' sounds]
-- [~] SEGA screen [x] (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps) [ ] its voice
-  (8 kHz PCM), title menu [x] (START / GO TO ROOM; CONTINUE with a save [ ]), intro animation [ ]
-  (ShowTitleAnim), demo play [x] (690 / 900 steps idle; NSI 1 as the NGPC, Cosmic Casino 1 waits for its objects)
+  star posts, item boxes (Super Ring, Shield, 1UP, Power Sneaker, Invincible Protect) with
+  their pictures, ring loss on a hit [x], time over at 10 min
+- [x] Music and sound effects (our driver; title, levels, jingles, the objects': `test/sndcmp.py`)
+- [x] SEGA screen (palette blend $30 -> $7C through PalBlendLUT, 30 / 90 steps), its voice, title menu (START / CONTINUE /
+  GO TO ROOM), title animation (ShowTitleAnim), demo play (690 / 900 steps idle)
 - [x] Pause (OPTION -> Start) [x] (levels: the PAUSE bar; special stage: frozen, no bar, as the NGPC shows it),
   reset (A + B + Start + Select, Lot Check) [x] (main.s read_pad and pause.s pz_pad -> pause.s soft_rst: interrupts
   off, an H-Blank copy stopped, cart RAM off, the display off in V-Blank, the sound off, then the boot: memory cleared,
   sound, options, the SEGA screen. Checked from a level, a paused level, the special stage and the title: VRAM
   checker 0, a new game after it as from power-on. Screens that read no keys (title cards, act results, loads) take
   it at their end. The boot's clear_ram moved to pause.s's bank for the room in bank 0)
-- [ ] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
+- [x] Act title cards, goal plate results (score, time bonus, ring bonus), game over, continues
   (continue screen; flowers in special stages give continues), CONTINUE from the save
-- [ ] Bosses: NSI, SP, CC, Knuckles (AR), Mecha Sonic (Aerobase), GA, LU, Chaotic Space; capsules
-- [ ] Every zone's gimmicks and badniks (list above), water / drowning / huge bubbles (AR, SP 2)
-- [ ] Special stages (6, Sonic 2 style half-pipe: rings, bombs, 3 checkpoints, sparkling flowers =
-  continues) through the big ring with 50 rings at an act 1 goal; Chaos Emeralds; the 7th from the
-  LU boss; Chaotic Space only with all 7; good / bad endings, credits
-- [~] Rooms ("GO TO ROOM"): Room Select [x], Game Option [x] with its unlocked lines (Sound Test, Special Stage, ALL
-  CLEAR!) [x], Puzzle Room [x] (Build, View, Initialize); still to do:
-  Trial Room (Time Trial, Advanced: 50 rings to count; name entry;
-  medals bronze / silver / gold / platinum), Ranking (personal / all-time best, replays, Data
-  Initialize), Puzzle Room (96 photo pieces, 6 puzzles of 16: Build, View, Puzzle Initialize; 3
-  puzzles unlock the Sound Test, 6 the Special Stage mode), Game Option (Easy / Normal, Time Out
-  on / off, lives 1 / 3 / 5; the NGPC's auto power off has no GB counterpart), Duel (needs the link
-  cable: last)
+- [x] Bosses: NSI, SP, CC, Knuckles (AR), Mecha Sonic (Aerobase), GA, LU, Chaotic Space; capsules
+- [x] Every zone's gimmicks and badniks (list above), water / drowning / huge bubbles (AR, SP 2)
+- [x] Special stages (6: rings, bombs, 3 checkpoints, sparkling flowers = continues) through the big ring with 50 rings at
+  an act 1 goal; Chaos Emeralds; the 7th from the LU boss; Chaotic Space only with all 7; good / bad endings, credits
+- [~] Rooms ("GO TO ROOM"): Room Select [x], Game Option [x] with its unlocked lines (Sound Test, Special Stage, ALL CLEAR!)
+  [x], Puzzle Room [x] (Build, View, Initialize), Trial Room [x] (Time Trial, Advanced, name entry, ranks, best times, RESET
+  DATA); [ ] the Duel Room and the Trial Room's TOP 5 UPDATE (the link cable's: last)
 - [x] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
 
 ## Tasks (rewritten 2026-12-01; reference: github.com/cheviman/spa-decomp in build/ref/spa-decomp)

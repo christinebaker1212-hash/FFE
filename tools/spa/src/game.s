@@ -83,7 +83,11 @@ level_load: xor a
             ; (falls through into the game step: nothing may be placed here)
 
 ; ---- the game step
-game_loop:  call wait_vbl
+game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the next one at once, its picture
+            ld a, OBJ2B                     ;   shown by the V-Blank in the middle of it: tails.s)
+            call far_call
+            jr nz, .lt
+            call wait_vbl
             ld hl, pz_chk                   ; (pause.s: Option pauses the game)
             ld a, CARDB
             call far_call
@@ -128,7 +132,7 @@ game_loop:  call wait_vbl
             ld a, 1                         ; (the next V-Blank, mid-step: uploads in main.s vbl_isr)
             ldh [in_step], a
             call prof_mk
-            ld a, [co_st]                   ; the player's step: begun in the step before's spare time and
+.lt:        ld a, [co_st]                   ; the player's step: begun in the step before's spare time and
             cp 2                            ;   stopped by its V-Blank (co_susp): the rest now; made already
             jr nz, .ps                      ;   (pre_run); or now. The sound's made ahead (snd_pre): its rest
             ld a, [pre_f]                   ;   at the step's end, unless a frame of it is due already or a
@@ -154,6 +158,9 @@ game_loop:  call wait_vbl
             call prof_mk
             call ring_coll
             call prof_mk
+.lw:        ldh a, [in_step]                ; (the step before's picture still to show: late_chk)
+            cp 2
+            jr z, .lw
             ld hl, b2_step                  ; (bank 2: bgc.s bgc_tick, ring.s ring_anim)
             ld a, 2
             call far_call
@@ -818,7 +825,8 @@ opt_apo:    ds 1                            ;   AutoPowerOff (1 on)
 section wram, $C4D8                 ; (after AN_CMD; it lay over ospr.s's HUD variables at $C1C8)
 prof_t:     ds 34                           ; (test builds' stage times)
 prof_i:     ds 1
-prof_r:     ds 1
+prof_r:
+late_n:     ds 1                            ; (else: the steps shown late, tails.s late_chk, counted for the tests)
 
 section wram, $C4FC                 ; (the level's RAM, cleared at each load; IDBUF from $C500)
 co_st:      ds 1                            ; pre_run's coroutine: 0 none, 1 running, 2 stopped, 3 running again

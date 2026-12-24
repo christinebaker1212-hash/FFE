@@ -2413,6 +2413,30 @@ rsvbk:      ldh a, [rSVBK]
             pop af
             ldh [rSVBK], a
             ret
+; rs_late's work (through main.s bv_go: the banks kept there)
+rslate:     ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_WT]
+            ld hl, RS_OJ
+            dec a
+            and [hl]
+            jr z, .x                        ; (the step over: its copy comes; or no digits yet)
+            ld de, RS_OW
+.l:         ld a, [RS_OP]
+            cp e
+            jr z, .x
+            ld a, [de]
+            inc e
+            ld l, a
+            ld b, 4
+.b:         ld h, high(OAMBUF)
+            ld a, [hl]
+            ld h, $FE
+            ld [hl+], a
+            dec b
+            jr nz, .b
+            jr .l
+.x:         ret
 rsglk:      scf                             ; (copied to rs_glk: main.s wait_vbl's entry; game.s game_loop's is
             push bc                         ;   rs_glk + 1, carry clear; BC kept: wait_vbl's count)
             ld hl, rs_gl
@@ -3633,36 +3657,9 @@ rs_pw:      ld hl, rs_pwq                   ; (game.s: the step's wait for the V
 rs_late:    push bc
             push de
             push hl
-            ldh a, [rSVBK]
-            push af
-            ld a, 2
-            ldh [rSVBK], a
-            ld a, [RS_WT]
-            ld hl, RS_OJ
-            dec a
-            and [hl]
-            jr z, .x                        ; (the step over: its copy comes; or no digits yet)
-            ld de, RS_OW
-.l:         ld a, [RS_OP]
-            cp e
-            jr z, .x
-            ld a, [de]
-            inc e
-            ld l, a
-            ld b, 4
-.b:         ld h, high(OAMBUF)
-            ld a, [hl]
-            ld h, $FE
-            ld [hl+], a
-            dec b
-            jr nz, .b
-            jr .l
-.x:         pop af
-            ldh [rSVBK], a
-            pop hl
-            pop de
-            pop bc
-            ret
+            ld b, CARDB
+            ld hl, rslate
+            jp bv_go
 
 
 section wram, $C372                 ; (after obj.s's po_t; CK8 from $C380)

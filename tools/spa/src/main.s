@@ -88,7 +88,9 @@ bo_step:    ldh a, [bo_v]
 bo_vblk:    push bc
             push de
             push hl
-            ldh a, [rSVBK]
+            ld b, BOSSB                     ; (boss.s bw_vbl)
+            ld hl, BOW_VBL
+bv_go:      ldh a, [rSVBK]
             push af
             ldh a, [rVBK]
             push af
@@ -96,9 +98,9 @@ bo_vblk:    push bc
             push af
             ld a, 7
             ldh [rSVBK], a
-            ld a, BOSSB                     ; (boss.s bw_vbl)
+            ld a, b
             ld [MBC5_BANKL], a
-            call BOW_VBL
+            call far_call.go                ; (jp hl)
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -312,6 +314,8 @@ vbl_isr:    push af
             ldh a, [in_step]                ; the V-Blank in the middle of a step: tile uploads
             and a                           ;   (view.s flush; the staging ring is in WRAM: no ROM
             jr z, .x                        ;   bank needed; WRAM and VRAM banks kept). The first after in_step was
+            cp 2                            ; (2: a late step's picture still to show: tails.s late_pres)
+            jr z, .lt
             xor a                           ;   set: also when the step's own V-Blank work ran past one already
             ldh [in_step], a
             ldh a, [pres_f]                 ; the step's own picture (the one between showed a frame ago);
@@ -366,10 +370,19 @@ vbl_isr:    push af
             pop bc
             dec a
             jp nz, co_susp
+            jr vbl_tail
+.lt:        call late_v
+            jr .y
 vbl_tail:   ldh a, [cur_rbh]
             ld [MBC5_BANKH], a
             pop af
             reti
+late_v:     push bc                         ; (a late step's V-Blank work: tails.s)
+            push de
+            push hl
+            ld b, OBJ2B
+            ld hl, late_pres
+            jp bv_go
 
 ; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
 ; FrameWaitCnt 2), so a step starts at every second V-Blank. A step that ran past it: a lag

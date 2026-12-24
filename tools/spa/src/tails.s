@@ -1491,6 +1491,128 @@ tails_end:
 ; the next step's part of the level drawn in this step's spare time (game.s, after pre_run: the camera is the next
 ; step's by then): the columns and rows it still lacks, if all of them fit before the step's V-Blank. The next
 ; step's scroll stage then has nothing to do. (Not during the act's results, which draw in the spare time.)
+; A step that ran over its V-Blank by less than a frame (game.s game_loop): the next one begins at once on the same
+; clock, so the game keeps its pace, and the V-Blank in the middle of it does the late step's V-Blank work and shows
+; its picture (late_pres; in_step 2 till then): the picture between is left out instead of a frame lost. Not
+; behind a level's black start, in fades, cards, results and deaths, nor with Start down (the pause). -> NZ: done
+late_chk:   ld a, T_PROF + T_SAMP
+            and a
+            jr nz, .no
+            ldh a, [vbl_last]
+            add a, 2
+            ld b, a
+            ldh a, [vbl_cnt]
+            cp b
+            jr nz, .no
+            ldh a, [rLY]
+            sub WV_LN
+            cp 138 - WV_LN
+            jr nc, .no
+            ldh a, [lv_dark]
+            ld c, a
+            ldh a, [fd_f]
+            or c
+            ld c, a
+            ldh a, [rs_mc]
+            or c
+            ld hl, cd_on
+            or [hl]
+            ld hl, death
+            or [hl]
+            ld hl, pz_req
+            or [hl]
+            ld c, a
+            ldh a, [bo_v]
+            and $80
+            or c
+            jr nz, .no
+            ld a, $10
+            ldh [rP1], a
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ldh a, [rP1]
+            ld c, a
+            ld a, $30
+            ldh [rP1], a
+            bit 3, c
+            jr z, .no
+            ld a, [pre_f]
+            and a
+            call z, pres_snap
+            di
+            ldh a, [vbl_cnt]
+            cp b
+            jr nz, .ne
+            ldh [vbl_last], a
+            ld a, 2
+            ldh [in_step], a
+            ei
+            ld hl, late_n
+            inc [hl]
+            and a
+            ret
+.ne:        ei
+.no:        xor a
+            ret
+; (main.s vbl_isr through late_v, which keeps cur_rb and the WRAM / VRAM banks) the V-Blank work of game.s game_loop. The step's
+; own picture; with a boss in the background, whose map only goes up now, the picture between
+late_pres:  ldh a, [cur_rbh]
+            push af
+            ldh a, [hbank]
+            push af
+            ld a, OBJ2B
+            ldh [hbank], a
+            ldh [cur_rb], a
+            xor a
+            ldh [cur_rbh], a
+            ld a, 1
+            ldh [rSVBK], a
+            xor a
+            ldh [in_step], a
+            ldh [pres_f], a
+            call hd_pause
+            call spr_lat                    ; (Sonic's tiles; held: the picture stays)
+            jr nz, .h
+            ld de, ps_sc
+            ldh a, [bo_v]
+            rra
+            jr c, .b
+            call hram_dma
+            ld de, ps_sc + 2
+            jr .s
+.b:         ld a, 2
+            ldh [rSVBK], a
+            ld a, high(OAMMID)
+            call hram_dma + 2
+            ld a, 1
+            ldh [rSVBK], a
+.s:         ldh a, [bo_shk]
+            ld b, a
+            ld a, [de]
+            ldh [rSCX], a
+            inc de
+            ld a, [de]
+            add a, b
+            ldh [rSCY], a
+            ld a, [ps_sc + 2]
+            ldh [full_scx], a
+            ld a, [ps_sc + 3]
+            add a, b
+            ldh [full_scy], a
+.h:         call pal_vbl
+            ld a, [bgc_pend]
+            and a
+            call nz, bgc_go
+            call fl_mid
+            call hd_resume
+            call map_copy
+            call rw_arm
+            pop af
+            ldh [hbank], a
+            pop af
+            ldh [cur_rbh], a
+            ret
 SA_LN       = 64                            ; (the lines of the frame one takes, at most)
 sc_ahd:     ld a, [co_st]                   ; (the player's stage made, all of it)
             and a
