@@ -42,7 +42,7 @@
 663=It walks carefully so as not to break the egg it carries. But it is very fast at running away.
 664=The ivy that covers its whole body is always moving in little ways, and it gets on its foe's nerves.
 665=In a safe place, the child, too, comes out of the pouch and plays. The parent watches over it steadily.
-669=When the season to lay their eggs comes, @Azumaou gather from all over, and the color of the river turns bright red.
+669=When it is time to lay their eggs, @Azumaou gather from all over and the river turns bright red.
 670=At night, the center of its body slowly flashes on and off in the same rhythm as a human heartbeat.
 671=The part called the core in the center of its body gives off a different color of light each time you see it.
 672=It is born good at pantomime. Its skill improves as it grows up, and it comes to create even what cannot be seen.
@@ -71,7 +71,7 @@
 719=It makes a nest to match the long, thin shape of its body, so that other Pokémon cannot get in.
 722=Both of its eyes are made in a special way. They gather faint light and make out its surroundings even in the dark.
 725=When the stars twinkle in the night sky, it flutters by, scattering a glittering powder.
-729=It puts out thread not only from its rear but also from its mouth, so by sight alone, you cannot tell which end is the head.
+729=It puts out thread from its rear and its mouth alike, so you can't tell by sight alone which end is the head.
 730=With its wings, now 4 of them, it flies quietly through the dark. Even if it passes right by you, you do not notice.
 749=The tip of its tail shines brightly. The light reaches far, far away and becomes a guide for the lost.
 754=When it listens carefully, it can make out what is there in a river with a fierce current.
@@ -115,7 +115,7 @@
 863=It is covered with a hard shell like bedrock, yet it is very strong, and when it goes wild, even mountains crumble.
 864=As it has a body that is not moved an inch by any attack, it challenges you to fight after fight.
 866=It is said that, since its abilities are too strong, it spends its time quietly at the bottom of the deep sea.
-868=A Pokémon that is told of in myth. It is said to keep flying through the skies of the world on splendid wings of seven colors.
+868=A Pokémon told of in myth. It is said to keep flying the skies of the world on splendid seven-colored wings.
 873=It can convert the sunlight it has bathed in into energy, so it is stronger in summer.
 876=It breathes a flame so scorching that it melts just about anything and torments its foe.
 879=The jet of water that shoots from the rocket cannons on its shell pierces even thick steel plates.

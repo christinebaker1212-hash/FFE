@@ -13,15 +13,11 @@ SHA={'red':'ef74c79cded14204ac79e77f4964d9cb25003120','green':'4b97cd44aa3f0dd29
 PM=lambda *p: os.path.join(R,'script/pokemon',*p)
 NAMES=json.load(open(PM('names.json')))
 # codes PlaceString hands to the engine
-cT,cU,cV,cNOP,cW=0x20,0x21,0x22,0x23,0x25
+cT,cU,cV,cNOP,cW,cNAT=0x20,0x21,0x22,0x23,0x25,0x26
+ROOM=[40,56,72,88,88,40,32,99]          # columns of pixels for the names of each kind
 KIND={'pokemon':0,'moves':1,'items':2,'classes':3,'places':4,'people':5,'types':6,'words':7}
 CMD=dict(NL=1,PARA=2,CONT=3,RAM=4,NUM=5,BCD=6,NATIVE=7,PLAYER=8,RIVAL=9,USERC=10,USER=11,TARGETC=12,TARGET=13,AN=14,NBSP=15)
-def glyphs():
-    """condensed letters: letter -> 8 rows, in two widths"""
-    import lettering as L
-    M=L.fontfile('medium.txt'); M[' ']=[[False]*3]*8; N=dict(M); N.update({k:v for k,v in L.NARROW.items() if k in M}); return M,N
 class Build:
-    GLYPHS=glyphs()
     SKIP={657}        # an encyclopedia entry (handled with the others)
     def __init__(s,game,loc,romdir):
         s.game=game; s.loc=loc; s.gen=1 if game in('red','green','blue','yellow') else 2
@@ -109,94 +105,102 @@ class Build:
         if len(s.short)==0x50: s.short.append(b'\x50')          # an index of 50 would end a string that is copied
         if blob not in s.short: s.short.append(blob); assert len(s.short)<=256
         return bytes([code,s.short.index(blob)])
-    def words(s,t):
+    def words(s,t,first=True,last=True):
         """plain text -> codes; leading and double spaces become hard spaces"""
         t=A.names(t,s.loc); out=b''
         for i,seg in enumerate(re.split(r'( {2,}|^ | $)',t)):
-            if i%2: out+=bytes([CMD['NBSP']])*len(seg)
+            if i%2 and (len(seg)>1 or (first if i==1 and out==b'' else last)): out+=bytes([CMD['NBSP']])*len(seg)
             elif seg: out+=s.coder.text(seg)
         return out
     def menuwords(s,p):
-        p=A.names(p,s.loc).replace('_',' ').replace('÷','/'); return b''.join(b'\0\5' if x=='`' else bytes([0,6,int(x[1:-1])]) if x[:1]=='{' else s.words(x) for x in re.split(r'(`|\{\d+\})',p) if x)        # ` = one column of pixels closer (condensed letters)
-    def menu(s,t,fit=True):
+        P=re.split(r'(`|\{\d+\}|\{j\})',A.names(p,s.loc).replace('_',' ').replace('÷','/')); return b''.join(b'\0\5' if x=='`' else b'\0\7' if x=='{j}' else bytes([0,6,int(x[1:-1])]) if x[:1]=='{' else s.words(x,k==0 or P[k-1]!='`' and P[k-1]!='{j}',k==len(P)-1 or P[k+1]!='`') for k,x in enumerate(P) if x)        # ` = one column of pixels closer (condensed letters)
+    def menu(s,t):
         """a text for a list or window: / = next line (two rows down), ~ = next row"""
-        out=b'' if fit is False else s.fit(t) if fit is True else s.fit(t,*fit)
+        out=b''
         for p in re.split(r'([/~])',t):
             if p=='/': out+=b'\x01'
             elif p=='~': out+=b'\0\0'
             elif p: out+=s.menuwords(p)
         return out+b'\x50'
-    def rowwidth(s,t,font):
-        """columns of pixels of one row in condensed letters; hard spaces are whole columns of the screen"""
+    @staticmethod
+    def rowwidth(t):
+        """columns of pixels of one row; hard spaces are whole columns of the screen"""
         x=0
         for i,seg in enumerate(re.split(r'( {2,}|^ | $)',t)):
             if i%2: x=(x+7)//8*8+8*len(seg)
-            else: x+=sum(len(font[c][0])+1 if c!='`' else -1 for c in seg)
+            else: x+=sum(enc.width(c) if c!='`' else -1 for c in seg)
         return x-(t[-1:]!=' ')
     def plainrows(s,t):
-        t=re.sub(r'<[A-Z]+>','AAAAA',A.names(t,s.loc)).replace('_',' ')
+        t=re.sub(r'<[A-Z]+>','AAAAA',A.names(t,s.loc)).replace('_',' ').replace('{j}','')
         return [x.replace('÷','/') for x in re.split('[/~]',t)]
-    def fit(s,t,cells=None,force=False):
-        """how wide the widest row is: letters, and columns of pixels in condensed letters (the engine compares both with the window);
-        with `cells` columns of the screen known here: condensed letters if it needs them, `force`: always"""
-        R=s.plainrows(t); P=[]              # parts of rows: (text, columns); {n} goes on at column n
-        for x in R:
-            q=re.split(r'\{(\d+)\}',x); c=[0]+[int(v) for v in q[1::2]]+[cells or 0]
-            assert len(q)==1 or cells,t
-            P+=[(a,c[i+1]-c[i],i<len(q)//2) for i,a in enumerate(q[::2])]
-        if any(c not in s.GLYPHS[0] and c!='`' for x,_,_ in P for c in x): assert not cells,t; return b''
-        n=lambda x: len(x.replace('`',''))
-        W=[[s.rowwidth(x,F) for x,_,_ in P] for F in s.GLYPHS]
-        if cells:
-            for (x,c,more),w in zip(P,W[1]): assert w<=8*c-more,(t,x,'has %d columns of pixels, room for %d'%(w,8*c))
-            if not force and all(n(x)+more<=c for x,c,more in P): return b''
-            return bytes([0,4,99,1 if all(w<=8*c-2*more for (x,c,more),w in zip(P,W[0])) else 255])
-        m=min(max(W[0]),255); l=max(n(x) for x,_,_ in P)
-        if force: return bytes([0,4,99,m])
-        return b'' if l<4 else bytes([0,4,min(l,98),m])
-    def squeeze(s,t,room):
-        """` between letters that stay apart when they are one column of pixels closer, until the text fits"""
-        def ok(a,b,near):
-            for F in s.GLYPHS:
-                p,q=F[a],F[b]; n=len(p[0])
-                for y in range(8):
-                    for z in range(y-near,y+near+1):
-                        if 0<=z<8 and any(p[z]) and any(q[y]) and n-max(i for i,v in enumerate(p[z]) if v)+q[y].index(True)<2: return False
-            return True
-        for near in(1,0):             # letters that touch corner to corner only if it is needed
-            i=1
-            while i<len(t) and s.rowwidth(t,s.GLYPHS[1])>room:
-                if '`' not in t[i-1:i+1] and (t[i-1]==' ' or t[i]==' ' and near==0 or t[i]!=' ' and t[i-1]!=' ' and ok(t[i-1],t[i],near)): t=t[:i]+'`'+t[i:]; i+=1
-                i+=1
-        return t
+    @staticmethod
+    def wrap(t,px=144):
+        """rows of a text that has px columns of pixels; / = a new row"""
+        out=[]
+        for seg in t.split('/'):
+            l=''; x=0
+            for w in re.findall(r'[^ -]+-?|-| +',seg):
+                k=sum(map(enc.width,w))
+                if w[0]!=' ' and l.strip() and x+k-1>px: out.append(l.rstrip()); l=''; x=0
+                if w[0]==' ' and not l: continue
+                l+=w; x+=k
+            out.append(l.rstrip())
+        return out
+    def check(s,t,cells):
+        """every row of a string has to fit its columns; {n} goes on at column n"""
+        for x in s.plainrows(t):
+            q=re.split(r'\{(\d+)\}',x); c=[0]+[int(v) for v in q[1::2]]+[cells]
+            for i,a in enumerate(q[::2]):
+                w=s.rowwidth(a); assert w<=8*(c[i+1]-c[i])-(i<len(q)//2),(t,a,'has %d columns of pixels, room for %d'%(w,8*(c[i+1]-c[i])))
     def rows(s,ja):
-        """translations/pokemon/menufit.txt: Japanese -> (columns, always condensed, other wording)"""
+        """translations/pokemon/menufit.txt: Japanese -> (columns, other wording)"""
         if not hasattr(s,'fits'):
             s.fits={}
             for l in open(os.path.join(R,'translations/pokemon/menufit.txt'),encoding='utf-8'):
                 l=l.rstrip('\n')
                 if not l or l[0]=='#': continue
-                a,b=l.split('\t',1); b,_,en=b.partition('='); m=re.match(r'(\d*)(!?)( .*)?$',b.strip()); g=(m[3] or '').split()
-                if g and s.game not in g: continue
-                s.fits[a]=(int(m[1] or 0),bool(m[2]),en or None)
+                a,b=l.split('\t',1); b,_,en=b.partition('='); g=b.split()
+                if g[1:] and s.game not in g[1:]: continue
+                s.fits[a]=(int(g[0]),en or None)
         return s.fits.get(ja)
-    def condensed(s):
-        """the letters 7f-ff in both widths: eight rows each, the width in the lowest bits of the first"""
-        out=b''
-        for F in s.GLYPHS:
-            for c in range(0x7f,0x100):
-                g=F.get(enc.CHAR.get(c),[[False]*2]*8); assert len(g)==8 and len(g[0])<=5
-                b=[sum(v<<7-x for x,v in enumerate(r)) for r in g]; b[0]|=len(g[0])+1; out+=bytes(b)
-        assert len(out)==2064; return out
-    def stream_blob(s,en,args,ram=None):
+    def squeeze(s,t,room):
+        """` between letters that stay apart when they are one column of pixels closer, until the text fits"""
+        def ok(a,b,near):
+            p,q=enc.NARROW[a],enc.NARROW[b]; n=len(p[0])
+            for y in range(8):
+                for z in range(y-near,y+near+1):
+                    if 0<=z<8 and any(p[z]) and any(q[y]) and n-max(i for i,v in enumerate(p[z]) if v)+q[y].index(True)<2: return False
+            return True
+        for near in(1,0):             # letters that touch corner to corner only if it is needed
+            i=1
+            while i<len(t) and s.rowwidth(t)>room:
+                if '`' not in t[i-1:i+1] and (t[i-1]==' ' or t[i]==' ' and near==0 or t[i]!=' ' and t[i-1]!=' ' and ok(t[i-1],t[i],near)): t=t[:i]+'`'+t[i:]; i+=1
+                i+=1
+        for q in('at','ts','Ma','su'):    # Madatsubomi: letters that may touch at a single point
+            if s.rowwidth(t)>room: t=t.replace(q,q[0]+'`'+q[1],1)
+        return t
+    def lines(s,page):
+        """rows that a page of the text box needs with the longest names"""
+        t=re.sub(r'\{NUM9?\d*\}|\{BCD\d*\}','00000',A.names(page,s.loc)); t=re.sub(r'<(PLAYER|PLAYERKUN|RIVAL|MOM|RED|GREEN)>','MMMMM',t)
+        t=re.sub(r'<(USER|TARGET|ENEMY)>','The enemy Fushigidane',t); t=re.sub(r'\{(RAM|BUF|DAY)\w*\}','Fushigidane',t); t=re.sub(r'\{\w*\}|<\w+>','',t).replace('\\',' ')
+        n=0
+        for seg in re.split(r'[/^]',t):
+            x=0; n+=1
+            for w in re.findall(r'[^ -]+-?|-',seg):
+                k=sum(map(enc.width,w))
+                if x and x+k-1>(144 if n%2 else 136): n+=1; x=0
+                x+=k+enc.width(' ')
+        return n
+    def stream_blob(s,en,args,ram=None,box=True):
         """English of a stream (with tokens) -> codes for the engine"""
         out=bytearray(); pos=0
         en=en.replace('{LOW}','')
         if en[:1]==' ' and en[1:2]!=' ': out+=s.coder.text(' '); en=en[1:]      # goes on behind another text: may break there
+        rows4=[b'\0\4' if box and s.lines(p)>2 else b'' for p in en.split('|')]; out+=rows4.pop(0)
         toks=re.split(r'(\{[A-Z0-9]+\}|<[A-Z]+>|[|/\\^])',en); start=True
         for k,t in enumerate(toks):
             if not t: continue
-            if t=='|': out.append(2); start=True; continue
+            if t=='|': out.append(2); out+=rows4.pop(0); start=True; continue
             if t=='/': out.append(1); start=True; continue
             if t=='\\':          # wait for a button; within a sentence the line goes on where it is
                 b=re.sub(r'\{(?!RAM|NUM|BCD|BUF|DAY)[A-Z0-9]+\}','',''.join(x for x in toks[:k] if x)).rstrip(' ")')
@@ -304,22 +308,30 @@ class Build:
                 a2=memo[n]; pt+=bytes([a2&255,a2>>8])
         return bytes(tab+pt),bytes(data)
     def name(s,n,k):
-        """an entry of a name list; the longest names of moves are set closer, so that they fit seven columns"""
-        t=A.names(n,s.loc)
-        if k==KIND['moves']:
-            t=s.squeeze(t,56); w=s.rowwidth(t,s.GLYPHS[1])
-            if w>56: s.log.append('move name of %d columns of pixels: %s'%(w,t))
-        f=s.fit(t)
-        if k in(0,1,2) and t: m=s.rowwidth(t.replace('_',' ').replace('÷','/'),s.GLYPHS[0]); f=bytes([0,4,0x80|len(t.replace('`','')),m])
-        return f+s.menuwords(t)+b'\x50'
+        """an entry of a name list; the longest names are set closer, so that they fit the columns the game has for them"""
+        t=s.squeeze(A.names(n,s.loc),ROOM[k]); w=s.rowwidth(t)
+        if w>ROOM[k]: s.log.append('name of %d columns of pixels, room for %d: %s'%(w,ROOM[k],t))
+        return s.menuwords(t)+b'\x50'
     def nametoken(s,kind,i,size=5):
         """what a name list of the game holds instead of the letters"""
         c=0x10+KIND[kind]
         return bytes([c+8,i^255]) if i==0x50 else bytes([c,i])
     def strings(s): return []
+    def fontoff(s):
+        s.fontsrc(); return s.fonto
+    def numbers(s):
+        """the two routines that print numbers: the result is drawn again in our letters"""
+        n,b=s.defs['PRINTNUM'],s.defs['PRINTBCD']; assert s.src[n:n+2]==b'\xc5\xaf' and s.src[n+2]==0xe0 and s.src[b:b+3]==b'\x41\xcb\xb9',(hex(n),hex(b))
+        k=dict(W=s.W,ENGINEBANK=s.first); h=lambda src: s.helper(0,src,'numbers',**k)[0]          # (bank 0 has only small gaps)
+        k['Save']=h(' ld [W+42],a\n ld a,l\n ld [W+40],a\n ld a,h\n ld [W+41],a\n ret\n')
+        k['Again']=h(' push af\n push bc\n push de\n push hl\n ldh a,[hBANK]\n push af\n ld a,ENGINEBANK\n call SetBank\n call $4003\n pop af\n call SetBank\n pop hl\n pop de\n pop bc\n pop af\n ret\n')
+        k['NumOrig']=h(' push bc\n xor a\n ldh [$%02x],a\n jp %d\n'%(s.src[n+3],n+4)); k['BcdOrig']=h(' ld b,c\n res 7,c\n jp %d\n'%(b+3))
+        L={x:h(' ld a,%s\n call Save\n call %s\n jp Again\n'%(r,o)) for x,r,o in(('NumWrap','b','NumOrig'),('BcdWrap','c\n res 7,a','BcdOrig'))}
+        s.defs.update(NUMPOS=s.W+40,NUMPOS1=s.W+41,NUMFLAG=s.W+42,NumAgain=k['Again'],NumOrig=k['NumOrig'])
+        s.put(n,bytes([0xc3,L['NumWrap']&255,L['NumWrap']>>8,0]),'print number'); s.put(b,bytes([0xc3,L['BcdWrap']&255,L['BcdWrap']>>8]),'print money')
     def layout(s):
         """write the texts and the engine into the new banks"""
-        fonts=s.text(s.condensed()); nshort=len(s.texts); alltexts=s.texts+s.short
+        nshort=len(s.texts); alltexts=s.texts+s.short
         first=s.first; eng=first; idx=first+1; names=first+2+(len(alltexts)>0x1400); tb=names+1; assert len(alltexts)<=0x2800
         need=(tb+sum(map(len,alltexts))//0x3f00+2)*0x4000; size=0x8000
         while size<need: size*=2
@@ -330,9 +342,9 @@ class Build:
             o=bank*0x4000+pos; s.put(o,t,'text'); index+=bytes([(0x4000+pos)&255,(0x4000+pos)>>8,bank]); pos+=len(t)
         s.put(idx*0x4000,index[:0x3c00],'index'); s.put((idx+1)*0x4000,index[0x3c00:],'index'); s.last=bank
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
-        D=dict(s.defs,ENGINEBANK=eng,NAMEBANK=names,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
+        D=dict(s.defs,W=s.W,ENGINEBANK=eng,NAMEBANK=names,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
-        D.update(LENTAB=0x4a00,EXPLO=0x4b00,EXPHI=0x4c00,NAMETABS=0x5000,POOL=0xc1,POOLN=33,FONTS=fonts)
+        D.update(LENTAB=0x4a00,EXPLO=0x4b00,EXPHI=0x4c00,NAMETABS=0x5000,FONT=0x7800,cNAT=cNAT,cNOP=cNOP,FONTADR=sig.adr(s.fontoff()),FONTBANK=s.fontoff()>>14,SPACE=enc.width(' '))
         words=s.engine_strings(); w=b''; ws={}
         code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
@@ -344,7 +356,7 @@ class Build:
         assert len(full)<=0xa00,len(full)
         tabs=s.coder.tables(0x4a00); assert 0x4a00+len(tabs)<=0x5000,hex(len(tabs))
         nt,nd=s.name_tables(0x5000); assert 0x5000+len(nt)<=0x8000 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
-        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xa00,tabs,'tables'); s.put(eng*0x4000+0x1000,nt,'names'); s.put(names*0x4000,nd,'names')
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xa00,tabs,'tables'); s.put(eng*0x4000+0x1000,nt,'names'); s.put(names*0x4000,nd,'names'); s.put(eng*0x4000+0x3800,enc.narrowfont(),'letters'); assert 0x5000+len(nt)<=0x7800
         s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt)+len(nd),len(alltexts),bank,s.size//0x4000-1))
     def header(s):
         n=0; k=len(s.d)

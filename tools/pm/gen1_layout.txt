@@ -3,31 +3,8 @@
 #   help bank name / instructions / end                       (new routine in the padding of that bank)
 # numbers are hexadecimal; C3A0 + 20*y + x is the screen position x,y
 
-# main menu: 16 letters
-# link menu
-# settings: the three speeds are at columns 1, 6 and 13
-{red,green,blue} 1:5d81 cp a,01 ; jr z,5d92 ; sub a,07 => call SpeedLeft ; nop ; nop ; nop
-{red,green,blue} 1:5d8c cp a,0f ; jr z,5d92 ; add a,07 => call SpeedRight ; nop ; nop ; nop
-help 1 SpeedLeft
- cp a,0d
- ld a,06
- ret z
- ld a,01
- ret
-end
-help 1 SpeedRight
- cp a,01
- ld a,06
- ret z
- ld a,0d
- ret
-end
-raw 1:5e7f 0f0508030101 => 0d0506030101 red,green,blue
-# name lists
-1:69b3 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,09
 # the name of a Pokémon that gets a nickname
 1:684f add hl,bc ; ld [hl],c9 => add hl,bc ; ld [hl],7f
-# names of the machines
 asm 0:1aef 0:1b43
  push hl
  ld hl,cd68
@@ -39,80 +16,16 @@ asm 0:1aef 0:1b43
  pop hl
  ret
 end
-help 0 ItemPrice
- inc de
- jp 2fb2
+# status words: they have three columns
+0:2ed1 ld a,cb ; ld [hl+],a ; ld a,de ; ld [hl+],a ; ld [hl],bc => ld de,StatusDying ; call 0405 ; nop ; nop
+help 0 StatusDying
+ db $22,tDYING,$50
 end
-# list window: names (13 letters, two rows), number, price or level in the second row
-0:1766 ld a,ed ; ld [c3f5],a => ld a,ed ; ld [c3e1],a
-0:1774 ld hl,c3f5 => ld hl,c3e1
-0:173f ld a,04 ; ld [cc24],a => ld a,03 ; ld [cc24],a
-0:197e ld hl,c3f6 => ld hl,c3e2
-0:19e0 ld bc,0006 ; add hl,bc ; ld c,83 ; call 2fb2 => ld bc,001c ; add hl,bc ; ld c,82 ; call ItemPrice
-0:1a24 ld bc,0006 ; add hl,bc ; call 2ef0 => ld bc,001a ; add hl,bc ; call 2ef0
-0:1a49 ld bc,0009 ; add hl,bc ; ld a,f1 => ld bc,001d ; add hl,bc ; ld a,f1
-0:1a87 ld bc,fff8 ; add hl,bc ; ld a,ee => ld bc,000c ; add hl,bc ; ld a,ee
-4:5e23 ld a,7f ; ld [c3f5],a ; ld [c41d],a ; ld [c445],a ; ld [c46d],a => ld a,7f ; ld [c3e1],a ; ld [c409],a ; ld [c431],a ; ld [c459],a
-# status, first page
-4:7721 ld hl,c472 ; ld de,77ef => ld hl,c45e ; ld de,77ef
-4:7748 ld hl,c428 ; ld de,780b => ld hl,c424 ; ld de,780b
-4:773d ld hl,c428 ; ld de,cf83 => ld hl,c424 ; ld de,cf83
-4:7751 ld hl,c422 ; ld de,7804 => ld hl,c40e ; ld de,7804
-4:775a ld hl,c3c4 => ld hl,c3d8
-4:777a ld hl,c477 => ld hl,c473
-4:778a ld hl,c3bf => ld hl,c3bc
-4:7798 ld hl,c4ee => ld hl,c4ec
-4:783a ld hl,c469 ; ld bc,0005 => ld hl,c455 ; ld bc,0019
-4:784c ld hl,c3fb ; ld bc,0004 => ld hl,c3e7 ; ld bc,0018
-# second page
-4:78d3 ld hl,c46a => ld hl,c456
-4:7965 ld hl,c412 ; ld [hl],e5 ; ld hl,c426 ; ld [hl],c3 => ld hl,c427 ; ld [hl],a8 ; ld hl,c426 ; ld [hl],ad
-4:798a ld hl,c41f => ld hl,c41e
-4:7993 ld hl,c3ab ; call 79fd ; ld hl,c3bf ; call 79fd => ld hl,c3bc ; call 79fd ; ld hl,c3bc ; call 79fd
-4:79a8 ld hl,c3bf => ld hl,c3bc
-4:79fd ld bc,0005 => ld bc,000b
-4:7950 ld hl,c3e5 => ld hl,c3e4
-# party list: name and level, below them strength and the line
-4:7a30 ld hl,c3b7 => ld hl,c3a3
-4:7a66 push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; dec hl ; dec hl ; dec hl ; ld a,ec ; ld [hl+],a ; inc hl ; inc hl => push hl ; ld a,[cc35] ; and a,a ; jr z,7a7d ; dec a ; ld b,a ; ld a,[cf79] ; cp a,b ; jr nz,7a7d ; call PartySwap ; nop ; nop ; nop ; nop ; nop
-help 4 PartySwap
- push hl
- ld bc,0011
- add hl,bc
- ld [hl],ec
- pop hl
- ret
-end
-4:7a88 push hl ; ld bc,fff1 => push hl ; ld bc,000e
-4:7a94 push hl ; ld bc,fff4 => push hl ; ld bc,0015
-4:7ab5 push hl ; ld bc,0009 => push hl ; ld bc,0015
-4:7abd pop hl ; ld bc,0005 => pop hl ; ld bc,000b
-4:7b2a pop hl ; push hl ; ld bc,0009 => pop hl ; push hl ; ld bc,0015
-# ... the numbers beside the bar (party list), below it elsewhere
-4:7681 ld bc,0015 ; add hl,bc => call HPDigits ; add hl,bc
-help 4 HPDigits
- ld a,[cf7b]
- cp a,02
- ld bc,0009
- ret z
- ld c,15
- ret
-end
-# trainer card
-4:6041 ld hl,c45a ; ld de,609a => ld hl,c455 ; ld de,609a
-4:6053 ld hl,c3ce => ld hl,c3cf
-4:6069 ld hl,c421 => ld hl,c41f
-# battle: names in the row above the level
-f:4ff2 push de => ret
-f:4ed4 ld hl,c44a ; call 4ff2 ; call 0405 ; push bc => ld hl,c435 ; call 0405 ; ld bc,c44f ; push bc
-f:4f5a ld hl,c3b6 ; call 4ff2 ; call 0405 ; ld h,b ; ld l,c => ld hl,c3a1 ; call 0405 ; ld hl,c3bb ; nop ; nop
-# status words of three letters
-0:2ed1 ld a,cb ; ld [hl+],a ; ld a,de ; ld [hl+],a ; ld [hl],bc => ld a,85 ; ld [hl+],a ; ld a,8d ; ld [hl+],a ; ld [hl],93
 asm 1e:4000 1e:403b
  ld a,[de]
  and 7f
  ret z
- push de
+ push af
  push bc
  ld de,.words-3
  ld b,05
@@ -126,96 +39,76 @@ asm 1e:4000 1e:403b
  add a,a
  jr nc,.l
 .w:
- ld a,[de]
- inc de
- ld [hl+],a
- ld a,[de]
- inc de
- ld [hl+],a
- ld a,[de]
- ld [hl],a
+ call 0405
  pop bc
- pop de
- or a,h
+ pop af
+ or a,a
  ret
 .words:
- db $8f,$80,$91,$85,$91,$99,$81,$91,$8d,$8f,$92,$8d,$92,$8b,$8f
+ db $22,tNUMB,$50,$22,tFROZEN,$50,$22,tBURN,$50,$22,tPOISON,$50,$22,tSLEEP,$50
 end
-# types: the second label is one row above its value
-9:7def ld a,7f ; ld bc,0011 ; add hl,bc ; ld [hl],a ; inc bc ; add hl,bc ; ld bc,0005 => ld a,7f ; ld bc,0013 ; add hl,bc ; nop ; nop ; nop ; ld bc,0007
-# encyclopedia entry
-10:4335 ld hl,c421 => ld hl,c420
-10:4341 ld hl,c3d1 => ld hl,c3bc
-10:4356 ld hl,c3f9 => ld hl,c3e4
-10:4397 ld hl,c425 ; ld bc,0103 ; call 3c7d ; ld hl,c426 => ld hl,c426 ; ld bc,0103 ; call 3c7d ; ld hl,c427
-{red,green,blue} 10:43e7 ld hl,c47d => ld hl,c469
-# PC
-1c:7e1d ld a,[d51f] ; and a,7f ; add a,f7 ; ld [c3d1],a ; ld hl,c3c9 => ld a,[d51f] ; and a,7f ; add a,f7 ; ld [c3d1],a ; ld hl,c3b5
-# maps
-1c:54e5 ld hl,c3b9 => ld h,b ; ld l,c ; nop
-1c:53c3 ld hl,c3b5 => ld hl,c3a0
-1c:5420 ld hl,c3b5 => ld hl,c3a0
-1c:5541 ld de,c3bd => ld de,c3be
-1c:5560 ld hl,c3b5 => ld hl,c3a0
-1c:556e ld hl,c3a9 => ld hl,c3aa
-1c:5573 ld hl,c3bd => ld hl,c3be
-{red,green,blue} 1c:55b7 ld de,c3bd => ld de,c3be
-{yellow} 1c:50d4 ld de,c3a9 => ld de,c3aa
-{red,green,blue} 1c:55cd ld de,c3a9 => ld de,c3aa
-{yellow} 1c:50ea ld de,c3bd => ld de,c3be
-# shops, prizes, counters
-14:7adc ld a,04 ; ld [cc24],a => ld a,03 ; ld [cc24],a
-14:7b82 ld hl,c3f2 => ld hl,c3de
-14:7b91 ld hl,c41a => ld hl,c406
-14:7ba0 ld hl,c442 => ld hl,c42e
-14:7bb1 ld hl,c3f2 => ld hl,c3de
-14:7bc0 ld hl,c41a => ld hl,c406
-14:7bcf ld hl,c442 => ld hl,c42e
-14:7bd5 ld hl,c46a => ld hl,c456
-# ---- Yellow has some screens of its own ----
-# encyclopedia list: five choices
-{yellow} 10:448c ld hl,c47d => ld hl,c469
-# settings: label above, choice below
-{yellow} 10:74d7 ld hl,c3d3 => ld hl,c3d0
-{yellow} 10:7534 ld hl,c3e7 => ld hl,c3f8
-{yellow} 10:753b ld hl,c3fb => ld hl,c3f8
-{yellow} 10:757d ld hl,c423 => ld hl,c420
-{yellow} 10:75d1 ld hl,c44b => ld hl,c448
-{yellow} 10:7629 ld hl,c473 => ld hl,c470
-{yellow} 10:76cc ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3cf ; ld de,0028 ; ld c,08
-{yellow} 10:76da ld hl,c3d2 => ld hl,c3cf
-{yellow} 10:76f2 ld hl,c3c9 => ld hl,c3b5
-{yellow} 10:76fb ld hl,c4eb => ld hl,c4e9
-# printed pages: best score of the beach, list of a box
-{yellow} 3a:4976 ld hl,c3cc => ld hl,c3b8
-{yellow} 3a:497f ld hl,c3f9 => ld hl,c3f1
-{yellow} 3a:4991 ld hl,c3f3 => ld hl,c3f1
-{yellow} 3a:5091 ld bc,00dc => ld bc,00c8
-{yellow} 3a:509f ld hl,c3f5 => ld hl,c3f4
-{yellow} 3a:50bc ld hl,c480 => ld hl,c46c
-{yellow} 3a:50e1 ld hl,c3b8 => ld hl,c3a4
-{yellow} 3a:50fc ld hl,c3b8 => ld hl,c3a4
-{yellow} 3a:5111 call 5196 => call BoxEnd
-{yellow} 3a:511a ld hl,c3b8 => ld hl,c3a4
-{yellow} 3a:5158 ld bc,0006 ; add hl,bc ; ld [hl],f3 => ld bc,0016 ; add hl,bc ; ld [hl],f3
-{yellow} 3a:51a8 ld hl,c3b8 => ld hl,c3a4
-{yellow} 3a:522d ld hl,c4eb => ld hl,c4e8
-{yellow} 29:4e11 ld hl,c3d1 => ld hl,c3d0
-help 3a BoxEnd
- ld hl,c4e1
- ld c,12
- ld a,7f
-.a:
+# experience: "Needs 4790 to :L41"
+4:7965 ld hl,c412 ; ld [hl],e5 ; ld hl,c426 ; ld [hl],c3 => ld hl,c426 ; ld de,ExpTo ; call 0405 ; nop
+help 4 ExpTo
+ db $22,tTO,$50
+end
+# battle: names are not moved to the right when they are short in Japanese letters
+f:4ff2 push de => ret
+# naming screen: letters of eight points in their own tiles
+1:64f0 call 6690 => call Letters
+help 1 Letters
+ push hl
+ ld de,.s
+ call 0405
+ pop hl
+ jp 6690
+.s:
+ db $26,$50
+end
+1:6765 ld hl,c3d5 ; ld de,cf45 ; call 0405 => ld hl,c3d5 ; ld de,cf45 ; call Typed
+help 1 Typed
+ ld a,[de]
+ inc de
+ cp 50
+ ret z
  ld [hl+],a
+ jr Typed
+end
+# encyclopedia: the number is drawn again when it has its decimal point
+10:439a ld bc,0103 ; call 3c7d => ld bc,0103 ; call NumOrig
+10:43c5 ld bc,0204 ; call 3c7d => ld bc,0204 ; call NumOrig
+10:43ab ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; inc de ; inc de ; inc de => call Height ; nop ; inc de ; inc de ; inc de
+10:43db ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; pop af ; ldh [ff8c],a => call Weight ; nop ; pop af ; ldh [ff8c],a
+help 10 Height
+ ld b,04
+ jp Point
+end
+help 10 Weight
+ ld b,05
+ jp Point
+end
+help 10 Point
+ ld a,[hl+]
+ ld [hl-],a
+ ld [hl],f2
+ inc hl
+ inc hl
+ xor a
+ ld [NUMFLAG],a
+ ld a,l
+ sub b
+ ld [NUMPOS],a
+ ld a,h
+ sbc a,00
+ ld [NUMPOS1],a
+ jp NumAgain
+end
+# "PP" is one tile now
+4:78eb ld a,72 ; call 7a05 => ld a,72 ; call PowerPoints
+help 4 PowerPoints
+ ld [hl],a
+ add hl,de
  dec c
- jr nz,.a
- db $cd,$96,$51
+ jr nz,PowerPoints
  ret
 end
-{yellow} 3a:521b ld hl,c40d => ld hl,c411
-{red,green,blue} 15:7ce4 ld hl,c3fe => ld hl,c402
-# naming: the question one column further left
-1:681e ld hl,c3c9 => ld hl,c3c8
-1:6765 ld hl,c3d5 => ld hl,c3d6
-1:676e ld hl,c3e9 => ld hl,c3ea
-1:678f ld hl,c3e9 => ld hl,c3ea

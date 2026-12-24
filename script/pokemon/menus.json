@@ -344,7 +344,7 @@
 {
 "id": 19,
 "ja": "のなまえは?",
-"en": "_Name?",
+"en": "{j} Name?",
 "where": {
 "red": [
 "686e"
@@ -1116,7 +1116,7 @@
 {
 "id": 60,
 "ja": "の　パソコン",
-"en": "'s PC",
+"en": "{j}'s PC",
 "where": {
 "red": [
 "200cd",
@@ -1679,7 +1679,7 @@
 {
 "id": 91,
 "ja": "でんどう　いリ　おめでとう!",
-"en": "Congratulations on~entering the Hall~of Fame!",
+"en": "Congratulations on~entering the Hall of Fame!",
 "where": {
 "red": [
 "70790"
@@ -1698,7 +1698,7 @@
 {
 "id": 92,
 "ja": "　レべル／/タイプ1／/タイプ2／",
-"en": "Level÷~Type 1÷/Type 2÷",
+"en": "_Level÷/Type 1÷/Type 2÷",
 "where": {
 "red": [
 "70850"

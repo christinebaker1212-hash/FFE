@@ -30,7 +30,7 @@ class Gen2(gen1.Gen1):
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
         assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
-        s.defs.update(xSTRINGS=7,XLONG=5 if s.loc else 2,SCREEN=0xc4a0 if s.c else 0xc3a0,ATTRS=0xcdcd if s.c else 0xcccd,BGMAPLO=0xffd6 if s.c else 0xffd8)
+        s.defs.update(xSTRINGS=8,XLONG=5 if s.loc else 2,SCREEN=0xc4a0 if s.c else 0xc3a0,ATTRS=0xcdcd if s.c else 0xcccd,BGMAPLO=0xffd6 if s.c else 0xffd8)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
@@ -128,7 +128,7 @@ FindDay:                ; the day of the week
         home=open(os.path.join(H,'home.asm')).read(); k=home.index('Fetch:'); hook,rest=home[:k],home[k:]
         code,L=asm.assemble(rest,t0,eng); room=end-t0; assert len(code)<=room,(len(code),room)
         s.put(t0,code+bytes(room-len(code)),'home'); s.free(t0+len(code),room-len(code)); eng.update(L)
-        c,L=asm.assemble('cp $60\njr nc,%d\n'%store+hook,f,eng); assert len(c)<=store-f,(len(c),store-f)
+        c,L=asm.assemble('cp $60\njr c,Hook\ncp $80\njr c,%d\ncp $c1\njr nc,%d\n'%(store,store)+hook,f,eng); assert len(c)<=store-f,(len(c),store-f)
         s.put(f,c+bytes(store-f-len(c)),'kana code'); eng.update(L)
         s.log.append('home code: %d of %d and %d of %d bytes'%(len(code),room,len(c),store-f))
         s.defs.update({k:eng[k] for k in('Hook','Fetch','FarCmd','SetBank')}); L=eng

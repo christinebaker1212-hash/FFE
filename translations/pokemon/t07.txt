@@ -89,7 +89,7 @@
 2532=The moment it sees its foe, its body starts to change as if melting. It transforms into almost the same shape.
 2533=It cries or gets angry at the slightest thing. And each time its feelings change, it builds up electricity.
 2534=Restored from the fossil of a Pokémon that drifted in the ancient seas, twisting its 10 legs skillfully.
-2535=A Pokémon revived from a fossil. It seems it hid on the sea floor and watched around it with the eyes on its back.
+2535=A Pokémon revived from a fossil. It seems it hid on the seabed and watched about with the eyes on its back.
 2536=Huh? The door opened in all that ruckus just now.
 2537=Hold on a seeecond!!
 2538=How dare you get in our way on Mt. Otsukimi!|We'll pay you back for last time!

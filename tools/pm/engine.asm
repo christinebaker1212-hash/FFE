@@ -1,93 +1,211 @@
 ; English text engine (SM83).  Lives in its own ROM bank; text is read from any bank through
 ; the home routine Fetch.  Assembled by tools/pm/asm.py with the addresses of each game.
 ;
-; hl = position on the screen, b = columns left in the row, de = text, hTB = bank of the text
+; All letters are drawn at run time, each as wide as it is, into tiles that are not in use.
+; hl = position on the screen (behind the last tile), b = columns left in the row, de = text, hTB = bank of the text
 ; hFL  bit 0: letter parity (the pause comes after every second letter), bit 1: menu mode,
-;      bit 3: the text before has been read, the box may move up,
-;      bit 4: condensed letters (the row is wider than its window), bit 5: the narrower ones of them
-; hTL  letters that follow the inserted string being printed, up to the next space;
-;      with condensed letters: columns of pixels used in the last tile
+;      bit 3: the text before has been read, the box may move up
+; hTL  columns of pixels used in the last tile, 8 = full (more: a space behind it)
 ; hLSL/hLSH  start of the line (menu mode)
+; W..  work area at the bottom of the stack
+WBUF = W                ; 8 rows of the last tile
+WDIRTY = W+8            ; they are not in video RAM yet
+WCUR = W+9              ; number of the last tile
+WRING = W+10            ; the tile given out last
+WNATIVE = W+11          ; not 0: a keyboard is on the screen (2: or will be soon), the letters of the font keep their tiles
+WFOLLOW = W+12          ; width of the letters that follow the string being printed, up to the next space
+WMODE = W+13            ; text box: 0 two lines, 1 four rows
+WUSED = W+14            ; 13 bytes: tiles 80-e2 in use
+WNUM = W+27             ; 12 letters for numbers
+WTL = W+39              ; hTL at the end of the text before
+WNPOS = W+40            ; where a number was printed
+WNFLAG = W+42           ; bit 6 or 7 (zeros in front): it stands at the left of its columns
 ;
 ; codes in a text: 00 xx extended command, 01-0F commands, 10-1F xx names, 20/21 xx xx text
 ; number, 22 xx short text number, 25 xx the same for the text box, 23-FF letters and groups of letters, 50 end
 
-Entry:                  ; from Hook: d = code, bc = the two bytes after it, hl = position
-  ld a,d
+  jp Entry
+  jp Redraw
+Entry:                  ; from Hook: de = a code in the bank hTB, hl = position; returns de behind it
+  call Fetch
+  cp $80
+  jp nc,Raw
+  cp cNAT
+  jp z,Letters8
+  cp cSNL
+  jr z,.snl
   cp cT
-  jp z,BoxText
-  cp cU
-  jp z,MenuText
+  jr c,.name
+  cp cNOP
+  ret z
+  cp cW+1
+  jr nc,.name
+  push af
+  call Fetch
+  ld c,a
+  pop af
   cp cV
   jr z,.short
   cp cW
   jr z,.short
-  cp cSNL
-  jr nz,Single
-  call ToEdge           ; next row of the screen, column 2
-  ld a,b
-  add 3
-  ld c,a
-  ld b,0
-  add hl,bc
-  ld e,b
-  ret
+  push af
+  call Fetch
+  ld b,a
+  pop af
+  jr .go
 .short:
+  push af
   ld a,c                ; one byte index
   add <SHORTBASE
   ld c,a
   ld a,>SHORTBASE
   adc 0
   ld b,a
-  ld a,d
+  pop af
+.go:
+  push de
+  cp cT
+  jr z,.box
   cp cW
   jr z,.box
   call MenuText
-  jr .s1
+  jr .end
 .box:
   call BoxText
-.s1:
-  ld e,1
+.end:
+  call Done
+  pop de
   ret
-Single:                 ; a name code, or an old one byte word
+.snl:                   ; next row of the screen, column 2
+  call ToEdge
+  ld a,b
+  add 3
+  ld c,a
+  ld b,0
+  add hl,bc
+  ret
+.name:                  ; a name code, or an old one byte word
+  ld b,a
+  cp $10
+  jr c,.n
+  cp $20
+  jr nc,.n
+  call Fetch            ; name codes have a parameter
+  ld c,a
+.n:
   push de
-  ld a,6
+  ld a,2
   ldh [hFL],a
   call SetLine
   push hl
-  ld a,d
-  ld d,b
-  ld e,c
+  ld a,b
   call Resolve1         ; the parameter is in c
   jr c,.none
-  ld d,h
-  ld e,l
-  ld a,c
-  ldh [hTB],a
+  call Source
   pop hl
-  call ToEdge
+  ld b,99
   call Print
   jr .end
 .none:
   pop hl
-.end:
+  jr .end
+Done:
+  ldh a,[hTL]
+  ld [WTL],a
+  jp Flush
+Join:                   ; go on in the last tile of the text before, if that is what stands in front of hl
+  dec hl
+  ld a,[WCUR]
+  cp [hl]
+  inc hl
+  ret nz
+  ld a,[WTL]
+  ldh [hTL],a
+  ret
+Letters8:               ; letters of the font, one to a column of the screen
+  ld a,[WNATIVE]
+  or a
+  call z,LoadLetters
+  ld a,2
+  ld [WNATIVE],a
+.l:
+  call Fetch
+  cp $7f
+  jr c,.e
+  ld [hl+],a
+  jr .l
+.e:
+  dec de
+  ret
+Raw:                    ; letters that stand in RAM: a name that was typed
+  push af
+  ld a,2
+  ldh [hFL],a
+  call SetLine
+  ld b,99
+  pop af
+.l:
+  call PutChar
+  call Fetch
+  cp $7f
+  jr c,.e
+  cp $e3
+  jr nc,.sign
+.l1:
+  jr .l
+.sign:
+  cp $e6                ; ? ! . and digits
+  jr c,.e
+  cp $e9
+  jr c,.l1
+  cp $f6
+  jr nc,.l1
+.e:
+  dec de
+  jp Done
+LoadLetters:            ; the letters 80-c0 of the font: other texts were drawn into their tiles
+  push hl
+  push de
+  push bc
+  ldh a,[hTB]
+  push af
+  ld a,FONTBANK
+  ldh [hTB],a
+  ld de,FONTADR
+  ld hl,$8800
+  ld bc,520
+.l:
+  push bc
+  call Fetch
+  ld c,a
+.w:
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  ld a,c
+  ld [hl+],a
+  ld [hl-],a
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  inc hl
+  inc hl
+  pop bc
+  dec bc
+  ld a,b
+  or c
+  jr nz,.l
+  pop af
+  ldh [hTB],a
+  pop bc
   pop de
-  ld a,d
-  ld e,0
-  cp $10
-  ret c
-  cp $20
-  ret nc
-  inc e                 ; name codes have a parameter
+  pop hl
   ret
 ToEdge:                 ; b = columns from hl to column 18 of the screen
   push hl
   ld a,h
   sub SCRHI
   ld h,a
-  cp 2
-  ld b,99
-  jr nc,.e
   ld a,l
   sub $a0
   ld l,a
@@ -108,12 +226,13 @@ ToEdge:                 ; b = columns from hl to column 18 of the screen
   inc a
   add b
   ld b,a
-.e:
   pop hl
   ret
 SetLine:
-  xor a
+  ld a,8
   ldh [hTL],a
+  xor a
+  ld [WFOLLOW],a
   ld a,l
   ldh [hLSL],a
   ld a,h
@@ -128,9 +247,7 @@ MenuText:
   call Source
   pop hl
   ld b,99
-  call Print
-  ld e,2
-  ret
+  jp Print
 BoxText:
   xor a
   ldh [hFL],a
@@ -139,27 +256,58 @@ BoxText:
   call LookUp
   call Source
   pop hl
-  call FirstRow
+  ld a,l
+  cp <ROW1
+  jr nz,.a
+  xor a                 ; a new page has two lines, if the text does not begin with 00 04
+  ld [WMODE],a
+.a:
+  ld a,[WMODE]
+  or a
+  call nz,Rows4
+  push de
+  call Fetch
+  ld b,a
+  call Fetch
+  cp 4
+  jr nz,.b
+  ld a,b
+  or a
+  jr nz,.b
+  inc sp
+  inc sp
+  call Rows4
+  jr .c
+.b:
+  pop de
+.c:
+  call ColsLeft
   ld a,b
   cp 17
-  jr nc,.go
+  jp nc,Print
   or a                  ; goes on behind another text: the first word may need a new line
   jr z,.nl
-  dec hl
-  ld a,[hl+]
-  cp $7f
-  jr nz,.go
+  call Join
   call Measure
   or a
-  jr z,.go
-  dec a
-  cp b
-  jr c,.go
+  jp z,Print
+  call Fits
+  jp nc,Print
 .nl:
   call NewLine
-.go:
-  call Print
-  ld e,2
+  jp Print
+Rows4:                  ; four rows in the text box
+  ld a,1
+  ld [WMODE],a
+  ld a,l
+  cp <ROW1
+  jr nz,.a
+  ld l,<ROW0
+  ret
+.a:
+  cp <ROW3
+  ret nz
+  ld l,<ROW2
   ret
 Source:                 ; text = hl in bank c
   ld d,h
@@ -199,21 +347,15 @@ LookUp:                 ; bc = text number -> hl = address, c = bank; keeps de a
   ldh [hTB],a
   pop de
   ret
-FirstRow:               ; where the text starts, and how many columns are left there
-  ld a,l
-  cp <ROW1
-  jr nz,.a
-  ld l,<ROW0
-.a:
-  cp <ROW3
-  jr nz,ColsLeft
-  ld l,<ROW2
 ColsLeft:
   ldh a,[hFL]
   and 2
   ld b,99
   ret nz
+  ld a,[WMODE]
+  or a
   ld a,l
+  jr z,.wide
   ld b,<ROW0+18
   cp <ROW1-1
   jr c,.b
@@ -223,12 +365,18 @@ ColsLeft:
   ld b,<ROW2+18
   cp <ROW3-1
   jr c,.b
+.last:
   ld b,<ROW3+17         ; the last column of the last row belongs to the arrow
 .b:
   ld a,b
   sub l
   ld b,a
   ret
+.wide:
+  ld b,<ROW1+18
+  cp <ROW2-1
+  jr c,.b
+  jr .last
 
 Print:                  ; print the text at de until its end
   call Fetch
@@ -277,62 +425,72 @@ PutChar:
   cp $7f
   jr z,Space
   cp cHYPHEN
-  jr nz,PutLetter
+  jp nz,PutLetter
   call PutLetter
   ldh a,[hFL]
-  bit 4,a
+  bit 1,a
   ret nz
   call Measure
-  dec a                 ; 0: nothing follows
-  cp b
-  ret c
-  inc a
-  ret z
+  or a
+  ret z                 ; nothing follows
+  call Fits
+  ret nc
   jp NewLine
 Space:
   ldh a,[hFL]
-  bit 4,a
-  jr nz,PutSpace
-  and 6
-  cp 2
-  jr z,PutSpace
+  bit 1,a
+  jr nz,.put
   call Measure
   or a
-  jr z,PutSpace0        ; a command follows
-  cp b
-  jp nc,NewLine
-PutSpace:
-  ld a,$7f
-PutLetter:
-  push af
-  ldh a,[hFL]
-  bit 4,a
-  jp nz,Condensed
-  pop af
-  ld [hl+],a
-  dec b
-  ldh a,[hFL]
-  xor 1
-  ldh [hFL],a
-  rrca
-  ret c
-  jp LETTERDELAY
-HardSpace:              ; with condensed letters: a whole column
-  ldh a,[hFL]
-  bit 4,a
-  jr z,PutSpace
+  jr z,.put             ; a command follows
+  add SPACE
+  call Fits
+  jp c,NewLine
+.put:
+  ldh a,[hTL]
+  add SPACE
+  ldh [hTL],a
+  jr Tick
+HardSpace:              ; a whole column
+  call Flush
   ld a,8
   ldh [hTL],a
   ld a,$7f
   ld [hl+],a
-  ret
-PutSpace0:
+  dec b
+Tick:                   ; the pause after every second letter
+  ldh a,[hFL]
+  xor 1
+  ldh [hFL],a
+  bit 1,a
+  ret nz
+  rrca
+  ret c
+  call Flush
+  jp LETTERDELAY
+Fits:                   ; a = width with the space behind it; carry: does not fit into the row
+  push bc
+  ld c,a
   ld a,b
-  or a
-  ret z
-  jr PutSpace
+  add a
+  add a
+  add a
+  add 25
+  ld b,a
+  ldh a,[hTL]
+  sub b
+  cpl
+  inc a                 ; columns of pixels left + 1 + 16
+  ld b,a
+  ld a,c
+  add 16
+  ld c,a
+  ld a,b
+  cp c
+  pop bc
+  ret
 
-Measure:                ; a = letters from de up to the next space, command or end of the text
+Measure:                ; a = width of what follows from de up to the next space, command or end of the text
   push hl
   push bc
   push de
@@ -345,7 +503,7 @@ Measure:                ; a = letters from de up to the next space, command or e
   ret c
   push hl
   ld h,a
-  ldh a,[hTL]
+  ld a,[WFOLLOW]
   add h
   pop hl
   ret
@@ -375,6 +533,7 @@ MeasureRaw:             ; adds to b; carry = a space or command was reached
   jr nc,.a
   or a
   jr z,.ext
+.end:
   scf                   ; new line, page
   ret
 .ext:
@@ -382,16 +541,13 @@ MeasureRaw:             ; adds to b; carry = a space or command was reached
   cp xSTRINGS
   jr nc,.sub
   cp 5
-  jp z,MeasureRaw
-  cp 6
-  jr z,.one
+  jr z,.kern
   cp 4
-  scf
-  ret nz
-  inc de                ; the width of a name
-.one:
-  inc de
-  jp MeasureRaw
+  jr z,MeasureRaw
+  jr .end
+.kern:
+  dec b
+  jr MeasureRaw
 .sub:
   ld h,a
   ld a,$ff
@@ -407,28 +563,29 @@ MeasureRaw:             ; adds to b; carry = a space or command was reached
   jr z,.end
   cp $e
   jr nz,.str
-  inc b                 ; a / an
-  inc b
-.end:
-  scf
-  ret
+  ld a,b                ; a / an
+  add 8
+  ld b,a
+  jr .end
 .num:
-  inc de
-  inc de
-  call Fetch
-  and $f
+  call .digits
   add b
   ld b,a
   jp MeasureRaw
 .bcd:
+  call .digits
+  add a
+  add b
+  ld b,a
+  jp MeasureRaw
+.digits:
   inc de
   inc de
   call Fetch
   and $f
   add a
-  add b
-  ld b,a
-  jp MeasureRaw
+  add a
+  ret
 .str:
   push bc
   call Resolve
@@ -616,12 +773,6 @@ First:                  ; a = first letter of the string command that follows at
   or a
   jr nz,.r
   call Fetch
-  cp 4
-  jr nz,.x
-  inc de
-  inc de
-  jr .l
-.x:
   ld h,a
   ld a,$ff
 .r:
@@ -655,8 +806,22 @@ First:                  ; a = first letter of the string command that follows at
 
 ; ---- commands ----
 Control:
+  cp 4
+  jr z,PrintStr
+  cp 8
+  jr c,.cmd
+  cp $e
+  jr z,.cmd
+  cp $f
+  jr nz,PrintStr
+.cmd:
   or a
   jp z,Extended
+  cp $e
+  jr z,Article
+  cp $f
+  jp z,HardSpace
+  call Flush
   cp 1
   jp z,NewLine
   cp 2
@@ -667,20 +832,12 @@ Control:
   jp z,Number
   cp 6
   jp z,Bcd
-  cp 7
-  jp z,Native
-  cp $e
-  jp z,Article
-  cp $f
-  jp z,HardSpace
+  jp Native
 PrintStr:               ; a string: print it, with the letters that follow it known to Measure
   push hl
   call Resolve
 PrintRes:               ; hl, c = string; position on the stack
-  ldh a,[hFL]
-  bit 4,a
-  jr nz,.thin
-  ldh a,[hTL]
+  ld a,[WFOLLOW]
   push af
   ldh a,[hTB]
   push af
@@ -689,7 +846,7 @@ PrintRes:               ; hl, c = string; position on the stack
   call Measure
   pop bc
   pop hl
-  ldh [hTL],a
+  ld [WFOLLOW],a
   push de
   ld a,c
   ld d,h
@@ -701,38 +858,16 @@ PrintRes:               ; hl, c = string; position on the stack
   ld l,a
   pop af
   ldh [hTB],a
-  call RestoreB
+  call ColsLeft
   call Print
   pop de
   pop af
   ldh [hTB],a
   pop af
-  ldh [hTL],a
+  ld [WFOLLOW],a
   inc sp
   inc sp
   ret
-.thin:                  ; condensed letters: nothing to measure
-  push de
-  ld d,h
-  ld e,l
-  ld hl,sp+2
-  ld a,[hl+]
-  ld h,[hl]
-  ld l,a
-  ldh a,[hTB]
-  ld b,a
-  push bc
-  ld a,c
-  ldh [hTB],a
-  call Print
-  pop bc
-  ld a,b
-  ldh [hTB],a
-  pop de
-  inc sp
-  inc sp
-  ret
-RestoreB = ColsLeft
 Article:                ; "a " or "an " before a string that is only known now
   ld bc,sA
 Art:
@@ -763,20 +898,37 @@ Extended:
   call Fetch
   cp xSTRINGS
   jr nc,.str
+  cp 5
+  jr z,.kern
+  cp 7
+  jp z,Join
+  cp 2
+  ld bc,sAC             ; article at the start of a sentence
+  jp z,Art
+  call Flush
   or a
   jr z,.half
   cp 1
-  jr z,.scroll
+  jp z,ScrollUp
+  cp 3
+  jr z,.soft
   cp 4
-  jp z,Fit
-  cp 5
-  jr z,.kern
-  cp 6
-  jr z,.column
-  cp 2
-  jr nz,.soft
-  ld bc,sAC             ; article at the start of a sentence
-  jp Art
+  jr z,.rows
+                        ; go on at a column of the row
+  call Fetch
+  ld l,a
+  ldh a,[hLSL]
+  add l
+  ld l,a
+  ldh a,[hLSH]
+  adc 0
+  ld h,a
+  ld a,8
+  ldh [hTL],a
+  ret
+.rows:
+  call Rows4
+  jp ColsLeft
 .str:
   push hl
   ld h,a
@@ -794,38 +946,15 @@ Extended:
   ret
 .half:                  ; next row of the screen (menu mode)
   ld bc,20
-  jp NextLine
-.column:                ; go on at a column of the row
-  call Fetch
-  ld l,a
-  ldh a,[hLSL]
-  add l
-  ld l,a
-  ldh a,[hLSH]
-  adc 0
-  ld h,a
-  ldh a,[hFL]
-  bit 4,a
-  ret z
-  ld a,8
-  ldh [hTL],a
-  ret
+  jr NextLine
 .kern:                  ; one column of pixels back
-  ldh a,[hFL]
-  bit 4,a
-  ret z
   ldh a,[hTL]
   dec a
   ldh [hTL],a
   ret
-.scroll:                ; scroll without waiting
-  jp ScrollUp
 Number:                 ; address, bytes and digits
-  call Fetch
-  ld c,a
-  call Fetch
-  ld b,a
-  call Fetch
+  push hl
+  call .get
   push de
   ld d,b
   ld e,c
@@ -841,22 +970,29 @@ Number:                 ; address, bytes and digits
   xor $c8
 .n:
   ld b,a
+  ld hl,WNUM
   call PRINTNUM
+.done:
+  ld [hl],$50
   pop de
-  jp ColsLeft
-Bcd:
+  ld hl,WNUM
+  jp PrintRes
+.get:
   call Fetch
   ld c,a
   call Fetch
   ld b,a
-  call Fetch
+  jp Fetch
+Bcd:
+  push hl
+  call Number__get
   push de
   ld d,b
   ld e,c
   ld c,a
+  ld hl,WNUM
   call PRINTBCD
-  pop de
-  jp ColsLeft
+  jr Number__done
 Native:                 ; length and original commands (sounds, pauses, waiting)
   call Fetch
   push de
@@ -878,13 +1014,11 @@ Native:                 ; length and original commands (sounds, pauses, waiting)
   jp ColsLeft
 
 NewLine:
+  call Flush
   ldh a,[hFL]
-  and 6
-  ld bc,40
+  and 2
   jr z,BoxLine
-  cp 6
-  jr nz,NextLine
-  ld c,20
+  ld bc,40
 NextLine:
   ldh a,[hLSL]
   add c
@@ -894,28 +1028,26 @@ NextLine:
   adc b
   ldh [hLSH],a
   ld h,a
-  ldh a,[hFL]
-  bit 4,a
-  jr z,.n
+Fresh:                  ; nothing drawn yet in this row
   ld a,8
   ldh [hTL],a
-.n:
-  ld b,99
-  ret
+  jp ColsLeft
 BoxLine:
+  ld a,[WMODE]
+  or a
   ld a,l
+  jr z,.wide
   ld l,<ROW1
   cp <ROW1-1
-  jr c,.ok
+  jr c,Fresh
   ld l,<ROW2
   cp <ROW2-1
-  jr c,.ok
+  jr c,Fresh
+.wide:
   ld l,<ROW3
   cp <ROW3-1
-  jr nc,Cont3           ; the box is full
-.ok:
-  jp ColsLeft
-Cont3:
+  jr c,Fresh
+Cont3:                  ; the box is full
   ldh a,[hFL]
   xor 8
   ldh [hFL],a
@@ -928,8 +1060,11 @@ Scroll2:
 Row2:
   pop de
   ld hl,ROW2
-  ld b,18
-  ret
+  ld a,[WMODE]
+  or a
+  jr nz,Fresh
+  ld hl,ROW3
+  jr Fresh
 Cont:                   ; wait for a button, then go on below what is there
   call ArrowWait
 ScrollUp:
@@ -937,7 +1072,7 @@ ScrollUp:
   cp <ROW3-1
   jr nc,Scroll2
   cp <ROW2-1
-  jp c,NewLine
+  jr c,NewLine
   push de
   call SCROLL1
   jr Row2
@@ -950,104 +1085,37 @@ Para:                   ; new page
   ld c,20
   call DELAYFRAMES
   pop de
-  ld hl,ROW0
-  ld b,18
-  ret
+  xor a
+  ld [WMODE],a
+  ld hl,ROW1
+  jr Fresh
 
-; ---- condensed letters ----
-; The tiles of the unused letters POOL.. are drawn when they are needed; one that stands nowhere on
-; the screen is free.  The tile behind the last one holds the number of the one used last.
-Fit:                    ; letters and columns of pixels (condensed) of the widest row
-  call Fetch
-  push bc               ; for the way out
-  ld b,a
-  call Fetch
-  ld c,a
-  ldh a,[hFL]
-  bit 4,a
-  jr nz,.out
-  and 2
-  jr z,.out
-  push hl
-  push bc
-  call ToEdge
-  ld a,b
-  cp 99
-  jr z,.fits
-  inc b                 ; columns up to the edge
-  ld c,0
-.c:
-  ld a,[hl+]
-  sub $79
-  cp 6
-  jr c,.border
-  inc c
-  dec b
-  jr nz,.c
-  ldh a,[hFL]           ; a name goes on in the next row at the edge
-  bit 2,a
-  jr nz,.fits
-.border:
-  ld a,c
-  pop bc
-  pop hl
-  or a
-  jr z,.out
-  bit 7,b               ; names of a list: all alike in a small window
-  jr z,.cmp
-  cp 10
-  jr c,.thin
-  res 7,b
-.cmp:
-  cp b
-  jr nc,.out
-.thin:
-  push hl
-  ld b,a
-  add a
-  add a
-  add a                 ; columns of pixels in the window
-  push af
-.b:                     ; old condensed letters here are no longer needed
-  ld a,[hl]
-  sub POOL
-  cp POOLN
-  jr nc,.b1
-  ld [hl],$7f
-.b1:
-  inc hl
-  dec b
-  ld a,b
-  or a
-  jr nz,.b
-  pop af
-  pop hl
-  cp c
-  ld b,$10
-  jr nc,.m
-  ld b,$30
-.m:
-  ldh a,[hFL]
-  or b
-  ldh [hFL],a
-  ld a,8
-  ldh [hTL],a
-  jr .out
-.fits:
-  pop bc
-  pop hl
-.out:
-  pop bc
-  ldh a,[hFL]
-  bit 4,a
-  ret z
-  ld b,99
-  ret
-Condensed:              ; the letter is on the stack
-  pop af
+; ---- drawing ----
+Glyph:                  ; a = letter -> hl = its eight rows, a = the first (width in the lowest bits)
+  sub $7f
+  ld l,a
+  ld h,0
+  add hl,hl
+  add hl,hl
+  add hl,hl
   push de
-  push bc
+  ld de,FONT
+  add hl,de
+  pop de
+  ld a,[hl]
+  ret
+PutLetter:
+  push de
   ld e,a
+  push hl
+  call Glyph
+  and 7
+  cp 1
+  jr z,.sign
+  ld a,e
+  ld d,h
+  ld e,l
+  pop hl
   ldh a,[hTL]
   cp 8
   jr c,.open
@@ -1055,46 +1123,41 @@ Condensed:              ; the letter is on the stack
   ldh [hTL],a
   call NewTile
 .open:
+  push bc
   push hl
-  ld a,e
-  sub $7f
-  ld l,a
-  ld h,0
-  add hl,hl
-  add hl,hl
-  add hl,hl
-  ldh a,[hFL]
-  bit 5,a
-  jr z,.m
-  ld bc,1032
-  add hl,bc
-.m:
-  push hl
-  ld bc,FONTS
-  call LookUp
-  pop de
-  add hl,de
-  ld d,h
-  ld e,l
-  pop hl
-  ldh a,[hTB]
-  push af
-  ld a,c
-  ldh [hTB],a
-  push de
-  call Fetch
-  pop de
+  ld a,[de]
   and 7
-  ld c,a                ; width
+  ld c,a                ; width with the space behind it
   ldh a,[hTL]
   ld b,a                ; to the right
   add c
   ldh [hTL],a
-  push de
   push bc
-  call Draw
+  push de
+  ld hl,WBUF
+  ld c,8
+.r:
+  ld a,[de]
+  inc de
+  and $f8
+  push bc
+  inc b
+  jr .s1
+.s:
+  srl a
+.s1:
+  dec b
+  jr nz,.s
+  or [hl]
+  ld [hl+],a
   pop bc
+  dec c
+  jr nz,.r
+  ld a,1
+  ld [WDIRTY],a
   pop de
+  pop bc
+  pop hl
   ldh a,[hTL]
   cp 10
   jr c,.done
@@ -1102,55 +1165,54 @@ Condensed:              ; the letter is on the stack
   ldh [hTL],a
   ld a,8                ; the rest of it in the next tile
   sub b
-  or $80
-  ld b,a
-  call NewTile
-  call Draw
-.done:
-  pop af
-  ldh [hTB],a
   pop bc
-  pop de
-  ret
-Draw:                   ; letter at de into the tile in front of hl; b = columns to the right, bit 7: to the left
+  call NewTile
+  push bc
   push hl
-  dec hl
-  ld a,[hl]
-  call TileAddr
+  ld b,a
+  ld hl,WBUF
   ld c,8
-.row:
-  call Fetch
+.l:
+  ld a,[de]
+  inc de
   and $f8
   push bc
-  bit 7,b
-  jr z,.r
-  res 7,b
-.l:
+.sl:
   add a
   dec b
-  jr nz,.l
-  jr .w
-.r1:
-  srl a
-.r:
-  dec b
-  bit 7,b
-  jr z,.r1
-.w:
-  push de
-  ld d,a
-  call VRead
-  or d
-  ld d,a
-  call VWrite
-  call VWrite
-  pop de
+  jr nz,.sl
+  ld [hl+],a
   pop bc
   dec c
-  jr nz,.row
+  jr nz,.l
+  ld a,1
+  ld [WDIRTY],a
   pop hl
-  ret
-TileAddr:               ; a = tile of a letter -> hl
+.done:
+  pop bc
+  pop de
+  jp Tick
+PutLetter__sign:        ; not one of ours: a column of its own
+  pop hl
+  call Flush
+  ld a,8
+  ldh [hTL],a
+  ld a,e
+  ld [hl+],a
+  dec b
+  pop de
+  jp Tick
+Flush:                  ; the last tile into video RAM (the screen may be on); keeps all registers
+  push af
+  ld a,[WDIRTY]
+  or a
+  jr z,.no
+  push bc
+  push de
+  push hl
+  xor a
+  ld [WDIRTY],a
+  ld a,[WCUR]
   swap a
   ld l,a
   and $f
@@ -1159,78 +1221,312 @@ TileAddr:               ; a = tile of a letter -> hl
   ld a,l
   and $f0
   ld l,a
+  ld de,WBUF
+  ld b,8
+.r:
+  ld a,[de]
+  inc de
+  ld c,a
+.w:
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  ld a,c
+  ld [hl+],a
+  ld [hl-],a
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  inc l
+  inc l
+  dec b
+  jr nz,.r
+  pop hl
+  pop de
+  pop bc
+.no:
+  pop af
   ret
-VRead:                  ; a = [hl]; the screen may be on
-  ldh a,[$41]
-  and 2
-  jr nz,VRead
-  ld e,[hl]
-  ldh a,[$41]
-  and 2
-  jr nz,VRead
-  ld a,e
-  ret
-VWrite:                 ; [hl+] = d
-  ldh a,[$41]
-  and 2
-  jr nz,VWrite
-  ld [hl],d
-  ldh a,[$41]
-  and 2
-  jr nz,VWrite
-  inc hl
-  ret
-NewTile:                ; a free tile at hl, inc hl
+NewTile:                ; a free tile at hl, inc hl; keeps a
+  call Flush
+  push af
+  dec b
   push de
   push bc
   push hl
-  ld hl,$8000+16*(POOL+POOLN)
-  call VRead
-  ld c,a
-  ld b,POOLN
-.try:
-  inc c
-  ld a,c
-  cp POOLN
-  jr c,.k
-  ld c,0
-.k:
-  ld a,c
-  add POOL
-  ld d,a
-  ld hl,ROW0-261        ; top left corner of the screen
-  ld e,180
-.s:
-  ld a,[hl+]
-  cp d
-  jr z,.used
-  ld a,[hl+]
-  cp d
-  jr z,.used
-  dec e
-  jr nz,.s
-  jr .free
-.used:
+  ld hl,WBUF
+  ld b,8
+  xor a
+.c:
+  ld [hl+],a
   dec b
-  jr nz,.try
-.free:
-  ld a,d
-  push af
-  ld d,c
-  ld hl,$8000+16*(POOL+POOLN)
-  call VWrite
-  pop af
-  push af
-  call TileAddr
-  ld de,16
-  ld c,e
-.z:
-  call VWrite
-  dec c
-  jr nz,.z
-  pop af
+  jr nz,.c
+  call Pools
+  jr nc,.got
+  call Sweep            ; none: see which ones are still in use
+  call SweepScreen
+  call SweepWindows
+  call Pools
+  jr nc,.got
+  call Sweep            ; the windows that wait behind others have to go
+  call SweepScreen
+  call Pools
+.got:
+  ld [WCUR],a
+  call Mark
   pop hl
   ld [hl+],a
   pop bc
   pop de
+  pop af
   ret
+Pools:                  ; a free tile: 80-e2, or c1-e2 with a keyboard on the screen; carry: there is none (a = any)
+  ld hl,WRING
+  ld de,$6300           ; number of tiles, first one
+  ld a,[WNATIVE]
+  or a
+  jr z,.b
+  ld de,$2241
+.b:
+  ld b,d
+.t:
+  ld a,[hl]
+  inc a
+  cp d
+  jr c,.k
+  xor a
+.k:
+  ld [hl],a
+  add e
+  push hl
+  call Bit
+  and [hl]
+  pop hl
+  ld a,[hl]
+  jr z,.free
+  dec b
+  jr nz,.t
+  add e
+  or $80
+  scf
+  ret
+.free:
+  add e
+  or $80
+  ret
+Bit:                    ; a = tile (without bit 7) -> hl = byte in WUSED, a = bit
+  push bc
+  ld b,a
+  rrca
+  rrca
+  rrca
+  and $f
+  add <WUSED
+  ld l,a
+  ld h,>WUSED
+  ld a,b
+  and 7
+  ld b,a
+  inc b
+  ld a,$80
+.b:
+  rlca
+  dec b
+  jr nz,.b
+  pop bc
+  ret
+Mark:                   ; a = tile in use; keeps a
+  push hl
+  push af
+  and $7f
+  call Bit
+  or [hl]
+  ld [hl],a
+  pop af
+  pop hl
+  ret
+Sweep:                  ; all tiles free
+  ld hl,WUSED
+  ld b,13
+  xor a
+.c:
+  ld [hl+],a
+  dec b
+  jr nz,.c
+  ret
+SweepList:              ; list of places: address, length; 0 = end
+  ld a,[hl+]
+  ld e,a
+  ld a,[hl+]
+  ld d,a
+  or e
+  ret z
+  ld a,[hl+]
+  ld c,a
+  ld a,[hl+]
+  ld b,a
+  push hl
+  call .one
+  pop hl
+  jr SweepList
+.one:
+  ld a,[de]
+  inc de
+  cp $80
+  jr c,.n
+  cp $e3
+  call c,Mark
+.n:
+  dec bc
+  ld a,b
+  or c
+  jr nz,.one
+  ret
+SweepScreen:
+  ld de,ROW0-261
+  ld bc,360
+  call SweepList__one
+  ld hl,WUSED           ; no letters of the font any more: the keyboard has gone
+  ld b,8
+  xor a
+.k:
+  or [hl]
+  inc hl
+  dec b
+  jr nz,.k
+  or a
+  ret nz
+  ld a,[WNATIVE]
+  or a
+  ret z
+  dec a
+  ld [WNATIVE],a
+  ret
+
+; ---- numbers that the game prints itself ----
+Redraw:                 ; hl = behind the number, WNPOS = its first column: draw it in our letters
+  ld a,[WNPOS]
+  ld e,a
+  ld a,[WNPOS+1]
+  ld d,a
+  sub SCRHI
+  cp 2
+  ret nc
+  ld a,l
+  sub e
+  ret z
+  cp 11
+  ret nc
+  ld b,a                ; columns
+  dec de                ; right behind a sign (/ x No. :L) the number stands at the left
+  ld a,[de]
+  inc de
+  cp $60
+  jr c,.skip
+  cp $79
+  jr c,.sign
+  cp $e8
+  jr c,.skip
+.sign:
+  ld a,$40
+  ld [WNFLAG],a
+.skip:                  ; columns in front that the game left as they were
+  ld a,[de]
+  cp $7f
+  jr z,.go
+  cp $f6
+  jr nc,.go
+  inc de
+  dec b
+  jr nz,.skip
+  ret
+.go:
+  ldh a,[hFL]
+  push af
+  ldh a,[hTL]
+  push af
+  push de
+  push bc
+  ld hl,WNUM
+  ld c,0                ; its width
+.c:
+  ld a,[de]
+  inc de
+  cp $7f
+  jr z,.next
+  jr c,.no
+  ld [hl+],a
+  push hl
+  call Glyph
+  pop hl
+  and 7
+  cp 1
+  jr z,.no
+  add c
+  ld c,a
+.next:
+  dec b
+  jr nz,.c
+  ld [hl],b
+  ld a,c
+  pop bc
+  pop hl
+  or a
+  jr z,.out             ; nothing but blanks
+  ld c,a
+  ld a,[WNFLAG]
+  and $c0
+  ld a,0
+  jr nz,.left
+  ld a,b
+  add a
+  add a
+  add a
+  sub c
+.left:
+  ld d,a
+  ld c,b
+.blank:                 ; columns in front of it
+  ld a,d
+  cp 8
+  jr c,.draw
+  sub 8
+  ld d,a
+  ld a,$7f
+  ld [hl+],a
+  dec c
+  jr .blank
+.draw:
+  add 8
+  ldh [hTL],a
+  ld a,2
+  ldh [hFL],a
+  ld b,c
+  ld de,WNUM
+.l:
+  ld a,[de]
+  inc de
+  or a
+  jr z,.rest
+  call PutLetter
+  jr .l
+.rest:
+  call Done
+  ld a,b
+  or a
+  jr z,.out
+.r:
+  ld a,$7f
+  ld [hl+],a
+  dec b
+  jr nz,.r
+.out:
+  pop af
+  ldh [hTL],a
+  pop af
+  ldh [hFL],a
+  ret
+.no:                    ; signs that are not ours
+  pop bc
+  pop de
+  jr .out

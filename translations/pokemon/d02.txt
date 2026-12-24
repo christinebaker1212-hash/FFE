@@ -116,7 +116,7 @@
 366=Bones are its precious weapons. It throws them like boomerangs to hit its prey and knock it out.
 369=It has a brain that calculates faster than a supercomputer. Its IQ is about 5000.
 370=It has a wide territory, and any intruder that enters it gets pecked without mercy.
-371=When it looks for food, it flies as if gliding just over the surface of the water and snatches @Koiking and the like.
+371=Searching for food, it flies as if gliding just over the water's surface and snatches @Koiking and the like.
 372=The part in the middle, called the core, shines in seven colors. They say some people make jewels out of it.
 373=From the time it is born, a mysterious seed is planted on its back, and it is said to grow up with its body.
 374=It feeds on solar energy, and its big flower opens. It moves as if it were being drawn to sunny places.

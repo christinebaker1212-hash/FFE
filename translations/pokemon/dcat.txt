@@ -1,5 +1,5 @@
 ドリル=Drill
-おやこ=Parent and Child
+おやこ=Parent-Child
 どくばリ=Poison Stinger
 ようせい=Fairy
 ことリ=Little Bird
@@ -31,7 +31,7 @@
 まぬけ=Dopey
 ねんリき=Psychokinesis
 がんせき=Rock
-かいリき=Superhuman Power
+かいリき=Superhuman
 バリアー=Barrier
 キック=Kick
 パンチ=Punch
@@ -48,7 +48,7 @@
 あしか=Sea Lion
 もぐら=Mole
 あばれうし=Raging Bull
-かるがも=Spot-Billed Duck
+かるがも=Spotbill Duck
 こんちゅう=Insect
 ドラゴン=Dragon
 ふたごどリ=Twin Bird
@@ -74,7 +74,7 @@
 どくばち=Poison Bee
 みつごどリ=Triplet Bird
 どくが=Poison Moth
-いもむし=Green Caterpillar
+いもむし=Green Worm
 ちょうちょ=Butterfly
 いでんし=Genetic
 いねむリ=Dozing
@@ -162,5 +162,5 @@
 いわはだ=Rocky Skin
 だんがん=Bullet
 せんすい=Diving
-にじいろ=Rainbow-Colored
+にじいろ=Rainbow
 ときわたリ=Time-Traveling

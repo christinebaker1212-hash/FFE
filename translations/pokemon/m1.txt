@@ -20,7 +20,7 @@
 にゅうリょく=
 あなた=Your
 ライバル=Rival's
-のなまえは?=_Name?
+のなまえは?={j} Name?
 ニックネームは?=Nickname?
 なまえこうほ=Names
 ずかん=Encyclopedia
@@ -61,7 +61,7 @@
 イーブイ/ブースター/サンダース/シャワーズ/みるのを　やめる=@Eevee/@Booster/@Thunders/@Showers/Stop Looking
 だれかの　パソコン=Someone's PC
 マサキの　パソコン=Masaki's PC
-の　パソコン='s PC
+の　パソコン={j}'s PC
 オーキドの　パソコン=Okido's PC
 ポケモン　リーグ=Pokémon League
 スイッチを　きる=Switch Off
@@ -92,8 +92,8 @@
 ケーブルで　あそぶには/コロシアム/トレード　センター/よむ　の　やめる=Playing by Cable/Colosseum/Trade Center/Stop Reading
 　ねむリ/　どく/　マヒ=_Sleep/_Poison/_Numb
 　やけど/　こおリ/　やめる=_Burn/_Frozen/_Quit
-でんどう　いリ　おめでとう!=Congratulations on~entering the Hall~of Fame!
-　レべル／/タイプ1／/タイプ2／=Level÷~Type 1÷/Type 2÷
+でんどう　いリ　おめでとう!=Congratulations on~entering the Hall of Fame!
+　レべル／/タイプ1／/タイプ2／=_Level÷/Type 1÷/Type 2÷
 プレイじかん=Play Time
 のこった　おこづかい=Money Left
 の　すみか='s Nest

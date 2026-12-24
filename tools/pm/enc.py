@@ -8,6 +8,20 @@ for i in range(26): CODE[chr(65+i)]=0x80+i; CODE[chr(97+i)]=0x9a+i
 for i in range(10): CODE[str(i)]=0xf6+i
 for i,c in enumerate("é,'\"-:;()&+%*"): CODE[c]=0xb4+i
 CHAR={v:k for k,v in CODE.items()}
+def _narrow():
+    import lettering; return lettering.NARROW
+NARROW=_narrow()
+def width(ch):
+    """columns of pixels of a letter with the space behind it"""
+    return len(NARROW[ch][0])+1 if ch in NARROW else 8
+def narrowfont():
+    """the letters 7f-ff: eight rows each, the width with the space in the lowest bits of the first (1: a sign that keeps its tile)"""
+    out=b''
+    for c in range(0x7f,0x100):
+        ch='.' if c==0xf2 else CHAR.get(c); g=NARROW.get(ch)          # f2: the decimal point
+        if not g: out+=bytes([1])+bytes(7); continue
+        b=[sum(v<<7-x for x,v in enumerate(r)) for r in g]; b[0]|=len(g[0])+1; assert len(b)==8 and len(g[0])<=5; out+=bytes(b)
+    return out
 # letters with a tail use row 7 for it, so that rows 8 pixels apart do not touch more than needed
 TAIL={
  'g':[".......",".......",".#####.","#....#.","#....#.",".#####.",".....#.",".####.."],
@@ -26,7 +40,8 @@ TAIL={
 def glyph(ch):
     return TAIL[ch] if ch in TAIL else list(LF.G[ch])+['.......']
 def tile1(ch):
-    return bytes(sum(0x80>>x for x in range(7) if r[x]=='#') for r in glyph(ch))
+    """a letter in a tile of its own: where the game puts one letter into each column"""
+    g=NARROW[ch]; x=(8-len(g[0]))//2; return bytes(sum(v<<7-x-i for i,v in enumerate(r)) for r in g)
 def font(old):
     """1bpp tiles 80-ff: our letters, the original digits and signs, blanks for the kana"""
     out=bytearray(old)
@@ -84,10 +99,11 @@ class Coder:
     def tables(s,org):
         """LENTAB, EXPLO, EXPHI (256 bytes each, org page aligned) and the groups after them"""
         lo=bytearray(256);hi=bytearray(256);ln=bytearray(256);data=bytearray(); o=org+768
-        for c,ch in CHAR.items(): ln[c]=1
-        ln[0x7f]=0x80; ln[CODE['-']]=0x81
+        for c,ch in CHAR.items(): ln[c]=width(ch)
+        ln[0x7f]=0x80; ln[CODE['-']]=0x80|width('-')
         for g in s.groups:
             c=s.code[g]; a=o+len(data); lo[c]=a&255; hi[c]=a>>8; data+=plain(g)+b'\x50'
-            ln[c]=0x80|(len(g)-1) if g[-1]==' ' else 0x80|len(g) if g[-1]=='-' else len(g)
+            w=sum(map(width,g)); assert w<128
+            ln[c]=0x80|(w-width(' ')) if g[-1]==' ' else 0x80|w if g[-1]=='-' else w
         a=o+len(data); lo[0x23]=a&255; hi[0x23]=a>>8; data+=b'\x50'; ln[0x23]=0
         return bytes(ln+lo+hi+data)

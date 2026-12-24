@@ -4,7 +4,7 @@ import os,re,json
 import build,sig,enc,textlib as T,asm
 from build import *
 class Gen1(build.Build):
-    first=0x20
+    first=0x20; W=0xdf00
     def setup(s):
         g=s.game; f=s.find
         s.cart=0x13                                   # MBC3 with battery: the ROM is larger than MBC1 allows here
@@ -24,10 +24,17 @@ class Gen1(build.Build):
         p=jz(0x59)[1]; assert s.src[p]==0xf0; s.defs['hTURN']=0xff00|s.src[p+1]
         q=jz(0x5a)[1]; assert s.src[q+6]==0x11 or s.src[q+5]==0x11
         i=s.src.index(b'\x11',q); s.defs['wMYMON']=s.w16(i+1); i=s.src.index(b'\x11',i+3); i=s.src.index(b'\x11',i+3); s.defs['wENMON']=s.w16(i+1)
-        s.defs.update(xSTRINGS=7)
+        s.defs.update(xSTRINGS=8)
         s.extstr=['sAC']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS'}
-    def engine_extra(s): return '''ArrowWait:
+    def engine_extra(s): return '''SweepWindows:           ; the two copies of the screen that are kept while a window is open
+  ld hl,.list
+  jp SweepList
+.list:
+  db $08,$c5,$68,$01
+  db $7c,$cd,$68,$01
+  db 0,0
+ArrowWait:
   ldh a,[hFL]
   and $f7
   ldh [hFL],a
@@ -47,7 +54,7 @@ class Gen1(build.Build):
 '''
     def engine_strings(s):
         en=lambda t: s.words(t)+s.coder.text(' ')+bytes([4,s.defs['wENMON']&255,s.defs['wENMON']>>8,0x50])
-        w=lambda t: s.fit(t)+s.words(t)+b'\x50'
+        w=lambda t: s.words(t)+b'\x50'
         return dict(sA=enc.plain('a ')+b'\x50',sAN=enc.plain('an ')+b'\x50',sAC=enc.plain('A ')+b'\x50',sANCAP=enc.plain('An ')+b'\x50',sTHEENEMY=en('The enemy'),sTHEENEMY2=en('the enemy'),
           wPOKEMON=w('Pokémon'),wPC='PC',wTM=w('Move Machine'),wTRAINER=w('Trainer'),wROCKET=w('Rocket Gang'),wDOTS='......')
     # ---- names: the lists of the ROM hold tokens ----
@@ -156,10 +163,11 @@ class Gen1(build.Build):
             if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
     def menuat(s,o,room,en,short=False):
         f=s.rows(s.jstr(o)[0]) if '<P>' not in en else None
-        if f and f[2]: en=f[2]
+        if f:
+            en=f[1] or en; s.check(en,f[0])
         s.enat[o]=en.replace('`','')
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
-        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en,f[:2] if f else True); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{},box=False) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         if s.gen==2 and not(o>>14==0x10 and room>=12): t=t[:-1]+bytes([cNOP])*(room-len(t))+b'\x50'      # lists are read by counting the 50s
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
     def cut(s,o,e):
@@ -268,17 +276,26 @@ class Gen1(build.Build):
                 q=p+7; ja,e=s.jstr(q); assert ja=='コメント　さくせいちゅう'; s.menuat(q,e-q,'This comment is~still being~written.'); continue
             if p not in at: s.log.append('dex: nothing for entry %d at %x: %s'%(i+1,p,s.src[p:p+12].hex())); continue
             c=at[p]; ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=at.get(q)
-            cat=c['en'].replace('Psychokinesis','Psycho-~kinesis')+' Pokémon'
+            cat=s.squeeze(c['en']+' Pokémon',80); assert s.rowwidth(cat)<=80,(cat,s.rowwidth(cat))
             new=s.token('words',cat)+b'\x50'+num
             if t is None: assert s.src[q]==0x50 or i==0,(i,hex(q)); new+=b'\x50'; q2=q+1
             else:
-                _,q2=s.jstr(q); L=A.wrap(A.names(t['en'],s.loc)); assert len(L)<=7 and max(map(len,L))<=18,t
-                new+=s.ref2(s.menu('~'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
+                _,q2=s.jstr(q); L=s.wrap(A.names(t['en'],s.loc)); assert len(L)<=3,(t,L)
+                new+=s.ref2(s.menu('/'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
             assert len(new)<=q2-p,(i,hex(p)); s.put(p,new+bytes(q2-p-len(new)),'dex'); s.free(p+len(new),q2-p-len(new)); n+=1
         s.log.append('%d encyclopedia entries'%n)
         a=s.find(0x10,0x4335,30); a=0x40000-0x4000+s.w16(a+4); s.heightat=a
-        e=s.src.index(b'\x50',a)+1; s.menuat(a,e-a,'Height ???m~Weight~______???kg')
+        e=s.src.index(b'\x50',a)+1; s.menuat(a,e-a,'Height{6}???{8}m/Weight{6}???{8}kg')
     KEYS=['ABCDEFGHI','JKLMNOPQR','STUVWXYZ ','012345678','9.,\'"-?!&','()/:;♂♀é']
+    def fontload(s):
+        """the letters 80-e2 of the font are not loaded any more: their tiles belong to the text engine"""
+        for m in re.finditer(rb'(?s)\x21(..)\x11\0\x88\x01\0\x04\x3e\x04\xc3|\x11(..)\x21\0\x88\x01\x80\x04\xc3',s.src[:0x4000]):
+            o=m.start(); a=s.w16(o+1)+0x63*8
+            s.put(o,bytes([s.src[o],a&255,a>>8,s.src[o+3],0x30,0x8e,1])+(b'\xe8\0' if m[1] else b'\x1d\4'),'font loading')
+            s.log.append('font loading at %x'%o)
+    def powerpoints(s):
+        for m in re.finditer(bytes.fromhex('3e3e22222e2e28282828383800000000'),s.src):          # the tile is in two sets
+            s.put(m.start(),b''.join(bytes([sum(v<<7-x|v<<3-x for x,v in enumerate(r))])*2 for r in enc.NARROW['P']),'PP')
     def keyboards(s):
         up=s.KEYS; lo=[k.lower() if i<3 else k for i,k in enumerate(up)]
         for ja,k,label in(('80858a8f94999da2',up,'Lower Case'),('b1b6bbc0c5cacfd4',lo,'Upper Case')):
@@ -346,7 +363,7 @@ class Gen1(build.Build):
         home=open(os.path.join(H,'home.asm')).read(); k=home.index('Fetch:'); hook,rest=home[:k],home[k:]
         code,L=asm.assemble(rest,com+11,eng); room=w2-(com+11); assert len(code)<=room,(len(code),room)
         s.put(com+11,code+bytes(room-len(code)),'home'); eng.update(L)
-        c,L=asm.assemble('cp $60\njr nc,%d\n'%store+hook,f,eng); assert len(c)<=store-f,(len(c),store-f)
+        c,L=asm.assemble('cp $60\njr c,Hook\ncp $80\njr c,%d\ncp $c1\njr nc,%d\n'%(store,store)+hook,f,eng); assert len(c)<=store-f,(len(c),store-f)
         s.put(f,c+bytes(store-f-len(c)),'kana code'); eng.update(L)
         s.log.append('home code: %d of %d and %d of %d bytes'%(len(code),room,len(c),store-f))
         s.defs.update({k:eng[k] for k in('Hook','Fetch','FarCmd','SetBank')}); L=eng
@@ -359,8 +376,9 @@ class Gen1(build.Build):
             i=[m.start() for m in re.finditer(rb'(?s)\x01..\x00'+bytes([c])+rb'\x50\x08',s.src[:end])]; assert len(i)==1; i=i[0]
             s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+b'\x50\0\x50',why)
     def patches(s):
-        s.home(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.numbers(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.fontload(); s.powerpoints(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
+        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',TO='{j} to').items()})
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):

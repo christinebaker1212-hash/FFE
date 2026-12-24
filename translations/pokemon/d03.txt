@@ -70,7 +70,7 @@
 485=It likes places cold enough to freeze. It swims comfortably at about 10 degrees below zero.
 486=Its whole body is as white as snow. It is strong against cold and swims cheerfully even in seas where ice floats.
 487=It was born from hardened sludge. It stinks too much to touch, and not even grass grows where it has passed.
-488=It really stinks! It is awful enough to make you faint, but @Betobeton does not notice the smell, as its nose has degenerated.
+488=It really stinks! It is awful enough to make you faint, but @Betobeton's nose has degenerated, so it smells nothing.
 489=Its hard shell withstands any attack, but when it opens, the soft inside is exposed.
 490=It is quite tough, as it not only protects itself with a shell harder than diamond, but also shoots its spikes.
 492=If it licks you, it sucks out your life. They say that your body shakes and cannot stop, until at last you die.
@@ -137,4 +137,5 @@
 584=It swings its big tail around, and when its foe flinches, it comes charging in with its sturdy body.
 586=It can make out sounds however far away, so it usually hides in quiet places.
 592=However hard the skin may be, it pierces it with its sharp fangs and sucks its fill of blood.
-597=It likes dark, damp places. That is not the taste of the bug, but of the mushroom that has grown big on its back.
+597=It likes dark, damp places. That is not the bug's taste, but that of the mushroom grown big on its back.
+539=A Pokémon revived from a fossil. It seems it hid on the seabed and watched about with the eyes on its back.

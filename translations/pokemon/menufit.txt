@@ -1,33 +1,36 @@
-# Menu words in condensed letters: Japanese <tab> columns of the screen (! = always condensed, so that a menu looks alike) [games] [=other wording]
-# ` = one column of pixels closer.  Words that are not listed are measured against their window while the game runs.
-ずかん	5!=E`ncyclopedia
-どうぐ	5!
-レポート	5!
-せってい	5!
-とじる	5!
-つづきからはじめる/さいしょからはじめる/せっていを　かえる	12!
-さいしょからはじめる/せっていを　かえる	12!
-トレードセンター/コロシアム/やめる	9!
-トレードセンター/コロシアム/コロシアム2/やめる	9!
-しゅじんこう/もっているバッジ　　　　こ/ポケモンずかん　　　　ひき/プレイじかん	7!=Hero/Badges Held/Encyclopedia/Play Time
-つかう/すてる	3!
-きろく/メッセージ	5!
-はやい/おそい	3!
-たたかう　どうぐ/ポケモン　にげる	8!=Fight{4} Items/Pokémon{4} Run
-サファリボール×　　　エサをなげる/いしをなげる　　　　　にげる	17!=Safari Ball{7}×{10} Throw Bait/Throw Rock{10} Run
-つよさをみる/ならびかえ/キャンセル	6!
-どうぐを　ひきだす/どうぐを　あずける/どうぐを　すてる/スイッチを　きる	9!
+# Menu words: Japanese <tab> columns of the screen [games] [=other wording]
+# ` = one column of pixels closer, {n} = goes on at column n.  The build stops when a row is wider than its columns.
+ずかん	5=E`ncyclopedia
+どうぐ	5
+レポート	5
+せってい	5
+とじる	5
+つづきからはじめる/さいしょからはじめる/せっていを　かえる	12
+さいしょからはじめる/せっていを　かえる	12
+トレードセンター/コロシアム/やめる	9
+トレードセンター/コロシアム/コロシアム2/やめる	9
+しゅじんこう/もっているバッジ　　　　こ/ポケモンずかん　　　　ひき/プレイじかん	7=Hero/Badges Held/Encyclopedia/Play Time
+つかう/すてる	3
+きろく/メッセージ	5
+はやい/おそい	3
+たたかう　どうぐ/ポケモン　にげる	8=Fight{4} Items/Pokémon{4} Run
+サファリボール×　　　エサをなげる/いしをなげる　　　　　にげる	17=Safari Ball{7}×{10} Throw Bait/Throw Rock{10} Run
+つよさをみる/ならびかえ/キャンセル	6
+どうぐを　ひきだす/どうぐを　あずける/どうぐを　すてる/スイッチを　きる	9
 ポケモン　リーグ	12
-ポケモンを　つれていく/ポケモンを　あずける/ポケモンを　にがす/ボックスを　かえる/さようなら	11!
-いまのボックス	7!=Current Box
-じてんしゃ　1000000円/かわない	14!=Bicycle{6}1000000¥/Don't Buy
+ポケモンを　つれていく/ポケモンを　あずける/ポケモンを　にがす/ボックスを　かえる/さようなら	11
+いまのボックス	7=Current Box
+じてんしゃ　1000000円/かわない	14=Bicycle{6}1000000¥/Don't Buy
 イーブイ/ブースター/サンダース/シャワーズ/みるのを　やめる	8
-おいしいみず　200円/サイコソーダ　300円/ミックスオレ　350円/いらない	11!=Tasty Water{7}200¥/Psycho Soda{7}300¥/Mix au Lait{7}350¥/No Thanks
-ケーブルで　あそぶには/コロシアム/トレード　センター/よむ　の　やめる	11!
-　ねむリ/　どく/　マヒ	5!
-　やけど/　こおリ/　やめる	4!
+おいしいみず　200円/サイコソーダ　300円/ミックスオレ　350円/いらない	11=Tasty Water{7}200¥/Psycho Soda{7}300¥/Mix au Lait{7}350¥/No Thanks
+ケーブルで　あそぶには/コロシアム/トレード　センター/よむ　の　やめる	11
+　ねむリ/　どく/　マヒ	5
+　やけど/　こおリ/　やめる	4
 こうかんちゅうし	8
 つうしんたいきちゅう!	11
 つうしんじゅんびちゅう!	12
 こうかんしゅうリょう!	10
 わざタイプ	8=Move Type
+はなしの　はやさ/　はやい　　　　ふつう　　　　おそい	18=Talk Speed/{1}Fast{8}Normal{15}Slow
+せんとう　アニメーション/　じっくリ　みる　　とばして　みる	18=Battle Animation/{1}Watch It{10}Skip It
+しあいの　ルール/　いれかえタイプ　　かちぬきタイプ	18=Match Rules/{1}Switch{10}Knockout
