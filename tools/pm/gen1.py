@@ -24,7 +24,7 @@ class Gen1(build.Build):
         p=jz(0x59)[1]; assert s.src[p]==0xf0; s.defs['hTURN']=0xff00|s.src[p+1]
         q=jz(0x5a)[1]; assert s.src[q+6]==0x11 or s.src[q+5]==0x11
         i=s.src.index(b'\x11',q); s.defs['wMYMON']=s.w16(i+1); i=s.src.index(b'\x11',i+3); i=s.src.index(b'\x11',i+3); s.defs['wENMON']=s.w16(i+1)
-        s.defs.update(xSTRINGS=4)
+        s.defs.update(xSTRINGS=7)
         s.extstr=['sAC']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS'}
     def engine_extra(s): return '''ArrowWait:
@@ -47,8 +47,9 @@ class Gen1(build.Build):
 '''
     def engine_strings(s):
         en=lambda t: s.words(t)+s.coder.text(' ')+bytes([4,s.defs['wENMON']&255,s.defs['wENMON']>>8,0x50])
+        w=lambda t: s.fit(t)+s.words(t)+b'\x50'
         return dict(sA=enc.plain('a ')+b'\x50',sAN=enc.plain('an ')+b'\x50',sAC=enc.plain('A ')+b'\x50',sANCAP=enc.plain('An ')+b'\x50',sTHEENEMY=en('The enemy'),sTHEENEMY2=en('the enemy'),
-          wPOKEMON='Pokémon',wPC='PC',wTM='Move Machine',wTRAINER='Trainer',wROCKET='Rocket Gang',wDOTS='......')
+          wPOKEMON=w('Pokémon'),wPC='PC',wTM=w('Move Machine'),wTRAINER=w('Trainer'),wROCKET=w('Rocket Gang'),wDOTS='......')
     # ---- names: the lists of the ROM hold tokens ----
     def load_names(s):
         s.D={k:dict(map(tuple,v)) for k,v in NAMES.items()}; sec=None; s.shortcl={}
@@ -129,8 +130,6 @@ class Gen1(build.Build):
         while d[p]!=0xff: seen.add(w16(p+2)); p+=4
         for a in sorted(seen):
             ja,e=s.jstr(base+a); s.menuat(base+a,e-base-a,s.plate(s.en('places',ja)),short=True)
-        # the plate of the map one column wider
-        old=bytes.fromhex('7a3128317a11617381431131293161'); m=d.index(old); s.put(m,bytes.fromhex('717a312731717a1173814311312a31'),'map plate',old)
         # cities and leaders of the gyms
         for c,l in(('タマムシ','エリカ'),('ニビ','タケシ'),('ハナダ','カスミ'),('クチバ','マチス'),('ヤマブキ','ナツメ'),('トキワ','サカキ'),('セキチク','キョウ'),('グレン','カツラ')):
             import extract_menus as X
@@ -156,20 +155,28 @@ class Gen1(build.Build):
         for o in range(0x72000 if g!='yellow' else 0x71b00,0x72400):
             if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
     def menuat(s,o,room,en,short=False):
-        s.enat[o]=en
+        f=s.rows(s.jstr(o)[0]) if '<P>' not in en else None
+        if f and f[2]: en=f[2]
+        s.enat[o]=en.replace('`','')
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
-        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en,f[:2] if f else True); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         if s.gen==2 and not(o>>14==0x10 and room>=12): t=t[:-1]+bytes([cNOP])*(room-len(t))+b'\x50'      # lists are read by counting the 50s
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
+    def cut(s,o,e):
+        """where a string really has to end: at a later part of it that the code uses as a string of its own"""
+        if not hasattr(s,'places'): s.places=sorted(int(h,16) for r in json.load(open(PM('menus.json'))) for h in r['where'].get(s.game,[]))
+        for i in s.places:
+            if o+4<=i<e-1:
+                b=i>>14; a=i%0x4000+(0x4000 if b else 0); q=bytes([a&255,a>>8]); bank=s.src[b*0x4000:b*0x4000+0x4000]
+                if any(bank.find(bytes([k])+q)>=0 for k in(1,0x11,0x21)): return i
+        return e
     def menus(s):
         # yes/no and the other small choices
         t=s.yesno(); tr={'はい/いいえ':'Yes/No','きた/にし':'North/West','みなみ/ひがし':'South/East','きた/ひがし':'North/East','こうかん/やめる':'Trade/Quit','あずける/やめる':'Leave/Quit','いいえ/はい':'No/Yes'}
-        w={0:(5,3),1:(6,3),2:(6,3),3:(5,3),4:(6,3),5:(6,3),6:(6,4),7:(5,3)}
         s.yn=t; done=set()
         for i in range(8):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
-            if i in(1,2,4,5,6): s.put(q,b'\6','width')
         # the plate of a Pokémon that is traded
         old=bytes.fromhex('7a7a74f24e4eb5d4f34e7374f250'); o=s.src.index(old)          # (Blue has remains of a second one)
         s.put(o,old[:6]+s.shortref(s.menu('Parent÷'))+b'\x4e'+old[10:],'trade plate',old)
@@ -181,7 +188,7 @@ class Gen1(build.Build):
         if s.game=='yellow': [s.replace(o,'people','other name') for o in s.lookfor('オーキド',0x3d000,None) if o<0x3d200]
         for r in sorted(json.load(open(PM('menus.json'))),key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
             for h in r['where'].get(s.game,[]):
-                o=int(h,16); ja,e=s.jstr(o); en=r['en']
+                o=int(h,16); ja,e=s.jstr(o); en=r['en']; e=s.cut(o,e)
                 if any(i in s.owner for i in range(o,e)): continue
                 s.menuat(o,e-o,en if en!='_' else ' ')
     def credits(s):

@@ -16,7 +16,12 @@ NAMES=json.load(open(PM('names.json')))
 cT,cU,cV,cNOP,cW=0x20,0x21,0x22,0x23,0x25
 KIND={'pokemon':0,'moves':1,'items':2,'classes':3,'places':4,'people':5,'types':6,'words':7}
 CMD=dict(NL=1,PARA=2,CONT=3,RAM=4,NUM=5,BCD=6,NATIVE=7,PLAYER=8,RIVAL=9,USERC=10,USER=11,TARGETC=12,TARGET=13,AN=14,NBSP=15)
+def glyphs():
+    """condensed letters: letter -> 8 rows, in two widths"""
+    import lettering as L
+    M=L.fontfile('medium.txt'); M[' ']=[[False]*3]*8; N=dict(M); N.update({k:v for k,v in L.NARROW.items() if k in M}); return M,N
 class Build:
+    GLYPHS=glyphs()
     SKIP={657}        # an encyclopedia entry (handled with the others)
     def __init__(s,game,loc,romdir):
         s.game=game; s.loc=loc; s.gen=1 if game in('red','green','blue','yellow') else 2
@@ -112,15 +117,77 @@ class Build:
             elif seg: out+=s.coder.text(seg)
         return out
     def menuwords(s,p):
-        p=A.names(p,s.loc).replace('_',' ').replace('÷','/'); return s.words(p)
-    def menu(s,t,half=False):
+        p=A.names(p,s.loc).replace('_',' ').replace('÷','/'); return b''.join(b'\0\5' if x=='`' else bytes([0,6,int(x[1:-1])]) if x[:1]=='{' else s.words(x) for x in re.split(r'(`|\{\d+\})',p) if x)        # ` = one column of pixels closer (condensed letters)
+    def menu(s,t,fit=True):
         """a text for a list or window: / = next line (two rows down), ~ = next row"""
-        out=b''
+        out=b'' if fit is False else s.fit(t) if fit is True else s.fit(t,*fit)
         for p in re.split(r'([/~])',t):
             if p=='/': out+=b'\x01'
             elif p=='~': out+=b'\0\0'
             elif p: out+=s.menuwords(p)
         return out+b'\x50'
+    def rowwidth(s,t,font):
+        """columns of pixels of one row in condensed letters; hard spaces are whole columns of the screen"""
+        x=0
+        for i,seg in enumerate(re.split(r'( {2,}|^ | $)',t)):
+            if i%2: x=(x+7)//8*8+8*len(seg)
+            else: x+=sum(len(font[c][0])+1 if c!='`' else -1 for c in seg)
+        return x-(t[-1:]!=' ')
+    def plainrows(s,t):
+        t=re.sub(r'<[A-Z]+>','AAAAA',A.names(t,s.loc)).replace('_',' ')
+        return [x.replace('÷','/') for x in re.split('[/~]',t)]
+    def fit(s,t,cells=None,force=False):
+        """how wide the widest row is: letters, and columns of pixels in condensed letters (the engine compares both with the window);
+        with `cells` columns of the screen known here: condensed letters if it needs them, `force`: always"""
+        R=s.plainrows(t); P=[]              # parts of rows: (text, columns); {n} goes on at column n
+        for x in R:
+            q=re.split(r'\{(\d+)\}',x); c=[0]+[int(v) for v in q[1::2]]+[cells or 0]
+            assert len(q)==1 or cells,t
+            P+=[(a,c[i+1]-c[i],i<len(q)//2) for i,a in enumerate(q[::2])]
+        if any(c not in s.GLYPHS[0] and c!='`' for x,_,_ in P for c in x): assert not cells,t; return b''
+        n=lambda x: len(x.replace('`',''))
+        W=[[s.rowwidth(x,F) for x,_,_ in P] for F in s.GLYPHS]
+        if cells:
+            for (x,c,more),w in zip(P,W[1]): assert w<=8*c-more,(t,x,'has %d columns of pixels, room for %d'%(w,8*c))
+            if not force and all(n(x)+more<=c for x,c,more in P): return b''
+            return bytes([0,4,99,1 if all(w<=8*c-2*more for (x,c,more),w in zip(P,W[0])) else 255])
+        m=min(max(W[0]),255); l=max(n(x) for x,_,_ in P)
+        if force: return bytes([0,4,99,m])
+        return b'' if l<4 else bytes([0,4,min(l,98),m])
+    def squeeze(s,t,room):
+        """` between letters that stay apart when they are one column of pixels closer, until the text fits"""
+        def ok(a,b,near):
+            for F in s.GLYPHS:
+                p,q=F[a],F[b]; n=len(p[0])
+                for y in range(8):
+                    for z in range(y-near,y+near+1):
+                        if 0<=z<8 and any(p[z]) and any(q[y]) and n-max(i for i,v in enumerate(p[z]) if v)+q[y].index(True)<2: return False
+            return True
+        for near in(1,0):             # letters that touch corner to corner only if it is needed
+            i=1
+            while i<len(t) and s.rowwidth(t,s.GLYPHS[1])>room:
+                if '`' not in t[i-1:i+1] and (t[i-1]==' ' or t[i]==' ' and near==0 or t[i]!=' ' and t[i-1]!=' ' and ok(t[i-1],t[i],near)): t=t[:i]+'`'+t[i:]; i+=1
+                i+=1
+        return t
+    def rows(s,ja):
+        """translations/pokemon/menufit.txt: Japanese -> (columns, always condensed, other wording)"""
+        if not hasattr(s,'fits'):
+            s.fits={}
+            for l in open(os.path.join(R,'translations/pokemon/menufit.txt'),encoding='utf-8'):
+                l=l.rstrip('\n')
+                if not l or l[0]=='#': continue
+                a,b=l.split('\t',1); b,_,en=b.partition('='); m=re.match(r'(\d*)(!?)( .*)?$',b.strip()); g=(m[3] or '').split()
+                if g and s.game not in g: continue
+                s.fits[a]=(int(m[1] or 0),bool(m[2]),en or None)
+        return s.fits.get(ja)
+    def condensed(s):
+        """the letters 7f-ff in both widths: eight rows each, the width in the lowest bits of the first"""
+        out=b''
+        for F in s.GLYPHS:
+            for c in range(0x7f,0x100):
+                g=F.get(enc.CHAR.get(c),[[False]*2]*8); assert len(g)==8 and len(g[0])<=5
+                b=[sum(v<<7-x for x,v in enumerate(r)) for r in g]; b[0]|=len(g[0])+1; out+=bytes(b)
+        assert len(out)==2064; return out
     def stream_blob(s,en,args,ram=None):
         """English of a stream (with tokens) -> codes for the engine"""
         out=bytearray(); pos=0
@@ -228,14 +295,23 @@ class Build:
     def name_tables(s,org):
         """lists of names: a table of tables, the tables and the names"""
         L=s.name_lists(); tab=bytearray(16); data=bytearray(); memo={}
-        ptr={}; o=org+16+sum(2*len(x) for x in L)
+        ptr={}; o=0x4000; assert org+16+sum(2*len(x) for x in L)<=0x8000
         pt=bytearray()
         for k,x in enumerate(L):
             a=org+16+len(pt); tab[2*k:2*k+2]=bytes([a&255,a>>8])
             for n in x:
-                if n not in memo: memo[n]=o+len(data); data+=s.menu(n) if '~' in n else s.words(n)+b'\x50'
+                if n not in memo: memo[n]=o+len(data); data+=s.menu(n) if '~' in n else s.name(n,k)
                 a2=memo[n]; pt+=bytes([a2&255,a2>>8])
-        return bytes(tab+pt+data)
+        return bytes(tab+pt),bytes(data)
+    def name(s,n,k):
+        """an entry of a name list; the longest names of moves are set closer, so that they fit seven columns"""
+        t=A.names(n,s.loc)
+        if k==KIND['moves']:
+            t=s.squeeze(t,56); w=s.rowwidth(t,s.GLYPHS[1])
+            if w>56: s.log.append('move name of %d columns of pixels: %s'%(w,t))
+        f=s.fit(t)
+        if k in(0,1,2) and t: m=s.rowwidth(t.replace('_',' ').replace('÷','/'),s.GLYPHS[0]); f=bytes([0,4,0x80|len(t.replace('`','')),m])
+        return f+s.menuwords(t)+b'\x50'
     def nametoken(s,kind,i,size=5):
         """what a name list of the game holds instead of the letters"""
         c=0x10+KIND[kind]
@@ -243,8 +319,8 @@ class Build:
     def strings(s): return []
     def layout(s):
         """write the texts and the engine into the new banks"""
-        nshort=len(s.texts); alltexts=s.texts+s.short
-        first=s.first; eng=first; idx=first+1; tb=first+2+(len(alltexts)>0x1400); assert len(alltexts)<=0x2800
+        fonts=s.text(s.condensed()); nshort=len(s.texts); alltexts=s.texts+s.short
+        first=s.first; eng=first; idx=first+1; names=first+2+(len(alltexts)>0x1400); tb=names+1; assert len(alltexts)<=0x2800
         need=(tb+sum(map(len,alltexts))//0x3f00+2)*0x4000; size=0x8000
         while size<need: size*=2
         if size>len(s.d): s.d+=bytes(size-len(s.d))
@@ -254,9 +330,9 @@ class Build:
             o=bank*0x4000+pos; s.put(o,t,'text'); index+=bytes([(0x4000+pos)&255,(0x4000+pos)>>8,bank]); pos+=len(t)
         s.put(idx*0x4000,index[:0x3c00],'index'); s.put((idx+1)*0x4000,index[0x3c00:],'index'); s.last=bank
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
-        D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
+        D=dict(s.defs,ENGINEBANK=eng,NAMEBANK=names,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
-        D.update(LENTAB=0x4700,EXPLO=0x4800,EXPHI=0x4900,NAMETABS=0x4d00)
+        D.update(LENTAB=0x4a00,EXPLO=0x4b00,EXPHI=0x4c00,NAMETABS=0x5000,POOL=0xc1,POOLN=33,FONTS=fonts)
         words=s.engine_strings(); w=b''; ws={}
         code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
@@ -265,11 +341,11 @@ class Build:
         old=b''.join(bytes([c,ws[k]&255,ws[k]>>8]) for c,k in s.oldwords.items())+b'\0'
         D.update(ws,EXTSTR=EXT,OLDWORDS=EXT+len(ext))
         code,L=asm.assemble(src,0x4000,D); full=code+w+ext+old
-        assert len(full)<=0x700,len(full)
-        tabs=s.coder.tables(0x4700); assert 0x4700+len(tabs)<=0x4d00,hex(len(tabs))
-        nt=s.name_tables(0x4d00); assert 0x4d00+len(nt)<=0x8000,hex(len(nt))
-        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0x700,tabs,'tables'); s.put(eng*0x4000+0xd00,nt,'names')
-        s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt),len(alltexts),bank,s.size//0x4000-1))
+        assert len(full)<=0xa00,len(full)
+        tabs=s.coder.tables(0x4a00); assert 0x4a00+len(tabs)<=0x5000,hex(len(tabs))
+        nt,nd=s.name_tables(0x5000); assert 0x5000+len(nt)<=0x8000 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xa00,tabs,'tables'); s.put(eng*0x4000+0x1000,nt,'names'); s.put(names*0x4000,nd,'names')
+        s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt)+len(nd),len(alltexts),bank,s.size//0x4000-1))
     def header(s):
         n=0; k=len(s.d)
         while 0x8000<<n<k: n+=1

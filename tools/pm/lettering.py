@@ -1,10 +1,13 @@
 """English lettering for the graphics that have words in them: a canvas of pixels (values 0-3) made of tiles."""
 import os
 H=os.path.dirname(os.path.abspath(__file__)); G=os.path.join(H,'../../translations/pokemon/gfx/')
-NARROW={}
-for l in open(G+'narrow.txt',encoding='utf-8'):
-    t=l.split()
-    if len(t)==9: NARROW[t[0]]=[[c=='#' for c in r] for r in t[1:]]; assert len({len(r) for r in t[1:]})==1,l
+def fontfile(name):
+    F={}
+    for l in open(G+name,encoding='utf-8'):
+        t=l.split()
+        if len(t)==9 and len(t[0])==1: F[t[0]]=[[c=='#' for c in r] for r in t[1:]]; assert len({len(r) for r in t[1:]})==1,l
+    return F
+NARROW=fontfile('narrow.txt')
 NARROW[' ']=[[False]*2]*8; NARROW['_']=[[False]]*8          # _ = a thin space
 def trimmed(font,code,sp=3):
     """the letters of the text font without the empty columns beside them: letter -> 8 rows"""

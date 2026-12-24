@@ -30,7 +30,7 @@ class Gen2(gen1.Gen1):
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
         assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
-        s.defs.update(xSTRINGS=4,XLONG=5 if s.loc else 2,SCREEN=0xc4a0 if s.c else 0xc3a0,ATTRS=0xcdcd if s.c else 0xcccd,BGMAPLO=0xffd6 if s.c else 0xffd8)
+        s.defs.update(xSTRINGS=7,XLONG=5 if s.loc else 2,SCREEN=0xc4a0 if s.c else 0xc3a0,ATTRS=0xcdcd if s.c else 0xcccd,BGMAPLO=0xffd6 if s.c else 0xffd8)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
@@ -111,7 +111,7 @@ FindDay:                ; the day of the week
         if n=='BUF':
             i=bytes.fromhex(arg)[0]; a=s.w16(9*0x4000+2*i); return bytes([4,a&255,a>>8])
         k={'ENEMY':'sENEMY','DAY':'sDAY','MOM':'sMOM','RED':'sRED','GREEN':'sGREEN'}[n]
-        return bytes([0,4+s.extstr.index(k)])
+        return bytes([0,s.defs['xSTRINGS']+s.extstr.index(k)])
     def nametoken(s,kind,i,size=5):
         """codes 14-16 are commands of the Crystal text routine"""
         c=0x10+KIND[kind]; alt=i==0x50 or (s.c and c in(0x14,0x15,0x16)); assert not alt or i!=0xaf
@@ -478,7 +478,7 @@ Line:
         rows=[r for r in json.load(open(PM('menus.json'))) if any(g in r['where'] for g in('gold','silver','crystal'))]
         for r in sorted(rows,key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
             for h in r['where'].get(s.game,[]):
-                o=int(h,16); ja,e=s.jstr(o); en=r['en']
+                o=int(h,16); ja,e=s.jstr(o); en=r['en']; e=s.cut(o,e)
                 if any(i in s.owner for i in range(o,e)): continue
                 if e-o==2:
                     if s.src[o] in s.oldwords or s.src[o]==0x36: continue     # the engine writes these; 36 is code
