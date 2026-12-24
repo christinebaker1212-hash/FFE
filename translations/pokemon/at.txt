@@ -1,7 +1,7 @@
 # Strings of Crystal (and some of Gold/Silver) that are looked up inside a given range only: [game range] and Japanese=English
 # wrap=WxH: the English is wrapped to that size with every row of the screen used.  | = the native page command stays.
 [crystal 17f740-17ffe8 wrap=16x11]
-つうしんエラー　　　ー=Error:____-
+つうしんエラー　　　ー=Comm. Error{10}-
 みていぎの　エラーです/プログラムを　/かくにん　してください=Undefined error. Please check the program.
 モバイルアダプタが　ただしく/さしこまれていません/とリあつかいせつめいしょを/ごらんのうえ　しっかリと/さしこんで　ください=The Mobile Adapter is not plugged in properly. Please see the instruction manual and plug it in firmly.
 でんわが　うまく　かけられないか/でんわかいせんが　こんでいるので/つうしん　できません/しばらく　まって/かけなおして　ください=Can't connect. Either the call can't be placed or the phone lines are busy. Please wait a while and call again.

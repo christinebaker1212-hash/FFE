@@ -904,7 +904,7 @@ Extended:
   cp 5
   jr z,.kern
   cp 7
-  jp z,Join
+  jr z,.join
   cp 2
   jr z,.cap
   call Flush
@@ -927,6 +927,17 @@ Extended:
   ld h,a
   ld a,8
   ldh [hTL],a
+  ret
+.join:                  ; behind another string; the space in front is left out when there is none
+  ldh a,[hLSL]
+  cp l
+  ret nz
+  call Join
+  ret z
+  call Fetch
+  cp $7f
+  ret z
+  dec de
   ret
 .cap:                   ; article at the start of a sentence
   ld bc,sAC

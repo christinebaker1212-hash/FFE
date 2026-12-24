@@ -483,3 +483,177 @@ end
  jp 53bd
 end
 {crystal} 47:53b4 ld a,[cd21] ; ld e,a ; ld a,[cd22] => jp LetterStart ; nop ; nop ; nop ; nop
+# lists that scroll: only what changes is drawn (a list drawn anew needs more letter tiles than there are)
+{gold,silver} 9:451a call 452a => call ListMove
+{crystal} 9:45f2 call 4602 => call ListMove
+help 9 ListMove
+ xor a
+ ldh [ffd6],a
+ ld hl,d1ab
+ ld a,[hl]
+ push af
+ set 4,[hl]
+ ld a,[cf11]
+ bit 7,a
+ call nz,ListScroll
+ call 47ee
+ pop af
+ ld [d1ab],a
+ ret
+end
+help 9 ListScroll
+ call ListArrow
+ ld de,7f7f
+ call nz,ListArrows
+ call 1a93
+ inc b
+ inc c
+ push bc
+ call 1b3d
+ pop bc
+ ld a,[cf14]
+ dec a
+ ld d,h
+ ld e,l
+ jr nz,.down
+ push bc
+ dec b
+ ld de,0014
+.m:
+ add hl,de
+ dec b
+ jr nz,.m
+ pop bc
+ ld d,h
+ ld e,l
+ push de
+ ld de,ffd8
+ add hl,de
+ pop de
+ jr .go
+.down:
+ push de
+ ld de,0028
+ add hl,de
+ pop de
+.go:
+ dec b
+ dec b
+.row:
+ push hl
+ push de
+ push bc
+.c:
+ ld a,[hl+]
+ ld [de],a
+ inc de
+ dec c
+ jr nz,.c
+ pop bc
+ pop de
+ pop hl
+ push bc
+ ld bc,0014
+ ld a,[cf14]
+ dec a
+ jr nz,.d
+ ld bc,ffec
+.d:
+ add hl,bc
+ push hl
+ ld h,d
+ ld l,e
+ add hl,bc
+ ld d,h
+ ld e,l
+ pop hl
+ pop bc
+ dec b
+ jr nz,.row
+ jp ListNew
+end
+help 9 ListArrow
+ ld a,[cefc]
+ bit 4,a
+ ret
+end
+help 9 ListArrows
+ ld a,[ceed]
+ call .at
+ ld [hl],d
+ ld a,[ceef]
+ call .at
+ ld [hl],e
+ ret
+.at:
+ push de
+ ld b,a
+ ld a,[cef0]
+ ld c,a
+ call 1b45
+ pop de
+ ret
+end
+help 9 ListNew
+ ld h,d
+ ld l,e
+ ld a,[cf14]
+ dec a
+ jr nz,.e
+ push bc
+ call 1b3d
+ pop bc
+.e:
+ ld b,02
+ call 0e8f
+ call 1a93
+ inc b
+ push bc
+ call 1b3d
+ pop bc
+ ld de,0014
+.w:
+ ld [hl],7f
+ add hl,de
+ dec b
+ jr nz,.w
+ call 1b3d
+ ld bc,0015
+ add hl,bc
+ ld bc,0028
+ ld a,[cf14]
+ dec a
+ ld e,a
+ jr z,.at
+.n:
+ add hl,bc
+ dec a
+ jr nz,.n
+.at:
+ ld a,[cfce]
+ add e
+ ld [cee2],a
+ ld a,e
+ call 480b
+ ld a,[cedf]
+ cp ff
+ jr nz,.item
+ call 478a
+ ld e,7f
+ jr .arrows
+.item:
+ call 47a4
+ ld e,ee
+.arrows:
+ call ListArrow
+ jr z,.end
+ ld d,7f
+ ld a,[cfce]
+ and a
+ jr z,.put
+ ld d,61
+.put:
+ call ListArrows
+.end:
+ jp 47c1
+end

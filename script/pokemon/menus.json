@@ -5428,7 +5428,7 @@
 {
 "id": 314,
 "ja": "べッド",
-"en": "_Bed",
+"en": "{j} Bed",
 "where": {
 "gold": [
 "26cbb",
@@ -5447,7 +5447,7 @@
 {
 "id": 315,
 "ja": "じゅうたん",
-"en": "_Carpet",
+"en": "{j} Carpet",
 "where": {
 "gold": [
 "26cbf",
@@ -5466,7 +5466,7 @@
 {
 "id": 316,
 "ja": "のポスター",
-"en": "_Poster",
+"en": "{j} Poster",
 "where": {
 "gold": [
 "270e6"
@@ -5482,7 +5482,7 @@
 {
 "id": 317,
 "ja": "ぬいぐるみ",
-"en": "_Stuffed Toy",
+"en": "{j} Stuffed Toy",
 "where": {
 "gold": [
 "26cdd",
@@ -9223,7 +9223,7 @@
 {
 "id": 572,
 "ja": "さい",
-"en": "_yrs",
+"en": "yrs",
 "where": {
 "gold": [
 "e3ece"
@@ -9310,7 +9310,7 @@
 {
 "id": 580,
 "ja": "モバイルセンターを　えらぶ/ログインパスワードを　いれる/もどる",
-"en": "Choose Center/Enter Password/Return",
+"en": "Choose Mobile Center/Enter Login Password/Return",
 "where": {
 "crystal": [
 "4a1b0"
@@ -9361,7 +9361,7 @@
 {
 "id": 585,
 "ja": "じこしょうかい",
-"en": "Introduction",
+"en": "Self-Introduction",
 "where": {
 "crystal": [
 "4a5ad"
@@ -9371,7 +9371,7 @@
 {
 "id": 586,
 "ja": "たいせん　が　はじまるとき",
-"en": "Battle Start",
+"en": "When a Battle Starts",
 "where": {
 "crystal": [
 "4a5b5"
@@ -9381,7 +9381,7 @@
 {
 "id": 587,
 "ja": "たいせん　に　かったとき",
-"en": "Battle Won",
+"en": "When a Battle Is Won",
 "where": {
 "crystal": [
 "4a5c2"
@@ -9391,7 +9391,7 @@
 {
 "id": 588,
 "ja": "たいせん　に　まけたとき",
-"en": "Battle Lost",
+"en": "When a Battle Is Lost",
 "where": {
 "crystal": [
 "4a5ce"
@@ -9411,7 +9411,7 @@
 {
 "id": 590,
 "ja": "モバイル　たいせんが　はじまるとき",
-"en": "When a mobile battle starts",
+"en": "Shown when a mobile battle starts:",
 "where": {
 "crystal": [
 "4a5f9"
@@ -9421,7 +9421,7 @@
 {
 "id": 591,
 "ja": "モバイル　たいせんで　かったとき",
-"en": "When you win a mobile battle",
+"en": "Shown when you win a mobile battle:",
 "where": {
 "crystal": [
 "4a619"
@@ -9431,7 +9431,7 @@
 {
 "id": 592,
 "ja": "モバイル　たいせんで　まけたとき",
-"en": "When you lose a mobile battle",
+"en": "Shown when you lose a mobile battle:",
 "where": {
 "crystal": [
 "4a639"
@@ -9441,7 +9441,7 @@
 {
 "id": 593,
 "ja": "あいてに　みえる　あいさつです",
-"en": "_",
+"en": "the greeting your opponent sees",
 "where": {
 "crystal": [
 "4a60a",
@@ -10503,7 +10503,7 @@
 {
 "id": 654,
 "ja": "けってい　　やめる",
-"en": "Done       Quit",
+"en": "Done{6}Quit",
 "where": {
 "crystal": [
 "5036d"
@@ -11140,7 +11140,7 @@
 {
 "id": 714,
 "ja": "アオイ　　　ディージェイ",
-"en": "Aoi          DJ",
+"en": "Aoi{6}DJ",
 "where": {
 "crystal": [
 "90417"

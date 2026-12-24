@@ -1,5 +1,5 @@
 """Apply a list of code changes written for one game (the reference) to it and its sister games."""
-import re,os,asm
+import re,os,asm,sig
 def syntax(i):
     """disassembly notation (hexadecimal without prefix) -> assembler"""
     i=i.strip()
@@ -102,7 +102,7 @@ class Layout:
                         oldt,newt=f(it[3]),f(it[4]); old=s.ins(oldt,x,dummy); size=sum(len(c) for c,_ in old)
                         r=s.search(oldt,b,x,dummy)
                         if len(r)==1: break
-                    assert len(r)==1,'%s ; %s'%(e,[hex(q) for q in r]); o=r[0]
+                    assert len(r)==1,'%s ; %s'%(e,[hex(q) for q in r[:9]]); o=r[0]
                 p=o; mp={}
                 for c,wide in old:
                     t=B.src[p:p+len(c)]
@@ -125,7 +125,14 @@ class Layout:
         if v in mp: return mp[v]
         if v in s.map: return s.map[v]
         if s.b.game in('red','gold'): return v
-        k=s.b.operand(v)
+        k=None
+        if 0x4000<=v<0x8000 and s.b.game!='red':       # a routine of the same bank: by its own code
+            r=[]
+            for n in(24,16,12):
+                r=sig.find(s.b.ref,s.b.src,s.bank,v,n); r=[x for x in r if x>>14==s.bank]
+                if r: break
+            if len(r)==1: k=0x4000+r[0]%0x4000
+        if k is None: k=s.b.operand(v)
         if k is None:            # nothing in the ROM points there: a place within a routine of the same bank
             for n in(24,16,12,9):
                 try: o=s.b.locate(s.bank if v>=0x4000 else 0,v,n); k=0x4000+o%0x4000 if v>=0x4000 else o; break
