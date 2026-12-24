@@ -738,6 +738,71 @@ def pcomi03(a, S):
     return a
 
 
+
+QMINI = {'P': '110 101 110 100 100', 'u': '101 101 101 101 111', 'y': '101 101 111 001 110', 'o': '111 101 101 101 111', 'M': '10001 11011 10101 10001 10001', 'a': '010 101 111 101 101', 'n': '1001 1101 1011 1001 1001', 'j': '001 001 001 101 111'}
+ICON = {'F': '111 100 100 110 100 100 100', 'O': '111 101 101 101 101 101 111', 'E': '111 100 100 110 100 100 111', 'A': '010 101 101 111 101 101 101', 'L': '100 100 100 100 100 100 111'}
+
+
+@pic('QUEST/RPG_GRP.VDD', 'RPG_SYS1', 128)
+def rpg_sys1(a, S):
+    """level up (96 x 24 at (128, 104)) and the battle tiles for "the opponent" and "everyone" """
+    w, h = 96, 24; q = a[104:128, 128:224]; P = S.pal('QUEST', 0x7c3d8, 16); q[:] = 0; m = hires(w, h, [(T('QUEST:levelup'), 'lilita-one', 22, 46.5, 11, 0, 1.)])
+    ink, rim, shade = cover(m), cover(m, 1.3), cover(np.roll(np.roll(m, 2 * L.SS, 0), 2 * L.SS, 1), 1.3); q[shade > .5] = 15
+    R = np.array([(255, 16, 8), (255, 107, 57), (255, 156, 49), (255, 206, 25), (238, 238, 49), (156, 230, 25), (82, 206, 82)], float); c = L.rgb(P); ok = np.array([2, 5, 8, 10, 12, 9, 6, 13, 14])
+    for y in range(h):
+        for x in range(w):
+            if rim[y, x] < .5: continue
+            t = np.clip((x - 3) / 86, 0, 1) * (len(R) - 1); i = min(int(t), len(R) - 2); v = R[i] + (R[i + 1] - R[i]) * (t - i); k = np.clip(ink[y, x] * 1.15, 0, 1); v = v * k + c[14] * (1 - k); q[y, x] = ok[((c[ok] - v) ** 2 * [2, 4, 3]).sum(1).argmin()]
+    for k, x in (('QUEST:foe', 114), ('QUEST:all', 130)):
+        q = a[44:53, x:x + 12]; assert set(np.unique(q)) <= {0, 1, 3, 9, 12}, np.unique(q); q[q != 1] = 3; b = np.concatenate([np.pad(bits(ICON[c]), ((0, 0), (0, 1))) for c in T(k)], 1); q[1:8][b > 0] = 12
+    return a
+
+
+def bits(s): return np.array([[int(c) for c in r] for r in s.split()])
+
+
+@pic('QUEST/RPG_GRP.VDD', 'TOWN0_E', 128)
+def town0_e(a, S):
+    """banner of the stall that sells Puyo Manju: written along the banner, which leans to the right"""
+    for y in range(48, 87):                                 # cloth without letters: light on the left, dark on the right
+        r = a[y, 64:84]; i = 7 + round((y - 48) * 4 / 39); e = max([x for x in range(i, 18) if r[x] == 3], default=i + 8); n = e - i
+        for x in range(i, e): k = (x - i) / n; r[x] = 9 if k < .2 else 7 if k < .55 else 6
+        r[i - 2:i][np.isin(r[i - 2:i], (12, 13, 14, 15))] = 9
+    t = np.concatenate([np.pad(bits(QMINI[c]), ((0, 0), (0, 1))) if c != ' ' else np.zeros((5, 1), int) for c in T('QUEST:manju')], 1); n = t.shape[1] - 1; assert n <= 39, n
+    for i in range(n):
+        y = 48 + i; x = 72 + round(i * 3 / 38)
+        for j in range(5):
+            if t[4 - j, i]: a[y, x + j] = 15
+    return a
+
+
+@pic('QUEST/RPG_GRP.VDD', 'MAP11', 384, 8)
+def map11(a, S):
+    """wedding hall: the pink writing on the white board, left of the cake"""
+    a[27:47, 70:195] = 1; a[47:53, 70:189] = 1; a[46:50, 188:191][a[46:50, 188:191] >= 199] = 1; w, h = 124, 26; b = a[27:53, 70:70 + w]
+    m = cover(hires(w, h, [(t, 'baloo-2-800', 14.5, 60, 7 + 12.5 * i, 0, .95) for i, t in enumerate(T('QUEST:wedding').split('\n'))]))
+    for lo, v in ((.12, 251), (.3, 242), (.5, 225), (.75, 199)): b[m > lo] = v
+    return a
+
+
+
+HO = [bits(g) for g in ('1101100000 1101100000 1101100000 1111100000 1111100110 1101101001 1101101001 1101101001 1101100110',
+                        '1010000 1010000 1010111 1110101 1010101 1010111', '1010000 1010000 1010000 1110111 1010101 1010101 1010111')]
+
+
+@pic('PUYO2/PP2_GRP.VDD', 'KUDAKE', 128)
+def kudake(a, S):
+    """flying laughter, three sizes in two colours"""
+    assert T('KUDAKE:ho') == 'Ho'
+    for x, y, c in ((128, 16, (5, 3, 2)), (168, 16, (11, 9, 8)), (208, 16, (5, 3, 2)), (0, 32, (11, 9, 8)), (40, 32, (5, 3, 2))):
+        a[y:y + 11, x + 2:x + 14] = 0; a[y:y + 11, x + 19:x + 29] = 0; a[y:y + 11, x + 32:x + 39] = 0
+        for g, dx, w in ((HO[0], 2, 12), (HO[1], 19, 10)):
+            m = np.zeros((11, w), bool); n, k = g.shape; x0 = (w - k) // 2; y0 = 1; m[y0:y0 + n, x0:x0 + k] = g > 0; q = a[y:y + 11, x + dx:x + dx + w]; q[L.grow(m, 1.5)] = 1
+            for i in range(w): q[m[:, i], i] = c[0] if i < w * .4 else c[1] if i < w * .75 else c[2]
+        a[y + 1:y + 8, x + 32:x + 39][HO[2] > 0] = c[2]
+    return a
+
+
 def sheets(C):
     """sprite rectangles in the scene file of the opening that change with their pictures"""
     A = C.arc('PUYO2/PP2_SEQ.VDD'); s = bytearray(A.get('PP2_TTL')); x = C.exe('PUYO2')

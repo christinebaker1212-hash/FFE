@@ -1309,5 +1309,35 @@
   "id": "KEY:wall",
   "ja": "壁紙",
   "en": "Wall"
+ },
+ {
+  "id": "QUEST:levelup",
+  "ja": "レベルアップ!",
+  "en": "Level Up!"
+ },
+ {
+  "id": "QUEST:foe",
+  "ja": "相",
+  "en": "FOE"
+ },
+ {
+  "id": "QUEST:all",
+  "ja": "全",
+  "en": "ALL"
+ },
+ {
+  "id": "QUEST:manju",
+  "ja": "ぷよまん",
+  "en": "Puyo Manju"
+ },
+ {
+  "id": "QUEST:wedding",
+  "ja": "結婚おめでとう",
+  "en": "Congratulations\non Your Wedding"
+ },
+ {
+  "id": "KUDAKE:ho",
+  "ja": "ホ",
+  "en": "Ho"
  }
 ]
