@@ -1411,3 +1411,30 @@ ld bc,0015
 add hl,bc
 jp ClockTail
 end
+# card game: the game moves its low digits up one row; ours already stand there. Slots: one row down, clear of the labels
+38:4910 call 4d2e => nop ; nop ; nop
+24:6c19 call 0454 => call SlotDig
+help 24 SlotDig
+ld a,7b
+ld hl,SlotDigits
+db cf
+ret
+end
+help 7b SlotDigits
+ld hl,8ffd
+ld de,8fff
+ld bc,009e
+.a:
+ld a,[hl-]
+ld [de],a
+dec de
+dec bc
+ld a,b
+or a,c
+jr nz,.a
+xor a,a
+ld [de],a
+dec de
+ld [de],a
+jp 0454
+end

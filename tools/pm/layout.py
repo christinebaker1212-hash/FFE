@@ -118,7 +118,7 @@ class Layout:
         assert not s.err,'\n'.join(s.err)
     def operand(s,v,mp={}):
         if 0xc3a0<=v<0xc508 and s.b.game=='crystal': return v+0x100
-        if 0xc3a0<=v<0xc508 or v<0x100 or v>=0xff80: return v
+        if 0xc3a0<=v<0xc508 or v<0x100 or v>=0xff80 or 0x8000<=v<0xa000: return v
         if v in mp: return mp[v]
         if v in s.map: return s.map[v]
         if s.b.game in('red','gold'): return v
