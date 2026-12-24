@@ -1814,7 +1814,7 @@
 {
 "id": 98,
 "ja": "　せいそくち　ふめい",
-"en": "Habitat Unknown",
+"en": "_Habitat Unknown",
 "where": {
 "red": [
 "717e9"
@@ -1978,7 +1978,7 @@
 "id": 110,
 "ja": "モノラル　",
 "bank": 16,
-"en": "Mono_______",
+"en": "Mono____",
 "where": {
 "yellow": [
 "435e1"
@@ -2022,7 +2022,7 @@
 "id": 114,
 "ja": "うすい　　　",
 "bank": 16,
-"en": "Light______",
+"en": "Light___",
 "where": {
 "yellow": [
 "4363b"
@@ -2044,7 +2044,7 @@
 "id": 116,
 "ja": "ふつう　　　",
 "bank": 16,
-"en": "Normal_____",
+"en": "Normal__",
 "where": {
 "yellow": [
 "43649"
@@ -2055,7 +2055,7 @@
 "id": 117,
 "ja": "やや　こい　",
 "bank": 16,
-"en": "A Bit Dark_",
+"en": "A Bit Dark",
 "where": {
 "yellow": [
 "43650"
@@ -2066,7 +2066,7 @@
 "id": 118,
 "ja": "こい　　　　",
 "bank": 16,
-"en": "Dark_______",
+"en": "Dark___",
 "where": {
 "yellow": [
 "43657"
