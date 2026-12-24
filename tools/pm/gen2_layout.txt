@@ -673,3 +673,21 @@ end
 # which move should be forgotten
 1:68d6 ld hl,c44a ; ld b,08 ; ld c,08 ; call 0ec1 ; ld hl,c474 => ld hl,c3cb ; ld b,08 ; ld c,0f ; call 0ec1 ; ld hl,c3e1
 1:68ed ld a,0a ; ld [cf0c],a ; ld a,0b ; ld [cf0d],a => ld a,03 ; ld [cf0c],a ; ld a,04 ; ld [cf0d],a
+# mobile battle: move menu like the ordinary one
+{crystal} 40:4c74 ld hl,c540 ; ld b,08 ; ld c,08 => ld hl,c590 ; ld b,04 ; ld c,12
+{crystal} 40:4c8a ld a,28 ; ld [d21b],a ; ld hl,c56a => ld a,14 ; ld [d21b],a ; ld hl,c5a6
+{crystal} 40:4cad ld a,[bc] ; ld bc,01ff ; and a,b ; nop ; jr nz,4c78 => db 0d ; db 01 ; db ff ; db 01 ; db a0 ; db 00 ; db 10 ; db c3
+
+# Pokégear, clock: "10:52 AM"
+24:4d66 ld hl,c3c1 => ld hl,c3c0
+24:4ecb ld hl,c444 ; call 0f46 ; ld hl,c436 ; ld [hl],e5 ; ld de,d143 ; ld hl,c448 => ld hl,c44c ; call 0f46 ; ld hl,c436 ; ld [hl],7f ; ld de,d143 ; ld hl,c446
+24:4ee2 ld a,bc ; ld [hl+],a ; inc hl => ld a,b9 ; ld [hl+],a ; nop
+24:4eef ld a,cc ; ld [hl+],a ; ld [hl],de => nop ; nop ; nop ; nop ; nop
+24:4efe ld a,[hl+] ; ld l,de ; ld d,b ; ld a,[hl+] ; ld a,[hl+] ; ld d,b => db 80 ; db 8c ; db 50 ; db 50 ; db 8f ; db 8c ; db 50
+
+# phone call: the name may have two rows
+24:4369 ld hl,c3c9 => ld hl,c3b5
+# radio: every line but the first is printed in the lower half of the box
+2e:6673 jr nc,6688 => jr nc,6680
+# radio: the first two lines of a programme keep their first code (the Japanese "next line" was taken out here)
+2e:6675 inc hl ; ld [hl],00 ; inc a => nop ; nop ; nop ; inc a

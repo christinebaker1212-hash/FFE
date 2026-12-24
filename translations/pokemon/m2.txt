@@ -269,7 +269,7 @@
 ユウジ=Yuji
 マサキ=Masaki
 ウツギはかせ=Professor Utsugi
-ミラクルサイクル　てんしゅ=Miracle Cycle Owner
+ミラクルサイクル　てんしゅ=Miracle Cycle~Owner
 にちようび=Sunday
 げつようび=Monday
 かようび=Tuesday
@@ -281,7 +281,7 @@
 ひる=Day
 でんわ　する/さくじょ　する/やめる=Call/Delete/Quit
 でんわ　する/やめる=Call/Quit
-オーキドはかせの　ポケモンこうざ=Professor Okido's Pokémon Lecture
+オーキドはかせの　ポケモンこうざ=Professor Okido's~Pokémon Lecture
 よくわかる　ポケモンずかん=Pokémon Dex~Made Easy
 ポケモンミュージック=Pokémon Music
 ラッキーチャンネル=Lucky Channel

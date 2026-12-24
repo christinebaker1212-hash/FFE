@@ -203,7 +203,7 @@ FindDay:                ; the day of the week
     def dex(s):
         """entries of the encyclopedia: category, height, weight, text"""
         n=0; rows=sorted((int(h,16),r) for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='cat')
-        T2={int(h,16):r for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='dex'}
+        s.dexlines={}; T2={int(h,16):r for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='dex'}
         for p,c in rows:
             ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=T2[q]; end=s.src[q:].index(b'\x5f' if b'\x5f' in s.src[q:q+80] else b'\x50')+q+1
             new=s.ref2(s.menu('~'.join(A.wrap({'Caterpillar':'Cater-/pillar','Hibernating':'Hiber-/nating','Thunderbolt':'Thunder-/bolt','Green Caterpillar':'Green Cater-/pillar','Psychokinesis':'Psycho-/kinesis'}.get(c['en'],c['en'])+' Pokémon',10))),cU)+b'\x50'+num
@@ -211,9 +211,79 @@ FindDay:                ; the day of the week
             L=[x.replace('/','÷') for x in L]; L=['',*L] if len(L)==6 else ['','',*L] if len(L)<6 else [L[0].ljust(18,'_')]+L[1:]        # seven rows cover the line above them
             new+=s.ref2(s.menu('~'.join(L)),cU)+b'\x50'
             assert len(new)<=end-p; s.put(p,new+bytes(end-p-len(new)),'dex'); s.free(p+len(new),end-p-len(new)); n+=1
+            s.dexlines[q]=(c['en']+' Pokémon',A.names(t['en'],s.loc))
         s.log.append('%d encyclopedia entries'%n)
+    def dexradio(s):
+        """the radio reads the encyclopedia aloud: category, then the text, two rows at a time"""
+        m=[m for m in re.finditer(rb'(?s)\xfa(..)\xfe\x64\x21(..)\x38.\xd6\x63\x21(..)\x3d.{5}\x3e\x11\xcd(..)\xe5\x11(..)',s.src[0xb8000:0xbc000])]; assert len(m)==1; m=m[0]
+        sp,t1,t2,far,buf=(x[0]|x[1]<<8 for x in m.groups()); o=0xb8000+m.start(); tab=b''; n=0
+        for i in range(251):
+            p=0x44000+s.w16(0x40000+t1+2*i if i<99 else 0x40000+t2+2*(i-99))-0x4000; q=s.src.index(b'\x50',p)+4
+            c,t=s.dexlines[q]; L=['']
+            for w in t.split(' '):          # the arrow has its place at the end of every second row
+                if L[-1] and len(L[-1])+1+len(w)>19-(len(L)%2 or 2): L.append(w)
+                else: L[-1]=(L[-1]+' '+w).strip()
+            L=[c]+[' '.join(L[k:k+2]) for k in range(0,len(L),2)]; assert len(L)<=5 and len(A.wrap(c))<=2,(L)
+            n+=len(L); tab+=b''.join(s.ref2(s.words(x)+b'\x50',cT)[1:3] for x in L)+bytes(12-2*len(L))
+        s.extrabank(); T,_=s.helper(s.XBANK,' db '+','.join(map(str,tab)))
+        J=[s.src.index(x,o)-0 for x in(bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x23]),bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x3e,0x11]))]; J.append(s.src.index(bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x3e,0x11]),J[1]+1))
+        end=s.src.index(b'\x3e\x01\xc3',J[2]); nxt=s.w16(end+3); end+=5
+        L=s.code(o,"""
+ xor a
+ ld [BUF-2],a
+Line:
+ ld a,[SPECIES]
+ dec a
+ ld l,a
+ ld h,0
+ ld d,h
+ ld e,l
+ add hl,hl
+ add hl,de
+ add hl,hl               ; six entries for each
+ ld a,[BUF-2]
+ ld e,a
+ inc a
+ ld [BUF-2],a
+ add hl,de
+ add hl,hl
+ ld de,TABLE
+ add hl,de
+ push hl
+ ld a,XBANK
+ call FARWORD
+ ld a,l
+ ld [BUF+2],a
+ ld a,h
+ ld [BUF+3],a
+ pop hl
+ inc hl
+ inc hl
+ ld a,XBANK
+ call FARWORD
+ ld a,h
+ or l
+ ld a,1
+ jr z,.last
+ ld a,$13
+.last:
+ ld hl,BUF
+ ld [hl],0
+ inc hl
+ ld [hl],cT
+ inc hl
+ inc hl
+ inc hl
+ ld [hl],$57
+ ld hl,BUF
+ jp SAY
+""",J[0]-o,BUF=buf,SPECIES=sp,TABLE=T,XBANK=s.XBANK,FARWORD=far,SAY=nxt,cT=cT)
+        for a in J: s.code(a,' jp LINE',(end if a==J[2] else J[J.index(a)+1])-a,LINE=L['Line'])
+        s.log.append('%d radio lines from the encyclopedia'%n)
     XBANK=0x7b            # helpers and tables that need more room than their own bank has
     def extrabank(s):
+        if getattr(s,'extra',0): return
+        s.extra=1
         if len(s.d)<0x200000: s.d+=bytes(0x200000-len(s.d))
         o=s.XBANK*0x4000; s.put(o,bytes(0x4000),'extra bank'); s.free(o,0x4000)
     def narrow(s):
@@ -687,7 +757,9 @@ Num:
             i=[m for m in re.finditer(b'(?s)'+pat,s.src[0x3c000:0x40000])]; assert len(i)==1,(pat,len(i)); m=i[0]
             s.put(0x3c000+m.start(),b'\0'+s.shortref(R(m[1])+after+b'\x50',cW)+end,'name in a battle text')
         o=0xb8000; i=[m for m in re.finditer(rb'(?s)\x00\x4f\x50\x01(..)\x00\xc6\x57',s.src[o:o+0x4000])]; assert len(i)==1
-        s.put(o+i[0].start(),(b'\0'+s.ref2(b'\1'+R(i[0][1])+s.words('...')+b'\x50',cT)+b'\x57').ljust(9,b'\0'),'radio: place')
+        s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+s.words('...')+b'\x50',cT)+b'\x57').ljust(9,b'\0'),'radio: place')
+        i=[m for m in re.finditer(rb'(?s)\x00\x4f\x50\x01(..)\x50\xcd',s.src[o:o+0x4000])]; assert len(i)==1
+        s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+b'\x50',cT)+b'\x57').ljust(7,b'\0'),'radio: Pokémon')
     def battle(s):
         """the menus of a battle: over the whole width"""
         W={8:9,0:0xb,2:9}; n=0
@@ -759,7 +831,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
+        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
         s.narrow(); s.movewords()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn

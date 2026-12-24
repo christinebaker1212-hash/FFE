@@ -265,3 +265,5 @@
 ポケモンを　えらんで　ください=~Choose a Pokémon.
 どこに　いどうしますか?=~Move to where?
 ポケモンを　もっていません!=~You have no Pokémon!
+[gold,silver,crystal 90d70-90dc0]
+きリかえ　▶=Switch▶
