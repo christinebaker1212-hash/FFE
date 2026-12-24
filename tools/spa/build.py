@@ -55,6 +55,7 @@ import voice                                # noqa: E402
 import trial                                # noqa: E402
 import movie                                 # noqa: E402
 import puzzle                               # noqa: E402
+import chaos                                # noqa: E402
 
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py)
@@ -72,6 +73,7 @@ OBJ2B = 254                                      # Cosmic Casino's objects (objc
 SAVEB = 251                                      # the save, Zone Select, the continue screen (save.s)
 VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
 OBJ5B = 249                                       # Last Utopia's bad ending in the level (bend.s)
+CHAOSB = 247                                    # Chaotic Space (chaos.py, chaos.s)
 MOVB = 248                                       # the endings' and the docking's player (mov.s; movie.py)
 OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
@@ -1472,7 +1474,7 @@ def main():
         with ProcessPoolExecutor(min(4, os.cpu_count() or 1), max_tasks_per_child=1,
                                  mp_context=__import__('multiprocessing').get_context('spawn')) as ex:
             list(ex.map(_warm, [(rom.b, i, card.TEST_POS) for i in (7, 6, 8, 4, 5, 10, 11, 1, 3, 12, 9, 0, 2)]))
-    for i in (range(first, first + 1) if only else range(13)):
+    for i in (range(first, min(first + 1, 13)) if only else range(13)):
         b, info, nxt2, _, hb = level_banks(rom, i, nxt, hb)
         print('level ' + info)
         lb.update(b)
@@ -1495,7 +1497,22 @@ def main():
             d[0x3000:0x4000] = v + bytes(0x1000 - len(v))
             lb[hbk] = d
             print('  crush places: %d blocks (bank %d)' % (n, hbk))
-    bgc = bytearray(2 * 13)                         # bank 2 BGC_TAB: the levels' palette cycles (bgc.s): a word
+    csyms = {}
+    if not only or first == chaos.LEVEL:            # Chaotic Space: its header bank; its title card's and the mech's
+        h, cards, tb, csyms = cached('chaos', rom, lambda: chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom)))
+        h = bytearray(h)                            #   tiles' banks
+        h[0x52], h[0x54], h[0x58] = CARDB, hb - 256, 0xFF
+        assert list(cards) == [0]
+        lb[nxt] = h
+        lb[hb] = bytes(cards[0])
+        for k, d in enumerate(tb):
+            lb[hb + 1 + k] = bytes(d)
+        csyms['CS_TB'] = hb + 1 - 256
+        hdr_banks.append(nxt)
+        nxt, hb = nxt + 1, hb + 1 + len(tb)
+    else:
+        csyms = chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom))[3] | {'CS_TB': 0}
+    bgc = bytearray(2 * 14)                         # bank 2 BGC_TAB: the levels' palette cycles (bgc.s): a word
     for n, hbk in enumerate(hdr_banks):             #   a level (0: none) -> the count, the cycles' addresses, the
         h = lb[hbk]                                 #   cycles as in the level's header
         if not h[0x900]:
@@ -1520,7 +1537,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1540,7 +1557,7 @@ def main():
         chunkmap[c] = nxt + k
     ngp_bank = nxt
     nxt += len(chunks)
-    lol = [rom.u32(LVLOBJLIST + 4 * i) for i in (range(first, first + 1) if only else range(13))]
+    lol = [rom.u32(LVLOBJLIST + 4 * min(i, 12)) for i in ([first] if only else range(14))]     # (13: none, card.s)
     syn = sonic.synth_sprites(rom)
     syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
@@ -1578,7 +1595,7 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= MOVB, 'the low banks: %d' % nxt
+    assert nxt <= CHAOSB, 'the low banks: %d' % nxt
     part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
     mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
                           lambda: movie.build(rom, [298, 299, 335] + list(range(hb, 512)), part))    # the endings (mov.s)
@@ -1602,6 +1619,8 @@ def main():
     syms['OBJ4B'] = OBJ4B
     syms['OBJ5B'] = OBJ5B
     syms['MOVB'] = MOVB
+    syms['CHAOSB'] = CHAOSB
+    syms.update(csyms)
     syms['VOICEB'] = VOICEB
     syms['SAVEB'] = SAVEB
     syms['FONT8'] = bytes(font)
@@ -1682,6 +1701,7 @@ def main():
     assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \
         'copied to $CC00) reach its variables at $%04X' % L['SSV']
     assert L['hc_stub_end'] - L['hc_stub'] <= 0x7E, 'scr.s hc_stub reaches sv_code / tc_on at SCRW + $FE'
+    assert L['cs_rnx0'] - L['cs_ram'] == 20 and L['cs_ram_end'] - L['cs_ram'] <= 64, 'chaos.s cs_ram, CS_RNX'
     assert L['sr_v1'] <= 0xCC80 and 0xCD00 + L['sr_isr_end'] - L['sr_isr'] <= L['SSV'], 'ssr.s RAM'   # (SRP, SR_ISR)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))

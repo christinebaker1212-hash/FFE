@@ -233,4 +233,9 @@ SV_LEN     = $0D00                 ; (all of it: the sum after)
 ; the player's states of k5_plr from 16 on (utopia.s)
 K6P_GRAB   = 16                     ; the player's states (k5_plr goes on here): Plr_GrabbedInit, LUGrabbed,
 K6P_THROW  = 18                     ;   ThrownStart, ThrownFly
+K6P_CS     = 40                     ;   Chaotic Space (chaos.s cs_plr)
 K6P_LU     = 20                     ;   the opening: LUWaitStart, LURunIn, LUSlowDown
+; Chaotic Space (chaos.s), WRAM 7: its code (at the compositor's place), the line interrupts' records
+CS_RAM     = $D360
+CS_EV      = $DD00
+CS_RNX     = CS_RAM + 20              ; (cs_rnx0 in it: checked by build.py)

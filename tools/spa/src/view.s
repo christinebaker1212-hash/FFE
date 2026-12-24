@@ -251,6 +251,9 @@ fl_rows:    ldh a, [rLCDC]
 
 ; columns / rows entering and leaving as the camera moves (one cell a step, both ways)
 scroll_cells:
+            ld a, [cur_level]               ; (Chaotic Space's map is whole: chaos.s cs_draw)
+            cp 13 - LVL_BASE
+            ret z
             call cam_cells
 .x:         ld a, [cx]                      ; cx - dc0 (16 bits, signed: cx is -2 at the left
             ld hl, dc0                      ;   edge): < 0 left, > 0 right

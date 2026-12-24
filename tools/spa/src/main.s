@@ -465,7 +465,11 @@ read_pad:   ld a, $20
             ld a, b
             ldh [pad], a
 #if T_SNAP
-            ret                             ; (--snap builds: no soft reset, for the room)
+            push hl                         ; (--snap builds: no soft reset, for the room; the reads counted, for the test
+            ld hl, $C780                    ;   that feeds the keys: the stack's lowest byte)
+            inc [hl]
+            pop hl
+            ret
 #else
             or $0F                          ; A + B + Select + Start: the soft reset (pause.s soft_rst; Lot Check)
             inc a

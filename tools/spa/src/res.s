@@ -3255,7 +3255,10 @@ bw_skc:     cp $C0
 bw_alt:     push hl
             jr bw_skc.y
 ; (view.s rw_ev) the next row of the row colours
-bw_rnx:     ldh a, [rw_p]
+bw_rnx:     ldh a, [rw_p + 1]               ; (Chaotic Space's bands: chaos.s cs_rnx0)
+            cp high(CS_EV)
+            jp z, CS_RNX
+            ldh a, [rw_p]
             add a, 10
             ldh [rw_p], a
             ld l, a

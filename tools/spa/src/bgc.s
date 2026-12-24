@@ -1221,7 +1221,34 @@ snap:       ld a, $0A
             ld [$0000], a
             ld hl, $A100
             ld a, [hl]
-            inc [hl]
+            push af                         ; (Chaotic Space: 8 of 64 bytes at $A200: chaos.s CSV's 32, the player's
+            inc [hl]                        ;   +10 .. +1F, cam_x, cam_y, rng_s1, rings)
+            and 7
+            ld d, a
+            ld e, 0
+            srl d
+            rr e
+            srl d
+            rr e
+            ld a, d
+            add a, $A2
+            ld d, a
+            ld hl, pb_list
+            ld c, 32
+            call .cp
+            ld hl, PL + $10
+            ld c, 16
+            call .cp
+            ld hl, cam_x
+            ld c, 4
+            call .cp
+            ld hl, rng_s1
+            ld c, 2
+            call .cp
+            ld hl, rings
+            ld c, 2
+            call .cp
+            pop af
             and 7
             swap a
             add a, a
@@ -1251,6 +1278,12 @@ snap:       ld a, $0A
             ld [de], a
             xor a
             ld [$0000], a
+            ret
+.cp:        ld a, [hl+]
+            ld [de], a
+            inc e
+            dec c
+            jr nz, .cp
             ret
 #endif
 #if T_SAMP

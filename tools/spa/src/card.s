@@ -168,7 +168,14 @@ cd_setup:   ld a, [sc_scn]                  ; (the scene before Sky Chase: sc_se
             ld [CD_PV], a
             inc a
             ld [CD_BL], a
-            call cd_draw                    ; the level with the plane-2 variants on the screen
+            ld a, [cur_level]               ; the level with the plane-2 variants on the screen (Chaotic Space: its
+            cp 13 - LVL_BASE                ;   space, chaos.s)
+            ld hl, cs_draw
+            ld a, CHAOSB
+            push af
+            call z, far_call
+            pop af
+            call nz, cd_draw
             xor a                           ; (the act's results' mid-step map copies off: res.s)
             ldh [rs_mc], a
             ld hl, stat_ent                 ; the line interrupt's entry (stat_vec: 11 of its 12 bytes)
@@ -857,7 +864,11 @@ gc_wait1:   call gc_bgm
             ld [hl], high(p_far)
             ld a, 20
             ld [P_3C], a
-.nu:        ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
+.nu:        cp 13                           ; (Chaotic Space: chaos.s)
+            ld hl, cs_load
+            ld a, CHAOSB
+            call z, far_call
+            ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
             ld a, OBJB                      ;   frames loaded meanwhile)
             call obj_new
             ld a, [cur_level]               ; Sky Chase: Tails's plane (tails.s)
@@ -886,7 +897,8 @@ gc_wait1:   call gc_bgm
             ld a, CARDB
             jp obj_setprg
 ; Game_FadeInPal / Game_InitCam: the fade a state a step; the card gone: the play
-gc_wait2:   call gc_bgm
+gc_wait2:   call cs_vw
+            call gc_bgm
             call gc_fade
             ld a, $0C
             call og8
@@ -909,7 +921,8 @@ gc_fade:    ld a, 2
             ret
 ; Game_StartPlay: plane 1 drawn (the screen rows with variants again, as the level has them), the card's
 ; slots, palette and interrupts given back, the HUD, the time, the player
-gc_play:    call gc_bgm
+gc_play:    call cs_vw
+            call gc_bgm
             call gc_fade
             ld a, 2
             ldh [rSVBK], a
@@ -965,7 +978,18 @@ gc_play:    call gc_bgm
             inc a
             ld [cd_hud], a
             call cd_6714
+            ld a, [cur_level]               ; (Chaotic Space: this object, the first, is the level's: chaos.s)
+            cp 13 - LVL_BASE
+            ld hl, cs_lobj
+            ld a, CHAOSB
+            jp z, obj_setprg
             jp obj_kill
+cs_vw:      ld a, [cur_level]
+            cp 13 - LVL_BASE
+            ret nz
+            ld hl, cs_view
+            ld a, CHAOSB
+            jp far_call
 
 ; DoAnimScript (obj2.s do_anim, bank 0: through b0_call, the card's bank back)
 cd_danim:   ld hl, do_anim

@@ -2795,7 +2795,11 @@ ps_run:     ld a, [P_3C]
             ld h, [hl]
             ld l, a
             jp hl
-.g:         ld hl, k5_plr
+.g:         cp K6P_CS                       ; (Chaotic Space's: chaos.s)
+            ld hl, cs_plr
+            ld a, CHAOSB
+            jp nc, far_call
+            ld hl, k5_plr
             ld a, OBJ4B
             jp far_call
 ps_tab:     dw ps_bgrab, ps_bride, ps_bshot, ps_fstart, ps_ffloat, ps_wstart, ps_wblown, ps_xgrab, ps_xhold, ps_spr3
@@ -3945,6 +3949,21 @@ pq_ent:     ld a, l                         ; (index = (HL - OBJS) / 128, times 
             ld l, a
             ld h, high(PQ_WANT)
             ret
+; (chaos.s) the current object's palette slot D ($27, with it the default +26, / $28) := B, a fixed OBJ palette | $80: as
+; one of Sonic's, no share kept, never changed by pq_tune
+pq_fix:     ldh a, [oz + 1]
+            ld h, a
+            ldh a, [oz]
+            or d
+            ld l, a
+            ld [hl], b
+            ld a, d
+            cp $27
+            jr nz, .s
+            dec l
+            ld [hl], b
+            inc l
+.s:         ld de, $FFFF
 ; its wanted id := DE (HL: the record's +27 / +28, kept)
 pq_put:     push hl
             call pq_ent

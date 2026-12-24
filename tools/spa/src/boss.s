@@ -906,6 +906,8 @@ bw_arm:     ldh a, [rLY]
             ld a, [D_GCF]
             and a
             jr z, .o
+            cp 2
+            jp z, cs_arm
             ld a, [bw_pal]
             cp 3
             jr z, .o
