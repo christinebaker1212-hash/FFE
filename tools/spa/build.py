@@ -2023,12 +2023,12 @@ def main():
         a += 3
     banks[BOSSB] = bb
     b1 = bytearray(banks[1]) + bytes(0x4000 - len(banks[1]))
-    assert not any(b1[TAB - 0x4000:]), 'bank 1 code runs into the tables at $%04X' % TAB
+    assert set(b1[TAB - 0x4000:0x3D00]) == {255}, 'bank 1 code runs into the tables at $%04X' % TAB
     b0 = _Off(b1, 0x4000)
     b0[TAB:TAB + 640] = sonic.sine_table(rom)
     b0[TAB + 0x280:TAB + 0x280 + 257] = sonic.atan_table(rom)
     b0[TAB + 0x400:TAB + 0xA00] = sonic.angled_tables(rom)
-    assert len(scripts) <= 0x800
+    assert len(scripts) <= 0x500                     # (plr.s smul after them, $7D00)
     b0[TAB + SCRIPTS_AT:TAB + SCRIPTS_AT + len(scripts)] = scripts
     pal = bytearray()
     for p in sonic.obj_palettes(rom):

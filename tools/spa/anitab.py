@@ -284,7 +284,7 @@ def table(rom, sprite_ok):
 
 
 def pack(tab, bank0):
-    """the table for the ROM: the directory (bank bank0: $4000 + 3 x the place's low 10 bits: the bank and the
+    """the table for the ROM: the directory (bank bank0: $4000 + 4 x the place's low 10 bits: the bank and the
     address of that bucket's entries, bank 0: none; the banks' low bytes) and the entries' banks (from bank0 + 1): 6 entries a page
     (at 0, 42 .. 210: an entry never crosses a page), a bucket's entries one after the other, the buckets in
     the order of their numbers; do_anim reads on until an entry's first byte is not the place's low byte (it
@@ -309,9 +309,9 @@ def pack(tab, bank0):
         o = slot(pos)
         bk = bank0 + 1 + len(banks) & 255            # (the bank's low byte; 0: no bucket)
         assert bk
-        d[3 * i:3 * i + 3] = bytes([bk, o & 255, 0x40 + (o >> 8)])
+        d[4 * i:4 * i + 3] = bytes([bk, o & 255, 0x40 + (o >> 8)])
         for e in es:
-            assert len(e) == ENTRY and e[0] == i & 255
+            assert len(e) == ENTRY and e[0] == i & 255 and e[3]
             o = slot(pos)
             cur[o:o + ENTRY] = e
             pos += 1

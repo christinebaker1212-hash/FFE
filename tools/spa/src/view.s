@@ -698,18 +698,16 @@ line_put:   ldh [t_step], a
             ldh [t_end], a                  ; (IDBUF is page-aligned: the line's end)
             ld de, IDBUF
 .a:         ld a, [de]                      ; the cell
+            add a, a
             ld l, a
             inc e
             ld a, [de]
-            ld h, a
-            and l
-            inc a
-            jr z, .an                       ; ($FFFF)
-            add hl, hl                      ; CELL_SLOT (WRAM 1): slot low, attribute | in use
-            ld bc, CELL_SLOT                ;   (bit 4: a ring's or a wall's cell)
-            add hl, bc
-            ld a, [hl+]
-            ld c, a
+            adc a, a
+            jr c, .an                       ; ($FFFF)
+            add a, high(CELL_SLOT)          ; CELL_SLOT (WRAM 1, page-aligned): slot low, attribute | in use
+            ld h, a                         ;   (bit 4: a ring's or a wall's cell)
+            ld c, [hl]
+            inc l
             ld b, [hl]
             bit 4, b
             jr nz, .ring

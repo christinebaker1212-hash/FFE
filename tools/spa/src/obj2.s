@@ -96,57 +96,45 @@ do_sprite_anim:
 ; DoAnimScript: the script at +1E; carry when it ended
 do_anim:    xor a
             ldh [an_drew], a
-            ldh [an_tf], a
-            ldh a, [oz]
-            or $22                          ; timer += speed
-            ld l, a
-            ldh a, [oz + 1]
+            ldh a, [oz + 1]                 ; timer (+22) += speed (+24)
             ld h, a
+            ldh a, [oz]
+            or $24
+            ld l, a
             ld a, [hl+]
             ld c, a
             ld b, [hl]
-            inc hl
-            ld a, [hl+]
+            dec l
+            dec l
+            dec l
+            ld a, [hl]
             add a, c
-            ld c, a
+            ld [hl+], a
             ld a, [hl]
             adc a, b
-            ld b, a
-            ldh a, [oz]
-            or $22
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
-            ld [hl], c
-            inc hl
-            ld [hl], b
+            ld [hl], a
+            ld d, a                         ; D = the timer's frames (+23): each entry's wait against it first
             ; what the script does from its place kept (an_keep; the same for every object there), and the step's
             ; case the kept one (the wait lasting, or just over; the condition's outcome): from the table, nothing
             ; read from the script
-            ldh a, [oz]
-            or $1E
-            ld e, a
-            ldh a, [oz + 1]
-            ld d, a                         ; DE = +1E
-            ld a, [de]
-            ld c, a
-            inc e
-            ld a, [de]
-            ld b, a
-            inc e
-            ld a, [de]                      ; (no script: the original reads its command at address 0, the I/O
-            and a                           ;   page: 00, ended)
-            jr z, .null
+            dec l
+            dec l
+            dec l
+            ld a, [hl-]                     ; +1E: the place (BC, its bank)
+            ld b, [hl]
+            dec l
+            ld c, [hl]
+            and a                           ; (no script: the original reads its command at address 0, the I/O
+            jr z, .null                     ;   page: 00, ended)
+            ldh [an_tg], a                  ; (the bank, for the entries)
             ; the ROM's table first (anitab.py: every case of every script place, made when the ROM is built):
             ; the directory by the place's low 10 bits, then that bucket's entries one after the other
             ld a, b
             and 3
             ld h, a
             ld l, c
-            ld d, h
-            ld e, l
             add hl, hl
-            add hl, de
+            add hl, hl
             set 6, h
             ld a, 1                         ; (the table's banks: 256 and up; cur_rbh: the interrupts' way back)
             ldh [cur_rbh], a
@@ -164,13 +152,6 @@ do_anim:    xor a
             ld a, e
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ldh a, [oz]                     ; D = the timer's frames (+23): each entry's wait against it first
-            or $23
-            ld e, a
-            ldh a, [oz + 1]
-            ld d, a
-            ld a, [de]
-            ld d, a
 .rl:        ld e, l                         ; (E: the entry's start; an entry never runs over a page)
             ld a, [hl+]
             cp c
@@ -199,17 +180,49 @@ do_anim:    xor a
             inc h
             ld l, 0
             jr .rl
-.rt:        ld l, e
-            ld a, d
-            push hl
-            push af
+.rt:        dec l                           ; (the place's bank)
+            dec l
+            ldh a, [an_tg]
+            cp [hl]
+            jr nz, .rn
+            inc l
+            ld a, [hl+]
+            bit 5, a
+            jr nz, .rc
+.rh:        ldh [an_tg], a                  ; it is this one: its kind, HL at +5
+            inc l
+            jr .hit5
+.rc:        push bc                         ; the condition met on the way (+8: oo, op, vv): the same outcome?
+            push de
+            ld a, e
+            add a, 8
+            ld l, a
             ldh a, [oz + 1]
             ld d, a
-            call .try
-            pop de                          ; (D = the timer again)
-            pop hl
-            jr nc, .hit
-            ld e, l
+            ldh a, [oz]
+            or [hl]
+            inc l
+            ld e, a
+            ld a, [de]
+            ld e, a
+            ld a, [hl+]
+            and $0F
+            ld d, [hl]
+            call cmp_op
+            sbc a, a
+            ld b, a
+            pop de
+            ld a, e
+            add a, 3
+            ld l, a
+            ld a, [hl+]
+            ld c, a
+            swap a
+            xor b
+            rrca                            ; (bit 4 against the outcome)
+            ld a, c
+            pop bc
+            jr nc, .rh
             jr .rn
 .rno:       xor a                           ; not there (a script the table's maker could not follow): the
             ldh [an_tf], a                  ;   table in RAM, kept as the scripts run
@@ -232,7 +245,7 @@ do_anim:    xor a
 .hit:       ld a, l                         ; (HL: the entry)
             add a, 5
             ld l, a
-            ldh a, [oz + 1]
+.hit5:      ldh a, [oz + 1]
             ld d, a
             ldh a, [oz]
             or $1E

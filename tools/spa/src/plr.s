@@ -1486,62 +1486,6 @@ sine_lk:    ld l, a
             ld a, h
             ld [sn_c + 1], a
             ret
-; HL = bits 8-23 of DE (|DE| < 512) x sn_f (signed)
-smul:       ld a, [sn_f + 1]
-            xor d
-            ldh [t_sg], a
-            bit 7, d
-            call nz, neg_de
-            ld a, d
-            ldh [t_s9], a                   ; (bit 8 of |s|)
-            ld a, [sn_f]
-            ld l, a
-            ld a, [sn_f + 1]
-            ld h, a
-            call abs_hl
-            ld b, e                         ; P = (|s| & 255) x |f| (8 x 16 -> C:H:L)
-            ld d, h
-            ld e, l
-            ld hl, 0
-            ld c, l
-            ld a, 8
-.l:         add hl, hl
-            rl c
-            sla b
-            jr nc, .n
-            add hl, de
-            jr nc, .n
-            inc c
-.n:         dec a
-            jr nz, .l
-            ldh a, [t_s9]                   ; + |f| << 8
-            and a
-            jr z, .s
-            ld a, h
-            add a, e
-            ld h, a
-            ld a, c
-            adc a, d
-            ld c, a
-.s:         ldh a, [t_sg]                   ; negative: P = -P (24 bits)
-            bit 7, a
-            jr z, .r
-            ld a, l
-            cpl
-            add a, 1
-            ld l, a
-            ld a, h
-            cpl
-            adc a, 0
-            ld h, a
-            ld a, c
-            cpl
-            adc a, 0
-            ld c, a
-.r:         ld l, h                         ; bits 8-23
-            ld h, c
-            ret
-
 ; ---- arc tangent (sub_2915B7): at_x, at_y -> A (0-255)
 atan:       xor a
             ldh [t_fx], a
@@ -5271,6 +5215,204 @@ at_x:       ds 2
 at_y:       ds 2
 ow_cx:      ds 2                            ; (the camera before this step's follow: cam_ow; ends
 ow_cy:      ds 2                            ;   at $C47E, coll.s's from $C480)
+
+section bank 1, $7D00                       ; (after the tables: build.py)
+; HL = bits 8-23 of DE (|DE| < 512) x sn_f (signed)
+smul:       ld a, [sn_f + 1]
+            xor d
+            ldh [t_sg], a
+            bit 7, d
+            call nz, neg_de
+            ld a, d
+            ldh [t_s9], a                   ; (bit 8 of |s|)
+            ld a, [sn_f]
+            ld l, a
+            ld a, [sn_f + 1]
+            ld h, a
+            call abs_hl
+            ld a, h                         ; P = (|s| & 255) x |f| (-> C:H:L), DE = |f| after it
+            and a
+            jr z, .fs
+            ld a, l
+            and a
+            jr z, .fw
+            ld b, e                         ; (8 x 16)
+            ld d, h
+            ld e, l
+            ld hl, 0
+            ld c, l
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g0
+            add hl, de
+            jr nc, .g0
+            inc c
+.g0:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g1
+            add hl, de
+            jr nc, .g1
+            inc c
+.g1:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g2
+            add hl, de
+            jr nc, .g2
+            inc c
+.g2:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g3
+            add hl, de
+            jr nc, .g3
+            inc c
+.g3:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g4
+            add hl, de
+            jr nc, .g4
+            inc c
+.g4:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g5
+            add hl, de
+            jr nc, .g5
+            inc c
+.g5:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g6
+            add hl, de
+            jr nc, .g6
+            inc c
+.g6:
+            add hl, hl
+            rl c
+            sla b
+            jr nc, .g7
+            add hl, de
+            jr nc, .g7
+            inc c
+.g7:
+            jr .sn
+.fs:        ld h, e                         ; (|f| below 256: 8 x 8)
+            ld e, l
+            ld d, a
+            ld l, a
+            add hl, hl
+            jr nc, .a0
+            add hl, de
+.a0:
+            add hl, hl
+            jr nc, .a1
+            add hl, de
+.a1:
+            add hl, hl
+            jr nc, .a2
+            add hl, de
+.a2:
+            add hl, hl
+            jr nc, .a3
+            add hl, de
+.a3:
+            add hl, hl
+            jr nc, .a4
+            add hl, de
+.a4:
+            add hl, hl
+            jr nc, .a5
+            add hl, de
+.a5:
+            add hl, hl
+            jr nc, .a6
+            add hl, de
+.a6:
+            add hl, hl
+            jr nc, .a7
+            add hl, de
+.a7:
+            ld c, 0
+            jr .sn
+.fw:        ld a, h                         ; (|f| whole: 8 x 8, a byte up)
+            ld h, e
+            ld e, a
+            ld d, 0
+            add hl, hl
+            jr nc, .b0
+            add hl, de
+.b0:
+            add hl, hl
+            jr nc, .b1
+            add hl, de
+.b1:
+            add hl, hl
+            jr nc, .b2
+            add hl, de
+.b2:
+            add hl, hl
+            jr nc, .b3
+            add hl, de
+.b3:
+            add hl, hl
+            jr nc, .b4
+            add hl, de
+.b4:
+            add hl, hl
+            jr nc, .b5
+            add hl, de
+.b5:
+            add hl, hl
+            jr nc, .b6
+            add hl, de
+.b6:
+            add hl, hl
+            jr nc, .b7
+            add hl, de
+.b7:
+            ld c, h
+            ld h, l
+            ld l, 0
+            ld d, e
+            ld e, l
+.sn:
+            ldh a, [t_s9]                   ; + |f| << 8
+            and a
+            jr z, .s
+            ld a, h
+            add a, e
+            ld h, a
+            ld a, c
+            adc a, d
+            ld c, a
+.s:         ldh a, [t_sg]                   ; negative: P = -P (24 bits)
+            bit 7, a
+            jr z, .r
+            ld a, l
+            cpl
+            add a, 1
+            ld l, a
+            ld a, h
+            cpl
+            adc a, 0
+            ld h, a
+            ld a, c
+            cpl
+            adc a, 0
+            ld c, a
+.r:         ld l, h                         ; bits 8-23
+            ld h, c
+            ret
 
 section hram, $FFA0
 r1_l:       ds 1
