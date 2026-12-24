@@ -1,7 +1,7 @@
 # texts with the letters ぃ, ぅ, ： and the bold capitals
 8024=Masaki: "Oh yeah!|How's about I give ya a little peek at my Pokémon collection?\Have a look at my PC!"
 8026=... Heh, heheh... Aaah-CHOO!/Huh? What was I doing just now?
-8028=Encyclopedia:/Found %1/Caught %2
+8028=Encyclopedia:  Seen %1/            Caught %2
 8029=Encyclopedia Rating:
 8030=@Lucky: "Luck-yyy!"
 8034=What a nasty feeliiing!

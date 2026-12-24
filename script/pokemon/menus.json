@@ -2323,7 +2323,7 @@
 {
 "id": 142,
 "ja": "あなたは　ポケモンずかんを/みごと　かんせい　させました!/その　いだいな　こうせきを/しょうめい　します",
-"en": "You splendidly completed the/Pokémon Encyclopedia! We/certify this great achievement.",
+"en": "You splendidly completed the/Pokémon Encyclopedia!/We certify this/great achievement.",
 "where": {
 "red": [
 "57d68"

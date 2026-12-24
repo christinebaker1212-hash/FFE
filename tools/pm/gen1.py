@@ -265,7 +265,7 @@ ArrowWait:
         o=s.src.find(bytes.fromhex('70bce2b32ce2b37050'))
         if o>=0:                                  # Yellow has a picture there
             s.put(o,b'\x70'+s.ref2(s.menu('Certificate'),cU)+b'\x70\x50\0\0','diploma')
-            t=s.src.index(bytes([o&255,(o>>8&0x3f)|0x40,0xce,0xc3])); s.put(t+2,b'\xcb','diploma'); assert s.src[t+18]==0xd7; s.put(t+18,b'\xd0','diploma')
+            t=s.src.index(bytes([o&255,(o>>8&0x3f)|0x40,0xce,0xc3])); assert s.src[t+18]==0xd7; s.put(t+18,b'\xd5','diploma')      # clear of the picture
     def dex(s):
         """entries of the encyclopedia: category, height, weight, text"""
         import apply_dex

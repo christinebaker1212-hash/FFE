@@ -7984,7 +7984,7 @@
 {"id": 8025, "ja": "ジぅヂ<PROMPT>", "en": "", "where": {"red": ["3b79d", "3b824"], "green": ["3b79d", "3b824"], "blue": ["3b79d", "3b824"], "yellow": ["3b9a9"]}},
 {"id": 8026, "ja": "……ヒ　ヒヒ　ぃっーくしょん!/あれ　わしは　どうしてたんじゃ?<DONE>", "en": "... Heh, heheh... Aaah-CHOO!/Huh? What was I doing just now?<DONE>", "where": {"red": ["610ea"], "green": ["610ea"], "blue": ["6116a"], "yellow": ["61159"]}},
 {"id": 8027, "ja": "アアＡゃ<PROMPT>", "en": "", "where": {"red": ["6407f"], "green": ["6407f"]}},
-{"id": 8028, "ja": "ポケモンずかん：みつけたかず{NUM}/　　　　　　　つかまえたかず{NUM2}", "en": "Encyclopedia:/Found {NUM}/Caught {NUM2}", "where": {"red": ["70922"], "green": ["70922"], "blue": ["70913"], "yellow": ["7042c"]}},
+{"id": 8028, "ja": "ポケモンずかん：みつけたかず{NUM}/　　　　　　　つかまえたかず{NUM2}", "en": "Encyclopedia:  Seen {NUM}/            Caught {NUM2}", "where": {"red": ["70922"], "green": ["70922"], "blue": ["70913"], "yellow": ["7042c"]}},
 {"id": 8029, "ja": "ポケモンずかん　ひょうか：<DONE>", "en": "Encyclopedia Rating:<DONE>", "where": {"red": ["70949"], "green": ["70949"], "blue": ["7093a"], "yellow": ["70453"]}},
 {"id": 8030, "ja": "ラッキー『ラッ　きぃ!{ASM}", "en": "@Lucky: \"Luck-yyy!\"{ASM}", "where": {"red": ["76f32"], "green": ["76f32"], "blue": ["76f35"], "yellow": ["76daa"]}},
 {"id": 8031, "ja": "{BUTTON}ゴごゥＨみご<DEX>", "en": "", "where": {"red": ["79fc5"], "green": ["79fc5"], "blue": ["79fc3"]}},
