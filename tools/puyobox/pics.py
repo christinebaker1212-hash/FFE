@@ -682,7 +682,7 @@ WHITE, INK = (248, 248, 248), (8, 8, 24)
 
 class Part:
     """a box of a picture, edited with its own palette"""
-    def __init__(s, a, box, pal): s.a = a; x, y, w, h = s.b = box; s.P = L.Paint(a[y:y + h, x:x + w].copy(), pal); s.w, s.h = w, h
+    def __init__(s, a, box, pal, avoid=()): s.a = a; x, y, w, h = s.b = box; s.P = L.Paint(a[y:y + h, x:x + w].copy(), pal, avoid); s.w, s.h = w, h
     def wipe(s, box, test, r=1.6, more=1):
         x, y, w, h = box; c = s.P.c[y:y + h, x:x + w]; m = test(c.min(-1), c.max(-1)); s.P.erase(box, L.grow(m, r), more)
     def text(s, t, font, size, cx, cy, fill=(WHITE, WHITE), line=((1.3, INK, INK),), angle=0, squeeze=1., pitch=.9): s.P.layer; s.P.put(s.P.layer(t, font, size, cx, cy, angle, fill, line, pitch, squeeze=squeeze), hard=True)
@@ -702,8 +702,8 @@ def ks_spr(a, S):
         z[cover(hires(64, 64, [(l, B, (19, 21)[j], 31.5 + (-1, 2)[j], (22, 41)[j], 14, .9) for j, l in enumerate(T('KS:' + k).split('\n'))])) > .45] = v
     q = Part(a, (256, 32, 112, 88), pal(14)); q.wipe((6, 6, 98, 72), white, 2.3)
     q.text(T('KS:skill'), B, 14.5, 45, 17); q.text(T('KS:kyu'), B, 13, 95, 40, squeeze=.84); q.text(T('KS:won'), B, 12.5, 48, 64, squeeze=.86); q.text(T('KS:lost'), B, 12.5, 93, 64, squeeze=.86); q.done()
-    q = Part(a, (256, 120, 96, 40), pal(7)); q.wipe((30, 10, 58, 22), white, 2.3); q.text(T('KS:streak'), B, 14, 58, 21); q.done()
-    for k, y, h, t in (('fight', 0, 32, 15), ('data2', 40, 40, 19.5), ('matches', 80, 64, 23)): q = Part(a, (368, y, 56, h), pal(1)); q.wipe((4, int(t) - 11, 45, 23), lambda lo, hi: (lo > 215) | (hi < 70), 1.6); q.text(T('KS:' + k), B, 16 if k != 'matches' else 13.5, 25.5, t, squeeze=1. if k != 'matches' else .8); q.done()
+    q = Part(a, (256, 120, 96, 40), pal(14)); c = q.P.c[10:30]; v = c[:, 14:30].copy(); c[:, 30:88] = np.concatenate([v[:, ::-1], v] * 2, 1)[:, :58]; q.P.touched[10:30, 30:88] = True; q.wipe((30, 9, 57, 22), white, 1.6); q.text(T('KS:streak'), B, 14, 58, 21); q.done()
+    for k, y, h, t in (('fight', 0, 32, 15), ('data2', 40, 40, 19.5), ('matches', 80, 64, 23)): q = Part(a, (368, y, 56, h), pal(1)); q.wipe((4, int(t) - 11, 45, 23), lambda lo, hi: (lo > 215) | (hi < 70), 1.6); v = slice(int(t) - 11, int(t) + 12); q.P.c[v, 43:48] = q.P.c[v, 38:43][:, ::-1]; q.P.touched[v, 43:48] = True; q.text(T('KS:' + k), B, 16 if k != 'matches' else 13.5, 25.5, t, squeeze=1. if k != 'matches' else .8); q.done()
     q = Part(a, (512, 0, 200, 160), pal(14)); q.wipe((8, 6, 184, 44), white, 2.3)
     c = q.P.c[60:160]; c[:, 30:110] = c[:, 110:190][:, ::-1].copy(); c[:, 12:30] = c[:, 30:48][:, ::-1].copy(); q.P.touched[60:160, 12:110] = a[60:160, 524:622] > 0      # the right half has no letters
     left = lambda t, z, x, y: q.text(t, B, z, x + L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(t) * z / 200, y)
@@ -714,7 +714,7 @@ def ks_spr(a, S):
     q.done(); q = Part(a, (512, 160, 224, 56), pal(14)); q.wipe((32, 5, 184, 46), white, 2.3); q.text(T('KS:vs'), B, 14, 47, 17)
     for k, x in (('games', 92), ('won', 146), ('lost', 202)): q.text(T('KS:' + k), B, 12.5, x, 40, squeeze=.8 if k == 'games' else .86)
     q.done(); q = Part(a, (256, 160, 160, 48), pal(7)); q.P.c[8:35, 11:142] = q.P.c[9, 12]; q.P.touched[8:35, 11:142] = True; q.text(T('KS:sign'), 'lilita-one', 18.5, 76, 22, ((0, 0, 8),) * 2, (), squeeze=.9); q.done()
-    z = a[218:238, 290:349]; dark = z <= 2; q = Part(a, (288, 216, 64, 40), pal(1)); q.wipe((3, 3, 56, 18), lambda lo, hi: hi < 90, 1.4); q.text(T('KS:back'), 'lilita-one', 17, 31, 12, ((0, 0, 8),) * 2, ()); q.done()
+    z = a[218:238, 290:349]; dark = z <= 2; q = Part(a, (288, 216, 64, 40), pal(0), (6, 10, 13)); q.wipe((3, 3, 56, 18), lambda lo, hi: hi < 90, 1.4); q.text(T('KS:back'), 'lilita-one', 17, 31, 12, ((0, 0, 8),) * 2, ()); q.done()
     for k, x, y, w in (('begin', 768, 0, 144), ('canmake', 768, 16, 144), ('cansee', 768, 32, 224)): speech(a, T('KS:' + k), x, y, w, pal(15))
     z = (T('KS:name1'), 1184, 48), (T('KS:name2').split()[0], 1232, 32); assert not a[240:256, 1184:1264].any()                # the players' names before they have data: five free places of the letters' page
     for t, x, w in z: n = L.ImageFont.truetype(os.path.join(L.HERE, B + '.ttf'), 100).getlength(t) * .15; q = Part(a, (x, 240, w, 16), pal(15)); q.text(t, B, 15, (w - (1 if w > 40 else 4)) / 2, 7.4, squeeze=min(1, (w - (3 if w > 40 else 5)) / n)); q.done()
