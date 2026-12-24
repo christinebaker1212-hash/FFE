@@ -191,12 +191,14 @@ class Build:
                 if x and x+k-1>(144 if n%2 or s.gen==2 else 136): n+=1; x=0
                 x+=k+enc.width(' ')
         return n
-    def stream_blob(s,en,args,ram=None,box=True):
+    def stream_blob(s,en,args,ram=None,box=True,ja=''):
         """English of a stream (with tokens) -> codes for the engine"""
         out=bytearray(); pos=0
         en=en.replace('{LOW}','')
         if en[:1]==' ' and en[1:2]!=' ': out+=s.coder.text(' '); en=en[1:]      # goes on behind another text: may break there
-        rows4=[b'\0\4' if box and s.lines(p)>2+p.count('\\') else b'' for p in en.split('|')]; out+=rows4.pop(0)
+        # four close rows only where the Japanese page has fewer waits than a page of two rows would need
+        P=en.split('|'); J=ja.split('|'); J=[x.count('\\') for x in J] if len(J)==len(P) else [0]*len(P)
+        rows4=[b'\0\4' if box and s.lines(p)>2+max(p.count('\\'),n) else b'' for p,n in zip(P,J)]; out+=rows4.pop(0)
         toks=re.split(r'(\{[A-Z0-9]+\}|<[A-Z]+>|[|/\\^])',en); start=True
         for k,t in enumerate(toks):
             if not t: continue
@@ -267,7 +269,7 @@ class Build:
             en,z=s.leading(i,en,z,st['args'],lead) if s.gen==2 else (en,z)
             body=en[len(lead):]; m=A.ENDS.search(body); end=m[1] if m else ''; body=body[:m.start()] if m else body
             if s.gen==2 and i in s.LOWER: body='/'+body
-            blob=s.stream_blob(body,st['args'])
+            blob=s.stream_blob(body,st['args'],ja=st['ja'])
             ref=b'\0'+s.ref2(blob,cT); room=e-z
             if end in('<DONE>','<PROMPT>'):
                 if room<5: ref=b'\0'+s.shortref(blob,cW)
