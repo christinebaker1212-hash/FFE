@@ -1891,7 +1891,10 @@ plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the
             jr nz, .u
             ld hl, 2                        ; (tempo 100 %)
             call snd_play
-.u:         ld a, [wtr_lvl]                 ; CheckWater (ar.s), not on a path (Plr_PathMoving)
+.u:         ld hl, bg_death                 ; CheckBGDeath (tails.s)
+            ld a, OBJ2B
+            call far_call
+            ld a, [wtr_lvl]                 ; CheckWater (ar.s), not on a path (Plr_PathMoving)
             and a
             call nz, w_tail
             ld hl, P_HURT
@@ -4139,47 +4142,6 @@ plr_hit_b:  ld a, [death]
             ret
 
 ; the OAM DMA routine, copied to HRAM
-oam_init_b: ld hl, .code
-            ld de, hram_dma
-            ld b, .end - .code
-.c:         ld a, [hl+]
-            ld [de], a
-            inc de
-            dec b
-            jr nz, .c
-            ld hl, OAMBUF
-            ld bc, 160
-            call memclr
-            ld a, $80                       ; OBJ palettes 0-3: Sonics (this bank's tables)
-            ldh [rOCPS], a
-            ld hl, T_OBJPAL
-            ld b, 32
-.p:         ld a, [hl+]
-            ldh [rOCPD], a
-            dec b
-            jr nz, .p
-            ld a, $FF
-            ld [spr_cur], a
-            ld [spr_cur + 1], a
-            ld a, 2                         ; (and the picture between: main.s pres_mid; after the
-            ldh [rSVBK], a                  ;   palettes, which are written in the V-Blank)
-            ld hl, OAMMID
-            ld bc, 160
-            call memclr
-            ld a, 1
-            ldh [rSVBK], a
-            xor a
-            ld [so_mid], a
-            ldh [pres_f], a
-            ret
-.code:      ld a, high(OAMBUF)              ; (hram_dma + 2: the page in A)
-            di                              ; (no interrupt while the DMA runs: ROM unreadable)
-            ldh [rDMA], a
-            ld a, 40
-.w:         dec a
-            jr nz, .w
-            reti
-.end:
 
 
 ; SetCameraLimits' limits (the original's coordinates: X as cam_x, Y as the screen bottom's level Y
@@ -4277,7 +4239,9 @@ death_chk:  ld hl, SUP_PS                   ; (Super Sonic: the palette set aske
             ld a, 1
             ld [death], a
             jp p_death
-.dead:      ld a, [dth_lost]                ; (Death_WaitState: the life lost, the player waits)
+.dead:      cp 2                            ; (crushed this step: tails.s bg_death)
+            jr z, .die
+            ld a, [dth_lost]                ; (Death_WaitState: the life lost, the player waits)
             and a
             ret nz
             ld a, [lv_h]                    ; screen y = (height - 1 - Y) - cam_y

@@ -3097,15 +3097,17 @@ in_scr:     push bc
             sbc d
             ld h, a
             pop bc
-            ld a, h
-            and a
-            ret nz
-            ld a, b                         ; (152 + 2 B: below 256)
+            ld a, b                         ; < 152 + 2 B (B below 128)
             add a, a
             add a, 152
             ld c, a
+            ld a, 0
+            adc a, 0
+            ld b, a
             ld a, l
-            cp c
+            sub c
+            ld a, h
+            sbc b
             ret
 
 ; ---- Obj69: the propeller platforms: by GlobalTimer flat and solid 124 steps, turning 4, edge-on 124, turning 4;

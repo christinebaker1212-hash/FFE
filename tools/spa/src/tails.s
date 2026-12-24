@@ -1154,4 +1154,252 @@ pb_u:       call pb_ld
             jr .l
 
 
+; ---- CheckBGDeath (with CheckBG1, CheckBG2): walls or solid objects pushing into the player from both sides,
+; or from above and below, at once: death 2 (plr.s death_chk: the death sound, dead). Not on a path. Called
+; by far_call from the player's checks, before the push boxes are cleared. Above first, then the right (mostly
+; free: nothing more to look at then)
+bg_death:   ld a, [death]
+            and a
+            ret nz
+            ld a, [P_STATE]
+            cp low(p_pathr)
+            jr nz, .c
+            ld a, [P_STATE + 1]
+            cp high(p_pathr)
+            ret z
+.c:         ld a, [pb_n]                    ; only where the terrain alone can (a bit a block, worked out by
+            and a                           ;   crush.py: $7000 in the level's header bank) or by a solid object
+            jr z, .t
+            call .near
+            jr c, .go
+.t:         ld a, [lv_h]                    ; the block row: (height - 1 - Y) >> 5
+            ld l, a
+            ld a, [lv_h + 1]
+            ld h, a
+            dec hl
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, l
+            sub e
+            ld l, a
+            ld a, h
+            sbc d
+            ld h, a
+            ret c                           ; (outside the level: no terrain)
+            ld a, l
+            and $E0                         ; HL = $7000 + 32 row + (X >> 8)
+            ld l, a
+            ld a, h
+            add a, $70
+            ld h, a
+            ld a, [P_X + 1]
+            cp 32
+            ret nc
+            add a, l
+            ld l, a
+            call rd_lvl
+            and a
+            ret z
+            ld c, a
+            ld a, [P_X]
+            swap a                          ; (bit (X >> 5) & 7)
+            rrca
+            and 7
+            ld b, a
+            ld a, c
+            jr z, .b0
+.b:         rrca
+            dec b
+            jr nz, .b
+.b0:        rrca
+            ret nc
+.go:        ld a, [P_HH]                    ; the ceiling: Y + radius + 1 down, at X +- radius
+            inc a
+            ld e, a
+            ld d, 0
+            ld a, 3
+            call .pair
+            jr z, .w
+            push hl
+            ld a, [P_HH]                    ; the floor: Y - radius - 1 up
+            cpl
+            ld e, a
+            ld d, $FF
+            ld a, 4
+            call .pair
+            pop de
+            call nz, .two
+.w:         ld a, [P_HW]                    ; the right wall: X + radius + 1 to the left, at Y +- radius
+            inc a
+            ld c, a
+            ld b, 0
+            ld a, 1
+            call .pairh
+            ret z
+            push hl
+            ld a, [P_HW]                    ; the left one
+            cpl
+            ld c, a
+            ld b, $FF
+            ld a, 2
+            call .pairh
+            pop de
+            ret z
+.two:       add hl, de                      ; (both push: dead unless they are the same)
+            ld a, h
+            or l
+            ret z
+            ld a, 2
+            ld [death], a
+            ret
+; carry: a solid object's box within 16 pixels of the player each way
+.near:      ld b, a
+            ld hl, pb_list
+.nl:        push bc
+            push hl
+            ld a, [P_X]
+            ld c, a
+            ld a, [P_X + 1]
+            ld b, a
+            call .low                       ; (x0, x1)
+            call nc, .high
+            jr c, .nn
+            ld a, [P_Y]
+            ld c, a
+            ld a, [P_Y + 1]
+            ld b, a
+            call .high                      ; (y1, y0)
+            call nc, .low
+.nn:        pop hl
+            pop bc
+            ccf
+            ret c
+            ld de, 11
+            add hl, de
+            dec b
+            jr nz, .nl
+            and a
+            ret
+.low:       ld de, 16                       ; [HL+] a low end: carry BC + 16 < it
+            jr .n1
+.high:      ld de, -16                      ; [HL+] a high end: carry BC - 16 >= it
+            call .n1
+            ccf
+            ret
+.n1:        ld a, [hl+]
+            ld [pt_buf], a
+            ld a, [hl+]
+            push hl
+            push af
+            ld h, d
+            ld l, e
+            add hl, bc
+            pop af
+            ld d, a
+            ld a, [pt_buf]
+            ld e, a
+            call cps
+            pop hl
+            ret
+; the check A (coll.s chk1-chk4, 8 pixels) at X +- radius, Y + DE (.pair) / X + BC, Y +- radius (.pairh)
+; -> HL the further push (1, 3: the least, 2, 4: the greatest), Z none
+.pair:      ld [pt_buf], a
+            push de
+            ld a, [P_HW]
+            ld c, a
+            ld b, 0
+            call .one
+            pop de
+            push hl
+            ld a, [P_HW]
+            cpl
+            inc a
+            ld c, a
+            ld b, $FF
+            jr .sec
+.pairh:     ld [pt_buf], a
+            push bc
+            ld a, [P_HH]
+            ld e, a
+            ld d, 0
+            call .one
+            pop bc
+            push hl
+            ld a, [P_HH]
+            cpl
+            inc a
+            ld e, a
+            ld d, $FF
+.sec:       call .one
+            pop de
+            ld a, [pt_buf]
+            rrca
+            jr c, .min
+            call cps                        ; (HL < DE: DE)
+            jr nc, .z
+            jr .de
+.min:       call cps
+            jr c, .z
+.de:        ld h, d
+            ld l, e
+.z:         ld a, h
+            or l
+            ret
+.one:       call cpos
+            ld a, 8
+            ldh [c_n], a
+            ld a, [pt_buf]
+            dec a
+            jp z, chk1
+            dec a
+            jp z, chk2
+            dec a
+            jp z, chk3
+            jp chk4
+
+oam_init_b: ld hl, .code
+            ld de, hram_dma
+            ld b, .end - .code
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld hl, OAMBUF
+            ld bc, 160
+            call memclr
+            ld a, $80                       ; OBJ palettes 0-3: Sonics (objs.s son_pals)
+            ldh [rOCPS], a
+            ld hl, .pal
+            ld b, 32
+.p:         ld a, [hl+]
+            ldh [rOCPD], a
+            dec b
+            jr nz, .p
+            ld a, $FF
+            ld [spr_cur], a
+            ld [spr_cur + 1], a
+            ld a, 2                         ; (and the picture between: main.s pres_mid; after the
+            ldh [rSVBK], a                  ;   palettes, which are written in the V-Blank)
+            ld hl, OAMMID
+            ld bc, 160
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            xor a
+            ld [so_mid], a
+            ldh [pres_f], a
+            ret
+.code:      ld a, high(OAMBUF)              ; (hram_dma + 2: the page in A)
+            di                              ; (no interrupt while the DMA runs: ROM unreadable)
+            ldh [rDMA], a
+            ld a, 40
+.w:         dec a
+            jr nz, .w
+            reti
+.end:
+.pal:       incbin_bytes SON_PALS
+
 tails_end:

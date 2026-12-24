@@ -294,6 +294,11 @@ the owner's ROM byte for byte.
   before it (a switch's 3 px plate on the floor was not stood on). `convert.py priority`: a foreground cell with a few
   pixels on colour 0 had no BG priority at all, so platforms showed over walls; now it has, unless half its pixels are.
   `objs.s sp_ovf`: an object wider than 10 sprites takes turns with itself (it lost its end for good).
+- Crushing (2026-12-24; CheckBGDeath): walls or solid objects pushing into Sonic from both sides, or from above and
+  below, kill him: `tails.s bg_death` (death 2, then `plr.s death_chk`). The terrain alone can do it in 0-6 % of a
+  level's 32 px blocks: worked out at build time (`crush.py`, a bit a block at $7000 of the level's header bank), so the
+  eight scans run only there and with a solid object's box within 16 px. Checked with GA's crushers: dead on the NGPC's
+  step and place. Found with it: `ar.s in_scr` overflowed 8 bits, so the crushers never pushed at all.
 - Background colours: the packing also starts from ring-heavy palettes (`STARTS`), a weight a level for the rings
   (`RING_WS`); the HUD's zero-rings red on every level. Idea for the audit (item 8): palettes by place: a palette
   whose cells are nowhere near changed by the camera's place (LOCAL_PALS made general): GA's slopes (dark blue
@@ -312,8 +317,8 @@ the owner's ROM byte for byte.
 - Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
 - Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase.
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
-  left still); their object updaters (AR's, AB's, GA's done: game.s lvl_tick; loc_3E3106 / sub_3D06DE CC)
-  - not yet.
+  left still); their object updaters (AR's, AB's, GA's done: game.s lvl_tick; CC's counter, slot reels too)
+  - done.
 - Water (2026-12-24; `src/ar.s` bank 253, `plr.s in_wtr` / `w_tail`): the level's water height (level header +$56);
   speeds halved on the way in, doubled out, the slower accel / jump / gravity / hurt / rebound values, splash,
   the air count with its jingle, number, drowning; bubble spouts (Obj3C) and the big bubble that fills the air;

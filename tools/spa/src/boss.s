@@ -5609,4 +5609,14 @@ bw_rdma:    ld a, 1
             ld a, BOSSB
             ld [MBC5_BANKL], a
             ret
+; a byte of the level's header bank: A = [HL] (its bank back: hbank); tails.s bg_death
+rd_lvl:     ld a, [lvl_bank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld b, [hl]
+            ldh a, [hbank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, b
+            ret
 bo_end0:

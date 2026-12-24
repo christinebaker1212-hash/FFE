@@ -4,9 +4,9 @@ section bank 0, coll_end
 ; tiles 0-25 by DMA when it changes, in the same V-Blank as the OAM that shows it.
 
 
-; the OAM DMA routine into HRAM, the OAM shadows cleared, Sonic's palettes (plr.s oam_init_b: the fixed bank's room)
+; the OAM DMA routine into HRAM, the OAM shadows cleared, Sonic's palettes (tails.s oam_init_b: the fixed bank's room)
 oam_init:   ld hl, oam_init_b
-            ld a, 1
+            ld a, OBJ2B
             jp far_call
 
 ; in the V-Blank: the frames tiles when they changed

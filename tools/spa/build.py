@@ -49,6 +49,7 @@ import anitab                               # noqa: E402
 import card                                 # noqa: E402
 import results                              # noqa: E402
 import sstage                               # noqa: E402
+import crush                                # noqa: E402
 
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
@@ -1239,6 +1240,22 @@ def main():
         hdr_banks.append(nxt)
         nxt = nxt2
     convert.TRAJ.clear()                            # (the last level's cycle tags: not for the screens)
+    from concurrent.futures import ProcessPoolExecutor
+    lines = bytes(sonic.coll_lines(rom))
+    with ProcessPoolExecutor(3) as ex:              # header banks $7000: where the terrain alone crushes (crush.py)
+        jobs = []
+        for hbk in hdr_banks:
+            h = bytes(lb[hbk])
+            sx, sy, coll = h[0] | h[1] << 8, h[2] | h[3] << 8, h[10]
+            assert sx <= 256 and sy <= 96 and set(h[0x3000:0x3000 + 32 * sy]) <= {255}
+            jobs.append(ex.submit(crush.bits, {k: bytes(lb[k]) for k in range(hbk, 256) if k in lb}.get, hbk, coll, sx, sy,
+                                  lines, os.path.join(ROOT, 'build', 'spa_cache')))
+        for hbk, j in zip(hdr_banks, jobs):
+            v, n = j.result()
+            d = bytearray(lb[hbk])
+            d[0x3000:0x4000] = v + bytes(0x1000 - len(v))
+            lb[hbk] = d
+            print('  crush places: %d blocks (bank %d)' % (n, hbk))
     bgc = bytearray(2 * 13)                         # bank 2 BGC_TAB: the levels' palette cycles (bgc.s): a word
     for n, hbk in enumerate(hdr_banks):             #   a level (0: none) -> the count, the cycles' addresses, the
         h = lb[hbk]                                 #   cycles as in the level's header
