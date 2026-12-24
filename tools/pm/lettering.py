@@ -14,6 +14,11 @@ def trimmed(font,code,sp=3):
         r=[[bool(font[8*(i-0x80)+y]>>7-x&1) for x in range(8)] for y in range(8)]; k=[x for x in range(8) if any(q[x] for q in r)]
         if k: out[c]=[q[k[0]:k[-1]+1] for q in r]
     return out
+CAPS={}
+for l in open(G+'caps.txt'): t=l.split(); CAPS[t[0]]=t[1:]; assert len(t)==13 and len({len(r) for r in t[1:]})==1,l
+def caps(t):
+    """large capitals, 12 rows, as rows of true/false"""
+    return [[c=='#' for c in '.'.join('...' if x==' ' else CAPS[x][y] for x in t)] for y in range(12)]
 def width(t,font=NARROW,gap=1): return sum(len(font[c][0])+gap for c in t)-gap
 class Canvas:
     def __init__(s,w,h,v=0): s.w,s.h=w*8,h*8; s.p=[[v]*s.w for _ in range(s.h)]

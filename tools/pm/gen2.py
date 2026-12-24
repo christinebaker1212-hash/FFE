@@ -756,8 +756,9 @@ Num:
         if s.c: s.mobilegraphics()
         s.title()
     def title(s):
-        """the lettering of the title screen"""
+        """the lettering of the title screen, and other large lettering"""
         import lz,lettering as L
+        def big(c,t,x,w,y,fill,rings): g=L.caps(t); n=len(rings); assert len(g[0])+2*n<=w,(t,len(g[0])); put(c,g,x+(w-len(g[0]))//2,y+n,fill,rings)
         def pic(n): return [[c not in'.' for c in l.rstrip('\n')] for l in open(L.G+n+'.txt')]
         def put(c,g,x0,y0,fill,rings):
             """letters g with rings of colours around them (from the outside in)"""
@@ -770,6 +771,28 @@ Num:
                             if abs(i)+abs(j)<2*r or r==1:
                                 X,Y=x0+x+i,y0+y+j; assert 0<=X<c.w and 0<=Y<c.h,(X,Y); c.p[Y][X]=v
             for x,y in S: c.p[y0+y][x0+x]=fill(x0+x,y0+y)
+        # certificate: eleven more tiles
+        a=s.src.index(b'\x11\0\x90\xcd',0x38*0x4000)-3; assert s.src[a]==0x21 and a<0x38*0x4000+0x40
+        o=0x38*0x4000+s.src[a+1]+256*s.src[a+2]-0x4000; b,e=lz.unpack(s.src,o); assert len(b)==0x680
+        ids=[0x12,0x13,0x14,0x15,0x16,0x23,0x24,0x25,0x26,*range(0x68,0x73)]; c=L.Canvas(10,2,L.Canvas.tiles(b[0x180:0x190],1).p[0][0]); big(c,'CERTIFICATE',0,80,2,lambda x,y:0,())
+        b=bytearray(b+bytes(0xb0)); t=c.data()
+        for i,k in enumerate(ids): b[16*k:16*k+16]=t[16*i:16*i+16]
+        s.lzput(o,bytes(b),'certificate')
+        m=0x38*0x4000+s.src[a+10]+256*s.src[a+11]-0x4000; assert s.src[a+9]==0x21 and s.src[m+45:m+55]==bytes.fromhex('18121815161314151618')
+        s.put(m+45,bytes(ids[:10]),'certificate'); s.put(m+65,bytes(ids[10:]),'certificate')
+        # Mystery Gift: the question mark behind the words
+        if not s.c:
+            o=s.src.index(s.ref[0x3f*0x4000+0x12f1:][:0x1e0]); c=L.Canvas(15,2,3)
+            for y,(p,q) in enumerate(((32,36),(32,36),(32,36),(32,37),(33,37),(33,37),(33,37),(33,37),(33,37),(32,37),(32,36),(32,36),(31,36),(29,36),(22,35),(20,35))): c.box(32+p,y,q-p+1,1,1)
+            for y,p,q in((0,10,12),(1,10,12),(2,10,11),(3,9,10),(4,8,9)): c.box(32+p,y,q-p+1,1,1)
+            big(c,'MYSTERY GIFT',0,120,1,lambda x,y:0,(3,)); s.put(o,c.data(),'Mystery Gift')
+        else:
+            o=0x41*0x4000+0x1400; c=L.Canvas(16,2,2); c.box(45,0,5,16,1); c.box(50,0,1,16,3); c.box(33,0,4,1,3)
+            big(c,'MYSTERY GIFT',0,128,0,lambda x,y:1 if y<8 else 0,(0,3)); s.put(o,c.data(),'Mystery Gift')
+            o=0x41*0x4000+0x13b0; c=L.Canvas.tiles(s.src[o:o+0x20],2); c.box(0,7,10,1,2); s.put(o,c.data(),'Mystery Gift')     # the edge of a letter
+            o=0x41*0x4000+0x1c42; c=L.Canvas(12,1,2); s.put(o,c.data(),'swapping cards')
+            o=0x41*0x4000+0x1ad2; order=[*range(11),None,*range(11,23)]; c=L.Canvas(12,2,2)
+            big(c,'SWAP CARDS',0,88,0,lambda x,y:1 if y<8 else 0,(0,3)); t=c.data(); s.put(o,t[:0xb0]+t[0xc0:],'swapping cards')
         if not s.c:
             o=0x6469 if s.game=='gold' else s.src.index(bytes.fromhex('2110441100903e39')); assert s.src[o]==0x21 and s.src[o+3:o+8]==bytes.fromhex('1100903e39')
             o=0x39*0x4000+s.src[o+1]+256*s.src[o+2]-0x4000; b=lz.unpack(s.src,o)[0]
