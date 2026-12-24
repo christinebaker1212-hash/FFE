@@ -124,3 +124,19 @@ help 4 CardMoney
  inc hl
  ret
 end
+
+# strength in numbers: the seven columns are emptied first, the list of the party is drawn over itself
+4:7681 ld bc,0015 ; add hl,bc ; ld de,cf80 => call HPColumns ; nop ; ld de,cf80
+help 4 HPColumns
+ ld bc,0015
+ add hl,bc
+ push hl
+ ld a,7f
+ ld b,07
+.l:
+ ld [hl+],a
+ dec b
+ jr nz,.l
+ pop hl
+ ret
+end

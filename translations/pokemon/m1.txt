@@ -98,7 +98,7 @@
 のこった　おこづかい=Money Left
 の　すみか='s Nest
 へ　とぶ=_
-　　　　@1c=Fly to~__________
+　　　　@1c=Fly to~________
 　せいそくち　ふめい=_Habitat Unknown
 ボックス1/ボックス2/ボックス3/ボックス4/ボックス5/ボックス6/ボックス7/ボックス8=Box 1/Box 2/Box 3/Box 4/Box 5/Box 6/Box 7/Box 8
 おいしいみず　200円/サイコソーダ　300円/ミックスオレ　350円/いらない=Tasty Water  200¥/Psycho Soda  300¥/Mix au Lait  350¥/No Thanks

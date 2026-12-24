@@ -99,11 +99,8 @@ ArrowWait:
     def jstr(s,o):
         r=T.chars(s.src,o,s.C); return r[0],r[2]
     def plate(s,t):
-        """the name of a place on the map's plate: two rows of eleven columns, one name in the lower row or two halves"""
-        t=A.names(t,s.loc)
-        if len(t)<=10: return '~_'+t
-        w=t.split(' '); r=[(max(len(' '.join(w[:i])),len(' '.join(w[i:]))),i) for i in range(1,len(w))]; n,i=min(r); assert n<=11,t
-        return '~'.join(('_' if n<11 else '')+' '.join(x) for x in(w[:i],w[i:]))
+        """the name of a place on the map's plate: the lower row, nine columns"""
+        t=s.squeeze(A.names(t,s.loc),72); assert s.rowwidth(t)<=72,(t,s.rowwidth(t)); return t
     def replace(s,o,kind,why,en=None):
         """one string -> token in its place; returns the end of the old one"""
         ja,e=s.jstr(o); t=s.token(kind,en or s.en(kind,ja))+b'\x50'; assert len(t)<=e-o,(hex(o),ja)
