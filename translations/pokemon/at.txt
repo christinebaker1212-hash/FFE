@@ -318,3 +318,5 @@
 [crystal 26ae3-26aec]
 べッド=Bed
 じゅうたん=Carpet
+[gold,silver,crystal 502ec-502fc]
+……ふめい=Unknown
