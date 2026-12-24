@@ -747,29 +747,49 @@ def _level_banks(rom, index, bank0):
         _local_pal(L, index)
     lv = L.lv
     sx, sy = lv['size_x'], lv['size_y']
-    cell_keys = sorted(L.cells)
-    cell_id = {k: i for i, k in enumerate(cell_keys)}
-    pairs, grid = {}, []
+    # the cells, those that look the same once (different tiles or palette lines of the NGPC's, one picture here); the
+    # rings', the walls' and the slot machines' each its own (the ring bank's table goes by the cell)
+    own = set(L.rings) | set(L.walls) | {k for q in slots for k in q}
+    cell_keys, cell_id, look = [], {}, {}
+    for k in sorted(L.cells):
+        v = (L.cell_pal[k], L.prio[k], gb_idx(L.gbc_index(k)))
+        if k in own or v not in look:
+            cell_id[k] = len(cell_keys)
+            if k not in own:
+                look[v] = cell_id[k]
+            cell_keys.append(k)
+        else:
+            cell_id[k] = look[v]
+    ct = [lv_u16 for lv_u16 in (L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n))]
+
+    def cline(e):
+        if e >> 16:                                  # (the capsule's panels: plane 1 empty)
+            e = 0
+        t = e & 0x1FF
+        t = L.coll_alias.get(t, t)
+        v = ct[t] if t < len(ct) else 0
+        return 2 * v + (e >> 15 & 1)
+    pairs, grid, blk_look = {}, [], {}
+
+    def pair_no(p):
+        """the merged block of a pair of the planes' blocks (the same cells and the same collision: one block)"""
+        if p not in pairs:
+            b1, b2 = L.block(p[0]), L.block(p[1])
+            v = (tuple(cell_id[b1[r][c], b2[r][c]] for r in range(4) for c in range(4)),
+                 bytes(cline(b[r][c]) for b in (b1, b2) for r in range(4) for c in range(4)))
+            pairs[p] = blk_look.setdefault(v, len(blk_look))
+        return pairs[p]
     for by in range(sy):
-        row = []
-        for bx in range(sx):
-            p = (L.b1[by][bx], L.b2[by][bx])
-            if p not in pairs:
-                pairs[p] = len(pairs)
-            row.append(pairs[p])
-        grid.append(row)
+        grid.append([pair_no((L.b1[by][bx], L.b2[by][bx])) for bx in range(sx)])
     erows = {}                                       # (the bad ending's rows of blocks)
     for bx, by in sorted(endb2 or {}):
         row = erows.setdefault(by, list(grid[by]))
-        p = (L.b1[by][bx], LE.b2[by][bx])
-        if p not in pairs:
-            pairs[p] = len(pairs)
-        row[bx] = pairs[p]
+        row[bx] = pair_no((L.b1[by][bx], LE.b2[by][bx]))
     assert len(cell_keys) <= 2048, 'cells'
     banks = {}
     hdr = bytearray(b'\xff' * 0x4000)
     hdr[0:8] = bytes([sx & 255, sx >> 8, sy & 255, sy >> 8, len(cell_keys) & 255, len(cell_keys) >> 8,
-                      len(pairs) & 255, len(pairs) >> 8])
+                      len(blk_look) & 255, len(blk_look) >> 8])
     pals = L.pals + [L.pals[0]] * (8 - len(L.pals))
     for p, pal in enumerate(pals):
         pal = (list(pal) + [pal[0]] * 4)[:4]
@@ -831,16 +851,9 @@ def _level_banks(rom, index, bank0):
     for i, k in enumerate(cell_keys):
         hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0) | (0x10 if k in rw else 0)
     mb_bank = bank0 + 1                              # merged blocks, 512 a bank
-    pl = sorted(pairs, key=pairs.get)
+    pl = list(blk_look)
     for m0 in range(0, len(pl), 512):
-        d = bytearray()
-        for (k1, k2) in pl[m0:m0 + 512]:
-            blk1, blk2 = L.block(k1), L.block(k2)
-            for r in range(4):
-                for c in range(4):
-                    ci = cell_id[(blk1[r][c], blk2[r][c])]
-                    d += bytes([ci & 255, ci >> 8])
-        banks[mb_bank + m0 // 512] = d
+        banks[mb_bank + m0 // 512] = bytearray(b for ids, _ in pl[m0:m0 + 512] for ci in ids for b in (ci & 255, ci >> 8))
     cell_bank = mb_bank + (len(pl) + 511) // 512     # cells, 1024 a bank
     for c0 in range(0, len(cell_keys), 1024):
         d = bytearray()
@@ -848,27 +861,13 @@ def _level_banks(rom, index, bank0):
             d += gb_idx(L.gbc_index(k))
         banks[cell_bank + c0 // 1024] = d
     coll_bank = cell_bank + (len(cell_keys) + 1023) // 1024   # collision, 512 merged blocks a bank
-    ct = [lv_u16 for lv_u16 in (L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n))]
-
-    def cline(e):
-        if e >> 16:                                  # (the capsule's panels: plane 1 empty)
-            e = 0
-        t = e & 0x1FF
-        t = L.coll_alias.get(t, t)
-        v = ct[t] if t < len(ct) else 0
-        return 2 * v + (e >> 15 & 1)
     for m0 in range(0, len(pl), 512):
-        d = bytearray()
-        for (k1, k2) in pl[m0:m0 + 512]:
-            for k in (k1, k2):
-                blk = L.block(k)
-                d += bytes(cline(blk[r][c]) for r in range(4) for c in range(4))
-        banks[coll_bank + m0 // 512] = d
+        banks[coll_bank + m0 // 512] = bytearray(b''.join(co for _, co in pl[m0:m0 + 512]))
     # where the level has any collision (coll.s c_mark: no scan elsewhere): a bit a block, set when it or one round it
     # has some (the scans go 16 px), 32 bytes a row of blocks from the bottom up, $FF past the level ($5000)
     hdr[4] = 1 if index == boss.PLANE_LEVEL else 0
     assert sx <= 256 and sy <= 96
-    solid = {pairs[p] for p in pl if any(cline(e) > 1 for k in p for r in L.block(k) for e in r)}
+    solid = {i for i, (_, co) in enumerate(pl) if any(v > 1 for v in co)}
     near = {(x + a, y + b) for y, row in enumerate(grid) for x, v in enumerate(row) if v in solid
             for a in (-1, 0, 1) for b in (-1, 0, 1)}
     for y in range(sy):
@@ -1047,7 +1046,7 @@ def _level_banks(rom, index, bank0):
     banks[bank0] = hdr
     last = low
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
-        lv['index'], sx, sy, len(cell_keys), len(pairs), L.stats(), bank0, last)
+        lv['index'], sx, sy, len(cell_keys), len(blk_look), L.stats(), bank0, last)
     return banks, info, last + 1, L.start
 
 

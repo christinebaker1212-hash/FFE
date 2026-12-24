@@ -36,7 +36,6 @@ class Regions:
                 k = L.entry(cx, cy)
                 self.pos[k].append((cx, cy))
                 self.key_at[cx, cy] = k
-        self.pairs0 = len({(L.b1[y][x], L.b2[y][x]) for y in range(lv['size_y']) for x in range(lv['size_x'])})
         self.rw = set(L.rings) | set(L.walls)
         self.deflt = set()                          # the squares of the default islands
         for x, y in dcams:
@@ -45,6 +44,8 @@ class Regions:
                     self.deflt.add((gx, gy))
         for c in dcells:
             self.deflt |= set(self.squares(*c))
+        self.cl = {}
+        self.ct = [L.rom.u16(lv['coll'] + 2 * t) for t in range(L.n)]
         self.setup()
         self.nglob = len(L.pals)
         self.slots = [s for s in range(self.nglob) if len(L.pals[s]) == 4]
@@ -276,6 +277,74 @@ class Regions:
         self.tot = (tot0, float((err * self.pw).sum()))
         return self
 
+    def refine(self, rounds=6):
+        """the islands' colours again, each for all the cells that could take it (their best on the other hardware palettes
+        given), round after round; the squares without an island first join the nearest"""
+        L = self.L
+        arena, ak = getattr(L, 'arena', ()), getattr(L, 'arena_k', 0)
+        ina = np.array([k in arena for k in self.keys])[self.pk]
+        n = len(self.pk)
+        sqs = [[x + self.nx * y for x, y in self.squares(*c)] for c in self.pc]
+        self.valid = np.zeros((self.nglob, n), np.int32)
+        for s in range(self.nglob):
+            if s not in self.isl:
+                self.valid[s] = s
+                continue
+            lab = self.isl[s]
+            if not lab:
+                lab.update({q: s for q in self.deflt} or {(0, 0): s})
+            q = list(lab)
+            while q:
+                nq = []
+                for x, y in q:
+                    for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        c = (x + a, y + b)
+                        if 0 <= c[0] < self.nx and 0 <= c[1] < self.ny and c not in lab:
+                            lab[c] = lab[x, y]
+                            nq.append(c)
+                q = nq
+            g = np.array([lab[x, y] for y in range(self.ny) for x in range(self.nx)])
+            self.valid[s] = [v if len(q) == 1 or (g[q] == v).all() else -1 for q in sqs for v in (g[q[0]],)]
+        self.valid[:, ina] = np.where(np.arange(self.nglob)[:, None] < ak, self.valid[:, ina], -1) if ak else self.valid[:, ina]
+        fixed = {v for v, p in enumerate(self.pals) if any(c >> 12 for c in p)}
+
+        def es(s):
+            v = self.valid[s]
+            return np.where(v >= 0, np.stack(self.E)[np.maximum(v, 0), self.pk], 1e18)
+        C = np.stack([es(s) for s in range(self.nglob)])
+        last = float((C.min(axis=0) * self.pw).sum())
+        for rnd in range(rounds):
+            for s in range(self.nglob):
+                e0 = np.minimum(np.delete(C, s, axis=0).min(axis=0), 1e9)
+                for v in sorted(set(self.valid[s]) - {-1} - fixed):
+                    it = np.nonzero(self.valid[s] == v)[0]
+                    ks, inv = np.unique(self.pk[it], return_inverse=True)
+                    # (a key's places differ in what the others offer: the mean)
+                    w, ee = np.zeros(len(ks)), np.zeros(len(ks))
+                    np.add.at(w, inv, self.pw[it])
+                    np.add.at(ee, inv, (self.pw * e0)[it])
+                    m = ee > 0
+                    if not m.any():
+                        continue
+                    c, p = self.best4(ks[m], w[m], (ee / w)[m], self.pals[v])
+                    p = (p + [p[0]] * 4)[:4]
+                    E = self.err_pal(p)
+                    o = np.minimum(e0[it], self.E[v][self.pk[it]])
+                    if (np.minimum(e0[it], E[self.pk[it]]) * self.pw[it]).sum() < (o * self.pw[it]).sum() - 1:
+                        self.pals[v], self.E[v] = p, E
+                C[s] = es(s)
+            t = float((C.min(axis=0) * self.pw).sum())
+            if self.verbose > 1:
+                print('    refined: %.1f M' % (t / 1e6))
+            if t > last * .998:
+                break
+            last = t
+        a = C.argmin(axis=0)
+        self.cur = self.valid[a, np.arange(n)]
+        self.err = C.min(axis=0)
+        self.tot = (self.tot[0], float((self.err * self.pw).sum()))
+        return self
+
     def variants(self):
         """{key index: {(palette, the leftover's palette): places}}"""
         by = defaultdict(lambda: defaultdict(list))
@@ -286,31 +355,56 @@ class Regions:
             i += 2 if u is not None else 1
         return by
 
+    def pic(self, k, v):
+        """key k's picture on palette v, for counting: (the hardware palette, the 64 indices)"""
+        q = (k, v)
+        if q not in self.pics:
+            pal = self.pals[v]
+            m = {c: min(range(len(pal)), key=lambda i: convert.dist(c, pal[i])) for c in self.hist[self.keys[k]]}
+            self.pics[q] = (self.slot[v], bytes(m[c] for row in self.px[self.keys[k]] for c in row))
+        return self.pics[q]
+
     def count(self):
-        """(cells, block pairs) with the places as they are"""
-        by = self.variants()
-        self.by = by
-        n = sum(len(v) for v in by.values()) + sum(1 for k in self.keys if self.kix[k] not in by)
+        """(cells, merged blocks) as the build would make them, but for the priorities"""
         L = self.L
-        at = {}
-        num = {}
-        for ki, vs in by.items():
-            for j, (a, it) in enumerate(sorted(vs.items(), key=lambda t: -len(t[1]))):
-                for i in it:
-                    at[self.pc[i]] = j
-        pairs = set()
+        self.pics = {}
+        at, seen = {}, set()
+        for i in range(len(self.pk)):
+            k = self.keys[self.pk[i]]
+            v = self.pic(self.pk[i], self.cur[i])
+            if self.pu[i] or k not in self.rw:
+                seen.add(v)
+            else:
+                v = (k, v)
+                seen.add(v)
+            if not self.pu[i]:
+                at[self.pc[i]] = v
+        num, pairs = {}, set()
         for y in range(L.lv['size_y']):
             for x in range(L.lv['size_x']):
-                pairs.add((L.b1[y][x], L.b2[y][x], tuple(at[4 * x + i, 4 * y + j] for j in range(4) for i in range(4))))
-        return n, len(pairs)
+                b1 = L.b1[y][x]
+                b2 = L.b2[y][x]
+                pairs.add((tuple(num.setdefault(at[4 * x + i, 4 * y + j], len(num)) for j in range(4) for i in range(4)),
+                           self.coll(b1), self.coll(b2)))
+        self.rings_n = len({v for v in seen if isinstance(v[0], tuple)})
+        return len(seen), len(pairs)
+
+    def coll(self, b):
+        """(a block's collision lines: build.py's cline without the capsule's)"""
+        if b not in self.cl:
+            L = self.L
+            self.cl[b] = tuple(2 * self.ct[e & 0x1FF] + (e >> 15 & 1) if (e & 0x1FF) < len(self.ct) and not e >> 16 else e >> 15 & 1
+                               for r in L.block(b) for e in r)
+        return self.cl[b]
 
     def fit(self, max_cells, max_pairs):
         """run with the smallest gain a variant (lam) whose cells and blocks the level's banks hold"""
         for lam in [0] + [1e6 * 1.5 ** k for k in range(-4, 24)]:
             self.run(lam)
+            self.refine()
             n, m = self.count()
             if self.verbose > 1:
-                print('  lam %.2f: %d cells, %d pairs (%d, %d), error %.1f M' % (lam / 1e6, n, m, max_cells, max_pairs, self.tot[1] / 1e6))
+                print('  lam %.2f: %d cells, %d pairs (%d, %d), error %.1f M' % (lam / 1e6, n, m, max_cells, max_pairs, self.tot[1] / 1e6), self.rings_n)
             if n <= max_cells and m <= max_pairs:
                 return self
         raise ValueError('regions')
