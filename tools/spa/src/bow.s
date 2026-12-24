@@ -29,6 +29,8 @@ bw_build:
             ldh a, [bo_v]                   ; (the last step's tiles not up yet, or the map copy in flight
             bit 3, a                        ;   shown only at the step's V-Blank, its V-Blank taken by other
             ret nz                          ;   work, as a fade's: this step's made the next, not waited for)
+            ld a, BOSSB
+            call bw_map
             call bw_skip
             ret c
             ld a, [bw_req]
@@ -533,10 +535,11 @@ bw_build:
             rr l
             ld a, l
             ld [bw_np], a
+            ld hl, bo_v                     ; (made, not shown yet: bw_skip)
+            set 6, [hl]
             ld a, [bw_nt]                   ; (the tiles to send)
             and a
             jr z, .nt
-            ld hl, bo_v
             set 3, [hl]
 .nt:        xor a
             ldh [cur_rbh], a
@@ -780,46 +783,6 @@ bw_map:     ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ret
 ; a map copy in flight: its mirror may not change until its V-Blank has shown it
-; carry: the map copy in flight (view.s map_copy: tiles, then from line 72 attributes, 16 bytes a line) is
-; shown only at the step's V-Blank, not at the one in its middle (bw_wait would take most of the step)
-bw_skip:    ld a, [hd_attr]
-            ld b, a
-            ld a, [hd_rem]
-            ld c, a
-            or b
-            ld d, a
-            ldh a, [map_fl]
-            or d
-            ret z
-            ldh a, [vbl_last]
-            ld d, a
-            ldh a, [vbl_cnt]
-            sub d
-            jr nz, .y                       ; (the step's second frame)
-            ld a, c
-            and a
-            jr nz, .y
-            ldh a, [rHDMA5]                 ; the blocks left, and the attributes' 64 still to come
-            bit 7, a
-            ld c, 0
-            jr nz, .d
-            and $7F
-            inc a
-            ld c, a
-.d:         ld a, b
-            and a
-            ld a, c
-            jr z, .t
-            add a, 64
-.t:         ld c, a
-            ldh a, [rLY]
-            add a, c
-            ret c
-            cp 144
-            ccf
-            ret
-.y:         scf
-            ret
 ; the mirror's entries the boss replaced back in (the list: place, attribute, tile)
 ; the next row (view.s rw_ev, WRAM 7 mapped): its record, its line (none past line 143 or after the last row)
 bw_end:

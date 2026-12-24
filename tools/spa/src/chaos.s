@@ -2782,6 +2782,7 @@ cs_bend:    ld a, [cs_t + 6]
             ldh [rSVBK], a
             ld hl, bo_v                     ; (the tiles due: before the copy is shown)
             set 3, [hl]
+            set 6, [hl]                     ; (made, not shown yet: boss.s bw_skip)
             ld a, 1
             ld [map_dirty], a
             ret
@@ -3202,7 +3203,13 @@ cs_skip:    ld a, [hd_attr]
             ld d, a
             ldh a, [map_fl]
             or d
-            jr z, .late
+            jr nz, .fl
+            ldh a, [bo_v]                   ; (bit 6: the last one's copy still to start)
+            add a, a
+            add a, a
+            ret c
+            jr .late
+.fl:
             ldh a, [vbl_last]
             ld d, a
             ldh a, [vbl_cnt]

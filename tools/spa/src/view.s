@@ -1747,9 +1747,13 @@ hd_resume:  ld a, [hd_rem]
             ld c, a
             xor a
             ld [hd_rem], a
-            ld a, [map_dirty]               ; (a new copy is due: it covers this one)
+            ld a, [map_dirty]               ; (a new copy is due: it covers this one, unless it waits for tiles still
+            and a                           ;   to come (map_copy): this one half made, map_fl set, would be shown)
+            jr z, .g
+            ld a, [tq_n]
             and a
-            ret nz
+            ret z
+.g:
             ldh a, [rs_mc]                  ; (the act's results: res.s's own)
             and a
             ld hl, rs_rsm

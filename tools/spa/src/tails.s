@@ -1612,6 +1612,9 @@ late_pres:  ldh a, [cur_rbh]
             ldh [hbank], a
             pop af
             ldh [cur_rbh], a
+            ld hl, sp + 5                   ; (the VRAM bank main.s bv_go puts back: the running map copy's, not the
+            ldh a, [rVBK]                   ;   interrupted code's: the H-Blank DMA writes to the bank selected)
+            ld [hl], a
             ret
 SA_LN       = 64                            ; (the lines of the frame one takes, at most)
 sc_ahd:     ld a, [co_st]                   ; (the player's stage made, all of it)

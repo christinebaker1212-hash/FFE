@@ -1049,6 +1049,51 @@ bo_flip:    ldh a, [map_fl]
             ld a, 1
             ldh [bo_flp], a
             ret
+; (bow.s, here for room) carry: the last picture not in the hidden map yet (bo_v bit 6: its copy still to start, as after
+; a late step whose V-Blank had tiles of the level left; another would go into the tile set on screen), or the map copy in flight (view.s map_copy: tiles, then from line 72 attributes, 16 bytes a line) is
+; shown only at the step's V-Blank, not at the one in its middle (bw_wait would take most of the step)
+bw_skip:    ld a, [hd_attr]
+            ld b, a
+            ld a, [hd_rem]
+            ld c, a
+            or b
+            ld d, a
+            ldh a, [map_fl]
+            or d
+            jr z, bw_pnd
+            ldh a, [vbl_last]
+            ld d, a
+            ldh a, [vbl_cnt]
+            sub d
+            jr nz, .y                       ; (the step's second frame)
+            ld a, c
+            and a
+            jr nz, .y
+            ldh a, [rHDMA5]                 ; the blocks left, and the attributes' 64 still to come
+            bit 7, a
+            ld c, 0
+            jr nz, .d
+            and $7F
+            inc a
+            ld c, a
+.d:         ld a, b
+            and a
+            ld a, c
+            jr z, .t
+            add a, 64
+.t:         ld c, a
+            ldh a, [rLY]
+            add a, c
+            ret c
+            cp 144
+            ccf
+            ret
+.y:         scf
+            ret
+bw_pnd:     ldh a, [bo_v]                   ; carry: bit 6
+            add a, a
+            add a, a
+            ret
 ; ---- (bow.s, here for room: main.s bo_vblk maps this bank) the V-Blank: after the flip that shows a copy made with the boss's entries (bo_flp), the
 ; boss's tiles up (one general DMA: the buffer -> the slots); then palettes asked for (bo_v bit 1:
 ; bw_pal 1 normal, 2 hit, 3 the level's back)
@@ -1068,6 +1113,8 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
             ld a, [bw_set]                  ; (the rows' colours of the copy shown: bw_arm)
             ld [bw_rs], a
             ldh a, [bo_v]
+            res 6, a                        ; (the last picture made is on screen: bw_skip)
+            ldh [bo_v], a
             bit 0, a
             jr z, .p
             bit 2, a                        ; ending (boss.s bo_off) and the flip without the boss:

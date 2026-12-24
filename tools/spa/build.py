@@ -1677,7 +1677,7 @@ def bank_check(src):
 def xbank_check(src, r):
     """A call or jump from one switched ROM bank to a label of another lands in whatever code lies there (a ring's
     o_land ran a bumper): such calls go through far_call. Code copied to RAM maps the target's bank itself."""
-    ram = {'bw_vbl', 'bw_tup', 'bo_rngs', 'bo_pre', 'bo_rwb', 'bo_flip'}        # (bow.s, card.s cram: BOSSB mapped)
+    ram = {'bw_vbl', 'bw_tup', 'bo_rngs', 'bo_pre', 'bo_rwb', 'bo_flip', 'bw_skip'}        # (bow.s, card.s cram: BOSSB mapped)
     cur, bad = None, []
     for ln, l in enumerate(src.split('\n'), 1):
         l = l.split(';')[0]

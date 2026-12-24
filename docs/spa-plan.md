@@ -297,6 +297,17 @@ the pictures) and SameBoy's write watch on the scroll register:
   picture's scroll when `bw_arm` comes late (row-coloured arenas too).
 - A star post restart under water starts in the water's palette (`plr.s plr_init`, `card.s gc_play`).
 
+### A late step's V-Blank and the running map copy (2026-12-24)
+
+- Fault (from the late steps, in the two ROMs before this one): two late steps in a row showed a boss with wrong tiles for 2-3
+  frames (Last Utopia; the map had its new attributes and its old tile numbers). `tails.s late_pres` may start the map's H-Blank
+  copy, which picks its VRAM bank with rVBK; `main.s bv_go` then put back the interrupted code's bank, so the tile half went into
+  the attribute map's bank. Now late_pres leaves the bank the copy needs.
+- A half-made copy is no longer shown when a newer one is due but still waits for tiles (view.s); a boss's next picture is not
+  begun while the last one's copy has not started (bo_v bit 6: boss.s bw_skip, chaos.s cs_skip).
+- `tools/spa/test/mapchk.py`: every frame, the map on screen against the mirror's last 8 states. `tools/spa/test/side.py`: the
+  original above the port at the same steps.
+
 ### Late steps (2026-12-24)
 A step that runs over its V-Blank by less than a frame no longer costs a frame: the next step begins at once on the
 same clock (`tails.s late_chk`, from `game.s game_loop`), and the V-Blank in its middle does the late step's V-Blank

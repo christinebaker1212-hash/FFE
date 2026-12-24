@@ -369,6 +369,8 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-24): torn pictures in boss fights (the scroll written after the uploads; V-Blanks slept through between a
   check and its `halt`: use `main.s wait_chg` for waits) and Chaotic Space's horizon strip fixed; found with
   `test/flash.py` (docs/spa-plan.md "Pictures torn ...").
+  Then (2026-12-24): a boss shown garbled for 2-3 frames after two late steps in a row (a fault of the late steps): fixed
+  (tails.s late_pres's VRAM bank); `test/mapchk.py` checks the map on screen against the mirror.
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
