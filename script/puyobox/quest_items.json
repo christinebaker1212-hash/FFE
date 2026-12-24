@@ -27,7 +27,7 @@
  {
   "id": "ITEM:002:desc",
   "ja": "{spd:0}{clr}　　これでカギのかかった\n　　トビラがひらくぞ！\n　　でも、１回つかうとなくなるよ{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　This opens a locked door!\n　　But once you use it, it's gone.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　This opens a locked door! But once you\n　　use it, it's gone.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:003:name",
@@ -47,7 +47,7 @@
  {
   "id": "ITEM:004:desc",
   "ja": "{spd:0}{clr}　　やったね！\n　　これでハートが　１　つふえたよ！！{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　You did it!\n　　Now you've got 1 more heart!!{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　You did it! Now you've got 1 more\n　　heart!!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:005:name",
@@ -147,7 +147,7 @@
  {
   "id": "ITEM:014:desc",
   "ja": "{spd:0}{clr}　　せんべいか何かと　まちがえたのか、\n　　はがた　がついている{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　It has teeth marks on it. Did\nsomebody mistake it for a rice\ncracker or something?{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　It has teeth marks on it. Did somebody\n　　mistake it for a rice cracker or\n　　something?{key}{1A:00000000}"
  },
  {
   "id": "ITEM:015:name",
@@ -157,7 +157,7 @@
  {
   "id": "ITEM:015:desc",
   "ja": "{spd:0}{clr}　ハーピーの歌声のためか、\n　すこしヒビが入っているようにみえる{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　Maybe it's because of Harpy's\nsinging: it looks slightly cracked.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　Maybe because of Harpy's singing, it\n　looks slightly cracked.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:016:name",
@@ -167,7 +167,7 @@
  {
   "id": "ITEM:016:desc",
   "ja": "{spd:0}{clr}　　こんどは本物みたいだ！\n　　これはセリリに\n　　かえさなければいけないね{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　This time it looks like the real thing!\nWe'll have to give it back to Seriri.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　This time it looks like the real thing!\n　　We'll have to give it back to Seriri.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:017:name",
@@ -177,7 +177,7 @@
  {
   "id": "ITEM:017:desc",
   "ja": "{spd:0}{clr}　　だいじに　にぎっていたためか、\n　　すこしアブラっぽい気がする{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　Maybe it's because it was clutched\nso lovingly: it feels a bit greasy.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　Maybe because it was clutched so\n　　lovingly, it feels a bit greasy.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:018:name",
@@ -187,7 +187,7 @@
  {
   "id": "ITEM:018:desc",
   "ja": "{spd:0}{clr}　　とてもたいせつにしているのか、\n　　２０センチほどの　白い　ぬのに\n　　くるまれていた{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　It must be something treasured: it\nwas wrapped in a piece of white cloth,\nabout 20 centimeters long.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　It must be something treasured: it was\n　　wrapped in a piece of white cloth,\n　　about 20 centimeters long.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:019:name",
@@ -197,7 +197,7 @@
  {
   "id": "ITEM:019:desc",
   "ja": "{spd:0}{clr}　　ちょっとナマグサいのが\n　　気になるけど、\n　　高いところから落ちても\n　　ヘイキになったよ{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　The slightly fishy smell bothers me,\nbut now I'm fine even if I fall from high\nplaces.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　The slightly fishy smell bothers me, but\n　　now I'm fine even if I fall from high\n　　places.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:020:name",
@@ -207,7 +207,7 @@
  {
   "id": "ITEM:020:desc",
   "ja": "{spd:0}{clr}　　グングンちからがわいてくる。\n　　これでじゃまな物も動かせそうだ！{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　I can feel the power welling up. With\nthese, I can move things that are in the\nway, too!{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　I can feel the power welling up. With\n　　these, I can move things that are in the\n　　way, too!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:021:name",
@@ -217,7 +217,7 @@
  {
   "id": "ITEM:021:desc",
   "ja": "{spd:0}{clr}　　これでカタイものも\n　　こわせるようになったぞ！\n　　ボタンを　おしっぱなしにして\n　　タメてみよう{key}{clr}　　・・・ハチミツがついていて、\n　　ちょっとベトベトしている{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　Now I can break hard things, too!\nLet's hold down the button and charge\nit up.{key}{clr}　　...It's got honey on it, so it's a little\nsticky.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　Now I can break hard things, too!\n　　Let's hold down the button and charge\n　　it up.{key}{clr}　　...It's got honey on it, so it's a little\n　　sticky.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:022:name",
@@ -227,7 +227,7 @@
  {
   "id": "ITEM:022:desc",
   "ja": "{spd:0}{clr}　　これでもっとガンジョウなものも\n　　こわせるようになったぞ！\n{key}{clr}　　それにしても\n　　あくしゅみなバラのマークが\n　　ちょっと気になる・・・{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　Now I can break even sturdier\nthings!{key}{clr}　　Still, that tasteless rose emblem\nkinda bothers me...{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　Now I can break even sturdier\n　　things!{key}{clr}　　Still, that tasteless rose emblem\n　　kinda bothers me...{key}{1A:00000000}"
  },
  {
   "id": "ITEM:023:name",
@@ -237,7 +237,7 @@
  {
   "id": "ITEM:023:desc",
   "ja": "{spd:0}{clr}　　よく見るととてもにがそうだ。\n　　これをのんだら\n　　２、３日は　眠れないだろう{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　On closer look, it seems really bitter.\nDrink this and you won't sleep for two\nor three days.{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　On closer look, it seems really bitter.\n　　Drink this and you won't sleep for two\n　　or three days.{key}{1A:00000000}"
  },
  {
   "id": "ITEM:024:name",
@@ -247,7 +247,7 @@
  {
   "id": "ITEM:024:desc",
   "ja": "{spd:0}{clr}　　これでうるさい声もだいじょうぶ。\n　　２人分あるからカーくんも\n　　あんしんだね！{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　With these, noisy voices are no\nproblem. There are enough for two, so\nKaa-kun's safe as well!{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　With these, noisy voices are no\n　　problem. There are enough for two, so\n　　Kaa-kun's safe as well!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:025:name",
@@ -277,7 +277,7 @@
  {
   "id": "ITEM:027:desc",
   "ja": "{spd:0}{clr}　　はなす　と同じように、□ボタンで\n　　いろんな人と　たいせんしよう！！{key}{1A:00000000}",
-  "en": "{spd:0}{clr}　　Just like when you Talk, press the □\nbutton and have matches with all kinds\nof people!!{key}{1A:00000000}"
+  "en": "{spd:0}{clr}　　Just like when you Talk, press the □\n　　button and have matches with all kinds\n　　of people!!{key}{1A:00000000}"
  },
  {
   "id": "ITEM:032:name",
