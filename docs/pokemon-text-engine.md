@@ -75,3 +75,6 @@ Translated where it is a string; these stay as they are because nothing refers t
 - Typed names keep five letters: the save data and the link cable have room for five.
 - A Pokémon without nickname that is traded to an unpatched Japanese cartridge shows a wrong name there, because its
   name is stored as a number. Between two patched games of the same kind it is right.
+- Names that the game gives itself (the rival before he is named, Mother, gift Pokémon) are saved as numbers in the name lists; new
+  entries go to the end of those lists, so that saves stay right with later versions of a patch. A save file from
+  the unpatched Japanese game keeps its Japanese letters in names, for which the English font has no pictures: start a new game.

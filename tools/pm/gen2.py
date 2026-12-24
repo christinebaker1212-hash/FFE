@@ -878,6 +878,10 @@ Line:
                 x=m.start(); b=x&~0x3fff; a=bytes([x&255,x>>8&0x3f|0x40]); q=[k for k in range(b,b+0x3ffd) if d[k] in(0x21,0x11) and d[k+1:k+3]==a]
                 if any(re.match(rb'(?s)\x21..(\x28.|\x11..\x01\x06\x00)|\x11..\xcd(\x75\x2f|..)\xc9',d[k:k+9]) and not re.match(rb'(?s)\x11..\xcd(\x46\x0f|\x57\x10)',d[k:k+9]) for k in q) and x not in s.owner:
                     k=len(m[0]); s.put(x,t+b'\x50'*(k-len(t)),'name for a buffer'); s.enat[x]='(name)'; n+=1; s.log.append('name at %x'%x)
+        # names that end up in the save file: codes that stay the same when texts are added
+        for pat,L in (('e6e6e650a7ac135007d8e3ab50b5b6b1bbde50',((4,'???'),(4,'Red'),(5,'Green'),(6,'Mother'))),('cbb7e0b850a382 0b50'.replace(' ',''),((5,'Courier'),(4,'Yuji')))):
+            k=bytes.fromhex(pat); assert d.count(k)==1,pat; x=d.index(k)
+            for l,en in L: u=s.token('people',en); s.put(x,u+b'\x50'*(l-len(u)),'name for a buffer'); s.enat[x]='(name)'; x+=l
         s.log.append('%d pieces'%n)
     def windows(s):
         """yes and no; the windows keep the size of the original, so every row has to fit"""
