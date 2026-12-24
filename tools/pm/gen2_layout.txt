@@ -1298,3 +1298,10 @@ end
 {crystal} 47:53b4 ld a,[cd21] ; ld e,a ; ld a,[cd22] => jp LetterStart ; nop ; nop ; nop ; nop
 {crystal} 47:4302 ld a,02 ; ld [cd22],a ; ld [cd23],a ; ld [cd24],a => ld hl,cd22 ; ld [hl],03 ; inc hl ; ld a,02 ; ld [hl+],a ; ld [hl],a ; nop
 {crystal} 47:4871 ld a,7f ; ld [hl],a => ld a,7f ; nop
+{crystal} 22:59ab inc bc ; ld h,b => nop ; ld h,b
+{crystal} 22:5894 ld hl,c4b9 => ld hl,c4b8
+{crystal} 22:6562 ld c,09 => ld c,0a
+{crystal} 22:6571 ld c,09 => ld c,0a
+{crystal} 22:6b67 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
+{crystal} 22:6b6d ld de,c4fb => ld de,c4fc
+{crystal} 22:6b90 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13

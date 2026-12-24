@@ -5,7 +5,7 @@ NARROW={}
 for l in open(G+'narrow.txt',encoding='utf-8'):
     t=l.split()
     if len(t)==9: NARROW[t[0]]=[[c=='#' for c in r] for r in t[1:]]; assert len({len(r) for r in t[1:]})==1,l
-NARROW[' ']=[[False]*2]*8
+NARROW[' ']=[[False]*2]*8; NARROW['_']=[[False]]*8          # _ = a thin space
 def trimmed(font,code,sp=3):
     """the letters of the text font without the empty columns beside them: letter -> 8 rows"""
     out={' ':[[False]*sp]*8}
@@ -30,14 +30,14 @@ class Canvas:
     def box(s,x,y,w,h,v):
         for j in range(y,y+h):
             for i in range(x,x+w): s.p[j][i]=v
-    def text(s,x,y,t,v,font=NARROW,gap=1,room=None,center=False):
+    def text(s,x,y,t,v,font=NARROW,gap=1,room=None,center=False,clip=False):
         w=width(t,font,gap); assert room is None or w<=room,(t,w,room)
         if center: x+=(room-w)//2
         for c in t:
-            g=font[c]; assert not any(any(r) for r in g[s.h-y:]),(t,c,'is too low')
+            g=font[c]; assert clip or not any(any(r) for r in g[s.h-y:]),(t,c,'is too low')
             for j in range(min(8,s.h-y)):
                 for i,k in enumerate(g[j]):
-                    if k: s.p[y+j][x+i]=v
+                    if k and x+i<s.w: s.p[y+j][x+i]=v
             x+=len(g[0])+gap
         return x
     def data(s,order=None):

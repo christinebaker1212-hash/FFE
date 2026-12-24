@@ -753,6 +753,31 @@ Num:
         o={'crystal':0xe453a,'gold':0xe4f10,'silver':0xe4d96}[s.game]; assert s.src[o+8*0x63:][:8]==bytes(x^255 for x in old[8*0x63:][:8])
         s.put(o,b''.join(s.src[o+8*i:o+8*i+8] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(x^255 for x in new[8*i:8*i+8]) for i in range(128)),'font')
         if s.c: o=0x106613; s.put(o,b''.join(s.src[o+16*i:o+16*i+16] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(v for x in new[8*i:8*i+8] for v in(255,x)) for i in range(128)),'font')
+        if s.c: s.mobilegraphics()
+    def mobilegraphics(s):
+        """Crystal: words in the pictures of the mobile screens (tiles without compression)"""
+        import lettering as L
+        def words(b,a,cols,order,todo,why,shadow=None):
+            """todo: (x, y, w, h of the old words, their background, English, colour)"""
+            o=b*0x4000+a-0x4000; n=max(order)+1; c=L.Canvas.tiles(s.src[o:o+16*n],cols,order); src=bytearray(s.src[o:o+16*n])
+            for x,y,w,h,bg,t,v,gap in todo:
+                c.box(x,y,w,h,bg)
+                if shadow is not None: c.text(x+1,y+1,t,shadow,room=w,gap=gap,center=True,clip=True)
+                if t: c.text(x,y,t,v,room=w,gap=gap,center=True)
+            new=c.data()
+            for i,k in enumerate(order): src[16*k:16*k+16]=new[16*i:16*i+16]
+            for k in sorted(set(order)): s.put(o+16*k,bytes(src[16*k:16*k+16]),why)
+        R=range
+        words(0x5e,0x60ff,8,[*R(0x15,0x1d),*R(0x1f,0x26),0x51],[(4,4,58,8,1,'Card Folder',0,2)],'card folder')
+        words(0x5e,0x74d9,11,[0,*R(2,10),1],[(16,0,48,8,2,'Card List',0,2)],'card list')
+        words(0x5e,0x604f,12,[*R(12)],[(0,0,32,8,0,'Name/',3,2),(32,0,24,8,0,'Phone',3,1),(56,0,32,8,0,'Number',3,1),(88,0,8,8,0,'',3,1)],'business card',1)
+        words(0x5e,0x6fa5,10,[*R(0x30,0x3a)],[(1,0,78,8,0,'Enter phone number',3,1)],'phone number')
+        for k,t in(((0x1f,0x20,0x2a,0x2b),'Quit'),((0x1d,0x1e,0x28,0x29),'Del')): words(0x5e,0x6fa5,2,k,[(1,1,14,14,3,'',0,1),(1,5,14,8,3,t,0,1)],'phone number')
+        words(0x5f,0x4083,7,[*R(0x0b,0x12),*R(0x19,0x20)],[(0,0,56,16,0,'',3,1),(0,4,56,8,0,'Pokémon to give',3,1)],'Trade Corner')
+        words(0x5f,0x4083,7,[*R(0x32,0x39)],[(0,0,56,8,0,'Pokémon_wanted',3,1)],'Trade Corner')
+        for k in(0x29,0x2a): o=0x5f*0x4000+0x83; s.put(o+16*k,s.src[o+0x80:o+0x90],'Trade Corner')
+        words(0x5b,0x4ca3,16,[*R(16)],[(0,0,128,8,0,'Checking the Mobile Adapter.',3,1)],'mobile adapter',1)
+        words(0x5c,0x5798,15,[*R(9,0x18)],[(0,0,120,8,0,'Press Select and A to quit',1,1)],'mobile adapter')
     def bits(s):
         """texts of a name and one letter, parts of a sentence that code puts together"""
         R=lambda x: bytes([1])[:0]+bytes([4])+x          # the text at an address

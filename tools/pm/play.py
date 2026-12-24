@@ -54,6 +54,10 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
                 press('b' if m[2] else 'a',int(m[4] or 20))
         elif w.startswith('rd:'):
             a,n=w[3:].split(','); print(a,' '.join('%02x'%p.memory[int(a,16)+i] for i in range(int(n))))
+        elif w=='tn':                    # tile numbers on the screen (from video RAM; +100 = bank 1)
+            m=p.memory; c=m[0xff40]; W=c&32 and m[0xff4a]<144 and m[0xff4b]<167; b=0x9c00 if c&(64 if W else 8) else 0x9800
+            print('--- %x %s'%(b,'window' if W else 'scroll %d %d'%(m[0xff42],m[0xff43])))
+            for y in range(18): print('%2d '%y+' '.join('%x%02x'%(m[1,b+32*y+x]>>3&1,m[0,b+32*y+x]) if m[1,b+32*y+x]&8 else ' %02x'%m[0,b+32*y+x] for x in range(20)))
         elif w[:3] in('tmj','tme'):      # the tile map in RAM as text (Japanese or English letters)
             import textlib,enc; b=0xc4a0 if 'crystal' in rom else 0xc3a0; C=textlib.codes('crystal' if b==0xc4a0 else 'gold')
             if w[2]=='e': T={**{0x79+i:c for i,c in enumerate('+-+|++')},**enc.CHAR}
