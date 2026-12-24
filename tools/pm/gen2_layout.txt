@@ -693,3 +693,114 @@ end
 2e:6675 inc hl ; ld [hl],00 ; inc a => nop ; nop ; nop ; inc a
 # it turned e8 into a space, also in the number of a text
 2e:669e ld [hl],7f => nop ; nop
+
+# the player's PC
+5:5996 ld b,b ; nop ; nop ; inc c ; dec bc => db 40 ; db 00 ; db 00 ; db 0c ; db 12
+# names of the boxes at the start: "Box 1"
+1:5d35 inc e ; xor a,h ; add a,a ; adc a,h => db 81 ; db a8 ; db b1 ; db 7f
+
+# storage boxes: name in narrow letters, sex next to the level, list as wide as the names, title in two rows
+38:7315 ld hl,c47d ; call 0f46 => ld hl,c47d ; call BoxName
+38:7334 ld hl,c483 => ld hl,c45a
+38:72a9 ld de,72b3 ; ld hl,c3d2 ; call 0f46 => ld de,72b3 ; nop ; nop ; nop ; call BoxTitle
+38:7499 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
+38:74c5 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
+38:74f6 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
+38:7672 db 2f ; db 50 ; db 06 ; db 00 ; db 33 ; db 58 ; db 01 ; db 00 ; db 33 ; db 60 ; db 01 ; db 00 ; db 33 ; db 68 ; db 01 ; db 00 ; db 33 ; db 70 ; db 01 ; db 00 ; db 33 ; db 78 ; db 01 ; db 00 ; db 33 ; db 80 ; db 01 ; db 00 ; db 33 ; db 88 ; db 01 ; db 00 ; db 33 ; db 90 ; db 01 ; db 00 ; db 2f ; db 98 ; db 07 ; db 00 => db 2f ; db 50 ; db 06 ; db 00 ; db 33 ; db 59 ; db 01 ; db 00 ; db 33 ; db 62 ; db 01 ; db 00 ; db 33 ; db 6b ; db 01 ; db 00 ; db 33 ; db 74 ; db 01 ; db 00 ; db 33 ; db 7d ; db 01 ; db 00 ; db 33 ; db 86 ; db 01 ; db 00 ; db 33 ; db 8f ; db 01 ; db 00 ; db 33 ; db 98 ; db 01 ; db 00 ; db 2f ; db a0 ; db 07 ; db 00
+38:7609 db 32 ; db 56 ; db 00 ; db 00 ; db 32 ; db 5e ; db 01 ; db 00 ; db 32 ; db 66 ; db 01 ; db 00 ; db 32 ; db 6e ; db 01 ; db 00 ; db 32 ; db 76 ; db 01 ; db 00 ; db 32 ; db 7e ; db 01 ; db 00 ; db 32 ; db 86 ; db 01 ; db 00 ; db 32 ; db 8e ; db 01 ; db 00 ; db 32 ; db 96 ; db 02 ; db 00 ; db 3a ; db 56 ; db 03 ; db 00 ; db 3a ; db 5e ; db 04 ; db 00 ; db 3a ; db 66 ; db 04 ; db 00 ; db 3a ; db 6e ; db 04 ; db 00 ; db 3a ; db 76 ; db 04 ; db 00 ; db 3a ; db 7e ; db 04 ; db 00 ; db 3a ; db 86 ; db 04 ; db 00 ; db 3a ; db 8e ; db 04 ; db 00 ; db 3a ; db 96 ; db 05 ; db 00 => db 32 ; db 56 ; db 00 ; db 00 ; db 32 ; db 5f ; db 01 ; db 00 ; db 32 ; db 68 ; db 01 ; db 00 ; db 32 ; db 71 ; db 01 ; db 00 ; db 32 ; db 7a ; db 01 ; db 00 ; db 32 ; db 83 ; db 01 ; db 00 ; db 32 ; db 8c ; db 01 ; db 00 ; db 32 ; db 95 ; db 01 ; db 00 ; db 32 ; db 9e ; db 02 ; db 00 ; db 3a ; db 56 ; db 03 ; db 00 ; db 3a ; db 5f ; db 04 ; db 00 ; db 3a ; db 68 ; db 04 ; db 00 ; db 3a ; db 71 ; db 04 ; db 00 ; db 3a ; db 7a ; db 04 ; db 00 ; db 3a ; db 83 ; db 04 ; db 00 ; db 3a ; db 8c ; db 04 ; db 00 ; db 3a ; db 95 ; db 04 ; db 00 ; db 3a ; db 9e ; db 05 ; db 00
+help 38 BoxName
+ push de
+ ld hl,ca2a
+ dec h
+ dec h
+ ld d,h
+ ld e,l
+ ld hl,c4b8
+ ld bc,0050
+ call 30d6
+ pop de
+ ld hl,c484
+ ld b,06
+.save:
+ ld a,[hl]
+ push af
+ ld a,7f
+ ld [hl+],a
+ dec b
+ jr nz,.save
+ ld hl,c47d
+ call 0f46
+ ld de,c47d
+ ld bc,c107
+ ld hl,Narrow
+ ld a,7b
+ db cf
+ ld hl,c489
+ ld b,06
+.back:
+ pop af
+ ld [hl],a
+ dec hl
+ dec b
+ jr nz,.back
+ ld hl,ca2a
+ dec h
+ dec h
+ ld de,c4b8
+ ld bc,0050
+ jp 30d6
+end
+38:726f ld hl,c4e1 => ld hl,c4cd
+help 38 BoxTitle
+ ld hl,72b3
+ ld a,l
+ cp a,e
+ jr nz,.name
+ ld a,h
+ cp a,d
+ jr nz,.name
+ ld hl,c3be
+ jp 0f46
+.name:
+ ld hl,c3d2
+ jp 0f46
+end
+help 38 ListName
+ push hl
+ push de
+ call 0f46
+ pop de
+ pop hl
+ push hl
+ ld bc,0014
+ add hl,bc
+ ld a,[hl]
+ cp a,80
+ jr c,.fits
+ ld [hl],7f
+ pop hl
+ dec hl
+ jp 0f46
+.fits:
+ pop hl
+ ret
+end
+# storage boxes: the name in the first row of a message, the rest in the second
+38:7887 ld hl,c4e1 => ld hl,c4cd
+38:7890 ld hl,c4e6 => ld hl,c4e1
+38:7902 ld hl,c4e1 => ld hl,c4cd
+38:790b ld hl,c4e6 => ld hl,c4e1
+38:795c ld hl,c4e1 ; ld de,cf87 ; call 0f46 ; ld l,c ; ld h,b ; ld de,7c89 ; call 0f46 => ld de,7c89 ; call BoxFreed ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
+38:797b ld hl,c4e1 => ld hl,c4cd
+38:7984 ld l,c ; ld h,b ; inc hl => ld hl,c4e1
+help 38 BoxFreed
+ push de
+ ld hl,c4cd
+ ld de,cf87
+ call 0f46
+ pop de
+ ld hl,c4e1
+ jp 0f46
+end
+# change of the box: the label above the name
+38:7dfe ld hl,c3c9 => ld hl,c3b5
