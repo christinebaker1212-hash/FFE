@@ -369,7 +369,7 @@ ColsLeft:
   cp <ROW3-1
   jr c,.b
 .last:
-  ld b,<ROW3+17         ; the last column of the last row belongs to the arrow
+  ld b,<ROW3+LASTROW    ; Generation 1: the last column of the last row belongs to the arrow
 .b:
   ld a,b
   sub l
@@ -953,10 +953,7 @@ Extended:
   jp PrintRes
 .soft:                  ; wait for a button within a sentence and go on in the same row
   call ArrowWait
-  ld a,l
-  cp <ROW2-1
-  ret c
-  ldh a,[hFL]           ; when that row is full, the box moves up without another wait
+  ldh a,[hFL]           ; when the box is full, it moves up without another wait
   or 8
   ldh [hFL],a
   ret
@@ -1103,6 +1100,9 @@ Para:                   ; new page
   pop de
   xor a
   ld [WMODE],a
+  ldh a,[hFL]
+  and $f7
+  ldh [hFL],a
   ld hl,ROW1
   jr Fresh
 
@@ -1640,11 +1640,17 @@ NewTile:                ; a free tile at hl, inc hl; keeps a
   jr nc,.got
   call Extra
   jr nc,.set
+  ldh a,[hFL]
+  bit 4,a
+  jr nz,.again          ; the second time in one text
+  or $10
+  ldh [hFL],a
   call Sweep            ; none: see which ones are still in use
   call SweepWindows
   call SweepShown
   call Pools
   jr nc,.got
+.again:
   call Sweep            ; the picture that is about to be replaced has to go
   call SweepWindows
   call .hide

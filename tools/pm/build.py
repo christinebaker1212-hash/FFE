@@ -188,7 +188,7 @@ class Build:
             x=0; n+=1
             for w in re.findall(r'[^ -]+-?|-',seg):
                 k=sum(map(enc.width,w))
-                if x and x+k-1>(144 if n%2 else 136): n+=1; x=0
+                if x and x+k-1>(144 if n%2 or s.gen==2 else 136): n+=1; x=0
                 x+=k+enc.width(' ')
         return n
     def stream_blob(s,en,args,ram=None,box=True):
@@ -196,7 +196,7 @@ class Build:
         out=bytearray(); pos=0
         en=en.replace('{LOW}','')
         if en[:1]==' ' and en[1:2]!=' ': out+=s.coder.text(' '); en=en[1:]      # goes on behind another text: may break there
-        rows4=[b'\0\4' if box and s.lines(p)>2 else b'' for p in en.split('|')]; out+=rows4.pop(0)
+        rows4=[b'\0\4' if box and s.lines(p)>2+p.count('\\') else b'' for p in en.split('|')]; out+=rows4.pop(0)
         toks=re.split(r'(\{[A-Z0-9]+\}|<[A-Z]+>|[|/\\^])',en); start=True
         for k,t in enumerate(toks):
             if not t: continue

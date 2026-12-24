@@ -52,6 +52,10 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
             for i,v in enumerate(bytes.fromhex(w[4:])): m[0xde90+i]=v
             for i,v in enumerate((1,0x90,0xde,0)): m[c+i]=v
             m[c-1]=255; m[c-2]=1; m[c-5]=m[c-5]|1
+        elif w.startswith('scrb:'):      # scrb:BANK:ADDRESS  the script that stands there
+            c=0xd42a if 'crystal' in rom else 0xd152; m=p.memory; b,a=(int(x,16) for x in w[5:].split(':'))
+            for i,v in enumerate((b,a&255,a>>8,0)): m[c+i]=v
+            m[c-1]=255; m[c-2]=1; m[c-5]=m[c-5]|1
         elif w.startswith('mash'):
             m=re.match(r'mash(s?)(b?):(\d+)(?::(\d+))?',w)
             for _ in range(int(m[3])):

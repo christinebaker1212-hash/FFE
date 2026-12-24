@@ -2,8 +2,6 @@
 # All windows keep the place and size they have in the Japanese games.  What is changed here: words and
 # letters that code writes to the screen one by one, and places where English has another order of words.
 
-{crystal} 18:60a6 db 0b => db 0d
-{crystal} 18:60ac db 06 => db 08
 # condition of a Pokémon
 asm 14:5432 14:543c
  push de

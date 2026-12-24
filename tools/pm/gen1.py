@@ -13,7 +13,7 @@ class Gen1(build.Build):
         a=s.adr
         s.defs=dict(PLACESTRING=ps,TEXTCMD=a(0,0x5f1,18),LETTERDELAY=a(0,0x390b,20),DELAYFRAMES=a(0,0x376f,7),SHOWTEXT=a(0,0x5eb,6),
           CLEARAREA=a(0,0x374,12),SCROLL1=a(0,0x5c9,20),PRINTNUM=a(0,0x3c7d,20),PRINTBCD=a(0,0x2fb2,14),
-          SCRHI=0xc3,ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hMAPLO=0xffbc,hMAPHI=0xffbd,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
+          SCRHI=0xc3,ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,LASTROW=17,ARROW=0xc4f2,hBANK=0xffb8,hMAPLO=0xffbc,hMAPHI=0xffbd,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
         # the wait-for-button call in the prompt code, the names and turn flag in the name codes
         o=s.src.index(bytes.fromhex('3eeeeaf2c4cd'),ps); s.defs['WAITBUTTON']=s.w16(o+9)
         assert s.src[o+8]==0xcd

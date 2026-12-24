@@ -21,7 +21,7 @@ class Gen2(gen1.Gen1):
           CLEARAREA=0xfa0 if c else 0xe8f,SCROLL1=0x13af if c else 0x122c,SHOWTEXT=0x13d9 if c else 0x1249,PRINTNUM=0x30fd if c else 0x31f9,PRINTBCD=a(0,0x3a42,16),
           WAITBUTTON=a(0,0xa55,20),ARROWON=0x13f4 if c else 0x1264,ARROWOFF=0x13fa if c else 0x126a,WEEKDAY=a(0,0x351b,12),
           LOADTRAINER=0x5957 if c else 0x5910,LTBANK=0xe,wCLASS=0xd264 if c else 0xd10f,wCLASSNAME=0xc64c if c else 0xcb2a,wTRNAME=0xd05b if c else 0xcf87,
-          SCRHI=0xc4 if c else 0xc3,ROW0=0xc5a5 if c else 0xc4a5,ROW1=0xc5b9 if c else 0xc4b9,ROW2=0xc5cd if c else 0xc4cd,ROW3=0xc5e1 if c else 0xc4e1,wLINK=0xc2dc if c else 0xd03c,
+          SCRHI=0xc4 if c else 0xc3,ROW0=0xc5a5 if c else 0xc4a5,ROW1=0xc5b9 if c else 0xc4b9,ROW2=0xc5cd if c else 0xc4cd,ROW3=0xc5e1 if c else 0xc4e1,LASTROW=18,wLINK=0xc2dc if c else 0xd03c,
           hMAPLO=0xffd6 if c else 0xffd8,hFRAME=0xff9b if c else 0xff9d,hMAPHI=0xffd7 if c else 0xffd9,hBANK=0xff9d if c else 0xff9f,hTB=0xffee,hFL=0xff99,hTL=0xfff2 if c else 0xff9b,hLSL=0xffeb,hLSH=0xffed,
           hTURN=0xffe4 if c else 0xffe6,wBATTLE=0xd25e if c else 0xd108,wMYMON=0xc61c if c else 0xcafc,wENMON=0xc616 if c else 0xcaf6)
         assert s.src[s.defs['CLEARAREA']:][:2]==b'\x3e\x7f'
@@ -412,7 +412,7 @@ FindDay:                ; the day of the week
             p=0x44000+s.w16(0x40000+t1+2*i if i<99 else 0x40000+t2+2*(i-99))-0x4000; q=s.src.index(b'\x50',p)+4
             c,t=s.dexlines[q]; L=['']
             for w in t.split(' '):          # the arrow has its place at the end of every second row
-                if L[-1] and s.rowwidth(L[-1]+' '+w)>(144 if len(L)%2 else 136): L.append(w)
+                if L[-1] and s.rowwidth(L[-1]+' '+w)>144: L.append(w)
                 else: L[-1]=(L[-1]+' '+w).strip()
             L=[c]+[' '.join(L[k:k+2]) for k in range(0,len(L),2)]; assert len(L)<=5,(L)
             n+=len(L); tab+=b''.join(s.ref2(s.words(x)+b'\x50',cT)[1:3] for x in L)+bytes(12-2*len(L))
