@@ -962,6 +962,17 @@ Line:
                     for i,x in enumerate(rows): x=x[:w].ljust(w); s.put(q+i*w,enc.plain(x),'keyboard')
                     s.put(q+4*w,s.shortref(s.menu('{1}'+t+'{6}Fix{12}Done')).ljust(w,b'\x50'),'keyboard')
             s.log.append('keyboards at '+' '.join(hex(x) for x in r))
+    def tutorial(s):
+        """the lesson in catching plays itself from a list of (buttons, reads of the pad). The original reads the pad
+        thousands of times while it writes a text, the new engine only now and then, so the two presses of A that end
+        a text would come half a minute late: take the difference (measured in the emulator) out of the pauses before them"""
+        d=s.src; o=d.index(b'\xb5\xc6\xb2\xbb\xde\x50\x00\xff')+6; T=[]
+        while d[o+2*len(T)]!=0xff: T.append(list(d[o+2*len(T):][:2]))
+        A=[i for i,x in enumerate(T) if x[0]==1]
+        for a,cut in((A[0],1513 if s.c else 1585),(A[-1],2599 if s.c else 2724)):
+            i=a-1
+            while cut: assert T[i][0]==0; c=min(cut,T[i][1]); T[i][1]-=c; cut-=c; i-=1
+        s.put(o,bytes(sum(T,[])),'tutorial'); s.log.append('the lesson in catching keeps its pace')
     def credits(s):
         """the staff roll: headings stand in column 3 (Pokémon ... staff: 2), names in column 7, as in the original"""
         d=s.src; m=re.search(rb'(?s)\x21(..)\x19\x19\x2a\x56\x5f\xf1\xfe(.)\x28.\xfe(.)\x38.\x21(..)\x18.\x21..\x18.\x21(..)',d); n=m[2][0]; bank=m.start()&~0x3fff
@@ -985,7 +996,7 @@ Line:
             n+=1
         s.log.append('font loading at %d places'%n)
     def patches(s):
-        s.home(); s.numbers(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.spelled(); s.at(); s.menus(); s.windows(); s.graphics(); s.alphabet()
+        s.home(); s.numbers(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.tutorial(); s.pieces(); s.spelled(); s.at(); s.menus(); s.windows(); s.graphics(); s.alphabet()
         import layout
         for x,h in(('A','001e366666fec6c6'),('B','00f8ccccf8ccccf8')):          # signs of the stamp printer
             h=bytes.fromhex(h); o=s.src.index(h); assert s.src.count(h)==1

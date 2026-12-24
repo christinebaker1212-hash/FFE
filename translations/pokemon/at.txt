@@ -325,3 +325,5 @@
 あさ=Morn
 ひる=Day
 よる=Night
+[crystal 103790-103bf0]
+せつめい=Explain

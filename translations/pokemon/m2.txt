@@ -532,9 +532,9 @@
 あいじょう=Love
 ぼうリょく=Violence
 ちしき=Knowledge
-つよいの=The Strong One
+つよいの=Strong Ones
 どっちも=Both
-よわいの=The Weak One
+よわいの=Weak Ones
 かえんほうしゃ=[Flamethrower]
 10まんボルト=[100000 Volts]
 れいとうビーム=[Freeze Beam]
