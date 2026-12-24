@@ -727,7 +727,85 @@ ngp_3E292E: ld e, $3C
             call os8
             ld hl, .run
             call tsetp
-.run:       call sc_offl
+; (a dozen of these at once, standing still: the tests that cannot come out otherwise left out. DE = X - the
+; camera's X: from -40 to 175 inside the objects' range and not gone; from 176 on only the range to test, the
+; player is not that far right; and the touch only within 64 px of the player: his body and the ring are smaller)
+.run:       ldh a, [oz]
+            or $12
+            ld l, a
+            ldh a, [oz + 1]
+            ld h, a
+            ld a, [ncam_x]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            sub c
+            ld e, a
+            ld a, [ncam_x + 1]
+            ld c, a
+            ld a, [hl]
+            sbc c
+            jr z, .xp
+            bit 7, a
+            jr z, .xr
+            inc a
+            jr nz, .slow
+            ld a, e
+            cp 256 - 40
+            jr c, .slow
+            jr .xok
+.xp:        ld a, e
+            cp 176
+            jr c, .xok
+.xr:        ld a, [ob_x1]                   ; right of the screen: still in range?
+            ld c, a
+            ld a, b
+            sub c
+            ld a, [ob_x1 + 1]
+            ld c, a
+            ld a, [hl]
+            sbc c
+            ret c
+            jp sc_gone
+.xok:       ld a, [P_X]                     ; X - the player's + 64: below 128
+            ld c, a
+            ld a, b
+            sub c
+            ld b, a
+            ld a, [P_X + 1]
+            ld c, a
+            ld a, [hl+]
+            sbc c
+            ld d, a
+            ld a, b
+            add a, 64
+            ld b, a
+            ld a, d
+            adc a, 0
+            jr nz, .ndr
+            bit 7, b
+            jr nz, .ndr
+            inc hl
+            inc hl
+            ld a, [P_Y]
+            ld c, a
+            ld a, [hl+]
+            sub c
+            ld b, a
+            ld a, [P_Y + 1]
+            ld c, a
+            ld a, [hl]
+            sbc c
+            ld d, a
+            ld a, b
+            add a, 64
+            ld b, a
+            ld a, d
+            adc a, 0
+            jr nz, .ndr
+            bit 7, b
+            jr nz, .ndr
+.slow:      call sc_offl
             jp c, sc_gone
             ld a, $2E
             call ozf
@@ -738,6 +816,10 @@ ngp_3E292E: ld e, $3C
             jr z, .draw
             call o_touch
             jr c, .got
+.ndr:       ld a, e                         ; (left of the screen's margin of 16: not drawn)
+            add a, 16
+            cp 192
+            ret nc
 .draw:      ld a, $10
             ld c, a
             call sc_off

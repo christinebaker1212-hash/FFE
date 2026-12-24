@@ -734,6 +734,105 @@ spr_q:      and a
             pop de
             ld a, e
             ldh [m_st], a
+            ; the usual case: the bases in 0-191 (a cell's offset is -64 .. 63: 8 bits hold the place and
+            ; the test below is exact), the tiles all in one VRAM bank, room in the OAM
+            ldh a, [s_yh]                   ;   (V flips: the loop at .c)
+            ld c, a
+            ldh a, [s_xh]
+            or c
+            ld c, a
+            ldh a, [s_ym]
+            or c
+            jr nz, .c
+            ldh a, [s_yl]
+            cp 192
+            jr nc, .c
+            ldh a, [s_xl]
+            cp 192
+            jr nc, .c
+            ldh a, [s_cnt]
+            add a, a
+            ld c, a
+            ldh a, [s_tile]
+            add a, c
+            cp 129
+            jr nc, .c
+            ld a, c
+            add a, a
+            add a, e
+            jr c, .c
+            cp 161
+            jr nc, .c
+            ldh a, [s_cnt]
+            ld b, a
+            ldh a, [s_tile]
+            ld c, a
+            ldh a, [s_xm]
+            and a
+            jr z, .k
+            ldh a, [s_xl]                   ; (H: base + ~dx = base - 1 - dx)
+            dec a
+            ldh [s_xl], a
+.g:         ldh a, [s_yl]
+            add a, [hl]
+            inc hl
+            ld [de], a
+            dec a
+            cp 159
+            jr nc, .g1
+            ldh a, [s_xl]
+            sub [hl]
+            inc hl
+            dec a
+            cp 167
+            jr nc, .g2
+            inc a
+            inc e
+            ld [de], a
+            inc e
+            ld a, c
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            ld [de], a
+            inc e
+.g2:        inc c
+            inc c
+            dec b
+            jr nz, .g
+            jr .nx2
+.g1:        inc hl
+            jr .g2
+.k:         ldh a, [s_yl]
+            add a, [hl]
+            inc hl
+            ld [de], a
+            dec a
+            cp 159
+            jr nc, .k1
+            ldh a, [s_xl]
+            add a, [hl]
+            inc hl
+            dec a
+            cp 167
+            jr nc, .k2
+            inc a
+            inc e
+            ld [de], a
+            inc e
+            ld a, c
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            ld [de], a
+            inc e
+.k2:        inc c
+            inc c
+            dec b
+            jr nz, .k
+            jr .nx2
+.k1:        inc hl
+            jr .k2
 .c:         ld a, e
             cp 160
             jr nc, .nx2
@@ -797,7 +896,7 @@ spr_q:      and a
             ldh a, [s_cnt]
             dec a
             ldh [s_cnt], a
-            jr nz, .c
+            jp nz, .c
 .nx2:       ld a, [so_mid]
             and a
             call nz, mid_seg

@@ -453,45 +453,9 @@ ring_coll:  ld a, [death]
             ret
 ; sub_39C924: the sparkle (RingSparkles) on the 16 x 16 the player's centre is in (sub_39CAA3), when
 ; more than 6 object slots are free (GetRemObjSlots)
-ring_spk:   ld a, 4
-            ldh [rSVBK], a
-            ld hl, OBJS
-            ld bc, $80
-            ld de, NOBJ << 8
-.l:         ld a, [hl+]
-            or [hl]
-            dec hl
-            jr nz, .u
-            inc e
-.u:         add hl, bc
-            dec d
-            jr nz, .l
-            ld a, e
-            cp 7
-            jr c, .x
-            ld hl, ring_sparkle
-            ld a, OBJB
-            call obj_new
-            jr c, .x
-            ld hl, $12
-            add hl, de
-            ld a, [P_X]
-            and $F0
-            or 8
-            ld [hl+], a
-            ld a, [P_X + 1]
-            ld [hl], a
-            ld hl, $16
-            add hl, de
-            ld a, [P_Y]
-            and $F0
-            or 8
-            ld [hl+], a
-            ld a, [P_Y + 1]
-            ld [hl], a
-.x:         ld a, 1
-            ldh [rSVBK], a
-            ret
+ring_spk:   ld hl, ring_spk_b               ; (bgc.s)
+            ld a, 2
+            jp far_call
 ; the 16 x 16 at point (c_x, c_y): its top-left cell -> t_wx, t_wy; carry: outside the level
 wpt:        ldh a, [c_y]                    ; Y >= height: none
             ld e, a
@@ -797,48 +761,11 @@ cell_redo:  ldh a, [t_wx]                   ; dc0 <= x < dc0 + RW, dr0 <= y < dr
             ret
 
 ; AddRings: HL rings more (0-999); a new hundred: an extra life (not in Chaotic Space)
-add_rings:  ld a, [rings]
-            ld c, a
-            ld a, [rings + 1]
-            ld b, a
-            push bc
-            add hl, bc
-            ld de, 1000                     ; at most 999
-            ld a, l
-            sub e
-            ld a, h
-            sbc d
-            jr c, .s
-            ld hl, 999
-.s:         ld a, l
-            ld [rings], a
-            ld a, h
-            ld [rings + 1], a
-            call .h100
-            ld c, a
-            pop hl
-            call .h100
-            cp c
-            ret nc
-            ld a, [cur_level]               ; (Chaotic Space: level 13)
-            add a, LVL_BASE
-            cp 13
-            ret z
-            jp extra_life
-.h100:      ld a, 0                         ; HL / 100 -> A
-.d:         push af
-            ld a, l
-            sub 100
-            ld l, a
-            ld a, h
-            sbc 0
-            ld h, a
-            jr c, .dd
-            pop af
-            inc a
-            jr .d
-.dd:        pop af
-            ret
+add_rings:  ld d, h                         ; (bgc.s)
+            ld e, l
+            ld hl, add_rings_b
+            ld a, 2
+            jp far_call
 ; DoExtraLife: one more life (the jingle comes with the sound driver)
 
 ring_end:

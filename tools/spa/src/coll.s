@@ -294,7 +294,43 @@ c_mark:     ld [c_kind], a
             ld [pb_y], a
             ldh a, [c_y + 1]
             ld [pb_y + 1], a
-            ret
+            ld a, [lv_cfr]                  ; (Sky Chase: no collision within 32 px, by the table at $4060 of
+            and a                           ;   128 px squares: the scan finds nothing: out of it, to its end)
+            ret z
+            ldh a, [c_x]
+            rla
+            ldh a, [c_x + 1]
+            rla
+            cp 64
+            ret nc
+            add a, $60
+            ld l, a
+            ld h, $40
+            ld a, [lvl_bank]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld b, [hl]
+            ldh a, [c_y]
+            rla
+            ldh a, [c_y + 1]
+            rla
+            cp 8
+            ret nc
+            inc a
+.b:         srl b
+            dec a
+            jr nz, .b
+            ret c
+            pop hl
+            ld a, [c_kind]
+            cp 4
+            jp nz, c_none
+            ld a, [pb_n]
+            and a
+            jp z, chk4.none
+            call c_none
+            ret c
+            jp chk4.none
 
 ; the scan position: c_x = X + BC, c_y = Y + DE
 cpos:       ld a, [P_X]
@@ -559,10 +595,8 @@ coll_end:
 
 section wram, $C480
 c_kind:     ds 1
-ck_x:       ds 2
-ck_y:       ds 2
-ck_p:       ds 1
-ck_ln:      ds 1
+lv_cfr:     ds 1                ; the level has the table of its places with collision (build.py)
+            ds 5
 lv_h:       ds 2
 lv_w:       ds 2
 lv_coll:    ds 1

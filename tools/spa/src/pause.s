@@ -526,7 +526,7 @@ pzisr:      ldh a, [rLYC]
 pzram_end:
 
 ; work RAM $C000-$CFFF and banks 1-7 cleared, HRAM too (Lot Check: memory cleared at boot)
-clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
+boot2:      ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
             ld bc, $0780
             call memclr
             ld hl, $C800
@@ -550,7 +550,21 @@ clear_ram:  ld hl, $C000                    ; (the stack: $C780-$C7FF, in use)
 .h:         ld [hl+], a
             dec b
             jr nz, .h
-            ret
+            ld a, CARDB
+            ldh [hbank], a
+            ld hl, snd_init                 ; (snd.s)
+            ld a, SND_BANK
+            call far_call
+            ld hl, sav_boot                 ; (the save: the options, emeralds, puzzle parts; save.s)
+            ld a, SAVEB
+            call far_call
+            xor a
+            ldh [hbank], a
+            ldh [rIF], a
+            ld a, 1                         ; V-Blank only
+            ldh [rIE], a
+            ei
+            jp title_far
 
 
 ; ---- the soft reset (main.s read_pad: A + B + Select + Start held; Lot Check): interrupts off, an H-Blank copy

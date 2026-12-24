@@ -1846,6 +1846,41 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             push de
             ld a, 6
             ldh [rSVBK], a
+            ; first, quickly: the sprites by their y's 16 lines (the page's last bytes); a line shows those of
+            ; two bands at most: none with more than 10 in two neighbours, no line with more
+            ld hl, OAMBUF
+            ld d, high(SPL_CNT)
+.q:         ld a, [hl]
+            swap a
+            or $F0
+            ld e, a
+            ld a, [de]
+            inc a
+            ld [de], a
+            ld a, l
+            add a, 4
+            ld l, a
+            cp b
+            jr c, .q
+            ld h, d
+            ld l, $F0
+            ld de, $0A00                    ; (10 bands; E: over)
+            ld c, 0
+.qb:        ld a, [hl]                      ; (this band and the one before, C)
+            ld [hl], 0
+            inc l
+            push af
+            add a, c
+            cp 11
+            jr c, .qn
+            inc e
+.qn:        pop af
+            ld c, a
+            dec d
+            jr nz, .qb
+            ld a, e
+            and a
+            jp z, .x
             ld hl, OAMBUF
             ld d, high(SPL_CNT)
 .c:         ld e, [hl]                      ; y (1-159; 0 hidden: counted on lines above the screen)

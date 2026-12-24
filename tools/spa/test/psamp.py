@@ -1,6 +1,6 @@
 """Where a release build's time goes, sampled by the emulator (SameBoy with SB_SAMP: one sample a line, none while the
 CPU halts), so the game runs exactly as shipped, on any level, bosses too.
-    python3 tools/spa/test/psamp.py ROM LEVEL [FRAMES] [--in NAME] [--lag] [--top N]
+    python3 tools/spa/test/psamp.py ROM LEVEL [FRAMES] [--in NAME] [--lag] [--top N] [--byobj] [--prog ADDR] [--from FRAME]
 The bot of lag.py; by routine: lines a step (2 frames), or with --in NAME by the routine's local labels. --lag: only the
 frames of steps that lagged. RAM code (bow.s, WRAM 7) by build.py's BOW labels in the .sym file."""
 import bisect
@@ -16,7 +16,7 @@ from samp import symbols
 def main():
     a = sys.argv[1:]
     opt = {}
-    for k in ('--in', '--top'):
+    for k in ('--in', '--top', '--from', '--prog'):
         if k in a:
             i = a.index(k)
             opt[k] = a[i + 1]
@@ -24,13 +24,18 @@ def main():
     lagm = '--lag' in a
     a = [x for x in a if x != '--lag']
     rom, lv, n = a[0], int(a[1]), int(a[2]) if len(a) > 2 else 1500
+    byobj = '--byobj' in a                          # (by the object program running: its address at the slot)
+    a = [x for x in a if x != '--byobj']
     fn = tempfile.mktemp()
     os.environ['SB_SAMP'] = fn
     R = ram(rom)
+    if byobj or '--prog' in opt:                    # (--prog ADDR: only while the object program there runs)
+        os.environ['SB_SAMPO'] = '%X' % R['oi']
     top, loc = symbols(rom)
     e = Emu(rom, core=os.path.join(ROOT, 'build', 'sameboy_samp.so'))
     e.start(R, lv)
     e.f(200)
+    e.f(int(opt.get('--from', 0)), 'r')
     marks, bsteps, btk = [], 0, e.r(R['fc_tick'], 1)[0]
     lg = e.r(R['lag_n'], 1)[0]
     lags = []
@@ -65,7 +70,11 @@ def main():
         if pc >= 0xC000:
             b = lyw >> 8 if 0xD000 <= pc < 0xE000 else 0
         tot += 1
+        if '--prog' in opt and st != int(opt['--prog'], 16):
+            continue
         t = name(top, b, pc)
+        if byobj:
+            t = 'object %04X' % st if st else 'no object'
         cnt[t] += 1
         if t == opt.get('--in'):
             cl[name(loc, b, pc)] += 1

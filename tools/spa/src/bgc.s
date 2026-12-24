@@ -777,8 +777,12 @@ pal_canon:  ld a, [pa_id + 1]
 .s:         scf
             ret
 ; (game.s level_load) the level's RAM cleared: counters, hit box cache, work RAM, map mirror, tile queue
-lv_clr:
+lv_clr:     call samp_init                  ; V-Blank interrupt only while loading (test builds, --samp: the
+            ld a, 1 + T_SAMP * 4            ;   sampler too)
+            ldh [rIE], a
             xor a
+            ldh [rSTAT], a
+            ldh [rVBK], a
             ldh [rw_ln], a                  ; (no boss row's line left over: a level loaded again, as Sky Chase after
             ldh [rw_k], a                   ;   a life, called BOW_ARM with the card's code there: a crash)
             ld [ctr_a], a
@@ -807,15 +811,140 @@ lv_clr:
             ld a, 1
             ldh [rSVBK], a
             ret
+; (ring.s ring_spk, add_rings: the fixed bank's room)
+ring_spk_b:  ld a, 4
+            ldh [rSVBK], a
+            ld hl, OBJS
+            ld bc, $80
+            ld de, NOBJ << 8
+.l:         ld a, [hl+]
+            or [hl]
+            dec hl
+            jr nz, .u
+            inc e
+.u:         add hl, bc
+            dec d
+            jr nz, .l
+            ld a, e
+            cp 7
+            jr c, .x
+            ld hl, ring_sparkle
+            ld a, OBJB
+            call obj_new
+            jr c, .x
+            ld hl, $12
+            add hl, de
+            ld a, [P_X]
+            and $F0
+            or 8
+            ld [hl+], a
+            ld a, [P_X + 1]
+            ld [hl], a
+            ld hl, $16
+            add hl, de
+            ld a, [P_Y]
+            and $F0
+            or 8
+            ld [hl+], a
+            ld a, [P_Y + 1]
+            ld [hl], a
+.x:         ld a, 1
+            ldh [rSVBK], a
+            ret
+add_rings_b:
+            ld h, d
+            ld l, e
+            ld a, [rings]
+            ld c, a
+            ld a, [rings + 1]
+            ld b, a
+            push bc
+            add hl, bc
+            ld de, 1000                     ; at most 999
+            ld a, l
+            sub e
+            ld a, h
+            sbc d
+            jr c, .s
+            ld hl, 999
+.s:         ld a, l
+            ld [rings], a
+            ld a, h
+            ld [rings + 1], a
+            call .h100
+            ld c, a
+            pop hl
+            call .h100
+            cp c
+            ret nc
+            ld a, [cur_level]               ; (Chaotic Space: level 13)
+            add a, LVL_BASE
+            cp 13
+            ret z
+            jp extra_life
+.h100:      ld a, 0                         ; HL / 100 -> A
+.d:         push af
+            ld a, l
+            sub 100
+            ld l, a
+            ld a, h
+            sbc 0
+            ld h, a
+            jr c, .dd
+            pop af
+            inc a
+            jr .d
+.dd:        pop af
+            ret
+; (game.s level_load's end) the level's display on
+lv_on:      ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
+            ldh [map_bk], a
+            ld a, [cd_on]                   ; the line interrupt for the attributes copy (the card's: its
+            and a                           ;   first, HUD_TOP)
+            ld a, 72
+            jr z, .ly
+            ld a, HUD_TOP
+.ly:        ldh [rLYC], a
+            ld a, $40
+            ldh [rSTAT], a
+            call samp_init
+            xor a
+            ldh [rIF], a
+            ld a, 3 + T_SAMP * 4
+            ldh [rIE], a
+            ld a, %10000101                 ; LCD on, BG, 8x16 sprites (off until lv_show), tiles $8800 mode,
+            ldh [rLCDC], a                  ;   map $9800
+            ldh a, [vbl_cnt]
+            ldh [vbl_last], a
+            ret
 ; (game.s level_load) the level's header (copied to OAMBUF: start, size, banks; a new level: its star post is the
 ; start), the player's start and the time from the star post, the width, the counters
-lv_set:     ld hl, OAMBUF
+lv_set:                                     ; (view.s cells_init's rest)
+            ld hl, MAPA                     ; (the mirror: no cell counted)
+            ld bc, $400
+.ma:        res 4, [hl]
+            inc hl
+            dec bc
+            ld a, b
+            or c
+            jr nz, .ma
+            ld a, 2                         ; no slot in use, none on the map
+            ldh [rSVBK], a
+            ld hl, SLOT_CELL
+            ld bc, $1000
+            call memclr
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, OAMBUF
             ld a, [hl+]
             ld [lv_sx], a
             ld a, [hl+]
             ld [lv_sx + 1], a
             ld a, [hl]
             ld [lv_sy], a
+            ld l, 4
+            ld a, [hl]
+            ld [lv_cfr], a
             ld l, 8
             ld a, [hl+]
             ld [mb_bank], a
@@ -828,6 +957,10 @@ lv_set:     ld hl, OAMBUF
             ld [lv_h], a
             ld a, [hl+]
             ld [lv_h + 1], a
+            ld l, $52                       ; (the object index's bank: obj.s)
+            ld a, [hl]
+            ld [lv_oidx], a
+            ld l, $0E
             ld a, [lp_new]
             and a
             jr z, .lp

@@ -31,12 +31,6 @@ level_load: xor a
             ld hl, lv_white                 ; (white, then the display off: Game_LoadLvl's MakeScreenWhite;
             ld a, 2                         ;   bgc.s)
             call far_call
-            call samp_init                  ; V-Blank interrupt only while loading (test builds, --samp: the
-            ld a, 1 + T_SAMP * 4            ;   sampler too)
-            ldh [rIE], a
-            xor a
-            ldh [rSTAT], a
-            ldh [rVBK], a
             ld hl, lv_clr                   ; the level's RAM cleared (bgc.s)
             ld a, 2
             call far_call
@@ -83,25 +77,9 @@ level_load: xor a
             call spr_build
             call hram_dma
             call spr_upload
-            ld a, $9C                       ; (the BG map shown: $9800; copies into $9C00 first)
-            ldh [map_bk], a
-            ld a, [cd_on]                   ; the line interrupt for the attributes copy (the card's: its
-            and a                           ;   first, HUD_TOP)
-            ld a, 72
-            jr z, .ly
-            ld a, HUD_TOP
-.ly:        ldh [rLYC], a
-            ld a, $40
-            ldh [rSTAT], a
-            call samp_init
-            xor a
-            ldh [rIF], a
-            ld a, 3 + T_SAMP * 4
-            ldh [rIE], a
-            ld a, %10000101                 ; LCD on, BG, 8x16 sprites (off until lv_show), tiles $8800 mode,
-            ldh [rLCDC], a                  ;   map $9800
-            ldh a, [vbl_cnt]
-            ldh [vbl_last], a
+            ld hl, lv_on                    ; (bgc.s: the display on)
+            ld a, 2
+            call far_call
             ; (falls through into the game step: nothing may be placed here)
 
 ; ---- the game step

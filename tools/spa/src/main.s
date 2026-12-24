@@ -207,21 +207,9 @@ start:      di
 .ds:        call lcd_off
             ld a, 1                         ; (far_call keeps the bank it found: HRAM is not set yet)
             ldh [hbank], a
-            ld hl, clear_ram                ; (pause.s, with the soft reset)
+            ld hl, boot2                    ; (pause.s, with the soft reset: the memory cleared, the title)
             ld a, CARDB
-            call far_call
-            ld hl, snd_init                 ; (snd.s)
-            ld a, SND_BANK
-            call far_call
-            ld hl, sav_boot                 ; (the save: the options, emeralds, puzzle parts; save.s)
-            ld a, SAVEB
-            call far_call
-            xor a
-            ldh [rIF], a
-            ld a, 1                         ; V-Blank only
-            ldh [rIE], a
-            ei
-            jp title_far
+            jp far_call
 
 ; the LCD off, in V-Blank (Lot Check)
 lcd_off:    ldh a, [rLCDC]

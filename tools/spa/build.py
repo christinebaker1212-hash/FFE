@@ -413,7 +413,7 @@ def level_banks(rom, index, bank0, hb):
         h.update(t.encode())
     t = open(os.path.abspath(__file__), encoding='utf-8').read()     # (this file: the levels' part only, up to cond)
     a, c = t.index('def ngp_chunks('), t.index('def gb_idx(')
-    h.update((t[:a] + t[c:t.index('def cond(')]).encode())
+    h.update((t[:a] + t[c:t.index('\ndef cond(')]).encode())
     h.update(rom.b[:0x1000] + bytes([index]))
     h.update(repr(card.TEST_POS).encode())        # (a test build's --pos: the card's start)
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -670,6 +670,21 @@ def _level_banks(rom, index, bank0):
                 blk = L.block(k)
                 d += bytes(cline(blk[r][c]) for r in range(4) for c in range(4))
         banks[coll_bank + m0 // 512] = d
+    # Sky Chase: where its sky has any collision (coll.s c_mark: no scan elsewhere), a byte a column of 128 px, a bit
+    # a row of 128 px from the bottom up, each with 32 px round it (the scans go 16)
+    hdr[4] = 0
+    if index == boss.PLANE_LEVEL:
+        assert sx <= 256 and sy <= 32
+        solid = {pairs[p] for p in pl if any(cline(e) > 1 for k in p for r in L.block(k) for e in r)}
+        hdr[4] = 1
+        hdr[0x60:0xA0] = bytes(64)
+        for y, row in enumerate(grid):
+            for x, v in enumerate(row):
+                if v in solid:
+                    b0 = 32 * (sy - 1 - y)
+                    for c in range(max(0, 32 * x - 32) // 128, (32 * x + 63) // 128 + 1):
+                        for r in range(max(0, b0 - 32) // 128, min(7, (b0 + 63) // 128) + 1):
+                            hdr[0x60 + c] |= 1 << r
     ring_bank = coll_bank + (len(pl) + 511) // 512   # rings (see the module notes)
     rb = bytearray(b'\xff' * 0x4000)
     frames = rom.b[RING_TILES:RING_TILES + 256]
@@ -1343,7 +1358,7 @@ def main():
     syn = sonic.synth_sprites(rom)
     syms = {'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
-            'LVLOBJS': b''.join(struct.pack('<I', v) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
+            'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
             'NGPCODE': b'\xff\xff', 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,

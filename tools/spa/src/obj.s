@@ -81,12 +81,7 @@ obj_level_init:
             ld hl, oli_clr                  ; (boss.s: bank 0 is full; the list's NGPC address too: lol)
             ld a, BOSSB
             call far_call
-            ld a, [lvl_bank]                ; the object index's bank (level header $4052)
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, [$4052]
-            ld [lv_oidx], a
-            ld hl, lol
+            ld hl, lol                      ; (the list + 2, its pointer table; before it: screens across, down)
             ld a, [hl+]
             ld e, a
             ld a, [hl+]
@@ -94,20 +89,13 @@ obj_level_init:
             ld b, [hl]
             ld h, d
             ld l, e
+            dec hl
+            dec hl
             call ngp_map
-            ld a, [hl+]                     ; screens across, down
+            ld a, [hl+]
             ld [lol_w], a
             ld a, [hl]
             ld [lol_h], a
-            ld a, [lol]                     ; the pointer table: list + 2
-            add a, 2
-            ld [lol], a
-            ret nc
-            ld hl, lol + 1
-            inc [hl]
-            ret nz
-            inc hl
-            inc [hl]
             ret
 
 ; the original's cameras, for the objects. scam: the one the player's stage of this step made (PlrPlane2Pos: sprites

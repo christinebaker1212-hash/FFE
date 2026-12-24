@@ -209,21 +209,6 @@ cells_init: xor a                           ; (no released line pending)
             ld a, b
             or c
             jr nz, .c
-            ld hl, MAPA                     ; (the mirror: no cell counted)
-            ld bc, $400
-.ma:        res 4, [hl]
-            inc hl
-            dec bc
-            ld a, b
-            or c
-            jr nz, .ma
-            ld a, 2                         ; no slot in use, none on the map
-            ldh [rSVBK], a
-            ld hl, SLOT_CELL
-            ld bc, $1000
-            call memclr
-            ld a, 1
-            ldh [rSVBK], a
             ret
 
 ; the whole region at the camera (the first screen)

@@ -229,6 +229,58 @@ spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's fr
             ldh [s_tile], a
             ld a, [spr_n]
             ldh [s_cnt], a
+            ldh a, [s_yh]                   ; (the usual case, as ospr.s spr_q's: on the screen, not mirrored:
+            ld c, a                         ;   the places in 8 bits)
+            ldh a, [s_xh]
+            or c
+            ld c, a
+            ldh a, [s_ym]
+            or c
+            ld c, a
+            ldh a, [s_xm]
+            or c
+            jr nz, .e
+            ldh a, [s_yl]
+            cp 192
+            jr nc, .e
+            ldh a, [s_xl]
+            cp 192
+            jr nc, .e
+            ldh a, [s_cnt]
+            ld b, a
+            ld c, 0                         ; C = the tile
+.k:         ldh a, [s_yl]
+            add a, [hl]
+            inc hl
+            ld [de], a
+            dec a
+            cp 159
+            jr nc, .k1
+            ldh a, [s_xl]
+            add a, [hl]
+            inc hl
+            dec a
+            cp 167
+            jr nc, .k2
+            inc a
+            inc e
+            ld [de], a
+            inc e
+            ld a, c
+            ld [de], a
+            inc e
+            ldh a, [s_attr]
+            or [hl]
+            ld [de], a
+            inc e
+.k2:        inc hl
+            inc c
+            inc c
+            dec b
+            jr nz, .k
+            jr .hide
+.k1:        inc hl
+            jr .k2
 .e:         ldh a, [s_ym]                   ; y = base + (dy ^ mask): 1-159
             xor [hl]
             inc hl
