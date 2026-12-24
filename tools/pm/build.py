@@ -320,7 +320,7 @@ class Build:
     def fontoff(s):
         s.fontsrc(); return s.fonto
     # signs that are one tile: what they look like in the Japanese games, and in our letters
-    SIGNS={'00005c5252525c00':[('ID',0)],'000090d7f5b59700':[('No',0)],'000000185818581e':[(':L',1)],'3e222e2828380000':[('P',0),('P',4)],'00fcc6c6c6fcc000':[('P',0),('P',4)],
+    SIGNS={'00005c5252525c00':[('ID',0)],'000090d7f5b59700':[('No',0)],'000000185818581e':[(':L',1)],'3e222e2828380000':[('P',0),('P',4)],'00fcc6c6c6fcc000':[('P',0),('P',4)],'00fcc6c6c6fcc0c0':[('P',0),('P',4)],
            '0000007e5b5b5b00':[('m',1)],'0060666c786c6600':[('kg',1)],'00007ccccc7c0cf8':[]}
     def signtab(s):
         import lettering as L; T=[]
@@ -342,8 +342,10 @@ class Build:
         return bytes(d)
     signed=0
     def signs(s):
-        n=bytearray(s.signin(s.src)); a,b=[x for x in s.signtab() if x[0][3:]==bytes.fromhex('185818581e')][0]
-        for m in re.finditer(re.escape(a),s.src): n[m.start():m.start()+8]=b; s.signed+=1          # (one plane)
+        n=bytearray(s.signin(s.src))
+        for a,b in s.signtab():
+          if a[3:]==bytes.fromhex('185818581e') or a==bytes.fromhex('00fcc6c6c6fcc0c0'):
+            for m in re.finditer(re.escape(a),s.src): n[m.start():m.start()+8]=b; s.signed+=1          # (one plane)
         for i in range(0,len(n)):
             if n[i]!=s.src[i]: s.d[i]=n[i]
         s.log.append('%d tiles with signs'%s.signed)

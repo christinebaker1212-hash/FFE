@@ -380,10 +380,13 @@ ArrowWait:
         for c,after,why,end in((0x72,s.words(':')+s.coder.text(' '),'name: words after a battle',0x4000),(0xca,b'','name got experience points',None)):
             i=[m.start() for m in re.finditer(rb'(?s)\x01..\x00'+bytes([c])+rb'\x50\x08',s.src[:end])]; assert len(i)==1; i=i[0]
             s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+b'\x50\0\x50',why)
+        for rx,after in((rb'(?s)\x01..\x00\xe7\x57',s.coder.text('!')),(rb'(?s)\x01..\x00\x7f\x50\x08',b'')):       # Go! name! / name, that's enough!
+            i=[m.start() for m in re.finditer(rx,s.src) if m.start()>0x20000]; assert len(i)==1,(rx,[hex(x) for x in i]); i=i[0]
+            s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+(b'\x57\x50\x50' if after else b'\x50\0\x50'),'name sent out or called back')
     def patches(s):
         s.home(); s.numbers(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.fontload(); s.signs(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
-        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',TO='{j} to').items()})
+        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep').items()}); s.defs['tTO']=s.shortref(s.coder.text(' to')+b'\x50')[1]
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):

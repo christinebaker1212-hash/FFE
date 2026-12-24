@@ -677,7 +677,7 @@
 {
 "id": 37,
 "ja": "とリかえる/つよさをみる/キャンセル",
-"en": "Switch/Stats/Cancel",
+"en": "Switch/See Status/Cancel",
 "where": {
 "red": [
 "77ad"
@@ -715,7 +715,7 @@
 {
 "id": 39,
 "ja": "データをみる/なきごえ/ぶんぷをみる/キャンセル",
-"en": "Data/Cry/Area/Cancel",
+"en": "See Data/Cry/Habitat/Cancel",
 "where": {
 "red": [
 "77c4"
@@ -734,7 +734,7 @@
 {
 "id": 40,
 "ja": "つよさをみる/ならびかえ/キャンセル",
-"en": "Stats/Reorder/Cancel",
+"en": "See Status/Reorder/Cancel",
 "where": {
 "red": [
 "7a7c"
@@ -1299,7 +1299,7 @@
 {
 "id": 70,
 "ja": "つよさをみる/キャンセル",
-"en": "Stats/Cancel",
+"en": "See Status/Cancel",
 "where": {
 "red": [
 "203da"
@@ -1413,7 +1413,7 @@
 {
 "id": 76,
 "ja": "みつけたかず",
-"en": "Found",
+"en": "Seen",
 "where": {
 "red": [
 "40281"
@@ -1470,7 +1470,7 @@
 {
 "id": 79,
 "ja": "データをみる/なきごえ/ぶんぷをみる/やめる",
-"en": "Data/Cry/Area/Quit",
+"en": "See Data/Cry/Habitat/Quit",
 "where": {
 "red": [
 "40294"
@@ -1486,7 +1486,7 @@
 {
 "id": 80,
 "ja": "データをみる/なきごえ/ぶんぷをみる/プリント/やめる",
-"en": "Data/Cry/Area/Print/Quit",
+"en": "See Data/Cry/Habitat/Print/Quit",
 "where": {
 "yellow": [
 "40254"
