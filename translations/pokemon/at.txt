@@ -177,7 +177,7 @@
 ゴールド=Gold
 たいリき/こうげき/ぼうぎょ/すばやさ/とくこう/とくぼう=Strength/Attack/Defense/Speed/Sp. Attack/Sp. Defense
 おんがく/じょうげ　エー//こうかおん/さゆう　　スタート=Music/Up-Down, A//Sound Effect/Left-Right, Start
-[crystal 84740-84780]
+[gold,silver,crystal 84740-84780]
 ビーボタンで　ちゅうし=B Button: Stop
 [crystal 100240-103100]
 つうしんを　キャンセル　しました=The link was canceled
@@ -220,7 +220,7 @@
 [crystal 17dd00-17dd20]
 はい=Yes
 いいえ=No
-[crystal 4f3e0-4f3f0]
+[crystal 4efe0-4efec]
 くん=
 ちゃん=
 [gold,silver 24b80-24ba5]
@@ -267,3 +267,40 @@
 ポケモンを　もっていません!=~You have no Pokémon!
 [gold,silver,crystal 90d70-90dc0]
 きリかえ　▶=Switch▶
+[gold,silver 136b0-136d0]
+タイプ／　　　　　いリょく／=Type÷~Power÷
+[crystal 13300-13330]
+タイプ／　　　　　いリょく／=Type÷~Power÷
+[gold,silver,crystal 24ac0-24ba8]
+おかね=Money
+[gold,silver,crystal 3e5e0-3e770]
+ふうじられている!=Sealed!
+[gold,silver,crystal 3f5c0-3f870]
+あなたの　かち=You win
+むこうじあい=No contest
+[crystal 3f970-3f990]
+0しょう0はい0わけ=0W   0L   0D
+[gold,silver,crystal 91c80-91d20]
+どこへ?=To where?
+[gold,silver,crystal cc0a0-cc0b0]
+たいリょく/=Strength/
+[gold,silver,crystal e4380-e4dc0]
+モノラル　=Mono__
+ステレオ=Stereo
+[gold,silver,crystal 81600-81700]
+レアぅぅ=Rare__
+ノーマル=Normal
+[gold,silver,crystal fd7e0-fd7f4]
+レアぅぅ=Rare__
+ノーマル=Normal
+[gold,silver,crystal 50290-502a8]
+つかえる=Able___
+つかえない=Not able
+[gold,silver baa40-baa70]
+ポケモン　チャンネル=Pokémon Channel
+[crystal b8a00-b8c00]
+ポケモン　チャンネル=Pokémon Channel
+[gold,silver 3cb1c-3cb26]
+みかた=Ally
+[crystal 3cb6e-3cb7a]
+みかた=Ally

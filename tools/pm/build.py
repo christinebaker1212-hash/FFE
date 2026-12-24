@@ -279,4 +279,5 @@ def make(game,loc,romdir):
 if __name__=='__main__':
     game,v,romdir,out=sys.argv[1:5]; b=make(game,v=='loc',romdir); d=b.run()
     os.makedirs(out,exist_ok=True); p=os.path.join(out,'%s-%s.%s'%(game,v,T.GAMES[game].split('.')[1])); open(p,'wb').write(d)
+    json.dump({'%x'%k:v for k,v in sorted(getattr(b,'enat',{}).items())},open(os.path.join(out,'%s-%s.strings.json'%(game,v)),'w'),ensure_ascii=False,indent=0)
     print('\n'.join(b.log)); print(p,len(d),hashlib.sha1(d).hexdigest())

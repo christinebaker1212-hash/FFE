@@ -27,6 +27,9 @@ class Layout:
             if m and build.game not in m[1].split(','): cur=[]; continue
             if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur); s.own=getattr(s,'own',set())|({t[2]} if m and m[1]=='crystal' else set())      # {crystal} help: its own addresses
             elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
+            elif t[0]=='pos' or t[0][0]=='{' and t[1]=='pos':          # {games} pos BANK:ADDRESS ROW COLUMN [row column before]: place of the string drawn by the call there
+                g=t[0][1:-1].split(',') if t[0][0]=='{' else ['gold','silver']; t=t[t.index('pos'):]
+                if build.game in g: s.place_string(n,t[1],int(t[2]),int(t[3]))
             elif t[0]=='tmpl': s.b.window(*[int(v,16) for v in t[1:]])
             elif t[0]=='raw' and len(t)>5 and s.b.game not in t[5].split(','): pass
             elif t[0]=='raw': s.items.append((n,'raw',t[1],t[2],t[4]))
@@ -34,6 +37,13 @@ class Layout:
                 m=re.match(r'(?:\{([\w,]+)\} )?(\S+) (.*?) => (.*)$',l); assert m,(n,l)
                 if m[1] and build.game not in m[1].split(','): continue
                 s.items.append((n,'own' if m[1] and 'red' not in m[1].split(',') else 'code',m[2],m[3],m[4]))
+    def place_string(s,n,a,row,col):
+        b,x=(int(v,16) for v in a.split(':')); B=s.b; scr=0xc4a0 if B.game=='crystal' else 0xc3a0; o=b*0x4000+x-0x4000 if b else x
+        for i in range(o-3,o-24,-1):
+            v=B.src[i+1]|B.src[i+2]<<8
+            if B.src[i] in(0x21,) and scr<=v<scr+360: break
+        else: assert 0,('pos: no place',n,a)
+        v=scr+20*row+col; B.put(i+1,bytes([v&255,v>>8]),'pos %d'%n)
     def place(s,a,n=24):
         b,x=(int(v,16) for v in a.split(':')); return b,x
     def ins(s,text,pc,defs):

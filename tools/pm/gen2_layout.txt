@@ -804,3 +804,42 @@ help 38 BoxFreed
 end
 # change of the box: the label above the name
 38:7dfe ld hl,c3c9 => ld hl,c3b5
+
+# trade: box of the traded Pokémon wide enough for "Parent/" and a name
+{gold,silver} a:53e3 ld hl,c3a5 ; ld b,06 ; ld c,09 ; call 0ec1 ; ld hl,c3a6 => ld hl,c3a3 ; ld b,06 ; ld c,0c ; call 0ec1 ; ld hl,c3a4
+{gold,silver} a:540f ld hl,c3a5 ; ld b,06 ; ld c,09 ; call 0ec1 ; ld hl,c3ce => ld hl,c3a3 ; ld b,06 ; ld c,0c ; call 0ec1 ; ld hl,c3cc
+{gold,silver} a:5447 ld hl,c3aa => ld hl,c3a8
+{gold,silver} a:5451 ld hl,c3ce => ld hl,c3cc
+{gold,silver} a:5458 ld hl,c3f9 => ld hl,c3fb
+{gold,silver} a:545f ld hl,c421 => ld hl,c41f
+{crystal} a:54ff ld hl,c4a4 ; ld b,06 ; ld c,0a ; call 0fd2 ; ld hl,c4a5 => ld hl,c4a2 ; ld b,06 ; ld c,0e ; call 0fd2 ; ld hl,c4a3
+{crystal} a:552b ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4ce => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4cc
+{crystal} a:5563 ld hl,c4a9 => ld hl,c4a7
+{crystal} a:556d ld hl,c4cd => ld hl,c4cb
+{crystal} a:557a ld hl,c4f8 => ld hl,c4fa
+{crystal} a:558f ld hl,c520 => ld hl,c51e
+{crystal} 42:4a06 ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4ce => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4cc
+{crystal} 42:4a3d ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4f7 => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4f5
+{crystal} 42:4a65 ld hl,c4a4 ; ld b,06 ; ld c,0a ; call 0fd2 ; ld hl,c4a5 => ld hl,c4a2 ; ld b,06 ; ld c,0e ; call 0fd2 ; ld hl,c4a3
+{crystal} 42:4a92 ld hl,c4a9 => ld hl,c4a7
+{crystal} 42:4a9c ld hl,c4cd => ld hl,c4cb
+{crystal} 42:4aa9 ld hl,c4f8 => ld hl,c4fa
+{crystal} 42:4abe ld hl,c520 => ld hl,c51e
+# list of moves: type in the first row, power in the second
+{gold,silver} 4:7666 ld hl,c491 => ld hl,c47d
+{gold,silver} 4:7673 ld hl,c495 => ld hl,c482
+{gold,silver} 4:768d ld hl,c49f => ld hl,c497
+{crystal} 4:72bf ld hl,c591 => ld hl,c57d
+{crystal} 4:72cc ld hl,c595 => ld hl,c582
+{crystal} 4:72e6 ld hl,c59f => ld hl,c597
+# coins and money
+{gold,silver} 9:4a96 ld hl,c3bf => ld hl,c3c0
+{gold,silver} 9:4aa2 ld hl,c3c5 => ld hl,c3c6
+{crystal} 9:4b6e ld hl,c4bf => ld hl,c4c0
+{crystal} 9:4b7a ld hl,c4c5 => ld hl,c4c6
+# radio: "Pokémon Pokémon / Pokémon Channel"
+{gold,silver} 2e:6a3f ld hl,c4be => ld hl,c4c1
+# record of battles (Crystal): W, L, D behind the numbers
+{crystal} f:7943 ld [hl],bc ; inc hl ; ld [hl],e2 ; inc hl ; ld [hl],b3 => ld [hl],96 ; inc hl ; ld [hl],7f ; inc hl ; ld [hl],7f
+{crystal} f:7955 ld [hl],ca ; inc hl ; ld [hl],b2 => ld [hl],8b ; inc hl ; ld [hl],7f
+{crystal} f:7964 ld [hl],dc ; inc hl ; ld [hl],b9 => ld [hl],83 ; inc hl ; ld [hl],7f

@@ -747,7 +747,7 @@ Num:
         s.lzput(o,c.data()[:len(b)],'puzzle')
         # other copies of the letters: white on black, and on grey
         new=enc.font(s.fontsrc()); old=s.fontsrc()
-        o=0xe453a if s.c else 0xe4f10; assert s.src[o+8*0x63:][:8]==bytes(x^255 for x in old[8*0x63:][:8])
+        o={'crystal':0xe453a,'gold':0xe4f10,'silver':0xe4d96}[s.game]; assert s.src[o+8*0x63:][:8]==bytes(x^255 for x in old[8*0x63:][:8])
         s.put(o,b''.join(s.src[o+8*i:o+8*i+8] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(x^255 for x in new[8*i:8*i+8]) for i in range(128)),'font')
         if s.c: o=0x106613; s.put(o,b''.join(s.src[o+16*i:o+16*i+16] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(v for x in new[8*i:8*i+8] for v in(255,x)) for i in range(128)),'font')
     def bits(s):
@@ -760,6 +760,25 @@ Num:
         s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+s.words('...')+b'\x50',cT)+b'\x57').ljust(9,b'\0'),'radio: place')
         i=[m for m in re.finditer(rb'(?s)\x00\x4f\x50\x01(..)\x50\xcd',s.src[o:o+0x4000])]; assert len(i)==1
         s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+b'\x50',cT)+b'\x57').ljust(7,b'\0'),'radio: Pokémon')
+    def pieces(s):
+        """short strings with tiles of their own among the letters, names that code puts into buffers"""
+        d=s.src; n=0
+        def every(pat,new,why,k=None):
+            nonlocal n
+            L=[m.start() for m in re.finditer(b'(?s)'+pat,d)]; assert L and(k is None or len(L)==k),(why,[hex(x) for x in L])
+            for o in L: s.put(o,new,why); n+=1
+        every(re.escape(bytes.fromhex('b5d4f34e7374f250')),s.shortref(s.menu('Parent÷'))+bytes([cNOP])+bytes.fromhex('4e7374f250'),'trade box')
+        a,b=b'\xef',b'\xf5'            # the two buttons are tiles in the place of the signs for male and female
+        every(re.escape(bytes.fromhex('ef1c8fabed42d8ab934e')),(b'\xef'+s.shortref(s.menu('▶Print'))+bytes([cNOP])*6+b'\x4e'),'blackboard keys',1)
+        every(re.escape(bytes.fromhex('f51c8fabedd4d2d94ecb30d87fedcfb44ed0277f')),b'\xf5'+s.shortref(s.menu('▶Quit'))+bytes([cNOP])*5+b'\x4e'+s.shortref(s.menu('Left ▶Prev'))+bytes([cNOP])*5+b'\x4e'+s.shortref(s.menu('Right▶Next'))+b'\x50','blackboard keys',1)
+        every(rb'\x7a\xb7\xd8\xb6\xb4\xed\x50',b'\x7a'+s.shortref(s.menu('Switch▶'))+bytes([cNOP])*3+b'\x50','colour test')
+        every(re.escape(bytes.fromhex('b5dcd8cfbdb6e64ecab2f2f2f27a4eb2b2b4f2f27b50')),s.shortref(s.menu('The end?'))+bytes([cNOP])*5+b'\x4e'+s.shortref(s.menu('Yes...'))+bytes([cNOP])*3+b'\x7a\x4e'+s.shortref(s.menu('No....'))+bytes([cNOP])*3+b'\x7b\x50','colour test')
+        for pat,t in(('b5c6b2bbde50',s.token('people','Young Man')),('8ba619e350',s.token('people','Silver')),('8f9d0950',s.nametoken('pokemon',len(s.lists['pokemon'])-1))):
+            for m in re.finditer(re.escape(bytes.fromhex(pat)),d):       # copied to the name of the player, the rival, a Pokémon: ld hl or de, the copy
+                x=m.start(); b=x&~0x3fff; a=bytes([x&255,x>>8&0x3f|0x40]); q=[k for k in range(b,b+0x3ffd) if d[k] in(0x21,0x11) and d[k+1:k+3]==a]
+                if any(re.match(rb'(?s)\x21..(\x28.|\x11..\x01\x06\x00)|\x11..\xcd(\x75\x2f|..)\xc9',d[k:k+9]) and not re.match(rb'(?s)\x11..\xcd(\x46\x0f|\x57\x10)',d[k:k+9]) for k in q) and x not in s.owner:
+                    k=len(m[0]); s.put(x,t+b'\x50'*(k-len(t)),'name for a buffer'); s.enat[x]='(name)'; n+=1; s.log.append('name at %x'%x)
+        s.log.append('%d pieces'%n)
     def battle(s):
         """the menus of a battle: over the whole width"""
         W={8:9,0:0xb,2:9}; n=0
@@ -831,7 +850,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
+        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
         s.narrow(); s.movewords()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
