@@ -619,7 +619,7 @@ wall_rm:    push hl
             pop de
             pop hl
             inc hl
-            call .q                         ; (X, Y - 1)
+.one:       call .q                         ; (X, Y - 1); from here: one 16 x 16 block (HL, DE)
             ld a, 4
             ldh [rSVBK], a
             jp rbank

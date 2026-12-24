@@ -2798,12 +2798,13 @@ skid_chk:   ld a, [P_FL]
             add a, $20
             cp $41
             jr nc, .no
-            push hl
-            ld hl, $A1                      ; (Skidding)
-            call snd_play
-            pop hl
             push bc
             push hl
+            ld hl, skd_new                  ; (the dust: knux.s)
+            ld a, OBJ2B
+            call far_call
+            ld hl, $A1                      ; (Skidding)
+            call snd_play
             ld hl, ANI_SKID
             call set_ani
             call hb_unroll

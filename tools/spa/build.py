@@ -420,6 +420,35 @@ def capsules(rom, L, index):
     return cells
 
 
+def ga2_floor(rom, L, index):
+    """Gigantic Angel 2's floor over the shaft (Obj7A and its twelve blocks, sprites on the NGPC: 13 a line): drawn into
+    plane 1 here, removable, for its opening (src/utopia.s k6g_flr). -> its cells"""
+    if index != 11:
+        return set()
+    hgt = rom.level(index)['size_y'] * 32
+    (t, x, y), = sonic.sprite_list(rom, 0x60CC)
+    pal = rom.palette(0xC2)
+    tp = rom.tile_px(rom.b[sonic.SPR_TILES + 16 * t:sonic.SPR_TILES + 16 * t + 16])
+    grid = [[pal[v - 1] if v else None for v in r] for r in tp]
+    L.ovl = getattr(L, 'ovl', [None])
+    L.ovl.append(grid)
+    cells = set()
+    for i in range(13):
+        px, py = 0x188 + 8 * i + x, hgt - 1 - 0x4B8 + y
+        assert px & 7 == 0 and py & 7 == 0
+        cx, cy = px >> 3, py >> 3
+        bx, by = cx >> 2, cy >> 2
+        if L.b1[by][bx] < 0x20000:
+            bid = 0x20000 + len([k for k in L._blk if k >= 0x20000])
+            L._blk[bid] = [list(r) for r in L.block(L.b1[by][bx])]
+            L.b1[by][bx] = bid
+        blk = L._blk[L.b1[by][bx]]
+        assert blk[cy & 3][cx & 3] & 0x1FF == 0, 'the floor over plane 1'
+        blk[cy & 3][cx & 3] = (len(L.ovl) - 1) << 16
+        cells.add((cx, cy))
+    return cells
+
+
 BOW_LABELS = {}                                     # (bow.s's labels at their WRAM 7 addresses: written into the .sym)
 
 
@@ -650,7 +679,7 @@ def _level_banks(rom, index, bank0):
     L = Level(rom, index)
     L.coll_alias = {}
     L.keep_areas = KEEP_AREAS.get(index, [])
-    cap = capsules(rom, L, index)
+    cap = capsules(rom, L, index) | ga2_floor(rom, L, index)
     tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
     endb2 = bad_end(rom, L) if index == boss.END_LEVEL else None      # (Last Utopia's bad ending: plane 2 changed)
     L.merge(wall_cells(rom, index) | cap, extra=list(tcard.variants()) + [

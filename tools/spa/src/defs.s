@@ -6,6 +6,7 @@ P_FL       = PL + $0B              ; bit 1 in the air, 2 small (rolling / crouch
                                    ;   4 pushing a wall, 5 shield, 6 invincible, 7 X locked
 P_FL2      = PL + $0C
 P_ANG      = PL + $10
+P_CNT      = PL + $0D              ; Param: a scene's count
 P_XS       = PL + $11
 P_X        = PL + $12
 P_SF       = PL + $14              ; sprite flags: bit 7 facing left, bit 6 upside down
@@ -233,6 +234,7 @@ SV_LEN     = $0D00                 ; (all of it: the sum after)
 ; the player's states of k5_plr from 16 on (utopia.s)
 K6P_GRAB   = 16                     ; the player's states (k5_plr goes on here): Plr_GrabbedInit, LUGrabbed,
 K6P_THROW  = 18                     ;   ThrownStart, ThrownFly
+K6P_GA     = 23                     ;   Gigantic Angel 2's opening (utopia.s k6g_plr): 23-32
 K6P_CS     = 40                     ;   Chaotic Space (chaos.s cs_plr)
 K6P_LU     = 20                     ;   the opening: LUWaitStart, LURunIn, LUSlowDown
 ; Chaotic Space (chaos.s), WRAM 7: its code (at the compositor's place), the line interrupts' records

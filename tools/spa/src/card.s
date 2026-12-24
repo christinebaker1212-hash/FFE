@@ -854,16 +854,33 @@ gc_wait1:   call gc_bgm
             ld a, low(p_scwt0)
             ld [hl+], a
             ld [hl], high(p_scwt0)
-.nw:        ld a, [cur_level]               ; Last Utopia: Plr_LUWaitStart (utopia.s k6l_wait)
-            add a, LVL_BASE
+.nw:        ld a, [cur_level]               ; Last Utopia: Plr_LUWaitStart (utopia.s k6l_wait); Gigantic Angel 2
+            add a, LVL_BASE                 ;   from its start: Plr_GA2Wait (k6g_plr); he waits at X $20
+            ld b, 20
             cp 12
+            jr z, .sc
+            cp 11
             jr nz, .nu
+            ld a, [lp_id]
+            inc a
+            ld a, 11
+            jr nz, .nu
+            push bc
+            ld hl, k6g_flr
+            ld a, OBJ4B
+            call obj_new
+            pop bc
+            ld b, K6P_GA
+.sc:        ld a, $20
+            ld [P_X], a
             ld hl, P_STATE
             ld a, low(p_far)
             ld [hl+], a
             ld [hl], high(p_far)
-            ld a, 20
+            ld a, b
             ld [P_3C], a
+            ld a, [cur_level]
+            add a, LVL_BASE
 .nu:        cp 13                           ; (Chaotic Space: chaos.s)
             ld hl, cs_load
             ld a, CHAOSB

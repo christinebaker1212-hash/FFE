@@ -40,7 +40,7 @@ SCRIPTS = {
     'waitstart': 0x198737, 'waiting': 0x1987F1, 'skid': 0x1988DD, 'bal2': 0x1989B3,
     'bal1': 0x1989EB, 'push': 0x198A1D, 'jump': 0x198B20, 'lookdn': 0x198B88,
     'spindash': 0x198BAA, 'lookup': 0x198BC6, 'dying': 0x198950, 'drown': 0x198956, 'bubble': 0x19895C,
-    'hurt': 0x19893D, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
+    'hurt': 0x19893D, 'gafall': 0x198946, 'spring1': 0x198A68, 'spring2': 0x198A85, 'spring2l': 0x198AD1,
     'bosswalk': 0x198909, 'walkup': 0x198963, 'pipe': 0x1A0306, 'actclr': 0x198A3C, 'actneed': 0x198A58,
     'arwalk': 0x198C20, 'arrecoil': 0x198CB9, 'arlie': 0x198CBF, 'arstand': 0x198CC5,
     'arlook': 0x198CD1, 'arwalkk': 0x198CD7, 'arpunch': 0x198D1B,   # the Knuckles cutscene (Plr_AR*)

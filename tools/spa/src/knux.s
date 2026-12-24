@@ -2030,6 +2030,108 @@ ke_spr:     call o_scr
             call og8
             ld de, KX_EMSPR
             jp o_putspr
+
+; ---- the skid's dust (sub_39948A, from plr.s skid_chk): two steps of four, with object slots to spare
+skd_new:    ld a, [g_timer]
+            bit 1, a
+            ret z
+            ld a, 4
+            ldh [rSVBK], a
+            ld hl, OBJS + 1                 ; (programs' high bytes: 0 a free slot)
+            ld c, 0
+.l:         ld a, [hl]
+            and a
+            jr nz, .u
+            inc c
+.u:         ld a, l
+            add a, $80
+            ld l, a
+            jr nc, .l
+            inc h
+            ld a, h
+            cp high(OBJS + NOBJ * $80)
+            jr c, .l
+            ld a, c
+            cp 5
+            ld hl, skd_obj
+            ld a, OBJ2B
+            call nc, obj_new
+            ld a, 1
+            ldh [rSVBK], a
+            ret
+; DoSkidDust: on the ground under his feet, or none; its palette 0 and script ($398726)
+skd_obj:    ld a, [P_PLANE]
+            ld e, a
+            ld a, $29
+            call os8
+            ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $12
+            call os16
+            ld a, [P_Y]
+            sub $13
+            ld l, a
+            ld a, [P_Y + 1]
+            sbc a, 0
+            ld h, a
+            push hl
+            ld b, 4
+            ld c, 16
+            call kscan
+            pop de
+            ld a, h
+            or l
+            jp z, obj_kill
+            add hl, de
+            inc hl
+            inc hl
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+skd_show:   ld a, $14
+            call ozf
+            ld [hl], $10
+            ld a, $0E
+            ld de, $2100
+            call os16
+            ld hl, 0
+            xor a
+            call o_pal
+            ld hl, $8726
+            ld b, $39
+            call o_script
+            ld hl, skd_run
+            ld a, OBJ2B
+            call obj_setprg
+skd_run:    call o_anim
+            ret nc
+            jp obj_kill
+; DoSkidDust2 (Gigantic Angel 2's opening: angel.s): +0D steps later, beside his feet as they were then
+skd_ob2:    ld a, $0D
+            call ozf
+            dec [hl]
+            ret nz
+            ld hl, P_X                      ; (its maker's place now: Obj_CopySpeed)
+            ld a, [hl+]
+            add a, 8
+            ld e, a
+            ld a, [hl]
+            adc a, 0
+            ld d, a
+            ld a, $12
+            call os16
+            ld a, [P_Y]
+            sub 11
+            ld e, a
+            ld a, [P_Y + 1]
+            sbc a, 0
+            ld d, a
+            ld a, $16
+            call os16
+            jr skd_show
 knux_end:
 
 section wram, $C6FF                 ; (outside the level's RAM: kept through the load)

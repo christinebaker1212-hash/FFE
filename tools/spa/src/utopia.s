@@ -2350,7 +2350,9 @@ k6p_main:   ld bc, 0
 
 ; ---- the player's states (k5_plr: P_3C 16 on). In its hand: the look its script says; thrown: round, back and up,
 ; hurt when something stops him
-k6_plr:     sub K6P_GRAB
+k6_plr:     cp K6P_GA
+            jp nc, k6g_plr
+            sub K6P_GRAB
             jr z, .g0
             dec a
             jr z, .g
@@ -2529,4 +2531,406 @@ k6l_egg:    ld hl, $1D2
             ld a, 8
             ld [P_GSP + 1], a
             jp obj_kill
+; ---- Gigantic Angel 2's opening (Plr_GA2Wait .., Obj7A, GA2_Cutscene; card.s: from the level's start, not a star
+; post): the play started, Sonic runs in, skids to a halt, looks up; the view goes up to Eggman, who laughs and pulls
+; his lever; the floor falls, and Sonic. byte_6714 is the player's Signal: off meanwhile, so no HUD, the time standing
+k6g_plr:    sub K6P_GA
+            add a, a
+            ld hl, .t
+            add a, l
+            ld l, a
+            jr nc, .n
+            inc h
+.n:         ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            jp hl
+.t:         dw .wait, .pause, .run, .skid, .stand, .look, .pan, .hold, .delay, .fall
+.wait:      ld hl, b6714
+            ld a, [hl]
+            and a
+            jp z, k6l_an
+            xor a
+            ld [hl], a
+            ld [lvl_time], a                ; (the time from the fall on)
+            ld a, 10
+            call .next
+.pause:     call .cnt
+            ret nz
+            ld [P_GSP], a
+            ld a, 8
+            ld [P_GSP + 1], a
+            jr .nx
+.run:       call k6l_mv
+            call k6l_an
+            ld de, -$180
+            call k6l_x
+            ret nc
+            ld hl, $A1
+            call snd_play
+            ld hl, ANI_SKID
+            call k5_sa
+            ld e, 1
+            call .dust
+            ld e, 4
+            call .dust
+.nx:        ld hl, P_3C
+            inc [hl]
+            ret
+.skid:      ld hl, P_XSP
+            ld a, [hl]
+            sub $68
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, 0
+            ld [hl], a
+            ld hl, add_spx
+            call k5_p1
+            ld de, -$1A8
+            call k6l_x
+            jp nc, k6l_an
+            ld a, low($1A8)
+            ld [P_X], a
+            ld a, high($1A8)
+            ld [P_X + 1], a
+            ld hl, ANI_WAITSTART
+            call k5_sa
+            ld a, 20
+            call .next
+.stand:     call .cnt
+            ret nz
+            ld hl, ANI_LOOKUP
+            call k5_sa
+            ld a, 10
+            jr .next
+.look:      call .cnt
+            ret nz
+            ld a, $4C
+            jr .next
+.pan:       ld hl, P_CNT                    ; (his screen Y: 2 down a step)
+            inc [hl]
+            inc [hl]
+            ld a, [hl]
+            ld [scr_y1], a
+            cp $7C
+            jp c, k6l_an
+            ld a, 1
+            ld [P_ANG], a                   ; (PlayerAngle: 1 to Eggman, then the floor's 2)
+            call .nx
+.hold:      call k6l_an
+            ld a, [P_ANG]
+            dec a
+            ret z
+            ld a, 10
+.next:      ld [P_CNT], a
+            jr .nx
+.delay:     call .cnt
+            ret nz
+            jr .nx
+.fall:      xor a
+            ld [P_ANG], a
+            ld hl, P_XSP
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl], a
+            inc a
+            ld [b6714], a
+            ld a, $4C
+            ld [scr_y1], a
+            ld hl, ANI_GAFALL
+            call k5_sa
+            ld hl, p_leave
+            jp k5_p1
+.cnt:       call k6l_an
+            ld hl, P_CNT
+            dec [hl]
+            ld a, [hl]
+            and a
+            ret
+.dust:      push de
+            ld a, 4
+            ldh [rSVBK], a
+            ld hl, skd_ob2
+            ld a, OBJ2B
+            call obj_new
+            pop bc
+            jr c, .dn
+            ld a, e
+            or $0D
+            ld e, a
+            ld a, c
+            ld [de], a
+.dn:        ld a, 1
+            ldh [rSVBK], a
+            ret
+; Obj7A with its twelve blocks (Obj79_SubLoad ..): the floor, 13 cells of the background while it stands (build.py
+; ga2_floor); from its signal (+0C: the lever) cell i goes its delay later (its own 7 steps, the others' 1-10 at
+; random), faster by its pull ($80-$9E / 256) a step for 15 steps, then 15 blinking. +3C the steps, +3E a byte a cell:
+; the pull / 2 in bits 4-7, the delay
+k6g_flr:    ld de, $188
+            ld a, $12
+            call os16
+            ld de, $4B8
+            ld a, $16
+            call os16
+            ld hl, $C2
+            xor a
+            call o_pal
+            call kset
+            db $14, $10, $0E, 0, $0F, $20, $FF
+            ld hl, k6g_egg
+            ld a, OBJ4B
+            call obj_newa
+            ld hl, .w
+            call s4_prg
+.w:         ld a, $0C
+            call og8
+            and a
+            ret z
+            ld b, 13
+.r:         push bc
+            call rng_next                   ; GetRandom(10) + 1: L x 10 >> 8
+            ld a, h
+            ld c, a
+            ld d, 0
+            ld e, l
+            ld h, d
+            add hl, hl
+            add hl, hl
+            add hl, de
+            add hl, hl
+            ld a, c
+            and $F0
+            add a, h
+            inc a
+            pop bc
+            push af
+            ld a, $3D
+            add a, b
+            call ozf
+            pop af
+            ld [hl], a
+            dec b
+            jr nz, .r
+            ld a, [hl]
+            and $F0
+            or 7
+            ld [hl], a
+            ld hl, .run
+            jp s4_prg
+.run:       ld a, $3C
+            call ozf
+            inc [hl]
+            ld a, [hl]
+            cp 7
+            jr nz, .s1
+            ld a, 2                         ; (its own cell going: the player told)
+            ld [P_ANG], a
+.s1:        cp 2                            ; (the script's three sounds)
+            jr z, .s2
+            cp 9
+            jr z, .s2
+            cp 16
+            jr nz, .s3
+.s2:        ld hl, $8F
+            call snd_play
+.s3:        ld b, 0
+.p:         push bc
+            call .cell
+            pop bc
+            inc b
+            ld a, b
+            cp 13
+            jr c, .p
+            ld a, $3C
+            call og8
+            cp 42
+            ret c
+            jp obj_kill
+; cell B: C = the steps it has fallen
+.cell:      ld a, $3E
+            add a, b
+            call og8
+            ld d, a
+            and 15
+            ld e, a
+            ld a, $3C
+            call og8
+            sub e
+            jr z, .st
+            jr nc, .f
+; still in place: drawn if its 16 x 16 is gone from the background
+.st:        ld a, b
+            xor 1
+            cp 13
+            ret nc
+            push bc
+            add a, $3E
+            call og8
+            and 15
+            ld e, a
+            ld a, $3C
+            call og8
+            pop bc
+            cp e
+            ret c
+            ret z
+            ld c, 0
+            jr .dr
+.f:         ld c, a
+            cp 1
+            call z, .rm
+            ld a, c
+            cp 16
+            jr c, .v
+            and 1
+            ret z
+            ld a, c
+            cp 30
+            ret nc
+.v:         ld a, d                         ; its pull x C (C + 1) / 2, / 256
+            swap a
+            and 15
+            add a, a
+            add a, $80
+            ld e, a
+            ld d, 0
+            ld a, c
+            cp 20                           ; (far below the screen)
+            ret nc
+            xor a
+.t1:        add a, c
+            dec c
+            jr nz, .t1
+            ld hl, 0                        ; A x DE
+.m:         srl a
+            jr nc, .m1
+            add hl, de
+.m1:        sla e
+            rl d
+            and a
+            jr nz, .m
+            ld a, h
+            cpl
+            ld c, a                         ; (up: -(h + 1))
+.dr:        ld a, b
+            add a, a
+            add a, a
+            add a, a
+            ld b, a
+            ld de, $60CC
+            ld a, $10
+            push af
+            push de
+            push bc
+            call o_scr
+            pop bc
+            ld hl, o_sx
+            ld a, [hl]
+            add a, b
+            ld [hl+], a
+            jr nc, .x
+            inc [hl]
+.x:         ld a, c
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld hl, o_sy
+            ld a, [hl]
+            sub e
+            ld [hl+], a
+            ld a, [hl]
+            sbc a, d
+            ld [hl], a
+            ld a, $27
+            call og8
+            ld c, a
+            pop de
+            pop af
+            jp o_putspr
+; the first of a pair falling: their 16 x 16 out of the background
+.rm:        push bc
+            push de
+            ld a, b
+            and $FE
+            add a, a
+            add a, a
+            add a, a
+            ld hl, $184
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld de, $4BA
+            call wall_rm.one
+            pop de
+            pop bc
+            ret
+; GA2_Cutscene: Eggman beside his lever (its base an object of its own, behind him): waiting, then, the view up, laughing
+; and pulling it; his script sets +0D (the base's look) and +0C, passed on to the floor
+k6g_egg:    ld de, $200
+            ld a, $12
+            call os16
+            ld de, $518
+            ld a, $16
+            call os16
+            ld hl, $1D2
+            xor a
+            call o_pal
+            ld hl, $1D3
+            ld a, 1
+            call o_pal
+            call kset
+            db $14, $10, $0E, 0, $0F, $20, $FF
+            ld hl, .lev
+            ld a, OBJ4B
+            call obj_newa
+            ld hl, $135F
+            ld b, $3D
+            call o_script
+            ld hl, .wt
+            call s4_prg
+.wt:        call o_anim
+            ld a, [P_ANG]
+            and a
+            ret z
+            ld hl, $1369
+            ld b, $3D
+            call o_script
+            ld a, $0C
+            call ozf
+            ld [hl], 0
+            ld hl, .lgh
+            jp s4_prg
+.lgh:       ld a, $0C
+            call og8
+            ld e, a
+            ld a, $0C
+            call kcr
+            ld [hl], e
+            jp o_anim
+.lev:       ld de, $200
+            ld a, $12
+            call os16
+            ld de, $518
+            ld a, $16
+            call os16
+            ld hl, $1D2
+            xor a
+            call o_pal
+            call kset
+            db $14, $10, $0E, $FF, $0F, $1F, $FF
+            ld hl, $1412
+            ld b, $3D
+            call o_script
+            ld hl, .lr
+            call s4_prg
+.lr:        ld a, $0D
+            call kcr
+            ld e, a
+            ld a, $0D
+            call os8
+            jp o_anim
 utopia_end:

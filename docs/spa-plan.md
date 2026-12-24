@@ -311,8 +311,16 @@ the owner's ROM byte for byte.
   time flashes. Found with it: the special stage did not clear the sprites' frame cache (`ospr.s` FC), so tiles left by the
   results could be taken for Sonic's frames (seen when a stage follows a stage).
 - ROM room: the screens' and the puzzle's data now go to the first bank with room (`build.py Fit`).
-- Objects of the level lists: complete on every level (2026-12-24). Obj7A (Eggman at a lever and a collapsing floor in
-  Gigantic Angel 2) is in no level's list and nothing else makes it: an unused scene of the NGPC game, left out.
+- Objects of the level lists: complete on every level (2026-12-24).
+- Gigantic Angel 2's opening (2026-12-24; Obj7A, GA2_Cutscene, Plr_GA2Wait ..; `utopia.s k6g_*`, `build.py ga2_floor`): missing
+  until now, and wrongly noted here as unused: the player's start makes it (Plr_InitRout on level 11 without a star post),
+  no object list does. Sonic runs in, skids, looks up; the view goes up to Eggman, who laughs and pulls his lever; the floor
+  falls, then Sonic; the HUD and the time start there. Every state on the NGPC's step (0, 9, 53, 60, 79, 89, 113, 237, 247, 248).
+  The floor (13 sprites a line) is background while it stands, 16 px at a time taken out as its cells fall. Found by judging
+  osnap's level 11 at last (it started at another place). Lesson: what no list makes can still be made by code; look at
+  the original's picture before calling something unused.
+- Last Utopia's opening started at X 112 for the NGPC's $20 (the run-in ten steps short): fixed, states on the same steps.
+- The skid's dust (sub_39948A, DoSkidDust): missing on every level until now (`plr.s skid_chk`, `knux.s skd_*`).
 - ROM room (2026-12-24, later): 8 MB was full with bosses 5-6's levels. The special stage took 85 banks: its pictures'
   tiles, maps and attributes are now each kept once (sstage.py pack; a record holds their places: 52 -> 34 banks) and the
   turns' tables have a row per angle instead of per depth (24 -> 7). `BOSS_BANK0` 348; free from about 489.
