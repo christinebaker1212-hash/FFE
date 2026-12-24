@@ -6875,7 +6875,7 @@
 {
 "id": 402,
 "ja": "だい　　　かい",
-"en": "Hall of Fame:",
+"en": "No.",
 "where": {
 "gold": [
 "868ad"
@@ -11999,7 +11999,7 @@
 {
 "id": 772,
 "ja": "のこリ　　　ふん!",
-"en": "____min. left!",
+"en": "{6}min. left!",
 "where": {
 "crystal": [
 "100966"

@@ -257,7 +257,7 @@
 こうげき/ぼうぎょ/とくこう/とくぼう/すばやさ=Attack/Defense/Sp.Attack/Sp.Def/Speed
 でんどういリ　おめでとう!!=Congratulations on the Hall of Fame!!
 だい…なんかいだっけ?=No. ... What was it?
-だい　　　かい=Hall of Fame:
+だい　　　かい=No.
 どく@22=Poison
 まひ@22=Paralysis
 ねむリ@22=Sleep
@@ -627,7 +627,7 @@
 モバイルたいせん　できる/じかん=Time left for/mobile battles
 　むせいげん=_No limit
 たいせん　しゅうリょう=Battle Over
-のこリ　　　ふん!=____min. left!
+のこリ　　　ふん!={6}min. left!
 モバイルアダプタを　つかって/おともだちと　つうしんします=You use a Mobile Adapter/to link with your friend
 でんわを　かけるひとには/つうわリょうきんが　かかリます=The one who calls will/be charged for the call
 モバイルアダプタの　じゅんびは/できて　いますか?=Is your Mobile Adapter ready?

@@ -304,8 +304,6 @@
 みかた=Ally
 [crystal 3cb6e-3cb7a]
 みかた=Ally
-[gold,silver,crystal 86890-86900]
-でんどういリ=_
 [gold,silver,crystal e00a0-e00b0]
 ゲームフリーク=GAME FREAK
 [crystal 48a90-48ab0]

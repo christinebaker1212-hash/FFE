@@ -28,6 +28,9 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
             for k in w.split('+'): p.button_release(k)
             p.tick(gap,True)
         elif re.match(r'^w\d+$',w): p.tick(int(w[1:]),True)
+        elif w.startswith('wrs:'):       # wrs:BANK:ADDR=HEX  save RAM
+            _,b,x=w.split(':'); a,v=x.split('=')
+            for i,y in enumerate(bytes.fromhex(v)): p.memory[int(b,16),int(a,16)+i]=y
         elif w.startswith('wr:'):
             a,v=w[3:].split('='); 
             for i,x in enumerate(bytes.fromhex(v)):
