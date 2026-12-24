@@ -8582,7 +8582,7 @@
 {
 "id": 510,
 "ja": "あとでおしえる　",
-"en": "Tell It Later_",
+"en": "Later___",
 "where": {
 "crystal": [
 "48202"
@@ -8689,7 +8689,7 @@
 {
 "id": 520,
 "ja": "いま　なんさい　ですか?",
-"en": "How old are you now?",
+"en": "How old are~you now?",
 "where": {
 "crystal": [
 "484bf"
@@ -9310,7 +9310,7 @@
 {
 "id": 580,
 "ja": "モバイルセンターを　えらぶ/ログインパスワードを　いれる/もどる",
-"en": "Choose Mobile Center/Enter Login Password/Return",
+"en": "Choose Center/Enter Password/Return",
 "where": {
 "crystal": [
 "4a1b0"
@@ -9475,7 +9475,7 @@
 {
 "id": 596,
 "ja": "さんかしない",
-"en": "Don't",
+"en": "Don't Take Part",
 "where": {
 "crystal": [
 "4ada6",
@@ -11990,7 +11990,7 @@
 {
 "id": 771,
 "ja": "たいせん　しゅうリょう",
-"en": "The battle is over",
+"en": "Battle Over",
 "where": {
 "crystal": [
 "10095a"
@@ -12391,7 +12391,7 @@
 {
 "id": 808,
 "ja": "この　パスワードを　ほぞんして/おきますか?",
-"en": "Keep this password?",
+"en": "Keep this~password?",
 "where": {
 "crystal": [
 "117a87"
@@ -12526,7 +12526,7 @@
 {
 "id": 821,
 "ja": "これから　モバイルセンターに/でんわを　かけます",
-"en": "A call to the~Mobile Center will~be made now",
+"en": "A call to the~Mobile Center~will be made~now",
 "where": {
 "crystal": [
 "11ab92"
@@ -12546,7 +12546,7 @@
 {
 "id": 823,
 "ja": "でんわをかけると　つうわリょう/せつぞくリょうが　かかリます",
-"en": "Calling costs a~call charge and a~connection charge",
+"en": "Calling costs a~call charge and~a connection~charge",
 "where": {
 "crystal": [
 "11abdb"
@@ -12576,7 +12576,7 @@
 {
 "id": 826,
 "ja": "つうしん　ちゅう/セレクト　エーでちゅうし",
-"en": "Linking/SELECT+A to stop",
+"en": "Linking/SELECT+A to~stop",
 "where": {
 "crystal": [
 "11ac0c"
@@ -12586,7 +12586,7 @@
 {
 "id": 827,
 "ja": "この　サービスには/つうわリょうの　ほかに",
-"en": "Besides the call~charge, this~service costs",
+"en": "Besides the~call charge,~this service~costs",
 "where": {
 "crystal": [
 "11ac22"
@@ -12606,7 +12606,7 @@
 {
 "id": 829,
 "ja": "えん/かかリます　よろしい　ですか?",
-"en": "_yen.~Is that all right?",
+"en": "_yen.~All right?",
 "where": {
 "crystal": [
 "11ac3c"
@@ -12616,7 +12616,7 @@
 {
 "id": 830,
 "ja": "つないだ　じかん/　　やく　　　ふん　　　びょう",
-"en": "Connection Time/_approx.   min.   sec.",
+"en": "Connection Time/About  min  sec",
 "where": {
 "crystal": [
 "11ac5b"
@@ -12626,7 +12626,7 @@
 {
 "id": 831,
 "ja": "もっていない　データが/あリます!",
-"en": "There is data you~don't have!",
+"en": "There is data~you don't have!",
 "where": {
 "crystal": [
 "11ac74"
@@ -12656,7 +12656,7 @@
 {
 "id": 834,
 "ja": "そのデータは　なくなっているか/こわれて　います",
-"en": "that data is lost~or damaged",
+"en": "that data is~lost or damaged",
 "where": {
 "crystal": [
 "11acaa"
@@ -12676,7 +12676,7 @@
 {
 "id": 836,
 "ja": "データの　よみこみを/ちゅうし　しますか?",
-"en": "Stop loading the~data?",
+"en": "Stop loading~the data?",
 "where": {
 "crystal": [
 "11acdd"
@@ -12686,7 +12686,7 @@
 {
 "id": 837,
 "ja": "あたらしい　ニュースは/あリません　でした",
-"en": "There was no new~news",
+"en": "There was no~new news",
 "where": {
 "crystal": [
 "11acf2"
@@ -12696,7 +12696,7 @@
 {
 "id": 838,
 "ja": "あたらしいニュースが　あリます/ニュースを　よみこみますか?",
-"en": "There is new news.~Load the news?",
+"en": "There is new~news. Load it?",
 "where": {
 "crystal": [
 "11ad08"
@@ -12706,7 +12706,7 @@
 {
 "id": 839,
 "ja": "この　じょうけんで/よろしいですか?",
-"en": "Are these terms~all right?",
+"en": "Are these~terms all~right?",
 "where": {
 "crystal": [
 "11b2f2"
@@ -12716,7 +12716,7 @@
 {
 "id": 840,
 "ja": "こうかんを/ちゅうししますか?",
-"en": "Cancel the trade?",
+"en": "Cancel the~trade?",
 "where": {
 "crystal": [
 "11b305"
@@ -13146,7 +13146,7 @@
 {
 "id": 881,
 "ja": "パスワードを　いれてください",
-"en": "Enter the password",
+"en": "Enter a password",
 "where": {
 "crystal": [
 "172b07"
@@ -13156,7 +13156,7 @@
 {
 "id": 882,
 "ja": "きリかえ　やめる　　けってい",
-"en": "Switch  Quit  Done",
+"en": "Swap Quit  Done",
 "where": {
 "crystal": [
 "172b15",

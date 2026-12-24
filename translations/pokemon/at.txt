@@ -194,13 +194,13 @@
 しんがた　ずかん　モード/ふるい　　ずかん　モード/アイウエオ　　　　モード=New Encyclopedia/Old Encyclopedia/Alphabetical Mode
 しゅるいべつ　モード/アイウエオ　　モード=By Category/Alphabetical Mode
 モバイルスタジアム=Mobile Stadium
-あなたの　あいさつです=This is your greeting
+あなたの　あいさつです=_
 どうぐポケット=Item Pocket
 たいせつポケット=Key Pocket
 ボールポケット=Ball Pocket
 わざマシンポケット=Machine Pocket
-このカートリッジは/ゲームボーイカラーせんようです．/ゲームボーイカラーで/しようしてください．=This cartridge is~only for the~Game Boy Color.~Please use it on a~Game Boy Color.
-どちらでも/♂オス/♀メス=Either/♂ Male/♀ Female
+このカートリッジは/ゲームボーイカラーせんようです．/ゲームボーイカラーで/しようしてください．=This Game Pak~works only on~the Game Boy~Color. Please~use it on a~Game Boy Color.
+どちらでも/♂オス/♀メス=Either/♂Male/♀Female
 なぞナゾ=Riddle
 　つかえるわざ　=_Moves_
 [gold,silver,crystal e3e00-e4000 end=57]
@@ -308,3 +308,5 @@
 でんどういリ=_
 [gold,silver,crystal e00a0-e00b0]
 ゲームフリーク=GAME FREAK
+[crystal 48a90-48ab0]
+いまおしえる/あとでおしえる=Now/Later

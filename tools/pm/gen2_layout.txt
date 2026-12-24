@@ -876,3 +876,84 @@ end
 39:4ef3 ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3d2 ; ld de,0028 ; ld c,08
 39:4d17 ld hl,c3e7 ; ld a,7f ; ld [hl+],a ; ld [hl],a => nop ; nop ; nop ; nop ; nop ; nop ; nop
 # trainer record and results of link battles
+{gold,silver} pos f:768e 1 1
+{crystal} pos f:7926 1 1
+# --- Crystal: mobile screens
+{crystal} 46:6476 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6496 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:64b6 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6505 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:664f ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6671 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:668d ld hl,c4cc => ld hl,c4b8
+{crystal} 46:66b0 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:66dc ld hl,c4cc => ld hl,c4b8
+{crystal} 46:66fc ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6822 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6842 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:688b ld hl,c4cc => ld hl,c4b8
+{crystal} 46:68ab ld hl,c4cc => ld hl,c4b8
+{crystal} 46:68d7 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:68f9 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6919 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6939 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6965 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6986 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:699a ld hl,c4cc => ld hl,c4b8
+{crystal} 46:69bc ld hl,c4cc => ld hl,c4b8
+{crystal} 46:69e8 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6a12 ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6a1c ld hl,c4cc => ld hl,c4b8
+{crystal} 46:6a48 ld hl,c4cc => ld hl,c4b8
+{crystal} 12:413b ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:424c ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:4291 ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:4308 ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:4413 ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:476d ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:48d3 ld hl,c5e1 => ld hl,c5cd
+{crystal} 12:431d ld hl,c4aa ; ld b,0c ; ld c,08 => ld hl,c4a8 ; ld b,0c ; ld c,0a
+{crystal} 12:44ff db 40 ; db 00 ; db 0a ; db 11 ; db 13 => db 40 ; db 00 ; db 08 ; db 11 ; db 13
+{crystal} 12:450e db 40 ; db 01 ; db 0b ; db 0c ; db 12 => db 40 ; db 01 ; db 09 ; db 0c ; db 12
+{crystal} 12:4125 ld hl,c54b => ld hl,c54a
+{crystal} 12:43d8 ld b,02 ; ld c,08 ; ld hl,c537 => ld b,02 ; ld c,09 ; ld hl,c536
+{crystal} 12:43e2 ld hl,c54b => ld hl,c54a
+{crystal} 12:41d2 ld bc,0208 ; ld hl,c537 => ld bc,0209 ; ld hl,c536
+# card menu of the mobile service: wider
+{crystal} 12:626d ld hl,c4ac ; ld b,05 ; ld c,06 => ld hl,c4a6 ; ld b,05 ; ld c,0c
+{crystal} 12:6277 ld hl,c4c2 => ld hl,c4bc
+{crystal} 12:60df ld a,0d => ld a,07
+# choosing Pokémon for a mobile battle
+{crystal} 12:6c69 ld hl,c5af ; ld b,03 ; ld c,07 ; call 0fd2 ; ld hl,c5c5 => ld hl,c5a9 ; ld b,03 ; ld c,0d ; call 0fd2 ; ld hl,c5bf
+{crystal} 12:6c7e ld hl,c55f ; ld b,07 ; ld c,07 => ld hl,c559 ; ld b,07 ; ld c,0d
+{crystal} 12:6c97 db 40 ; db 09 ; db 0b => db 40 ; db 09 ; db 05
+{crystal} 12:6cc1 ld a,0b => ld a,06
+{crystal} 12:6d6e ld hl,c59d => ld hl,c597
+{crystal} 12:6d7c ld hl,c575 => ld hl,c56f
+{crystal} 12:6d84 ld hl,c575 => ld hl,c56f
+{crystal} 12:77d4 ld hl,c5af ; ld b,03 ; ld c,07 ; call 0fd2 ; ld hl,c5c5 => ld hl,c5a9 ; ld b,03 ; ld c,0d ; call 0fd2 ; ld hl,c5bf
+{crystal} 12:77e9 ld hl,c55f ; ld b,07 ; ld c,07 => ld hl,c559 ; ld b,07 ; ld c,0d
+{crystal} 12:7802 db 40 ; db 09 ; db 0b => db 40 ; db 09 ; db 05
+{crystal} 12:782c ld a,0b => ld a,06
+{crystal} 12:78d9 ld hl,c59d => ld hl,c597
+{crystal} 12:78e7 ld hl,c575 => ld hl,c56f
+{crystal} 12:78ef ld hl,c575 => ld hl,c56f
+# cartridge notice on an older Game Boy
+{crystal} 13:69dd ld hl,c56b => ld hl,c557
+# trade corner: the question boxes one row higher
+{crystal} 46:72ea db 40 ; db 0c ; db 09 ; db 11 ; db 13 => db 40 ; db 0c ; db 07 ; db 11 ; db 13
+{crystal} pos 46:715f 13 8
+{crystal} pos 46:7215 13 8
+{crystal} 12:5e3e ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:5f00 ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:5f6f ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:613d ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:6194 ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:6507 ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:657f ld hl,c5b9 => ld hl,c5a5
+{crystal} 12:5edf ld hl,c4a4 ; ld b,0a ; ld c,0a => ld hl,c4a4 ; ld b,0a ; ld c,0c
+{crystal} pos 40:7025 13 1
+{crystal} pos 40:704c 13 1
+{crystal} pos 40:7078 13 1
+{crystal} 46:713a db 40 ; db 0a ; db 0a ; db 11 ; db 11 => db 40 ; db 0a ; db 0a ; db 11 ; db 13
+{crystal} 46:70a9 ld hl,ce9f ; ld bc,0808 => ld hl,ce9f ; ld bc,080a
