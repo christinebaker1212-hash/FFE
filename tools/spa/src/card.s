@@ -882,6 +882,7 @@ gc_wait2:   call gc_bgm
             call og8
             cp 2
             ret nz
+            ld [cd_on], a                   ; (2: the card's last step, the player has the keys: plr.s pad_ngp)
             ld hl, gc_play
             ld a, CARDB
             jp obj_setprg

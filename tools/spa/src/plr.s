@@ -1412,8 +1412,8 @@ pad_ngp:    ld a, [dm_on]                   ; (the demo: its recorded keys, bgc.
             and a
             jr nz, .dm
             ld a, [cd_on]                   ; (none while the title card shows: the original's player takes the
-            and a                           ;   keys from Game_StartPlay on)
-            jr nz, .no
+            dec a                           ;   keys from Game_StartPlay's step on: 2, card.s gc_play's)
+            jr z, .no
             ldh a, [pad]
             call .cv
             ld [jhold], a
