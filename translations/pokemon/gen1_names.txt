@@ -95,7 +95,7 @@
 [staff]
 スタッフ=Staff
 ブルーバージョン　スタッフ=Blue Version Staff
-ピカチュウバージョン　スタッフ=Pikachu Version~_____Staff
+ピカチュウバージョン　スタッフ=Pikachu Version Staff
 たじリ　さとし=Satoshi Tajiri
 おおた　たけのリ=Takenori Ota
 もリもと　しげき=Shigeki Morimoto
@@ -141,7 +141,7 @@
 さえき　なおこ=Naoko Saeki
 ふじい　たかや=Takaya Fujii
 おおたに　いくえ=Ikue Otani
-しょうがくかんプロダクション=Shogakukan~Productions
+しょうがくかんプロダクション=Shogakukan Productions
 スーパーマリオクラブ=Super Mario Club
 ポケットモンスター=Pocket Monsters
 ディレクター=Director
