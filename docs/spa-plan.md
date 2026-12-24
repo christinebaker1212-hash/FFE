@@ -284,7 +284,7 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Order from here (2026-12-24): bosses 4-6 with Gigantic Angel 2's scene, Chaotic Space, the endings (the game cannot be
+- Order from here (2026-12-24, later): boss 6 (Last Utopia), Chaotic Space, the endings (the game cannot be
   finished without them), then the Trial Room, then the 1:1 audit's rest. The Duel Room needs the link cable: last.
 - Puzzle Room (2026-12-24, `puzzle.py`, `trial.py`, `src/puz.s`, `src/trial.s`, bank SAVEB): Build, View, Initialize as the
   NGPC's; the parts found in the acts, the finished boards and pictures in the save.
@@ -295,7 +295,11 @@ the owner's ROM byte for byte.
   time flashes. Found with it: the special stage did not clear the sprites' frame cache (`ospr.s` FC), so tiles left by the
   results could be taken for Sonic's frames (seen when a stage follows a stage).
 - ROM room: the screens' and the puzzle's data now go to the first bank with room (`build.py Fit`).
-- Objects of the level lists: complete on every level (2026-12-24) but Gigantic Angel 2's scene (Obj7A, with boss 5).
+- Objects of the level lists: complete on every level (2026-12-24). Obj7A (Eggman at a lever and a collapsing floor in
+  Gigantic Angel 2) is in no level's list and nothing else makes it: an unused scene of the NGPC game, left out.
+- ROM room (2026-12-24, later): 8 MB was full with bosses 5-6's levels. The special stage took 85 banks: its pictures'
+  tiles, maps and attributes are now each kept once (sstage.py pack; a record holds their places: 52 -> 34 banks) and the
+  turns' tables have a row per angle instead of per depth (24 -> 7). `BOSS_BANK0` 348; free from about 489.
 - Aerobase's objects and Sonic's states there (`src/ar.s`), Gigantic Angel's (`src/ga.s`, same bank): pistons, side springs,
   crushers, wall arrows, sliding / two-part / rising / sinking / circling platforms and platform loops, switches with
   their platforms, lava, corkscrews that carry Sonic, Shellcrackers, Slicers, Asterons; the zone's 272-step counter
@@ -877,8 +881,26 @@ Entered from the giant ring (Obj11's warp sets `ss_go`, the act's clear runs `ss
   placed mid-frame by `rsoam`, outside the level's sprite rotation, so the others drop out there); the pictures can
   run 1-4 steps behind the slide on busy backgrounds (60 new tiles a picture at most); the HUD borrows a palette in
   this act's results.
-- Next: Sky Chase's start (Tails's plane, the hand-off), Mecha Sonic (Aerobase, level 9), GA (level 11), LU
-  (level 12).
+- Boss 4, Silver Sonic (Aerobase, `silver.s` in bank 250, 2026-12-24): the intro, every attack, the defeat, the results
+  sliding out again (`results.py slide_out`, `res.s rs_oslid`), his escape, Sonic's run off; states and times as the NGPC's.
+  With it: an object keeps its picture of the step before while the new one's tiles go up (`ospr.s fc_prev`, `FCU`: the
+  entry's user, the object and its request's place among that object's), and frame uploads in a step's middle V-Blank
+  too (`fl_mid`).
+- Boss 5 (Gigantic Angel 2, `angel.s` in bank 250, 2026-12-24): Eggman walks on, is startled and runs to his machine; the
+  intro, the fly-in, bobbing and diving, bombs held and dropped, five shots, hits, the defeat, his flight, Sonic's walk to the
+  edge and the results. States, their steps and positions as the NGPC's through the intro, the fight and the defeat (the
+  first fall 37 steps from a different height).
+  - The camera there is asked for by the scene (`cam_follow`: `scr_x` + 1 not 0 = the screen's X this step). The arena
+    keeps three background palettes, the machine takes five (`boss.py ARENA_K`; `bgc.s` leaves palettes 3-7 alone meanwhile).
+  - `bo_v` bit 4 = this fight: background priority also in the HUD's lines (a bomb held behind the machine:
+    a sprite request's flag bit 0 = OAM bit 7, behind colours 1-3) and no palette lent to scattered rings.
+  - Palettes short of the NGPC's 16: the flames in Sonic's blue (NGPC light blue), the bomb's band grey (white); a held
+    bomb passes behind the arena's red sign for a few frames.
+  - Lag in a rough fight: 33 of 1600 frames (scattered rings, his five shots and a new machine map together).
+- Found in the special stage with a picture comparison of two builds (2026-12-24): the V-Blank's sprite uploads could run
+  while the step was writing the queue, so a half-written frame went up and stayed as garbage while shown (Sonic's ball);
+  now locked (`FC_BZ`, fcb.s fc_new2). And Sonic's second colour layer, its tiles not up yet, showed his first one's in
+  the wrong colours for a step (a maker number of its own now, ss2.s).
 
 ### Sky Chase (tails.s; the plane through the boss compositor)
 - Tails's plane is the NGPC's scroll plane 1, drawn into the background by the boss compositor (bow.s / boss.s, the
@@ -1129,7 +1151,7 @@ checked off with what was done.
    overwritten by every row upload) and the ring sound was not in the title's sound group, so nothing was heard; now
    `sv_code` / `tc_on` sit after hc_stub's copy (SCRW + $FE / $FF; build.py checks hc_stub's size).
 8. [ ] The 1:1 audit with the NGPC (orig.py / osnap.py level by level, menus, UI, sound).
-9. [ ] The later levels: bosses 4-6 (Aerobase, Gigantic Angel, Last Utopia), Chaotic Space, the endings.
+9. [ ] The later levels: bosses 4 and 5 done (Aerobase, Gigantic Angel); boss 6 (Last Utopia), Chaotic Space, the endings.
 
 - (2026-12-23) Lost rings done (ScatterRings / LostRing: objcc.s ls_scatter, lr_init, lr_main; plr.s plr_hit_b .lose keeps
   the caller's BC / DE / WRAM bank): one ring for two lost, up to 8, shown every other step as the NGPC's. The fault that

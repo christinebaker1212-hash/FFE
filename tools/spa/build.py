@@ -55,11 +55,11 @@ import trial                                # noqa: E402
 import puzzle                               # noqa: E402
 
 LVL_BANK0 = 16
-SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
-SS_BDB = 352                                     # the turns' tables (3 x 8 banks, ss.s bd_tl)
-SSR_B = 376                                      # the special stage's results: tiles, palettes (ssres.py, ssr.s)
-SS_PJB = 380                                     # the objects' projection table (4 banks, ss.s pj_tl)
-BOSS_BANK0 = 384                                 # the bosses' data (boss.py): banks 384-511; the screens' from 256
+SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py)
+SS_BDB = 336                                     # the turns' tables (7 banks, ss.s bd_tl)
+SSR_B = 343                                      # the special stage's results: tiles, palettes (ssres.py, ssr.s)
+SS_PJB = 344                                     # the objects' projection table (4 banks, ss.s pj_tl)
+BOSS_BANK0 = 348                                 # the bosses' data (boss.py): banks 348-511; the screens' from 256
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
 SPR_BANK = 4
@@ -538,9 +538,9 @@ def _level_banks(rom, index, bank0):
     cap = capsules(rom, L, index)
     tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
     L.merge(wall_cells(rom, index) | cap, extra=tcard.variants())
-    if index in boss.LEVEL_BOSS:                     # (a boss's arena: palettes 0-3 only, boss.py)
+    if index in boss.LEVEL_BOSS:                     # (a boss's arena: its first palettes only, boss.py)
         L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
-        L.arena_k = 4
+        L.arena_k = boss.ARENA_K.get(index, 4)
         L.ARENA_W = 2
     if index == boss.PLANE_LEVEL:                    # (Tails's plane: the sky on palettes 0-2, the plane 3-7;
         L.arena = {L.entry(cx, cy) for cx in range(L.lv['size_x'] * 4)  # the title card's own cells free)
@@ -1140,36 +1140,40 @@ def ss_ring_sprites(rom):
 def ss_bend_tables(sv, bt):
     """the turns (ss2.s bend1, bend3, bend4; bend2 is bend1 mirrored: x -> -x, x' -> -x'), as their code computes
     them, for a depth d < 256 and the bent coordinate v (x for 1 / 2, y for 3 / 4) in -128..127: the new
-    coordinate (8 bits; $80: out of range) and the new depth (8 bits; $FF: out of range), at (d & 31) x 512 +
-    (v & 255) x 2 of bank d >> 5 (ss.s bd_tl)"""
+    coordinate (8 bits; $80: out of range) and the new depth (8 bits; $FF: out of range). A row of 512 bytes
+    (at (v & 255) x 2) for each turn's angle, all the depth stands for: bend 1's rows 0-79 (the angle + 10, from
+    bt), bend 3's 80-143, bend 4's 144-207 ((-d & 255) >> 2); 32 rows a bank (ss.s bd_tl)"""
     def mvr(v, r):                               # s2mvr: v x r >> 8, toward minus infinity
         return v * r >> 8
     def dep(r2, page, hl):                       # bd_dep: |r2|'s quotient from a 512-entry page pair (bit 8 only)
         a = abs(r2) & 0xFFFF
         q = bt[256 * page + 256 * ((a >> 8) & 1) + (a & 255)]
         return hl - q if r2 >= 0 else hl + q
-    out = []
-    for kind in (1, 3, 4):
-        t = bytearray(0x20000)
-        for d in range(256):
-            th = bt[d] if kind == 1 else (((-d) & 255) >> 2)
-            s, c = sv[th], sv[th + 64]
-            for v in range(-128, 128):
-                if kind == 1:
-                    r1, r2, page, hl = 300 - v, 180 - v, 1, 255 - 30
-                    nv = 300 - mvr(c, r1)
-                elif kind == 3:
-                    r1, r2, page, hl = 250 - v, 200 - v, 3, 255 - 10
-                    nv = 250 - mvr(c, r1)
-                else:
-                    r1, r2, page, hl = 275 + v, 200 + v, 5, 255 - 10
-                    nv = mvr(c, r1) - 275
-                nd = dep(mvr(s, r2), page, hl)
-                o = (d >> 5) * 0x4000 + (d & 31) * 512 + (v & 255) * 2
-                t[o] = nv & 255 if -127 <= nv <= 127 else 0x80
-                t[o + 1] = nd if 0 <= nd <= 254 else 0xFF
-        out.append(bytes(t))
-    return out
+    out = bytearray()
+    for kind, rows in ((1, 80), (3, 64), (4, 64)):
+        for row in range(rows):
+            t = bytearray(512)
+            d = next((d for d in range(256) if ((bt[d] + 10 & 255) if kind == 1 else ((-d) & 255) >> 2) == row), None)
+            if d is not None:
+                th = bt[d] if kind == 1 else row
+                s, c = sv[th], sv[th + 64]
+                for v in range(-128, 128):
+                    if kind == 1:
+                        r1, r2, page, hl = 300 - v, 180 - v, 1, 255 - 30
+                        nv = 300 - mvr(c, r1)
+                    elif kind == 3:
+                        r1, r2, page, hl = 250 - v, 200 - v, 3, 255 - 10
+                        nv = 250 - mvr(c, r1)
+                    else:
+                        r1, r2, page, hl = 275 + v, 200 + v, 5, 255 - 10
+                        nv = mvr(c, r1) - 275
+                    nd = dep(mvr(s, r2), page, hl)
+                    o = (v & 255) * 2
+                    t[o] = nv & 255 if -127 <= nv <= 127 else 0x80
+                    t[o + 1] = nd if 0 <= nd <= 254 else 0xFF
+            out += t
+    assert all((x + 10 & 255) < 80 for x in bt[:256])
+    return bytes(out)
 
 
 def pause_data(rom):
@@ -1423,8 +1427,8 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
-    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s'))
+    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1685,13 +1689,12 @@ def main():
         banks[SS_PJB + k] = bytearray(          #   s2m50 / s2sd give it, for d, n < 256: d >> 6 the bank)
             min(n * 50 // (300 - d), 255) for d in range(64 * k, 64 * k + 64) for n in range(256))
     assert max(ssb) < SS_BDB, 'the special stage\'s banks run into the turns\' tables'
-    assert SS_BDB + 24 <= SSR_B < SS_PJB and len(srt) + len(srp) <= 0x4000
+    assert SS_BDB + 7 <= SSR_B < SS_PJB and len(srt) + len(srp) <= 0x4000
     banks[SSR_B] = bytearray(srt + srp)
-    for k, t in enumerate(bend_tabs):
-        for j in range(8):
-            banks[SS_BDB + 8 * k + j] = bytearray(t[0x4000 * j:0x4000 * (j + 1)])
+    for j in range(7):
+        banks[SS_BDB + j] = bytearray(bend_tabs[0x4000 * j:0x4000 * (j + 1)])
     print('the special stage: banks %d-%d, the turns\' tables %d-%d, the projection table %d-%d' % (
-        SS_BANK0, max(ssb), SS_BDB, SS_BDB + 23, SS_PJB, SS_PJB + 3))
+        SS_BANK0, max(ssb), SS_BDB, SS_BDB + 6, SS_PJB, SS_PJB + 3))
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
     size = 2

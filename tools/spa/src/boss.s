@@ -1482,9 +1482,12 @@ ngp_3A0614: call o_ent
             ld hl, k3_load
             jr z, .far
             dec a
-            ret nz
             ld b, OBJ4B
             ld hl, k4_load
+            jr z, .far
+            dec a                           ; (Boss5_Load: angel.s)
+            ret nz
+            ld hl, k5_load
 .far:       ld a, b
             push hl
             push bc

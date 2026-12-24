@@ -2098,7 +2098,15 @@ ssp_draw:   ld a, [sprq_n]
             rlca
             and 1
             or c
+            ld [hl+], a
+            dec d
+            jr z, .x
+            add a, 34                       ; (its second layer a maker of its own, slots 0-5 at 34-39: Sonic's was
+            cp SSM_MK                       ;   shown with his first one's frame for a step; more: no fallback)
+            jr c, .o
+            ld a, SSM_MK
 .o:         ld [hl+], a
+            ld a, SSM_MK
             dec d
             jr nz, .o
 .x:         pop af
@@ -3300,25 +3308,32 @@ ss_proj0:   ld [pj_r], a                    ; (the angle)
             jr z, .bs
 .b1:        push hl
             push bc
-            ld a, b                         ; the table: bend 1 / 2: 0, 3: 8, 4: 16; + d >> 5
-            sub $10
-            jr z, .t1
-            sub $10
-            jr z, .t1
-            sub $10
-            ld a, 8
-            jr z, .t1
-            ld a, 16
-.t1:        ld c, a
-            ld a, [pj_d]
-            ld d, a
+            ld a, [pj_d]                    ; the table's row (512 bytes): bend 1 / 2 the turn's angle + 10 (ss_bend's
+            ld l, a                         ;   first page), 3 and 4: 80 and 144 + (-d & 255) >> 2 (d's angle)
+            ld a, b
+            sub $30
+            jr nc, .t1
+            ld h, high(ss_bend)
+            ld a, [hl]
+            add a, 10
+            jr .t3
+.t1:        ld a, 80
+            jr z, .t4
+            ld a, 144
+.t4:        ld c, a
+            xor a
+            sub l
+            rrca
+            rrca
+            and 63
+            add a, c
+.t3:        ld d, a                         ; C = the bank, HL = $4000 + (row & 31) x 512 + e x 2
             swap a
             rrca
             and 7
-            add a, c
             add a, SS_BDB
             ld c, a
-            ld a, d                         ; HL = $4000 + (d & 31) x 512 + e x 2
+            ld a, d
             and 31
             add a, a
             or $40

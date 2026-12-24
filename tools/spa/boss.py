@@ -20,15 +20,16 @@ import os
 from collections import Counter
 
 BOSSLIST = 0x3A0663 - 0x200000                  # BossObjPtrList (7 structures; 3 is Knuckles, no map)
-LEVEL_BOSS = {1: 0, 3: 1, 5: 2}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
+LEVEL_BOSS = {1: 0, 3: 1, 5: 2, 11: 5}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
 LVLOBJLIST = 0x19F796                           # LvlObjList (13 levels)
 TILE0 = 0x17C                                   # LoadBossTiles: the boss's tiles from VRAM tile $17C
 # the area round the boss's entry (level px, Y bottom-up) whose cells stay on the arena's palettes and
 # get the boss's arena tables: the camera's view during the fight (DoBossCam_X / Y) and every place the
 # boss's map can cover, with a margin
+ARENA_K = {11: 3}                       # (the arena's palettes; the others 4: 8 less these are the boss's)
 DYN_ARENA = {0, 2}                               # (bosses over an arena of several colours: the boss palettes'
                                                 # colour 0 follows the arena under the boss: bow.s bw_col0)
-AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32)}
+AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32), 5: (130, 500, 0, 200)}
 
 
 def rgb555(c12):
@@ -253,8 +254,10 @@ def band_colour(L, li, b):
     hgt = L.lv['size_y'] * 32
     top = hgt - 1 - (y + b.cy)
     cnt = Counter()
+    dx = AREA.get(LEVEL_BOSS[li], (-200, 200))[:2]          # (Gigantic Angel's arena: far right of its trigger)
+    dx = dx if dx[0] > 0 else (-200, 200)
     for cy in range(top // 8, (top + b.h * 8) // 8 + 1):
-        for cx in range((x - 200) // 8, (x + 200) // 8):
+        for cx in range((x + dx[0]) // 8, (x + dx[1]) // 8):
             if 0 <= cy < hgt // 8 and 0 <= cx < L.lv['size_x'] * 4:
                 for row in L.cells[L.entry(cx, cy)]:
                     for c in row:

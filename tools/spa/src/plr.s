@@ -4800,7 +4800,13 @@ cam_fol0:                                   ; (the level's start: the camera pla
             bit 7, a
             jr z, .t
             ld b, $70
-.t:         ld a, [scr_x]
+.t:         ld hl, scr_x + 1                ; (SetPlrScrPosX: a place asked for this step, angel.s)
+            ld a, [hl]
+            and a
+            jr z, .t0
+            ld b, a
+            ld [hl], 0
+.t0:        ld a, [scr_x]
             ld c, a
             ld a, b
             sub c                           ; d = target - x, clamped to +/- 2

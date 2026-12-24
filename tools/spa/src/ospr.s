@@ -15,7 +15,7 @@ FC_N       = 48
 FCH        = $DF80                ; (WRAM 6) the hint table: 64 FC numbers ($FF none)
 FCK        = $DFC0                ; (WRAM 6) each FC entry's key: its sprite's low byte (fc_get's search)
 FCU        = $D700                ; (WRAM 6) each FC entry's user: the object (bits 3-7), its which picture (fc_prev)
-FC_BZ      = $D730                ; (WRAM 6) 1: hud_go runs
+FC_BZ      = $D730                ; (WRAM 6) 1: the queue in use (hud_go, fc_new2)
 FC_OWN0    = $D200
 HUD_TMP    = $DD00                ; (WRAM 6) objs.s hud_go: the OAM shadow's entries after the HUD's (160 bytes, count)
 hud_rb     = $DDA1                ; (WRAM 6) hud_go: the HUD's entries to build again after its requests
@@ -177,11 +177,24 @@ fc_ent:     add a, a
             ld h, high(FC) >> 1
             add hl, hl
             ret
-; whose picture (FCU): the request's object (bits 3-7) and its place among the requests (so_i)
-fc_own:     ldh a, [s_cnt]
+; whose picture (FCU): the request's object (bits 3-7) and its place among that object's (WRAM 6: FO_OB the object
+; of the request before, FO_I its first request's number); HL, B kept
+FO_OB      = $DCF4
+FO_I       = $DCF5
+fc_own:     push hl
+            ldh a, [s_cnt]
             and $F8
             ld c, a
+            ld hl, FO_OB
+            cp [hl]
+            ld [hl+], a
             ld a, [so_i]
+            jr nz, .new
+            cp [hl]
+            jr nc, .in                      ; (less: a new step's)
+.new:       ld [hl], a
+.in:        sub [hl]
+            pop hl
             and 7
             or c
             ret
@@ -240,6 +253,9 @@ fc_upload:  ld a, [upq_n]
             ret z
             ld a, 6
             ldh [rSVBK], a
+            ld a, [FC_BZ]                   ; (the queue in use: next V-Blank)
+            and a
+            jr nz, .x
             ld hl, UPQ
 .u:         ldh a, [rHDMA5]                 ; (an H-Blank copy still running: next V-Blank)
             bit 7, a
@@ -486,7 +502,10 @@ spr_q:      and a
 .a1:        bit 6, a
             jr z, .a2
             set 6, b
-.a2:
+.a2:        rrca                            ; (bit 0: behind the background's colours 1-3, a boss's bomb)
+            jr nc, .a3
+            set 7, b
+.a3:
             ld a, c                         ; tile: cell < 64: 2 c (bank 0), else 2 (c - 64) + 32
             cp 64
             jr c, .t0

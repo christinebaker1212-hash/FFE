@@ -3025,11 +3025,14 @@ pal_nearc:  ld a, [pa_id]                   ; (the rings' colours: a palette len
 .ln:        ld a, [pa_id + 1]
             and a
             jr nz, .nl
+            ldh a, [bo_v]                   ; (not with Gigantic Angel: its bombs' greys need the slot)
+            bit 4, a
+            jr nz, .lh
             ld hl, ln_get
             ld a, OBJ2B
             call far_call
             ret c
-            ld a, [pa_id]                   ; none to lend: the rings as the HUD's ring, when its palette (8: white,
+.lh:        ld a, [pa_id]                   ; none to lend: the rings as the HUD's ring, when its palette (8: white,
             cp $1B                          ;   yellow and black for their brown) is loaded
             jr nz, .nl
             ld hl, pal_ids
@@ -3143,7 +3146,13 @@ pal_near2:
             dec a
             cp b
             jr z, .n
-            ld a, b
+            ld a, b                         ; (the explosions' darker colours, $15D: not Sonic's 1, its green)
+            cp 5
+            jr nz, .g
+            ld a, [pa_id]
+            cp $5D
+            jr z, .n
+.g:         ld a, b
             add a, a
             add a, a
             add a, a

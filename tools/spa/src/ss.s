@@ -950,35 +950,19 @@ ss_show:    push af
             ld de, ss_prec
             ld bc, 3
             call ss_rdd
-            ld hl, ss_prec + 1              ; the record's head: tiles, the table's length
+            ld hl, ss_prec + 1              ; the record's head: tiles, the table's length, the parts' places
             ld a, [hl+]
             ld h, [hl]
             ld l, a
+            push hl
             ld de, ss_hd
-            ld bc, 3
+            ld bc, 12
             ld a, [ss_prec]
             call ss_rdf
             ld a, SS_WB
             ldh [rSVBK], a
-            ld a, [ss_hd]                   ; the palette table (after the tiles, the map and the two attributes'
-            ld l, a                         ;   versions: 3 x 576) to SSTMP + 720
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, 16
-            add hl, de
-            ld a, [ss_prec + 1]
-            ld e, a
-            ld a, [ss_prec + 2]
-            ld d, a
-            add hl, de
-            ld a, l
-            ld [ss_mpa], a                  ; (the map's address)
-            ld a, h
-            ld [ss_mpa + 1], a
-            ld de, 3 * 576
+            pop hl                          ; the palette table (after the head) to SSTMP + 720
+            ld de, 12
             add hl, de
             ld a, [ss_hd + 1]
             ld c, a
@@ -990,16 +974,8 @@ ss_show:    push af
             ld hl, ss_prec
             call ss_table0                  ; (SSTMP + 720: read already)
             ld hl, ss_jobs                  ; the uploads: tiles, map, attributes
-            ld a, [ss_prec]
-            ld [hl+], a
-            ld a, 1
-            ld [hl+], a
-            ld a, [ss_prec + 1]
-            add a, 16
-            ld [hl+], a
-            ld a, [ss_prec + 2]
-            adc a, 0
-            ld [hl+], a
+            ld de, ss_hd + 3
+            call .src
             xor a
             ld [hl+], a
             ld a, $88
@@ -1009,23 +985,24 @@ ss_show:    push af
             ld [hl+], a
             ld a, [ss_hd]
             ld [hl+], a
-            ld a, [ss_mpa]                  ; the map (ROM), then the attributes for the hidden buffer's VRAM bank
-            ld e, a
-            ld a, [ss_mpa + 1]
-            ld d, a
+            call .src                       ; the map, then the attributes for the hidden buffer's VRAM bank
             ld c, 0
             call .job
-            push hl
-            ld hl, 576
+            call .src
             ld a, [ss_buf]
             and 1
             jr nz, .a0
-            add hl, hl                      ; (VRAM bank 1's: the second)
-.a0:        add hl, de
-            ld d, h
-            ld e, l
+            push hl                         ; (VRAM bank 1's: the second 576 bytes)
+            dec hl
+            dec hl
+            ld a, [hl]
+            add a, low(576)
+            ld [hl+], a
+            ld a, [hl]
+            adc a, high(576)
+            ld [hl], a
             pop hl
-            ld c, 1
+.a0:        ld c, 1
             call .job
             ld a, [ss_hd]                   ; (no tiles: from the map's job)
             and a
@@ -1040,15 +1017,19 @@ ss_show:    push af
             ld a, h
             ld [ss_jp + 1], a
             ret
-.job:       ld a, [ss_prec]                 ; (the picture's bank)
+.src:       ld a, [de]                      ; (a part's place, bank - 256 and address, to a job)
+            inc de
             ld [hl+], a
             ld a, 1
             ld [hl+], a
-            ld a, e
+            ld a, [de]
+            inc de
             ld [hl+], a
-            ld a, d
+            ld a, [de]
+            inc de
             ld [hl+], a
-            xor a
+            ret
+.job:       xor a
             ld [hl+], a
             ld a, [ss_buf]
             xor 1
@@ -1080,16 +1061,7 @@ ss_table:   push hl
             push hl
             call ss_rdf
             pop hl
-            ld a, [ss_hd]
-            ld e, a
-            ld d, 0
-            ld b, 4
-.m:         sla e
-            rl d
-            dec b
-            jr nz, .m
-            add hl, de
-            ld de, 16 + 3 * 576
+            ld de, 12
             add hl, de
             ld a, SS_WB
             ldh [rSVBK], a
@@ -1855,7 +1827,6 @@ ss_flip:    ds 1                            ; for the next V-Blank: 1 the hidden
 ss_has:     ds 1                            ; a picture shown (ss_rec)
 ss_rec:     ds 3                            ; the shown picture's record (bank - 256, address), the coming one's
 ss_prec:    ds 3
-ss_hd:      ds 3                            ; a record's head as read: tiles, the table's length
 ss_jn:      ds 1                            ; the uploads left, the one going on, the list (8 bytes each: source
 ss_jp:      ds 2                            ;   bank low, high ($FF $FF WRAM 3), source, destination, VRAM bank,
 ss_jobs:    ds 24                           ;   blocks)
@@ -1869,7 +1840,7 @@ ssv_end:
 
 section wram, $CFE0                 ; (after ss2.s's $CF00 section; cleared at the stage's start: ss_run)
 SSV2:
-ss_mpa:     ds 2                            ; the picture's map in ROM (its attributes after: 576 each)
+ss_hd:      ds 12                           ; a record's head as read: tiles, the table's length, the parts' places
 ss_tp:      ds 2                            ; the line interrupt: the table's next load, its state (1: H-Blank)
 ss_sm:      ds 1
 ss_oam:     ds 1                            ; the OAM shadow up in the V-Blank

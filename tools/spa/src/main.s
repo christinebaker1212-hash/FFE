@@ -297,8 +297,14 @@ vbl_isr:    push af
             xor 8
             ldh [rLCDC], a
 .nf:
-            ldh a, [rLCDC]                  ; the HUD's top lines: sprites over the foreground
-            res 0, a                        ;   (stat_isr: the BG's priority back at HUD_TOP)
+            ldh a, [bo_v]                   ; the HUD's top lines: sprites over the foreground
+            swap a                          ;   (stat_isr: the BG's priority back at HUD_TOP), but with
+            rra                             ;   Gigantic Angel (bit 4): its bombs come out from behind it there
+            ldh a, [rLCDC]
+            res 0, a
+            jr nc, .hp
+            inc a
+.hp:
             ldh [rLCDC], a
             ld a, HUD_TOP
             call set_lyc

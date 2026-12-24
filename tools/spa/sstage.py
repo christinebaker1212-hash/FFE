@@ -16,11 +16,12 @@ The scripts become a graph of 6-byte instructions (ss.s ss_tube): op, argument, 
 Jumps and palette changes are followed here (an instruction stands for a place in the script with its
 palette state and the plane 2 picture shown: the picture depends on them).
 
-A picture's record (16-aligned, within one bank): ntiles, the count of the palette table's bytes (2),
-13 bytes free; the tiles (16 each, from $8800 in the shown VRAM bank); the map (20 x 18 tile numbers,
-$80 = the first tile) and attributes (palette, flips; ss.s adds the VRAM bank); the palette table: line
+A picture's record: ntiles, the count of the palette table's bytes (2), the places (bank - 256, address) of its
+tiles (16 bytes each, from $8800 in the shown VRAM bank), its map (18 rows of 32: 20 tile numbers, $80 = the
+first tile) and its attributes (palette, flips; 576 bytes for each VRAM bank), then the palette table: line
 0's palettes (64 bytes), then per line y that loads colours: y, the count of runs, per run the BCPS
-index (auto-increment), the count of colours, the colours (RGB555); $FF ends it."""
+index (auto-increment), the count of colours, the colours (RGB555); $FF ends it. The tiles, maps and
+attributes are 16-aligned (DMA from ROM), each kept once however many pictures share them."""
 import hashlib
 import os
 import struct
@@ -188,11 +189,10 @@ def pictures(rom):
                 mp = out['maps'][0]
                 tab = _table(out)
                 assert len(tab) <= 512, 'a tube picture\'s palette table: %d bytes' % len(tab)
-                rec = bytes([out['ntiles']]) + struct.pack('<H', len(tab)) + bytes(13)
-                rec += out['tiles'][:16 * out['ntiles']]   # (map, attributes for VRAM bank 0 / 1: rows of 32, ss.s's
-                for part in (mp[:360], bytes(a & 0x67 for a in mp[360:720]), bytes(a & 0x67 | 8 for a in mp[360:720])):
-                    rec += b''.join(part[20 * r:20 * r + 20] + bytes(12) for r in range(18))  # DMA from ROM)
-                rec += tab
+                rows32 = lambda part: b''.join(part[20 * r:20 * r + 20] + bytes(12) for r in range(18))
+                rec = (out['tiles'][:16 * out['ntiles']], rows32(mp[:360]),
+                       rows32(bytes(a & 0x67 for a in mp[360:720])) + rows32(bytes(a & 0x67 | 8 for a in mp[360:720])),
+                       tab)
                 memo[k] = rec
             lst.append(memo[k])
         recs.append(lst)
@@ -272,16 +272,26 @@ def pack(d, bank0, rom):
     dirb[SCR_AT - 0x4000:SCR_AT - 0x4000 + len(scr)] = scr
     dirb[0x3010:0x3020] = b''.join(struct.pack('<H', a) for a in st)
     banks = {bank0: dirb}
-    bk, pos, placed = bank0 + 1, 0, {}
+    placed, fill = {}, {}                       # fill: a bank's bytes used
+
+    def place(blob, align):                      # (the first bank with room)
+        if blob not in placed:
+            b = bank0 + 1
+            while (-fill.get(b, 0) % align) + fill.get(b, 0) + len(blob) > 0x4000:
+                b += 1
+            at = fill.get(b, 0) + -fill.get(b, 0) % align
+            banks.setdefault(b, bytearray(0x4000))[at:at + len(blob)] = blob
+            fill[b] = at + len(blob)
+            placed[blob] = bytes([b - 256]) + struct.pack('<H', 0x4000 + at)
+        return placed[blob]
+    parts = {p for lst in d['recs'] for rec in lst for p in rec[:3] if p}
+    for p in sorted(parts, key=lambda p: (-len(p), p)):
+        place(p, 16)
     for si, lst in enumerate(d['recs']):
         assert len(lst) <= 256
-        for pi, rec in enumerate(lst):
-            if rec not in placed:
-                if pos + len(rec) > 0x4000:
-                    bk, pos = bk + 1, 0
-                banks.setdefault(bk, bytearray(0x4000))[pos:pos + len(rec)] = rec
-                placed[rec] = (bk, 0x4000 + pos)
-                pos = (pos + len(rec) + 15) & ~15
-            b, a = placed[rec]
-            dirb[0x3100 + 0x300 * si + 3 * pi:0x3100 + 0x300 * si + 3 * pi + 3] = bytes([b - 256, a & 255, a >> 8])
+        for pi, (tl, mp, at, tab) in enumerate(lst):
+            assert len(tl) % 16 == 0 and len(tl) < 0x1000
+            r = bytes([len(tl) // 16]) + struct.pack('<H', len(tab))
+            r += (place(tl, 16) if tl else bytes(3)) + place(mp, 16) + place(at, 16) + tab
+            dirb[0x3100 + 0x300 * si + 3 * pi:0x3100 + 0x300 * si + 3 * pi + 3] = place(r, 1)
     return banks

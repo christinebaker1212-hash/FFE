@@ -2783,6 +2783,8 @@ PS_XGRAB   = 7                              ; Plr_GrabBox, HoldBox
 PS_XHOLD   = 8
 PS_SPR3    = 9                              ; Plr_SpringJump3 (ga.s)
 ps_run:     ld a, [P_3C]
+            cp 10                           ; (10 and up: Gigantic Angel's, angel.s)
+            jr nc, .g
             add a, a
             add a, low(ps_tab)
             ld l, a
@@ -2793,6 +2795,9 @@ ps_run:     ld a, [P_3C]
             ld h, [hl]
             ld l, a
             jp hl
+.g:         ld hl, k5_plr
+            ld a, OBJ4B
+            jp far_call
 ps_tab:     dw ps_bgrab, ps_bride, ps_bshot, ps_fstart, ps_ffloat, ps_wstart, ps_wblown, ps_xgrab, ps_xhold, ps_spr3
 ps1:        ld a, 1
             jp far_call
@@ -4014,6 +4019,15 @@ pq_find:    ld a, [pa_id]
             ld e, a
             ld a, [pa_id + 1]
             ld d, a
+            and a
+            jr nz, .go
+            ld a, e                         ; (the rings', with Gigantic Angel: none, objs.s pal_nearc)
+            cp $1B
+            jr nz, .go
+            ldh a, [bo_v]
+            bit 4, a
+            ret nz
+.go:
             ld hl, pal_ids                  ; loaded?
             ld c, 4
 .f:         ld a, [hl+]

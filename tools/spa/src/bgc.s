@@ -174,10 +174,15 @@ bgc_vbl:    ld a, [cur_level]
             ld a, [hl+]
             ld h, [hl]
             ld l, a
-            ldh a, [bo_v]                   ; (a boss shown: the palettes 4-7 are its own)
+            ldh a, [bo_v]                   ; (a boss shown: its palettes are its own)
             rra
             ld a, $C0
             jr nc, .l
+            ld a, [cur_level]
+            add a, LVL_BASE
+            cp 11                           ; (Gigantic Angel's: 3-7, boss.py ARENA_K)
+            ld a, $98
+            jr z, .l
             ld a, $A0
 .l:         ld [bgc_lim], a
             ld a, [hl+]

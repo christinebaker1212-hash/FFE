@@ -349,7 +349,9 @@ work remaining, scope and plan. Commit and push it with the work.
   (Aerobase, src/silver.s in bank 250): intro, every attack, defeat, the results sliding out again (results.py slide_out,
   res.s rs_oslid), his escape, Sonic's run off: states and times as the NGPC's; an object keeps its old picture while the
   next one uploads (ospr.s fc_prev), sprite uploads in the middle V-Blank too (fl_mid).
-  Next: bosses 5-6 with GA 2's scene, Chaotic Space, the endings; then the Trial Room, the rest of docs/spa-plan.md
+  Then (2026-12-24): boss 5 (Gigantic Angel 2, src/angel.s in bank 250) as the NGPC's; the ROM's room (the special stage's
+  parts kept once: 41 banks freed); two sprite faults in the special stage fixed (garbled Sonic for moments).
+  Next: boss 6, Chaotic Space, the endings; then the Trial Room, the rest of docs/spa-plan.md
   "Work list" (title / card loads, intro), lag (Sky Chase, GA 2), item 8.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

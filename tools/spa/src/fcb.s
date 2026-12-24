@@ -1,8 +1,18 @@
 section bank OBJ4B, $4000
 ; ---- the sprite frame cache's misses (ospr.s fc_new goes on here: sprite DE, fc_num / fc_sb / fc_sa / fc_cnt its data;
 ; WRAM 6): the cells, the entry, the upload queued. (Out of the fixed bank; the cache itself: ospr.s)
-fc_new2:
-            push de
+; (the queue and the entries locked meanwhile, FC_BZ: in the special stage the V-Blank's fc_upload runs at any point
+; of the step, and one in here sent up a half-written entry, marked ready: garbage for as long as it was shown)
+fc_new2:    ld a, [FC_BZ]
+            push af
+            ld a, 1
+            ld [FC_BZ], a
+            call .n2
+            pop af
+            ld [FC_BZ], a
+            scf                             ; (not ready this step, whatever came of it)
+            ret
+.n2:        push de
             call fc_alloc                   ; -> A = first cell (carry: none)
             pop de
             ret c
