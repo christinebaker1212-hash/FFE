@@ -1307,3 +1307,17 @@ end
 {crystal} 22:6b90 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
 38:698b ld hl,c3af => ld hl,c3ad
 38:6764 ld hl,c3b1 => ld hl,c3ad
+# nickname screen: "Fushigidane's" / "nickname?"
+help 04 NickTitle
+ld hl,c3b9
+call 0f46
+ld h,b
+ld l,c
+ld a,b6
+ld [hl+],a
+ld [hl],ac
+ld hl,c3cd
+ld de,5aff
+jp 0f46
+end
+4:5adb ld hl,c3cd ; call 0f46 ; ld l,c ; ld h,b ; ld de,5aff ; call 0f46 => call NickTitle ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop

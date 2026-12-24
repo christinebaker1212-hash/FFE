@@ -184,7 +184,7 @@
 [crystal 8bd00-8bd40]
 みる=Look
 [gold,silver,crystal 4000-1ffff0]
-のニックネームは?='s nickname?
+のニックネームは?=nickname?
 あなた　の　なまえは?=Your name?
 ライバル　の　なまえは?=Rival's name?
 ははおや　の　なまえは?=Mother's name?
@@ -312,3 +312,9 @@
 いまおしえる/あとでおしえる=Now/Later
 [crystal 11d78f-11d794]
 ポケモン=Pokémon
+[gold,silver 26cbb-26cc4]
+べッド=Bed
+じゅうたん=Carpet
+[crystal 26ae3-26aec]
+べッド=Bed
+じゅうたん=Carpet

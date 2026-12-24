@@ -195,6 +195,7 @@ class Build:
                 z=o; lead=''
             en,z=s.leading(i,en,z,st['args'],lead) if s.gen==2 else (en,z)
             body=en[len(lead):]; m=A.ENDS.search(body); end=m[1] if m else ''; body=body[:m.start()] if m else body
+            if s.gen==2 and i in s.LOWER: body='/'+body
             blob=s.stream_blob(body,st['args'])
             ref=b'\0'+s.ref2(blob,cT); room=e-z
             if end in('<DONE>','<PROMPT>'):

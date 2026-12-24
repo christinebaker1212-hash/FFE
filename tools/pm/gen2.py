@@ -6,6 +6,7 @@ from build import *
 DAYS=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday')
 class Gen2(gen1.Gen1):
     first=0x40
+    LOWER={62}          # the frame of a menu covers the first row of the text box
     SKIP={657,3686,3687,3689,3690,3691,3692,3694}      # parts of the questions about the time: see clock()
     def setup(s):
         g=s.game; c=g=='crystal'; a=s.adr; s.c=c
