@@ -22,6 +22,11 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
         if m:
             for _ in range(int(m[2] or 1)): press(m[1])
         elif w=='s': shot()
+        elif re.match(r'^[a-z]+(\+[a-z]+)+$',w):       # several buttons together
+            for k in w.split('+'): p.button_press(k)
+            p.tick(hold,False)
+            for k in w.split('+'): p.button_release(k)
+            p.tick(gap,True)
         elif re.match(r'^w\d+$',w): p.tick(int(w[1:]),True)
         elif w.startswith('wr:'):
             a,v=w[3:].split('='); 

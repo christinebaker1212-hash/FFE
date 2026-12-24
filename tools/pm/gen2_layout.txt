@@ -1379,3 +1379,35 @@ ld a,03
 ldh [ff70],a
 ret
 end
+# setting the clock with a password: day and period above, "10:35" to the right
+8:4190 ld c,07 ; call 41ef => ld c,0b ; call 41ef
+{gold,silver} 8:419d ld hl,4a86 => ld hl,ClockTime
+{crystal} 8:419d ld hl,4ab2 => ld hl,ClockTime
+8:41a1 ld c,0e => ld c,0f
+8:41f9 db cc ; db de ; db 50 => db 23 ; db 23 ; db 50
+{gold,silver} 8:4018 db 03 ; db c9 ; db d0 ; db 18 ; db 09 ; db ca ; db d0 ; db 3c ; db 0f => db 03 ; db c9 ; db d0 ; db 18 ; db 0d ; db ca ; db d0 ; db 3c ; db 10
+{crystal} 8:4018 db 03 ; db 1f ; db d2 ; db 18 ; db 09 ; db 20 ; db d2 ; db 3c ; db 0f => db 03 ; db 1f ; db d2 ; db 18 ; db 0d ; db 20 ; db d2 ; db 3c ; db 10
+{gold,silver} help 24 ClockTime
+ld hl,ffec
+add hl,de
+push bc
+push hl
+call 4aae
+call 0f46
+pop hl
+ld bc,0015
+add hl,bc
+jp 4a95
+end
+{crystal} help 24 ClockTime
+ld hl,ffec
+add hl,de
+push bc
+push hl
+call 4ada
+call 1057
+pop hl
+ld bc,0015
+add hl,bc
+jp 4ac1
+end
