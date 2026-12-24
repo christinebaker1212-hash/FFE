@@ -63,8 +63,7 @@ puz_far:    ld a, b
             jp z, pzv_gal
             cp $04
             jr z, pzl_new
-            ld a, 2                         ; (INITIALIZE: with the trials' screens)
-            ret
+            jp tr_rst                       ; (INITIALIZE: trial.s)
 pzl_new:     ld a, $FF
             ld [pzl_h], a
             ld hl, pzl_c

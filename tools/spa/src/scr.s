@@ -2018,6 +2018,8 @@ room_tab:   incbin_bytes ROOM_TAB
 
 ; ---- a row for the next V-Blank: HL = its 20 map bytes, then 20 attribute bytes (the data bank),
 ; B = the BG row (staged as scr_q's entries)
+scr_qrde:   ld h, d                         ; (trial.s: the row's bytes at DE)
+            ld l, e
 scr_qrow:   ld a, [sv_nq]                   ; (8 entries staged: the V-Blanks take some first)
             cp 8
             jr c, .ok
