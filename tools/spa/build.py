@@ -1782,6 +1782,8 @@ def main():
     syms['B1_PLTATK'] = int.from_bytes(sc[8:12], 'little')
     syms['B1_PLTS0'] = sc[14] | sc[15] << 8
     syms['B1_PLTS1'] = sc[18] | sc[19] << 8
+    syms['ACT_PAL'] = b''.join(struct.pack('<H', rgb555(c)) for c in rom.palette(0x4D))
+    syms['SON_PAL3'] = b''.join(struct.pack('<H', rgb555(c)) for c in sonic.obj_palettes(rom)[3])
     syms['SON_PALS'] = b''.join(struct.pack('<H', rgb555(c)) for p in sonic.obj_palettes(rom) for c in [p[0]] + p)
     for n, o in sstart.items():
         syms['ANI_' + n.upper()] = TAB + SCRIPTS_AT + o

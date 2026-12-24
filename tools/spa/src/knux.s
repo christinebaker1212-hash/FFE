@@ -1206,7 +1206,8 @@ kx_pend:    call kx_frame
             ret nc
             jp kx_next
 ; Knux_KOFall: landed: the emerald thrown out, its sound, bounced up
-kx_kofall:  call kx_fall
+kx_kofall:  call kx_pull
+            call kx_fall
             ret c
             ld hl, ke_init
             call o_newa
@@ -1228,7 +1229,8 @@ kx_kofall:  call kx_fall
             jp ksetp
 ; Knux_KOLand: landed again: 1000 points, StartActClear (sound group 4, Act Clear, the results
 ; told to come back here, Param 1), the clear pose
-kx_koland:  call kx_fall
+kx_koland:  call kx_pull
+            call kx_fall
             ret c
             ld hl, 1000
             call add_score
@@ -1250,6 +1252,14 @@ kx_koland:  call kx_fall
             ld [lvl_state], a
             ld hl, kx_kowait
             jp ksetp
+; the results' letters are drawn into the level for one camera, X $18D0 (results.py BOSS_CAMS): from the KO on the
+; left limit moves there, a pixel a step (16 at most: he falls and bounces longer than that)
+kx_pull:    ld hl, lim_x0
+            ld a, [hl]
+            cp $D0
+            ret nc
+            inc [hl]
+            ret
 ; Knux_KOWait: the results over: the boss told; Knux_KODone
 kx_kowait:  call kx_frame
             ld a, $0C

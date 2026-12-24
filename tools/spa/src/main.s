@@ -310,16 +310,8 @@ vbl_isr:    push af
             call set_lyc
             ldh a, [in_step]                ; the V-Blank in the middle of a step: tile uploads
             and a                           ;   (view.s flush; the staging ring is in WRAM: no ROM
-            jr z, .x                        ;   bank needed; WRAM and VRAM banks kept)
-            push bc
-            ldh a, [vbl_last]
-            ld b, a
-            ldh a, [vbl_cnt]
-            sub b
-            pop bc
-            dec a
-            jr nz, .x
-            xor a
+            jr z, .x                        ;   bank needed; WRAM and VRAM banks kept). The first after in_step was
+            xor a                           ;   set: also when the step's own V-Blank work ran past one already
             ldh [in_step], a
             ldh a, [pres_f]                 ; the step's own picture (the one between showed a frame ago);
             and a                           ;   with a boss in the background only once its map is up

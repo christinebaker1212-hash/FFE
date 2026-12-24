@@ -136,13 +136,16 @@ F_DIG      = $54                   ; (rs_num: 8 digits)
 F_NC       = $5C                   ; (rs_num: the numbers' cache, 8 bytes a line: the value, its digits in BCD; to $73)
 
 ; ---- the results (LoadTitleCard): from objs.s results (signpost) / boss.s (capsule)
-rs_load:    ld de, $4D                      ; TCard_SetAni: palette $4D, the level's ACT script (a slot
-            ld hl, pal_mkf                  ;   handed over if none is free: objs.s)
+rs_load:    call rs_l7                      ; TCard_SetAni: palette $4D, the level's ACT script (a slot
+            jr z, .p7                       ;   handed over if none is free: objs.s)
+            ld de, $4D
+            ld hl, pal_mkf
             ld a, OBJB
             call far_call
             ld hl, $4D
             xor a
             call o_pal
+.p7:
             ld a, 2
             ldh [rSVBK], a
             call rs_prk                     ; (the copies made already: rs_prep)
@@ -152,6 +155,44 @@ rs_load:    ld de, $4D                      ; TCard_SetAni: palette $4D, the lev
             ld a, 2
             ldh [rSVBK], a
             jp rs_ld2
+
+; after Knuckles (Aquatic Relix 2) six object palettes would be needed and four are there: Knuckles' two, the ring's, the
+; emerald's, the card's. The card's $4D goes into Sonic's fourth, which his Act Clear pose does not use (rs_ap3, from the
+; ACT sprite's first step on; the scene after the results gives Sonic his own again: rs_gone).
+; -> Z: that act, the object's palette A set to it
+rs_l7:      xor a
+rs_l7a:     add a, $27
+            ld c, a
+            ld a, [cur_level]
+            cp 7 - LVL_BASE
+            ret nz
+            ld a, c
+            ld e, 3
+            call os8
+            xor a
+            ret
+rs_ap3:     ld a, [cur_level]
+            cp 7 - LVL_BASE
+            ret nz
+            ld hl, rs_ap3c
+            ld b, 26                        ; (OBJ palette 3's colour 1; not while a line is drawn)
+.l:         di
+            ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w
+            ld a, b
+            ldh [rOCPS], a
+            ld a, [hl+]
+            ldh [rOCPD], a
+            ei
+            inc b
+            bit 5, b
+            jr z, .l
+            ret
+.w:         ei
+            jr .l
+rs_ap3c:    incbin_bytes ACT_PAL
+rs_sp3:     incbin_bytes SON_PAL3
 
 ; the camera's Y in a cleared boss act (plr.s cam_follow): from where it was (ow_cy) a pixel a step, two from 32 away,
 ; to the height the pictures are made for (results.py CAP_CAMS / BOSS_CAMS). The NGPC's words are on a plane of their
@@ -407,7 +448,18 @@ rs_textp:   ld hl, RS_HDR + H_DPAL
             pop hl
             ld a, 4
             ldh [rSVBK], a
+            ld a, h                         ; (after Knuckles, the ACT sprite's: Sonic's fourth, as that)
+            and a
+            jr nz, .o
+            ld a, l
+            cp $4D
+            jr nz, .o
             push hl
+            ld a, 1
+            call rs_l7a
+            pop hl
+            ret z
+.o:         push hl
             ld d, h
             ld e, l
             ld hl, pal_mkf
@@ -463,7 +515,9 @@ rs_sl1:     call rs_hd
             cp $50
             jr c, .n1
             cp $A0
-            call c, cd_danim
+            jr nc, .n1
+            call cd_danim
+            call rs_ap3
 .n1:        pop af
             ret
 ; a step at rest (tend.s)
@@ -2942,6 +2996,16 @@ rs_gone:    ldh a, [rs_mc]
             call rs_off
             ldh a, [rSVBK]
             push af
+            ld a, 6                         ; (Sonic's fourth palette his again, rs_l7: in the fade's, screen black)
+            ldh [rSVBK], a
+            ld hl, rs_sp3
+            ld de, FD_ORG + 64 + 26
+            ld b, 6
+.p3:        ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .p3
             ld a, 2
             ldh [rSVBK], a
             ld a, [RS_SVD]
