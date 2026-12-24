@@ -1578,7 +1578,7 @@ def main():
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
     assert nxt <= MOVB, 'the low banks: %d' % nxt
-    mbanks, msyms = cached('mov%d' % hb, rom, lambda: movie.build(rom, range(hb, 512)))    # the endings (mov.s)
+    mbanks, msyms = cached('mov%d' % hb, rom, lambda: movie.build(rom, [298, 299, 335] + list(range(hb, 512))))    # the endings (mov.s)
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index

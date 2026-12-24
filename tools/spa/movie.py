@@ -202,40 +202,43 @@ def rowed(sets):
         for c, n in w.items():
             W[i, ci[c]] = n
     rows = [[i for i in range(len(sets)) if a <= row[i] < b] for p, a, b in BANDS for k in (0, 1)]
-    best = None
-    for seed in range(4):
-        r = np.random.default_rng(seed)
-        P = []
-        for g in rows:
-            w = W[g].sum(axis=0) + 1e-9
-            P.append([int(c) for c in r.choice(len(cols), 4, p=w / w.sum())])
-        E = np.full((len(P), len(sets)), 1e12)
-        for i, g in enumerate(rows):
-            E[i, g] = W[g] @ D[:, P[i]].min(axis=1)
-        c = E.min(axis=0).sum()
-        its = 80000
-        T0 = 20000
-        for it in range(its):
-            i, j = r.integers(len(P)), r.integers(4)
-            g = rows[i]
-            if not g:
-                continue
-            t = g[r.integers(len(g))]               # (a colour of one of its sets)
-            u = np.flatnonzero(W[t])
-            n, o = int(u[r.integers(len(u))]), P[i][j]
-            if n in P[i]:
-                continue
-            P[i][j] = n
-            old = E[i].copy()
-            E[i, g] = W[g] @ D[:, P[i]].min(axis=1)
-            d = E.min(axis=0).sum()
-            if d <= c or r.random() < math.exp((c - d) / (T0 * (1 - it / its) ** 3 + 1)):
-                c = d
-            else:
-                P[i][j], E[i] = o, old
-        if best is None or c < best[0]:
-            best = c, [list(p) for p in P], E.argmin(axis=0)
-    return [[cols[i] for i in p] for p in best[1]], dict(zip(sets, (int(i) for i in best[2]))), int(best[0])
+    with multiprocessing.Pool() as p:
+        best = min(p.map(_rowed, [(seed, rows, W, D) for seed in range(8)], 1), key=lambda t: t[0])
+    return [[cols[i] for i in p] for p in best[1]], dict(zip(sets, best[2])), int(best[0])
+
+
+def _rowed(a):
+    """one search of rowed's -> its error, the palettes, each set's"""
+    seed, rows, W, D = a
+    r = np.random.default_rng(seed)
+    P = []
+    for g in rows:
+        w = W[g].sum(axis=0) + 1e-9
+        P.append([int(c) for c in r.choice(len(D), 4, p=w / w.sum())])
+    E = np.full((len(P), len(W)), 1e12)
+    for i, g in enumerate(rows):
+        E[i, g] = W[g] @ D[:, P[i]].min(axis=1)
+    c = E.min(axis=0).sum()
+    its, T0 = 400000, 60000
+    has = [np.flatnonzero(w) for w in W]
+    for it in range(its):
+        i, j = r.integers(len(P)), r.integers(4)
+        g = rows[i]
+        if not g:
+            continue
+        u = has[g[r.integers(len(g))]]              # (a colour of one of its sets)
+        n, o = int(u[r.integers(len(u))]), P[i][j]
+        if n in P[i]:
+            continue
+        P[i][j] = n
+        old = E[i].copy()
+        E[i, g] = W[g] @ D[:, P[i]].min(axis=1)
+        d = E.min(axis=0).sum()
+        if d <= c or r.random() < math.exp((c - d) / (T0 * (1 - it / its) ** 4 + 1)):
+            c = d
+        else:
+            P[i][j], E[i] = o, old
+    return c, P, [int(i) for i in E.argmin(axis=0)]
 
 
 def pack_more(sets, base, more):
@@ -984,7 +987,11 @@ def schedule(pics, store, names=None, skip=()):
                     del bg.at[bg.has[q]]
                     bg.has[q] = None
         if j in skip:
-            snaps[j] = (dict(last), smap.copy())
+            live = {(x // 256, 0x8800 + 16 * (x % 256)) for x, t in enumerate(bg.has) if t and bg.next(t, j) < FAR}
+            for x, t in enumerate(ob.has):
+                if t and ob.next(t, j) < FAR:
+                    live |= {(x // 64, 0x8000 + 32 * (x % 64) + d) for d in (0, 16)}
+            snaps[j] = (dict(last), smap.copy(), live)
         rec = dict(runs=[])
         cost = C_REG
         # the palettes
@@ -1188,29 +1195,13 @@ def names_pal(c):
     return code, cols + [cols[0]] * (4 - len(cols))
 
 
-def credits_part(m, rom, good):
-    c = ending.credits(rom, good)
-    S, k = c['steps'], c['marks']
+def endings(rom):
+    """the bad ending; the good one as if it were the same up to the pose; its own start"""
+    c = [ending.credits(rom, k) for k in (0, 1)]
+    S, k = c[0]['steps'], c[0]['marks']
 
-    def part(a, b, name):
-        return dict(c, steps=S[a:b], name=name)
-    roll = Scene(rom, part(0, k['cong'] - 1, 'roll'))
-    cur, at = 0, -9                                 # (a pixel at a time, two pictures apart at the least: Names' halves)
-    for j, p in enumerate(roll.pics):
-        if 'roll' in p:
-            if p['roll'] > cur and j - at >= 2:
-                cur, at = cur + 1, j
-            p['roll'] = cur
-    cong = Scene(rom, part(k['cong'] - 1, k['pose'], 'cong'), midbg=False)
-    ob = m.objects([roll, cong])
-    code, cols = names_pal(c)
-    at = m.add(roll, ob=ob, npal=7, last=cols)
-    m.add(cong, ob=ob, base=m.pals, more=8 - len(m.pals))
-    m.add(Scene(rom, part(k['pose'], len(S), 'pose'), bgspr=(0x29F,), under=True), bands=True)
-    return at
-
-
-def bad_movie(rom):
+    def part(n, a, b, name):
+        return dict(c[n], steps=c[n]['steps'][a:b], name=name)
     m = Movie(rom)
     m.dark(6, True, [(0, 0x1F), 0x42])
     for p, n in zip(ending.pictures(rom, False), (2, 2, 1)):
@@ -1219,12 +1210,33 @@ def bad_movie(rom):
     for p in ending.falling(rom):
         m.add(Scene(rom, p))
     m.dark(30, False)
-    credits_part(m, rom, 0)
+    roll = Scene(rom, part(0, 0, k['cong'] - 1, 'roll'))
+    cur, at = 0, -9                                 # (a pixel at a time, two pictures apart at the least: Names' halves)
+    for j, p in enumerate(roll.pics):
+        if 'roll' in p:
+            if p['roll'] > cur and j - at >= 2:
+                cur, at = cur + 1, j
+            p['roll'] = cur
+    cong = Scene(rom, part(0, k['cong'] - 1, k['pose'], 'cong'), midbg=False)
+    ob = m.objects([roll, cong])
+    m.add(roll, ob=ob, npal=7, last=names_pal(c[0])[1])
+    m.add(cong, ob=ob, base=m.pals, more=8 - len(m.pals))
+    g = Movie(rom)
+    g.pics, g.scenes = list(m.pics), list(m.scenes)
+    for n, q in enumerate((m, g)):
+        q.add(Scene(rom, part(n, k['pose'], len(c[n]['steps']), 'pose'), bgspr=(0x29F,), under=True), bands=True)
     gm = ending.get_more(rom)
     gm['steps'][0]['snd'] = [(0, 1)]                # (GetMore: sound group 1)
     m.add(Scene(rom, gm))
     m.dark(4, False)
-    return m
+    g.dark(4, False, [(0, 1)])
+    i = Movie(rom)
+    i.dark(2, True, [(0, 0x20), 0x43])
+    for p, n in zip(ending.pictures(rom, True), (1, 1, 0)):
+        i.add(Scene(rom, p))
+        if n:
+            i.dark(n, False)
+    return m, g, i
 
 
 # ---- the records the player reads (src/mov.s)
@@ -1249,7 +1261,7 @@ def vpart(rec):
         if k in rec:
             f |= 8 << i
             out += bytes((rec[k],))
-    if 'bands' in rec:
+    if 'page' in rec:
         f |= 0x40
         out += bytes((rec['page'],))
     if rec['runs']:
@@ -1258,73 +1270,89 @@ def vpart(rec):
     return bytes((f,)) + out
 
 
-def encode(m, store, names=None, skips=()):
-    """the movie's records into the store -> the address of the first. skips: [(from, to, the ending seen first)]:
-    A from picture `from` on goes to picture `to`"""
-    pics = m.pics
-    recs, late, snaps, (chg, rolls) = schedule(pics, store, names, {t for _, t, _ in skips})
-    for q in late:
-        print('  late:', q)
-    main = [dict() for _ in recs]
-    for j, r in enumerate(recs):
-        if 'snd' in r:
-            main[j]['snd'] = r['snd']
-    if chg:
-        fst = {rolls[i]: j for j, r in enumerate(recs) if 'first' in r for i in [rolls.index(r['first'])]}
-        for i, r in enumerate(rolls):               # each roll's new tiles, copied before its first DMA
-            lo = fst[r - 8] + 8 if r - 8 in fst else chg[0] - 60
-            hi = fst[r]
-            if r - 8 in fst:
-                lo = max(lo, chg[rolls.index(r - 8)] + 1)
-            cp = list(names.copies[r])
-            j = hi
-            while cp:                               # (as late as there is room for: 16 at most a picture)
-                have = main[j].get('copy')
-                if have is None:
-                    main[j]['copy'] = (r, cp[:16])
-                    cp = cp[16:]
-                j -= 1
-                assert j >= lo or not cp, 'the names: roll %d, its tiles too late' % r
-            main[chg[i - 1] if i else chg[0] - 40]['map'] = r
-    # the ways to skip
-    bridges = []
-    for a, b, seen in skips:
-        last, smap = snaps[b]
-        first = dict(runs=[], scx=last['scx'], scy=last['scy'], wx=255)
-        for v in (0, 1):
-            bk, at = store.put(smap[v, :19].tobytes())
-            first['runs'].append((v, bk, at, 0x9800, 38))
-        out, cost = [first], VB
-        for r in recs[a:b]:
-            for q in r['runs']:
-                if q[1] < 0 or q[3] >= 0x9800:      # (the names' own; the maps)
-                    continue
-                c = C_RUN + C_BLK * q[4]
-                if cost + c > VB or len(out[-1]['runs']) > 22:
-                    out.append(dict(runs=[]))
-                    cost = C_REG
-                out[-1]['runs'].append(q)
-                cost += c
-        for k in ('bgp', 'obp', 'oam'):             # (as the picture before leaves them)
-            out.append(dict(runs=[]))
-            if last[k] is not None:
-                out[-1][k] = store.at[last[k]]
-        out[-1]['wx'] = last['wx']
-        bridges.append(out)
-    # the stream: banks of its own after the data
-    bank0 = next(i for i, (b, buf) in enumerate(store.banks) if not buf)
-    # (two passes: the addresses of the records jumped to first)
-    order = [(('p', j), r, main[j]) for j, r in enumerate(recs)]
-    for n, (a, b, seen) in enumerate(skips):
-        main[a]['skip'] = (('b', n, 0), 1 if seen else 2)
-        if b < len(recs):
-            main[b].setdefault('noskip', 1)
-        for i, r in enumerate(bridges[n]):
-            order.append((('b', n, i), r, dict(jump=(('p', b),)) if i == len(bridges[n]) - 1 else {}))
-    main[-1]['end'] = 1
-    for j, q in enumerate(main):
-        if 'noskip' in q and 'skip' not in q:
-            q['skip'] = (None, 0)
+def vram_at(recs, b, live):
+    """what the runs of the records before b have left in VRAM where a later picture needs it (the names' and the maps
+    left out) -> runs"""
+    has = {}
+    for r in recs[:b]:
+        for v, bk, src, dst, n in r['runs']:
+            if bk < 0 or dst >= 0x9800:
+                continue
+            for i in range(n):
+                has[v, dst + 16 * i] = (bk, src + 16 * i)
+    out = []
+    for (v, dst), (bk, src) in sorted(has.items()):
+        if (v, dst) not in live:
+            continue
+        o = out[-1] if out else None
+        if o and o[0] == v and o[1] == bk and o[3] + 16 * o[4] == dst and o[2] + 16 * o[4] == src and o[4] < 128:
+            o[4] += 1
+        else:
+            out.append([v, bk, src, dst, 1])
+    return [tuple(o) for o in out]
+
+
+def bridge(recs, snap, b, store):
+    """records that leave VRAM, the maps, palettes and objects as they are before picture b (from anywhere else)"""
+    last, smap, live = snap
+    first = dict(runs=[], scx=last['scx'], scy=last['scy'], wx=255, page=0, bands=None)
+    out = [first, dict(runs=[])]
+    for v in (0, 1):
+        bk, at = store.put(smap[v].tobytes())
+        out[v]['runs'].append((v, bk, at, 0x9800, 64))
+    cost = VB
+    for q in vram_at(recs, b, live):
+        q = list(q)
+        while q[4]:
+            n = min(q[4], (VB - cost - C_RUN) // C_BLK)
+            if n < min(q[4], 8) or len(out[-1]['runs']) > 22:
+                out.append(dict(runs=[]))
+                cost = C_REG
+                continue
+            out[-1]['runs'].append((q[0], q[1], q[2], q[3], n))
+            cost += C_RUN + n * C_BLK
+            q[2], q[3], q[4] = q[2] + 16 * n, q[3] + 16 * n, q[4] - n
+    for k in ('bgp', 'obp', 'oam'):                 # (as the picture before leaves them)
+        out.append(dict(runs=[]))
+        if last[k] is not None:
+            out[-1][k] = store.at[last[k]]
+    out[-1]['wx'] = last['wx']
+    return out
+
+
+class Reel:
+    """a movie's records: r (its V-Blanks), main (what comes before each), snaps"""
+
+    def __init__(self, m, store, names=None, snaps=()):
+        self.pics = m.pics
+        self.r, late, self.snaps, (chg, rolls) = schedule(m.pics, store, names, set(snaps))
+        for q in late:
+            print('  late:', q)
+        self.main = main = [dict() for _ in self.r]
+        for j, r in enumerate(self.r):
+            if 'snd' in r:
+                main[j]['snd'] = r['snd']
+        if chg:
+            fst = {r['first']: j for j, r in enumerate(self.r) if 'first' in r}
+            for i, r in enumerate(rolls):           # each roll's new tiles, copied before its first DMA
+                lo = fst[r - 8] + 8 if r - 8 in fst else chg[0] - 60
+                hi = fst[r]
+                if r - 8 in fst:
+                    lo = max(lo, chg[rolls.index(r - 8)] + 1)
+                cp = list(names.copies[r])
+                j = hi
+                while cp:                           # (as late as there is room for: 16 at most a picture)
+                    if 'copy' not in main[j]:
+                        main[j]['copy'] = (r, cp[:16])
+                        cp = cp[16:]
+                    j -= 1
+                    assert j >= lo or not cp, 'the names: roll %d, its tiles too late' % r
+                main[chg[i - 1] if i else chg[0] - 40]['map'] = r
+
+
+def stream(order, store, names):
+    """[(key, V-Blank's part, what comes before)] -> the store's banks after the data; the addresses by key"""
+    bank0 = max(i for i, (b, buf) in enumerate(store.banks) if buf) + 1
 
     def build(addr):
         banks, where = [bytearray()], {}
@@ -1343,15 +1371,15 @@ def encode(m, store, names=None, skips=()):
                 f |= 4
                 rr = mp['map']
                 o += (rr + Y0).to_bytes(2, 'little') + bytes((NAMES_AT[rr & 1] & 255, NAMES_AT[rr & 1] >> 8))
-            if 'skip' in mp:
+            if 'skip' in mp:                        # (0 no more; to where in the bad ending, in the good one)
                 f |= 8
-                k, c = mp['skip']
-                b, a = addr.get(k, (0, 0))
-                o += bytes((c, b, a & 255, a >> 8))
-            if 'jump' in mp:
+                c, k = mp['skip']
+                o += bytes((c,)) + b''.join(bytes((b, a & 255, a >> 8)) for b, a in (addr.get(q, (0, 0)) for q in k))
+            if 'jump' in mp:                        # (the second: in the good ending only)
                 f |= 16
-                b, a = addr.get(mp['jump'][0], (0, 0))
-                o += bytes((b, a & 255, a >> 8))
+                k, good = mp['jump']
+                b, a = addr.get(k, (0, 0))
+                o += bytes((good, b, a & 255, a >> 8))
             if r.get('bands'):
                 f |= 64
                 b, a = r['bands']
@@ -1363,6 +1391,7 @@ def encode(m, store, names=None, skips=()):
             if len(banks[-1]) + len(d) + 2 > 0x4000:
                 banks[-1].append(0)                 # (0: on in the next bank)
                 banks.append(bytearray())
+                assert store.banks[bank0 + len(banks) - 1][0] == store.banks[bank0 + len(banks) - 2][0] + 1
             where[key] = (store.banks[bank0 + len(banks) - 1][0] & 255, 0x4000 + len(banks[-1]))
             banks[-1] += bytes((len(d),)) + d
         return banks, where
@@ -1371,15 +1400,16 @@ def encode(m, store, names=None, skips=()):
     assert a2 == addr
     for i, b in enumerate(banks):
         store.banks[bank0 + i][1][:] = b
-    print('  records: %d in %d banks; the most runs %d' % (len(order), len(banks), max(len(r['runs']) for r in recs)))
-    return addr['p', 0], recs, addr
+    print('  records: %d in %d banks (from %d); the most runs %d' % (
+        len(order), len(banks), store.banks[bank0][0], max(len(r['runs']) for _, r, _ in order)))
+    return addr
 
 
 def names_data(names, store):
     """the names' rows (16 bytes each from a bank's start) and tiles -> their first banks (low bytes)"""
     r = []
     for data in (b''.join(names.rows.get(y, bytes(10)).ljust(16, b'\0') for y in range(max(names.rows) + 1)), b''.join(names.tiles)):
-        i = next(i for i, (b, buf) in enumerate(store.banks) if not buf)
+        i = next(i for i, (b, buf) in enumerate(store.banks) if not buf and b > 336)       # (after the single banks)
         r.append(store.banks[i][0] & 255)
         for o in range(0, len(data), 0x4000):
             assert store.banks[i][0] & 255 == r[-1] + o // 0x4000 and not store.banks[i][1]
@@ -1389,14 +1419,43 @@ def names_data(names, store):
 
 
 def build(rom, banks):
-    """the movies -> {bank: data}, the names for the assembler"""
+    """the movies -> {bank: data}, the names for the assembler. The good ending: its three pictures, then the bad one's
+    records from the credits on (the same but the pose), its own again from shortly before the pose"""
     store = Store(banks)
-    m = bad_movie(rom)
+    m, g, gi = endings(rom)
     c = ending.credits(rom, 0)
     names = Names(c['strip'], names_pal(c)[0], max(s['roll'] for s in c['steps'] if 'roll' in s))
-    at = {n: a for n, a, b in m.scenes}
-    end = {n: b for n, a, b in m.scenes}
     rb, tb = names_data(names, store)
-    (b, a), _, _ = encode(m, store, names, [(at['roll'] + 400, at['cong'], True), (at['getmore'] + 120, at['getmore'] + 238, False)])
-    print('movies: %d KB in %d banks' % (store.size() // 1024, sum(1 for b_, q in store.banks if q)))
-    return {b_: bytes(q) for b_, q in store.banks if q}, dict(MV_BADB=bytes((b, a & 255, a >> 8)), MV_ROWB=rb, MV_TILB=tb)
+    at = {n: a for n, a, b in m.scenes}
+    roll, cong, get = at['roll'], at['cong'], at['getmore']
+    join = roll - 60                                # (the black before the credits)
+    bad = Reel(m, store, names, (join, cong, get + 238))
+    good = Reel(g, store, names, (cong,))
+    intro = Reel(gi, store)
+    fork = next(j for j in range(len(m.pics)) if bad.r[j] != good.r[j] or bad.main[j] != good.main[j])
+    assert roll + 400 < fork <= at['pose'], 'movie: the good ending leaves the bad one at %d' % fork
+    br = {}
+    own = 'cg' if fork <= cong else 'cb'
+    for n, (r, b) in dict(cb=(bad, cong), cg=(good, cong), g=(bad, get + 238), r=(bad, join)).items():
+        br[n] = bridge(r.r, r.snaps[b], b, store)
+    to = dict(cb=('b', cong), cg=('g', cong), g=('b', get + 238), r=('b', join))
+    bad.main[roll + 400]['skip'] = 1, [('cb', 0), (own, 0)]
+    for r in (bad, good):
+        r.main[cong]['skip'] = 0, [None, None]
+    bad.main[get + 120]['skip'] = 2, [('g', 0), ('g', 0)]
+    bad.main[get + 238]['skip'] = 0, [None, None]
+    for r in (bad, good):
+        r.main[-1]['end'] = 1
+    bad.main[fork - 1]['jump'] = ('g', fork), 1
+    print('  bridges:', {k: len(v) for k, v in br.items()})
+    order = [(('b', j), q, h) for j, (q, h) in enumerate(zip(bad.r, bad.main))]
+    order += [(('g', j), q, h) for j, (q, h) in enumerate(zip(good.r, good.main)) if j >= fork]
+    order += [(('i', j), q, h) for j, (q, h) in enumerate(zip(intro.r, intro.main))]
+    for k in ('r', 'g') + (('cb', 'cg') if own == 'cg' else ('cb',)):
+        for i, q in enumerate(br[k]):
+            order.append(((k, i), q, dict(jump=(to[k], 0)) if i == len(br[k]) - 1 else {}))
+    addr = stream(order, store, names)
+    print('movies: %d KB in %d banks, the last %d; the good ending leaves the bad one %d pictures before the pose' % (
+        store.size() // 1024, sum(1 for b_, q in store.banks if q), max(b_ for b_, q in store.banks if q), at['pose'] - fork))
+    t = b''.join(bytes((b, a & 255, a >> 8)) for b, a in (addr['b', 0], addr['i', 0]))
+    return {b_: bytes(q) for b_, q in store.banks if q}, dict(MV_LISTB=t, MV_ROWB=rb, MV_TILB=tb)

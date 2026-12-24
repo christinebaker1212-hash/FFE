@@ -3,8 +3,8 @@
 ; picture: what its V-Blank does (the OAM page, palettes, scroll, copies to VRAM: tiles ahead of time, the map with its
 ; picture) and what comes before it here (sounds, the credits' names: tiles into their buffers, the window's map).
 ;   length (0: on in the next bank), F: bit 0 sounds (count, numbers), 1 tiles (count, WRAM bank, address high, (slot,
-;   tile (2)) each), 2 the window's map (row (2), address), 3 the way to skip (kind, bank, address), 4 a jump
-;   (bank, address), 5 the end, 6 the palettes by rows (bank, address, page); then the V-Blank's part: V: bit 0 OAM (bank (2), page), 1 / 2 BG / OBJ palettes (bank
+;   tile (2)) each), 2 the window's map (row (2), address), 3 the way to skip (kind; bank, address for the
+;   bad ending, for the good one), 4 a jump (1: in the good ending only; bank, address), 5 the end, 6 the palettes by rows (bank, address, page); then the V-Blank's part: V: bit 0 OAM (bank (2), page), 1 / 2 BG / OBJ palettes (bank
 ;   (2), address), 3 / 4 / 5 SCX / SCY / WX, 6 the palettes by rows' page (0: none), 7 copies (count, 7 bytes each: bank, bit 0 its bit 8, bit 1 VRAM bank,
 ;   bit 7 from WRAM; the four address bytes; blocks less 1)
 
@@ -28,9 +28,15 @@ MV_BLEN    = 16 * 18 + 2 + 1
 section bank MOVB, $4000
 ; the endings (game.s .clear, after Last Utopia): no way back; the movie, seen (SetSeenBadEnd, SaveConfigData), then the
 ; SEGA screen (Game_End)
-mv_end:     xor a
+mv_end:     ld a, 0
             call mv_play
             ld b, 1
+            jr mv_over
+; ... after Chaotic Space (SetSeenGoodEnd)
+mv_good:    ld a, 1
+            call mv_play
+            ld b, 2
+mv_over:
             ld hl, mv_seen
             ld a, SAVEB
             call far_call
@@ -94,7 +100,14 @@ mv_play:    ld [mv_kd], a
             ld [mv_sk], a
             ld [mv_bp], a
             ldh [rIF], a
-            ld hl, MV_BAD
+            ld a, [mv_kd]                   ; (its first record)
+            ld hl, MV_LIST
+            ld c, a
+            add a, a
+            add a, c
+            ld c, a
+            ld b, 0
+            add hl, bc
             ld de, mv_bk
             ld bc, 3
             call memcpy
@@ -130,16 +143,39 @@ mv_play:    ld [mv_kd], a
             bit 3, a
             jr z, .nk
             ld de, mv_sk
-            ld b, 4
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [mv_kd]                   ; (the good ending's: the second)
+            and a
+            jr z, .k0
+            inc hl
+            inc hl
+            inc hl
+.k0:        ld b, 3
 .k:         ld a, [hl+]
             ld [de], a
             inc e
             dec b
             jr nz, .k
+            ld a, [mv_kd]
+            and a
+            jr nz, .nk
+            inc hl
+            inc hl
+            inc hl
 .nk:        ld a, [mv_f]
             bit 4, a
             jr z, .nj
-            ld de, mv_bk
+            ld a, [mv_kd]
+            cp [hl]                         ; (0 always, 1 in the good ending)
+            inc hl
+            jr nc, .j0
+            inc hl
+            inc hl
+            inc hl
+            jr .nj
+.j0:        ld de, mv_bk
             ld b, 3
 .j:         ld a, [hl+]
             ld [de], a
@@ -602,5 +638,5 @@ mv_pal:     ld a, [hl+]
             pop hl
             ret
 mv_ram_end:
-MV_BAD:     incbin_bytes MV_BADB
+MV_LIST:    incbin_bytes MV_LISTB
 mv_code_end:

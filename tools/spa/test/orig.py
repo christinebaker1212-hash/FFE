@@ -93,7 +93,7 @@ class Port:
         self.e, self.R, self.rom = Emu(rom), ram(rom), rom
         e, R = self.e, self.R
         e.start()
-        e.P(0, R['cur_level'], '%02X' % ((level - 1) % 13))     # the level loaded anew (as same.py)
+        e.P(0, R['cur_level'], '%02X' % ((level - 1) & 255))     # the level loaded anew (as same.py)
         e.P(0, R['lvl_state'], '04')
         for i in range(300):                        # (the load: the level's time back at 0)
             e.f(1)

@@ -14,7 +14,7 @@ class Run:
     def __init__(self, rom, lv):
         self.e, self.R = Emu(rom), ram(rom)
         self.e.start()
-        self.e.P(0, self.R['cur_level'], '%02X' % ((lv - 1) % 13))      # the level loaded anew: its first step is step 1
+        self.e.P(0, self.R['cur_level'], '%02X' % ((lv - 1) & 255))      # the level loaded anew: its first step is step 1
         self.e.P(0, self.R['lvl_state'], '04')
         idle, t = 0, self.e.r(self.R['fc_tick'], 1)[0]
         for i in range(2000):
