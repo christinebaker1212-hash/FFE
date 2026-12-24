@@ -2,8 +2,8 @@
 ; The NGPC draws a boss as a tile map on scroll plane 1 over the arena on plane 2; the GBC has one
 ; background, so the cells the boss's map covers get tiles of their own (VRAM bank 1, slots kept for
 ; the boss from the level's start: boss.s bo_lvl), made here each step from the boss's pixels at its
-; sub-cell offset (tools/spa/boss.py: strips of its pixels in each boss palette's colour numbers,
-; and for each offset the list of the cells holding boss pixels: place, palette, strip rows) over the
+; sub-cell offset (tools/spa/boss.py: for each offset the list of the cells holding boss pixels, place and
+; palette, and their tiles in that palette's colour numbers) over the
 ; arena's cell in that boss palette (boss.py: each arena cell in each boss palette, the area's grid
 ; of them). The map mirror's
 ; entries under the boss are swapped for the boss's tiles (the old ones saved and put back next
@@ -159,9 +159,6 @@ bw_build:
             ld [bw_clq.ca + 1], a
             ld a, [bw_cb]
             ld [bw_clq.cb + 1], a
-            ld a, [D_PCL]
-            dec a
-            ld [.pc + 1], a
             ld a, [bw_cx0]
             ld [.cx + 1], a
             ld a, [bw_cy0]
@@ -207,26 +204,11 @@ bw_build:
 .sc:        jr .in                          ; (patched to cp n with bw_clip: outside the region: the next one)
             call bw_clq
             jr nc, .adv
-.in:                                        ; (column, attribute, the strip; a column from D_PCL on: the
-.pc:        ld a, 0                         ;   frame's own strips, bw_fo on; patched: D_PCL - 1)
-            cp [hl]
+.in:        inc hl                          ; (column, attribute)
             inc hl
-            inc hl
-            ld a, [hl+]
-            ld c, a
-            ld a, [hl+]
-            ld b, a                         ; BC = its 8 rows in its palette's strip
-            jr nc, .nf
-            ld a, [bw_fo]
-            add a, c
-            ld c, a
-            ld a, [bw_fo + 1]
-            adc a, b
-            ld b, a
-.nf:        ld a, [hl+]                     ; 3 P | P << 4; bit 7: all of it the boss, no arena: its tile as
+            ld a, [hl+]                     ; 3 P | P << 4; bit 7: all of it the boss, no arena: its tile as
             bit 7, a                        ;   made at build time (boss.py: the step's tiles in ROM, boss.s
             jr nz, .adv                     ;   bw_tup), as for a cell over its palette's colour 0
-            push bc
             ld c, a
             ld a, [bw_gok]                  ; (the map not all inside the grid: none either)
             and a
@@ -306,9 +288,9 @@ bw_build:
             add hl, hl
             ld a, c
             and $0F
-            add a, low(BW_AP)
+.apl:       add a, low(BW_AP)               ; (patched without an arena of several colours: D_AE)
             ld c, a
-            ld b, high(BW_AP)
+.aph:       ld b, high(BW_AP)
             ld a, [bc]
             ld [.ab + 1], a
             inc c
@@ -320,12 +302,14 @@ bw_build:
             adc a, h
             ld h, a
             push hl
-            ld a, [bw_stb]                  ; (the strip's bank: the grid's is mapped)
-            call bw_map
-            ld hl, sp + 4                   ; the strip into the tile's place, then over it: low = boss low |
-            ld a, [hl+]                     ;   (arena low & ~boss high), high = boss high | (arena high &
-            ld h, [hl]                      ;   ~boss low): the arena's pixel where the boss has colour 0
+            ld a, [bw_tq]                   ; its tile as made at build time (bw_fo + DE) into its place, then
+            call bw_map                     ;   over it: low = boss low | (arena low & ~boss high), high = boss
+            ld a, [bw_fo]                   ;   high | (arena high & ~boss low): the arena's pixel where the
+            add a, e                        ;   boss has colour 0
             ld l, a
+            ld a, [bw_fo + 1]
+            adc a, d
+            ld h, a
             call bw_c16
 .ab:        ld a, 0
             ldh [cur_rb], a
@@ -392,7 +376,6 @@ bw_build:
             pop hl
 .pl2:       inc hl
             inc hl
-            pop bc
 .adv:       ld a, e                         ; the next tile's place
             add a, 16
             ld e, a
@@ -426,7 +409,7 @@ bw_build:
             add a, c
             ld c, a                         ; C = the tile
 .s0:        call bw_sk0
-            ld a, low(BW_L0)
+.lsa:       ld a, low(BW_L0)                ; (patched without an arena of several colours: BW_L1)
             ld [.sv + 1], a
             ld a, high(BW_L0)
             ld [.sv + 2], a
@@ -495,9 +478,7 @@ bw_build:
             jr .dead
 .skp:       call bw_sk1
             inc hl
-.dead:      inc hl                          ; (attribute, strip address)
-            inc hl
-            inc hl
+.dead:      inc hl                          ; (the attribute)
             ld a, [hl+]
             add a, a
             jr c, .af
@@ -506,7 +487,7 @@ bw_build:
 .af:        inc c
             jr .ap
 .fin:       ld a, [.sv + 1]                  ; the records: (the list's end - BW_L0) / 4
-            sub low(BW_L0)
+.lsb:       sub low(BW_L0)                  ; (patched as .lsa)
             ld l, a
             ld a, [.sv + 2]
             sbc high(BW_L0)
@@ -547,8 +528,6 @@ bw_clq:     ld a, b                         ; (the region patched by bw_build fo
 .cb:        cp 0
             ret c
 .out:       inc hl
-            inc hl
-            inc hl
             inc hl
             ld a, [hl+]
             add a, a
@@ -632,8 +611,6 @@ bw_cnt:     push bc
             call bw_clq
             jr nc, .r
 .in:        inc hl
-            inc hl
-            inc hl
             inc hl
             ld a, [hl+]
             bit 7, a

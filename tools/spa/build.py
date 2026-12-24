@@ -745,8 +745,8 @@ def _level_banks(rom, index, bank0):
             return bytes([k - 1000, a & 255, a >> 8])
         d = bd['dir']
         hdr[0xF00:0x1000] = bytes(0x100)
-        hdr[0xF00:0xF10] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], d['SR'],
-                                  d['nl'], d['bid'], d['nmax'], d['pcl'], d['ps'] & 255, d['ps'] >> 8])
+        hdr[0xF00:0xF10] = bytes([1, d['W'], d['H'], d['CW'], d['CH'], d['A'], d['C'], d['K'], d['NP'], bd.get('picq', 0),
+                                  d['psz'] >> 4, d['bid'], d['nmax'], d['frames'], d['nsq'], 1 if d['share'] else 0])
         n = d['NP'] * 8
         hdr[0xF10:0xF10 + n] = d['pals'][:n]
         hdr[0xF50:0xF50 + n] = d['pals'][n:]
@@ -754,7 +754,12 @@ def _level_banks(rom, index, bank0):
         for f in d['flips']:                         # (bank, address) records: the level_banks relocation
             for sx in range(8):
                 o = 0xF90 + 3 * (8 * f + sx)
-                hdr[o:o + 3] = put('st%d%d' % (f, sx), 1, bd['rel%d%d' % (f, sx)])
+                if f and d['share']:                 # (the mirror image's lists: 16 on in the block of (8 - sx) & 7)
+                    p = 0xF90 + 3 * (-sx & 7)
+                    v = (hdr[p + 1] | hdr[p + 2] << 8) + 16
+                    hdr[o:o + 3] = bytes([hdr[p], v & 255, v >> 8])
+                else:
+                    hdr[o:o + 3] = put('st%d%d' % (f, sx), 1, bd['rel%d%d' % (f, sx)])
         for j, blob in enumerate(bd['tq']):          # the step's tiles in ROM (boss.py 'tq', bow.s bw_tup): banks of
             k = 1000 + len(free)                     #   their own, one after the other (D_TQB, D_TQQ)
             free[k] = 0x4000
@@ -762,6 +767,12 @@ def _level_banks(rom, index, bank0):
             if j == 0:
                 hdr[0xFE2] = k - 1000
         hdr[0xFE3] = bd['tqq']
+        for j, blob in enumerate(bd.get('pics', [])):    # (more pictures: D_PQB, D_PQQ)
+            k = 1000 + len(free)
+            free[k] = 0x4000
+            banks[k] = bytearray(blob)
+            if j == 0:
+                hdr[0xFC0] = k - 1000                #   (D_PQB: moved with the records, level_banks)
         if 'gc' in bd:                               # an arena of several colours (boss.py): D_AE P = the error
             ap = {}                                  #   table 'er P'; D_GC = the table of the 'ae P_z' after the
             for j in range(d['NP']):                 #   grid and the classes' colours; D_GCF on; D_NUM
@@ -779,6 +790,7 @@ def _level_banks(rom, index, bank0):
             hdr[0xFC6:0xFC9] = g = put('gr')
             for j in range(d['NP']):
                 hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
+            hdr[0xFC1:0xFC3] = bytes([16 * d['nae'] & 255, 16 * d['nae'] >> 8])      # (D_MIR: the mirrored ones after)
         hdr[0xFDB:0xFDB + d['NP']] = d['own']         # (D_OWN: each boss palette's NGPC slot)
         hdr[0xFE8:0xFEF] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'] & 255,
                                   d['GH'], d['GW'] >> 8])
@@ -1606,6 +1618,11 @@ def main():
     a = r.labels['bow_rom'] - 0x4000
     bb = bytearray(banks[BOSSB])
     bb[a:a + len(bow)] = bow
+    a = r.labels['bow_pt'] - 0x4000                  # (boss.s bo_init: without an arena of several colours)
+    for k in ('apl', 'aph', 'lsa', 'lsb'):
+        x = BOW_LABELS['bw_build.' + k] + 1
+        bb[a:a + 2] = bytes([x & 255, x >> 8])
+        a += 3
     banks[BOSSB] = bb
     b1 = bytearray(banks[1]) + bytes(0x4000 - len(banks[1]))
     assert not any(b1[TAB - 0x4000:]), 'bank 1 code runs into the tables at $%04X' % TAB

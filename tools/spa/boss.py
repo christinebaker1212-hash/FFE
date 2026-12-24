@@ -20,16 +20,21 @@ import os
 from collections import Counter
 
 BOSSLIST = 0x3A0663 - 0x200000                  # BossObjPtrList (7 structures; 3 is Knuckles, no map)
-LEVEL_BOSS = {1: 0, 3: 1, 5: 2, 11: 5}                            # (the bosses written so far; all: 1: 0, 3: 1, 5: 2, 9: 4, 11: 5, 12: 6)
+LEVEL_BOSS = {1: 0, 3: 1, 5: 2, 11: 5, 12: 6}   # (3: Knuckles and 4: Silver Sonic have no map)
 LVLOBJLIST = 0x19F796                           # LvlObjList (13 levels)
 TILE0 = 0x17C                                   # LoadBossTiles: the boss's tiles from VRAM tile $17C
 # the area round the boss's entry (level px, Y bottom-up) whose cells stay on the arena's palettes and
 # get the boss's arena tables: the camera's view during the fight (DoBossCam_X / Y) and every place the
 # boss's map can cover, with a margin
-ARENA_K = {11: 3}                       # (the arena's palettes; the others 4: 8 less these are the boss's)
+ARENA_K = {11: 3, 12: 3}                       # (the arena's palettes; the others 4: 8 less these are the boss's)
 DYN_ARENA = {0, 2}                               # (bosses over an arena of several colours: the boss palettes'
                                                 # colour 0 follows the arena under the boss: bow.s bw_col0)
-AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32), 5: (130, 500, 0, 200)}
+AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32), 5: (130, 500, 0, 200), 6: (-128, 128, -40, 160)}
+MARGIN = {6: 20}                                # (cells beyond the view's sides and below it: the boss leaves it there)
+FREE = {6: ((0xDDC, 1.5),)}                     # (the arena's colours beside colour 0 seen in a boss's edge cells: pal_search)
+
+
+REV8 = bytes(int('{:08b}'.format(v)[::-1], 2) for v in range(256))
 
 
 def rgb555(c12):
@@ -74,10 +79,30 @@ class Boss:
         self.dead = {d - 16: rom.palette(p) for d, p in rom.pal_list(rom.ptr(s + 18))}
 
     frames = 1                                  # (a boss's map has one picture, and its mirror image)
-    pcl = 255
+
+    def __new__(cls, rom, bid):
+        return object.__new__(Utopia if bid == 6 else Boss)
 
     def image(self, flip=False, frame=0):
         return map_image(self.ents, self.w, self.h, self.tiles, TILE0, flip)
+
+
+class Utopia(Boss):
+    """Last Utopia's: seven maps with their own tiles, 0 its normal one, 1-6 as it turns (boss_last_utopia.c
+    Boss6_LoadTiles: the tables of the maps and of the tiles; at one height only: pic_sy, the Y offset in the cells)"""
+    npic, pic_sy = 7, 3
+    MAPS, TILES = 0x3A54D6 - 0x200000, 0x3A54F2 - 0x200000
+
+    def image(self, flip=False, frame=0):
+        if not hasattr(self, 'im'):
+            self.im = {}
+        if (flip, frame) not in self.im:
+            r = self.rom
+            m = r.ptr(self.MAPS + 4 * frame)
+            assert (r.b[m], r.b[m + 1]) == (self.w, self.h)
+            self.im[flip, frame] = map_image([r.u16(m + 4 + 2 * i) for i in range(self.w * self.h)], self.w, self.h,
+                                             r.tile_data(r.ptr(self.TILES + 4 * frame)), TILE0, flip)
+        return self.im[flip, frame]
 
 
 def map_image(ents, w, h, tiles, tile0, flip=False):
@@ -164,16 +189,21 @@ def plane_sky(tri):
 
 
 def plane_pals(b, n):
-    """the plane's n palettes (3 colours each, colour 0 the sky's): its own six lines have white in three only, so most
+    return pal_search(b, n, plane_sky)
+
+
+def pal_search(b, n, sky, more=()):
+    """the plane's (and Last Utopia's boss's: also the colours `more`) n palettes (3 colours each, colour 0 the sky's): its own six lines have white in three only, so most
     cells on its edge could show the blue or the white, not both. The n triples of its colours that draw its cells at
     every offset, with the sky beside them, closest (a local search)"""
     from itertools import combinations
-    cols = sorted({c for l in {p[0] for f in range(b.frames) for row in b.image(frame=f) for p in row if p}
-                   for c in b.lines[l]})
+    npic = getattr(b, 'npic', b.frames)
+    cols = sorted({c for l in {p[0] for f in range(npic) for row in b.image(frame=f) for p in row if p}
+                   for c in b.lines[l]} | set(more))
     use = Counter()                             # (a cell's colours, its free pixels) -> how often
-    for f in range(b.frames):
+    for f in range(npic):
         im = b.image(frame=f)
-        for sy in range(8):
+        for sy in range(8) if f < b.frames else (b.pic_sy,) * 2:
             for sx in range(8):
                 for cr in range(b.h + 1):
                     for cc in range(b.w + 1):
@@ -185,7 +215,7 @@ def plane_pals(b, n):
                         if n1:
                             use[(tuple(sorted(n1.items())), 64 - sum(n1.values()))] += 1
     tris = list(combinations(cols, 3))
-    err = {t: [w * (sum(k * min(dist(c, q) for q in t) for c, k in px) + nf * plane_sky(t))
+    err = {t: [w * (sum(k * min(dist(c, q) for q in t) for c, k in px) + nf * sky(t))
                for (px, nf), w in use.items()] for t in tris}
 
     def total(s):
@@ -276,15 +306,19 @@ def boss_data(L, li, cell_id):
         b = Boss(rom, bid)
     else:
         return {}
-    NF, PCL = b.frames, b.pcl
-    for row in [r for f in range(NF) for r in b.image(frame=f)]:                       # (a line its list does not load: the level's plane-1 line)
+    NF = b.frames
+    free_cost = plane_sky if li == PLANE_LEVEL else None
+    if bid in FREE:                             # (the arena's other colours at the map's edge)
+        free_cost = lambda t: sum(w * min(dist(c, q) for q in t) for c, w in FREE[bid])
+    allp = range(getattr(b, 'npic', NF))
+    for row in [r for f in allp for r in b.image(frame=f)]:                       # (a line its list does not load: the level's plane-1 line)
         for p in row:
             if p and p[0] not in b.lines:
                 b.lines[p[0]] = [c & 0xFFF for c in L.p1[p[0]]]     # (without convert.py's cycle tags)
                 b.dead.setdefault(p[0], b.lines[p[0]])
     K = L.arena_k
     NP = 8 - K
-    used = Counter(p[0] for f in range(NF) for row in b.image(frame=f) for p in row if p)
+    used = Counter(p[0] for f in allp for row in b.image(frame=f) for p in row if p)
     lines = [l for l, _ in used.most_common()]
     lidx = {l: i for i, l in enumerate(lines)}
     acol = band_colour(L, li, b)
@@ -294,6 +328,14 @@ def boss_data(L, li, cell_id):
     if li == PLANE_LEVEL:                       # (palettes for its cells over the clouds: plane_pals)
         pals = [[acol] + list(p) for p in plane_pals(b, NP)]
         deads = [list(p) for p in pals]
+    if bid in FREE:
+        pals = [[acol] + list(p) for p in pal_search(b, NP, free_cost, [c for c, _ in FREE[bid]])]
+        hit = {}                                # (hit: each colour as its lines' lists change it)
+        for l in lines:
+            for c, d in zip(b.lines[l], b.dead.get(l, b.lines[l])):
+                assert hit.setdefault(c, d) == d, 'the hit palettes'
+        deads = [[p[0]] + [hit.get(c, c) for c in p[1:]] for p in pals]
+        plines = [-1] * NP                      # (none is one of its lines)
     while len(pals) < NP:                       # (spare palettes: copies of the most used line)
         pals.append(list(pals[0]))
         deads.append(list(deads[0]))
@@ -376,11 +418,14 @@ def boss_data(L, li, cell_id):
         out['nt'] = len(num)
     else:
         for P in range(NP):
-            out['ae%d' % P] = bytes(ent[P])
+            out['ae%d' % P] = bytes(ent[P]) + (bytes(REV8[v] for v in ent[P]) if NF == 1 else b'')      # (then mirrored)
         plain = {k for k, n in num.items() if not any(any(ent[P][16 * n:16 * n + 16]) for P in range(NP))}
     gx0, gx1 = min(c[0] for c in area), max(c[0] for c in area)
     gy0, gy1 = min(c[1] for c in area), max(c[1] for c in area)
     GW, GH = gx1 - gx0 + 1, gy1 - gy0 + 1
+    m = MARGIN.get(bid, 0)
+    gx0, GW, GH = gx0 - m, GW + 2 * m, GH + min(m, 9)
+    assert gx0 >= 0
     assert GW <= 4095 and GH <= 255 and GW * GH <= 0x4000 - 64 - (16 + 144 if dyn else 0)
     # the grid: arena cell numbers; $FE (an arena of several colours: $F0 + its class) a cell all of its main
     # colour, $FF outside
@@ -394,118 +439,99 @@ def boss_data(L, li, cell_id):
             tb[2 * n:2 * n + 2] = bytes([v & 255, v >> 8])
         out['gc'] = len(out['gr']) + 16
         out['gr'] = out['gr'] + bytes(tb)
-    # for each flip and sub-cell X offset a block (in one bank): 8 pointers (by the Y offset) to the
-    # lists of the cells holding boss pixels, the lists, then the strips: for each boss palette, the
-    # map's pixels as that palette's colour numbers by cell column (CW) and pixel row (SR: 8 rows of
-    # margin above and below).
-    # A list's record: cell row (the end: $FF), cell column, the cell's attribute (boss palette K + P,
-    # VRAM bank 1, counted), the address of its 8 rows in its palette's strip, 3 P (bit 7: all of the
-    # cell is the boss: no arena under it), and when not all boss the cell's place in the grid
-    # (row * GW + column). The addresses are relative to the block (out['rel...']: where they are).
-    # (a map with frames, the plane: one block per X offset, the cell lists for all its frames, the strips of
-    # the columns before PCL once, then those from PCL on for each frame: the compositor adds the frame's
-    # offset PS to a record's strip address when its column is PCL or more)
-    NCP = max(0, CW - PCL) if NF > 1 else 0     # (the frames' own columns)
-    NCB = CW - NCP
-    SSZ = NCB * SR * 2
-    PS = NP * NCP * SR * 2
+    # the step's tiles as made when the arena under them is their palette's colour 0 ('tq'): for each picture, sub-cell
+    # X and Y offset the cells holding boss pixels, one after the other; and for each picture and X offset a block of
+    # their lists: 8 pointers (by the Y offset), then the lists. A list's record: cell row (the end: $FF), cell column,
+    # the cell's attribute (boss palette K + P, VRAM bank 1, counted), 3 P | P << 4 (bit 7: all of the cell is the
+    # boss: no arena under it), and when not all boss the cell's place in the grid (row * GW + column). The pointers
+    # are relative to the block (out['rel...']: where they are).
+    # The mirror image: the same tiles turned by the attribute (its X offset sx: those of (8 - sx) & 7, the columns
+    # from the other side), its own lists after the others in the same block, the arena's cells mirrored to match
+    # (after the others in each 'ae'). Not over an arena of several colours (pictures of its own there).
+    # A map with frames (the plane): the lists for all its frames, the tiles for each.
     flips = (0, 1) if NF == 1 else (0,)
-    NFR = NF if NCP else 1                      # (the step's tiles in ROM, 'tq': by frame or by flip)
+    share = NF == 1 and not dyn
     seqs = {}
     rmps = [{l: remap(l, P) for l in lines} for P in range(NP)]
-    for f in flips:
+
+    def cells_at(imgs, sx, sy):
+        """the cells of the pictures imgs at an offset: (row, column, P, all boss, most boss pixels, its tiles)"""
+        recs = []
+        for cr in range(CH):
+            for cc in range(CW):
+                pxs = []
+                for img in imgs:
+                    px = []
+                    for y in range(8):
+                        for x in range(8):
+                            iy, ix = cr * 8 + y - sy, cc * 8 + x - sx
+                            if 0 <= iy < H * 8 and 0 <= ix < W * 8 and img[iy][ix]:
+                                px.append(img[iy][ix])
+                    pxs.append(px)
+                if not any(pxs):
+                    continue
+                allpx = [q for px in pxs for q in px]
+                nf = sum(64 - len(px) for px in pxs) if free_cost else 0
+                P = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
+                                                     for l, v in allpx) + nf * free_cost(pals[P][1:]) if nf else
+                                                  sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]]) for l, v in allpx), P))
+                full = all(len(px) == 64 for px in pxs)
+                tl = []
+                for img in imgs:
+                    rows = []
+                    for y in range(8):
+                        row = []
+                        for x in range(8):
+                            iy, ix = cr * 8 + y - sy, cc * 8 + x - sx
+                            q = img[iy][ix] if 0 <= iy < H * 8 and 0 <= ix < W * 8 else None
+                            row.append(rmps[P][q[0]][q[1]] if q else 0)
+                        rows.append(row)
+                    tl.append(gb_tile_rows(rows))
+                recs.append((cr, cc, P, full, max(len(px) for px in pxs), tl))
+        if share:                               # (those with the arena under them first, 56 at most: BW_BUF)
+            part = [r for r in recs if not r[3]]
+            if len(part) > 56:
+                drop = sorted(part, key=lambda r: r[4])[:len(part) - 56]
+                part = [r for r in part if r not in drop]
+            recs = part + [r for r in recs if r[3]]
+        return recs
+
+    def cell_list(recs, sx, mirror):
+        """the list for the cells; mirror: for the mirror image (shown at the X offset (8 - sx) & 7)"""
+        d = bytearray()
+        for cr, cc, P, full, most, _ in recs:
+            if mirror:
+                cc = (W if sx == 0 else CW) - 1 - cc
+            d += bytes([cr, cc, (K + P) | 0x18 | (0x20 if mirror else 0), 3 * P | P << 4 | (0x80 if full else 0)])
+            if not full:
+                g = cr * GW + cc                # (< $4000; bits 14-15: the boss's pixels in the cell)
+                g |= min(3, (most - 1) // 8) << 14
+                d += bytes([g & 255, g >> 8])
+        d.append(0xFF)
+        return bytes(d)
+    sbase = 0
+    for f in ((0,) if share else flips):
         imgs = [b.image(bool(f), frame=k) for k in range(NF)]
         for sx in range(8):
-            recs = []
+            blob, rel = bytearray(32 if share else 16), []
+            at = [cells_at(imgs, sx, sy) for sy in range(8)]
+            nmax = max([nmax] + [len(r) for r in at])
+            for m in ((0, 1) if share else (0,)):
+                for sy in range(8):
+                    o = 16 * m + 2 * sy
+                    blob[o:o + 2] = bytes([len(blob) & 255, len(blob) >> 8])
+                    rel.append(o)
+                    blob += cell_list(at[sy], sx, m)
             for sy in range(8):
-                d = bytearray()
-                n = 0
-                tq = [bytearray() for _ in range(NFR)]
-                for cr in range(CH):
-                    for cc in range(CW):
-                        pxs = []
-                        for img in imgs:
-                            px = []
-                            for y in range(8):
-                                for x in range(8):
-                                    iy, ix = cr * 8 + y - sy, cc * 8 + x - sx
-                                    if 0 <= iy < H * 8 and 0 <= ix < W * 8 and img[iy][ix]:
-                                        px.append(img[iy][ix])
-                            pxs.append(px)
-                        if not any(pxs):
-                            continue
-                        n += 1
-                        allpx = [q for px in pxs for q in px]
-                        nf = sum(64 - len(px) for px in pxs) if li == PLANE_LEVEL else 0
-                        P = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
-                                                             for l, v in allpx) + nf * plane_sky(pals[P][1:]), P))
-                        if cc < NCB:
-                            st = P * SSZ + cc * SR * 2 + (8 * cr + 8 - sy) * 2
-                        else:
-                            st = NP * SSZ + (P * NCP + cc - NCB) * SR * 2 + (8 * cr + 8 - sy) * 2
-                        full = all(len(px) == 64 for px in pxs)
-                        for k in range(NFR):            # (its tile as made when the arena under it is
-                            img = imgs[k if cc >= NCB else 0]   # its palette's colour 0)
-                            rows = []
-                            for y in range(8):
-                                row = []
-                                for x in range(8):
-                                    iy, ix = cr * 8 + y - sy, cc * 8 + x - sx
-                                    q = img[iy][ix] if 0 <= iy < H * 8 and 0 <= ix < W * 8 else None
-                                    row.append(rmps[P][q[0]][q[1]] if q else 0)
-                                rows.append(row)
-                            tq[k] += gb_tile_rows(rows)
-                        d += bytes([cr, cc, (K + P) | 0x18, st & 255, st >> 8, 3 * P | P << 4 | (0x80 if full else 0)])
-                        if not full:
-                            g = cr * GW + cc            # (< $4000; bits 14-15: the boss's pixels in the cell)
-                            g |= min(3, (max(len(px) for px in pxs) - 1) // 8) << 14
-                            d += bytes([g & 255, g >> 8])
-                d.append(0xFF)
-                nmax = max(nmax, n)
-                recs.append(bytes(d))
-                for k in range(NFR):
-                    seqs[((k if NFR > 1 else f) * 8 + sx) * 8 + sy] = bytes(tq[k])
-            blob = bytearray(16)
-            rel = []
-            for sy in range(8):
-                blob[2 * sy:2 * sy + 2] = bytes([len(blob) & 255, len(blob) >> 8])
-                rel.append(2 * sy)
-                blob += recs[sy]
-            sbase = len(blob)
-            for sy in range(8):                     # (the strips' addresses: + the strips' place)
-                o = blob[2 * sy] | blob[2 * sy + 1] << 8
-                while blob[o] != 0xFF:
-                    v = (blob[o + 3] | blob[o + 4] << 8) + sbase
-                    blob[o + 3:o + 5] = bytes([v & 255, v >> 8])
-                    rel.append(o + 3)
-                    o += 6 if blob[o + 5] & 0x80 else 8
-
-            def strip(img, P, cc):
-                rmp = {l: remap(l, P) for l in lines}
-                out = bytearray()
-                for yy in range(SR):
-                    iy = yy - 8
-                    row = []
-                    for x in range(8):
-                        ix = cc * 8 + x - sx
-                        p = img[iy][ix] if 0 <= iy < H * 8 and 0 <= ix < W * 8 else None
-                        row.append(rmp[p[0]][p[1]] if p else 0)
-                    out += gb_tile_rows([row])
-                return out
-            for P in range(NP):
-                for cc in range(NCB):
-                    blob += strip(imgs[0], P, cc)
-            for k in range(NF if NCP else 0):
-                for P in range(NP):
-                    for cc in range(NCB, CW):
-                        blob += strip(imgs[k], P, cc)
-            assert len(blob) <= 0x4000, 'boss strips: more than a bank (%d)' % len(blob)
+                for k in range(NF):
+                    seqs[((k if NF > 1 else f) * 8 + sx) * 8 + sy] = b''.join(r[5][k] for r in at[sy])
+            assert len(blob) <= 0x4000, 'boss lists: more than a bank (%d)' % len(blob)
             out['st%d%d' % (f, sx)] = bytes(blob)
             out['rel%d%d' % (f, sx)] = rel
-    assert nmax <= 58, 'boss map: more cells than the buffers hold'
-    # the step's tiles in ROM (bow.s, boss.s bw_tup: one general DMA): sequence J = (frame or flip x 8 + sx) x 8
-    # + sy, NMAX tiles each (the list's order), Q of them a bank
-    SEQ = nmax * 16
+    # the step's tiles in ROM (bow.s, boss.s bw_tup: general DMA): sequence J = (frame or flip x 8 + sx) x 8
+    # + sy, NSQ tiles each (the list's order), Q of them a bank
+    nsq = nmax
+    SEQ = nsq * 16
     Q = 0x4000 // SEQ
     nj = max(seqs) + 1
     tqb = []
@@ -516,6 +542,26 @@ def boss_data(L, li, cell_id):
         tqb[-1] += t + bytes(SEQ - len(t))
     out['tq'] = [bytes(x) for x in tqb]
     out['tqq'] = Q
+    # more pictures (Last Utopia's boss turning), each at one Y offset: a part of a bank each by X offset (picture - 1)
+    # x 8 + sx, PSZ bytes: the list's address and the mirror image's, the tiles from 16 on, the lists
+    npic, psz, pics = getattr(b, 'npic', 1), 0, []
+    if npic > 1:
+        at = [cells_at([b.image(frame=k)], sx, b.pic_sy) for k in range(1, npic) for sx in range(8)]
+        n1 = max(len(r) for r in at)
+        nmax = max(nmax, n1)
+        ls = [(cell_list(r, i % 8, 0), cell_list(r, i % 8, 1)) for i, r in enumerate(at)]
+        psz = (16 + 16 * n1 + max(len(a) + len(c) for a, c in ls) + 15) & ~15
+        q = 0x4000 // psz
+        for i, r in enumerate(at):
+            if i % q == 0:
+                pics.append(bytearray())
+            o = 0x4000 + len(pics[-1]) + 16 + 16 * n1
+            o2 = o + len(ls[i][0])
+            d = bytes([o & 255, o >> 8, o2 & 255, o2 >> 8]) + bytes(12)
+            d += (b''.join(x[5][0] for x in r)).ljust(16 * n1, b'\0') + ls[i][0] + ls[i][1]
+            pics[-1] += d.ljust(psz, b'\0')
+        out['pics'], out['picq'] = [bytes(x) for x in pics], q
+    assert nmax <= (79 if share else 58), 'boss map: more cells than the buffers hold (%d)' % nmax
     assert not dyn or (nmax <= 45 and CH <= 7 and NP <= 6), 'an arena of several colours: BW_BUF / BW_RS, BW_RC'
     pb = bytearray()
     for P in pals + deads:
@@ -524,7 +570,7 @@ def boss_data(L, li, cell_id):
             pb += bytes([v & 255, v >> 8])
     out['dir'] = dict(W=W, H=H, CW=CW, CH=CH, A=b.ax, C=b.cy, K=K, NP=NP, SR=SR, pals=bytes(pb),
                       nl=len(lines), nae=len(num), bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH,
-                      own=bytes(16 + l for l in plines), flips=flips, pcl=NCB if NCP else 255, ps=PS)
+                      own=bytes(16 + l & 255 for l in plines), flips=flips, frames=NF, share=share, nsq=nsq, psz=psz)
     return out
 
 

@@ -24,9 +24,12 @@ bo_init:    ld a, 7
             cpl
             add a, 129
             ld [D_SLOT], a
-            ld l, a
+            ld l, a                         ; (signed: more than 128 slots start at $8800 + ..)
             ld h, 0
-            add hl, hl
+            bit 6, c
+            jr z, .sp
+            dec h
+.sp:        add hl, hl
             add hl, hl
             add hl, hl
             add hl, hl
@@ -56,7 +59,11 @@ bo_init:    ld a, 7
             ld l, a
             ld h, $40
             ld de, BW_LP
-            ld bc, 64
+            ld a, [D_GCF]
+            and a
+            jr nz, .lpd
+            ld de, BW_LP1
+.lpd:       ld bc, 48
             ld a, [lvl_bank]
             call bo_bcopy
             xor a
@@ -83,7 +90,21 @@ bo_init:    ld a, 7
             dec a
             ld [BW_RS + 19], a
             ld [BW_RS + 90 + 19], a
-            ld hl, BW_RC                    ; (no classes counted yet, BW_AP for none: bow.s bw_cnt, bw_ap)
+            ld a, [D_GCF]                   ; (one arena colour: bow.s with D_AE and BW_L1)
+            and a
+            jr nz, .dyn
+            ld hl, bow_pt
+            ld b, 4
+.pt:        ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld [de], a
+            dec b
+            jr nz, .pt
+            jr .apd
+.dyn:       ld hl, BW_RC                    ; (no classes counted yet, BW_AP for none: bow.s bw_cnt, bw_ap)
             ld b, 48
             ld a, $FF
 .rc:        ld [hl+], a
@@ -98,7 +119,7 @@ bo_init:    ld a, 7
             inc de
             dec b
             jr nz, .ap
-            ld a, 1                         ; the boss's palettes
+.apd:       ld a, 1                         ; the boss's palettes
             ld [bw_pal], a
             call bo_pcpy
             ld a, 4                         ; (object code: WRAM 4)
@@ -123,8 +144,11 @@ bo_pre:     call bo_rngs
 .mb:        ld [hl+], a
             dec b
             jr nz, .mb
-            ld a, [D_PCL]
-            inc a
+            ld a, [D_SHR]                   ; (the mirror image made of the same tiles)
+            and a
+            jp nz, bo_pshr
+            ld a, [D_FR]
+            dec a
             ld a, [bw_flip]
             jr z, .f1
             srl a
@@ -136,7 +160,7 @@ bo_pre:     call bo_rngs
             ld b, a
             ld a, [bw_sx]
             add a, b
-            add a, a
+bo_pj:      add a, a
             add a, a
             add a, a
             ld b, a
@@ -153,7 +177,7 @@ bo_pre:     call bo_rngs
             ld a, [D_TQB]
             add a, c
             ld [bw_tq], a
-            ld a, [D_NMAX]
+            ld a, [D_NSQ]
             ld c, a
             ld b, 0
             ld hl, $4000 / 16
@@ -192,23 +216,11 @@ bo_pre:     call bo_rngs
             ld [bw_rp], a
             ld a, [hl]
             ld [bw_rp + 1], a
-            ; the frame's own strips: frame x D_PS on (bow.s: the columns from D_PCL on)
-            ld a, [bw_flip]
-            srl a
-            inc a
-            ld b, a
-            ld a, [D_PS]
-            ld e, a
-            ld a, [D_PS + 1]
-            ld d, a
-            ld hl, 0
-.fo:        dec b
-            jr z, .fd
-            add hl, de
-            jr .fo
-.fd:        ld a, l
+bo_pf:      ld a, [bw_tq + 1]               ; (bow.s: a tile's address in ROM from its place in the buffer)
+            sub low(BW_BUF)
             ld [bw_fo], a
-            ld a, h
+            ld a, [bw_tq + 2]
+            sbc high(BW_BUF)
             ld [bw_fo + 1], a
             ; the map's place in the arena's grid (bw_gok: all of it inside): row * GW + column (GW, the
             ; column: 16 bits)
@@ -282,6 +294,115 @@ bo_pre:     call bo_rngs
             ld a, 1
             ld [bw_gok], a
             ret
+; (bo_pre) the mirror image made of the same tiles, turned (boss.py 'share'): the arena's cells mirrored too (D_AE
+; D_MIR on or back when the flip changes); its X offset sx: the tiles for (8 - sx) & 7. A picture of its own
+; (bw_flip bits 1-3: Last Utopia's boss turning) from its part: n = (picture - 1) x 8 + the offset
+bo_pshr:    ld a, [D_SHR]
+            rrca
+            ld b, a
+            ld a, [bw_flip]
+            xor b
+            and 1
+            jr z, .m
+            ld a, [D_SHR]
+            xor 2
+            ld [D_SHR], a
+            bit 1, a
+            ld a, [D_MIR]
+            ld e, a
+            ld a, [D_MIR + 1]
+            ld d, a
+            jr nz, .a
+            xor a                           ; (back: - D_MIR)
+            sub e
+            ld e, a
+            ld a, 0
+            sbc d
+            ld d, a
+.a:         ld hl, D_AE + 1
+            ld a, [D_NP]
+            ld b, a
+.al:        ld a, [hl]
+            add a, e
+            ld [hl+], a
+            ld a, [hl]
+            adc a, d
+            ld [hl+], a
+            inc hl
+            dec b
+            jr nz, .al
+.m:         ld a, [bw_flip]
+            rrca
+            ld a, [bw_sx]
+            jr nc, .s
+            cpl
+            inc a
+            and 7
+.s:         ld b, a
+            ld a, [bw_flip]
+            srl a
+            ld a, b
+            jp z, bo_pj
+            ld a, [bw_flip]
+            srl a
+            dec a
+            add a, a
+            add a, a
+            add a, a
+            add a, b
+            ld b, a
+            ld a, [D_PQQ]
+            ld e, a
+            ld a, [D_PQB]
+            ld c, a
+            ld a, b
+.q:         cp e
+            jr c, .r
+            sub e
+            inc c
+            jr .q
+.r:         ld b, a
+            ld a, c
+            ld [bw_stb], a
+            ld [bw_tq], a
+            ld hl, $4000 / 16
+            ld a, [D_PSZ]
+            ld e, a
+            ld d, 0
+            inc b
+.pl:        dec b
+            jr z, .pd
+            add hl, de
+            jr .pl
+.pd:        add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, [bw_flip]                 ; (the list's address: bw_build takes it from bw_rp + 2 sy)
+            and 1
+            ld b, a
+            ld a, [bw_sy]
+            ld c, a
+            ld a, b
+            sub c
+            add a, a
+            ld e, a
+            sbc a
+            ld d, a
+            push hl
+            add hl, de
+            ld a, l
+            ld [bw_rp], a
+            ld a, h
+            ld [bw_rp + 1], a
+            pop hl
+            ld de, 16
+            add hl, de
+            ld a, l
+            ld [bw_tq + 1], a
+            ld a, h
+            ld [bw_tq + 2], a
+            jp bo_pf
 ; (an arena of several colours) BW_RT: map row r's classes at BW_RC + 6 ((cy0 + r) mod 7): a row's classes stay with
 ; the level's cell row they were counted over as the boss moves. One row's classes counted a step (bw_rr, bow.s
 ; bw_nr): the next, or a row new under the map (moved a row or more)
@@ -960,6 +1081,10 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
             cp 3
             jr nz, .pw
             ld hl, BW_LP
+            ld a, [D_GCF]
+            and a
+            jr nz, .pw
+            ld hl, BW_LP1
 .pw:        ld a, [D_K]
             add a, a
             add a, a
@@ -977,8 +1102,8 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
             jr nz, .pl
             ret
 ; the tiles made by the step up (in a V-Blank, VRAM bank 1; bo_v bit 3: due), resumable: first all of the
-; list's from ROM (bow.s bw_tq: as boss.py made them; bw_tqd once done), only with the lines for them left
-; (13 tiles a line); then those merged with the arena (BW_BUF, marked in BW_MB) over theirs, a byte of
+; list's from ROM (bow.s bw_tq: as boss.py made them; bw_tqd of them done) but the first ones merged with the
+; arena, as many as the lines left take (13 tiles a line); then those merged with the arena (BW_BUF, marked in BW_MB) over theirs, a byte of
 ; marks at a time until line 149 (the flip, the step's sprites and the rows' colours after it in the same
 ; V-Blank: main.s vbl_isr); a byte done is cleared; the rest in the next V-Blank (main.s
 ; vbl_isr shows the copy that uses them only when all are up)
@@ -1003,26 +1128,40 @@ bw_tup:     ldh a, [bo_v]
             ld l, a
             ld a, [bw_tqd]
             and a
-            jr nz, .rd
+            call z, bw_ldm
+            ld c, a                         ; C: the next tile
             ld a, [bw_nt]
-            ld c, 1
-.r:         inc c
-            sub 13
-            jr nc, .r
+            sub c
+            jr z, .rd
+            ld b, a                         ; B: those left
             ldh a, [rLY]                    ; (LY reads 0 during most of line 153)
             cp 144
             jr c, .x
-            add a, c
-            cp 150                          ; (lines kept for the flip, the step's sprites and rows' colours)
+            cpl
+            add a, 149                      ; 148 - LY (lines kept for the flip, the step's sprites and rows' colours)
             jr nc, .x
-            push hl
-            ld a, [bw_nt]
-            dec a
+            ld d, a
+            add a, a
+            add a, d
+            add a, a
+            add a, a
+            add a, d                        ; 13 tiles a line
+            jr z, .x
+            cp b
+            jr nc, .all
             ld b, a
+.all:       ld a, c
+            add a, b
+            ld [bw_tqd], a
+            dec b
+            push hl
             call bw_rdma
             pop hl
-            ld a, 1
-            ld [bw_tqd], a
+            ld a, [bw_tqd]
+            ld c, a
+            ld a, [bw_nt]
+            cp c
+            jr nz, .x
 .rd:        ld d, h                         ; DE: the set's place
             ld e, l
             ld hl, BW_MB
@@ -1097,6 +1236,28 @@ bw_tup:     ldh a, [bo_v]
             ld [bw_tqd], a
 .x:         xor a
             ldh [rVBK], a
+            ret
+; (bw_tup) A, bw_tqd: the marked tiles at the list's start (BW_MB from bit (BW_BUF / 16) & 63 on). HL kept
+bw_ldm:     push hl
+            ld hl, BW_MB
+            ld a, [hl+]
+            rlca
+            rlca
+            and 3
+            ld e, a
+            ld bc, $0200                    ; B: the bits left in E, C: the count
+.l:         srl e
+            jr nc, .e
+            inc c
+            dec b
+            jr nz, .l
+            ld e, [hl]
+            inc hl
+            ld b, 8
+            jr .l
+.e:         ld a, c
+            ld [bw_tqd], a
+            pop hl
             ret
 ; A the class, C the boss palette -> [DE]: BCPS, the class' colour (BW_CC); DE after it
 rw_tri:     push hl
@@ -5503,6 +5664,8 @@ bo_scan:    ld b, a
             ret
 
 bow_rom:    ds BOW_LEN                      ; (bow.s, put here by build.py)
+; its places patched by bo_init: the address (build.py), the byte
+bow_pt:     db 0, 0, low(D_AE), 0, 0, high(D_AE), 0, 0, low(BW_L1), 0, 0, low(BW_L1)
 boss_end:
 
 section wram, $C0B9                 ; (after game.s cur_level .. plr_start)
@@ -5569,6 +5732,10 @@ bw_rest:    ld a, [bw_np]
             ret z
             ld b, a
             ld hl, BW_L0
+            ld a, [D_GCF]
+            and a
+            jr nz, .r
+            ld hl, BW_L1
 .r:         ld a, [hl+]
             ld e, a
             ld a, [hl+]
@@ -5586,15 +5753,26 @@ bw_rest:    ld a, [bw_np]
             ld [map_dirty], a
             ret
 
-; (boss.s bw_tup, here: it maps the tiles' bank) B + 1 tiles from ROM at bw_tq (banks 256 and up) to HL
+; (boss.s bw_tup, here: it maps the tiles' bank) B + 1 tiles from ROM at bw_tq + 16 C (banks 256 and up) to HL + 16 C
 bw_rdma:    ld a, 1
             ld [MBC5_BANKH], a
             ld a, [bw_tq]
             ld [MBC5_BANKL], a
-            ld a, [bw_tq + 2]
-            ldh [rHDMA1], a
+            ld a, c
+            swap a
+            ld c, a
+            and $0F
+            ld d, a
+            ld a, c
+            and $F0
+            ld e, a
+            add hl, de
             ld a, [bw_tq + 1]
+            add a, e
             ldh [rHDMA2], a
+            ld a, [bw_tq + 2]
+            adc a, d
+            ldh [rHDMA1], a
             ld a, h
             ldh [rHDMA3], a
             ld a, l

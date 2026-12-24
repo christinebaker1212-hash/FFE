@@ -97,14 +97,17 @@ D_A        = BW_DIR + $05
 D_C        = BW_DIR + $06
 D_K        = BW_DIR + $07
 D_NP       = BW_DIR + $08
-D_SR       = BW_DIR + $09
-D_NL       = BW_DIR + $0A
+D_PQQ      = BW_DIR + $09          ; more pictures (Last Utopia's boss turning, boss.py 'pics'): the parts a bank (0:
+D_PSZ      = BW_DIR + $0A          ;   none), a part's size / 16; the first bank: D_PQB
+D_PQB      = BW_DIR + $C0
 D_NMAX     = BW_DIR + $0C          ; the most cells holding boss pixels at any offset (the VRAM slots kept)
-D_PCL      = BW_DIR + $0D          ; a map with frames (the plane): the first cell column with strips per frame
-D_PS       = BW_DIR + $0E          ;   (255: none), a frame's strips' size (the offset added per frame)
+D_FR       = BW_DIR + $0D          ; the map's frames (the plane's propeller; else 1)
+D_NSQ      = BW_DIR + $0E          ; the tiles of a sequence in ROM (boss.py 'tq')
+D_SHR      = BW_DIR + $0F          ; bit 0: the mirror image made of the same tiles, turned; bit 1: D_AE at the
+D_MIR      = BW_DIR + $C1          ;   mirrored arena cells now (D_MIR on: a word)
 D_PAL      = BW_DIR + $10
 D_DEAD     = BW_DIR + $50
-D_ST       = BW_DIR + $90          ; (bank, address) records: the blocks (cell lists, strips) by 8 flip + sx
+D_ST       = BW_DIR + $90          ; (bank, address) records: the blocks (cell lists) by 8 flip + sx
 D_GC       = BW_DIR + $C0          ; (bank, address) an arena of several colours (boss.py): the table of the arena
 D_GCF      = BW_DIR + $C3          ;   cells' places for each boss palette and class (6 x 8 x 3: 'ae P_z'; its classes'
                                    ;   colours 16 bytes before it); D_GCF 1: on (D_AE: each palette's error table)
@@ -145,7 +148,7 @@ bw_ca      = BW_V + $21            ; the cells in the drawn region's inner part:
 bw_cb      = BW_V + $22
 bw_ra      = BW_V + $23
 bw_rb      = BW_V + $24
-bw_fo      = BW_V + $25            ; (boss.s bo_pre) the frame's strips' offset (D_PS x the frame)
+bw_fo      = BW_V + $25            ; (boss.s bo_pre) the step's tiles in ROM: their address - BW_BUF
 bw_c0v     = BW_V + $2E            ; (boss.s bo_rwb) each boss palette's colour 0 at the top rows (words; bit 15: none)
 rw_cur     = $DAD8                 ; (boss.s bo_rwb) each boss palette's colour 0 class as the rows go (6; after BW_L0)
 BW_AP      = $DADE                 ; (bow.s) the arena cells' places for each boss palette now (18: D_AE, or 'ae P_z')
@@ -175,8 +178,10 @@ BW_RS      = $DF30                 ; (boss.s bo_rwb) two sets of row colours (90
                                    ;   most with an arena of several colours)
 D_OWN      = BW_DIR + $DB          ; each boss palette's NGPC palette slot (16 + its plane-1 line)
 BW_LP      = BW_V + $40            ; the level's palettes K-7 (64)
+BW_LP1     = BW_RC                 ;   (their place without an arena of several colours: NP 6 at most)
 BW_L0      = BW_V + $80            ; the mirror's entries under the boss (4 bytes a cell: place, attribute,
-                                   ;   tile; up to 58)
+                                   ;   tile; up to 58), with an arena of several colours; else from BW_L1 on, up to 79
+BW_L1      = BW_V + $40            ;   (over rw_cur, BW_AP: not used then; bow.s bw_lst, bw_aps patched: boss.s bo_init)
 BW_MB      = $DAF6                 ; (bow.s) the tiles made in BW_BUF (merged with the arena): a bit by record (8)
 bw_nm      = $DAFE                 ; (bow.s) their count
 bw_tqd     = $DAFF                 ; (boss.s bw_tup) the ROM part of the step's tiles up
@@ -184,7 +189,7 @@ BW_SK      = $DFE4                 ; (res.s bw_skc) the records left as the leve
 BW_SKP     = $DFF5                 ;   (low), the slots' first tile, the next one's tile
 BW_SKB     = $DFF6
 BW_SKN     = $DFF7
-BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up to 58)
+BW_BUF     = $DC60                 ; the boss's tiles merged with the arena (16 bytes a cell: up to 56)
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
 vbl_vec    = $FF9B                 ; the V-Blank's: jp vbl_isr / the program's (3 bytes of HRAM)
