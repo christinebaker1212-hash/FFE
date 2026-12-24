@@ -326,7 +326,7 @@ FindDay:                ; the day of the week
         for i in range(1,8): s.D['items']['ひでんマシン%02d'%i]='Secret Machine %02d'%i
         s.pack(pick(0x4163e,0x4163e,0x4163b),251,'moves')
         s.lists['items'][0]='?'                       # number 0 is the last of the list
-        s.items=s.pack(pick(0x7293,0x7258,0x70fa),255,'items')
+        s.items=s.pack(pick(0x7293,0x7258,0x70fa),255,'items',s.nametoken('items',0)+b'\x50')       # "no item" reads a 256th name
         s.pack(pick(0x2d2d6,0x2d2d6,0x2d319),67 if s.c else 66,'classes')
         o=pick(0x53a09,0x53a09,0x5341a); keys=[a for a,b in NAMES['pokemon']]; s.lists['pokemon']+=['Egg']; out=b''
         for i in range(253):

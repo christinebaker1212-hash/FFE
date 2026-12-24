@@ -108,14 +108,14 @@ ArrowWait:
         """one string -> token in its place; returns the end of the old one"""
         ja,e=s.jstr(o); t=s.token(kind,en or s.en(kind,ja))+b'\x50'; assert len(t)<=e-o,(hex(o),ja)
         s.put(o,t+bytes(e-o-len(t)),why); return e
-    def pack(s,o,n,kind):
+    def pack(s,o,n,kind,tail=b''):
         """n strings one after the other, which the game counts"""
         st=o; out=b''; L=[]
         for i in range(n):
             ja,o=s.jstr(o); L.append(ja)
             if kind=='items': s.lists[kind].append(s.en(kind,ja)); out+=s.nametoken(kind,i+1)+b'\x50'
             else: out+=s.token(kind,s.en(kind,ja))+b'\x50'
-        assert len(out)<=o-st; s.put(st,out+bytes(o-st-len(out)),'list of '+kind); return L
+        out+=tail; assert len(out)<=o-st; s.put(st,out+bytes(o-st-len(out)),'list of '+kind); return L
     def lookfor(s,ja,after=0,which=0):
         import extract_menus as X
         rx=X.regex(ja,X.encoder(s.game)); r=[m.start() for m in rx.finditer(s.src,after)]; return r[which] if which is not None else r
