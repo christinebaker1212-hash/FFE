@@ -1365,3 +1365,17 @@ end
 21:6960 ld hl,c4bf => ld hl,c4ab
 21:697b ld hl,c4c4 ; ld [hl+],a ; ld a,f3 ; ld [hl+],a => ld hl,c4b6 ; ld [hl],a ; ld hl,c4bf
 21:698e ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; ld a,74 ; ld [hl+],a ; ld [hl],f3 ; ld hl,c4ea => ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; inc a ; ld [hl+],a ; ld a,f3 ; ld [hl+],a ; ld [c4be],a
+# mobile screens: a text printed letter by letter (through a copy in RAM) -> the normal text routine
+{crystal} asm 46:6e47 46:6ea1
+ld a,[c341]
+ld l,a
+ld a,[c342]
+ld h,a
+ld bc,c5b9
+call 1406
+xor a,a
+ld [c340],a
+ld a,03
+ldh [ff70],a
+ret
+end
