@@ -58,3 +58,20 @@ room changes showed only the clearing of the page at start).
 Notes `playtest.py` gives that are not faults: a line with the player's name and then a colour (the game makes the gap), choices that go
 on to another message for ever when always answered the same way (Seasons 2504, same in Japanese), 0700 (starts with a message chosen by the game),
 lines with a picture (04xx, 0F49).
+
+## Hardware rules (submission-style check)
+
+`tools/zelda/hwcheck.py JAPANESE ENGLISH GAME boot|menus|text K/N|rooms` plays the same inputs on both ROMs while the
+emulator records what the hardware does not allow: VRAM/OAM/palette access while the screen is drawn, LCD off outside
+VBlank, locked save RAM, banks that do not exist, writes to ROM space, code outside ROM/RAM, invalid opcodes, stack
+overflow. All of these were present in the Japanese code; the English images have them corrected (`build.py`, `vwf.asm`):
+
+| Place | Japanese | English |
+|---|---|---|
+| LCD off, `00:02C1` (both) | waits for line $91, then writes LCDC with sound/STAT interrupts on; an interrupt in between can push the write out of VBlank | routine at `00:3F40`: last check of LY and the write with interrupts masked, retries if late |
+| Animated tiles, `00:362F` (Seasons, western coast) | reads locked save RAM through the pointer of an empty slot | reads nothing (`00:3F80`); slot is switched off either way |
+| Intro, `03:4FC5` (Ages) | `ld (hl),$5A` with HL already overwritten writes to ROM space | removed |
+| Header | region letter J, destination 00 | region letter E (`0142`), destination 01 (`014A`); checksums redone. The game reads neither, nor does the other cartridge |
+
+Not changed: if the warp map (menu 5) is forced open with no room visited, it hangs with the LCD off in both languages.
+That was only seen by forcing it from the test; no way to reach it in play is known, but it was not ruled out.

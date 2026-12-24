@@ -38,7 +38,9 @@ def menus(g, n):
     return [g]
 def text(g, n, share):
     import json
-    k, c = map(int, share.split('/')); st = g.save()
+    k, c = map(int, share.split('/'))
+    for i in range(0x20): g.wram[0x7460 + i] = 0x41 if i < 5 else 0        # the secret word ({0A:02}) the game writes before the message; without it noise is printed
+    st = g.save()
     rows = [r['id'] for r in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../script/zelda/%s_text.json' % n))) if r['id'] >= '0400' and r['ja'] and r['id'][:2] != '0D'][k::c]
     for t in rows: g.load(st); g.play(int(t, 16), limit=1500)
     print(len(rows), 'messages', end=' '); return [g]
