@@ -916,11 +916,11 @@ Line:
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/easychat.txt')) if l.strip() and l[0]!='#' or l[:2] in('==',))
         o=0x11d805; k=0; W=[]
         while s.src[o+6]<8 and s.src[o+7]==0 and k<747:
-            ja=''.join(s.C.get(x) or T.D[x] for x in s.src[o:o+5] if x!=0x50); en=D[ja]; assert len(en)<=13,en
+            ja=''.join(s.C.get(x) or T.D[x] for x in s.src[o:o+5] if x!=0x50); en=s.squeeze(D[ja],40); assert s.rowwidth(en)<=40,en      # five columns
             W.append((o,en)); o+=8; k+=1
         # alphabetical order: 26 letters and one group for the rest; each word holds twice its place in the order
         group=lambda w: ord(w[0].upper())-65 if w[0].isalpha() else 26
-        order=sorted(W,key=lambda w:(group(w[1]),w[1].lower(),w[0])); count=[0]*45
+        order=sorted(W,key=lambda w:(group(w[1]),w[1].lower().replace('`',''),w[0])); count=[0]*45
         for i,(o,en) in enumerate(order):
             count[group(en)]+=1; s.put(o,s.ref2(s.menu(en),cU)+b'\x50\x50'+bytes([2*i&255,2*i>>8]),'greeting word')
         # each letter stands in a cell of the original grid; the cursor goes from letter to letter

@@ -26,7 +26,7 @@
 いくわよ!=I'm coming!
 いやー=Well, well
 おっす=Yo there
-おはつです=Nice to meet
+おはつです=First time!
 おめでとう=Congrats
 ごめん=Sorry
 ごめんよ=I'm sorry
@@ -54,7 +54,7 @@
 よう=Yo
 ようこそ=Welcome
 よろしく=My regards
-らっしゃい=Step right up
+らっしゃい=Step up!
 # people
 あいて=opponent
 あたし=me
@@ -138,7 +138,7 @@
 かって=winning
 かてない=can't win
 かてる=can win
-かなわない=no match for
+かなわない=no match
 きあい=spirit
 きめた=decided
 きリふだ=trump card
@@ -167,7 +167,7 @@
 てんさい=genius
 でんせつ=legend
 トレーナー=Trainer
-にげ=running away
+にげ=fleeing
 ぬるい=lukewarm
 ねらう=take aim
 バトル=battle
@@ -284,7 +284,7 @@
 すぐ=right away
 すごく=terribly
 すこしは=a little
-すっっごい=sooo amazing
+すっっごい=sooo great
 ぜーんぜん=not at aaall
 ぜったい=absolutely
 それで=and then
@@ -330,8 +330,8 @@
 よリ=than
 れば=if so
 # feelings
-あいたい=want to meet
-あそびたい=want to play
+あいたい=wanna meet
+あそびたい=wanna play
 いきたい=want to go
 うかれて=carried away
 うれしい=glad
@@ -340,13 +340,13 @@
 えらい=admirable
 おかしい=funny
 オッケー=Okay
-かえリたい=wanna go home
+かえリたい=homesick
 がっくし=crestfallen
 かなしい=sad
 がんばって=do your best
 きがしない=don't feel
 きがする=I feel like
-ききたい=want to hear
+ききたい=wanna hear
 きになる=it bugs me
 きのせい=imagining it
 きらい=dislike
@@ -366,15 +366,15 @@
 だいすき=love
 たいへん=tough
 たのしい=fun
-たのしすぎ=too much fun
+たのしすぎ=too fun
 たべたい=want to eat
 ダメダメ=hopeless
 たリない=not enough
 ちくしょー=Dammit
 どうしよう=what to do
-ドキドキ=heart pounds
+ドキドキ=pit-a-pat
 ナイス=nice
-のみたい=want to drink
+のみたい=wanna drink
 びっくリ=surprise
 ふあん=anxious
 ふらふら=dizzy
@@ -383,15 +383,15 @@
 まだまだ=not yet
 まてない=can't wait
 まんぞく=satisfied
-みたい=want to see
+みたい=wanna see
 めずらしい=rare
 メラメラ=burning up
 やだ=No way
 やったー=Hooray
 やばい=dangerous
-やばすぎる=too dangerous
+やばすぎる=too risky
 やられた=I'm beaten
-やられて=being beaten
+やられて=beaten
 よかった=I'm glad
 ラブラブ=lovey-dovey
 ロマン=romance
@@ -467,10 +467,10 @@
 らしい=it seems
 わるい=bad
 # life
-アルバイト=part-time job
+アルバイト=side job
 うち=my house
 おかね=money
-おこづかい=pocket money
+おこづかい=allowance
 おふろ=bath
 がっこう=school
 きねん=anniversary
@@ -482,7 +482,7 @@
 じゅぎょう=lesson
 じゅく=cram school
 しんか=evolve
-ずかん=encyclopedia
+ずかん=Dex
 せいかつ=life
 せんせい=teacher
 センター=center
@@ -513,7 +513,7 @@
 えいが=movie
 おかし=sweets
 おしゃべリ=chat
-おままごと=playing house
+おままごと=play house
 おもちゃ=toy
 おんがく=music
 カード=cards
@@ -589,7 +589,7 @@
 つかって=using
 できない=can't do
 できる=can do
-でない=won't appear
+でない=won't show
 でる=come out
 なげる=throw
 なやみ=worry
@@ -641,7 +641,7 @@
 スタート=start
 ずっと=all along
 ストップ=stop
-そのうち=someday soon
+そのうち=in a while
 ついに=finally
 つぎ=next
 どようび=Saturday
@@ -680,7 +680,7 @@
 だった=was
 だね=isn't it
 だよ=it is
-だよねー!=I know, huh!
+だよねー!=Right, huh!
 だわ=it is so
 ッス=yessir
 ってかんじ=is the feel
@@ -696,7 +696,7 @@
 ですか?=is it?
 ですよ=you know
 ですわ=my dear
-どうなの?=how about it?
+どうなの?=how is it?
 どうよ?=how's that?
 とかいって=just joking
 なの=it's so
@@ -753,7 +753,7 @@
 どリゃ=let's see
 どれ=which one
 どれを=which one?
-どんな=what kind of
+どんな=which kind
 なに=what
 なんか=something
 なんだ=so what
