@@ -691,3 +691,5 @@ end
 2e:6673 jr nc,6688 => jr nc,6680
 # radio: the first two lines of a programme keep their first code (the Japanese "next line" was taken out here)
 2e:6675 inc hl ; ld [hl],00 ; inc a => nop ; nop ; nop ; inc a
+# it turned e8 into a space, also in the number of a text
+2e:669e ld [hl],7f => nop ; nop
