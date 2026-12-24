@@ -52,6 +52,10 @@ tm_t       = TMV + 12              ; a time (3), the next goal (3)
 tm_gl      = TMV + 15
 tm_rk      = TMV + 18              ; the acts' ranks (13; 5: closed)
 tm_s       = TMV + 32              ; (a text: 16)
+tm_pg      = TMV + 48              ; the best times' page (0 the player's, 1 all)
+tm_new     = TMV + 49              ; a top five: the new time's place; $FF: looked through
+tm_bl      = TMV + 50              ; its blink: steps left, on
+tm_bo      = TMV + 51
 
 WB_CMP     = 3                     ; WRAM banks: the phase put together; the tiles by block, place and shade; the cells, the
 WB_HSH     = 4                     ;   maps; the save's copy
@@ -1403,7 +1407,12 @@ tra_main:   ld a, [cur_level]
             xor a
             ld [gmode], a
             call tm_get
-            ld a, [tm_mode]
+            ld a, [gm_top]                  ; r1F: among the five best: those, the new one blinking; then the act's
+            cp 5                            ;   menu
+            jr nc, .mn
+            ld [tm_new], a
+            call tm_top
+.mn:        ld a, [tm_mode]
             ld b, a
             jr trm_go.m
 trm_go:     call tm_get
@@ -1427,7 +1436,12 @@ trm_go:     call tm_get
             ld b, 2
             jr c, .m
             dec a
-            ld b, a
+            cp 2
+            jr nc, .r2
+            ld [tm_mode], a                 ; the best times
+            call tm_list
+            ld a, [tm_mode]
+.r2:        ld b, a
             jr .r
 .pm:        ld hl, trm_pm
             jp bd_scr
@@ -1485,7 +1499,7 @@ tm_rank:    ld c, a
             ld [tm_t + 2], a
             pop af
             ldh [rSVBK], a
-            ld a, c                         ; (12 bytes an act)
+tm_rk2:     ld a, c                         ; (12 bytes an act; the time tm_t, act C, DE the mode's goals)
             add a, a
             add a, c
             add a, a
@@ -1831,6 +1845,553 @@ tm_selo:    call tm_ob
             add a, 39
             ld b, a
             ret
+
+; ---- the best times (r0C_Best_*): the player's own, or the best of each act with its name; up / down the act, left /
+; right the other page, A: the act played, or its five best, B: back
+tm_list:    xor a
+            ld [tm_pg], a
+.pg:        xor a
+            ld [tm_act], a
+.pa:        call tm_lrk
+            call tm_mk0
+            ld a, 1
+            call bd_open
+            ld a, [tm_mode]
+            add a, a
+            ld hl, tm_pg
+            add a, [hl]
+            add a, 2
+            call bd_tpl
+            xor a
+            ld [bd_g], a
+.r:         push af
+            ld e, a                         ; the act's: its label, the time, the name
+            add a, a
+            add a, e
+            add a, a
+            ld hl, tm_lab
+            call bd_ix
+            ld a, e
+            call tm_lrow
+            ld a, [tm_pg]
+            and a
+            ld c, 3
+            jr z, .lb
+            ld c, 1
+.lb:        call bd_txt
+            pop af
+            push af
+            call tm_lgt
+            ld hl, tm_s
+            push hl
+            ld de, tm_t
+            call tm_ts
+            ld [hl], 0
+            pop hl
+            pop af
+            push af
+            call tm_lrow
+            ld a, [tm_pg]
+            and a
+            ld c, 7
+            jr z, .ti
+            ld c, 11
+.ti:        call bd_txt
+            pop af
+            push af
+            ld e, a
+            ld a, [tm_pg]
+            and a
+            ld a, e
+            jr z, .nn
+            call tm_t5
+            call tm_nam
+            pop af
+            push af
+            call tm_lrow
+            ld c, 5
+            call bd_txt
+.nn:        pop af
+            inc a
+            cp 8
+            jr nz, .n8
+            inc a
+.n8:        ld b, a
+            call tm_llst
+            cp b
+            ld a, b
+            jr nc, .r
+            ld a, [tm_act]                  ; the act's row: the second colour
+            call tm_lrow
+            ld c, 0
+            ld e, 20
+            ld a, FLG_B
+            call bd_grp
+            call bd_build
+            ld a, low(tm_lsto)
+            ld [bd_tk], a
+            ld a, high(tm_lsto)
+            ld [bd_tk + 1], a
+            call bd_in
+.l:         call bd_step
+            ld a, [sv_sp]
+            ld b, a
+            and $0C
+            call nz, tm_lmv
+            ld a, b
+            and $03
+            jr nz, .tu
+            bit 4, b
+            jr nz, .a
+.b:         bit 5, b
+            jr z, .l
+            ld hl, $81
+            call snd_play
+            call bd_out
+            jp bd_close
+.tu:        ld a, [tm_pg]                   ; (the other page at once, its first act)
+            xor 1
+            ld [tm_pg], a
+            jp .pg
+.a:         ld a, [tm_pg]
+            and a
+            jr nz, .t5
+            ld a, [tm_last]
+            ld hl, tm_act
+            cp [hl]
+            jr c, .l
+            ld hl, $80
+            call snd_play
+            call bd_out                     ; the act's shortcut
+            ld a, 1
+            call tm_cut
+            jr .pa2
+.t5:        ld hl, $80
+            call snd_play
+            ld a, $FF
+            ld [tm_new], a
+            call tm_top
+            ld a, 1                         ; (back: this page, the act looked at last)
+            ld [tm_pg], a
+.pa2:       jp .pa
+; the act A's row -> B
+tm_lrow:    ld b, a
+            cp 9
+            jr c, .n
+            dec b
+.n:         ld a, b
+            add a, 6
+            ld b, a
+            ret
+; the list's last act -> A
+tm_llst:    call tm_fin
+            ld a, 12
+            ret c
+            dec a
+            ret
+; up / down (A; B kept)
+tm_lmv:     push bc
+            ld c, a
+            ld a, [tm_act]
+            push af
+            call tm_lrow
+            xor a
+            call bd_line
+            pop af
+            ld b, a
+            bit 2, c
+            jr nz, .u
+            call tm_llst
+            cp b
+            ld a, 0
+            jr z, .s
+            ld a, b
+            inc a
+            cp 8
+            jr nz, .s
+            inc a
+            jr .s
+.u:         ld a, b
+            and a
+            jr nz, .u1
+            call tm_llst
+            jr .s
+.u1:        dec a
+            cp 8
+            jr nz, .s
+            dec a
+.s:         ld [tm_act], a
+            call tm_lrow
+            ld a, FLG_B
+            call bd_line
+            pop bc
+            ret
+; the act A's time on the page -> tm_t, its rank -> A
+tm_lgt:     ld c, a
+            ld a, [tm_pg]
+            and a
+            ld a, c
+            jp z, tm_rank
+            push bc
+            call tm_t5
+            ld bc, 16
+            add hl, bc
+            call tm_tg
+            pop bc
+; the rank of tm_t in the act C (the mode's goals) -> A
+tm_rkt:     ld de, trm_goal
+            ld a, [tm_mode]
+            and a
+            jp z, tm_rk2
+            ld de, trm_goal + 14 * 12
+            jp tm_rk2
+; the page's ranks (tm_rk; 5: a closed act's; on the second page those with one show all the same)
+tm_lrk:     xor a
+.l:         push af
+            call tm_lgt
+            ld e, a
+            pop af
+            push af
+            ld hl, tm_last
+            ld c, a
+            ld a, [hl]
+            cp c
+            jr nc, .o
+            ld a, [tm_pg]
+            and a
+            jr z, .c
+            ld a, e
+            cp 4
+            jr nz, .o
+.c:         ld e, 5
+.o:         ld b, 0
+            ld hl, tm_rk
+            add hl, bc
+            ld [hl], e
+            pop af
+            inc a
+            cp 13
+            jr nz, .l
+            ret
+; the marks begin
+tm_mk0:     xor a
+            ld [tm_fr], a
+            ld a, 3
+            ld [tm_ft], a
+            ret
+; the name at HL (the save's copy) -> HL = tm_s, a text (5 letters)
+tm_nam:     ldh a, [rSVBK]
+            push af
+            ld a, WB_SAV
+            ldh [rSVBK], a
+            ld de, tm_s
+            ld b, 5
+.l:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .l
+            xor a
+            ld [de], a
+            pop af
+            ldh [rSVBK], a
+            ld hl, tm_s
+            ret
+; its marks
+tm_lsto:    call tm_anim
+            call tm_ob
+            xor a
+.l:         push af
+            ld c, a
+            ld b, 0
+            ld hl, tm_rk
+            add hl, bc
+            ld e, [hl]
+            call tm_lrow                    ; (BestTime_MarkY: 8 rows, a line up)
+            ld a, b
+            add a, a
+            add a, a
+            add a, a
+            add a, 7
+            ld b, a
+            ld a, [tm_pg]
+            and a
+            ld c, $78
+            jr z, .c
+            ld c, $90
+.c:         ld a, e
+            call tm_mark
+            pop af
+            inc a
+            cp 8
+            jr nz, .n
+            inc a
+.n:         ld b, a
+            call tm_llst
+            cp b
+            ld a, b
+            jr nc, .l
+            jp tm_oe
+tm_lab:     db "1-1", 0, 0, 0, "1-2", 0, 0, 0, "2-1", 0, 0, 0, "2-2", 0, 0, 0, "3-1", 0, 0, 0, "3-2", 0, 0, 0
+            db "4-1", 0, 0, 0, "4-2", 0, 0, 0, "5-1", 0, 0, 0, "5-1", 0, 0, 0, "6-1", 0, 0, 0, "6-2", 0, 0, 0
+            db "FIN", 0, 0, 0
+
+; ---- an act's five best (r0F_Top5_*): after an act (tm_new: the new one's place, blinking) A goes on; else left /
+; right another act, A: the act played, B: back
+tm_top:     call tm_mk0
+            ld a, 8
+            ld [tm_bl], a
+            ld a, 1
+            ld [tm_bo], a
+            ld a, 2
+            call bd_open
+            ld a, [tm_act]
+            cp 12
+            ld b, 0
+            jr nz, .t
+            inc b
+.t:         ld a, [tm_mode]
+            add a, a
+            add a, b
+            add a, 6
+            call bd_tpl
+            ld a, [tm_act]
+            cp 12
+            jr z, .nd
+            srl a                           ; the digits: the zone's, the act's (2 cells each)
+            ld bc, $0207
+            call .dg
+            ld a, [tm_act]
+            and 1
+            add a, 6
+            ld bc, $020C
+            call .dg
+.nd:        xor a
+            ld [bd_g], a
+.r:         push af                         ; a place: its number, the name; the time, its rank
+            call .rw
+            add a, $31
+            ld hl, tm_s
+            ld [hl+], a
+            ld [hl], 0
+            ld c, 1
+            ld hl, tm_s
+            call bd_txt
+            pop af
+            push af
+            call .en
+            push hl
+            call tm_nam
+            pop de
+            pop af
+            push af
+            push de
+            call .rw
+            ld c, 3
+            call bd_txt
+            pop hl
+            ld bc, 16
+            add hl, bc
+            call tm_tg
+            ld a, [tm_act]
+            ld c, a
+            call tm_rkt
+            ld e, a
+            pop af
+            push af
+            ld c, a
+            ld b, 0
+            ld hl, tm_rk
+            add hl, bc
+            ld [hl], e
+            push de
+            ld hl, tm_s
+            ld de, tm_t
+            call tm_ts
+            ld a, $2F
+            ld [hl+], a
+            ld [hl], 0
+            pop de
+            pop af
+            push af
+            push de
+            call .rw
+            inc b
+            ld c, 3
+            ld hl, tm_s
+            call bd_txt
+            pop de                          ; (BC goes on)
+            ld a, e
+            add a, a
+            add a, a
+            add a, a
+            add a, e
+            ld hl, tm_rnm
+            call bd_ix
+            call bd_txt
+            pop af
+            inc a
+            cp 5
+            jr nz, .r
+            ld a, [tm_new]
+            inc a
+            jr z, .nb
+            call .nr                        ; the new one yellow, no arrows beside the title
+            ld c, 0
+            ld e, 20
+            ld a, FLG_B
+            call bd_grp
+            ld bc, $0200
+            call .bl
+            ld bc, $0212
+            call .bl
+.nb:        call bd_build
+            ld a, low(tm_topo)
+            ld [bd_tk], a
+            ld a, high(tm_topo)
+            ld [bd_tk + 1], a
+            call bd_in
+.l:         call bd_step
+            ld a, [tm_new]
+            inc a
+            jr z, .br
+            ld hl, tm_bl                    ; the blink: 8 steps each
+            dec [hl]
+            jr nz, .k
+            ld [hl], 8
+            inc l
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            call .nr
+            ld a, [tm_bo]
+            rrca
+            call bd_line
+.k:         ld a, [sv_sp]
+            bit 4, a
+            jr z, .l
+            ld hl, $80
+            call snd_play
+            call bd_out
+            jp bd_close
+.br:        ld a, [sv_sp]
+            ld b, a
+            and $03
+            jr nz, .mv
+            bit 4, b
+            jr z, .b
+            ld a, [tm_last]
+            ld hl, tm_act
+            cp [hl]
+            jr c, .b
+            ld hl, $80
+            call snd_play
+            call bd_out
+            ld a, 2
+            call tm_cut
+            jp tm_top
+.b:         bit 5, b
+            jr z, .l
+            ld hl, $81
+            jp snd_play
+.mv:        ld a, [tm_act]                  ; another act: at once
+            bit 1, b
+            ld b, a
+            jr nz, .lf
+            call tm_llst
+            cp b
+            ld a, 0
+            jr z, .s
+            ld a, b
+            inc a
+            cp 8
+            jr nz, .s
+            inc a
+            jr .s
+.lf:        ld a, b
+            and a
+            jr nz, .l1
+            call tm_llst
+            jr .s
+.l1:        dec a
+            cp 8
+            jr nz, .s
+            dec a
+.s:         ld [tm_act], a
+            jp tm_top
+; B: the place A's row (A kept); the new one's lower row
+.rw:        ld b, a
+            add a, a
+            add a, b
+            add a, 4
+            push af
+            ld a, b
+            pop bc
+            ret
+.nr:        ld a, [tm_new]
+            call .rw
+            inc b
+            ret
+; HL: the place A's entry
+.en:        push af
+            ld a, [tm_act]
+            call tm_t5
+            pop af
+            ld bc, 20
+            jr .e1
+.e0:        add hl, bc
+            dec a
+.e1:        and a
+            jr nz, .e0
+            ret
+; the title's digit A: two cells at (C, B)
+.dg:        add a, a
+            add a, a
+            ld hl, trm_topd
+            call bd_ix
+            call tm_dig.c
+            dec c
+            inc b
+            jp tm_dig.c
+; 2 x 2 cells at (C, B) plain
+.bl:        call .b2
+            inc b
+.b2:        push bc
+            ld a, $20
+            call bd_ch
+            ld a, $20
+            call bd_ch
+            pop bc
+            ret
+; the marks
+tm_topo:    call tm_anim
+            call tm_ob
+            xor a
+.l:         push af
+            ld c, a
+            ld b, 0
+            ld hl, tm_rk
+            add hl, bc
+            ld e, [hl]
+            add a, a                        ; (Top5_MarkY: 24 lines each from $28, a line up)
+            add a, c
+            add a, a
+            add a, a
+            add a, a
+            add a, $27
+            ld b, a
+            ld c, $70
+            ld a, e
+            call tm_mark
+            pop af
+            inc a
+            cp 5
+            jr nz, .l
+            jp tm_oe
+tm_rnm:     db "PLATINUM", 0, "GOLD", 0, 0, 0, 0, 0, "SILVER", 0, 0, 0, "BRONZE", 0, 0, 0, "NO RANK", 0, 0
+; the act's shortcut (r0D, r2A: A how the trial begins) -- its screen: rooms' next part
+tm_cut:     ld [gm_from], a
+            jp bd_close
 
 ; ---- an act's details (r07_Dtl_*): left / right another act, A: played, B: back
 tm_dtl:     xor a
