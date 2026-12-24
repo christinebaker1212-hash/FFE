@@ -1213,7 +1213,7 @@ def screen_data(sd, syms, bank, last):
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
         return b
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'trl', 'rnk', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'trl', 'rnk', 'cont', 'snt', 'clr', 'nam') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -1351,6 +1351,8 @@ def screen_data(sd, syms, bank, last):
     n = sd['snt']                                    # the sound test, ALL CLEAR (opt.s)
     syms.update(SNT_HAND=n['hand'], SNT_CURX=n['curx'], SNT_SONGS=n['songs'], CLR_AT=sd['clr']['at'],
                 CLR_ST=sd['clr']['start'], CLR_EX=sd['clr']['extra'])
+    n = sd['nam']                                    # the trials' name entry (nent.s)
+    syms.update(NE_ALPHA=n['alpha'], NE_YS=n['ys'], NE_X0=n['x0'], NE_LT=n['lt'], NE_HAND=n['hand'], NE_KX=n['kx'])
     syms['OPT_NV'] = bytes(sd['opt']['nvals'])
     syms['ROOM_TAB'] = bytes(b for *_, code, dirs in sd['room_items']
                              for b in [code] + [0xFF if v is None else v for v in dirs])
@@ -1738,7 +1740,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1810,11 +1812,14 @@ def main():
     sfit.used = [SSR_LEN]
     mfit = Fit(max(mbanks), max(mbanks), 'the endings\' last bank')
     mfit.used = [len(mbanks[max(mbanks)])]
+    adir = len(ani_dir.rstrip(b'\0')) + 15 & ~15     # (the scripts' directory: its bank's free end)
+    afit = Fit(ani_bank, ani_bank, 'the scripts\' directory\'s bank')
+    afit.used = [adir]
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
-                                      cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, sfit, mfit])
+                                      cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, afit, sfit, mfit])
     syms['TROOMB'] = TROOMB
-    src += rdata + 'section bank TROOMB, trm_end\n' + rtabs
+    src += rdata + 'section bank TROOMB, ne_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
@@ -2020,7 +2025,8 @@ def main():
     for fid in range(supsheet.NEXTRA):               # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
         d = banks[SPR_BANK]
         d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255
-    banks[ani_bank] = bytearray(ani_dir)
+    assert not set(banks.get(ani_bank, b'')[:adir]) - {0, 0xFF}, 'data over the scripts\' directory'
+    banks[ani_bank] = bytearray(ani_dir[:adir]) + banks.get(ani_bank, b'')[adir:]
     for k, d in enumerate(ani_banks):
         banks[ani_bank + 1 + k] = bytearray(d)
     ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)

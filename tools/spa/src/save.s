@@ -228,6 +228,17 @@ sav_trz:    call sav_on
             call sv_trial
             call sv_commit
             jp sav_off
+; the player's name (DE: 16 bytes) kept (r11's end: GetPlrName, the save written)
+sav_nam:    call sav_on
+            ld hl, SV_A + SV_NAME
+            ld b, 16
+.c:         ld a, [de]
+            inc de
+            ld [hl+], a
+            dec b
+            jr nz, .c
+            call sv_commit
+            jp sav_off
 ; ---- a field E of the save's first page -> A
 sav_rd:     call sav_on
             ld d, high(SV_A)

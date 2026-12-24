@@ -1431,7 +1431,13 @@ tra_main:   ld a, [cur_level]
 .q:         ld a, [tm_mode]
             ld b, a
             jr trm_go.m
-trm_go:     call tm_get
+trm_go:     ld e, SV_NAME                   ; (no name yet: r11 first; B there: back)
+            ld hl, sav_rd
+            call tm_far
+            and a
+            call z, ne_main
+            ret c
+            call tm_get
             ld b, 0
 .m:         ld d, 0
             call .pm

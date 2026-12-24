@@ -831,6 +831,7 @@ def all_screens(rom):
         out['zs%d_obj' % i] = out['zs0_obj']
     out['snt'], out['snt_obj'] = sound_test(rom)
     out['clr'], out['clr_obj'] = all_clear(rom)
+    out['nam'], out['nam_obj'] = name_entry(rom)
     out['cont'] = continue_screen(rom)
     out['cont_obj'] = dict(tiles=b'', pals=out['cont']['fpals'])
     return out
@@ -1312,3 +1313,52 @@ def all_clear(rom):
     d['at'], d['start'] = bytes(pos), bytes(rom.b[AC_ANGLES + i] // 2 for i in range(7))
     return d, dict(tiles=tb, pals=b''.join(obj_pal(rom, rom.u16(AC_EPALS + 2 * i)) for i in range(7)) +
                    struct.pack('<4H', *(rgb555(v) for v in (0,) + miss)))
+
+
+# ---- the trials' name entry in English (NameEnt_*): the letters' grid, DELETE, OK (each pressed too); the letters typed,
+# the line under the one chosen and the hand on a button: sprites
+NE_TILES, NE_PALS, NE_BACK, NE_PAGE, NE_HEAD = 0x073150, 0x1DBC02, 0x07407E, 0x0743F6, 0x073ACE
+NE_ALPHA, NE_AX, NE_AY, NE_KX = 0x1DBA76, 0x1DBCC1, 0x1DBCE1, 0x1DBCEC
+NE_LINE, NE_HAND, NE_HANDY = 0x46AE, 0x3462, 0x89
+NE_BUTS = [(0x471A, 0x58, 0x13C, 0x152, (8, 14)), (0x46F0, 0x88, 0x13D, 0x153, (16, 18))]    # (NameEnt_KeyDel2, _KeyEnd2)
+NE_NAMEY = 24
+
+
+def name_entry(rom):
+    import trialroom
+    c = Composer(rom)
+    c.load_tiles(NE_TILES)
+    c.load_pals(NE_PALS)
+    c.plane(2, NE_BACK)
+    c.plane(1, NE_PAGE, 0, 4)
+    c.plane(1, NE_HEAD, 0, 0, h=3)
+
+    def buttons(c, k):                              # k: 0, the one pressed (its letters in palette 1)
+        for i, (sp, x, p0, p1, (a, b)) in enumerate(NE_BUTS):
+            c.sprite(sp, x, 0x90, p1 if k == i + 1 else p0, plane=2)
+            if k == i + 1:
+                q = dict(zip(rom.palette(0x138), rom.palette(0x13F)))
+                for y in range(136, 144):
+                    c.p1[y][8 * a:8 * b] = [q.get(v, v) for v in c.p1[y][8 * a:8 * b]]
+    buttons(c, 0)
+    d = c.build_groups([[lambda c, k=k: buttons(c, k) for k in range(3)]])
+    al = [rom.b[NE_ALPHA + 2 * i] for i in range(48)]
+    tb = bytearray()
+    for k in al:
+        o = trialroom.FONT + 16 * k
+        t = rom.tile_px(rom.b[o:o + 16]) if k else [[0] * 8] * 8
+        for r in t + [[0] * 8] * 8:
+            tb += bytes(sum((v >> b & 1) << (7 - x) for x, v in enumerate(r)) for b in (0, 1))
+    t2, fr = obj_frames(rom, [NE_LINE, NE_HAND], len(tb) // 16)
+    tb += t2
+    assert len(tb) <= 0x800, len(tb)
+    d['alpha'] = bytes(al)
+    d['ys'] = bytes([gby(d['rows'], NE_NAMEY) + 16] + [gby(d['rows'], rom.u16(NE_AY + 2 * i)) + 16 for i in range(3)])
+    x = [rom.u16(NE_AX + 2 * i) for i in range(16)]
+    (dy, dx, t), = fr[NE_LINE]
+    assert dy == 0 and all(v == x[0] + 8 * i for i, v in enumerate(x))
+    d['x0'], d['lt'] = x[0] + dx + 8, t
+    y = gby(d['rows'], NE_HANDY)
+    d['hand'] = bytes([len(fr[NE_HAND])]) + bytes(v & 255 for dy, dx, t in fr[NE_HAND] for v in (y + dy + 16, dx + 8, t))
+    d['kx'] = bytes(rom.b[NE_KX:NE_KX + 2])
+    return d, dict(tiles=bytes(tb), pals=(obj_pal(rom, 0x138) + obj_pal(rom, 0x2C7)).ljust(64, b'\0'))
