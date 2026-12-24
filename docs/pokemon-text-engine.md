@@ -46,6 +46,10 @@ Tools: `tools/pm/` (extract, translate, build, check), script: `script/pokemon/`
   `gen1_layout.txt` and `gen2_layout.txt`; every line there gives the address, the old and the new code, and the build
   stops if the old code is not found.
 
+- Lesson in catching (Generation 2): the game presses its own buttons from a list that counts reads of the pad. The original
+  reads the pad thousands of times while it writes a text, the engine only now and then, so `gen2.py: tutorial()` takes
+  the measured difference out of the list; the lesson runs as long as in Japanese.
+
 ## Build and checks
 
 ```
@@ -56,6 +60,7 @@ The build checks the SHA-1 of the original, the width of every row, room for eve
 
 - `readback.py` plays every dialogue text in an emulator and reads the letters back from the picture.
 - `placecheck.py` compares every window and frame with the original.
+- `release.py` builds all 14 versions, makes the patches and applies each one to the original again.
 - `leftover.py` looks for Japanese text that is still in the ROM.
 - `play.py` drives a ROM by script and takes pictures (PyBoy; DuckStation does not run Game Boy games).
 
