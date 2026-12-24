@@ -100,6 +100,9 @@ end
  ld h,b
  ld l,c
  ld c,e
+ jp MainClock2
+end
+{crystal} help 24 MainClock2
  call 4afc
  ld [CLOCKRAM],a
  ld de,ClockTime
@@ -166,7 +169,7 @@ end
 {crystal} 11:4335 db 54 => db 23
 {gold,silver} 11:42c0 ld bc,0103 ; call 31f9 => ld bc,0103 ; call NumOrig
 {gold,silver} 11:42f0 ld bc,0204 ; call 31f9 => ld bc,0204 ; call NumOrig
-{crystal} 11:42d9 ld bc,0103 ; call 3164 => ld bc,0103 ; call NumOrig
+{crystal} 11:42d8 ld bc,0103 ; call 3164 => ld bc,0103 ; call NumOrig
 {crystal} 11:430c ld bc,0204 ; call 3164 => ld bc,0204 ; call NumOrig
 {gold,silver} 11:42d1 ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; inc de ; ld a,[de] ; ld b,a => call Height ; nop ; inc de ; ld a,[de] ; ld b,a
 {crystal} 11:42ed ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; inc de ; ld a,[de] ; ld b,a => call Height ; nop ; inc de ; ld a,[de] ; ld b,a
@@ -199,10 +202,15 @@ end
 # habitat map: "Habitat of X"
 24:5eaa ld hl,c3b5 ; call 0f46 ; ld hl,c3ba ; ld de,5eba ; call 0f46 ; ret => push de ; ld hl,c3b5 ; ld de,5eba ; call 0f46 ; ld h,b ; ld l,c ; pop de ; jp 0f46
 # Masaki's PC: the question is written again when a screen of the storage system closes
-3:66f1 call 34a8 => call BoxQuestion
-help 3 BoxQuestion
+{gold,silver} 3:66f1 call 34a8 => call BoxQuestion
+{gold,silver} help 3 BoxQuestion
  call 34a8
  jp 66c3
+end
+{crystal} 3:66c9 call 32c5 => call BoxQuestion
+{crystal} help 3 BoxQuestion
+ call 32c5
+ jp 669b
 end
 5:580b call 1dbe => call PCAgain
 help 5 PCAgain
@@ -264,6 +272,8 @@ help 9 CardTime
  jp c,5382
  jp 539d
 end
+# settings: the number of the window
+39:4eac ld hl,c4c7 => ld hl,c4c6
 # "Bye-bye, X!"
 38:798d ld l,c ; ld h,b ; ld [hl],e7 => call ByeMark ; nop
 help 38 ByeMark
@@ -415,22 +425,32 @@ end
  call 4ada
  call 1057
  pop hl
+ jp ClockParts2
+end
+{crystal} help 24 ClockParts2
  ld bc,0004
  add hl,bc
  pop bc
  push hl
  call 4afc
  ld [CLOCKRAM],a
+ jp ClockParts3
+end
+{crystal} help 24 ClockParts3
  ld de,CLOCKRAM
  call 4857
  pop hl
  inc hl
  inc hl
- ld de,.s
+ jp ClockParts4
+end
+{crystal} help 24 ClockParts4
+ ld de,ClockColon
  call 1057
  pop hl
  ret
-.s:
+end
+{crystal} help 24 ClockColon
  db $22,tCOLON,$50
 end
 # greetings: letters without words
