@@ -1976,13 +1976,36 @@ room_sel:   ld hl, room_tick
             cp $1B
             jp z, opt_room
             cp $1D
-            ld a, 0
-            jr z, puz_room
-            jr .r
+            jr nz, .r
+            xor a
+            jr puz_room
 .t:         ld a, 1
             jp sw_title
-.r:         ld a, [sv_cur]                  ; (Trial / Duel Room: not yet)
+.r:         cp $02
+            jr nz, .du
+            ld hl, trm_go                   ; (the Trial Room: troom.s)
+            ld a, TROOMB
+            call far_call
+            xor a
             jr room_sel
+.du:        ld a, [sv_cur]                  ; (Duel Room: not yet)
+            jr room_sel
+; (troom.s: its menu D (0 the room's, 1 RANKING), first item B -> A the item's code; carry: B Button)
+trm_pm:     ld hl, room_tick
+            call set_tick
+            ld hl, pm_trl
+            ld a, d
+            and a
+            ld a, b
+            jp z, pmenu
+            ld hl, pm_rnk
+            jp pmenu
+pm_trl:     dw SCRT_TRL, trl_tab
+            db 0
+pm_rnk:     dw SCRT_RNK, rnk_tab
+            db 0
+trl_tab:    incbin_bytes TRL_TAB
+rnk_tab:    incbin_bytes RNK_TAB
 puz_room:   ld hl, room_tick
             call set_tick
             ld hl, pm_puz

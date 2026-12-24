@@ -53,6 +53,7 @@ import sstage                               # noqa: E402
 import crush                                # noqa: E402
 import voice                                # noqa: E402
 import trial                                # noqa: E402
+import trialroom                            # noqa: E402
 import movie                                 # noqa: E402
 import puzzle                               # noqa: E402
 import chaos                                # noqa: E402
@@ -75,6 +76,8 @@ VOICEB = 252                                     # the SEGA screen's voice (voic
 OBJ5B = 249                                       # Last Utopia's bad ending in the level (bend.s)
 CHAOSB = 247                                    # Chaotic Space (chaos.py, chaos.s)
 MOVB = 248                                       # the endings' and the docking's player (mov.s; movie.py)
+TROOMB = 240                                     # the Trial Room (troom.s)
+TROOM_BANK0 = 501                                # its boards' tiles, all their phases, and the rest (trialroom.py): to 511
 OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
@@ -115,7 +118,7 @@ def cached(name, rom, fn):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_') + ('movie.py', 'ending.py') * name.startswith('mov') + ('chaos.py', 'results.py', 'boss.py') * (name == 'chaos'):
+    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_') + ('trial.py', 'trialroom.py') * name.startswith('troom') + ('movie.py', 'ending.py') * name.startswith('mov') + ('chaos.py', 'results.py', 'boss.py') * (name == 'chaos'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + name.encode())
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -1038,6 +1041,51 @@ def puzzle_data(pd, vs, tr, syms, bank, last):
     return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
 
 
+def troom_data(td, syms, bank, last):
+    """the Trial Room's (trialroom.py) as source: the blocks' phases in whole banks from `bank`, the rest after them;
+    the tables for its code's bank (troom.s)"""
+    out, tabs = [], []
+    nb = (len(td['mov']) + 0x3FFF) // 0x4000
+    for i in range(nb):
+        syms['TRM_MOV%d' % i] = td['mov'][0x4000 * i:0x4000 * (i + 1)]
+        out += ['section bank %d, $4000' % (bank + i), 'trm_mov%d: incbin_bytes TRM_MOV%d' % (i, i)]
+    fit = Fit(bank + nb, last, 'the Trial Room\'s banks')
+    def alloc(parts):
+        b, at = fit.place(sum(len(d) for _, d in parts))
+        out.append('section bank %d, $%04X' % (b, at))
+        for lb, d in parts:
+            syms['TRMD_' + lb.upper()] = d
+            out.append('trm_%s: incbin_bytes TRMD_%s' % (lb, lb.upper()))
+        return b - 256
+    ks = ('sel', 'lst', 'top', 'dtl')
+    syms['TRMB_M'], syms['TRMB_D'] = bank - 256, alloc(
+        [('ot', td['obj']), ('reds', td['reds']), ('pals', b''.join(td['pals'][k][0] + td['pals'][k][1] for k in ks)),
+         ('opal', td['opal'])] + [('ink_' + k, td['ink'][k][1]) for k in ks])
+    syms['TRMB_C'] = alloc([('cells', td['cells'])])
+    syms['TRM_OTN'] = len(td['obj'])
+    syms['TRM_STILL'], syms['TRM_FONT'], syms['TRM_FONTB'] = td['still'], td['font'], td['fontb']
+    for k in ('ci', 'cb', 'fr', 'mv', 'goal', 'topd', 'dtld', 'dtlt'):
+        syms['TRM_' + k.upper()] = td[k]
+    syms['TRM_TNO'], syms['TRM_TCUR'] = td['tno'], td['tcur']
+    tabs.append('trm_bt:')                           # (each board: the title's lines, shades << 4 | its rows, its colours)
+    for k, (ng, hr) in zip(ks, ((3, 3), (3, 5), (3, 4), (2, 3))):
+        nl = td['ink'][k][0]
+        assert nl == 8 * hr - (4 if k == 'dtl' else 0), (k, nl)
+        tabs.append('            db %d, %d' % (nl, ng << 4 | hr))
+        tabs.append('            dw trm_ink_%s' % k)
+    grp = lambda ng: bytes((g // (24 // ng)) << 1 | ((g >> 2 & 1) if ng == 3 else 0) for g in ((i % 24) for i in range(40)))
+    syms['TRM_GRP'] = grp(3) + grp(2)
+    tabs.append('trm_grp:    incbin_bytes TRM_GRP')
+    tabs.append('trm_pic:')                          # (each picture: its bands; its cells, first palettes, tiles; their number)
+    for i, (tb, mp, at, r0, bn) in enumerate(td['pics']):
+        b1 = alloc([('pb%d' % i, bn)])
+        b2 = alloc([('pt%d' % i, tb), ('pc%d' % i, mp + at + r0)])
+        tabs += ['            db %d' % b1, '            dw trm_pb%d' % i, '            db %d' % b2, '            dw trm_pc%d' % i,
+                 '            db %d' % (len(tb) // 16)]
+    print('the Trial Room\'s banks %d-%d' % (bank, fit.end))
+    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
+
+
 def screen_data(sd, syms, bank, last):
     """the screens' data (screens.py) as source: each screen's data in banks from `bank` (up to
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
@@ -1050,7 +1098,7 @@ def screen_data(sd, syms, bank, last):
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
         return b
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'trl', 'rnk', 'cont', 'snt', 'clr') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -1193,6 +1241,9 @@ def screen_data(sd, syms, bank, last):
                              for b in [code] + [0xFF if v is None else v for v in dirs])
     syms['PUZ_TAB'] = bytes(b for *_, code, dirs in sd['puz_items']
                             for b in [code] + [0xFF if v is None else v for v in dirs])
+    for k in ('trl', 'rnk'):
+        syms[k.upper() + '_TAB'] = bytes(b for *_, code, dirs in getattr(screens, k.upper() + '_ITEMS')
+                                         for b in [code] + [0xFF if v is None else v for v in dirs])
     f = lambda n: n * 2 + (n >> 3)                    # (additive: the NGPC's GlobalFadeLine)
     syms['S_FADETAB'] = bytes(f(max(0, (v >> 1) + lv - 15)) for lv in range(16) for v in range(32))
     return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
@@ -1548,7 +1599,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1609,7 +1660,7 @@ def main():
     assert nxt <= CHAOSB, 'the low banks: %d' % nxt
     part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
     mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
-                          lambda: movie.build(rom, [298, 299, 335] + list(range(hb, 512)), part))    # the endings (mov.s)
+                          lambda: movie.build(rom, [298, 299, 335] + list(range(hb, TROOM_BANK0)), part))    # the endings (mov.s)
     mbanks = {k: (bytes(lb[k]) if n else b'') + d for k, (n, d) in mtail.items()}
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
@@ -1617,6 +1668,9 @@ def main():
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
                                       cached('tr_rst', rom, lambda: trial.reset_screens(rom)), syms, pzb, SS_BANK0 - 1)
+    rdata, rtabs = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
+    syms['TROOMB'] = TROOMB
+    src += rdata + 'section bank TROOMB, trm_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB

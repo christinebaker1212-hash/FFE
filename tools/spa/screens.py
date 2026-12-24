@@ -813,6 +813,17 @@ def all_screens(rom):
     out['puz'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in PUZ_ITEMS],
                          rows=Composer.fit_rows([c]))
     out['puz_items'] = PUZ_ITEMS
+    # the Trial Room's menu (TrialRoom_Load: its Sonic with it), RANKING (rank_room: RankRoom_Set, no sprite)
+    c = Composer(rom, anim={ln for st, *_ in TRL_ITEMS for ln in st})
+    tile_set(c, TRL_SET)
+    c.sprite(0x32DA, 0x50, 0x4C, 0xA7)
+    c.sprite(0x3340, 0x50, 0x4C, 0xA8)
+    out['trl'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in TRL_ITEMS],
+                         rows=Composer.fit_rows([c]))
+    c = Composer(rom, anim={ln for st, *_ in RNK_ITEMS for ln in st})
+    tile_set(c, RNK_SET)
+    out['rnk'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in RNK_ITEMS],
+                         rows=Composer.fit_rows([c]))
     for i, lv in enumerate(ZS_PAGES):
         out['zs%d' % i] = zone_page(rom, lv)
     out['zs0_obj'] = out['zs0']['obj']
@@ -1095,6 +1106,14 @@ PUZ_TILES, PUZ_PALS, PUZ_MAP1, PUZ_MAP2 = 0x04AA32, 0x1D4BD0, 0x05446E, 0x054172
 PUZ_ITEMS = [({33: 0xAB, 34: 0xAC, 36: 0xAE}, 0x04, (None, 1, 2, None)),
              ({35: 0xAD, 36: 0xAF}, 0x1E, (None, None, 2, 0)),
              ({16: 0xB0}, 0x25, (0, None, None, None))]
+
+
+# TIME TRIAL, ADVANCED, RANKING; the best times by trial, TOP 5 UPDATE, DATA INITIALIZE (off_3E4273, off_3D4C32; the
+# codes: troom.s's own)
+TRL_SET, RNK_SET = 0x1D4BE6, 0x1D4C18
+TRL_ITEMS = [(st, k + 1, d) for k, (st, _, d) in enumerate(PUZ_ITEMS)]
+RNK_ITEMS = [({32: 0xB7, 35: 0xBB}, 1, (None, 1, 2, None)), ({33: 0xB8, 35: 0xBB}, 2, (None, None, 2, 0)),
+             ({18: 0xB9}, 3, (0, None, 3, None)), ({19: 0xBA}, 4, (2, None, None, None))]
 
 
 # ---- Game Option (loc_3CC52A: OptScr_*; ShowVal_*, OptScr_ShowLife, OptScr_ShowSel)

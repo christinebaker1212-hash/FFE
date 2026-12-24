@@ -228,6 +228,19 @@ sav_rd:     call sav_on
             ld d, high(SV_A)
             ld a, [de]
             jp sav_off
+; the whole save into $D000 of the WRAM bank mapped (troom.s)
+sav_get:    call sav_on
+            ld hl, SV_A
+            ld de, $D000
+            ld b, high(SV_LEN)
+.p:         ld a, [hl+]
+            ld [de], a
+            inc e
+            jr nz, .p
+            inc d
+            dec b
+            jr nz, .p
+            jp sav_off
 ; the settings, the emeralds and the puzzle's parts into the save (SaveConfigData)
 sav_cfg:    ld b, 0
 sav_cfb:    call sav_on
