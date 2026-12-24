@@ -1321,3 +1321,41 @@ ld de,5aff
 jp 0f46
 end
 4:5adb ld hl,c3cd ; call 0f46 ; ld l,c ; ld h,b ; ld de,5aff ; call 0f46 => call NickTitle ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
+# move screen: name in the frame's upper row, a move and its points in two rows
+{gold,silver} 4:75f3 ld hl,c3ab ; ld bc,0109 ; jp 0e8f => jp MovesTitle ; nop ; nop ; nop ; nop ; nop ; nop
+{gold,silver} 4:75e0 ld hl,c3b7 ; ld a,22 ; call 2e05 => ld a,14 ; ld hl,StatNoName ; db cf ; nop ; nop
+{gold,silver} help 04 MovesTitle
+ld hl,c3ab
+ld bc,0109
+call 0e8f
+ld hl,db34
+ld a,[cfff]
+call 3a29
+ld hl,c3a3
+jp 0f46
+end
+{gold,silver} help 14 StatNoName
+ld hl,c3b7
+push hl
+jp 5407
+end
+{crystal} 4:724c ld hl,c4ab ; ld bc,0109 ; jp 0fa0 => jp MovesTitle ; nop ; nop ; nop ; nop ; nop ; nop
+{crystal} 4:7239 ld hl,c4b7 ; ld a,22 ; call 2d55 => ld a,14 ; ld hl,StatNoName ; db cf ; nop ; nop
+{crystal} help 04 MovesTitle
+ld hl,c4ab
+ld bc,0109
+call 0fa0
+ld hl,dde9
+ld a,[d0c9]
+call 3872
+ld hl,c4a3
+jp 1057
+end
+{crystal} help 14 StatNoName
+ld hl,c4b7
+push hl
+jp 4d95
+end
+4:761b ld hl,c3de => ld hl,c3ca
+4:757c inc bc ; ld bc,0103 ; ld b,b => ld [bc],a ; ld bc,0103 ; ld b,b
+4:76a8 ld hl,c4b9 => ld hl,c4a5
