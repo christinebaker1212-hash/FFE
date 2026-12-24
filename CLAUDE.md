@@ -356,8 +356,9 @@ work remaining, scope and plan. Commit and push it with the work.
   turns Super, the docking movie), Chaotic Space (`chaos.py`, `src/chaos.s`, its end `src/csend.s`): the fight identical to
   the NGPC's step for step, the act results, Tails's plane, the emeralds, the good ending; Zone Select's page for it. The
   game can be finished both ways (docs/spa-plan.md "Chaotic Space and the endings").
-  Next: the Trial Room, the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last
-  Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
+  Then (2026-12-24): the Trial Room (both trials, end cards, top five, name entry: `troom.s`, `nent.s`, `tend.s`), the rooms'
+  menus in the NGPC's colours line by line (`menu.s`); a freeze of up to 4 seconds in any level fixed (`main.s in_step`).
+  Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

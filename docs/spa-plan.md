@@ -284,9 +284,24 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Order from here (2026-12-24, later): boss 6, Chaotic Space and the endings are done; next the Trial Room, then the lag
+- Order from here (2026-12-24, later): boss 6, Chaotic Space, the endings and the Trial Room are done; next the lag
   pass (Sky Chase about 60 lag frames of 2400, Last Utopia 30, GA 2 17, AR 2 7, boss fights in rough play) and the 1:1
   audit's rest. The Duel Room needs the link cable: last.
+- Trial Room (2026-12-24, `trialroom.py`, `src/troom.s`, `src/nent.s`, `src/tend.s`, bank TROOMB 240): TIME TRIAL and ADVANCED
+  (50 rings to count), act select, act details, the act with the trial's HUD (hundredths, no lives) and pause box (TRY AGAIN /
+  RETIRE), the trial's end card (time, rank, RANK UP, NOT ENOUGH RINGS), top five, best times, the act menu (TRY AGAIN /
+  CHANGE ACT / QUIT), the shortcut panel, RESET DATA, the name entry (no name kept yet: first; empty: SONIC). Every signpost
+  and boss act's end card looked at (`tb.py` in the scratchpad: the act poked, the boss beaten by force). Missing: TOP 5
+  UPDATE (the link cable's).
+- The rooms' menus (2026-12-24, `screens.py menu_screen`, `src/menu.s`, bank MOVB): colours line by line as the NGPC's: two
+  copies of the palette program (WRAM 5 / 6), the hidden one composed with the highlight and the fade's level, shown whole
+  at a V-Blank. Still plain eight-palette screens, shades off by a step: Game Option, Zone Select, continue screen.
+- Found with the trials (2026-12-24): (1) the act menu crashed after a death in any act but the first (the screens' per-step
+  routine pointer stale: `scr.s tra_go` sets it). (2) A freeze of up to 256 frames in any level: a step's V-Blank work that ran
+  past the next V-Blank left `in_step` set until the 8-bit frame count came round (`main.s vbl_isr` now clears it at the
+  first V-Blank after it was set, whichever that is). (3) Knuckles' results: the letters up to 16 px off the digits, the
+  camera being anywhere in [$18C0, $18D0]: from the KO on the left limit moves to $18D0, a pixel a step (`knux.s kx_pull`);
+  six object palettes wanted there: the ACT sprite uses Sonic's fourth, which his clear pose does not (`res.s rs_l7`).
 - Puzzle Room (2026-12-24, `puzzle.py`, `trial.py`, `src/puz.s`, `src/trial.s`, bank SAVEB): Build, View, Initialize as the
   NGPC's; the parts found in the acts, the finished boards and pictures in the save.
 - The Game Option's unlocked lines (2026-12-24, `screens.py sound_test / all_clear`, `src/opt.s`): SOUND TEST from three
