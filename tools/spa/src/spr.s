@@ -10,9 +10,9 @@ oam_init:   ld hl, oam_init_b
             jp far_call
 
 ; in the V-Blank: the frames tiles when they changed
-spr_upload: ld a, [spr_pend]
-            and a
-            ret z
+spr_upload: ld a, [spr_pend]                ; (1: due; 2: held, the OAM on the screen still shows the tiles
+            dec a                           ;   there: res.s spr_held)
+            ret nz
             ldh a, [rLY]                    ; (only in the V-Blank, with room)
             cp 144
             ret c

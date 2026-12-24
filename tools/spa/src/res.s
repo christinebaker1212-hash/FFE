@@ -2818,6 +2818,262 @@ rs_off:     di
 res_end:
 
 section bank 0, bo_end0
+; ---- (bow.s) BW_AP + 3 P <- D_GC + 3 (8 P + class): the arena cells' places in boss palette P (C's bits 4-6) with colour 0
+; the class A; A kept, BW_APK + P (HL) = A. B, C, DE kept
+bw_ap:      ld [hl], a
+            push bc
+            push de
+            push af
+            ld b, a
+            ld a, c
+            swap a
+            and 7
+            ld c, a
+            add a, a
+            add a, a
+            add a, a
+            add a, b
+            ld b, a
+            add a, a
+            add a, b
+            ld l, a
+            ld a, [D_GC]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            ld a, [D_GC + 1]
+            add a, l
+            ld l, a
+            ld a, [D_GC + 2]
+            adc 0
+            ld h, a
+            ld a, c
+            add a, a
+            add a, c
+            add a, low(BW_AP)
+            ld e, a
+            ld d, high(BW_AP)
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            pop af
+            pop de
+            pop bc
+            ret
+; ---- (bow.s bw_build, an arena of several colours) a boss palette has one colour 0 a cell row, so an arena cell of
+; another colour under a few pixels of the boss came out as a box of the wrong colour. Such a cell stays the level's.
+; A: bits 6-7 the boss's pixels in it (0: up to 8, 1: 16, 2: 24, 3: more: never), B the arena's cell (the grid's byte),
+; C the palette (P << 4 | 3 P), H the class of the palette's colour 0, DE the tile's place. Carry: left out, noted in
+; BW_SK (up to 16). B, C, DE, H kept
+bw_skc:     cp $C0
+            ret nc
+            push hl
+            ld l, a
+            ld a, b
+            cp $F0
+            jr c, .n
+            and $0F                         ; (a plain cell: of the row's class, nothing wrong; else the plain cell
+            cp h                            ;   D_NUM + its class, as bow.s .gc)
+            jr nz, .pc
+.no:        pop hl
+            and a
+            ret
+.pc:        push hl
+            ld hl, D_NUM
+            add a, [hl]
+            pop hl
+.n:         push bc                         ; its error with this palette and class: D_AE P + 8 n + class
+            ld b, a
+            push hl
+            push de
+            ld a, c
+            and $0F
+            add a, low(D_AE)
+            ld e, a
+            ld d, high(D_AE)
+            ld a, [de]
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            inc e
+            ld a, h
+            and 7
+            ld c, a
+            ld l, b
+            ld h, 0
+            ld b, h
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, bc
+            ld a, [de]
+            ld c, a
+            inc e
+            ld a, [de]
+            ld b, a
+            add hl, bc
+            ld a, [hl]
+            pop de
+            pop hl
+            pop bc
+            ld h, a                         ; (scaled: about 25 for 64 pixels)
+            ld a, l
+            rlca
+            rlca
+            ld l, a
+            add a, a
+            add a, a
+            add a, l
+            add a, 3                        ; 3, 8, 13: more wrong than the boss's pixels lost
+            cp h
+            jr nc, .no
+.y:         ld a, [BW_SKP]                  ; the record's number: (DE - BW_BUF) / 16
+            cp low(BW_SK) + 16
+            jr nc, .no
+            ld l, a
+            inc a
+            ld [BW_SKP], a
+            ld a, d
+            sub high(BW_BUF)
+            ld h, a
+            ld a, e
+            sub low(BW_BUF)
+            jr nc, .b
+            dec h
+.b:         swap a
+            and $0F
+            swap h
+            or h
+            ld h, high(BW_SK)
+            ld [hl], a
+            pop hl
+            scf
+            ret
+; 16 bytes HL -> DE (16-aligned; DE kept)
+bw_c16:
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            ld a, e
+            and $F0
+            ld e, a
+            ret
+; the list's end, its first tile (C: the slots' first) -> BW_SKN. BC, DE kept
+bw_sk0:     ld a, [BW_SKP]
+            ld l, a
+            ld h, high(BW_SK)
+            ld [hl], $FF
+            ld a, low(BW_SK)
+            ld [BW_SKP], a
+            ld a, c
+            ld [BW_SKB], a
+; the next one (none: a tile already passed)
+bw_sk1:     push hl
+            push bc
+            ld a, [BW_SKP]
+            ld l, a
+            inc a
+            ld [BW_SKP], a
+            ld h, high(BW_SK)
+            ld a, [BW_SKB]
+            ld b, a
+            ld a, [hl]
+            inc a
+            jr nz, .n
+            dec b                           ; (before the first)
+            ld a, 1
+.n:         dec a
+            add a, b
+            ld [BW_SKN], a
+            pop bc
+            pop hl
+            ret
+
+; Sonic's new tiles due at a step's V-Blank begun late (Sky Chase: the plane's tiles before it): up to 2.2 lines of DMA
+; after the OAM's, so from line 151 on both wait. -> Z: show the new OAM; NZ: held (spr_pend 2)
+spr_held:   ld a, [spr_pend]
+            and a
+            ret z
+            ldh a, [rLY]
+            sub 144
+            cp 7
+            ld a, 1
+            jr c, .s
+            inc a
+.s:         ld [spr_pend], a
+            dec a
+            ret
+; the V-Blank in the middle of a step (main.s vbl_isr): tiles held back go up first. -> Z: the OAM may be shown
+spr_lat:    ld a, [spr_pend]
+            and a
+            ret z
+            call spr_held
+            ret nz
+            ldh a, [rVBK]
+            push af
+            ldh a, [cur_rb]
+            push af
+            call spr_upload
+            pop af
+            ldh [cur_rb], a
+            ld [MBC5_BANKL], a
+            pop af
+            ldh [rVBK], a
+            ld a, [spr_pend]                ; (1 left: an H-Blank copy runs)
+            and a
+            ret z
+            ld a, 2
+            ld [spr_pend], a
+            and a
+            ret
+
 rs_pw:      ld hl, rs_pwq                   ; (game.s: the step's wait for the V-Blank in its middle)
             ld a, CARDB
             jp far_call

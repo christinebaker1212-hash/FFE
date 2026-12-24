@@ -455,8 +455,8 @@ samp_init:  ld a, T_SAMP
             ret z
             ld a, 256 - 125                 ; (every 2000 M-cycles: 65536 Hz x 2)
             ldh [rTMA], a
-            ld a, 6
-            ldh [rTAC], a
+            xor a                           ; (off in a load, which hung with it on; started by the first
+            ldh [rTAC], a                   ;   step: prof_go)
             ret
 #else
 samp_init:  ret
@@ -472,6 +472,8 @@ prof_end:   ld hl, prof_endb                ; (plr.s: here for room)
 #if T_SAMP
 prof_go:    ld a, 1                         ; (--samp: the step's stage with each sample, as prof.py numbers them)
             ldh [SAMP_SG], a
+            ld a, 6
+            ldh [rTAC], a
             ret
 prof_mk:    ldh a, [SAMP_SG]
             inc a

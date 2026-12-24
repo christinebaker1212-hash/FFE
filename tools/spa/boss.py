@@ -16,6 +16,7 @@ copies. The arena's pixels in a covered cell: the arena cell's colours redrawn i
 (the nearest colour; the area's cells as a grid of numbers, $FE: all the boss palettes' colour 0, nothing to draw). Only BossObjPtrList, the boss structures, their tile maps, tiles and
 palettes are read from the user's ROM.
 """
+import os
 from collections import Counter
 
 BOSSLIST = 0x3A0663 - 0x200000                  # BossObjPtrList (7 structures; 3 is Knuckles, no map)
@@ -155,6 +156,59 @@ class Plane:
         return map_image(ents, self.w, self.h, self.tiles, TP_TILE0, flip)
 
 
+def plane_sky(tri):
+    """a cell's pixel beside the plane: the row's colour 0 is the sky's blue or the clouds' white; when it is the blue,
+    white needs a place among the palette's three (tri), else the cloud shows as a grey or yellow box"""
+    return 0.2 * min(dist(0xFFF, c) for c in tri)
+
+
+def plane_pals(b, n):
+    """the plane's n palettes (3 colours each, colour 0 the sky's): its own six lines have white in three only, so most
+    cells on its edge could show the blue or the white, not both. The n triples of its colours that draw its cells at
+    every offset, with the sky beside them, closest (a local search)"""
+    from itertools import combinations
+    cols = sorted({c for l in {p[0] for f in range(b.frames) for row in b.image(frame=f) for p in row if p}
+                   for c in b.lines[l]})
+    use = Counter()                             # (a cell's colours, its free pixels) -> how often
+    for f in range(b.frames):
+        im = b.image(frame=f)
+        for sy in range(8):
+            for sx in range(8):
+                for cr in range(b.h + 1):
+                    for cc in range(b.w + 1):
+                        n1 = Counter()
+                        for y in range(max(0, cr * 8 - sy), min(b.h * 8, cr * 8 + 8 - sy)):
+                            for x in range(max(0, cc * 8 - sx), min(b.w * 8, cc * 8 + 8 - sx)):
+                                if im[y][x]:
+                                    n1[b.lines[im[y][x][0]][im[y][x][1] - 1]] += 1
+                        if n1:
+                            use[(tuple(sorted(n1.items())), 64 - sum(n1.values()))] += 1
+    tris = list(combinations(cols, 3))
+    err = {t: [w * (sum(k * min(dist(c, q) for q in t) for c, k in px) + nf * plane_sky(t))
+               for (px, nf), w in use.items()] for t in tris}
+
+    def total(s):
+        return sum(map(min, zip(*(err[t] for t in s))))
+    best = None
+    for st in range(4):
+        s = tris[st * 3:st * 3 + n]
+        e = total(s)
+        go = True
+        while go:
+            go = False
+            for i in range(n):
+                for t in tris:
+                    if t not in s:
+                        e2 = total(s[:i] + [t] + s[i + 1:])
+                        if e2 < e:
+                            s, e, go = s[:i] + [t] + s[i + 1:], e2, True
+        if best is None or e < best[0]:
+            best = (e, s)
+    if os.environ.get('SPA_RSTAT'):
+        print('plane', best[0], [' '.join('%03X' % c for c in t) for t in best[1]])
+    return best[1]
+
+
 def gb_tile_rows(rows):
     """8 rows of 8 indices (0-3) -> 16 bytes (GB: low plane, high plane a row)"""
     out = bytearray()
@@ -234,6 +288,9 @@ def boss_data(L, li, cell_id):
     pals = [[acol] + list(b.lines[l]) for l in lines[:NP]]
     deads = [[acol] + list(b.dead.get(l, b.lines[l])) for l in lines[:NP]]
     plines = list(lines[:NP])
+    if li == PLANE_LEVEL:                       # (palettes for its cells over the clouds: plane_pals)
+        pals = [[acol] + list(p) for p in plane_pals(b, NP)]
+        deads = [list(p) for p in pals]
     while len(pals) < NP:                       # (spare palettes: copies of the most used line)
         pals.append(list(pals[0]))
         deads.append(list(deads[0]))
@@ -286,6 +343,10 @@ def boss_data(L, li, cell_id):
         plain = {k for k in keys if all(c == major[k] for row in cells[k] for c in row)}
         tiles = [cells[k] for k in keys] + [[[c] * 8 for _ in range(8)] for c in gcols]
         NC = len(gcols)
+
+        def sky(c, pc):                   # an arena pixel's number; the plane: the sky's colours as the row's
+            js = [i for i in range(4) if li != PLANE_LEVEL or i == 0 or pc[i] == 0xFFF]     # colour or white only
+            return min(js, key=lambda i: (dist(c, pc[i]), i))
         for P in range(NP):
             er = bytearray()
             for t in tiles:
@@ -295,7 +356,9 @@ def boss_data(L, li, cell_id):
                         continue
                     zc = gcols[z]
                     pc = [zc] + list(pals[P][1:])
-                    n = sum(pc[min((0, 1, 2, 3), key=lambda i: (dist(c, pc[i]), i))] != c for row in t for c in row)
+                    n = sum(pc[sky(c, pc)] != c for row in t for c in row)
+                    if li == PLANE_LEVEL and zc == 0xFFF and 0xFFF in pc[1:]:    # (white as the row's: only when
+                        n += 2                              #   the palette has none: the blue comes along soon)
                     er.append(-(-n * (255 // CW) // 64))    # (scaled: a row's sum of CW cells never reaches 255,
                                                             #   bw_cnt's saturating sums tied at 255 took class 0)
             out['er%d' % P] = bytes(er)
@@ -304,8 +367,7 @@ def boss_data(L, li, cell_id):
                 pc = [zc] + list(pals[P][1:])
                 ae = bytearray()
                 for t in tiles:
-                    ae += gb_tile_rows([[0 if c == zc else min((0, 1, 2, 3), key=lambda i: (dist(c, pc[i]), i))
-                                         for c in row] for row in t])
+                    ae += gb_tile_rows([[0 if c == zc else sky(c, pc) for c in row] for row in t])
                 out['ae%d_%d' % (P, z)] = bytes(ae)
         out['nc'] = NC
         out['nt'] = len(num)
@@ -371,8 +433,9 @@ def boss_data(L, li, cell_id):
                             continue
                         n += 1
                         allpx = [q for px in pxs for q in px]
+                        nf = sum(64 - len(px) for px in pxs) if li == PLANE_LEVEL else 0
                         P = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
-                                                             for l, v in allpx), P))
+                                                             for l, v in allpx) + nf * plane_sky(pals[P][1:]), P))
                         if cc < NCB:
                             st = P * SSZ + cc * SR * 2 + (8 * cr + 8 - sy) * 2
                         else:
@@ -391,7 +454,8 @@ def boss_data(L, li, cell_id):
                             tq[k] += gb_tile_rows(rows)
                         d += bytes([cr, cc, (K + P) | 0x18, st & 255, st >> 8, 3 * P | P << 4 | (0x80 if full else 0)])
                         if not full:
-                            g = cr * GW + cc
+                            g = cr * GW + cc            # (< $4000; bits 14-15: the boss's pixels in the cell)
+                            g |= min(3, (max(len(px) for px in pxs) - 1) // 8) << 14
                             d += bytes([g & 255, g >> 8])
                 d.append(0xFF)
                 nmax = max(nmax, n)

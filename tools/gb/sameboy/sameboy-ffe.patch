@@ -1,5 +1,5 @@
 diff --git a/Core/memory.c b/Core/memory.c
-index 876a717..17c5f66 100644
+index 876a717d..17c5f660 100644
 --- a/Core/memory.c
 +++ b/Core/memory.c
 @@ -773,6 +773,111 @@ void GB_set_read_memory_callback(GB_gameboy_t *gb, GB_read_memory_callback_t cal
@@ -164,7 +164,7 @@ index 876a717..17c5f66 100644
          gb->data_bus = value;
          gb->data_bus_decay_countdown = gb->data_bus_decay;
 diff --git a/Core/sm83_cpu.c b/Core/sm83_cpu.c
-index 9c14e18..874440c 100644
+index 9c14e18c..874440ce 100644
 --- a/Core/sm83_cpu.c
 +++ b/Core/sm83_cpu.c
 @@ -1701,7 +1701,10 @@ void GB_cpu_run(GB_gameboy_t *gb)
@@ -178,11 +178,31 @@ index 9c14e18..874440c 100644
          if (unlikely(gb->hdma_on)) {
              GB_hdma_run(gb);
          }
+diff --git a/Core/timing.c b/Core/timing.c
+index 752311c1..61970d6b 100644
+--- a/Core/timing.c
++++ b/Core/timing.c
+@@ -469,6 +469,7 @@ static void camera_run(GB_gameboy_t *gb, uint8_t cycles)
+ }
+ 
+ 
++uint64_t GB_ffe_cyc;
+ void GB_advance_cycles(GB_gameboy_t *gb, uint8_t cycles)
+ {
+     if (unlikely(gb->speed_switch_countdown)) {
+@@ -534,6 +535,7 @@ void GB_advance_cycles(GB_gameboy_t *gb, uint8_t cycles)
+         gb->double_speed_alignment += cycles;
+     }
+     gb->cycles_since_last_sync += cycles;
++    GB_ffe_cyc += cycles;
+     gb->cycles_since_run += cycles;
+     GB_apu_vgm_advance(gb, cycles);
+     
 diff --git a/libretro/libretro.c b/libretro/libretro.c
-index 2cb699e..f8c8969 100644
+index 2cb699e0..e58c139c 100644
 --- a/libretro/libretro.c
 +++ b/libretro/libretro.c
-@@ -707,6 +707,27 @@ static void retro_set_memory_maps(void)
+@@ -707,6 +707,79 @@ static void retro_set_memory_maps(void)
      environ_cb(RETRO_ENVIRONMENT_SET_MEMORY_MAPS, &mmaps);
  }
  
@@ -194,6 +214,58 @@ index 2cb699e..f8c8969 100644
 +    for (unsigned i = 0; i < pclog_n; i++) if (pclog_a[i] == address) {
 +        fprintf(stderr, "PC %02X:%04X LY %d\n", address < 0x4000 ? 0 : gb->mbc_rom_bank, address, gb->current_line);
 +    }
++}
++/* FFE: SB_CYCPROF=file: the cycles of each instruction by (bank, address); SB_CYCTAG=hex: totals by that byte too */
++extern uint64_t GB_ffe_cyc;
++static uint32_t *cyc_h; static uint64_t cyc_last; static uint32_t cyc_prev; static uint64_t cyc_tag[256];
++static uint16_t cyc_taga; static int cyc_tagon; static uint8_t cyc_prevtag;
++static void cyc_dump(void)
++{
++    FILE *f = fopen(getenv("SB_CYCPROF"), "wb");
++    if (!f) return;
++    for (uint32_t i = 0; i < (1u << 23) + 0x10000; i++) if (cyc_h[i]) { fwrite(&i, 4, 1, f); fwrite(&cyc_h[i], 4, 1, f); }
++    uint32_t m = 0xFFFFFFFF; fwrite(&m, 4, 1, f);
++    for (int i = 0; i < 256; i++) { uint32_t v = (uint32_t)cyc_tag[i]; fwrite(&v, 4, 1, f); }
++    fclose(f);
++}
++static void cyc_cb(GB_gameboy_t *gb, uint16_t address, uint8_t opcode)
++{
++    uint64_t d = GB_ffe_cyc - cyc_last; cyc_last = GB_ffe_cyc;
++    cyc_h[cyc_prev] += (uint32_t)d;
++    cyc_tag[cyc_prevtag] += d;
++    cyc_prev = address < 0x4000 ? address : address < 0x8000 ? 0x10000 + ((gb->mbc_rom_bank & 0x1FF) << 14) + (address - 0x4000)
++             : (address >= 0xD000 && address < 0xE000) ? 0x10000 + ((504u + (gb->cgb_ram_bank & 7)) << 14) + (address - 0xC000)
++                                                             : 0x10000 + (511u << 14) + ((address - 0x8000) & 0x3FFF);
++    if (cyc_tagon) cyc_prevtag = GB_safe_read_memory(gb, cyc_taga);
++    if (pclog_n) pclog_cb(gb, address, opcode);
++}
++/* SB_SAMP=FILE: once a line, where the CPU is (none while it is halted): 10 bytes: frame (2), LY, WRAM bank,
++   ROM bank (2), PC (2), the word on the stack (2) */
++static FILE *samp_f; static int samp_ly = -1; static uint16_t samp_fr;
++static void samp_cb(GB_gameboy_t *gb, uint16_t address, uint8_t opcode)
++{
++    if (gb->current_line == samp_ly) return;
++    if (gb->current_line < samp_ly) samp_fr++;
++    samp_ly = gb->current_line;
++    uint16_t v[5] = {samp_fr, samp_ly | (gb->cgb_ram_bank << 8), address < 0x4000 ? 0 : gb->mbc_rom_bank, address,
++                     GB_safe_read_memory(gb, gb->sp) | GB_safe_read_memory(gb, gb->sp + 1) << 8};
++    fwrite(v, 2, 5, samp_f);
++}
++/* SB_TRAP=1: the last 60000 instructions (bank:PC, SP, AF, HL, LY) before the first one at $0038 (rst $38: a jump into
++   empty ROM) on stderr */
++static uint16_t trap_r[60000][7]; static unsigned trap_n; static bool trap_d;
++static void trap_cb(GB_gameboy_t *gb, uint16_t address, uint8_t opcode)
++{
++    if (trap_d) return;
++    uint16_t v[7] = {address < 0x4000 ? 0 : address < 0x8000 ? gb->mbc_rom_bank : address >= 0xD000 ? gb->cgb_ram_bank : 0, address, gb->sp, gb->af, gb->hl, gb->current_line, opcode};
++    memcpy(trap_r[trap_n++ % 60000], v, sizeof(v));
++    if (!(address == 0x38 && opcode == 0xFF) && !((address >> 14) == 1 && !gb->mbc_rom_bank)) return;
++    trap_d = true;
++    for (unsigned i = trap_n < 60000 ? 0 : trap_n - 60000; i < trap_n; i++) {
++        uint16_t *r = trap_r[i % 60000];
++        fprintf(stderr, "T %03X:%04X op %02X SP %04X AF %04X HL %04X LY %d\n", r[0], r[1], r[6], r[2], r[3], r[4], r[5]);
++    }
++    fflush(stderr);
 +}
 +static unsigned watch_lo = 0, watch_hi = 0;
 +static bool watch_cb(GB_gameboy_t *gb, uint16_t addr, uint8_t value)
@@ -210,7 +282,7 @@ index 2cb699e..f8c8969 100644
  static void init_for_current_model(unsigned id)
  {
      unsigned i = id;
-@@ -752,6 +773,16 @@ static void init_for_current_model(unsigned id)
+@@ -752,6 +825,27 @@ static void init_for_current_model(unsigned id)
  
      /* todo: attempt to make these more generic */
      GB_set_vblank_callback(&gameboy[0], (GB_vblank_callback_t) vblank1);
@@ -219,6 +291,17 @@ index 2cb699e..f8c8969 100644
 +        while (*e && pclog_n < 16) { pclog_a[pclog_n++] = strtoul(e, &e, 16); if (*e == ',') e++; }
 +        GB_set_execution_callback(&gameboy[0], pclog_cb);
 +    }
++    if (getenv("SB_CYCPROF")) {
++        cyc_h = calloc((1u << 23) + 0x10000, 4);
++        if (getenv("SB_CYCTAG")) { cyc_taga = strtoul(getenv("SB_CYCTAG"), 0, 16); cyc_tagon = 1; }
++        atexit(cyc_dump);
++        GB_set_execution_callback(&gameboy[0], cyc_cb);
++    }
++    if (getenv("SB_SAMP")) {
++        samp_f = fopen(getenv("SB_SAMP"), "wb");
++        GB_set_execution_callback(&gameboy[0], samp_cb);
++    }
++    if (getenv("SB_TRAP")) GB_set_execution_callback(&gameboy[0], trap_cb);
 +    if (getenv("SB_WATCH")) {
 +        char *e = getenv("SB_WATCH");
 +        watch_lo = strtoul(e, &e, 16); watch_hi = *e == '-' ? strtoul(e + 1, 0, 16) : watch_lo;
@@ -228,7 +311,7 @@ index 2cb699e..f8c8969 100644
      if (emulated_devices == 2) {
          GB_set_vblank_callback(&gameboy[1], (GB_vblank_callback_t) vblank2);
 diff --git a/libretro/link.T b/libretro/link.T
-index b0c262d..bb9f7db 100644
+index b0c262db..bb9f7dbf 100644
 --- a/libretro/link.T
 +++ b/libretro/link.T
 @@ -1,5 +1,5 @@

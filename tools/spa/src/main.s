@@ -123,7 +123,9 @@ bo_hbx:     call hb_box
 ; (WRAM 2: the picture between the step before and this one, each sprite moved back by half of what its
 ; object moved on screen, spr.s mid_seg). The step's first V-Blank shows the one between, with the scroll
 ; half way (pres_mid, pres_scr); the V-Blank in the middle of the next step shows the step itself (vbl_isr).
-pres_mid:   ld a, 2
+pres_mid:   call spr_held                   ; (no time left for Sonic's new tiles: the picture before stays,
+            ret nz                          ;   the next V-Blank shows both; res.s)
+            ld a, 2
             ldh [rSVBK], a
             ld a, high(OAMMID)
             call hram_dma + 2
@@ -334,7 +336,8 @@ vbl_isr:    push af
             ldh a, [map_fl]
             and a
             jr nz, .np
-.pf:        call hram_dma
+.pf:        call spr_lat                    ; (Sonic's tiles held back: now, or no new picture; res.s)
+            call z, hram_dma
             ldh a, [full_scx]
             ldh [rSCX], a
             ldh a, [full_scy]

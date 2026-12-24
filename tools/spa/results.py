@@ -360,8 +360,18 @@ class Results:
                 while len(cand) < n:
                     cand.append(cand[-1])
                 t = list(sg[3]) + [sg[3][-1]] * (2 - len(sg[3])) if sg[3] else []
-                best = min(combinations(cand, n), key=lambda s: sum(w * min(dist0(c, x) for x in s + tuple(t))
-                                                                     for c, w in h.items()))
+                # (the level's colour behind most of the letters' cells beside the sign stays: a near one would show
+                #   as a bar as wide as the words)
+                must = None
+                if n == 4 and any(sg[0] <= y < sg[1] for (_, y) in self.sign) and hl:
+                    c, w = hl.most_common(1)[0]
+                    if os.environ.get('SPA_RSTAT'):
+                        print('seg', X, sg[0], sg[1], ['%03X:%d' % v for v in h.most_common(6)], ['%03X:%d' % v for v in hl.most_common(3)])
+                    if w >= 60 * len(self.pics):
+                        must = c
+                best = min((s for s in combinations(cand + ([must] if must is not None and must not in cand else []), n)
+                            if must is None or must in s),
+                           key=lambda s: sum(w * min(dist0(c, x) for x in s + tuple(t)) for c, w in h.items()))
                 use = Counter()                 # (the most used first: colour 0, which a sprite behind covers,
                 for c, w in (hl or h).items():  #   res.s rs_sbx: Sonic between the letters)
                     use[min(best, key=lambda x: dist0(c, x))] += w

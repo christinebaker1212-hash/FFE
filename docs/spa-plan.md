@@ -318,6 +318,26 @@ the owner's ROM byte for byte.
   (64 px; for an object in the view 24 px), else borrows the nearest colours; what it wants is kept (WRAM 6 `PQ_WANT`) and
   `pq_tune` (every 4th step) gives it its own as soon as a slot can be had. A borrower in the view is never recoloured
   by it (`palchk.py`: 0 on 11 levels). Left: places where 5-7 palettes are in the view at once.
+- The quality audit (owner, 2026-12-24: "Audit everything done so far to maintain quality, then finish working"):
+  - Super Sonic: item 6's audit below. `test/supchk.py` compares every picture on the screen with the sheet's.
+  - Act results: the map copies while they show take only the pictures' rows and never wait for a colour line
+    (`rs_mcp`), pictures' tiles queued the step before (`rs_pw`): no late step, no frame in wrong colours, one step
+    behind the NGPC on every signpost act. The slide's first two pictures are left out (they are over before the NGPC
+    shows them). The resting signpost is drawn into the pictures (12-17 sprites a line, the Color shows 10); while it
+    spins its two halves take turns (`objs.s sp_ovf`). The level's main colour behind the words is always kept.
+  - Build: levels not in the cache are converted four at once: 55 s for all 13 (was 4 min).
+  - Sky Chase: Sonic's figure no longer shows half loaded when a step's V-Blank work starts late (`spr_held`,
+    `spr_lat`: the last picture stays until his tiles are up). The boxes round Tails's plane over cloud edges are gone:
+    the plane's palettes are chosen at build time so that its edge cells have the clouds' white too (`boss.py
+    plane_pals`), and a cell with few of its pixels over sky its palette cannot show stays the level's (`res.s bw_skc`).
+  - A crash when Sky Chase loads a second time (after a life): the boss rows' interrupt line stayed on over the load and
+    ran the title card's code (`rw_ln` cleared in `bgc.s lv_clr`).
+  - `test/psamp.py`: where the time goes in a build as shipped (sampled by the emulator, one sample a line).
+  - Sky Chase's lag is open: 269 of 2400 frames (208 before the plane's cells were put right). A step there needs ~330
+    lines of its 308; the plane's compositor is ~70 of them, spread over many small parts.
+  - The state at each step's end is the NGPC's on levels 0-9 (`osnap.py`). GA 1 differs from step 0 (the original a step
+    ahead), GA 2 has no scene yet, Last Utopia compares only one step: to look at.
+  - Seen, to do: NSI 1's palm trunk behind THROUGH / TIME BONUS turns partly black for a few frames while words pass.
 - Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
 - Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase.
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
@@ -1040,14 +1060,20 @@ checked off with what was done.
    - each of Sonic's frames is found on the sheet by its colours (numpy correlation; the sheet's six colours are
      exactly Super's palettes $110 / $112); the figures it lands on become that frame's Super version, in the
      frame's own place (hit boxes, offsets and animations unchanged): 80 frames;
-   - by hand (`BY_HAND`): the top-speed run's figure-8 "loop" legs are Super's flying dash (owner: "Any running
-     sprites that have the loop legs would be replaced by flying graphics"); the two lying / flying frames (the
-     sheet draws them facing the other way: mirrored);
-   - frames that are another frame turned a quarter or mirrored in the ROM (wall / ceiling walk and run, ...) take
-     that frame's Super version the same way (`_derive`), so the dash runs up walls and ceilings;
-   - the run's 45 / 135 degree frames (drawn anew in the ROM): the sheet's own tilted dash turned a quarter or
-     mirrored (`TURNED`). Pixel perfect is a requirement (owner): only flips and quarter turns, never resampling;
-   - 118 of 132 frames; without a sheet version (push, the kicks, 53-54, 3F-43) Sonic's picture in Super's colours.
+   - by hand (`BY_HAND`, by the sheet's own panels): the top-speed run's figure-8 "loop" legs are Super's flying dash
+     (owner: "Any running sprites that have the loop legs would be replaced by flying graphics"): the sheet's level
+     two; push, crouch, balance, the act clear's finger; the two lying / flying frames (mirrored);
+   - the dash at 45 degrees (`TURNED`): the sheet's own tilted two, a quarter turn or mirrored, the eye put where the
+     level dash's is once turned around the ROM's centre. Pixel perfect is a requirement (owner): only flips and
+     quarter turns, never resampling;
+   - frames that are another frame turned a quarter or mirrored in the ROM take that frame's Super version (`_derive`);
+   - the kicks without a sheet version: Sonic's picture in Super's colours.
+   **Audit (2026-12-24, owner: "horribly glitchy looking").** The faults came from the four Super Sonic commits of
+   2026-12-13/14 (this branch's own work): the dash used one figure for both of its frames, the tilted dash was placed a few
+   pixels off (he jittered on slopes), push / crouch / balance were wrong or Sonic's; and cells of the level in front
+   of him cut 8 x 8 holes into him (`convert.py priority`, every level, Sonic too). All fixed;
+   `tools/spa/test/supchk.py` compares each picture on the screen with the sheet's figure, whole, on every level.
+   Left: a few lag frames while Super at NSI 1's waterfall, AR 2 and GA 2 (4-6 in 440).
    Engine: frame ids $100 + (spr.s `spr_build`: while Super's palettes show, `SUP_PS`), their directory at $4400 of
    bank 4 and their tiles in banks 256+ after the scripts' table (`spr_th` -> MBC5_BANKH around the V-Blank DMA);
    frames up to 15 sprites (VRAM bank 1 tiles 0-31 are Sonic's). The pointer table moved to $4800 (it ran into the

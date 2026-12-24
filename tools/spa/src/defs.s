@@ -179,6 +179,10 @@ BW_L0      = BW_V + $80            ; the mirror's entries under the boss (4 byte
 BW_MB      = $DAF6                 ; (bow.s) the tiles made in BW_BUF (merged with the arena): a bit by record (8)
 bw_nm      = $DAFE                 ; (bow.s) their count
 bw_tqd     = $DAFF                 ; (boss.s bw_tup) the ROM part of the step's tiles up
+BW_SK      = $DFE4                 ; (res.s bw_skc) the records left as the level's cells (16, then $FF), the list's place
+BW_SKP     = $DFF5                 ;   (low), the slots' first tile, the next one's tile
+BW_SKB     = $DFF6
+BW_SKN     = $DFF7
 BW_BUF     = $DC60                 ; the boss's tiles (16 bytes a cell made: up to 58)
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)

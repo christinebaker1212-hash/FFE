@@ -779,6 +779,8 @@ pal_canon:  ld a, [pa_id + 1]
 ; (game.s level_load) the level's RAM cleared: counters, hit box cache, work RAM, map mirror, tile queue
 lv_clr:
             xor a
+            ldh [rw_ln], a                  ; (no boss row's line left over: a level loaded again, as Sky Chase after
+            ldh [rw_k], a                   ;   a life, called BOW_ARM with the card's code there: a crash)
             ld [ctr_a], a
             ld [ctr_a + 1], a
             ld [ctr_b], a

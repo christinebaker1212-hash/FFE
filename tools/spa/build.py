@@ -1248,7 +1248,7 @@ def main():
         from concurrent.futures import ProcessPoolExecutor
         with ProcessPoolExecutor(min(4, os.cpu_count() or 1), max_tasks_per_child=1,
                                  mp_context=__import__('multiprocessing').get_context('spawn')) as ex:
-            list(ex.map(_warm, [(rom.b, i, card.TEST_POS) for i in (7, 6, 4, 5, 10, 11, 1, 3, 12, 9, 0, 2, 8)]))
+            list(ex.map(_warm, [(rom.b, i, card.TEST_POS) for i in (7, 6, 8, 4, 5, 10, 11, 1, 3, 12, 9, 0, 2)]))
     for i in (range(first, first + 1) if only else range(13)):
         b, info, nxt2, _, hb = level_banks(rom, i, nxt, hb)
         print('level ' + info)

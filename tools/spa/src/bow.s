@@ -175,6 +175,8 @@ bw_build:
             ld [bw_rp], a
             ld a, h
             ld [bw_rp + 1], a
+            ld a, low(BW_SK)
+            ld [BW_SKP], a
             ld de, BW_BUF
 .rec:       ld a, [hl+]                     ; the cell's row ($FF: the end)
             cp $FF
@@ -214,8 +216,12 @@ bw_build:
             jr z, .pl2
             push hl
             ld a, [hl+]                     ; the arena's cell under it: the grid at the map's place +
-            ld h, [hl]                      ;   the cell's
-            ld l, a
+            ld b, a                         ;   the cell's (bits 14-15: how many of its pixels are the boss's)
+            ld a, [hl]
+            ld [.q + 1], a
+            and $3F
+            ld h, a
+            ld l, b
             ld a, [bw_gr]
             add a, l
             ld l, a
@@ -263,6 +269,9 @@ bw_build:
             cp [hl]
             call nz, bw_ap
             ld h, a
+.q:         ld a, 0                         ; (few pixels of the boss over an arena its palette cannot show: the
+            call bw_skc                     ;   level's own cell stays; res.s)
+            jr c, .plain
             ld a, b
             cp $F0
             jr c, .tl
@@ -300,15 +309,7 @@ bw_build:
             ld a, [hl+]                     ;   (arena low & ~boss high), high = boss high | (arena high &
             ld h, [hl]                      ;   ~boss low): the arena's pixel where the boss has colour 0
             ld l, a
-            ld b, 16
-.sc1:       ld a, [hl+]
-            ld [de], a
-            inc e
-            dec b
-            jr nz, .sc1
-            ld a, e
-            sub 16
-            ld e, a
+            call bw_c16
 .ab:        ld a, 0
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -407,7 +408,8 @@ bw_build:
             ld a, [D_NMAX]
             add a, c
             ld c, a                         ; C = the tile
-.s0:        ld a, low(BW_L0)
+.s0:        call bw_sk0
+            ld a, low(BW_L0)
             ld [.sv + 1], a
             ld a, high(BW_L0)
             ld [.sv + 2], a
@@ -424,7 +426,10 @@ bw_build:
 .sc2:       jr .ain                         ; (patched as .sc)
             call bw_clq
             jr nc, .af
-.ain:       ld a, b                         ; its place in the mirror: ((cy0 + row) & 31) * 32 +
+.ain:       ld a, [BW_SKN]                  ; (the next cell left as the level's: bw_skc)
+            cp c
+            jr z, .skp
+            ld a, b                         ; its place in the mirror: ((cy0 + row) & 31) * 32 +
 .lr:        cp $FF                          ;   ((cx0 + column) & 31), the attributes' half (the row's
             jr z, .sr                       ;   part once a row; cx0, cy0 patched)
             ld [.lr + 1], a
@@ -470,6 +475,9 @@ bw_build:
             ld a, h
             ld [.sv + 2], a
             pop hl
+            jr .dead
+.skp:       call bw_sk1
+            inc hl
 .dead:      inc hl                          ; (attribute, strip address)
             inc hl
             inc hl
@@ -628,6 +636,7 @@ bw_cnt:     push bc
             ld a, [hl+]
             ld e, a
             ld a, [hl+]
+            and $3F
             push hl
             push bc
             ld h, a
@@ -739,52 +748,6 @@ bw_cnt:     push bc
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             pop hl
-            pop de
-            pop bc
-            ret
-; ---- BW_AP + 3 P <- D_GC + 3 (8 P + class): the arena cells' places in boss palette P (C's bits 4-6) with colour 0
-; the class A; A kept, BW_APK + P (HL) = A. B, C, DE kept
-bw_ap:      ld [hl], a
-            push bc
-            push de
-            push af
-            ld b, a
-            ld a, c
-            swap a
-            and 7
-            ld c, a
-            add a, a
-            add a, a
-            add a, a
-            add a, b
-            ld b, a
-            add a, a
-            add a, b
-            ld l, a
-            ld a, [D_GC]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
-            ld a, [D_GC + 1]
-            add a, l
-            ld l, a
-            ld a, [D_GC + 2]
-            adc 0
-            ld h, a
-            ld a, c
-            add a, a
-            add a, c
-            add a, low(BW_AP)
-            ld e, a
-            ld d, high(BW_AP)
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl+]
-            ld [de], a
-            inc e
-            ld a, [hl]
-            ld [de], a
-            pop af
             pop de
             pop bc
             ret
