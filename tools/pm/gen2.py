@@ -29,7 +29,7 @@ class Gen2(gen1.Gen1):
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
         assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
-        s.defs.update(xSTRINGS=3)
+        s.defs.update(xSTRINGS=3,XLONG=5 if s.loc else 2)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
@@ -182,9 +182,9 @@ FindDay:                ; the day of the week
         """an English string (menu notation) in the place of the Japanese one"""
         e=s.jstr(o)[1]; s.menuat(o,room or e-o,en)
     def rowsof(s,en):
-        """wrapped rows of a text box: one or two rows keep the places of the original, three or four use every row from the one above"""
+        """wrapped rows of a text box: up to three rows start in its second row"""
         L=textwrap.wrap(A.names(en,s.loc).replace('/','÷'),18); assert len(L)<=4 and max(map(len,L))<=18,(en,L)
-        return '~'+'/'.join(L) if len(L)<3 else '~'.join(L)
+        return '~'*(len(L)<4)+'~'.join(L)
     def desc(s):
         """what items and moves do: two tables of pointers in bank 0B"""
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/desc.txt')) if l.strip() and l[0]!='#')
@@ -417,6 +417,53 @@ Num:
                 L.append((q,r[0])); q=r[2]
             if L and any('ぁ'<=c<='ヶ' for _,x in L for c in x): out.append((o,y0,x0,y1,x1,L))
         return out
+    def bags(s):
+        """lists beside the picture of the rucksack: two columns wider, names of two rows, the number in the second"""
+        n=0
+        for m in re.finditer(rb'(?s)\x40\x02\x08\x0b\x13(..)\x01[\xae\x2e]\x05\x08',s.src[0x10000:0x14000]):
+            o=0x10000+m.start(); s.put(o+2,b'\6','bag'); s.put(o+10,b'\x0a','bag'); n+=1
+        s.log.append('%d lists of the rucksack'%n)
+    HYPHENS={'Autosuggestion':'Autosug-~gestion','Destruction Ray':'Destruc-~tion Ray','Earthquake':'Earth-~quake','Psychokinesis':'Psycho-~kinesis','Anticipate':'Antici-~pate','Lovestruck':'Love-~struck','Frustration':'Frus-~tration'}
+    def machines(s):
+        """names of the moves of the machines: nine columns and two rows in the rucksack"""
+        d=s.src; i=d.index(bytes([223,29,174,205,46])); mv=json.load(open(PM('names.json')))['moves_localized' if s.loc else 'moves']; t=b''
+        for m in d[i:i+57]:
+            en=mv[m-1][1]; L=textwrap.wrap(en,9)
+            if max(map(len,re.split('[ -]',en)))<=9: assert len(L)<=2 and all(len(x)<=9 for x in L),en; continue
+            assert all(len(x)<=9 for x in s.HYPHENS[en].split('~')); n=s.text(s.menu(s.HYPHENS[en])); t+=bytes([m,n&255,n>>8])
+        o=s.lookfor('ひんし',0x4000)[0] if 0 else 0
+        NUM=s.w16(d.index(bytes.fromhex('3e0fcd'),0x2dba0)+6); assert d[d.index(bytes.fromhex('3e0fcd'),0x2dba0)+5]==0xfa
+        s.defs['TmName'],_=s.helper(0xb,"""
+ push hl
+ push bc
+ ld a,[NUM]
+ ld b,a
+ ld hl,.table
+.next:
+ ld a,[hl+]
+ or a
+ jr z,.plain
+ cp b
+ ld a,[hl+]
+ ld c,[hl]
+ inc hl
+ jr nz,.next
+ ld b,a
+ ld hl,BUF
+ ld [hl],$21
+ inc hl
+ ld [hl],b
+ inc hl
+ ld [hl],c
+ inc hl
+ ld [hl],$50
+ ld de,BUF
+.plain:
+ pop bc
+ pop hl
+ jp PLACE
+.table:
+ db """+','.join(map(str,t+b'\0')),NUM=NUM,BUF=s.defs['wMON'] if 'wMON' in s.defs else 0,PLACE=s.ps)
     def windows(s):
         """make the windows wide enough for the English words"""
         n=0; left=[]
@@ -482,7 +529,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows()
+        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

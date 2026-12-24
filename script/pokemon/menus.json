@@ -3744,7 +3744,7 @@
 {
 "id": 216,
 "ja": "いっしょに　いる/ポケモンのステータス",
-"en": "Status of the~Pokémon that~are with you",
+"en": "Status of the~Pokémon that are~with you",
 "where": {
 "gold": [
 "129dc"
@@ -3760,7 +3760,7 @@
 {
 "id": 217,
 "ja": "どうぐを　いれておく/ポケットつきリュック",
-"en": "The rucksack~with pockets~holds your items",
+"en": "The rucksack with~pockets that holds~your items",
 "where": {
 "gold": [
 "129ed"
@@ -3776,7 +3776,7 @@
 {
 "id": 218,
 "ja": "トレーナーの　たびに/やくだつ　ツール",
-"en": "Handy tools for~a trainer's~journey",
+"en": "Handy tools for a~trainer's journey",
 "where": {
 "gold": [
 "12a03"
@@ -3808,7 +3808,7 @@
 {
 "id": 220,
 "ja": "ひとやすみ　するとき/じょうたいを　きろく",
-"en": "Records how far~you got when~you take a break",
+"en": "Records how far you~got when you take~a break",
 "where": {
 "gold": [
 "12a22"
@@ -3824,7 +3824,7 @@
 {
 "id": 221,
 "ja": "しあいのルール　など/いろいろ　へんこう",
-"en": "Changes match~rules and other~things",
+"en": "Changes the match~rules and various~other things",
 "where": {
 "gold": [
 "12a38"

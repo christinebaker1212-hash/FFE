@@ -71,12 +71,12 @@
 とじる=Close
 ポケギア=Pokégear
 ポケモンの　ひみつが/きろく　されている=The secrets of~Pokémon are~recorded here
-いっしょに　いる/ポケモンのステータス=Status of the~Pokémon that~are with you
-どうぐを　いれておく/ポケットつきリュック=The rucksack~with pockets~holds your items
-トレーナーの　たびに/やくだつ　ツール=Handy tools for~a trainer's~journey
+いっしょに　いる/ポケモンのステータス=Status of the~Pokémon that are~with you
+どうぐを　いれておく/ポケットつきリュック=The rucksack with~pockets that holds~your items
+トレーナーの　たびに/やくだつ　ツール=Handy tools for a~trainer's journey
 げんざいの/あなたの　ステータス=Your present~status
-ひとやすみ　するとき/じょうたいを　きろく=Records how far~you got when~you take a break
-しあいのルール　など/いろいろ　へんこう=Changes match~rules and other~things
+ひとやすみ　するとき/じょうたいを　きろく=Records how far you~got when you take~a break
+しあいのルール　など/いろいろ　へんこう=Changes the match~rules and various~other things
 このメニューをとじる=Closes this menu
 いまの　じょうたいで/ひょうしょう　される=You are honored~as you are now
 あずかる=Take

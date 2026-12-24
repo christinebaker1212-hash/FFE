@@ -3650,7 +3650,7 @@
 {"id": 3681, "ja": "……つながらない!/けんがいに　いるみたいだ……<DONE>", "en": "...It won't connect! They seem to be out of range...<DONE>", "where": {"gold": ["90635"], "silver": ["90635"], "crystal": ["9065c"]}},
 {"id": 3682, "ja": "ちかくに　いるんだから/ちょくせつ　はなそうよ!<DONE>", "en": "I'm right near you, so let's talk in person!<DONE>", "where": {"gold": ["90651"], "silver": ["90651"], "crystal": ["90678"]}},
 {"id": 3683, "ja": "あリがとう!<DONE>", "en": "Thank you!<DONE>", "where": {"gold": ["9066f", "b7784"], "silver": ["9066f", "b7784"], "crystal": ["666e7", "90696"]}},
-{"id": 3684, "ja": "………………………………/………………………………|うーん　むにゃ　むにゃ……/なんじゃ　こんな　じかんに……\\すまんが　とけいを　みて　くれんか…<PROMPT>", "en": ".../...|Hmm... mumble mumble... What is it, at this hour...?\\Sorry, but would you look at the clock for me...?<PROMPT>", "where": {"gold": ["90838"], "silver": ["90838"], "crystal": ["90864"]}},
+{"id": 3684, "ja": "………………………………/………………………………|うーん　むにゃ　むにゃ……/なんじゃ　こんな　じかんに……\\すまんが　とけいを　みて　くれんか…<PROMPT>", "en": "................../..................|Hmm... mumble mumble... What is it, at this hour...?\\Sorry, but would you look at the clock for me...?<PROMPT>", "where": {"gold": ["90838"], "silver": ["90838"], "crystal": ["90864"]}},
 {"id": 3685, "ja": "いまは　なんじ　じゃ?<DONE>", "en": "What time is it now?<DONE>", "where": {"gold": ["90884"], "silver": ["90884"], "crystal": ["908b0"]}},
 {"id": 3686, "ja": "なに!　{ASM}", "en": "What!{ASM}", "where": {"gold": ["90893"], "silver": ["90893"], "crystal": ["908bf"]}},
 {"id": 3687, "ja": "　じゃと?<DONE>", "en": ", you say?<DONE>", "where": {"gold": ["908a4"], "silver": ["908a4"], "crystal": ["908d0"]}},

@@ -151,7 +151,7 @@
 3681=...It won't connect! They seem to be out of range...
 3682=I'm right near you, so let's talk in person!
 3683=Thank you!
-3684=.../...|Hmm... mumble mumble... What is it, at this hour...?\Sorry, but would you look at the clock for me...?
+3684=................../..................|Hmm... mumble mumble... What is it, at this hour...?\Sorry, but would you look at the clock for me...?
 3685=What time is it now?
 3686=What!
 3687=, you say?

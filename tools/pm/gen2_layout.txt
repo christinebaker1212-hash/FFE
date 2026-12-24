@@ -23,3 +23,187 @@
 {gold,silver} 1:5f1e db 0e => db 13
 {crystal} 1:5ec1 db 0e => db 13
 {crystal} 1:5ef4 db 0e => db 13
+{gold,silver} 1:5a9b db 0d => db 11
+{gold,silver} 4:6960 db 0c => db 05
+{crystal} 4:65b3 db 0c => db 05
+{crystal} 12:5c7f db 0d => db 11
+# start menu: one row for each line, 15 columns wide; its explanations run across the screen below it
+4:6883 call 1c96 => call StartBox
+4:694e call 1c96 => call StartBox
+4:68fa call 1c87 => call StartDraw
+help 4 StartBox
+ call 1aa6
+ call 1cd4
+ ld a,[cefd]
+ inc a
+ ld b,a
+ ld a,[ceed]
+ add a,b
+ ld [ceef],a
+ jp 1afb
+end
+help 4 StartDraw
+ call StartBox
+ xor a,a
+ ldh [ffd6],a
+ call 1cd4
+ call 1b3d
+ ld bc,0016
+ add hl,bc
+.line:
+ inc de
+ ld a,[de]
+ cp a,ff
+ jr z,.shown
+ ld [cedf],a
+ push de
+ push hl
+ ld d,h
+ ld e,l
+ ld hl,cf00
+ call 1d12
+ pop hl
+ ld de,0014
+ add hl,de
+ pop de
+ jr .line
+.shown:
+ call 2ead
+ ldh a,[ffda]
+ push af
+ ld a,01
+ ldh [ffda],a
+ call 33d4
+ pop af
+ ldh [ffda],a
+ call 1d16
+ ld hl,cf0c
+ dec [hl]
+ ld a,10
+ ld [cf12],a
+ ld hl,cf10
+ set 7,[hl]
+ ret
+end
+4:6b30 ld hl,c4a4 ; ld bc,0514 ; call 0e8f ; ld hl,c4a4 ; ld b,03 ; ld c,12 => ld hl,c4b8 ; ld bc,0414 ; call 0e8f ; ld hl,c4b8 ; ld b,02 ; ld c,12
+4:6b54 ld hl,c4a4 ; ld bc,050c ; call 0e8f ; ld hl,c4a4 ; ld b,03 ; ld c,0b => ld hl,c4b8 ; ld bc,0414 ; call 0e8f ; ld hl,c4b8 ; ld b,02 ; ld c,12
+# bug-catching contest: balls, catch and level between the menu and the explanation
+9:4b1e ld hl,c3a0 ; ld b,05 ; ld c,09 => ld hl,c454 ; ld b,03 ; ld c,12
+9:4b33 ld hl,c3b5 => ld hl,c469
+9:4b3c ld hl,c3b9 => ld hl,c474
+9:4b48 ld hl,c3dd => ld hl,c47d
+9:4b60 ld hl,c3e1 => ld hl,c484
+9:4b6c ld hl,c405 => ld hl,c491
+9:4b78 ld hl,c409 => ld hl,c497
+# party: the name in the upper row, level and condition below it
+14:4099 ld hl,c3b7 => ld hl,c3a3
+14:40bd dec hl ; dec hl ; ld de,40c6 ; call 0f46 => ld de,40c6 ; call PartyQuit ; nop ; nop
+help 14 PartyQuit
+ push de
+ ld de,0012
+ add hl,de
+ pop de
+ jp 0f46
+end
+14:413b ld hl,c3ac => ld hl,c3ad
+14:4179 ld hl,c3bc => ld hl,c3b7
+14:41b5 ld hl,c3a8 => ld hl,c3bb
+# what to do with a Pokémon: 12 letters; 15 when a long field move is in the list
+9:4ccf ld [ceed],a ; call 1afb => call MonMenu ; call 1afb
+help 9 MonMenu
+ ld [ceed],a
+ ld hl,d0c6
+.next:
+ ld a,[hl+]
+ cp a,04
+ jr z,.long
+ cp a,05
+ jr z,.long
+ inc a
+ jr nz,.next
+ ret
+.long:
+ ld a,XLONG
+ ld [ceee],a
+ ret
+end
+{gold,silver} 9:4cbe db 0b => db 05
+{crystal} 9:4d52 db 0b => db 05
+# condition in three letters
+14:5432 ld a,cb ; ld [hl+],a ; ld a,de ; ld [hl+],a ; ld [hl],bc => ld a,85 ; ld [hl+],a ; ld a,8d ; ld [hl+],a ; ld [hl],93
+asm 14:543c 14:5477
+ ld a,[de]
+ and 7f
+ ret z
+ push de
+ push bc
+ ld de,.words-3
+ ld b,05
+ add a,a
+.l:
+ inc de
+ inc de
+ inc de
+ dec b
+ jr z,.w
+ add a,a
+ jr nc,.l
+.w:
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[de]
+ ld [hl],a
+ pop bc
+ pop de
+ or a,h
+ ret
+.words:
+ db $8f,$80,$91,$85,$91,$99,$81,$91,$8d,$8f,$92,$8d,$92,$8b,$8f
+end
+# descriptions of items and moves: four rows from row 13
+9:4412 ld de,c4b9 => ld de,c4a5
+b:5af1 ld hl,c4b9 => ld hl,c4a5
+# lists: how many, one row below the name
+9:4a0d ld [hl],f1 ; inc hl ; ld de,cee0 => call ListCount ; ld de,cee0
+help 9 ListCount
+ ld bc,0014
+ add hl,bc
+ ld [hl],f1
+ inc hl
+ ret
+end
+# colour of the cursor in the rucksack
+{gold,silver} 2:58d9 ld hl,cd11 => ld hl,cd0f
+{crystal} 2:53ca ld hl,ce11 => ld hl,ce0f
+# machines in the rucksack: cursor, number, name (two rows), how many in the second row
+b:5a5f ld a,03 ; ld [cf0c],a ; ld a,08 => ld a,02 ; ld [cf0c],a ; ld a,06
+b:5c1b ld hl,c3ba => ld hl,c3a7
+b:5bec ld bc,0008 ; add hl,bc ; ld [hl],f1 ; inc hl => call TmCount ; nop ; nop ; nop ; nop
+help b TmCount
+ ld bc,001b
+ add hl,bc
+ ld a,[hl+]
+ cp a,7f
+ ret nz
+ dec hl
+ ld [hl],f1
+ inc hl
+ ret
+end
+b:5bbd ld [hl],cb => ld [hl],92
+b:5c0f inc hl ; inc hl ; inc hl ; ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => nop ; nop ; nop ; ld a,d4 ; nop ; ld a,d2 ; nop ; jp TmQuit
+b:5c58 ld hl,c3e5 ; ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => ld hl,c3cf ; ld a,d4 ; nop ; ld a,d2 ; nop ; jp TmQuit
+help b TmQuit
+ ld a,90
+ ld [hl+],a
+ ld a,ae
+ ld [hl+],a
+ ld a,a2
+ ld [hl+],a
+ ld [hl],ad
+ ret
+end

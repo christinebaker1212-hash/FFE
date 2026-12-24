@@ -223,3 +223,17 @@
 [crystal 4f3e0-4f3f0]
 くん=
 ちゃん=
+[gold,silver 24b80-24ba5]
+ほかく　=Caught
+のこリ　　　こ=Balls Left
+なし=None
+レべル=Level
+[crystal 24c50-24c80]
+ほかく　=Caught
+のこリ　　　こ=Balls Left
+なし=None
+レべル=Level
+[gold,silver,crystal 2db60-2dc10]
+いリょく／=Power÷
+ーーー=---
+タイプ／=Type÷
