@@ -62,7 +62,9 @@ LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py)
 SS_BDB = 336                                     # the turns' tables (7 banks, ss.s bd_tl)
 SSR_B = 343                                      # the special stage's results: tiles, palettes (ssres.py, ssr.s)
+SSR_LEN = 0x1000                                 # (at most; the bank's rest: puzzle_data's)
 SS_PJB = 344                                     # the objects' projection table (4 banks, ss.s pj_tl)
+MOV_BANKS = [298, 299, 335]                      # the endings' first banks (movie.py), the rest after the bosses'
 BOSS_BANK0 = 348                                 # the bosses' data (boss.py): banks 348-511; the screens' from 256
 LINE_BANK = 3
 SND_BANK = 9                                     # the sound driver; its sounds from bank 10 (sound.py)
@@ -1031,10 +1033,11 @@ def inline_fields(text):
     return '\n'.join(out)
 
 class Fit:
-    """data into banks first .. last, each piece at the first place it fits (16-aligned)"""
+    """data into banks first .. last, each piece at the first place it fits (16-aligned); past them, into another's
+    (`more`: Fits already done) free ends"""
 
-    def __init__(self, first, last, what):
-        self.first, self.last, self.what, self.used = first, last, what, []
+    def __init__(self, first, last, what, more=None):
+        self.first, self.last, self.what, self.used, self.more = first, last, what, [], more
 
     def place(self, size):
         assert size <= 0x4000, self.what
@@ -1044,6 +1047,12 @@ class Fit:
                 break
         else:
             i, u = len(self.used), 0
+            if self.first + i > self.last:
+                for f in self.more or ():
+                    try:
+                        return f.place(size)
+                    except AssertionError:
+                        f.used = f.used[:f.last - f.first + 1]
             self.used.append(0)
             assert self.first + i <= self.last, self.what
         self.used[i] = u + size
@@ -1054,11 +1063,11 @@ class Fit:
         return self.first + len(self.used) - 1
 
 
-def puzzle_data(pd, vs, tr, syms, bank, last):
+def puzzle_data(pd, vs, tr, syms, bank, last, more):
     """the Puzzle Room's (puzzle.py) as source: its data in whole banks from `bank`; the tables for its code's bank,
     the viewer's screens' for scr.s's"""
     out, code, tabs = [], [], []
-    fit = Fit(bank, last, 'puzzle data banks')
+    fit = Fit(bank, last, 'puzzle data banks', more)
     def alloc(data, label):
         b, at = fit.place(len(data))
         out.append('section bank %d, $%04X' % (b, at))
@@ -1104,18 +1113,44 @@ def puzzle_data(pd, vs, tr, syms, bank, last):
         syms['PZT_' + k.upper()] = pd[k]
     syms['PZT_CUR0'], syms['PZT_CUR1'] = pd['cur']
     # the data's initializing (trial.py): its screen in one bank, the moving tiles, the sprites' cells in the code's
-    d = tr
-    b = alloc(d['tiles'] + d['maps'][0] + d['pals'] + d['obj'] + d['opal'], 'trr_t')
-    n = [len(d[k]) for k in ('tiles', 'pals', 'obj')]
-    tabs.append('SCRT_TRR: dw trr_t, 0, %d, trr_t + %d, trr_t + %d, trr_t + %d, %d, trr_t + %d' % (
-        n[0], n[0], n[0] + 720, n[0] + 720 + n[1], n[2], n[0] + 720 + n[1] + n[2]))
-    tabs.append('            db %d, 1' % b)
-    tabs.append('            dw 0, 0')
-    tabs.append('            db 0, %d' % b)
-    syms.update(TRR_AB=alloc(b''.join(d['anim']), 'trr_a'), TRR_NA=d['nanim'], TRR_RB=alloc(d['rows'], 'trr_r'),
-                TRR_DB=alloc(d['reds'], 'trr_d'), TRT_ASK=d['ask'], TRT_DONE=d['done'])
-    syms['TRT_RECS'] = b''.join(d['recs'])
-    code.append('tr_rect: dw ' + ', '.join('tr_recs + %d' % sum(map(len, d['recs'][:i])) for i in range(len(d['recs']))))
+    def panel(d, n, dn, rec, hand):
+        """a panel screen (trial.py): its table in the screens' code, its record trk_* (trial.s) in this code"""
+        assert len(d['maps'][0]) == 720 and len(d['reds']) == 96 * 20
+        b = alloc(d['tiles'] + d['maps'][0] + d['pals'] + d['obj'] + d['opal'], '%s_t' % n)
+        nt, np, no = [len(d[k]) for k in ('tiles', 'pals', 'obj')]
+        tabs.append('SCRT_%s: dw %s_t, 0, %d, %s_t + %d, %s_t + %d, %s_t + %d, %d, %s_t + %d' % (
+            n.upper(), n, nt, n, nt, n, nt + 720, n, nt + 720 + np, no, n, nt + 720 + np + no))
+        tabs.append('            db %d, 1' % b)
+        tabs.append('            dw 0, 0')
+        tabs.append('            db 0, %d' % b)
+        ab, db_ = alloc(b''.join(d['anim']), '%s_a' % n), alloc(d['reds'], '%s_d' % n)
+        rb = alloc(d['rows'], '%s_r' % n) if 'rows' in d else 0
+        code.append('            dw SCRT_%s' % n.upper())
+        code.append('            db %d, %d' % (ab, d['nanim']))
+        code.append('            dw %s_a' % n)
+        code.append('            db %d' % rb)
+        code.append('            dw %s' % ('%s_r' % n if rb else 0))
+        code.append('            db %d' % db_)
+        code.append('            dw %s_d' % n)
+        code.append('            db %d' % dn)
+        code.append('            dw tr_rat, %s_x, %s' % (n, hand))
+        code.append('%s_x: dw ' % n + ', '.join('%s + %d' % (rec, sum(map(len, d['recs'][:i]))) for i in range(len(d['recs']))))
+    code.append('trk_rst:')
+    panel(tr[0], 'trr', 9, 'tr_recs', 'tr_hrst')
+    code.append('trk_men:')
+    panel(tr[1], 'trm', 9, 'men_recs', 'tr_hmen')
+    code.append('trk_cut:')
+    panel(tr[2], 'trc', 10, 'cut_recs', 'tr_hcut')
+    syms.update(TRT_ASK=tr[0]['ask'], TRT_DONE=tr[0]['done'], TRT_MWAIT=tr[1]['ask'], TRT_MRUN=tr[1]['done'],
+                TRT_RECS=b''.join(tr[0]['recs']), TRT_MRECS=b''.join(tr[1]['recs']), TRT_CRECS=b''.join(tr[2]['recs']),
+                TRC_ROW=trial.CUT_ROW, MEN_R0=min(tr[1]['done'][:-1:2]))
+    run = tr[1]['run']
+    assert max(map(len, run)) <= 33 * 32 and all(len(x) <= 1024 for i, x in enumerate(run) if i & 1)
+    syms['MEN_TB'] = alloc(b''.join(run), 'men_t')
+    code.append('men_rt:')
+    for i, x in enumerate(run):
+        code.append('            dw men_t + %d' % sum(map(len, run[:i])))
+        code.append('            db %d' % (len(x) // 32))
     syms.update(PZD_INFO=puzzle.INFO, PZD_SITES=puzzle.SITES, PZD_PROG=puzzle.PROG, PZD_HELDT=puzzle.HELD_T,
                 PZ_LBANK=fit.end)
     return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
@@ -1163,7 +1198,7 @@ def troom_data(td, syms, bank, last):
         tabs += ['            db %d' % b1, '            dw trm_pb%d' % i, '            db %d' % b2, '            dw trm_pc%d' % i,
                  '            db %d' % (len(tb) // 16)]
     print('the Trial Room\'s banks %d-%d' % (bank, fit.end))
-    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
+    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n', fit
 
 
 def screen_data(sd, syms, bank, last):
@@ -1765,15 +1800,19 @@ def main():
     assert nxt <= TROOMB, 'the low banks: %d' % nxt
     part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
     mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
-                          lambda: movie.build(rom, [298, 299, 335] + list(range(hb, TROOM_BANK0)), part))    # the endings (mov.s)
+                          lambda: movie.build(rom, MOV_BANKS + list(range(hb, TROOM_BANK0)), part))    # the endings (mov.s)
     mbanks = {k: (bytes(lb[k]) if n else b'') + d for k, (n, d) in mtail.items()}
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
+    rdata, rtabs, rfit = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
+    sfit = Fit(SSR_B, SSR_B, 'the special stage\'s results\' bank')
+    sfit.used = [SSR_LEN]
+    mfit = Fit(max(mbanks), max(mbanks), 'the endings\' last bank')
+    mfit.used = [len(mbanks[max(mbanks)])]
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
-                                      cached('tr_rst', rom, lambda: trial.reset_screens(rom)), syms, pzb, SS_BANK0 - 1)
-    rdata, rtabs = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
+                                      cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, sfit, mfit])
     syms['TROOMB'] = TROOMB
     src += rdata + 'section bank TROOMB, trm_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
@@ -1987,14 +2026,18 @@ def main():
     ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
     assert ani_bank + 1 + len(ani_banks) <= SS_BANK0 and max(ssb) < BOSS_BANK0, 'the special stage\'s banks'
     banks.update(ssb)
-    banks.update(mbanks)
+    for k, d in mbanks.items():
+        n = mtail[k][0]
+        assert not n or bytes(banks[k][:n]) == d[:n], 'bank %d: not what movie.build saw' % k
+        assert not (set(banks[k][n:len(d)]) if k in banks else set()) - {0, 0xFF}, 'bank %d: the endings over other data' % k
+        banks[k] = d + bytes(banks.get(k, b'')[len(d):])
     assert max(ssb) < SS_PJB, 'the special stage\'s banks run into the projection table'
     for k in range(4):                          # (ss2.s ss_proj0, ss.s pj_tl: n x 50 / (300 - d), at most 255, as
         banks[SS_PJB + k] = bytearray(          #   s2m50 / s2sd give it, for d, n < 256: d >> 6 the bank)
             min(n * 50 // (300 - d), 255) for d in range(64 * k, 64 * k + 64) for n in range(256))
     assert max(ssb) < SS_BDB, 'the special stage\'s banks run into the turns\' tables'
-    assert SS_BDB + 7 <= SSR_B < SS_PJB and len(srt) + len(srp) <= 0x4000
-    banks[SSR_B] = bytearray(srt + srp)
+    assert SS_BDB + 7 <= SSR_B < SS_PJB and len(srt) + len(srp) <= SSR_LEN
+    banks[SSR_B] = bytearray((srt + srp).ljust(SSR_LEN, b'\0')) + banks.get(SSR_B, b'')[SSR_LEN:]
     for j in range(7):
         banks[SS_BDB + j] = bytearray(bend_tabs[0x4000 * j:0x4000 * (j + 1)])
     print('the special stage: banks %d-%d, the turns\' tables %d-%d, the projection table %d-%d' % (

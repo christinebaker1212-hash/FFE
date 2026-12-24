@@ -223,6 +223,11 @@ sv_trial:   xor a
             ret
 .nm:        db "SEGA", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 
+; (trial.s) the trials' data gone (ClearTrialData)
+sav_trz:    call sav_on
+            call sv_trial
+            call sv_commit
+            jp sav_off
 ; ---- a field E of the save's first page -> A
 sav_rd:     call sav_on
             ld d, high(SV_A)

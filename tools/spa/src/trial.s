@@ -1,5 +1,6 @@
 ; ---- Sonic Pocket Adventure for Game Boy Color: the panel screens over the moving checkerboard: the data's initializing
-; (DataRst_*, YesNo_*). Pictures and moving tiles: trial.py, build.py puzzle_data; the frame's work: scr.s.
+; (DataRst_*, YesNo_*), the menu after a trial's act (r12_Menu_*), an act's shortcut (TrlShct_*). Pictures and moving
+; tiles: trial.py, build.py puzzle_data (trk_*: each screen's record); the frame's work: scr.s.
 
 section bank SAVEB, pzl_end
 tr_p       = PZV + 0               ; the checkerboard: its step (0-95), the fraction
@@ -10,17 +11,94 @@ tr_sp      = PZV + 4               ; Sonic: his steps' next (2), left, the pose
 tr_sn      = PZV + 6
 tr_so      = PZV + 7
 tr_t0      = PZV + 8               ; the step's first frame
-tr_rb      = PZV + 16              ; (the reds: 18 bytes)
+tr_lp      = PZV + 9               ;   his steps' start (2; high byte 0: the last one stays)
+tr_who     = PZV + 11              ; the data to go: 0 the puzzle's, 1 the trials'
+tr_rb      = PZV + 16              ; (the reds: 20 bytes)
+tr_k       = PZV + 40              ; the screen's record (trk_*):
+tk_scr     = tr_k + 0              ;   its table (scr_load)
+tk_ab      = tr_k + 2              ;   the moving tiles: bank, how many, place
+tk_na      = tr_k + 3
+tk_a       = tr_k + 4
+tk_rb      = tr_k + 6              ;   the rows: bank, place
+tk_r       = tr_k + 7
+tk_db      = tr_k + 9              ;   the reds: bank, place, how many, where to
+tk_d       = tr_k + 10
+tk_dn      = tr_k + 12
+tk_dt      = tr_k + 13
+tk_rec     = tr_k + 15             ;   the sprites' records
+tk_hp      = tr_k + 17             ;   the hand's places (x, y)
+TK_LEN     = 19
+tr_rp      = tr_k + 20             ; Sonic running off: his steps' next (2; high byte 0: not), x
+tr_rx      = tr_k + 22
+tr_rc      = tr_k + 23             ;   the pose shown, the one in the other tiles, the one to load there ($FF none)
+tr_ru      = tr_k + 24
+tr_rq      = tr_k + 25
+tr_rf      = tr_k + 26             ;   the tiles shown: 0 VRAM bank 0's, 1 bank 1's
+tr_ofs     = tr_k + 27             ; (a record's tiles, attributes)
+tr_atr     = tr_k + 28
 
 ; ---- "RESET DATA ?": left / right the answer, A takes it, B is NO; YES: the puzzle's parts gone, saved, the answer
 ; until A. -> A: the Puzzle Room's item
-tr_rst:     ld hl, 0
+tr_rst:     xor a
+tr_rsw:     ld [tr_who], a
+            ld hl, trk_rst
             ld a, 1
             call tr_load
             ld hl, tr_ask
             call tr_seq
             call tr_in
-.l:         call tr_step
+            call tr_yn
+            ld a, [tr_hx]                   ; the button pressed
+            inc a
+            ld bc, $0C03
+            call tr_rows
+            call tr_step
+            ld a, [tr_hx]
+            and a
+            ld c, 0
+            jr nz, .out
+            ld a, [tr_who]
+            and a
+            jr z, .pz
+            call sav_trz                    ; (ClearTrialData)
+            jr .cl
+.pz:                    ldh a, [rSVBK]                  ; (InitPuzzleMem; the finished ones' marks too)
+            push af
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, PUZMEM
+            ld b, 98
+            ld a, $FF
+.c:         ld [hl+], a
+            dec b
+            jr nz, .c
+            pop af
+            ldh [rSVBK], a
+            call sav_cfg
+.cl:        ld b, 20
+            call tr_wait
+            ld a, $FF                       ; the answer
+            ld [tr_hx], a
+            ld hl, tr_done
+            call tr_seq
+            xor a
+            ld [tr_lp + 1], a
+            ld a, 3
+            ld bc, $0012
+            call tr_rows
+.w:         call tr_step
+            bit 4, a
+            jr z, .w
+            ld hl, $80
+            call snd_play
+            ld c, 1
+.out:       push bc
+            call tr_outf
+            pop bc
+            ld a, 2
+            ret
+; left / right the answer, A takes it, B is NO (YesNo_*)
+tr_yn:      call tr_step
             ld b, a
             and 3
             jr z, .nm
@@ -34,7 +112,7 @@ tr_rst:     ld hl, 0
 .nm:        bit 4, b
             jr nz, .a
             bit 5, b
-            jr z, .l
+            jr z, tr_yn
             ld a, 1                         ; (YesNo_PickNo: the hand on NO, four steps)
             ld [tr_hx], a
             ld b, 4
@@ -45,49 +123,143 @@ tr_rst:     ld hl, 0
             jr z, .s
             inc l
 .s:         call snd_play
-            call tr_step
-            ld a, [tr_hx]                   ; the button pressed
-            inc a
-            ld bc, $0C03
-            call tr_rows
-            call tr_step
-            ld a, [tr_hx]
-            and a
-            jr nz, .out
-            ldh a, [rSVBK]                  ; (InitPuzzleMem; the finished ones' marks too)
-            push af
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, PUZMEM
-            ld b, 98
-            ld a, $FF
-.c:         ld [hl+], a
-            dec b
-            jr nz, .c
-            pop af
-            ldh [rSVBK], a
-            call sav_cfg
-            ld b, 20
-            call tr_wait
-            ld a, $FF                       ; the answer
-            ld [tr_hx], a
-            ld hl, tr_done
+            jp tr_step
+
+; ---- (troom.s) the trials' data gone, or not -> C: 1 gone
+tr_trl:     ld a, 1
+            jr tr_rsw
+; ---- the act B's shortcut: "GO TO ZONE1-1 ?" -> C: 0 YES, 1 NO
+tr_cut:     push bc
+            ld hl, trk_cut
+            xor a
+            call tr_load
+            ld hl, tr_none                  ; (no Sonic here)
             call tr_seq
-            ld a, 3
-            ld bc, $0012
-            call tr_rows
-.w:         call tr_step
-            bit 4, a
-            jr z, .w
+            xor a
+            ld [tr_lp + 1], a
+            pop bc
+            ld a, b                         ; (its line: the first 13 rows)
+            ld b, TRC_ROW
+            ld de, 40
+            call .row
+            call tr_in
+            call tr_yn
+            ld a, [tr_hx]                   ; the button pressed
+            and a
+            ld a, 13
+            jr z, .p
+            ld a, 16
+.p:         ld b, 10
+.pl:        push af
+            push bc
+            ld de, 40
+            call .row
+            pop bc
+            pop af
+            inc b
+            inc a
+            cp 16
+            jr z, .d
+            cp 19
+            jr nz, .pl
+.d:         call tr_outf
+            ld a, [tr_hx]
+            ld c, a
+            ret
+; the row A of the rows at line B
+.row:       ld hl, tk_r
+            push bc
+            ld c, [hl]
+            inc hl
+            ld h, [hl]
+            ld l, c
+            pop bc
+            ld c, 1
+            and a
+            jp z, tr_rows.go
+.r:         add hl, de
+            dec a
+            jr nz, .r
+            jp tr_rows.go
+
+; ---- the menu after an act: TRY AGAIN, CHANGE ACT, QUIT -> C: 0-2
+tr_men:     ld hl, trk_men
+            xor a
+            call tr_load
+            ld hl, men_wait
+            call tr_seq
+            call tr_in
+.l:         call tr_step
+            ld b, a
+            ld hl, tr_hx
+            bit 4, b
+            jr nz, .a
+            bit 2, b
+            jr z, .d
+            ld a, [hl]
+            and a
+            jr z, .d
+            dec [hl]
+            jr .s
+.d:         bit 3, b
+            jr z, .l
+            ld a, [hl]
+            cp 2
+            jr z, .l
+            inc [hl]
+.s:         ld hl, $82
+            call snd_play
+            jr .l
+.a:         ld c, [hl]
+            push bc
             ld hl, $80
             call snd_play
-.out:       call tr_outf
-            ld a, 2
+            pop bc
+            ld a, c
+            cp 2
+            jr z, .q
+            call tr_rnst                    ; Sonic runs off, the cursor blinks
+.r:         push bc
+            call .bl
+            call tr_step
+            pop bc
+            ld a, [tr_rp + 1]
+            and a
+            jr nz, .r
+            push bc
+            call pzl_black
+            pop bc
+            ret
+.q:         ld b, 15                        ; QUIT: the fade, the cursor blinking
+.ql:        push bc
+            ld hl, sv_lvl
+            dec [hl]
+            call .bl
+            call tr_lit
+            call tr_step
+            pop bc
+            dec b
+            jr nz, .ql
+            ret
+; the cursor of the choice C every other step
+.bl:        ld hl, tr_hx
+            ld a, [hl]
+            inc a
+            ld [hl], c
+            ret z
+            ld [hl], $FF
             ret
 
 ; ---- frames
-; the screen behind black, the checkerboard at its start, the hand at A
+; the screen HL (trk_*) behind black, the checkerboard at its start, the hand at A
 tr_load:    ld [tr_hx], a
+            ld de, tr_k
+            ld b, TK_LEN
+.k:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .k
             ld a, $FF
             ld [tr_so], a
             xor a
@@ -96,8 +268,16 @@ tr_load:    ld [tr_hx], a
             ld [tr_p], a
             ld [tr_f], a
             ld [tr_up], a
+            ld [tr_ofs], a
+            ld [tr_atr], a
+            ld [tr_rp + 1], a
+            dec a
+            ld [tr_rq], a
             call pzl_black
-            ld de, SCRT_TRR
+            ld hl, tk_scr
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
             ld hl, scr_ldde
             call scrc
             ldh a, [vbl_cnt]
@@ -108,6 +288,10 @@ tr_seq:     ld a, l
             ld [tr_sp], a
             ld a, h
             ld [tr_sp + 1], a
+            ld a, l
+            ld [tr_lp], a
+            ld a, h
+            ld [tr_lp + 1], a
             ld a, 1
             ld [tr_sn], a
             ret
@@ -150,7 +334,12 @@ tr_step:    call tr_oam
             ld hl, scr_tick
             call scrc
             call tr_move
-            call tr_son
+            ld a, [tr_rp + 1]
+            and a
+            push af
+            call nz, tr_run
+            pop af
+            call z, tr_son
             ld hl, scr_key1
             jp scrc
 tr_fr:      ldh a, [vbl_cnt]
@@ -161,7 +350,15 @@ tr_fr:      ldh a, [vbl_cnt]
             jr z, .w
             ld hl, scr_vbl
             call scrc
-            ld a, [tr_up]                   ; the moving tiles, if the V-Blank has the time
+            ld a, [tr_rq]                   ; a pose of the run (5 lines), if the V-Blank has the time
+            inc a
+            jr z, .u
+            ldh a, [rLY]
+            sub 144
+            cp 4
+            jr nc, .u
+            call tr_rup
+.u:         ld a, [tr_up]                   ; the moving tiles, if the V-Blank has the time
             and a
             jr z, .x
             ldh a, [rLY]
@@ -173,19 +370,32 @@ tr_fr:      ldh a, [vbl_cnt]
             ld [tr_up], a
             inc a
             ldh [rVBK], a
-            ld a, TRR_AB
+            ld a, [tk_na]                   ; (its step in the square: 16 NA bytes each)
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld d, h
+            ld e, l
+            ld a, [tk_ab]
             ld [sv_bk], a
-            ld a, [tr_p]                    ; (its step in the square: 16 NA bytes each)
+            ld hl, tk_a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [tr_p]
             and 15
-            ld hl, trr_a
-            ld de, 16 * TRR_NA
             jr z, .g
 .a:         add hl, de
             dec a
             jr nz, .a
 .g:         ld de, $8800
             call pzl_up.set
-            ld e, TRR_NA - 1
+            ld a, [tk_na]
+            dec a
+            ld e, a
             ld bc, 0
             call dcopy
             xor a
@@ -209,26 +419,33 @@ tr_move:    ld hl, tr_f
             call tr_reds
             jr tr_lit
 ; the reds of the step into the target palettes
-tr_reds:    ld a, TRR_DB
+tr_reds:    ld a, [tk_db]
             ld [sv_bk], a
-            ld a, [tr_p]                    ; x 18
+            ld hl, tk_d
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, [tr_p]                    ; x 20
             ld l, a
             ld h, 0
             add hl, hl
-            ld d, h
-            ld e, l
+            add hl, hl
+            ld b, h
+            ld c, l
             add hl, hl
             add hl, hl
-            add hl, hl
-            add hl, de
-            ld de, trr_d
+            add hl, bc
             add hl, de
             ld de, tr_rb
-            ld bc, 18
+            ld bc, 20
             call dcopy
+            ld hl, tk_dt
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, [tk_dn]
+            ld b, a
             ld hl, tr_rb
-            ld de, tr_rat
-            ld b, 9
 .l:         ld a, [de]
             inc de
             push de
@@ -245,7 +462,7 @@ tr_reds:    ld a, TRR_DB
             ret
 tr_rat:     db low(pal_tgt) + 30, low(pal_tgt) + 38, low(pal_tgt) + 46
             db low(pal_tgt) + 50, low(pal_tgt) + 52, low(pal_tgt) + 54
-            db low(pal_tgt) + 58, low(pal_tgt) + 60, low(pal_tgt) + 62
+            db low(pal_tgt) + 58, low(pal_tgt) + 60, low(pal_tgt) + 62, low(pal_tgt) + 22
 ; Sonic's step
 tr_son:     ld hl, tr_sn
             dec [hl]
@@ -257,10 +474,13 @@ tr_son:     ld hl, tr_sn
             ld a, [hl+]
             cp $FF
             jr nz, .s
-            ld a, l                         ; (the end: the question's from its start, the answer's last stays)
-            cp low(tr_done)
-            jr nz, .st
-            ld hl, tr_ask
+            ld hl, tr_lp                    ; (the end: from the start, or the last one stays)
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, h
+            and a
+            jr z, .st
             ld a, [hl+]
 .s:         ld [tr_so], a
             ld a, [hl+]
@@ -273,9 +493,118 @@ tr_son:     ld hl, tr_sn
 .st:        ld a, 1
             ld [tr_sn], a
             ret
+; ---- Sonic running off (ActMenuSpr*): his poses' tiles come one by one into the half not shown (VRAM bank 0's from
+; tile 128 on, bank 1's first 64)
+tr_rnst:    push bc
+            ld a, low(men_run)
+            ld [tr_rp], a
+            ld a, high(men_run)
+            ld [tr_rp + 1], a
+            ld a, $FF
+            ld [tr_rc], a
+            ld [tr_ru], a
+            ld a, 1                         ; (the first pose's half: bank 0's)
+            ld [tr_rf], a
+            ld a, [men_run]
+            ld [tr_rq], a
+            pop bc
+            ret
+; a step of it
+tr_run:     ld hl, tr_rp
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, [hl+]
+            cp $FF
+            jr z, .end
+            ld b, a
+            ld a, [hl+]
+            ld [tr_rx], a
+            ld a, l
+            ld [tr_rp], a
+            ld a, h
+            ld [tr_rp + 1], a
+            ld a, [tr_rc]
+            cp b
+            jr z, .nx
+            ld a, [tr_ru]                   ; the next pose, once there
+            cp b
+            jr nz, .nx
+            ld [tr_rc], a
+            ld [tr_so], a
+            ld a, [tr_rf]
+            xor 1
+            ld [tr_rf], a
+.nx:        ld a, [tr_rc]                   ; the one after it to load
+            ld b, a
+            inc a
+            ret z
+.f:         ld a, [hl+]
+            inc hl
+            cp $FF
+            ret z
+            cp b
+            jr z, .f
+            ld b, a
+            ld a, [tr_ru]
+            cp b
+            ret z
+            ld a, b
+            ld [tr_rq], a
+            ret
+.end:       ld [tr_so], a
+            xor a
+            ld [tr_rp + 1], a
+            ret
+; (V-Blank) the pose tr_rq's tiles into the half not shown
+tr_rup:     ld a, [tr_rq]
+            ld b, a
+            ld a, $FF
+            ld [tr_rq], a
+            ld a, b
+            ld [tr_ru], a
+            sub MEN_R0
+            add a, a                        ; (3 bytes each: the place, 32-byte tiles)
+            add a, b
+            sub MEN_R0
+            ld hl, men_rt
+            add a, l
+            ld l, a
+            jr nc, .c
+            inc h
+.c:         ld a, MEN_TB
+            ld [sv_bk], a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl]
+            ld h, b
+            ld l, c
+            push af
+            ld a, [tr_rf]
+            xor 1
+            ldh [rVBK], a
+            ld de, $8800
+            jr z, .d
+            ld d, $80
+.d:         call pzl_up.set
+            pop af
+            add a, a
+            dec a
+            ld e, a
+            ld bc, 0
+            call dcopy
+            xor a
+            ldh [rVBK], a
+            ret
 ; the picture A's rows from B on, C of them
 tr_rows:    push bc
-            ld hl, trr_r
+            ld hl, tk_r
+            ld e, [hl]
+            inc hl
+            ld h, [hl]
+            ld l, e
             ld de, 720
             and a
             jr z, .g
@@ -290,7 +619,7 @@ tr_rows:    push bc
             dec a
             jr nz, .r
 .h:         pop bc
-            ld a, TRR_RB
+.go:        ld a, [tk_rb]
             ld [sv_bk], a
 .l:         push bc
             push hl
@@ -330,18 +659,64 @@ tr_oam:     ld de, OAMBUF
             inc a
             ret z
             dec a
-            ld b, $5E
-            jr z, .h
-            ld b, $82
-.h:         ld c, $74 - 8
+            ld hl, tk_hp                    ; (its places)
+            ld c, [hl]
+            inc hl
+            ld h, [hl]
+            ld l, c
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, [hl+]
+            ld b, a
+            ld c, [hl]
             xor a
             jr .p
 .son:       ld a, [tr_so]
             inc a
             ret z
-            dec a
+            ld a, [tr_rp + 1]
+            and a
+            jr z, .s0
+            ld a, [tr_rc]                   ; (running: in the half's tiles)
+            inc a
+            jr z, .s0
+            ld a, [tr_rf]
+            and a
+            ld a, $80
+            jr z, .s1
+            xor a
+            ld hl, tr_atr
+            ld [hl], 8
+.s1:        ld [tr_ofs], a
+            ld a, [tr_rx]
+            ld b, a
+            ld c, 0
+            ld a, [tr_so]
+            call .p
+            xor a
+            ld [tr_ofs], a
+            ld [tr_atr], a
+            ret
+.s0:        ld a, [tr_so]
             ld bc, 0
-.p:         ld hl, tr_rect                  ; record A at (B, C)
+            ld hl, tk_scr                   ; (the menu's poses are at x = 0)
+            ld h, [hl]
+            push af
+            ld a, h
+            cp low(SCRT_TRM)
+            jr nz, .s2
+            ld b, $4C
+.s2:        pop af
+.p:         push bc                         ; record A at (B, C)
+            ld hl, tk_rec
+            ld c, [hl]
+            inc hl
+            ld h, [hl]
+            ld l, c
+            pop bc
             add a, a
             add a, l
             ld l, a
@@ -360,10 +735,14 @@ tr_oam:     ld de, OAMBUF
             add a, b
             ld [de], a
             inc e
-            ld a, [hl+]
+            ld a, [tr_ofs]
+            add a, [hl]
+            inc hl
             ld [de], a
             inc e
-            ld a, [hl+]
+            ld a, [tr_atr]
+            or [hl]
+            inc hl
             ld [de], a
             inc e
             pop af
@@ -373,4 +752,12 @@ tr_oam:     ld de, OAMBUF
 tr_ask:     incbin_bytes TRT_ASK
 tr_done:    incbin_bytes TRT_DONE
 tr_recs:    incbin_bytes TRT_RECS
+men_wait:   incbin_bytes TRT_MWAIT
+men_run:    incbin_bytes TRT_MRUN
+men_recs:   incbin_bytes TRT_MRECS
+cut_recs:   incbin_bytes TRT_CRECS
+tr_none:    db $FF
+tr_hrst:    db $5E, $6C, $82, $6C           ; (DataRst_CurX; TrlShct_YesNo; ActMenu_CurY)
+tr_hcut:    db $3F, $5D, $6B, $5D
+tr_hmen:    db $1C, $1F, $1C, $2D, $1C, $3B
 tr_end:

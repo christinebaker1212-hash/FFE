@@ -1412,7 +1412,21 @@ tra_main:   ld a, [cur_level]
             jr nc, .mn
             ld [tm_new], a
             call tm_top
-.mn:        ld a, [tm_mode]
+.mn:        ld hl, tr_men                   ; r12: TRY AGAIN, CHANGE ACT (back where the trial began), QUIT
+            call tm_far
+            ld a, c
+            and a
+            jp z, tm_play
+            dec a
+            jr nz, .q
+            ld a, [gm_from]
+            and a
+            jr z, trm_go.sel
+            dec a
+            jr z, trm_go.bst
+            call tm_t5l
+            jr trm_go.rkm
+.q:         ld a, [tm_mode]
             ld b, a
             jr trm_go.m
 trm_go:     call tm_get
@@ -1426,7 +1440,7 @@ trm_go:     call tm_get
             ld [tm_mode], a
             xor a
             ld [tm_act], a
-            call tm_sel
+.sel:       call tm_sel
             ld a, [tm_mode]
             ld b, a
             jr .m
@@ -1438,14 +1452,25 @@ trm_go:     call tm_get
             dec a
             cp 2
             jr nc, .r2
-            ld [tm_mode], a                 ; the best times
-            call tm_list
-            ld a, [tm_mode]
-.r2:        ld b, a
+            ld [tm_mode], a
+.bst:       call tm_list                    ; the best times
+.rkm:       ld a, [tm_mode]
+.rb:        ld b, a
             jr .r
+.r2:        cp 3
+            jr nz, .rb                      ; (TOP 5 UPDATE: the link cable's)
+            ld hl, tr_trl                   ; the trials' data gone: Room Select; else back
+            call tm_far
+            dec c
+            ret z
+            ld a, 3
+            jr .rb
 .pm:        ld hl, trm_pm
             jp bd_scr
 
+; a screen of trial.s (HL)
+tm_far:     ld a, SAVEB
+            jp far_call
 ; the save's copy, the last act open
 tm_get:     ldh a, [rSVBK]
             push af
@@ -1965,15 +1990,15 @@ tm_list:    xor a
             call bd_out                     ; the act's shortcut
             ld a, 1
             call tm_cut
-            jr .pa2
+            jp .pa
 .t5:        ld hl, $80
             call snd_play
-            ld a, $FF
+tm_t5l:     ld a, $FF
             ld [tm_new], a
             call tm_top
             ld a, 1                         ; (back: this page, the act looked at last)
             ld [tm_pg], a
-.pa2:       jp .pa
+            jp tm_list.pa
 ; the act A's row -> B
 tm_lrow:    ld b, a
             cp 9
@@ -2389,9 +2414,17 @@ tm_topo:    call tm_anim
             jr nz, .l
             jp tm_oe
 tm_rnm:     db "PLATINUM", 0, "GOLD", 0, 0, 0, 0, 0, "SILVER", 0, 0, 0, "BRONZE", 0, 0, 0, "NO RANK", 0, 0
-; the act's shortcut (r0D, r2A: A how the trial begins) -- its screen: rooms' next part
+; the act's shortcut (r0D, r2A: A how the trial begins): YES: the act played
 tm_cut:     ld [gm_from], a
-            jp bd_close
+            call bd_close
+            ld a, [tm_act]
+            ld b, a
+            ld hl, tr_cut
+            call tm_far
+            ld a, c
+            and a
+            ret nz
+            jp tm_play
 
 ; ---- an act's details (r07_Dtl_*): left / right another act, A: played, B: back
 tm_dtl:     xor a

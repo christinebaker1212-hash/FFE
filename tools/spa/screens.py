@@ -78,11 +78,11 @@ class Composer:
             for x in range(cx0 * 8, min(160, (cx0 + w) * 8)):
                 dst[y][x] = None
 
-    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0, w=None, h=None, line=None):
+    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0, w=None, h=None, line=None, cells=None):
         """tile map block o into plane n (1 / 2) from cell (cx0, cy0), dy / dx pixels down / right
-        (CopyTileMapBlk: its first h rows, w columns)"""
+        (CopyTileMapBlk: its first h rows, w columns; or its columns `cells`)"""
         m = tmap(self.rom, o)
-        m = [r[:w] for r in m[:h]]
+        m = [r[slice(*cells)] if cells else r[:w] for r in m[:h]]
         dst, base = (self.p1, 16) if n == 1 else (self.p2, 32)
         for cy, row in enumerate(m):
             for cx, e in enumerate(row):

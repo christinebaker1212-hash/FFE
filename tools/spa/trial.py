@@ -60,15 +60,26 @@ def d0(a, b):
     return sum((((a >> s) & 15) - ((b >> s) & 15)) ** 2 for s in (0, 4, 8))
 
 
-def panel(rom, canvases):
+BLUE = dict(pals=[(0xFFF, 0xF90, 0xB00, 0xF50), (0xF50, 0xF90, 0xFD0, 0xFFF), (0xBBB, 0xF50, 0xB00, 0xFD0)],
+            edge=(0xF90, 0xFD0, 0xF50))                        # (the panel's; its edge's: fill, light, dark)
+ORANGE = dict(pals=[(0xFFF, 0x09F, 0x03B, 0x06E), (0x06E, 0x09F, 0x0CF, 0xFFF), (0xBBB, 0x06E, 0x03B, 0x0CF)],
+              edge=(0x09F, 0x0CF, 0x06E))
+TITLED = dict(pals=[(0xFFF, 0x09F, 0x03B, 0x06E), (0x0CF, 0x09F, 0x03B, 0xFFF), (PLAIN, 0xF00, 0x2CF, 0)],
+              edge=(0x09F, 0x0CF, 0x06E), title=(0x5FF, 0x0BF, 0xF00))    # (a title over the checkerboard: palette 2)
+
+
+def panel(rom, canvases, look=BLUE, CUT=CUT):
     """panels (Composers: plane 1 over the checkerboard) as one tile set: palettes 0-2 the panel's, 3 / 4 its edge's
     light outline, 5 its dark one, 6 / 7 the plain checkerboard's; the edges' and the checkerboard's tiles drawn for
     each of the 16 steps of a square, the shade along its diagonal in the palettes' reds (96 steps).
     -> dict: tiles (the moving ones first), nanim, maps (360 + 360 bytes each), pals, anim (16 sets), reds (96 x 9
     colours: palettes 3-5's last, 6 / 7's last three)"""
     ck = checker(rom)
-    pals = [(0xFFF, 0xF90, 0xB00, 0xF50), (0xF50, 0xF90, 0xFD0, 0xFFF), (0xBBB, 0xF50, 0xB00, 0xFD0),
-            (PLAIN, 0xF90, 0xFD0, 0), (PLAIN, 0xF90, 0xFD0, 0), (PLAIN, 0xF90, 0xF50, 0), (PLAIN, 0, 0, 0), (PLAIN, 0, 0, 0)]
+    fill, light, dark = look['edge']
+    title = look.get('title', ())
+    flat = [p for p in (0, 1, 2) if not (title and p == 2)]
+    pals = look['pals'] + [(PLAIN, fill, light, 0), (PLAIN, fill, light, 0), (PLAIN, fill, dark, 0),
+                           (PLAIN, 0, 0, 0), (PLAIN, 0, 0, 0)]
     tid, aid, cells, lost = {}, {}, [], 0
     for c in canvases:
         cl = []
@@ -79,7 +90,7 @@ def panel(rom, canvases):
                 cols = Counter(v for r in px for v in r)
                 k = (cx + gy) % 24
                 if None not in cols:
-                    p = min(range(3), key=lambda p: sum(n * min(d0(v, q) for q in pals[p]) for v, n in cols.items()))
+                    p = min(flat, key=lambda p: sum(n * min(d0(v, q) for q in pals[p]) for v, n in cols.items()))
                     lost += sum(n for v, n in cols.items() if v not in pals[p])
                     t = tuple(tuple(min(range(4), key=lambda i: d0(v, pals[p][i])) for v in r) for r in px)
                     f = next((f for f, q in ((0, t), (0x20, tuple(r[::-1] for r in t)), (0x40, t[::-1])) if q in tid), None)
@@ -90,8 +101,10 @@ def panel(rom, canvases):
                     continue
                 if cols[None] == 64:                # (a palette of three reds: each four squares of the diagonal's 24)
                     p, r = 6 + k // 12, 1 + k % 12 // 4
+                elif any(cols[v] for v in title):
+                    p, r = 2, 3
                 else:
-                    p, r = 5 if cols[0xF50] > cols[0xFD0] else 3 + k // 12, 3
+                    p, r = 5 if cols[dark] > cols[light] else 3 + k // 12, 3
                 fr = tuple(tuple(tuple((r if ck(s, 8 * cx + x, 8 * gy + y) else 0) if px[y][x] is None else
                                        min((1, 2), key=lambda i: d0(px[y][x], pals[p][i])) for x in range(8))
                                  for y in range(8)) for s in range(16))
@@ -120,8 +133,8 @@ def panel(rom, canvases):
           for j in [min(have, key=lambda j: min((i - j) % 192, (j - i) % 192))]]
     grp = lambda a, b, p: sum(lv[(8 * k + o + 2 * p) % 192] for k in range(a, b) for o in range(0, 16, 2)) / (8 * (b - a))
     q5 = lambda v: min(31, int(v * 31 / 15 + .5))
-    reds = b''.join(struct.pack('<9H', *[q5(grp(a, b, p)) for a, b in (
-        (0, 12), (12, 24), (12, 30), (0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24))]) for p in range(96))
+    reds = b''.join(struct.pack('<10H', *[q5(grp(a, b, p)) for a, b in (
+        (0, 12), (12, 24), (12, 30), (0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24), (5, 20))]) for p in range(96))
     pb = b''.join(struct.pack('<H', rgb555(v)) for p in pals for v in p)
     return dict(tiles=anim[0] + tb(tid), nanim=na, ntiles=na + len(tid), maps=maps, pals=pb, anim=anim, reds=reds, lost=lost)
 
@@ -134,6 +147,162 @@ SON_DONE = [((0x789E, 0x8A24, 0x7906, None), 15), ((0x8486, 0x84E0, 0x8506, None
 SON_PALS = (0x360, 0x361, 0x362, 0x363)
 SON_X, SON_Y = 0x33, 0x84
 HAND, HAND_PAL, HAND_Y, HAND_X = 0x3462, 0x2C7, 0x74, (0x5E, 0x82)     # (YesNo_*, DataRst_CurX)
+
+
+def cells_of(rom, c, recs, tiles, tid, mir=None):
+    """the picture in c (sprites drawn into plane 1; mir: its x mirrored at 2 mir - 1) as OBJ cells -> one more record"""
+    pals = [tuple(rom.palette(p)) for p in SON_PALS]
+    P = {((x if mir is None else 2 * mir - 1 - x), y - 8): c.p1[y][x]
+         for y in range(152) for x in range(160) if c.p1[y][x] is not None}
+    cells, st = min((screens.cover_cells(P, ox, oy, pals) for ox in range(-8, 0) for oy in range(-16, 0)),
+                    key=lambda r: (r[1][0], r[1][2] * 2 + r[1][1]))
+    b = bytearray([len(cells)])
+    for y, x, p, rows in cells:
+        t = tuple(map(tuple, rows))
+        if t not in tid:
+            tid[t] = len(tiles)
+            tiles.append(t)
+        b += bytes([y + 16 & 255, x + 8 & 255, 2 * (tid[t] & 127), p + 1 | (tid[t] >> 7) << 3])     # (from 128 on: VRAM bank 1)
+    recs.append(bytes(b))
+    return st[0]
+
+
+def steps(rom, *scripts):
+    """animation scripts side by side, a step at a time -> ((frame, x, y, palette slot) ..., x speed)"""
+    st = [[s, 0] for s in scripts]
+    cur, spd = [()] * len(scripts), 0
+    b = rom.b
+    while True:
+        for i, z in enumerate(st):
+            if z[1] == 0:
+                q, out = z[0], []
+                while b[q] != 3:
+                    if b[q] == 2:
+                        q = (b[q + 1] | b[q + 2] << 8 | b[q + 3] << 16) - 0x200000 & 0x1FFFFF
+                    elif b[q] == 6:
+                        spd = b[q + 2] | b[q + 3] << 8
+                        q += 4
+                    elif b[q] in (4, 0x0E):
+                        n = 6 if b[q] == 4 else 4
+                        xy = tuple(v - 256 if v > 127 else v for v in b[q + 4:q + 6]) if n == 6 else (0, 0)
+                        out.append((b[q + 2] | b[q + 3] << 8, *xy, b[q + 1]))
+                        q += n
+                    else:
+                        raise ValueError(hex(q))
+                cur[i], z[0], z[1] = tuple(out), q + 2, b[q + 1]
+            z[1] -= 1
+        yield tuple(cur), spd
+
+
+# the act menu's Sonic: waiting at ($4C, $8E), then running off at ($4C, $8C) (ActMenuSonic1 / 2, ActMenuSpr*)
+MEN_CUT, MEN_CUR, MEN_CPAL = 9, 0x2F5E, 0x78
+MEN_WAIT, MEN_RUN = ((0x1E00EE, (0x360, 0x361)), (0x1E0146, (0x362, 0x363))), ((0x1DB64E, (0x360, 0x362)), (0x1DB6CC, (0x361, 0x363)))
+
+
+def menu_sonic(rom):
+    """-> records (the cursor, the poses at x = 0), tiles, the wait's steps (pose, steps ...), the run's (pose, x of
+    each), the run's poses' tiles (each its own)"""
+    recs, tiles, tid, seen, rt = [], [], {}, {}, []
+    cur = bytearray()
+    for dy, dx, rows in sonic.sprite_cells(rom, MEN_CUR):
+        cur += bytes([dy + 16 & 255, dx + 8 & 255, 2 * len(tiles), 0])
+        tiles.append(tuple(map(tuple, rows)))
+    recs.append(bytes([len(cur) // 4]) + bytes(cur))
+
+    def pose(fr, defs, x, y):
+        k = (fr, y)
+        if k not in seen:
+            c = Composer(rom)
+            for f, xx, yy, pid in sorted(((f, xx, yy, d[1][n]) for o, d in zip(fr, defs) for f, xx, yy, n in o),
+                                         key=lambda v: -v[3]):
+                c.sprite(f, x + xx, y + yy, pid)
+            seen[k] = len(recs)
+            if defs is MEN_RUN:
+                rt.append([])
+                cells_of(rom, c, recs, rt[-1], {})
+            else:
+                cells_of(rom, c, recs, tiles, tid)
+            r = bytearray(recs[-1])             # (at x = 0)
+            for i in range(r[0]):
+                r[2 + 4 * i] = r[2 + 4 * i] - x & 255
+            recs[-1] = bytes(r)
+        return seen[k]
+
+    wait, run = [], bytearray()
+    g = steps(rom, *(d[0] for d in MEN_WAIT))
+    fr = [next(g)[0] for _ in range(120)]
+    n = next(n for n in range(1, 100) if fr[n:] == fr[:-n])
+    for f in fr[:n]:
+        p = pose(f, MEN_WAIT, 0x4C, 0x8E)
+        if wait and wait[-1][0] == p:
+            wait[-1][1] += 1
+        else:
+            wait.append([p, 1])
+    x = 0x4C00
+    for f, v in steps(rom, *(d[0] for d in MEN_RUN)):
+        x += v
+        if x >> 8 >= 0xC8:
+            break
+        run += bytes([pose(f, MEN_RUN, 0x4C, 0x8C), x >> 8])
+    assert len(tiles) <= 128
+    return recs, tiles, b''.join(map(bytes, wait)) + b'\xff', bytes(run) + b'\xff', rt
+
+
+def act_menu(rom):
+    """the menu after an act (r12_ActMenu_*)"""
+    import trialroom
+    d = panel(rom, [trialroom.menu_canvas(rom)], ORANGE, MEN_CUT)
+    d['recs'], ot, d['ask'], d['done'], rt = menu_sonic(rom)
+    d['run'] = [b''.join(sonic.gb_rows(t) for t in ts) for ts in rt]
+    d['obj'] = b''.join(sonic.gb_rows(t) for t in ot)
+    d['opal'] = b''.join(screens.obj_pal(rom, p) for p in (MEN_CPAL,) + SON_PALS).ljust(64, b'\0')
+    return d
+
+
+# the act's shortcut (TrlShct_*, English): the title, "GO TO ZONE1-2 ?", YES, NO
+CUT_PALS, CUT_CUT = 0x1DD744, 5
+CUT_ROW = 9 - 1                                 # (the line with the act, on the Game Boy's 18 rows)
+CUT_PICKS = ((0x0551B4, 5, 11), (0x0551D6, 11, 11))
+
+
+def cut_canvas(rom, act):
+    c = Composer(rom)
+    for d, pid in rom.pal_list(CUT_PALS):
+        c.lines[d] = rom.palette(pid)
+    c.load_tiles(0x04DF6C, 0x100)
+    c.load_tiles(0x04E550, 0x136)
+    c.plane(1, 0x054EB6, 3, 2)
+    c.plane(1, 0x055090, 1, 7, w=18, h=8)
+    if act == 12:
+        c.plane(1, 0x054EF2, 9, 9, w=7, h=1)
+    else:
+        for n, x in ((act // 2 + 1, 13), ((act & 1) + 1, 15)):
+            digit(c, n, x, 9)
+    return c
+
+
+def digit(c, n, cx, cy):
+    """TrlShct_Digit: the row's cell n"""
+    c.plane(1, 0x054F16, cx, cy, cells=(n, n + 1))
+
+
+def shortcut(rom):
+    cs = [cut_canvas(rom, a) for a in range(13)]
+    for m, x, y in CUT_PICKS:
+        c = cs[0].copy()
+        c.plane(1, m, x, y)
+        cs.append(c)
+    d = panel(rom, cs, TITLED, CUT_CUT)
+    row = lambda i, r: d['maps'][i][20 * r:20 * r + 20] + d['maps'][i][360 + 20 * r:380 + 20 * r]
+    d['rows'] = b''.join(row(i, CUT_ROW) for i in range(13)) + b''.join(row(i, r) for i in (13, 14) for r in range(10, 13))
+    hand, tiles = bytearray(), []
+    for dy, dx, rows in sonic.sprite_cells(rom, HAND):
+        hand += bytes([dy + 16 & 255, dx + 8 & 255, 2 * len(tiles), 0])
+        tiles.append(tuple(map(tuple, rows)))
+    d['recs'] = [bytes([len(hand) // 4]) + bytes(hand)]
+    d['obj'] = b''.join(sonic.gb_rows(t) for t in tiles)
+    d['opal'] = screens.obj_pal(rom, HAND_PAL).ljust(64, b'\0')
+    return d
 
 
 def son_frames(rom):
