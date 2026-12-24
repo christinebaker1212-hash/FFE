@@ -104,8 +104,8 @@
 551=A key has been left here... I bet this is somebody's machine!
 552=$1 withdrew $2!
 553=$1 used $3 on $2.
-554=Congratulations!/$1
-555=//evolved into $1.
+554=Congratulations! $1
+555=/evolved into $1.
 556=Huh...? $1's change has stopped!
 557=...Oh?! Something about $1...!
 558=<USER> fell asleep!

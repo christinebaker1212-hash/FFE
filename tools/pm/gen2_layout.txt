@@ -655,3 +655,31 @@ help 9 ListNew
 .end:
  jp 47c1
 end
+
+# Evolution out of the list of the party: some letters of the message stand in tiles that the pictures need.
+# Once the screen above is empty the same message is written again over itself, at once, with the usual tiles.
+{gold,silver} 10:64a8 call 671f => call EvoText
+{gold,silver} help 10 EvoText
+ ld a,[d1ab]
+ push af
+ set 4,a
+ ld [d1ab],a
+ ld hl,6610
+ call 0f33
+ pop af
+ ld [d1ab],a
+ jp 671f
+end
+{crystal} 10:64a2 call 2fd7 ; ld a,13 ; ld hl,64bb => call EvoText ; ld a,13 ; ld hl,64bb
+{crystal} help 10 EvoText
+ call 2fd7
+ ld a,[cfc0]
+ push af
+ set 4,a
+ ld [cfc0],a
+ ld hl,6614
+ call 1044
+ pop af
+ ld [cfc0],a
+ ret
+end
