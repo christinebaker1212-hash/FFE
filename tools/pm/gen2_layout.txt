@@ -753,8 +753,10 @@ end
  jr nc,.ok
  cp 4e
  jr z,.ok
+ cp 05
+ jr c,.bad
  cp 10
- jr c,.low
+ jr c,.ok
  cp 20
  jr c,.name
  cp 26
@@ -772,10 +774,6 @@ end
 .bad:
  scf
  ret
-.low:
- cp 05
- jr nc,.ok
- jr .bad
 .name:
  inc de
  dec c

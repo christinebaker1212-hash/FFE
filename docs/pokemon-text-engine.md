@@ -78,3 +78,5 @@ Translated where it is a string; these stay as they are because nothing refers t
 - Names that the game gives itself (the rival before he is named, Mother, gift Pokémon) are saved as numbers in the name lists; new
   entries go to the end of those lists, so that saves stay right with later versions of a patch. A save file from
   the unpatched Japanese game keeps its Japanese letters in names, for which the English font has no pictures: start a new game.
+- Generation 2 checks every nickname (Gold 1:6a71; in Crystal also 5f:5073, for mail and the Battle Tower) and turns letters that no
+  name can have into question marks. The name codes 10-1F and the byte after them have to pass, see the end of `gen2_layout.txt`.
