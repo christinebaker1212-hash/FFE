@@ -2129,9 +2129,8 @@ p_stop:     xor a
             res 1, [hl]
             call hb_unroll
             ld hl, ANI_WAITING
-            call set_ani
-            ld hl, p_stop_l
-            call set_state
+            ld de, p_stop_l
+            call ani_state
 p_stop_l:   ld a, [jhold]
             and $0C
             jr z, .a
@@ -4474,8 +4473,13 @@ p_plnjmp:   ld hl, $85
 ; Plr_ActClear (Game_ClearPose, from plr_frame): the Act Clear pose, facing left when more than $50 px from
 ; the screen's left edge; then Plr_ActClrIdle: only DoPlrMainAction (the animation, the camera)
 p_actclr:   call hb_unroll
+            ld hl, rs_n50                   ; (ADVANCED, fewer than 50 rings: his arms crossed)
+            ld a, CARDB
+            call far_call
             ld hl, ANI_ACTCLR
-            call set_ani
+            jr nc, .an
+            ld hl, ANI_ACTNEED
+.an:        call set_ani
             ld hl, P_SF
             res 7, [hl]
             ld a, [cam_x]
@@ -4516,9 +4520,7 @@ p_arwalk:   ld hl, P_SF
             res 7, [hl]
             ld hl, ANI_ARWALK
             call set_ani
-            xor a
-            ld [P_XSP], a
-            ld [P_XSP + 1], a
+            call p_x0
             ld hl, p_arwlk
             call set_state
 ; Plr_ARWalking: to the script's end, then thrown back up by the earthquake (step 3)
@@ -4569,17 +4571,15 @@ p_arlyg:    ld a, [P_PRM]
             cp 4
             jp nz, ar_main
             ld hl, ANI_ARSTAND
-            call set_ani
-            ld hl, p_arstd
-            call set_state
+            ld de, p_arstd
+            call ani_state
 ; Plr_ARStandUp: standing up until step 5, then looking up
 p_arstd:    ld a, [P_PRM]
             cp 5
             jp nz, ar_main
             ld hl, ANI_ARLOOK
-            call set_ani
-            ld hl, p_arlk
-            call set_state
+            ld de, p_arlk
+            call ani_state
 ; Plr_ARLookUp: until step 6, then walking toward Knuckles
 p_arlk:     call ar_main
             ld a, [P_PRM]
@@ -4587,9 +4587,7 @@ p_arlk:     call ar_main
             ret nz
             ld hl, ANI_ARWALKK
             call set_ani
-            xor a
-            ld [P_XSP], a
-            ld [P_XSP + 1], a
+            call p_x0
             ld hl, p_arwk
             jp set_state
 ; Plr_ARWalkKnux: to X $1943, then punched
@@ -4603,9 +4601,7 @@ p_arwk:     call add_spx
             ret nz
             ld hl, ANI_ARPUNCH
             call set_ani
-            xor a
-            ld [P_XSP], a
-            ld [P_XSP + 1], a
+            call p_x0
             ld [P_YSP], a
             ld [P_YSP + 1], a
             ld hl, p_arpun
@@ -4624,6 +4620,15 @@ p_arpun:    call add_speed
             ld hl, p_ardone
             jp set_state
 p_ardone:   ret
+; script HL, then state DE
+ani_state:  push de
+            call set_ani
+            pop hl
+            jp set_state
+p_x0:       xor a                           ; (A = 0 after it)
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ret
 
 ; ---- the scene before Sky Chase (player_scenes.c Plr_SCPunched / SCFallToPln / SCOnPlane; knux.s sc_main): the player at
 ; a screen place (SprFlags $18): sc_sx / sc_sy (fraction, word), its level place made for the camera at the step's end
@@ -4643,17 +4648,14 @@ p_scpun:    ld hl, sc_sx
             ld [hl], a
             ld hl, P_SF
             res 7, [hl]
-            xor a
-            ld [P_XSP], a
-            ld [P_XSP + 1], a
+            call p_x0
             ld a, low(-$C00)
             ld [P_YSP], a
             ld a, high(-$C00)
             ld [P_YSP + 1], a
             ld hl, ANI_SCPUNCH
-            call set_ani
-            ld hl, p_scfall
-            call set_state
+            ld de, p_scfall
+            call ani_state
 ; Plr_SCFallToPln: slowed by $80 a step; once falling at screen Y $4C or below: there, Param 9, the landing sounds, on
 ; the plane
 p_scfall:   ld hl, P_YSP
@@ -4685,9 +4687,8 @@ p_scfall:   ld hl, P_YSP
             ld hl, $B4
             call snd_play
             ld hl, ANI_SCPLANE
-            call set_ani
-            ld hl, p_scpln
-            call set_state
+            ld de, p_scpln
+            call ani_state
 ; Plr_SCOnPlane: moved by the speeds, the script (it moves him right and sets Param 10)
 p_scpln:    call sc_move
 p_scani:    call ani_run

@@ -441,6 +441,7 @@ def bow_code(flags, syms):
 
 
 TRIAL_CARDS = {}                                    # {level: its Trial Room card (results.py pack_trial), at $4000}
+N50_CARDS = {}
 
 
 def card_ends():
@@ -486,6 +487,29 @@ def trial_cards(lb, hdr_banks, first):
             lb[h] = v
 
 
+def n50_cards(banks, hdr_banks, first):
+    """NOT ENOUGH RINGS (results.py pack_n50) into the free ends of the low data banks (the last thing done: only banks
+    whose data is known to end there: shorter than a bank); in the level's header(s) $405B the page, the bank"""
+    room = {k: -(-len(d) // 256) for k, d in banks.items() if LVL_BANK0 <= k < 240 and len(d) < 0x3C00}
+    for i, d in sorted(N50_CARDS.items(), key=lambda t: -len(t[1])):
+        d = bytearray(d)
+        n = -(-len(d) // 256)
+        k = min((k for k in room if room[k] + n <= 64), key=lambda k: (64 - room[k], k), default=None)
+        assert k is not None, 'NOT ENOUGH RINGS: no room for %d pages' % n
+        at = room[k]
+        room[k] += n
+        for m in range(d[0]):
+            o = 0x200 + 10 * m
+            for p in (1, 4, 6):
+                d[o + p + 1] += at
+        banks[k] = bytearray(banks[k]).ljust(at << 8, b'\0') + d
+        hb = hdr_banks[i - first]
+        for h in {hb} | ({banks[hb][0x58]} if i == boss.END_LEVEL else set()):
+            v = bytearray(banks[h])
+            v[0x5B], v[0x5C] = 0x40 + at, k
+            banks[h] = v
+
+
 def level_banks(rom, index, bank0, hb):
     """{bank: 16 KB} for one level and the info line (cached in build/spa_cache by the ROM and the
     converter's sources; the bank numbers are relative inside the cache); the boss's data goes to
@@ -516,6 +540,7 @@ def level_banks(rom, index, bank0, hb):
     banks = {}
     rel = dict(rel)
     TRIAL_CARDS[index] = rel.pop(2000)
+    N50_CARDS[index] = rel.pop(2001)
     nb = sum(1 for k in rel if k >= 1000)
     hk = [0] + ([rel[0][0x58]] if rel[0][0x58] != 0xFF else [])     # (the header; Last Utopia: the bad ending's too)
     for h0 in (rel[k] for k in hk):
@@ -939,6 +964,9 @@ def _level_banks(rom, index, bank0):
     tr = results.pack_trial(rom, L, index, LVLOBJLIST)      # (the Trial Room's card: placed by main, trial_cards)
     assert list(tr) == [0]
     banks[2000] = tr[0]
+    n5 = results.pack_n50(rom, L, index, LVLOBJLIST)        # (NOT ENOUGH RINGS: n50_cards)
+    assert list(n5) == [0]
+    banks[2001] = n5[0]
     if hdr[0x58] != 0xFF:
         banks[hdr[0x58]][0x54:0x56] = hdr[0x54:0x56]
     banks[bank0] = hdr
@@ -1973,6 +2001,7 @@ def main():
         SS_BANK0, max(ssb), SS_BDB, SS_BDB + 6, SS_PJB, SS_PJB + 3))
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %
           (len(sbanks) - 1, most, len(scripts)))
+    n50_cards(banks, hdr_banks, first)
     size = 2
     while size < nxt:
         size *= 2

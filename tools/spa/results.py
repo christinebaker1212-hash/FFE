@@ -40,6 +40,11 @@ TR_TIME, TR_RANK = (4, 10, 0x13C), (4, 15, b'RANK')
 TR_NUMS = ((9, 10), (8, 12), (8, 15))
 TR_NAMES = 0x3D7D0D                     # (RankList2: PLATINUM .. NO RANK, after a control byte)
 TR_PAL, TR_PAL2 = 13, 10                # (palette lines: the time's, its blink's)
+# an ADVANCED act ended with fewer than 50 rings (title_cards.c Need50_*): NOT ENOUGH RINGS slides in on plane 1, 12 px
+# a step (Need50_Set: palette list, tiles, first tile, the map at column 2, row 6), then the small font's two lines
+N5 = 'n50'
+N5_SET, N5_FROM, N5_STEP = 0x3DE2CC, 132, 12
+N5_TEXT = ((4, 10, b'YOU MUST GET'), (6, 12, b'50 RINGS.'))
 
 
 def p24(rom, o):
@@ -112,6 +117,8 @@ def slide_out(rom):
 
 
 def band_of(rom, y, tr=False):
+    if tr == N5:                            # (the message, the lines below it)
+        return int(y >= 72)
     """the band whose X a screen line shows (lines above the first band: the last band's, set last)"""
     first, bands = bands_in(rom, tr)
     first -= 1                              # (the timer's count: its interrupt at the end of line first - 1)
@@ -127,7 +134,7 @@ def band_of(rom, y, tr=False):
 def text_layer(rom, tr=False):
     """the card's letters on plane 1 at rest: {(x, y): (12-bit colour, kind)} (kind 'P' / 'Q'); and the numbers'
     places [(x, y)] (8 digits from x)"""
-    o = TCARD_PTS - ROM_BASE
+    o = (N5_SET if tr == N5 else TCARD_PTS) - ROM_BASE
     pl = p24(rom, o)
     pal = {ln - 16: rom.palette(pid) for ln, pid in rom.pal_list(pl)}
     o += 3
@@ -158,6 +165,15 @@ def text_layer(rom, tr=False):
                             if c:
                                 px[((c0 + x) * 8 + xx, (r0 + y) * 8 + yy)] = (pal[pn][c - 1], 'P' if pn == 15 else 'Q')
         o += 2
+    if tr == N5:
+        for c0, r0, tx in N5_TEXT:
+            for k, c in enumerate(tx):
+                g = rom.tile_px(rom.b[FONT + 16 * c:FONT + 16 * c + 16])
+                for yy in range(8):
+                    for xx in range(8):
+                        if g[yy][xx]:
+                            px[((c0 + k) * 8 + xx, r0 * 8 + yy)] = (0xFFF if g[yy][xx] == 1 else 0, 'Q')
+        return px, [], pal
     if tr:
         pal.update({ln - 16: rom.palette(pid) for ln, pid in rom.pal_list(TR_PALS - ROM_BASE)})
         c0, r0, t0 = TR_TIME
@@ -215,7 +231,13 @@ class Results:
                 self.scells[((y + fy) // 8, (x + fx) // 8)] = 'P' if x < sign[0] else 'Q'
         self.slines = (sign[1] - 23, sign[1] - 16, sign[1] - 9) if sign else ()     # (colour lines of its own)
         self.px, self.nums, self.pal = text_layer(rom, tr)
-        self.states = slide(rom, tr)[SKIP:]
+        if tr == N5:                        # (its map drawn for good when its edge is on the screen: no wrap round)
+            self.px = {k: (c & 0xFFF, 'Q') for k, (c, _) in self.px.items()}
+            assert {c for c, _ in self.px.values()} == {0, 0xFFF}
+            self.states = [[-x, None] for x in range(N5_FROM, -1, -N5_STEP)] + [[0, 0]]
+        else:
+            self.states = slide(rom, tr)[SKIP:]
+        self.force = {}
         self.nin = len(self.states)         # (then, for the card that slides out again (Silver Sonic's act), those,
         if out:                             #   the last with nothing left: the level's own cells)
             self.states += slide_out(rom)
@@ -247,7 +269,10 @@ class Results:
         """a state's letters on the screen {(x, y): (colour, kind)} and the numbers' screen x (None: off)"""
         out = {}
         for (x, y), v in self.px.items():
-            sx = (x - xs[band_of(self.rom, y, self.tr)]) & 255
+            b = xs[band_of(self.rom, y, self.tr)]
+            if b is None:
+                continue
+            sx = x - b if self.tr == N5 else (x - b) & 255
             if sx < 160 and y < 144:
                 out[(sx, y)] = v
         nx = []
@@ -270,7 +295,35 @@ class Results:
                         best = (err, P, Q)
         self.pics_for(best[1], best[2])
         self.colours()
+        if self.tr == N5:                   # (both palettes have the letters' two colours: each cell the one whose two
+            for _ in range(4):              #   of the level's fit it better)
+                self.refit()
+                self.pics_for(best[1], best[2])
+                self.colours()
         return self.pics
+
+    def refit(self):
+        fx, fy = self.cx & 7, self.cy & 7
+        s = self.scr[-1][0]
+        for cl in set().union(*self.letters):
+            g, e = self.bgcell(*cl), {}
+            for X in 'PQ':
+                e[X] = 0
+                for yy in range(8):
+                    y = cl[0] * 8 - fy + yy
+                    sg = next((sg for sg in self.segs[X] if sg[0] <= y < sg[1]), None)
+                    if sg:
+                        e[X] += sum(min(dist0(g[yy][xx], c) for c in sg[2]) for xx in range(8)
+                                    if (cl[1] * 8 - fx + xx, y) not in s)
+            if not self.force:                          # (at first alike: the worse half to P)
+                e['P'] = None
+            self.force2 = getattr(self, 'force2', {})
+            self.force2[cl] = e
+        if not self.force:
+            w = sorted(self.force2, key=lambda c: -self.force2[c]['Q'])
+            self.force = {cl: 'P' if i < len(w) // 2 and self.force2[cl]['Q'] else 'Q' for i, cl in enumerate(w)}
+        else:
+            self.force = {cl: 'P' if e['P'] < e['Q'] else 'Q' for cl, e in self.force2.items()}
 
     def pics_for(self, P, Q):
         rom, L = self.rom, self.L
@@ -305,7 +358,7 @@ class Results:
             cells.update(self.scells)
             for cl, n in cnt.items():
                 if cl[1] < 21 and self.key(*cl) is not None:
-                    cells[cl] = n.most_common(1)[0][0]
+                    cells[cl] = self.force.get(cl) or n.most_common(1)[0][0]
             pics.append(cells)
             lets.append({cl for cl in cnt if cl[1] < 21 and self.key(*cl) is not None})
         self.pics = pics
@@ -322,7 +375,8 @@ class Results:
         tcol = {'P': {}, 'Q': {}}                  # line -> the letters' colours (any state)
         for s, nx in self.scr:
             for (x, y), (c, kind) in s.items():
-                tcol[kind].setdefault(y, set()).add(c)
+                for k in 'PQ' if self.tr == N5 else kind:
+                    tcol[k].setdefault(y, set()).add(c)
         segs = {}
         for X, pn in (('P', self.P), ('Q', self.Q)):
             out = []
@@ -372,7 +426,7 @@ class Results:
                         cut.append(sg)
                     out = [[self.top, lim, [c & 0xFFF for c in own], (), True]] + cut
             segs[X] = out
-            if X == 'P' and self.tr:
+            if X == 'P' and self.tr is True:
                 y = TR_TIME[1] * 8 + 4
                 sg = next(sg for sg in out if sg[0] <= y < sg[1])
                 self.time_seg = sg[:2]
@@ -672,7 +726,7 @@ def line_events(recs, tr=False):
         recs.append(r)
     taken = sorted({r[0] for r in recs})
     # (digits from line 80: the jobs end before; the trial's rank from line 120: one more)
-    for lo, hi, ph in ((34, 47, 0), (64, 80, 1)) + (((97, 118, 1),) if tr else ()):
+    for lo, hi, ph in () if tr == N5 else ((34, 47, 0), (64, 80, 1)) + (((97, 118, 1),) if tr else ()):
         pts = [lo] + [ln for ln in taken if lo < ln < hi] + [hi]
         for a, b in zip(pts, pts[1:]):
             if b - a - 2 >= 1:
@@ -703,6 +757,11 @@ def pack_trial(rom, L, index, lvlobjlist):
     return make(rom, L, index, end_camera(rom, L, lvlobjlist, index), lvlobjlist, True, True)
 
 
+def pack_n50(rom, L, index, lvlobjlist):
+    """the same for NOT ENOUGH RINGS (tend.s te_n5): no bands, no numbers"""
+    return make(rom, L, index, end_camera(rom, L, lvlobjlist, index), lvlobjlist, N5)
+
+
 def bare(rom, index):
     """an act without pictures: bank 0 alone"""
     return make(rom, None, index, None, None)[0]
@@ -721,7 +780,7 @@ def make(rom, L, index, cam, lvlobjlist, tr=False, split=False):
         digit_pid = ACT_PID
     ani = rom.b[LVL_ANI - ROM_BASE + index]
     script = ANI_TAB + rom.u16(ANI_TAB - ROM_BASE + 2 * ani)
-    first, bands = bands_in(rom, tr)
+    first, bands = bands_in(rom, tr is True)
     bb = bytes([first]) + b''.join(bytes(b) for b in bands)
     assert len(bb) <= 0x18
     bb = bb.ljust(0x18, b'\0') + (b'' if tr else b''.join(bytes(b) for b in bands_out(rom)))    # ($4028: the way out)
@@ -743,6 +802,8 @@ def make(rom, L, index, cam, lvlobjlist, tr=False, split=False):
                   + bytes(16) for d in range(10))
     if tr:
         digit_pid, dg, lims, tbon = dict(rom.pal_list(TR_PALS - ROM_BASE))[16 + TR_PAL], b'', b'', b''
+    if tr == N5:
+        digit_pid = ACT_PID
     if cam is None:                             # (no picture: the numbers and the act sprite only)
         b0 = bytearray(0x4400)
         b0[0:16] = bytes([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, digit_pid & 255, digit_pid >> 8, script & 255,
@@ -753,7 +814,7 @@ def make(rom, L, index, cam, lvlobjlist, tr=False, split=False):
         b0[0x3A0:0x3A0 + len(lims)] = lims
         b0[0x3C0:0x3C0 + len(tbon)] = tbon
         return {0: bytes(b0[:0x400]) + dg}
-    s = signpost(rom, lvlobjlist, index) if index in RES_LEVELS else None
+    s = signpost(rom, lvlobjlist, index) if index in RES_LEVELS and tr != N5 else None  # (no sign there: objs.s)
     res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]), index in OUT_LEVELS and not tr, tr, split)
     res.build()
     res.tiles()
@@ -783,7 +844,7 @@ def make(rom, L, index, cam, lvlobjlist, tr=False, split=False):
     if len(recs) * EV_LEN > 0x1C0 and split:    # (no room for the split of TIME's colours)
         return make(rom, L, index, cam, lvlobjlist, tr)
     assert len(recs) * EV_LEN <= 0x1C0
-    if tr:                                      # (TIME's white, colour 1 of its line of palettes)
+    if tr is True:                              # (TIME's white, colour 1 of its line of palettes)
         w15 = res.c15(res.pal[TR_PAL][0])
         places = [EV_LEN * n + 4 + 2 * i | (0x8000 if r[0] + 1 >= TR_TIME[1] * 8 + 8 else 0) for n, r in enumerate(recs) if r[1] & 15 == 0 and r[2] & 1
                   and r[0] + 1 < TR_TIME[1] * 8 + 16 for i in range(4)

@@ -145,8 +145,7 @@ rs_load:    ld de, $4D                      ; TCard_SetAni: palette $4D, the lev
             call o_pal
             ld a, 2
             ldh [rSVBK], a
-            ld a, [cur_level]               ; (the copies made already: rs_prep)
-            or $80
+            call rs_prk                     ; (the copies made already: rs_prep)
             ld hl, RS_PRP
             cp [hl]
             call nz, rs_cp
@@ -227,8 +226,7 @@ rs_pull:    ld a, [cur_level]
 rs_prep:    ld a, 2
             ldh [rSVBK], a
             call rs_cp
-            ld a, [cur_level]
-            or $80
+            call rs_prk
             ld [RS_PRP], a
             xor a                           ; (objs.s: the sign's sprites until the pictures have it)
             ld [RS_PIC], a
@@ -236,6 +234,27 @@ rs_prep:    ld a, 2
             ldh [rSVBK], a
             ret
 
+; carry: an ADVANCED act with fewer than 50 rings (tend.s te_n5; HL, DE, BC kept)
+rs_n50:     ld a, [gmode]
+            and 3
+            cp 2
+            jr nz, .no
+            ld a, [rings + 1]
+            and a
+            ret nz
+            ld a, [rings]
+            cp 50
+            ret
+.no:        and a
+            ret
+rs_prk:     call rs_n50                     ; (what rs_prep's copies are for)
+            sbc a, a
+            and $40
+            ld b, a
+            ld a, [cur_level]
+            or $80
+            or b
+            ret
 rs_cp:      ld a, 2
             ldh [rSVBK], a
             ld hl, rsram                    ; the RAM code
@@ -261,6 +280,10 @@ rs_cp:      ld a, 2
             and 3
             jr z, .st
             ld l, $59
+            call rs_n50                     ; ($405B: NOT ENOUGH RINGS)
+            jr nc, .nt
+            ld l, $5B
+.nt:
             ld de, RS_BP
             inc c
 .st:        ld a, [lvl_bank]
@@ -358,8 +381,11 @@ rs_ld2:     ld a, [RS_HDR + H_SCR]
             ld hl, rs_text
             ld a, CARDB
             jp z, obj_setprg
+            call rs_n50
             ld hl, te_text
-            ld a, MOVB
+            jr nc, .te
+            ld hl, te_n5
+.te:        ld a, MOVB
             jp obj_setprg
 
 ; TCard_Text: (the font, the lines: in the pictures) the numbers' palette; SlideIn at once

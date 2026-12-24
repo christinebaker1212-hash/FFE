@@ -4,6 +4,36 @@ section bank MOVB, csend_end
 ; results.py pack_trial), the act's time, how far the next rank is (or RANK UP) and the rank's name with them, as
 ; sprites; 109 steps later the act is over, 45 more with the time blinking when it reached the next rank. res.s
 ; rs_ld2 goes on in te_text while gmode is a trial's; its variables TE_* there. (WRAM 4 mapped, as every object)
+; NOT ENOUGH RINGS (title_cards.c Need50_*: ADVANCED with fewer than 50 rings, no card): the message slides in, YOU
+; MUST GET 50 RINGS. below it (pictures: results.py pack_n50); 102 steps after the act's clear it is over
+te_n5:      ld hl, rs_textp
+            ld a, CARDB
+            call far_call
+            ld e, 102
+            ld a, F_TMR
+            call os8
+            ld hl, .s
+            ld a, MOVB
+            call obj_setprg
+.s:         call .p
+            ld a, F_J
+            call og8
+            inc [hl]
+            ld a, F_TMR
+            call og8
+            dec [hl]
+            ret nz
+            ld a, 4                         ; EndActClear
+            ld [lvl_state], a
+            ld hl, .p
+            ld a, MOVB
+            jp obj_setprg
+.p:         ld hl, rs_hd
+            ld a, CARDB
+            call far_call
+            ld hl, rs_pic
+            ld a, CARDB
+            jp far_call
 te_text:    ld hl, rs_textp                 ; (the palettes, the rows under the pictures kept)
             ld a, CARDB
             call far_call
@@ -758,4 +788,143 @@ te_rku:     db "RANK UP"
 te_nam:     incbin_bytes TE_NAMES           ; (RankList2: 8 letters each)
 TE_FONT:    incbin_bytes TE_FONTD           ; the small font's $20-$5F, the high digits
 te_zero:    db 0, 0, 0, 0
+; ---- Obj0F: signpost (Obj0F_Load). Touched: the camera stops at its right end, the time stops; the
+; sign drops from the screen's top (5 px a step), spins, waits 30 steps, stops on Sonic's face;
+; then the act's results (LoadTitleCard)
+SIGNSPIN   = $3CE58F               ; AniScr_3CE58F
+SIGNEND    = $3CE5ED               ; AniScr_3CE5ED
+ngp_3CE40E: ld e, $10
+            ld a, $14
+            call os8
+            ld a, $16
+            call og16
+            ld d, h
+            ld e, l
+            ld a, $3E
+            call os16
+            ld e, 0
+            ld a, $41
+            call os8
+            ld a, $42
+            call os8
+            ld hl, .wait
+            ld a, MOVB
+            call obj_setprg             ; (and on into it, as the original)
+.wait:      call o_touch
+            jp nc, .draw
+            ld hl, rs_n50                   ; (ADVANCED with fewer than 50 rings: the sign is not seen, silent)
+            ld a, CARDB
+            call far_call
+            jr nc, .ok
+            ld e, 1
+            ld a, $42
+            call os8
+            jr .ne
+.ok:        ld hl, 4
+            xor a
+            call o_pal
+            ld hl, 5
+            ld a, 1
+            call o_pal
+            ld hl, $AA                      ; (Signpost Falling)
+            call snd_play
+.ne:        ld hl, sign_end                 ; sub_39E9BF
+            ld a, OBJB
+            call far_call
+            ld hl, SIGNSPIN & $FFFF
+            ld b, SIGNSPIN >> 16
+            call o_script
+            ld a, [ncam_y]                  ; from just above the screen
+            add a, $98
+            ld e, a
+            ld a, [ncam_y + 1]
+            adc a, 0
+            ld d, a
+            ld a, $16
+            call os16
+            ld hl, .fall
+            ld a, MOVB
+            call obj_setprg
+.fall:      ld a, $16
+            call og16
+            ld de, -5
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld a, $3E
+            call og16
+            ld a, e                         ; Y >= its place: on
+            sub l
+            ld a, d
+            sbc h
+            jr nc, .draw
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            ld e, 30
+            ld a, $40
+            call os8
+            ld hl, .w30
+            ld a, MOVB
+            call obj_setprg
+.w30:       ld a, $40
+            call ozf
+            dec [hl]
+            jr z, .w0
+            ld a, [hl]                      ; (the results' copies made ahead: res.s rs_prep)
+            cp 20
+            jr nz, .draw
+            ld hl, rs_prep
+            ld a, CARDB
+            call far_call
+            jr .draw
+.w0:
+            ld hl, .face
+            ld a, MOVB
+            call obj_setprg
+.face:      ld a, $41
+            call og8
+            dec a
+            jr nz, .draw
+            ld hl, $24                      ; (Act Clear)
+            call snd_play
+            ld hl, SIGNEND & $FFFF
+            ld b, SIGNEND >> 16
+            call o_script
+            ld a, 3
+            ld [lvl_state], a
+            ld hl, results                  ; StartActClear (sub_3CE4FD): the results (the limits it clears are the front
+                                            ;   plane's, not the level camera's)
+            ld a, OBJB
+            call obj_new
+            ld hl, .rest
+            ld a, MOVB
+            call obj_setprg
+.rest:      call obj_offkill                ; (once the results' first picture shows, the sign is in the pictures:
+            ld a, 2                         ;   results.py; RS_PIC cleared by rs_prep)
+            ldh [rSVBK], a
+            ld a, [RS_PIC]
+            ld b, a
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, b
+            cp 2
+            ret nc
+            jr .an
+.draw:      call obj_offkill
+.an:        ld a, $42
+            call og8
+            and a
+            jp z, o_anim
+            call .far                       ; (unseen: its animation far off the screen)
+            call o_anim
+.far:       ld a, $13
+            call ozf
+            ld a, [hl]
+            xor $20
+            ld [hl], a
+            ret
 tend_end:
