@@ -261,3 +261,7 @@
 サファリボール×　　=Safari~Balls×
 エサをなげる=Throw~Bait
 パークボール×　　=Park~Balls×
+[gold,silver,crystal 50430-50570]
+ポケモンを　えらんで　ください=~Choose a Pokémon.
+どこに　いどうしますか?=~Move to where?
+ポケモンを　もっていません!=~You have no Pokémon!

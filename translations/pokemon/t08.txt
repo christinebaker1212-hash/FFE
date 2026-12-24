@@ -37,7 +37,7 @@
 2828=Connected to your own PC!|The Item Storage System was called up!
 2829=... ... ... ... ... Connection closed!
 2830=How many would you like to buy?
-2831=%1 $1 will be %2 yen. Will you take them?
+2831=$1 x%1? That will be %2 yen. Will you take it?
 2832=...Welcome.|This is a Chinese medicine shop, cheap and effective.|Our medicine is bitter, you see. Your Pokémon may not like it much.\Hee hee hee hee...
 2833=How many do you want?
 2834=%1 $1, that'll be %2 yen, okay?

@@ -2798,7 +2798,7 @@
 {"id": 2828, "ja": "じぶんの　パソコンと　つないだ!|どうぐの　あずかリ　システムを/よびだした!<PROMPT>", "en": "Connected to your own PC!|The Item Storage System was called up!<PROMPT>", "where": {"gold": ["15d38"], "silver": ["15d38"], "crystal": ["15b8f"]}},
 {"id": 2829, "ja": "……　……　……/……　……　つうしん　しゅうリょう!<DONE>", "en": "... ... ... ... ... Connection closed!<DONE>", "where": {"gold": ["15d86"], "silver": ["15d86"], "crystal": ["15bdd"]}},
 {"id": 2830, "ja": "いくつ　おかいあげになリますか<DONE>", "en": "How many would you like to buy?<DONE>", "where": {"gold": ["160e5"], "silver": ["160e5"], "crystal": ["15fbe"]}},
-{"id": 2831, "ja": "{RAM}を　{NUM}こで/{NUM2}円　おかいあげですか?<DONE>", "en": "{NUM} {RAM} will be {NUM2} yen. Will you take them?<DONE>", "where": {"gold": ["160f6"], "silver": ["160f6"], "crystal": ["15fcf"]}},
+{"id": 2831, "ja": "{RAM}を　{NUM}こで/{NUM2}円　おかいあげですか?<DONE>", "en": "{RAM} x{NUM}? That will be {NUM2} yen. Will you take it?<DONE>", "where": {"gold": ["160f6"], "silver": ["160f6"], "crystal": ["15fcf"]}},
 {"id": 2832, "ja": "……　いらっしゃい|やすくて　よく　きく/カンポーや　だよ|うちの　カンポーは　にがい　からね/ポケモンは　ちょっと　いやがるかも\\ひっひっひっひ……<DONE>", "en": "...Welcome.|This is a Chinese medicine shop, cheap and effective.|Our medicine is bitter, you see. Your Pokémon may not like it much.\\Hee hee hee hee...<DONE>", "where": {"gold": ["16147"], "silver": ["16147"], "crystal": ["16020"]}},
 {"id": 2833, "ja": "いくつ　ほしいんだい?<DONE>", "en": "How many do you want?<DONE>", "where": {"gold": ["16192"], "silver": ["16192"], "crystal": ["1606b"]}},
 {"id": 2834, "ja": "{RAM}を　{NUM}こで/{NUM2}円　いただくよ?<DONE>", "en": "{NUM} {RAM}, that'll be {NUM2} yen, okay?<DONE>", "where": {"gold": ["1619f"], "silver": ["1619f"], "crystal": ["16078"]}},
