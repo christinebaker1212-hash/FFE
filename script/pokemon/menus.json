@@ -61,7 +61,7 @@
 {
 "id": 3,
 "ja": "ステイタスをみる　　こうかんにだす",
-"en": "Status    Trade",
+"en": "Status{10}Trade",
 "where": {
 "red": [
 "54e3"
@@ -1871,7 +1871,7 @@
 {
 "id": 101,
 "ja": "だい　　　かい　でんどういリ",
-"en": "Hall of Fame No",
+"en": "Hall of Fame Entry No.",
 "where": {
 "red": [
 "77d3b"
@@ -5696,7 +5696,7 @@
 {
 "id": 330,
 "ja": "ステータスをみる　　こうかんにだす",
-"en": "Status    Trade",
+"en": "Status{10}Trade",
 "where": {
 "gold": [
 "28993"
@@ -12626,7 +12626,7 @@
 {
 "id": 831,
 "ja": "つないだ　じかん/　　やく　　　ふん　　　びょう",
-"en": "Connection Time/About  min  sec",
+"en": "Connection Time/__About{7}min{12}sec",
 "where": {
 "crystal": [
 "11ac5b"
@@ -13177,7 +13177,7 @@
 {
 "id": 884,
 "ja": "きリかえ　やめる　　けってい",
-"en": "Swap Quit  Done",
+"en": "Swap{5}Quit{10}Done",
 "where": {
 "crystal": [
 "172b15",

@@ -32,6 +32,7 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
             a,v=w[3:].split('='); 
             for i,x in enumerate(bytes.fromhex(v)):
                 if 0xd000<=int(a,16)+i<0xe000 and rom.endswith('gbc'): p.memory[1,int(a,16)+i]=x
+                elif 0xa000<=int(a,16)+i<0xc000: p.memory[0,int(a,16)+i]=x      # save RAM, bank 0
                 else: p.memory[int(a,16)+i]=x
         elif w.startswith('call:'):      # call:ADDR[,b=..,c=..,a=..]  a routine of bank 0, from WRAM
             f=w[5:].split(','); r=dict((x.split('=')[0],int(x.split('=')[1],16)) for x in f[1:]); a=int(f[0],16); R=p.register_file

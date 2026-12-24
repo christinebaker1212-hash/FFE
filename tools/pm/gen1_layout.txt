@@ -140,3 +140,6 @@ help 4 HPColumns
  pop hl
  ret
 end
+
+# the PC of the Pokémon League: the number of the entry stands behind the words
+1d:7d27 ld hl,c4d1 => ld hl,c4da

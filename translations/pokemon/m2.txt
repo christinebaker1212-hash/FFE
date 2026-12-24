@@ -185,7 +185,7 @@
 みぎがわ=Right Side
 ひだリがわ=Left Side
 つうしんじゅんびちゅう!=Preparing link!
-ステータスをみる　　こうかんにだす=Status    Trade
+ステータスをみる　　こうかんにだす=Status{10}Trade
 こうかんちゅうし=Cancel Trade
 こうかん/やめる=Trade/Quit
 こうかんしゅうリょう!=Trade complete!
@@ -686,7 +686,7 @@
 この　サービスには/つうわリょうの　ほかに=Besides the call charge,/this service costs
 おかねが　=_
 えん/かかリます　よろしい　ですか?=_yen./All right?
-つないだ　じかん/　　やく　　　ふん　　　びょう=Connection Time/About  min  sec
+つないだ　じかん/　　やく　　　ふん　　　びょう=Connection Time/__About{7}min{12}sec
 もっていない　データが/あリます!=There is data/you don't have!
 データを　よみこみますか?=Load the data?
 おなじ　データを　よみこんだ/ことが　あリますが=You have loaded the/same data before, but
@@ -739,7 +739,7 @@
 モバイルアダプタに/せつぞく　しています/しばらく　おまちください=Connecting to the Mobile/Adapter. Please wait
 モバイルセンターを　けってい/しました=The Mobile Center has been set
 パスワードを　いれてください=Enter a password
-きリかえ　やめる　　けってい=Swap Quit  Done
+きリかえ　やめる　　けってい=Swap{5}Quit{10}Done
 せつぞくする　モバイルセンターを/えらんで　ください=Choose the Mobile/Center to connect to
 こんにちは=Hello
 ニュースを　よみこむ=Load News
