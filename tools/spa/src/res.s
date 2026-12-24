@@ -137,6 +137,68 @@ rs_load:    ld de, $4D                      ; TCard_SetAni: palette $4D, the lev
             ldh [rSVBK], a
             jp rs_ld2
 
+; the camera's Y in a cleared boss act (plr.s cam_follow): from where it was (ow_cy) a pixel a step, two from 32 away,
+; to the height the pictures are made for (results.py CAP_CAMS / BOSS_CAMS). The NGPC's words are on a plane of their
+; own; there the camera stays where the fight left it
+rs_pull:    ld a, [cur_level]
+            add a, LVL_BASE
+            ld c, a
+            ld hl, .t
+.f:         ld a, [hl+]
+            cp $FF
+            ret z
+            cp c
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld d, a                         ; DE = the height
+            jr nz, .f
+            ld a, [ow_cy]                   ; DE = the way there
+            ld c, a
+            ld a, [ow_cy + 1]
+            ld b, a
+            ld a, e
+            sub c
+            ld e, a
+            ld a, d
+            sbc b
+            ld d, a
+            ld hl, 0
+            or e
+            jr z, .s
+            bit 7, d
+            jr nz, .u
+            inc hl
+            ld a, e                         ; (32 or more)
+            and $E0
+            or d
+            jr z, .s
+            inc hl
+            jr .s
+.u:         dec hl
+            ld a, e
+            and $E0
+            cp $E0
+            jr nz, .u2
+            inc d
+            jr z, .s
+.u2:        dec hl
+.s:         add hl, bc
+            ld a, l
+            ld [cam_y], a
+            ld a, h
+            ld [cam_y + 1], a
+            ret
+.t:         db 1
+            dw RC_Y1
+            db 3
+            dw RC_Y3
+            db 5
+            dw RC_Y5
+            db 7
+            dw RC_Y7
+            db $FF
+
 ; ---- the copies of rs_load, made ahead (objs.s: the signpost's wait, 20 steps before; the step's load
 ; spread out): the RAM code, the header, the bands, the time tables, the events
 rs_prep:    ld a, 2
@@ -782,9 +844,15 @@ rs_nums:    ld a, 2
             ld a, 4
             ldh [rSVBK], a
             ret
-rs_nums0:   ld a, F_SHOW
-            call og8
-            ld [rs_t0], a
+rs_nums0:   ld a, F_SHOW                    ; the score first: its digits get the first entries (the HUD's, before all
+            call og8                        ;   others: rsplan), the line it is on being the crowded one (Sonic; Knuckles
+            ld [rs_t0], a                   ;   down, the emerald: AR 2 showed none of them)
+            bit 2, a
+            jr z, .t
+            ld a, F_DS
+            ld bc, (120 << 8) | 4
+            call rs_numf
+.t:         ld a, [rs_t0]
             rra
             jr nc, .r
             ld a, F_DT                      ; (the time bonus: 2 bytes)
@@ -800,15 +868,9 @@ rs_nums0:   ld a, F_SHOW
             call rs_num
 .r:         ld a, [rs_t0]
             bit 1, a
-            jr z, .s
+            ret z
             ld a, F_DR
             ld bc, (96 << 8) | 3
-            call rs_numf
-.s:         ld a, [rs_t0]
-            bit 2, a
-            ret z
-            ld a, F_DS
-            ld bc, (120 << 8) | 4
             ; (fall through)
 rs_numf:    push bc
             push af
@@ -1129,6 +1191,11 @@ rs_sbox:    ld a, $80
             srl a
             srl a
             ld e, a                         ; E: the last row
+            ld a, [P_FL]                    ; (falling: the next one too)
+            bit 1, a
+            jr z, .fa
+            inc e
+.fa:
             ld a, [RS_HDR + H_ROW]          ; (the saved rows only: the pictures')
             cp d
             jr c, .r1
@@ -1640,7 +1707,10 @@ rs_picd:    ld a, F_BG
             ld b, a
             ld a, [RS_HDR + H_N]
             cp b
-            jp z, .x0                       ; (all shown)
+            jr nz, .due                     ; (all shown: only Sonic's cells, while he still falls)
+            call rs_sbm
+            jp .x0
+.due:
             ld a, c
             cp b
             jp c, .x0                       ; (not due yet)
@@ -1778,7 +1848,8 @@ rs_picd:    ld a, F_BG
             dec [hl]
             jr nz, .cl
             jp .ch
-.cd:        call rs_sbp                     ; (over Sonic: in front of him, as plane 1 on the NGPC)
+.cd:        call rs_sbox                    ; (where he is now)
+            call rs_sbp                     ; (over Sonic: in front of him, as plane 1 on the NGPC)
             di                              ; its map copy now if its tiles are up, else once they are (rsvbl)
             ld a, [RS_QN]
             and a
@@ -1804,6 +1875,48 @@ rs_picd:    ld a, F_BG
 .nf:        ei
 .x0:        ld a, 4
             ldh [rSVBK], a
+            ret
+; the pictures all shown: Sonic somewhere else than when the last was drawn (the act cleared in a jump): his cells again,
+; their letters in front of him, with a map copy (WRAM 2 mapped)
+rs_sbm:     ld a, [map_dirty]
+            ld hl, hd_attr
+            or [hl]
+            ld l, a
+            ldh a, [map_fl]
+            or l
+            ret nz
+            ldh a, [rHDMA5]
+            bit 7, a
+            ret z
+            ld a, [RS_SB]
+            ld b, a
+            ld a, [RS_SB + 1]
+            ld c, a
+            ld a, [RS_SB + 2]
+            ld d, a
+            ld a, [RS_SB + 3]
+            ld e, a
+            push bc
+            push de
+            call rs_sbox
+            pop de
+            pop bc
+            ld hl, RS_SB
+            ld a, [hl+]
+            cp b
+            jr nz, .n
+            ld a, [hl+]
+            cp c
+            jr nz, .n
+            ld a, [hl+]
+            cp d
+            jr nz, .n
+            ld a, [hl]
+            cp e
+            ret z
+.n:         call rs_sbp
+            ld a, 2
+            ld [map_dirty], a
             ret
 ; picture A's record into RS_ST (WRAM 2 mapped)
 rs_ldr:     ld l, a
@@ -2017,6 +2130,9 @@ rsisr:      ldh a, [rLYC]
             ld a, [hl+]
             ld h, [hl]
             ld l, a
+            ld a, [hl]                      ; (the end of the list: an interrupt from before the results' start, left
+            inc a                           ;   waiting while rs_setup put this in; it waited for line 255: a freeze)
+            jr z, rsxit
 rsrec:      push hl                         ; (the next record's place first)
             ld bc, 24
             add hl, bc
@@ -2136,7 +2252,7 @@ rsnx:       ld a, [hd_attr]                 ; (the map copy's next DMA, if the o
             jp nc, rs_rec
             ld a, b
             ldh [rLYC], a
-            pop de
+rsxit:      pop de
             pop bc
             pop hl
             jp cd_xs
@@ -2360,7 +2476,12 @@ rsplan:     ld a, 1
             push bc
             ld b, a
             ld de, RS_OW
-            ld hl, OAMBUF
+            ld h, high(OAMBUF)              ; (every other frame from the entries after the HUD's: the first digits,
+            ldh a, [vbl_cnt]                ;   the score's, before the others' sprites one frame, after them the next:
+            and 1                           ;   on a line of more than 10 both show)
+            jr z, .a0
+            ld a, [hud_on]
+.a0:        ld l, a
             ld c, 40
 .a:         ld a, [hl]
             cp 34
@@ -2374,7 +2495,10 @@ rsplan:     ld a, 1
             jr z, .fa
 .na:        ld a, l
             add a, 4
-            ld l, a
+            cp 160
+            jr c, .nw
+            xor a
+.nw:        ld l, a
             dec c
             jr nz, .a
             ld a, e

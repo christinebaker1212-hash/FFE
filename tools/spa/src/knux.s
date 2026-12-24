@@ -1221,6 +1221,9 @@ kx_kofall:  call kx_fall
             ld de, $400
             ld a, $1C
             call os16
+            ld hl, rs_prep                  ; (the results' copies made ahead)
+            ld a, CARDB
+            call far_call
             ld hl, kx_koland
             jp ksetp
 ; Knux_KOLand: landed again: 1000 points, StartActClear (sound group 4, Act Clear, the results

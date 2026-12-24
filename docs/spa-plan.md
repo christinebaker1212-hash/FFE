@@ -332,6 +332,12 @@ the owner's ROM byte for byte.
     plane_pals`), and a cell with few of its pixels over sky its palette cannot show stays the level's (`res.s bw_skc`).
   - A crash when Sky Chase loads a second time (after a life): the boss rows' interrupt line stayed on over the load and
     ran the title card's code (`rw_ln` cleared in `bgc.s lv_clr`).
+  - The boss acts' results: the words SONIC GOT THROUGH were missing whenever the fight left the camera at another height
+    than the one the pictures are made for (nearly always). From the act's clear on the camera now eases to that height, a
+    pixel or two a step (`res.s rs_pull`; the NGPC's words are on a plane of their own); levels 3 and 5 have pictures
+    now. A freeze at the results' start fixed (a line interrupt left waiting ran the list's end record: `rsxit`). Sonic is
+    behind the words also when he lands after they came in (`rs_sbm`). The score's digits show on a line full of sprites
+    (AR 2: every other frame first, `rsplan`). Filmed: all signpost acts, levels 1, 3, 5, 7. To film: level 8.
   - `test/psamp.py`: where the time goes in a build as shipped (sampled by the emulator, one sample a line).
   - Sky Chase's lag is open: 269 of 2400 frames (208 before the plane's cells were put right). A step there needs ~330
     lines of its 308; the plane's compositor is ~70 of them, spread over many small parts.

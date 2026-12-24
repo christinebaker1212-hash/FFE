@@ -4847,6 +4847,13 @@ cam_fol0:                                   ; (the level's start: the camera pla
             ld [cam_y + 1], a
             call cam_clamp
             call cam_ow
+            ld a, [lvl_state]               ; (a boss act cleared: to the results' pictures' height)
+            cp 2
+            jr c, .np
+            ld hl, rs_pull
+            ld a, CARDB
+            call far_call
+.np:
             ld a, [scr_y1]                  ; then the screen y back towards scr_y1 by 4
             ld b, a
             ld a, [scr_y]

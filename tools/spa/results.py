@@ -535,9 +535,11 @@ def signpost(rom, lvlobjlist, index):
 
 # the capsule acts' cameras at the results (measured in play: DoActClear's X, the boss arena's Y, which the
 # one-way camera keeps while Sonic stands on the capsule; levels 3 and 5 when their bosses are in)
-CAP_CAMS = {1: (5920, 550)}
+CAP_CAMS = {1: (5920, 550), 3: (5280, 740), 5: (5280, 1435)}
 
 
+# (the boss acts' Y varies with the jumps of the fight, the camera one-way: from the act's clear on res.s rs_pull
+# moves it here, a pixel or two a step)
 # Knuckles' act (Aquatic Relix 2): the camera at his KO (Knux_LockCam holds X in [$18C0, $18D0], Y by the one-way
 # camera at screen Y $7B; measured in play: the right end, where the fight mostly ends)
 # Sky Chase: the camera stops at the level's right end (X width - 224), Y where TlsPln_ToEnd's plane holds

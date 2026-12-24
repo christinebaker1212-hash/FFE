@@ -339,7 +339,8 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-24, owner: "Audit everything done so far to maintain quality, then finish working"): Super Sonic compared
   picture by picture with the sheet and fixed (supchk.py), the act results steady (signpost, colours, no late step), Sky
   Chase: Sonic's half-loaded figures, the plane's coloured boxes over clouds, a crash on its second load. Its lag is open
-  (269 of 2400 frames). Still in the audit: results of levels 1, 3, 5, 7, 8, cards, special stages, bosses 0-3, sound.
+  (269 of 2400 frames). Boss acts' results: the words
+  missing after most fights, a rare freeze at their start: fixed. Still in the audit: cards, special stages, bosses 0-3, sound.
   Next in item 5: the rest of docs/spa-plan.md "Work list" (title / card loads, intro, saves,
   rooms), lag (Sky Chase, GA 2), then items 8 and 9.
 
