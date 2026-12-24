@@ -1317,6 +1317,12 @@ def main():
     syms['OBJ3B'] = OBJ3B
     syms.update(cc_tabs(rom))
     syms['AR_DNUM'] = rom.b[0x19DBAF:0x19DBAF + 12]                  # DrownNumSprOfs (ar.s)
+    syms['AR_SWING'] = rom.b[0x1DA01D:0x1DA01D + 29]                 # Obj3E_Swing: the swinging platform's angles
+    syms['AR_ARCH'] = rom.b[0x1DAAFE:0x1DAAFE + 98:2]                # Obj2E_ArchY: heights by distance (low bytes)
+    syms['AR_PILLAR'] = b''.join(rom.b[0x1DF97D + 3 * i:][:2] for i in range(9))    # Obj3F_PieceSprs
+    syms['AR_CRUMB'] = rom.b[0x1E0776:0x1E0776 + 6]                  # Obj49_Delays, _Sprites, _Falls
+    syms['AR_CRUMBS'] = b''.join(rom.b[0x1E077D + 3 * i:][:2] for i in range(6))
+    syms['AR_CRUMBF'] = rom.b[0x1E078F:0x1E078F + 47]
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)
     sv = [int.from_bytes(syms['SS_SINE'][2 * i:2 * i + 2], 'little', signed=True) for i in range(320)]
@@ -1382,7 +1388,7 @@ def main():
     if code:                                        # our routines by original address (code_find)
         syms['NGPCODE'] = b''.join(struct.pack('<I', o)[:3] + struct.pack('<HB', a, b)
                                    for o, a, b in code) + b'\xff\xff'
-        r = asm(src, syms=syms)
+        r = asm(src, syms=syms, promote=r.promote)
         moved = [n for o, a, b in code for n in ['ngp_%06X' % o] if r.labels[n] != a]
         assert not moved, 'routines moved once the program table had its length (it must be the last thing ' \
                           'in its bank): ' + ' '.join(moved[:8])

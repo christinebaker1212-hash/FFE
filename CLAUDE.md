@@ -329,7 +329,9 @@ work remaining, scope and plan. Commit and push it with the work.
   the shield's bubble and the invincibility's stars, Sonic's blinking after a hit: as the NGPC's, step for step. A palette
   can be lent (rings, power-ups) while none of its owners is near the view. build.py stops at a jump from one ROM bank
   into another (xbank_check). Then (2026-12-24): water (src/ar.s, bank 253): underwater physics, air, drowning, bubbles,
-  palettes, identical to the NGPC's. Next in item 5: the objects still to port (exact list: docs/spa-plan.md "Work list").
+  palettes, identical to the NGPC's. Then: Aquatic Relix's objects, NSI 2's and SP 2's last ones (paths identical to the
+  NGPC's, tools/spa/test/objcmp.py), object palettes given back their own colours as slots free up (ar.s pq_*), the full
+  build in 14 s. Next in item 5: Aerobase's and Gigantic Angel's objects (exact list: docs/spa-plan.md "Work list").
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
 

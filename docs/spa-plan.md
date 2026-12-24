@@ -284,14 +284,23 @@ the owner's ROM byte for byte.
   build: lines per object program), `prof.py` (a `--prof` build: lines per stage).
 
 ### Work list (kept current)
-- Objects still to port (exact, 2026-12-24; type, program address, count per act). Complete: NSI 1, SP 1,
-  CC 1-2, Sky Chase, LU. NSI 2: 27 3DA486. SP 2: 2E 3DADD7. AR 1 / 2: 39 3DF1CE, 3A 3DF33C, 3B 3DF456,
-  3D 3D9D87, 3E 3D9E7D, 3F 3DF7BC, 40 3E04FC, 41 3E03A0, 42 3DA486, 43 3DA582, 44 3E07D0, 49 3E065E.
-  AB: 69 3E2DB0, 71 3D0FDF, 72 3D10B2, 73 3D1112, 74 3D11C2, 75 3E3B9A, 76 3E3DAA, 77 3E3FDE, 78 3E3ED8,
+- Objects still to port (exact, 2026-12-24; type, program address). Complete: NSI 1-2, SP 1-2, CC 1-2, AR 1-2, Sky
+  Chase, LU. AB: 69 3E2DB0, 71 3D0FDF, 72 3D10B2, 73 3D1112, 74 3D11C2, 75 3E3B9A, 76 3E3DAA, 77 3E3FDE, 78 3E3ED8,
   79 3E4062. GA 1 / 2: 4F 3E08B8, 50 3E0A6C, 51 / 52 3E8358, 53 3E0AD4, 54 3DA06C, 55 3DA109, 56 3DA720,
   57 3DA65C, 5A / 5B 3E1310, 5C 3E1AD6, 5D 3E1BD4, 60 3E2280, 61 3D0EB0, 62 3E0BFC, 63 3E0E94, 64 3E1066.
+- Aquatic Relix's objects (2026-12-24, `src/ar.s`; also NSI 2's Obj27, SP 2's Obj2E; Obj29 / 2C moved there): Grounders,
+  Chop Chop, Whisp, arrow launchers, pillars, circling / swinging platforms, falling blocks, crumbling floors, spring
+  boards. Checked with `tools/spa/test/objcmp.py` (both games held at a place, then the same input; every object's path
+  compared, Sonic on and against each): identical but for steps the NGPC drops under load. An off-screen swinging
+  platform is not moved (it never shows). The level header's copy stopped before the water's height: AR was dry (fixed).
+- Object palettes (2026-12-24, `ar.s pq_*`): an object without a free slot takes one none of whose users is near the view
+  (64 px; for an object in the view 24 px), else borrows the nearest colours; what it wants is kept (WRAM 6 `PQ_WANT`) and
+  `pq_tune` (every 4th step) gives it its own as soon as a slot can be had. A borrower in the view is never recoloured
+  by it (`palchk.py`: 0 on 11 levels). Left: places where 5-7 palettes are in the view at once.
+- Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
+- Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase.
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
-  left still); their object updaters (loc_3D9F2F AR, loc_3E3106 / sub_3D06DE CC, loc_3E0BAE GA,
+  left still); their object updaters (AR's done: game.s lvl_tick; loc_3E3106 / sub_3D06DE CC, loc_3E0BAE GA,
   loc_3E3F68 / sub_3E402E AB) - not yet.
 - Water (2026-12-24; `src/ar.s` bank 253, `plr.s in_wtr` / `w_tail`): the level's water height (level header +$56);
   speeds halved on the way in, doubled out, the slower accel / jump / gravity / hurt / rebound values, splash,

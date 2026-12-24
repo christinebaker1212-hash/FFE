@@ -447,8 +447,10 @@ plr_spring: ld a, [death]
             ld l, e
             ret
 ; loc_39A98A: launched by a spring: its animation, then floating
+p_board:    ld hl, ANI_SPRING2              ; (loc_39A9A3: launched by AR's spring board, ar.s)
+            jr p_spring.a
 p_spring:   ld hl, ANI_SPRING1
-            call set_ani
+.a:         call set_ani
             call hb_unroll
             call set_air
             ld hl, p_float

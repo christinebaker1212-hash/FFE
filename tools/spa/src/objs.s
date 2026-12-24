@@ -2741,7 +2741,14 @@ pal_mkf:    ld h, d
             ld a, c
             sub 4
             ld c, a
-.hd:
+.hd:        add a, 4                        ; (its owners' id kept for pq_tune: they get it back when a slot is free)
+            ld [pa_slot], a
+            push bc
+            ld hl, pq_rec
+            ld a, OBJ3B
+            call far_call
+            pop bc
+            ld a, c
             add a, a                        ; its colours -> pn_c
             add a, a
             add a, a
@@ -2814,23 +2821,8 @@ pal_mkf:    ld h, d
             pop de
             ret
 
-; pal_add's last resort (obj2.s): with the camera's limits on (an arena: the camera stays there), a slot whose owners
-; are all far off screen (level objects: X from 256, 64 px or more outside the view) goes to the newcomer; its owners
-; borrow it from then on (bit 7: their pal_rem leaves it alone). The NGPC has 16 sprite palettes, the Game Boy Color
-; 4 for the objects: a star post behind Knuckles' arena kept two, so he and the emerald borrowed Sonic's.
-; -> carry and DE = the slot's count (pal_ids + 2 + 3 n), at 0
-pal_steal:  ld a, [lim_en]
-            and a
-            ret z
-            ld c, 4
-.s:         call .chk
-            jr c, .take
-            inc c
-            ld a, c
-            cp 8
-            jr nz, .s
-            and a
-            ret
+; (pal_mkf) .chk: palette C's owners all far off the view? carry: yes (none: no)
+pal_steal:
 .chk:       ld hl, OBJS
             ld b, NOBJ
             ld e, 0                         ; (owners found)
@@ -2868,47 +2860,6 @@ pal_steal:  ld a, [lim_en]
             ld a, e
             and a
             ret z
-            scf
-            ret
-.take:      ld hl, OBJS + $26               ; its owners: borrowers (+26 the default, +27 / +28 the slots,
-            ld b, NOBJ                      ;   counted in E: they stay in the slot's count)
-            ld e, 0
-.t:         ld a, [hl]
-            cp c
-            jr nz, .t1
-            set 7, [hl]
-.t1:        inc l
-            ld a, [hl]
-            cp c
-            jr nz, .t2
-            set 7, [hl]
-            inc e
-.t2:        inc l
-            ld a, [hl]
-            cp c
-            jr nz, .t3
-            set 7, [hl]
-            inc e
-.t3:        ld a, l
-            add a, $80 - 2
-            ld l, a
-            jr nc, .tk
-            inc h
-.tk:        dec b
-            jr nz, .t
-            ld a, c
-            sub 4
-            ld d, a
-            add a, a
-            add a, d
-            add a, low(pal_ids) + 2
-            ld l, a
-            ld a, high(pal_ids)
-            adc a, 0
-            ld h, a
-            ld [hl], e
-            ld d, h
-            ld e, l
             scf
             ret
 ; object HL far off the view? (carry; X under 256: an object in screen places, only with ps_hud set)
@@ -4849,9 +4800,9 @@ ngp_39FCC0: call o_ent
 .n:         ld e, 0
             ld a, $46
             call os8
-            ld hl, PIPEEBDY & $FFFF         ; (its solid box at +3A)
+            ld hl, PIPEEBDY & $FFFF         ; (its solid box at +49; +3C is its level slot)
             ld b, PIPEEBDY >> 16
-            ld a, $3A
+            ld a, $49
             call o_set3
             ld hl, .run
             ld a, OBJB
@@ -4910,7 +4861,7 @@ ngp_39FCC0: call o_ent
             ld a, $0D
             jr z, .f
             ld a, $0C
-.f:         ld b, $3A
+.f:         ld b, $49
             call pb_add2
             jp o_anim
 
@@ -5801,169 +5752,6 @@ blk28_live: call blk28_par                  ; (the parent gone: gone too)
             pop hl
             jp obj_kill
 
-; ---- Obj29: Secret Plant vanishing platforms (Obj29_Load): entry +6 of them, 24 px apart, on a 78-step
-; cycle, each 5 steps behind the last; obj29_AniFrm (7-byte entries: step limit, sprite, bank, solid)
-; picks the frame; solid ($0F, HbBdy_3DB092) only in the first; palette $12B, under water $18F
-T29        = $3DB058
-T29BDY     = $3DB092
-ngp_3DAF6A: ld hl, $12B
-            xor a
-            call o_pal
-            ld hl, $18F
-            ld a, 1
-            call o_pal
-            ld e, $18
-            ld a, $14
-            call os8
-            call o_ent
-            ld a, [t_ent + 6]
-            ld e, a
-            ld a, $42
-            call os8
-            ld de, 0
-            ld a, $3E
-            call os16
-            ld de, $4E
-            ld a, $40
-            call os16
-            ld hl, T29BDY & $FFFF
-            ld b, T29BDY >> 16
-            ld a, $3A
-            call o_set3
-            ld hl, t29                      ; the table, once (56 bytes)
-            ld c, 14
-            ld de, T29 & $FFFF
-.tc:        push bc
-            push hl
-            push de
-            ld h, d
-            ld l, e
-            ld b, T29 >> 16
-            call ngp_get4
-            pop de
-            pop hl
-            ld bc, pt_buf
-            ld a, [bc]
-            ld [hl+], a
-            inc bc
-            ld a, [bc]
-            ld [hl+], a
-            inc bc
-            ld a, [bc]
-            ld [hl+], a
-            inc bc
-            ld a, [bc]
-            ld [hl+], a
-            inc de
-            inc de
-            inc de
-            inc de
-            pop bc
-            dec c
-            jr nz, .tc
-            ld hl, .run
-            ld a, OBJB
-            call obj_setprg
-.run:       ld a, $3E
-            call og16
-            inc hl
-            ld a, l
-            cp $4E
-            jr nz, .w
-            ld hl, 0
-.w:         ld d, h
-            ld e, l
-            ld a, $3E
-            call os16
-            ld a, e
-            ld [p29_t], a
-            ld a, $12
-            call og16
-            ld a, l
-            ld [p29_x], a
-            ld a, h
-            ld [p29_x + 1], a
-            push hl                         ; (X kept)
-            ld a, $42
-            call og8
-            ld [p29_n], a
-            and a
-            jr z, .end
-.one:       ld a, [p29_t]                   ; the entry: the first limit above t
-            ld c, a
-            ld hl, t29
-.f:         ld a, [hl+]
-            ld e, a
-            ld a, [hl+]
-            and e
-            inc a
-            jr z, .nx                       ; ($FFFF: none)
-            ld a, c
-            cp e
-            jr c, .got
-            ld de, 5
-            add hl, de
-            jr .f
-.got:       ld e, [hl]                      ; sprite
-            inc hl
-            ld d, [hl]
-            inc hl
-            inc hl
-            ld a, [hl]                      ; solid?
-            push af
-            push de
-            ld a, [p29_x]
-            ld e, a
-            ld a, [p29_x + 1]
-            ld d, a
-            ld a, $12
-            call os16
-            call o_scr
-            ld a, [wtr_lvl]                 ; (IsPosInWater: under the water: palette 2)
-            ld b, a
-            ld a, [wtr_lvl + 1]
-            or b
-            ld a, $27
-            jr z, .pl
-            ld a, $16
-            call og16
-            ld a, [wtr_lvl]
-            sub l
-            ld a, [wtr_lvl + 1]
-            sbc h
-            ld a, $27
-            jr c, .pl
-            ld a, $28
-.pl:        call og8
-            ld c, a
-            pop de
-            ld a, $18
-            call o_putspr
-            pop af
-            dec a
-            jr nz, .nx
-            ld a, $0F
-            ld b, $3A
-            call pb_add2
-.nx:        ld a, [p29_x]                   ; on: X + 24, t - 5 (mod 78)
-            add a, $18
-            ld [p29_x], a
-            ld a, [p29_x + 1]
-            adc a, 0
-            ld [p29_x + 1], a
-            ld a, [p29_t]
-            sub 5
-            jr nc, .t
-            add a, $4E
-.t:         ld [p29_t], a
-            ld hl, p29_n
-            dec [hl]
-            jr nz, .one
-.end:       pop de
-            ld a, $12
-            call os16
-            jp obj_offkill
-
 ; ---- Obj25: a platform going round a circle (Obj25_Load, sub_3D9E2F / sub_3D9E53 / sub_3D9F8B):
 ; centre at its place, radius entry +7, start angle +8, a step of angle a step (backwards when entry
 ; +6 = 0); solid on top; unloaded by the centre
@@ -6184,97 +5972,6 @@ ngp_3DB73E: ld e, $10
             call pb_add
 .k:         jp obj_offkill
 
-; ---- Obj2C: Secret Plant door (Obj2C_Load): rises 64 px as the player comes from the open side
-; (entry +8: the other side), one step of byte_3DB887 a step, back as he goes away; solid ($0F)
-DOOR2CT    = $3DB887
-DOOR2CBDY  = $3DB8C2
-ngp_3DB7E6: ld a, $16
-            call og16
-            ld d, h
-            ld e, l
-            ld a, $3E
-            call os16
-            ld de, $1F9C
-            ld a, $0E
-            call os16
-            ld e, 0
-            ld a, $40
-            call os8
-            call o_ent
-            ld a, [t_ent + 8]
-            ld e, a
-            ld a, $41
-            call os8
-            ld a, e
-            and a
-            ld e, $10
-            jr z, .f
-            ld e, $90
-.f:         ld a, $14
-            call os8
-            ld hl, $12A
-            ld a, 1
-            call o_pal
-            ld hl, DOOR2CBDY & $FFFF
-            ld b, DOOR2CBDY >> 16
-            ld a, $3A
-            call o_set3
-            ld hl, .run
-            ld a, OBJB
-            call obj_setprg
-.run:       call o_anim
-            ld a, $12                       ; +1 when the player is right of it, -1 left
-            call og16
-            ld d, h
-            ld e, l
-            ld a, [P_X]
-            sub e
-            ld a, [P_X + 1]
-            sbc d
-            ld c, 1
-            jr nc, .s
-            ld c, -1
-.s:         ld a, $41
-            call og8
-            dec a
-            jr nz, .n
-            xor a
-            sub c
-            ld c, a
-.n:         ld a, $40
-            call og8
-            add a, c
-            bit 7, a
-            jr z, .p
-            xor a
-.p:         cp $0D
-            jr nz, .q
-            ld a, $0C
-.q:         ld e, a
-            ld a, $40
-            call os8
-            ld hl, DOOR2CT & $FFFF          ; Y = base + byte_3DB887[+40]
-            ld b, DOOR2CT >> 16
-            ld a, e
-            add a, l
-            ld l, a
-            jr nc, .r
-            inc h
-.r:         call ngp_get4
-            ld a, [pt_buf]
-            ld e, a
-            ld d, 0
-            ld a, $3E
-            call og16
-            add hl, de
-            ld d, h
-            ld e, l
-            ld a, $16
-            call os16
-            ld a, $0F
-            ld b, $3A
-            call pb_add2
-            jp obj_offkill
 ; sub_39D858: carry when not within B (x) / C (y) px of the screen
 vis_m:      ld a, $12
             call og16
@@ -7165,7 +6862,7 @@ section wram, $C37F                 ; (after res.s rs_t7)
 ps_hud:     ds 1                            ; (pal_mkf: ps_off counts the HUD's screen places as off the view)
 
 section wram, $C4BF
-ps_k:       ds 1                            ; (pal_mkf: the slot looked at)
+ps_k:       ds 1                            ; (pal_mkf: the slot looked at; ar.s pq_*: the margin round the view, + 1: the asker in it)
 
 section wram, $C300
 sh_c:       ds 2

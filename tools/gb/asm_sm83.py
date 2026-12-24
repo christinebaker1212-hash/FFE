@@ -26,6 +26,7 @@ Operands: registers a b c d e h l af bc de hl sp; memory [hl] [hl+] [hl-] [hli] 
 constants. `section bank N, $addr` starts or continues code in ROM bank N at $addr.
 `section wram, $C000` / `section hram, $FF80` lay out RAM labels (ds only, no bytes).
 """
+import functools
 import re
 PROTECT_RAM = []                 # (lo, hi) RAM ranges no lower section may run into (set by builds)
 RAM_SECTIONS = []                # (start, end, line) of every RAM section after a build (for checks)
@@ -63,7 +64,12 @@ def _num(tok):
     return int(tok)
 
 
+@functools.lru_cache(maxsize=None)
 def _split_args(s):
+    return tuple(_split_args0(s))
+
+
+def _split_args0(s):
     out, depth, cur, q = [], 0, '', False
     for ch in s:
         if ch == '"': q = not q
@@ -77,25 +83,59 @@ def _split_args(s):
     return out
 
 
-def asm(src, syms=None):
-    """Assemble; a `jr` that does not reach is relaxed to `jp` and the source re-assembled."""
-    promote = set()
+def asm(src, syms=None, promote=()):
+    """Assemble; a `jr` that does not reach is relaxed to `jp` and the source re-assembled (all those of a pass at
+    once: relaxing one only moves the others further). promote: the lines known to need it from an earlier assembly of
+    the same source (the result's .promote)."""
+    promote = set(promote)
     while True:
         try:
-            return _asm_once(src, syms, promote)
+            res = _asm_once(src, syms, promote)
+            res.promote = promote
+            return res
         except _JrRange as e:
-            promote.add(e.lineno)
+            promote |= e.linenos
 
 
 class _JrRange(Exception):
-    def __init__(self, lineno): self.lineno = lineno
+    def __init__(self, linenos): self.linenos = linenos
+
+
+_TOK = re.compile(r"\$[0-9A-Fa-f]+|%[01]+|'.'|\.?[A-Za-z_][A-Za-z_0-9.]*|\d+|<<|>>|[-+*/%&|^~()]")
+_EQU = re.compile(r'^\s*([A-Za-z_][A-Za-z_0-9]*)\s*(?:=|\s[eE][qQ][uU]\s)\s*(.+)$')
+_LAB = re.compile(r'^\s*([A-Za-z_.][A-Za-z_0-9.]*):(.*)$')
+
+
+@functools.lru_cache(maxsize=None)
+def _toks(expr):
+    toks = _TOK.findall(expr)
+    if ''.join(toks).replace(' ', '') != expr.replace(' ', ''):
+        raise AsmError('bad expression: ' + expr)
+    return toks
+
+
+@functools.lru_cache(maxsize=None)
+def _strip(raw):
+    if ';' not in raw: return raw.rstrip()
+    return re.sub(r";(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$).*", '', raw).rstrip()
+
+
+@functools.lru_cache(maxsize=None)
+def _parts(line):
+    parts = line.strip().split(None, 1)
+    return parts[0].lower(), parts[1].strip() if len(parts) > 1 else ''
+
+
+@functools.lru_cache(maxsize=None)
+def _match(line):
+    return _EQU.match(line), _LAB.match(line)
 
 
 def _asm_once(src, syms, promote):
     base_syms = dict(syms or {})
     lines = []
     for n, raw in enumerate(src.split('\n'), 1):
-        line = re.sub(r";(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$).*", '', raw).rstrip()
+        line = _strip(raw)
         if line.strip(): lines.append((n, line))
     labels = {}; bank_of = {}
     for pass_no in (1, 2):
@@ -106,10 +146,14 @@ def _asm_once(src, syms, promote):
 
         def ev(expr):
             expr = expr.strip()
-            toks = re.findall(r"\$[0-9A-Fa-f]+|%[01]+|'.'|\.?[A-Za-z_][A-Za-z_0-9.]*|\d+|<<|>>|[-+*/%&|^~()]",
-                              expr)
-            if ''.join(toks).replace(' ', '') != expr.replace(' ', ''):
-                raise AsmError('bad expression: ' + expr)
+            toks = _toks(expr)
+            if len(toks) == 1:                      # (one number or name)
+                t = toks[0]
+                if t[0] in "$%'" or t[0].isdigit(): return _num(t)
+                name = scope + t if t[0] == '.' else t
+                if name in syms:
+                    v = syms[name]
+                    if isinstance(v, int): return v
             py = ''; i = 0
             while i < len(toks):
                 t = toks[i]
@@ -162,16 +206,17 @@ def _asm_once(src, syms, promote):
 
         claimed = {}
         consts = {}
+        far = set()
         for lineno, line in lines:
             try:
-                m = re.match(r'^\s*([A-Za-z_][A-Za-z_0-9]*)\s*(?:=|\s[eE][qQ][uU]\s)\s*(.+)$', line)
+                m, m2 = _match(line)
                 if m:
                     v = ev(m.group(2))
                     if pass_no == 2 and m.group(1) in consts and consts[m.group(1)] != (lineno, m.group(2)):
                         raise AsmError('%s defined twice' % m.group(1))
                     consts[m.group(1)] = (lineno, m.group(2))
                     syms[m.group(1)] = v; continue
-                m = re.match(r'^\s*([A-Za-z_.][A-Za-z_0-9.]*):(.*)$', line)
+                m = m2
                 if m:
                     name = m.group(1)
                     if not name.startswith('.'): scope = name
@@ -182,9 +227,8 @@ def _asm_once(src, syms, promote):
                     if bank is not None: label_bank[name] = bank
                     line = m.group(2)
                     if not line.strip(): continue
-                parts = line.strip().split(None, 1)
-                mn = parts[0].lower(); arg = parts[1].strip() if len(parts) > 1 else ''
-                args = _split_args(arg)
+                mn, arg = _parts(line)
+                args = list(_split_args(arg))
                 if mn == 'section':
                     a0 = args[0].split()
                     if a0[0].lower() == 'bank':
@@ -227,15 +271,15 @@ def _asm_once(src, syms, promote):
                 try:
                     emit(encode(mn, args, ev, pc, pass_no))
                 except AsmError as e:
-                    if mn == 'jr' and 'jr out of range' in str(e): raise _JrRange(lineno)
-                    raise
-            except _JrRange:
-                raise
+                    if mn != 'jr' or 'jr out of range' not in str(e): raise
+                    far.add(lineno)                 # (relaxed in the next try; its two bytes for now)
+                    emit([0x18, 0])
             except AsmError as e:
                 raise AsmError('line %d: %s\n  %s' % (lineno, e, line.strip()))
             except (KeyError, IndexError, ValueError, SyntaxError) as e:
                 raise AsmError('line %d: cannot assemble (%s)\n  %s' % (lineno, e, line.strip()))
         bank_of = dict(label_bank)
+        if far: raise _JrRange(far)
     res = Result(banks, labels, label_bank)
     res.claimed = claimed                   # (bank, offset) -> True: the bytes code / data took
     return res

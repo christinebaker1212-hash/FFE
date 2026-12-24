@@ -1,6 +1,6 @@
 """Object palette check: a minute of the lag bot (right, a jump every 90 frames) on each level, every frame each
 live object's palette slots (WRAM 4 OBJS + $27 / + $28: GBC OBJ palette 4-7, bit 7 borrowed) and the id loaded in
-that slot (pal_ids); a slot whose id changes while an object keeps it is an object shown in another palette's
+that slot (pal_ids); a slot whose id changes while an object keeps it is an object in the view shown in another palette's
 colours (the fault the owner saw at speed). Also the slots' counts against the references to them.
     python3 tools/spa/test/palchk.py [ROM] [FRAMES] [WORKERS] [--levels A,B,..]"""
 import sys
@@ -22,6 +22,7 @@ def one(args):
         ids = e.r(pid, 12)
         sl = [(ids[3 * k] | ids[3 * k + 1] << 8, ids[3 * k + 2]) for k in range(4)]
         ob = e.R(4, OBJS, NOBJ * 128)
+        cx, cy = (int.from_bytes(e.r(R[k], 2), 'little') for k in ('cam_x', 'scam_y'))
         refs = [0] * 4
         now = {}
         for o in range(NOBJ):
@@ -29,6 +30,8 @@ def one(args):
             prg = b[0] | b[1] << 8
             if not prg:
                 continue
+            x, y = b[0x12] | b[0x13] << 8, b[0x16] | b[0x17] << 8
+            vis = x < 256 or ((x - cx + 16) & 0xFFFF < 192 and (y - cy + 16) & 0xFFFF < 176)   # (in the view)
             for r in (0x27, 0x28):
                 s = b[r]
                 if s == 0xFF or not 4 <= (s & 0x7F) < 8:
@@ -36,7 +39,7 @@ def one(args):
                 refs[(s & 0x7F) - 4] += 1
                 k = (o, r)
                 now[k] = (prg, s, sl[(s & 0x7F) - 4][0])
-                if k in held and held[k][:2] == now[k][:2] and held[k][2] != now[k][2]:
+                if vis and k in held and held[k][:2] == now[k][:2] and held[k][2] != now[k][2]:
                     bad += 1
                     if len(ex) < 8:
                         ex.append('frame %d object %d slot %02X: id %04X -> %04X' % (i, o, s, held[k][2], now[k][2]))

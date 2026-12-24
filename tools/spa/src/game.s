@@ -60,7 +60,7 @@ level_load: xor a
             ld [MBC5_BANKL], a
             ld hl, $4000                    ; its header into the OAM shadow (cleared by oam_init below; the
             ld de, OAMBUF                   ;   display is off): bgc.s lv_set reads it
-            ld bc, $52
+            ld bc, $58
             call memcpy
 .lp:        ld hl, lv_set                   ; (bgc.s: the start, time, width, counters)
             ld a, 2
@@ -176,6 +176,9 @@ game_loop:  call wait_vbl
             ld hl, fc_tick
             inc [hl]
             call obj_tick
+            ld hl, pq_tune                  ; (the objects' palettes: ar.s)
+            ld a, OBJ3B
+            call far_call
             call prof_mk
             call ring_coll
             call prof_mk
@@ -507,9 +510,12 @@ lvl_tick:   ld hl, g_timer
             jr c, .x
             cp 4
             jr c, .sp
-            cp 6
+            cp 8                            ; (LvlInit_AR: loc_3D9F2F, word_6930 mod $74)
             ret nc
+            cp 6
             ld b, 160
+            jr c, .a
+            ld b, $74
             jr .a
 .sp:        ld hl, ctr_b
             ld b, $C0
