@@ -251,8 +251,8 @@ sv_cfg:     ld hl, SV_A + SV_EMR
             ld a, 7
             ldh [rSVBK], a
             ld hl, SV_A + SV_PUZ
-            ld de, PUZMEM
-            ld b, 96
+            ld de, PUZMEM                   ; (and the finished boards' and pictures' marks: puz.s)
+            ld b, 98
 .p:         ld a, [de]
             inc de
             cp $FE                          ; (picked up in an act not over: not yet)

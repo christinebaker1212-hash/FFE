@@ -217,11 +217,11 @@ SV_LIV     = $08
 SV_APO     = $09
 SV_TMO     = $0A
 SV_SEEN    = $0B                   ; byte_6AE9: endings (bits 0, 1), sound test, special stage (2, 3)
-SV_PZD     = $0C                   ; DonePuzzleMask
 SV_NAME    = $10                   ; byte_6AD6: the player's name (16)
 SV_TT      = $20                   ; TrialTimes_TT, _Adv: 14 x 4 each (BCD)
 SV_ADV     = $58
-SV_PUZ     = $100                  ; PuzzleMemory (96)
+SV_PUZ     = $100                  ; PuzzleMemory (96), the finished boards, pictures (a bit clear each: byte_6B4B,
+                                   ;   DonePuzzleMask)
 SV_TOP     = $200                  ; the five best of each act and trial: 140 x (name 16, time 4)
 SV_LEN     = $0D00                 ; (all of it: the sum after)
 

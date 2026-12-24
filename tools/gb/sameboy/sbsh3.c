@@ -39,7 +39,8 @@
 static const char* model = "Game Boy Color";
 static unsigned keys = 0;
 static int pixfmt = RETRO_PIXEL_FORMAT_0RGB1555;
-static uint8_t frame[160 * 144 * 3];
+static int fh = 144;            /* (SB_FULL=1: the core's own height, up to 152: the NGPC) */
+static uint8_t frame[160 * 152 * 3];
 static FILE* wav = NULL; static long wav_bytes = 0; static int rate = 0;
 static struct retro_memory_descriptor maps[64]; static unsigned nmaps = 0;
 
@@ -71,8 +72,10 @@ static bool env_cb(unsigned cmd, void* data) {
 
 static void video_cb(const void* d, unsigned w, unsigned h, size_t pitch) {
 	if (!d || w < 160 || h < 144) return;
-	unsigned ox = (w - 160) / 2, oy = (h - 144) / 2;
-	for (unsigned y = 0; y < 144; y++)
+	unsigned ox = (w - 160) / 2, oy;
+	if (getenv("SB_FULL")) fh = h > 152 ? 152 : (int) h;
+	oy = (h - fh) / 2;
+	for (int y = 0; y < fh; y++)
 		for (unsigned x = 0; x < 160; x++) {
 			uint8_t* o = frame + (y * 160 + x) * 3;
 			const uint8_t* row = (const uint8_t*) d + (y + oy) * pitch;
@@ -220,7 +223,7 @@ int main(int argc, char** argv) {
 			printf("ok\n");
 		} else if (!strcmp(cmd, "s")) {
 			FILE* f = fopen(a1, "wb");
-			if (f) { fprintf(f, "P6\n160 144\n255\n"); fwrite(frame, 1, sizeof frame, f); fclose(f); }
+			if (f) { fprintf(f, "P6\n160 %d\n255\n", fh); fwrite(frame, 1, 160 * fh * 3, f); fclose(f); }
 			printf("ok\n");
 		} else if (!strcmp(cmd, "w")) {
 			if (wav) { wav_header(wav, wav_bytes); fclose(wav); }

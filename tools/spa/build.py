@@ -51,6 +51,7 @@ import results                              # noqa: E402
 import sstage                               # noqa: E402
 import crush                                # noqa: E402
 import voice                                # noqa: E402
+import puzzle                               # noqa: E402
 
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
@@ -106,7 +107,7 @@ def cached(name, rom, fn):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py'):
+    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + name.encode())
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -850,6 +851,65 @@ def inline_fields(text):
         i += 1
     return '\n'.join(out)
 
+def puzzle_data(pd, vs, syms, bank, last):
+    """the Puzzle Room's (puzzle.py) as source: its data in whole banks from `bank`; the tables for its code's bank,
+    the viewer's screens' for scr.s's"""
+    out, code, tabs = [], [], []
+    used = 0
+    def alloc(data, label):
+        nonlocal bank, used
+        used = (used + 15) & ~15
+        if used + len(data) > 0x4000:
+            bank, used = bank + 1, 0
+        assert bank <= last, 'puzzle data banks'
+        out.append('section bank %d, $%04X' % (bank, 0x4000 + used))
+        syms['PZD_' + label.upper()] = data
+        out.append('%s: incbin_bytes %s' % (label, 'PZD_' + label.upper()))
+        used += len(data)
+        return bank - 256
+    pb = [alloc(d.ljust(0x4000, b'\xff') if i == 0 else d, 'pzd_part%d' % i) for i, d in enumerate(pd['chunks'])]
+    assert pb[1] == pb[0] + 1
+    syms['PZ_PB'] = pb[0]
+    code.append('pzl_pgt:')
+    for i, d in enumerate(pd['pages']):
+        code.append('            db %d' % alloc(d, 'pzd_page%d' % i))
+        code.append('            dw pzd_page%d' % i)
+    for lb, d in (('pzl_set0', pd['sets'][0]), ('pzl_set1', pd['sets'][1]), ('pzl_objt', pd['obj'])):
+        code.append('%s: db %d' % (lb, alloc(d, 'pzd_' + lb[4:])))
+        code.append('            dw pzd_%s' % lb[4:])
+        code.append('            db %d' % (len(d) // 16))
+        assert len(d) < 4096
+    hl = []
+    for i, d in enumerate(pd['held']):
+        hl.append('            db %d' % alloc(d, 'pzd_held%d' % i))
+        hl.append('            dw pzd_held%d' % i)
+    code += ['pzl_hlt:'] + hl
+    sit = []
+    for i, d in enumerate(vs):
+        n = d['ntiles']
+        t0 = min(n, 256) * 16
+        tb = alloc(d['tiles'] + d['states'][0], 'pzv_t%d' % i)
+        mb = alloc(b''.join(d['maps'][:1]), 'pzv_m%d' % i)
+        hb = alloc(d['hc'], 'pzv_h%d' % i)
+        sb = alloc(d['sites'] or b'\0', 'pzv_s%d' % i)
+        assert len(d['states']) == 1 and len(d['sites']) // 2 <= 224
+        tabs.append('SCRT_PZV%d: dw pzv_t%d, %d, %d, pzv_m%d, pzv_t%d + %d, 0, 0, 0' % (
+            i, i, t0, len(d['tiles']) - t0, i, i, len(d['tiles'])))
+        tabs.append('            db %d, 1' % tb)
+        tabs.append('            dw pzv_h%d, %d' % (i, len(d['hc'])))
+        tabs.append('            db %d, %d' % (hb, mb))
+        sit.append('            db %d, %d' % (sb, len(d['sites']) // 2))
+        sit.append('            dw pzv_s%d' % i)
+    code.append('pzv_tab: dw ' + ', '.join('SCRT_PZV%d' % i for i in range(len(vs))))
+    code += ['pzv_sit:'] + sit
+    for k in ('hues', 'slots', 'hpal', 'cpal', 'hand', 'frame', 'blend', 'fade'):
+        syms['PZT_' + k.upper()] = pd[k]
+    syms['PZT_CUR0'], syms['PZT_CUR1'] = pd['cur']
+    syms.update(PZD_INFO=puzzle.INFO, PZD_SITES=puzzle.SITES, PZD_PROG=puzzle.PROG, PZD_HELDT=puzzle.HELD_T,
+                PZ_LBANK=bank)
+    return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
+
+
 def screen_data(sd, syms, bank, last):
     """the screens' data (screens.py) as source: each screen's data in banks from `bank` (up to
     `last`), its table (18 bytes, scr.s scr_load) in the code bank; and their symbols"""
@@ -1330,7 +1390,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1389,7 +1449,10 @@ def main():
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
     assert nxt <= SAVEB, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
-    src += sdata + 'section bank SCR_BANK, cont_end\n' + stabs
+    pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
+    pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
+                                      cached('puzview', rom, lambda: puzzle.view_screens(rom)), syms, pzb, SS_BANK0 - 1)
+    src += sdata + pdata + 'section bank SAVEB, pzl_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB

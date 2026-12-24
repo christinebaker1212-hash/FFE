@@ -85,12 +85,16 @@ dcopy:      ldh a, [cur_rb]
             ld a, b                         ; (BC = 0: an H-Blank DMA, HDMA5 = E, its source and
             or c                            ;   destination set; waited for: vhdma)
             jr z, .h
+            ld a, c                         ; (counted by C, then B)
+            and a
+            jr z, .l
+            inc b
 .l:         ld a, [hl+]
             ld [de], a
             inc de
-            dec bc
-            ld a, b
-            or c
+            dec c
+            jr nz, .l
+            dec b
             jr nz, .l
 .x:         xor a
             ldh [cur_rbh], a
@@ -99,8 +103,11 @@ dcopy:      ldh a, [cur_rb]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             reti
-.h:         di                              ; (no interrupts meanwhile: the sound maps its own banks)
-            ld a, e
+.h:         ld a, [sv_hcon]                 ; (no interrupts meanwhile, the sound maps its own banks; with a
+            and a                           ;   per-line program they go on: puz.s pzl_up after the sound)
+            jr nz, .hn
+            di
+.hn:        ld a, e
             ldh [rHDMA5], a
 .w:         ldh a, [rHDMA5]                 ; (done: bit 7 set)
             rla
@@ -838,7 +845,7 @@ hc_load:    ld hl, sv_hc                    ; the program into its bank, the fix
             call dcopy
             pop af
             ld [sv_bk], a
-            ld hl, hc_stub
+hc_stl:     ld hl, hc_stub
             ld de, HC_RAM
             ld bc, hc_stub_end - hc_stub
             jp memcpy
@@ -1980,10 +1987,17 @@ puz_room:   ld hl, room_tick
             call set_tick
             ld hl, pm_puz
             call pmenu
+            ld b, a
             ld a, 2                         ; (B: Room Select, PUZZLE ROOM)
             jr c, room_sel
-            ld a, [sv_cur]                  ; (Build / View / Initialize: not yet)
+            ld hl, puz_far                  ; (Build / View / Initialize: puz.s)
+            ld a, SAVEB
+            call far_call
             jr puz_room
+; (puz.s: a screen by its table at DE)
+scr_ldde:   ld h, d
+            ld l, e
+            jp scr_load
 pm_room:    dw SCRT_ROOM, room_tab
             db $FF
 pm_puz:     dw SCRT_PUZ, puz_tab
