@@ -943,7 +943,16 @@ c_anim_j:   jp o_anim
 cp_anis:    dw $AD42, $AD5A, $AD86, $ADBA, $ADC4, $AE5A, $AE1E
 
 ; ---- the rings: the spawner's script writes its height and calls ngp_3D2F24 (CS_RingRow)
-cs_rsp:     ld hl, $2FE4
+; (the original runs an object's makings right after it, the last made first: here the slots' order; so the spawner is
+; made with the boss's other parts, the last of them first, and waits for the fight)
+cs_rsp:     call c_cre
+            ld a, [hl+]
+            cp low(cb_main)
+            ret nz
+            ld a, [hl]
+            cp high(cb_main)
+            ret nz
+            ld hl, $2FE4
             call c_scr
             ld hl, c_anim
             jp c_prg
@@ -1041,11 +1050,13 @@ cb_init:    call c_tdn                      ; 30 steps
             call cb_place
             ld hl, .app
             jp c_prg
-.app:       ld hl, cb_cyc                   ; b7_Appear: the palette cycle, the gun, the launcher
+.app:       ld hl, cs_rsp                   ; b7_Appear: the palette cycle, the gun, the launcher
+            call c_new
+            ld hl, cb_lnch
             call c_new
             ld hl, cb_gun
             call c_new
-            ld hl, cb_lnch
+            ld hl, cb_cyc
             call c_new
             ld hl, $D0
             call snd_play
@@ -1080,8 +1091,6 @@ cb_init:    call c_tdn                      ; 30 steps
             ld a, $12
             call os16
             call cb_stop
-            ld hl, cs_rsp                   ; the rings
-            call c_new
             ld hl, cb_main
             call c_prg
 ; b7_Main
@@ -1403,8 +1412,20 @@ ngp_3D2EF4: ld hl, 3
 ; b7_FireRocket, FireShot
 ngp_3D2EEA: ld hl, cr_init
             jp c_new
-ngp_3D2B70: ld hl, ch_init
-            jp c_new
+ngp_3D2B70: ld hl, ch_init                  ; (its random number drawn here: before the gun's)
+            call c_new
+            ret c
+            push de
+            call rng_next
+            pop de
+            ld a, l
+            and $3F
+            sub $20
+            ld h, d
+            ld l, e
+            set 6, l
+            ld [hl], a                      ; (+40)
+            ret
 
 ; ---- the shot launcher: 3 shots a turn, faster with 4 hits left
 cb_lnch:    ld hl, $2520
@@ -1507,11 +1528,9 @@ ch_init:    call c_at
             pop hl
             call o_atan
             push af
-            call rng_next
+            ld a, $40
+            call og8
             pop bc
-            ld a, l
-            and $3F
-            sub $20
             add a, b
             push af
             ld a, $18
