@@ -67,7 +67,12 @@ class Layout:
                     r=[i for i in r if i//0x4000==b or len(r)==1]; assert len(r)==1,('raw',len(r)); B.put(r[0],bytes.fromhex(it[4]),'layout %d'%n,old); continue
                 dummy={k:0x4000 for k in s.helps}
                 if kind=='asm':
-                    b2,y=s.place(it[3]); o=B.find(b,x,24); room=y-x
+                    b2,y=s.place(it[3]); room=y-x
+                    try: o=B.find(b,x,24)
+                    except AssertionError:
+                        r=[m.start()+b*0x4000 for m in re.finditer(re.escape(B.ref[b*0x4000+x-0x4000:][:room]),B.src[b*0x4000:b*0x4000+0x4000])] if b else []      # a table that is there in the same bank
+                        if len(r)!=1: raise
+                        o=r[0]
                     todo.append((n,o,'\n'.join(syntax(l) for l in it[4]),room)); continue
                 oldt,newt=it[3:5]; old=s.ins(oldt,x,dummy); size=sum(len(c) for c,_ in old)
                 if kind=='own':      # written for this game alone

@@ -210,12 +210,10 @@
 　　ひきわけ=__Draw
 の　たいせん　せいせき=: Match Record
 かち　　　まけ　　ひきわけ=Won    Lost   Drawn
-みつけたか=Seen
-つかまえたか=Caught
 アンノーン　ずかん=@Unknown Encyclopedia
-けんさくタイプ　1/けんさくタイプ　2=Search Type 1/Search Type 2
+けんさくタイプ　1/けんさくタイプ　2=Type 1/Type 2
 けんさく　スタート!!/やっぱリ　やめる=Start Search!!/Never Mind
-けんさく　けっか/　　タイプ/　　　　しゅるい　みつかった!=Search Results/_/_______kinds found!
+けんさく　けっか/　　タイプ/　　　　しゅるい　みつかった!=Search Results~Type~~~____kinds found!
 ポケモンの　しんかけい　を/きじゅん　に　ひょうじ　します=Shows Pokémon by~their evolutions
 ポケモンを　せいしき　な/ばんごうじゅん　に　ひょうじ　します=Shows Pokémon in~official number~order
 ポケモンを　アイウエオ　の/じゅんばん　で　ひょうじ　します=Shows Pokémon in~alphabetical~order

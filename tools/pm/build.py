@@ -56,11 +56,13 @@ class Build:
         last=None
         for n in [max(size,8)]+[x for x in(12,16,20,24,32,40,56) if x>max(size,8)]:
             r=sig.find(s.ref,s.src,b,a,n); last=r if r else last
-            if len(r)==1: s.opm[k]=r[0]; return r[0]
+            if len(r)==1: s.opm[k]=r[0]; s.__dict__.setdefault('shift',{})[b]=r[0]-sig.off(b,a); return r[0]
             if not r: break
         # several places: the one in the same order behind the last place found
         same=[x for x in last or [] if x>>14==b]
         if len(same)==1: s.opm[k]=same[0]; return same[0]
+        q=sig.off(b,a)+s.__dict__.get('shift',{}).get(b,1<<30)
+        if q in (last or []): s.opm[k]=q; return q
         raise AssertionError('%x:%04x: %s'%(b,a,[hex(x) for x in last or []]))
     def operand(s,v,bank=None):
         """address of a variable or routine of the reference game in this one, from the code that uses it"""

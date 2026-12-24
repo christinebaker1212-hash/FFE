@@ -287,3 +287,134 @@ end
 help 9 LeagueLabel
  db 79 7a 7b 7c 7d 7e ff
 end
+# encyclopedia, list and search results: picture at the left edge, names of 11 letters behind it
+10:463a ld hl,c3a0 ; ld bc,0707 => ld hl,c3a0 ; ld bc,0706
+10:464a ld hl,c3a9 ; ld bc,0f07 ; call 49a7 ; ld hl,c3b2 ; ld bc,0f00 ; call 49a7 => ld hl,c3a7 ; ld bc,0f0b ; call 49a7 ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
+10:4668 ld hl,c3a9 ; ld bc,0f09 => ld hl,c3a7 ; ld bc,0f0b
+10:467b ld hl,c468 ; ld bc,0507 => ld hl,c468 ; ld bc,0506
+10:4695 ld de,d143 ; ld hl,c495 => ld de,d143 ; ld hl,c494
+10:46b2 ld de,d143 ; ld hl,c4d1 => ld de,d143 ; ld hl,c4d0
+10:46be ld hl,c4f5 ; ld de,46da ; call 499f ; call 4984 => ld hl,c4f5 ; ld de,46da ; call 499f ; call PicLeft
+10:4846 ld hl,c3a0 ; ld bc,0707 ; call 49a7 ; ld hl,c3a9 ; ld bc,0909 => ld hl,c3a0 ; ld bc,0706 ; call 49a7 ; ld hl,c3a7 ; ld bc,090b
+10:489c ld hl,c4c5 ; ld [hl],f3 ; call 4984 => nop ; nop ; nop ; nop ; nop ; call PicLeft
+help 10 PicLeft
+ ld hl,c3b4
+ jp 4987
+end
+10:49e8 ld c,07 => ld c,0b
+10:49ec ld c,09 ; ld hl,c3be => ld c,0b ; ld hl,c3bc
+10:49f5 inc a ; ld b,a ; ld a,7f ; call 5130 => inc a ; ld b,a ; ld a,7f ; call ListArea
+help 10 ListArea
+ push bc
+ call 5130
+ pop bc
+ ld hl,c3bb
+ ld de,0014
+.row:
+ ld [hl],36
+ add hl,de
+ dec b
+ jr nz,.row
+ ret
+end
+10:4a08 ld hl,c3d2 => ld hl,c3cf
+10:4a44 ld de,d143 ; ld bc,8103 ; call 31f9 ; ret => push hl ; ld bc,ffee ; add hl,bc ; jp DexNumber ; nop ; nop
+help 10 DexNumber
+ ld de,d143
+ ld bc,8103
+ call 31f9
+ pop hl
+ ret
+end
+asm 10:4fb3 10:4ffc
+ db 1a 40 30 00 1a 48 31 00 1a 90 31 00 1a 98 32 00
+ db 22 40 33 00 22 48 34 00 22 90 34 00 22 98 35 00 00 00 7f 00 00 00 7f 00 ff
+end
+asm 10:5003 10:503c
+ db 1a 40 30 00 1a 48 31 00 1a 90 31 00 1a 98 32 00
+ db 22 40 33 00 22 48 34 00 22 90 34 00 22 98 35 00 00 00 7f 00 00 00 7f 00 ff
+end
+10:508c ld a,14 ; add a,b ; pop hl ; ld [hl+],a ; ld a,9c => ld a,14 ; add a,b ; pop hl ; ld [hl+],a ; ld a,a0
+{gold,silver} 2:5503 ld hl,cce2 ; ld bc,0707 => call DexPic ; ld bc,0707
+{crystal} 2:4f93 ld hl,cde2 ; ld bc,0707 => call DexPic ; ld bc,0707
+help 2 DexPic
+ ld a,[cffe]
+ inc a
+ ld hl,ATTRS+20
+ ret z
+ inc hl
+ ret
+end
+# encyclopedia, entry: name, category and Pokémon under each other, height, weight, text from row 10
+10:4718 ld hl,c421 ; ld de,473a ; call 499f ; ld hl,c449 ; ld de,4744 => ld hl,c421 ; ld de,DexHeight ; call 499f ; ld hl,c435 ; ld de,DexWeight
+help 10 DexHeight
+ db 87 9e a2 a0 a1 ad e6 e6 e6 5e ff
+end
+help 10 DexWeight
+ db 96 9e a2 a0 a1 ad 7f 7f 7f 7f 37 36 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f e6 e6 e6 5f 60 ff
+end
+11:426a ld hl,c3d1 ; call 0f46 => ld hl,c3bd ; call DexName
+11:4288 ld hl,c3f9 => ld hl,c3d1
+help 11 DexName
+ ld a,[d143]
+ cp a,01
+ jr z,.long
+ cp a,03
+ jr z,.long
+ cp a,45
+ jr z,.long
+ cp a,4a
+ jr nz,.go
+.long:
+ dec hl
+.go:
+ jp 0f46
+end
+{gold,silver} 11:4319 db 54 => db 23
+{crystal} 11:4335 db 54 => db 23
+{crystal} 11:42d5 ld hl,c525 => ld hl,c526
+{crystal} 11:42e2 ld hl,c526 => ld hl,c527
+{gold,silver} 11:42bd ld hl,c425 ; ld bc,0103 ; call 31f9 ; ld hl,c426 => ld hl,c426 ; ld bc,0103 ; call 31f9 ; ld hl,c427
+11:4312 ld hl,c47d => ld hl,c455
+10:4a6c ld hl,c3c5 ; ld a,62 ; ld [hl+],a ; inc a ; ld [hl],a ; ld hl,c3d9 => ld hl,c401 ; ld a,62 ; ld [hl+],a ; inc a ; ld [hl],a ; ld hl,c415
+# encyclopedia, options
+10:4782 ld hl,c3f3 => ld hl,c3f2
+10:4790 ld hl,c46b => ld hl,c46a
+10:4303 ld de,4332 => ld de,DexOptions3
+10:4308 ld de,433a => ld de,DexOptions4
+help 10 DexOptions3
+ db c0 03
+ dw SCREEN+81
+ dw SCREEN+121
+ dw SCREEN+161
+end
+help 10 DexOptions4
+ db c0 04
+ dw SCREEN+81
+ dw SCREEN+121
+ dw SCREEN+161
+ dw SCREEN+201
+end
+# encyclopedia, search: types of 8 letters
+10:47e7 ld hl,c3fc ; ld de,4813 ; call 499f ; ld hl,c424 ; ld de,4813 => ld hl,c3f9 ; ld de,TypeField ; call 499f ; ld hl,c421 ; ld de,TypeField
+help 10 TypeField
+ db 3d 7f 7f 7f 7f 7f 7f 7f 7f 3e ff
+end
+10:4e55 ld hl,c3e9 ; ld bc,0404 => ld hl,c3e6 ; ld bc,0408
+10:4e60 ld a,[c6d5] ; ld hl,c3fd => ld a,[c6d5] ; ld hl,c3fa
+10:4e69 ld a,[c6d6] ; ld hl,c425 => ld a,[c6d6] ; ld hl,c422
+10:4880 ld a,[c6d5] ; ld hl,c4c1 => ld a,[c6d5] ; ld hl,c4bb
+10:4896 ld hl,c4c6 ; call 4e77 => ld hl,c4bb ; call TypeTwo
+help 10 TypeTwo
+ push af
+ ld a,[c6d5]
+ call 4e77
+ ld h,b
+ ld l,c
+ ld [hl],f3
+ inc hl
+ pop af
+ jp 4e77
+end
+10:46cb db d0 ; db c2 ; db b9 ; db c0 ; db b6 ; db 50 ; db ff => db 92 9e 9e a7 ff ff ff
+10:46d2 db c2 ; db b6 ; db cf ; db b4 ; db c0 ; db b6 ; db 50 ; db ff => db 82 9a ae a0 a1 ad ff ff

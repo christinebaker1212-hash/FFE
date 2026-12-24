@@ -29,7 +29,7 @@ class Gen2(gen1.Gen1):
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
         assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
-        s.defs.update(xSTRINGS=3,XLONG=5 if s.loc else 2,BGMAPLO=0xffd6 if s.c else 0xffd8)
+        s.defs.update(xSTRINGS=3,XLONG=5 if s.loc else 2,SCREEN=0xc4a0 if s.c else 0xc3a0,ATTRS=0xcdcd if s.c else 0xcccd,BGMAPLO=0xffd6 if s.c else 0xffd8)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
@@ -206,11 +206,17 @@ FindDay:                ; the day of the week
         T2={int(h,16):r for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='dex'}
         for p,c in rows:
             ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=T2[q]; end=s.src[q:].index(b'\x5f' if b'\x5f' in s.src[q:q+80] else b'\x50')+q+1
-            new=s.ref2(s.menu(c['en']),cU)+b'\x50'+num
+            new=s.ref2(s.menu('~'.join(A.wrap({'Caterpillar':'Cater-/pillar','Hibernating':'Hiber-/nating','Thunderbolt':'Thunder-/bolt','Green Caterpillar':'Green Cater-/pillar','Psychokinesis':'Psycho-/kinesis'}.get(c['en'],c['en'])+' Pokémon',10))),cU)+b'\x50'+num
             L=A.wrap(A.names(t['en'],s.loc)); assert len(L)<=7 and max(map(len,L))<=18,t
-            new+=s.ref2(s.menu('~'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
+            L=[x.replace('/','÷') for x in L]; L=['',*L] if len(L)==6 else ['','',*L] if len(L)<6 else [L[0].ljust(18,'_')]+L[1:]        # seven rows cover the line above them
+            new+=s.ref2(s.menu('~'.join(L)),cU)+b'\x50'
             assert len(new)<=end-p; s.put(p,new+bytes(end-p-len(new)),'dex'); s.free(p+len(new),end-p-len(new)); n+=1
         s.log.append('%d encyclopedia entries'%n)
+    def alphabet(s):
+        """the order of the alphabetical mode"""
+        t=s.ref[0x40b31:0x40b31+251]; o=s.src.index(t[:40]); assert sorted(s.src[o:o+251])==list(range(1,252)); p=0x5341a if s.c else 0x53a09
+        D=dict(json.load(open(PM('names.json')))['pokemon_localized' if s.loc else 'pokemon']); en=lambda i: D[T.chars(s.src[p+5*i-5:p+5*i]+b'\x50',0,s.C)[0]]
+        s.put(o,bytes(sorted(range(1,252),key=lambda i:en(i).lower().replace('.','').replace("'",''))),'alphabet')
     def dayword(s,at,seq,en,ends=b'\x50'):
         """short words one after the other"""
         o=at
@@ -573,7 +579,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines(); s.graphics()
+        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
