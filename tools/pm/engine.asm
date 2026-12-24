@@ -906,8 +906,7 @@ Extended:
   cp 7
   jp z,Join
   cp 2
-  ld bc,sAC             ; article at the start of a sentence
-  jp z,Art
+  jr z,.cap
   call Flush
   or a
   jr z,.half
@@ -929,6 +928,9 @@ Extended:
   ld a,8
   ldh [hTL],a
   ret
+.cap:                   ; article at the start of a sentence
+  ld bc,sAC
+  jp Art
 .rows:
   call Rows4
   jp ColsLeft
