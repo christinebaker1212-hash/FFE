@@ -510,6 +510,7 @@ Line:
  pop hl
  ld bc,8
  add hl,bc
+Tail:
  pop bc
  call Num
  inc hl
@@ -525,6 +526,7 @@ Num:
  pop hl
  ret
 """,0x28,**{k:v for k,v in D.items() if k!='Num'})
+        s.defs['ClockTail']=L['Tail']
         D['Num']=L['Num']; n=lambda v,k: '%02x%02x'%(v&255,v>>8)+k; st=lambda t: s.stream(t,{'NUM1':n(RAM,'12'),'NUM2':n(MIN,'92'),'NUM3':n(MIN,'12')})
         t=f(0x4a28,0); b=b''.join(s.shortref(s.menu(x))+b'\x50' for x in DAYS); o=s.alloc(B,21); s.put(o,b,'days')
         s.put(t,b''.join(w(sig.adr(o)+3*(i%7)) for i in range(8)),'days'); o=f(0x4a38,0); e=f(0x4a60,0); assert T.chars(d,o,s.C)[0]=='にちようび' and d[e]==0; s.put(o,bytes(e-o),'days'); s.free(o,e-o)

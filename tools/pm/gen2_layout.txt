@@ -1397,7 +1397,7 @@ call 0f46
 pop hl
 ld bc,0015
 add hl,bc
-jp 4a95
+jp ClockTail
 end
 {crystal} help 24 ClockTime
 ld hl,ffec
@@ -1409,5 +1409,5 @@ call 1057
 pop hl
 ld bc,0015
 add hl,bc
-jp 4ac1
+jp ClockTail
 end
