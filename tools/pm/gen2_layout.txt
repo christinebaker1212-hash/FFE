@@ -217,6 +217,65 @@ help 5 PCAgain
 end
 # number of Pokémon in a box
 38:7d9c db f3 ; db f9 ; db f6 => db 22 ; db tOF30 ; db 50
+# machine and card game: figures of one tile each
+24:6c0e ld bc,00f0 ; call 30d6 ; ld hl,ff40 ; set 2,[hl] ; call 0454 => ld bc,00f0 ; call 30d6 ; ld a,7b ; ld hl,SlotFigures ; db cf ; nop ; nop
+help 7b SlotFigures
+ ld hl,SLOTDIG
+ ld de,8f60
+ ld bc,00a0
+ call 30d6
+ ld hl,ff40
+ set 2,[hl]
+ jp 0454
+end
+24:6cb9 call 31f9 => call NumOrig
+24:6cc5 call 31f9 => call NumOrig
+38:4d2e ld de,8f60 ; ld hl,8f62 ; ld bc,009e ; call 30d6 ; ld hl,8ffe ; xor a ; ld [hl+],a ; ld [hl],a ; ret => ld a,7b ; ld hl,CardFigures ; db cf ; ret ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
+help 7b CardFigures
+ ld hl,CARDDIG
+ ld de,8f60
+ ld bc,00a0
+ jp 30d6
+end
+# pair game: "5 left"
+38:6764 ld hl,c3b1 => ld hl,c3b0
+# setting the clock again: the row is written again only after a button, minutes right behind the hour
+8:4110 call 36f4 ; ld c,a ; push af ; call 4175 ; pop af => call ResetRow ; nop ; nop ; nop ; nop ; nop ; nop
+help 8 ResetRow
+ call 4175
+.w:
+ call 36f4
+ ld c,a
+ and a
+ jr z,.w
+ ret
+end
+8:41a1 ld c,0e => ld c,0d
+8:401b db 18 ; db 09 => db 18 ; db 0b
+8:401f db 3c ; db 0f => db 3c ; db 0e
+# trainer card: the figures of the time are written again only when a minute is over
+9:52a0 call 5382 => call CardTime
+help 9 CardTime
+ ldh a,[ff9d]
+ and 1f
+ ret nz
+ ld a,[d1e1]
+ cp 2
+ jp c,5382
+ jp 539d
+end
+# "Bye-bye, X!"
+38:798d ld l,c ; ld h,b ; ld [hl],e7 => call ByeMark ; nop
+help 38 ByeMark
+ ld l,c
+ ld h,b
+ ld de,.s
+ jp 0f46
+.s:
+ db 22
+ db tBANG
+ db 50
+end
 # status, page 3: name of the parent
 {gold,silver} 14:512a ld hl,c3e8 => ld hl,c3e9
 {gold,silver} 14:5195 ld hl,c3e8 => ld hl,c3e9

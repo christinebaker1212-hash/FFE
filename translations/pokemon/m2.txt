@@ -207,7 +207,7 @@
 わざタイプ=Type
 あなたの　まけ=You lose
 　　ひきわけ=__Draw
-の　たいせん　せいせき=: Match Record
+の　たいせん　せいせき={j}'s Match Record
 かち　　　まけ　　ひきわけ=Won Lost Draw
 アンノーン　ずかん=@Unknown Volume
 けんさくタイプ　1/けんさくタイプ　2=Type 1/Type 2
@@ -314,7 +314,7 @@
 さま=_
 しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します=For splendidly completing the/new Pokémon Encyclopedia,/this great achievement is/certified here.
 とったもの=Caught
-あと　かい=__left
+あと　かい={2}left
 ようすを　みる=See Status
 にがす=Release
 ひきとる=Take
@@ -328,10 +328,10 @@
 ここは　もう　いっぱいです!=It's full here!
 たたかうポケモンが　いなくなリます!=You'd have no Pokémon to fight!
 メールを　はずしてください=Take off its mail.
-を　そとに　にがしてあげた=was set free.
+を　そとに　にがしてあげた={j} was set free.
 ばいばい　=Bye-bye,
-を　あずけた!=was left!
-を　ひきとった!=was taken!
+を　あずけた!={j} was left!
+を　ひきとった!={j} was taken!
 ボックスが　いっぱいです!=The Box is full!
 これいじょう　つれていけません!=You can't take any more with you!
 タマゴを　にがすことは　できません!=You can't release an Egg!

@@ -92,7 +92,7 @@
 539=<USER> was wrapped in white mist!
 540=There's a slot machine! Will you play?
 541=Your coins have run out...
-542=How many/coins will/you bet?
+542=How many coins/will you bet?
 543=Start!
 544=You don't have enough coins!
 545=Will you play one more time?

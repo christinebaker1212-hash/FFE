@@ -6050,7 +6050,7 @@
 {
 "id": 352,
 "ja": "の　たいせん　せいせき",
-"en": ": Match Record",
+"en": "{j}'s Match Record",
 "where": {
 "gold": [
 "3f6f7"
@@ -7787,7 +7787,7 @@
 {
 "id": 459,
 "ja": "あと　かい",
-"en": "__left",
+"en": "{2}left",
 "where": {
 "gold": [
 "e29a2"
@@ -8020,7 +8020,7 @@
 {
 "id": 473,
 "ja": "を　そとに　にがしてあげた",
-"en": "was set free.",
+"en": "{j} was set free.",
 "where": {
 "gold": [
 "e3c89"
@@ -8052,7 +8052,7 @@
 {
 "id": 475,
 "ja": "を　あずけた!",
-"en": "was left!",
+"en": "{j} was left!",
 "where": {
 "gold": [
 "e3c9d"
@@ -8068,7 +8068,7 @@
 {
 "id": 476,
 "ja": "を　ひきとった!",
-"en": "was taken!",
+"en": "{j} was taken!",
 "where": {
 "gold": [
 "e3ca5"

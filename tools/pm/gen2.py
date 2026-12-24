@@ -692,7 +692,7 @@ Line:
         c.text(17,4,'Choose a pocket',0,room=63); c.text(97,4,'Choose an item',0,room=63); s.put(p,c.data(),'rucksack')
         # trainer card: the labels and the names of the Gym Leaders (number, name 3 tiles, face 6 tiles)
         p=at(9,0x5720,0x50); c=L.Canvas.tiles(s.src[p:p+0x50],5); c.box(0,1,40,7,0); c.text(1,1,'Status',3); s.put(p,c.data(),'card')
-        q=s.src.index(bytes.fromhex('00005c5c525652525252525 65c5c0000'.replace(' ',''))); c=L.Canvas(2,1); c.text(1,0,'ID No',3); s.put(q,c.data(),'card')
+        q=s.src.index(bytes.fromhex('00005c5c525652525252525 65c5c0000'.replace(' ',''))); s.put(q,b''.join(bytes(v for a in b for v in(a,a)) for b in [dict(s.signtab())[bytes.fromhex(x)] for x in('00005c5252525c00','000090d7f5b59700')]),'card')
         p+=0x60
         for q in(p,p+0x560):
             assert s.src[q:q+0x560]==s.src[p:p+0x560]
@@ -978,7 +978,17 @@ Line:
     def patches(s):
         s.home(); s.numbers(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.spelled(); s.at(); s.menus(); s.windows(); s.graphics(); s.alphabet()
         import layout
-        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',QUIT='Quit',SECRET='S',SEEN='Seen',CAUGHT='Caught',HEIGHT='Height',WEIGHT='Weight',WON='won',LOST='lost',DRAW='draw',COLON=':',OF30='÷30').items()})
+        for x,h in(('A','001e366666fec6c6'),('B','00f8ccccf8ccccf8')):          # signs of the stamp printer
+            h=bytes.fromhex(h); o=s.src.index(h); assert s.src.count(h)==1
+            s.put(o,bytes(sum(int(v)<<6-i for i,v in enumerate(r)) for r in enc.NARROW[x]),'sign')
+        # figures of seven rows for the machine and the card game, where one tile each stands right below or above a picture
+        D7=[]
+        for c in '0123456789':
+            g=[list(r) for r in enc.NARROW[c]]; z=next(y for y in(4,5,3,2,1) if g[y]==g[y+1] or g[y]==g[y-1]); del g[z]; w=len(g[0])
+            D7.append(bytes(sum(int(v)<<7-(8-w)//2-x for x,v in enumerate(r)) for r in g))
+        for n,f in(('SLOTDIG',lambda b:b'\0'+b),('CARDDIG',lambda b:b+b'\0')):
+            b=b''.join(bytes(v for a in f(x) for v in(a,a)) for x in D7); o=s.alloc(s.XBANK,len(b)); s.put(o,b,'figures'); s.defs[n]=sig.adr(o)
+        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',QUIT='Quit',SECRET='S',SEEN='Seen',CAUGHT='Caught',HEIGHT='Height',WEIGHT='Weight',WON='won',LOST='lost',DRAW='draw',COLON=':',OF30='÷30',BANG='{j}!').items()})
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.fontload(); s.signs(); s.put(s.fonto,b,'font')
     def fontsrc(s):
