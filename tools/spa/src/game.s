@@ -6,16 +6,10 @@
 ; the game starts over). bgc.s dth_step.
 
 section bank 0, main_end
-game_start: xor a
-            ld [cur_level], a
-            ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's less one: the HUD starts at 2)
+; (cur_level: the caller's; the emeralds and the puzzle's parts stay: the save's, save.s)
+game_start: ld a, [opt_lives]               ; lives (ResetLifeCntr: the option's less one: the HUD starts at 2)
             dec a
             ld [lives], a
-            ld a, START_LEVEL
-            ld [cur_level], a
-            ld hl, puz_init                 ; (boss.s; and the emeralds: none, or the title code's)
-            ld a, BOSSB
-            call far_call
             ldh a, [rDIV]                   ; InitializeRNG (the clock's minutes / seconds there)
             ld h, a
             ldh a, [vbl_cnt]
@@ -253,18 +247,9 @@ game_loop:  call wait_vbl
             and a
             call z, snd_pre
             jp game_loop
-.clear:     ld a, [ss_go]                   ; (the special stage first: ss.s)
-            and a
-            jr z, .cn
-            ld hl, ss_run
-            ld a, CARDB
+.clear:     ld hl, act_done                 ; (save.s: the save, the special stage; cur_level the next)
+            ld a, SAVEB
             call far_call
-.cn:        ld a, [cur_level]
-            inc a
-            cp N_LEVELS
-            jr c, .cl
-            xor a
-.cl:        ld [cur_level], a
             jp level_new
 .next:      ld a, [lives]                   ; after a death (the life lost as the player left the screen): again,
             bit 7, a                        ;   or from the start
@@ -796,15 +781,6 @@ lv_flush:   ldh a, [rLCDC]
             xor a
             ldh [rVBK], a
             ld [map_dirty], a
-            ret
-
-; the Game Option defaults (InitSaveData: normal, time out on, 3 lives, auto power off on)
-opt_init:   ld a, 1
-            ld [opt_diff], a
-            ld [opt_tmo], a
-            ld [opt_apo], a
-            ld a, 3
-            ld [opt_lives], a
             ret
 
 game_end:

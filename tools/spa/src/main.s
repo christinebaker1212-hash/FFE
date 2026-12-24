@@ -213,7 +213,9 @@ start:      di
             ld hl, snd_init                 ; (snd.s)
             ld a, SND_BANK
             call far_call
-            call opt_init
+            ld hl, sav_boot                 ; (the save: the options, emeralds, puzzle parts; save.s)
+            ld a, SAVEB
+            call far_call
             xor a
             ldh [rIF], a
             ld a, 1                         ; V-Blank only
@@ -564,11 +566,11 @@ ncg_b2:     ld sp, $C800
             jr nc, .t
             inc d
             jr .t
-.d:         ld a, %11100100
+.d:         ld a, %11010011                 ; (white letters with their black edge, on black)
             ldh [rBGP], a
             ld a, $91
             ldh [rLCDC], a
 .s:         halt
             jr .s
-ncg_txt:    db "This Game Pak works", 1, "only on the Game Boy", 1, "Color.", 0
+ncg_txt:    db "This Game Pak only", 1, "works on the", 1, "Game Boy Color.", 0
 b2_end:

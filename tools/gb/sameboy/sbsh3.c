@@ -241,6 +241,15 @@ int main(int argc, char** argv) {
 			if (cnt == 0) printf("%zu", sl);
 			for (int i = 0; i < cnt; i++) printf("%02X", sr && off + i < sl ? sr[off + i] : 0xFF);
 			printf("\n");
+		} else if (!strcmp(cmd, "C")) {             /* C OFF HEX: write the cartridge RAM */
+			uint8_t* sr = (uint8_t*) p_retro_get_memory_data(RETRO_MEMORY_SAVE_RAM);
+			size_t sl = p_retro_get_memory_size(RETRO_MEMORY_SAVE_RAM);
+			unsigned off = strtoul(a1, 0, 16);
+			for (size_t i = 0; a2[2 * i] && a2[2 * i + 1]; i++) {
+				char hx[3] = {a2[2 * i], a2[2 * i + 1], 0};
+				if (sr && off + i < sl) sr[off + i] = (uint8_t) strtoul(hx, 0, 16);
+			}
+			printf("ok\n");
 		} else if (!strcmp(cmd, "v")) printf("%u\n", vchk_n ? *vchk_n : 0);
 		else if (!strcmp(cmd, "q")) break;
 		else printf("?\n");

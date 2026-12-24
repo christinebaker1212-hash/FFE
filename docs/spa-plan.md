@@ -318,6 +318,14 @@ the owner's ROM byte for byte.
   (64 px; for an object in the view 24 px), else borrows the nearest colours; what it wants is kept (WRAM 6 `PQ_WANT`) and
   `pq_tune` (every 4th step) gives it its own as soon as a slot can be had. A borrower in the view is never recoloured
   by it (`palchk.py`: 0 on 11 levels). Left: places where 5-7 palettes are in the view at once.
+- The save (2026-12-24, `src/save.s`, bank 251): two copies in cart RAM ($A000, $B000) with a marker and a sum; one damaged:
+  put right from the other; both: a message, erased on the A Button. Kept: the level reached and the next one, Emeralds
+  got in stages (not the title code's), the options, the puzzle parts, room for the rooms' records. Written after each act,
+  after a special stage and on leaving Game Option; the cart RAM is on only meanwhile. Test: `test/save.py`.
+- CONTINUE and the continue screen (2026-12-24, `src/cont.s`; `screens.py zone_page`, `continue_screen`): CONTINUE on the
+  title with a save, Zone Select as ContSel_* (a picture for each zone reached, acts, blink, flash), the continue screen
+  after a game over with continues left (count, B hurries, the three poses, Sonic's run-off as sprites covered so that
+  no line has more than 10; his skin colours laid over the background's as sprites). Continue: the act from its start.
 - The quality audit (owner, 2026-12-24: "Audit everything done so far to maintain quality, then finish working"):
   - Super Sonic: item 6's audit below. `test/supchk.py` compares every picture on the screen with the sheet's.
   - Act results: the map copies while they show take only the pictures' rows and never wait for a colour line
@@ -397,7 +405,7 @@ against the disassembly before it is written. Status: [x] done, [~] partly, [ ] 
   puzzles unlock the Sound Test, 6 the Special Stage mode), Game Option (Easy / Normal, Time Out
   on / off, lives 1 / 3 / 5; the NGPC's auto power off has no GB counterpart), Duel (needs the link
   cable: last)
-- [ ] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
+- [x] Save data in battery RAM (records, puzzle pieces, progress, options) with checksums (Lot Check)
 
 ## Tasks (rewritten 2026-12-01; reference: github.com/cheviman/spa-decomp in build/ref/spa-decomp)
 1. Done: the decomp reference. `build/ref/spa-decomp` (git-ignored) with its submodules; the owner's ROM and BIOS

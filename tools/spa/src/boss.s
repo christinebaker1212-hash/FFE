@@ -1095,22 +1095,6 @@ bw_tup:     ldh a, [bo_v]
 .x:         xor a
             ldh [rVBK], a
             ret
-; (oapi.s, here for room: game.s far_call) the puzzle's memory cleared
-puz_init:   ld a, [ss_emr]                  ; (game.s game_start: no emeralds, or all six with the title
-            add a, a                        ;   code, scr.s t_code: bit 7)
-            sbc a
-            and $BF
-            ld [ss_emr], a
-            ld a, 7
-            ldh [rSVBK], a
-            ld hl, PUZMEM
-            ld a, $FF
-.f:         ld [hl+], a
-            bit 0, h
-            jr z, .f
-            ld a, 1
-            ldh [rSVBK], a
-            ret
 ; A the class, C the boss palette -> [DE]: BCPS, the class' colour (BW_CC); DE after it
 rw_tri:     push hl
             add a, a

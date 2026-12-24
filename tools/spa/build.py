@@ -65,6 +65,7 @@ BOSSB = 15                                       # the bosses' code (boss.s); bo
 CARDB = 14                                       # the title cards (card.s)
 SS2B = 255                                       # the special stage's objects (ss2.s)
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
+SAVEB = 251                                      # the save, Zone Select, the continue screen (save.s)
 VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
@@ -855,7 +856,7 @@ def screen_data(sd, syms, bank, last):
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
         return bank
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz'):
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'cont') + tuple('zs%d' % i for i in range(8)):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -967,6 +968,27 @@ def screen_data(sd, syms, bank, last):
     syms.update(CUR_DY=dy, CUR_DX=dx, CUR_T=t)
     for i, y in enumerate(sd['title_obj']['ys']):
         syms['MENU_Y%d' % i] = y
+    zs = [sd['zs%d' % i] for i in range(8)]          # Zone Select: the act lines' rows, the cursor
+    zr = [r for z in zs for r in diff_rows(z['maps'], range(1, len(z['maps'])))
+          if r > 2]                                  # (the header's rows: the variants without the arrows only)
+    syms.update(ZS_R0=min(zr), ZS_NR=max(zr) - min(zr) + 1, ZS_Y0=zs[0]['cy'][0], ZS_Y1=zs[0]['cy'][1])
+    assert all(z['cy'] == zs[0]['cy'] for z in zs)
+    cc = sd['zs0_obj']['frames'][screens.ZS_CUR]
+    syms.update(ZS_NC=len(cc), ZS_CC=bytes(v & 255 for c in cc for v in c))
+    c = sd['cont']                                   # the continue screen: Sonic's sprites, his steps
+    bank, used = bank + 1, 0
+    fb = set()
+    ft = []
+    for i, f in enumerate(c['frames']):
+        fb.add(alloc(f, 'SCR_CONT_F%d' % i, 'scr_cont_f%d' % i))
+        ft.append('scr_cont_f%d' % i)
+        assert len(f) % 16 == 0
+    assert len(fb) == 1
+    tabs.append('cs_ft: dw ' + ', '.join(ft))
+    syms['CS_FB'] = fb.pop() - 256
+    syms.update(CS_WA=bytes(c['wait']), CS_WO=bytes(c['worry']), CS_OUTP=c['out'], CS_GONE=c['out'] + 1,
+                CS_RT=bytes(v for x in c['run'] for v in x) + b'\xff')
+    syms['SCR_LBANK'] = bank
     syms['OPT_NV'] = bytes(sd['opt']['nvals'])
     syms['ROOM_TAB'] = bytes(b for *_, code, dirs in sd['room_items']
                              for b in [code] + [0xFF if v is None else v for v in dirs])
@@ -1297,7 +1319,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1354,9 +1376,9 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= VOICEB, 'the low banks: %d' % nxt
+    assert nxt <= SAVEB, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
-    src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
+    src += sdata + 'section bank SCR_BANK, cont_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB
@@ -1367,6 +1389,8 @@ def main():
     syms['OBJ2B'] = OBJ2B
     syms['OBJ3B'] = OBJ3B
     syms['VOICEB'] = VOICEB
+    syms['SAVEB'] = SAVEB
+    syms['FONT8'] = bytes(font)
     syms['VO_DATA'], syms['VO_N'] = voice.blocks(rom)
     syms.update(cc_tabs(rom))
     syms['AR_DNUM'] = rom.b[0x19DBAF:0x19DBAF + 12]                  # DrownNumSprOfs (ar.s)

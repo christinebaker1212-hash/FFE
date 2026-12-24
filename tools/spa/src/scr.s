@@ -1052,6 +1052,8 @@ scr_show:   ld a, 15
 ; a step each (FadePalLine: 16 a step, PalBlendLUT); 90 steps (A / B: the title at once, its music
 ; started: LoadTitleScr); faded out (FadeOutToBlack): the title animation (LoadTitleAnim)
 scr_title:  ld sp, $C800
+            ld a, SCR_BANK                  ; (far_call comes back to it)
+            ldh [hbank], a
             call vec_init
             ld a, $A5
             ld [tc_on], a                   ; (the title code from here: scr_step1, t_code)
@@ -1064,7 +1066,18 @@ scr_title:  ld sp, $C800
             jr nz, .s
             inc a
             jp sw_title
-.s:
+.s:         ld hl, lives                    ; the game over (game.s .next): with a continue left, the screen for it
+            bit 7, [hl]                     ;   (Game_Continue); else the SEGA screen
+            jr z, .sg
+            ld [hl], 0
+            ld hl, sav_pz0                  ; (the act's puzzle parts: dropped)
+            ld a, SAVEB
+            call far_call
+            ld a, [conts]
+            and a
+            jp nz, cs_scr
+.sg:        ld a, $A5
+            ld [tc_on], a
             ld hl, scr_none
             call set_tick
             ld hl, SCRT_SEGA
@@ -1087,8 +1100,6 @@ scr_title:  ld sp, $C800
             call scr_step                   ; (the last colours up)
             and $30
             jr nz, .sk1
-            ld a, SCR_BANK                  ; (far_call comes back to it)
-            ldh [hbank], a
             ld hl, vo_play                  ; SegaScr_PlaySnd: the voice (voice.s), the steps' first part
             ld a, VOICEB
             call far_call
@@ -1585,7 +1596,7 @@ t_press:    xor a                           ; (the music, the copyright line, So
             jp sw_title
 ; the title code (owner's): Up x 3, Down x 3, Left x 3, Right x 3 on the SEGA screen, the title animation, PRESS "A"
 ; BUTTON or the menu (each step's new keys, scr_step1 while tc_on): all six Chaos Emeralds for the games started until
-; the power is off (ss_emr bit 7: boss.s puz_init at game_start; plr.s sup_chk: Super Sonic) and 50 rings at each
+; the power is off (ss_emr bit 7: not saved; plr.s sup_chk: Super Sonic) and 50 rings at each
 ; start (ring.s ring_init), with the ring sound; a wrong key starts it again (Up: as its first)
 t_code:     ld a, [sv_sp]
             and a
@@ -1615,8 +1626,7 @@ t_code:     ld a, [sv_sp]
             cp 12
             ret nz
             ld [hl], 0
-            ld a, [ss_emr]
-            set 7, a
+            ld a, $BF
             ld [ss_emr], a
             ld hl, $49A                     ; (Ring: +$400, outside the title's sound group)
             jp snd_play
@@ -1711,6 +1721,11 @@ sw_title:   and a
             cp 2
             jr z, .room
             call scr_black                  ; (SetEmptyWindow; KillObjectTree)
+            ld a, [sv_cur]
+            and a
+            jp nz, zone_sel                 ; (CONTINUE: Zone Select, cont.s)
+            ld a, START_LEVEL
+            ld [cur_level], a
             jp game_start
 .room:      ld hl, 0                        ; (Fade Out)
             call snd_play
@@ -1748,8 +1763,14 @@ scr_black:  xor a
             ld hl, OAMBUF
             ld bc, 160
             jp memclr
-; A = 1: a saved game to CONTINUE (Get_byte_6A63 >= 0; the save: not yet)
-has_save:   xor a
+; A = 1: a saved game to CONTINUE (ChkCanContinue: Get_byte_6A63 >= 0)
+has_save:   ld e, SV_NXT
+            ld hl, sav_rd
+            ld a, SAVEB
+            call far_call
+            rlca
+            cpl
+            and 1
             ret
 ; the text rows (TXT_R0 ..) from variant A
 txt_var:    ld b, TXT_R0
@@ -2258,7 +2279,10 @@ opt_room:   ld hl, scr_none
             jp z, .l
             ld hl, $81                      ; (Menu Cancel)
             call snd_play
-.out:       call scr_black                  ; (KillObjectTree; the options kept: the save, later)
+.out:       call scr_black                  ; (KillObjectTree; the options kept: SaveConfigData)
+            ld hl, sav_cfg
+            ld a, SAVEB
+            call far_call
             ld a, 3
             jp room_sel
 ; the groups' states from the options and the cursor; their rows staged

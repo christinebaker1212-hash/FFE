@@ -630,6 +630,7 @@ ss_ctl:     ld a, [ss_ph]
 .gb:        rla
             dec b
             jr nz, .gb
+            ld [ss_go], a                   ; (save.s act_done: the one got here)
             ld hl, ss_emr
             or [hl]
             ld [hl], a

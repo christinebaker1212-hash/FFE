@@ -37,6 +37,13 @@ class Emu:
     def P(self, bank, a, hx):
         return self.cmd('P %X %X %s' % (bank, a, hx))
 
+    def c(self, off, n=1):
+        """cart RAM"""
+        return bytes.fromhex(self.cmd('c %X %d' % (off, n)))
+
+    def C(self, off, hx):
+        return self.cmd('C %X %s' % (off, hx))
+
     def v(self):
         return self.cmd('v')
 

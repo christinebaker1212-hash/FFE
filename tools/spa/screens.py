@@ -77,7 +77,7 @@ class Composer:
             for x in range(cx0 * 8, min(160, (cx0 + w) * 8)):
                 dst[y][x] = None
 
-    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0, w=None, h=None):
+    def plane(self, n, o, cx0=0, cy0=0, dy=0, dx=0, w=None, h=None, line=None):
         """tile map block o into plane n (1 / 2) from cell (cx0, cy0), dy / dx pixels down / right
         (CopyTileMapBlk: its first h rows, w columns)"""
         m = tmap(self.rom, o)
@@ -89,15 +89,15 @@ class Composer:
                 t = self.tiles.get(e & 0x1FF)
                 if t is None or X >= 160 or Y >= 152:
                     continue
-                line = base + ((e >> 9) & 15)
-                pal = self.lines.get(line)
+                ln = base + (((e >> 9) & 15) if line is None else line)
+                pal = self.lines.get(ln)
                 for y in range(8):
                     for x in range(8):
                         sy = 7 - y if e & 0x4000 else y
                         sx = 7 - x if e & 0x8000 else x
                         v = t[sy][sx]
                         if v and pal and 0 <= Y + y < 152 and 0 <= X + x < 160:
-                            dst[Y + y][X + x] = self._tag(pal[v - 1], line)
+                            dst[Y + y][X + x] = self._tag(pal[v - 1], ln)
 
     def sprite(self, o, x, y, pid, plane=1, line=None):
         """a sprite frame (collection offset o) at (x, y) drawn into a plane, palette pid (its line,
@@ -775,7 +775,279 @@ def all_screens(rom):
     out['puz'] = c.build(states=[{ln: rom.palette(p) for ln, p in st.items()} for st, *_ in PUZ_ITEMS],
                          rows=Composer.fit_rows([c]))
     out['puz_items'] = PUZ_ITEMS
+    for i, lv in enumerate(ZS_PAGES):
+        out['zs%d' % i] = zone_page(rom, lv)
+    out['zs0_obj'] = out['zs0']['obj']
+    for i in range(1, len(ZS_PAGES)):
+        out['zs%d_obj' % i] = out['zs0_obj']
+    out['cont'] = continue_screen(rom)
+    out['cont_obj'] = dict(tiles=b'', pals=out['cont']['fpals'])
     return out
+
+
+def tile_set(c, o):
+    """a palette and tile set (CopyPalTileSet): the palette list, then tiles with their maps (VDP addresses)"""
+    r = c.rom
+    p24 = lambda a: (r.u16(a) | r.b[a + 2] << 16) - 0x200000
+    c.load_pals(p24(o))
+    o += 3
+    while r.u16(o) != 0xFFFF:
+        c.load_tiles(p24(o), r.u16(o + 3))
+        o += 5
+        while r.u16(o) != 0xFFFF:
+            d = r.u16(o + 3)
+            c.plane(1 if d < 0x9800 else 2, p24(o), (d & 0x7FF) // 2 % 32, (d & 0x7FF) // 64, w=r.b[o + 5], h=r.b[o + 6])
+            o += 7
+        o += 2
+
+
+# ---- Zone Select (CONTINUE: ContSel_*): a page for each zone's level (ContSel_Draw), the act lines (cells 12,4 and
+# 12,6: palettes 2 lit, 1 dim) as variants; the act cursor a sprite (Spr_0540 at x $58, palettes $DF / $DB)
+ZS_PAGES = (0, 2, 4, 6, 8, 9, 10, 12)
+ZS_ONE = (8, 9, 12, 13)
+ZS_SET = 0x1E498A                                                # ContSel_Set
+ZS_CUR = 0x956A                                                  # Spr_0540
+# variants of a page: 0 act 1 lit, act 2 dim; 1 both dim; 2 act 2 lit; 3, 4 act 1 alone, lit / dim; 5-7: 0-2 without the
+# arrows (NSI, act 2 the last one reached)
+
+
+def zone_page(rom, lv):
+    from itertools import product
+    b = Composer(rom)
+    tile_set(b, ZS_SET)
+    if lv == 8:
+        td, pl, m1, m2 = 0x06A854, 0x1D721C, 0x06D13E, 0x06D33E  # ZSel_SC_*, ZSel_AB_PalLst
+    elif lv == 13:
+        td, pl, m1, m2 = 0x06B25A, 0x1D724E, 0x06DA3E, 0x06DB3E  # ZSel_CS_*
+    else:                                                        # ZSel_TDAddrs, _TMAddrs1, _TMAddrs2a, _PLAddrs
+        k = 4 * ((lv >> 1) + 1)
+        td, m1, m2, pl = (rom.u32(a + k) - 0x200000 for a in (0x1D7425, 0x1D7445, 0x1D7481, 0x1D74A1))
+
+    def rest(c):
+        c.load_tiles(td, 0x15E)
+        c.load_pals(pl)
+        c.plane(1, m1, 1, 4, w=9, h=14)
+        c.plane(2, m2, 1, 4, w=9, h=14)
+        c.sprite(rom.u32(0x1E4932 + 4 * lv) & 0xFFFF, 8, 0x78, 0x34)       # (off_3E4932: the zone's sprite)
+        lb = rom.u32(0x1E496A + 4 * (lv >> 1))                             # (off_3E496A: its label)
+        if lb:
+            c.sprite(lb & 0xFFFF, 0x32, 0x22, 0x34)
+            c.sprite(0xCAD0, 10, 0x22, 0x34)
+        else:
+            c.sprite(0xCAF8 if lv == 12 else 0xCAE2, 10, 0x22, 0x34)
+
+    def act(c, n, lit):
+        c.clear(1, 12, 4 if n == 0 else 6, 8, 2 if n == 0 else 3)
+        c.plane(1, 0x07AF26 if n == 0 else 0x07AF4A, 12, 4 if n == 0 else 6, w=8, h=2 if n == 0 else 3, line=2 if lit else 1)
+    vs = []
+    if lv in ZS_ONE:
+        rest(b)
+        vs = [b]
+    else:
+        for noarr in ((0, 1) if lv == 0 else (0,)):
+            for acts in ((1, 0), (0, 0), (0, 1)) + (((1,), (0,)) if not noarr else ()):
+                c = b.copy()
+                if noarr:
+                    c.clear(1, 0, 0, 20, 3)
+                    c.plane(1, 0x07AEAA, 0, 0, w=20, h=3)                  # TMap_27AEAA
+                for n, lit in enumerate(acts):
+                    act(c, n, lit)
+                rest(c)
+                vs.append(c)
+    rows = Composer.fit_rows(vs)
+    d = vs[0].build(variants=tuple(vs[1:]), rows=rows)
+    if lv == 0:
+        tb, fr = obj_frames(rom, [ZS_CUR])
+        d['obj'] = dict(tiles=tb, frames=fr, pals=(obj_pal(rom, 0xDF) + obj_pal(rom, 0xDB)).ljust(64, b'\0'))
+    d['cy'] = [gby(rows, rom.u16(0x1E4986 + 2 * i)) for i in range(2)]     # ContSel_ActY
+    return d
+
+
+# ---- the continue screen (ContScr_*): the countdown's digit, the continues' and Sonic's poses as row variants; his
+# run-off as sprites
+CS_SET, CS_BLANK = 0x1DB4B9, 0x054E5A                            # ContScr_Set, TMap_254E5A
+CS_POS = (0x4A, 0x7E, 0x7C)                                      # Sonic's X, Y; worried / timed out: Y
+CS_WAIT = ((0x7860, 0x78E8, 30), (0x789E, 0x7906, 30))           # AniScr_3DB5A4: palettes $360 / $362 ($362 on slot 1)
+CS_WAIT2 = ((0x792C, None, 6), (0x7952, 0x7996, 3), (0x7974, 0x7BAC, 6), (0x7952, 0x7996, 3))    # off_3DB4DA's first
+CS_WORRY = ((0x7A5E, 0x7B86, 0x7AFE, 6), (0x7A18, 0x7B60, 0x7AE0, 2), (0x79DA, 0x7B3A, 0x7AC2, 2), (0x79A0, 0x7B1C, 0x7AA4, 4),
+            (0x79DA, 0x7B3A, 0x7AC2, 1), (0x7A18, 0x7B60, 0x7AE0, 1))      # AniScr_3DB5E4, _3DB624
+CS_OUT = (0x8E10, 0x8E6C, 0x8E52)                                # AniScr_3DB640, _3DB64A
+
+
+def cs_scripts(rom):
+    """the poses above as the ROM's scripts have them (checked)"""
+    def seq(a, n):
+        out, cur, o = [], {}, a
+        while len(out) < n:
+            k = rom.b[o]
+            if k == 0x0E:
+                cur[rom.b[o + 1]] = rom.u16(o + 2)
+                o += 4
+            elif k == 3:
+                out.append((cur.get(0), cur.get(1), rom.b[o + 1]))
+                cur, o = {}, o + 2
+            elif k == 1:
+                out.append((rom.u16(o + 2), None, rom.b[o + 1]))
+                o += 4
+            elif k == 6:
+                o += 4
+            else:
+                assert k == 2, hex(o)
+                o = (rom.u16(o + 1) | rom.b[o + 3] << 16) - 0x200000
+        return tuple(out)
+    assert seq(0x1DB5A4, 2) == CS_WAIT and seq(0x1DB5BC, 4) == CS_WAIT2
+    assert tuple((a, b, c, n) for (a, b, n), (c, _, m) in zip(seq(0x1DB5E4, 6), seq(0x1DB624, 6)) if n == m) == CS_WORRY
+    assert seq(0x1DB640, 1)[0][:2] == CS_OUT[:2] and seq(0x1DB64A, 1)[0][0] == CS_OUT[2]
+    return seq
+
+
+def continue_canvases(rom):
+    c = Composer(rom)
+    c.load_tiles(0x042542)                                       # DebugTileData
+    tile_set(c, CS_SET)
+    g = lambda k: rom.tile_px(rom.b[0x03F5CA + 16 * k:0x03F5CA + 16 * k + 16])
+
+    def glyph(c, k, cx, cy):
+        pal, t = c.lines[16], g(k)
+        for y in range(8):
+            for x in range(8):
+                c.p1[8 * cy + y][8 * cx + x] = pal[t[y][x] - 1] if t[y][x] else None
+    glyph(c, 0x1B4, 7, 16)
+    glyph(c, 0x1B4, 12, 16)
+
+    def digit(c, d):                                             # Draw16x24Num (TimeTr_NumL)
+        c.clear(1, 8, 4, 4, 3)
+        if d < 10:
+            k = rom.u16(0x1CEBB9 + 2 * d)
+            for y in range(3):
+                for x in range(2):
+                    glyph(c, k + 16 * y + x, 9 + x, 4 + y)
+
+    def conts(c, d):                                             # WriteBigDigit
+        glyph(c, 0x1A0 + 2 * d, 9, 16)
+        glyph(c, 0x1A1 + 2 * d, 10, 16)
+
+    def sonic_(c, m0, m1, s0, s1, y):
+        for o, p in ((s1, 0x363), (s0, 0x361), (m1, 0x362), (m0, 0x360)):
+            if o is not None:
+                c.sprite(o, CS_POS[0], y, p)
+    poses = [(a[0], a[1], b[0], b[1], CS_POS[1]) for a in CS_WAIT for b in CS_WAIT2[:3]]
+    poses += [(a[0], a[1], a[2], None, CS_POS[2]) for a in CS_WORRY[:4]]
+    poses += [(CS_OUT[0], CS_OUT[1], CS_OUT[2], None, CS_POS[2])]
+    return c, digit, conts, sonic_, poses
+
+
+# the OBJ palettes: 0 the colours laid over the standing Sonic (skin, gold, green: his cells hold four colours with the
+# floor's), the others for the run-off
+CS_OPAL = ((0xADF, 0x1EF, 0x070), (0xE50, 0x000, 0xB20), (0xFFF, 0x00F, 0x000), (0xADF, 0xFFF, 0x000),
+           (0xE50, 0x000, 0xFFF), (0xE50, 0x000, 0xADF), (0xE50, 0xFFF, 0xADF), (0xE50, 0x000, 0x00F))
+
+
+def cover_cells(P, ox, oy, pals):
+    """pixels {(x, y): colour} as 8 x 16 cells from (ox, oy) on, each in as few of the palettes as hold its colours
+    (a pixel or two may take another): [(y, x, palette, 16 rows of 8 indices)], (most cells on a line, cells, lost)"""
+    from itertools import combinations
+    cells = {}
+    for (x, y), c in P.items():
+        cells.setdefault(((y - oy) // 16, (x - ox) // 8), {})[(x - ox) % 8, (y - oy) % 16] = c
+    out, line, lost = [], Counter(), 0
+    for (cy, cx), px in sorted(cells.items()):
+        cn, best = Counter(px.values()), None
+        for n in (1, 2, 3):
+            for ps in combinations(range(len(pals)), n):
+                u = set().union(*(pals[p] for p in ps))
+                miss = sum(v for c, v in cn.items() if c not in u)
+                if best is None or miss < best[0] - 3 * (n - len(best[1])):
+                    best = (miss, ps)
+            if best[0] <= 2:
+                break
+        lost += best[0]
+        line[cy] += len(best[1])
+        d0 = lambda a, b: sum((((a >> s) & 15) - ((b >> s) & 15)) ** 2 for s in (0, 4, 8))
+        rows = {p: [[0] * 8 for _ in range(16)] for p in best[1]}
+        u = sorted(set().union(*(pals[p] for p in best[1])))
+        for (x, y), c in px.items():
+            c = c if c in u else min(u, key=lambda k: d0(k, c))
+            p = next(p for p in best[1] if c in pals[p])
+            rows[p][y][x] = pals[p].index(c) + 1
+        out += [(oy + 16 * cy, ox + 8 * cx, p, rows[p]) for p in best[1] if any(map(any, rows[p]))]
+    return out, (max(line.values()) if line else 0, len(out), lost)
+
+
+def continue_screen(rom):
+    """groups: 0 the countdown's digit (10: blank), 1 the continues (0-9), 2 Sonic (6 waiting: the breath's 2 x the
+    hands' 3; 4 worried; timed out; gone); 'frames': the sprites of each pose, then of the run-off's 8 frames (scr.s
+    cs_frame: cells, then y, x (OAM's, Sonic at his place), palette for each; 16-aligned, their tiles)"""
+    seq = cs_scripts(rom)
+    c, digit, conts, son, poses = continue_canvases(rom)
+    over = set(CS_OPAL[0])
+
+    def floor_son(c, p):
+        """Sonic without the colours the sprites bring (white there)"""
+        s = Composer(rom)
+        son(s, *p)
+        for y in range(152):
+            for x in range(160):
+                v = s.p1[y][x]
+                if v is not None:
+                    c.p1[y][x] = 0xFFF if v in over else v
+    groups = [[lambda c, d=d: digit(c, d) for d in range(11)], [lambda c, d=d: conts(c, d) for d in range(10)],
+              [lambda c, p=p: floor_son(c, p) for p in poses] + [lambda c: None]]
+    d = c.build_groups(groups)
+    at = {y: i for i, y in enumerate(d['rows'])}
+    a, b = seq(0x1DB64E, 16), seq(0x1DB6CC, 16)                   # AniScr_3DB64E, _3DB6CC: 8 frames, then again faster
+    assert [v[:2] for v in a[:8]] == [v[:2] for v in a[8:]] and [v[2] for v in a] == [v[2] for v in b]
+    # his poses' steps: waiting (the breath, 60 steps, the hands, 18), worried (16)
+    ex = lambda ts: [k for k, n in ts for _ in range(n)]
+    br, hd = ex((i, s[2]) for i, s in enumerate(CS_WAIT)), ex((i, s[2]) for i, s in zip((0, 1, 2, 1), CS_WAIT2))
+    d['wait'] = [3 * br[t % 60] + hd[t % 18] for t in range(180)]
+    d['worry'] = ex((6 + i, s[3]) for i, s in zip((0, 1, 2, 3, 2, 1), CS_WORRY))
+    d['out'] = 10
+    # the run-off, a place for each of the 60 frames a second: (frame, x from his place) until x $C8 (AniScr_3DB64E:
+    # its speeds; Obj_AddSpeedXY, then the script)
+    o, sp, x, left, cur, run, end = 0x1DB64E, 0, CS_POS[0] << 8, 0, -1, [], False
+    while x >> 8 < 0xC8:
+        x0, x = x, x + sp
+        if cur >= 0:
+            run.append((len(poses) + cur % 8, ((x0 + x) >> 9) - CS_POS[0]))
+        if left == 0:
+            while True:
+                k = rom.b[o]
+                if k == 6:
+                    assert rom.b[o + 1] == 0x1A
+                    sp, o = rom.u16(o + 2), o + 4
+                elif k == 0x0E:
+                    o += 4
+                elif k == 3:
+                    left, cur, o = rom.b[o + 1], cur + 1, o + 2
+                    break
+                else:
+                    assert k == 2, hex(o)
+                    o = (rom.u16(o + 1) | rom.b[o + 3] << 16) - 0x200000
+        left -= 1
+        run.append((len(poses) + cur % 8, (x >> 8) - CS_POS[0]))
+    d['run'] = run
+    fr = []
+    for k, p in enumerate(poses + [(x[0], x[1], y[0], y[1], CS_POS[1]) for x, y in zip(a[:8], b)]):
+        s = Composer(rom)
+        son(s, *p)
+        run = k >= len(poses)
+        P = {(x, at[y]): s.p1[y][x] for y in range(152) if y in at for x in range(160)
+             if s.p1[y][x] is not None and (run or s.p1[y][x] in over)}
+        ps = CS_OPAL if run else CS_OPAL[:1]
+        cells, st = min((cover_cells(P, ox, oy, ps) for ox in range(-8, 0) for oy in range(-16, 0, 1 if not run else 2)),
+                        key=lambda r: (r[1][0] > 10, r[1][2] * 2 + r[1][1]))
+        assert st[0] <= 10 and st[1] <= 40, st
+        o = bytearray([len(cells)])
+        for y, x, pl, _ in cells:
+            o += bytes([y + 16, x + 8, pl])
+        o += bytes(-len(o) % 16)
+        for *_, rows in cells:
+            o += sonic.gb_rows(rows)
+        fr.append(bytes(o))
+    d['frames'] = fr
+    d['fpals'] = b''.join(struct.pack('<H', rgb555(v)) for p in CS_OPAL for v in (p[0],) + p)
+    return d
 
 
 PUZ_TILES, PUZ_PALS, PUZ_MAP1, PUZ_MAP2 = 0x04AA32, 0x1D4BD0, 0x05446E, 0x054172

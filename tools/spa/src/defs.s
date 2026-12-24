@@ -205,3 +205,22 @@ SPRQ       = $DF00          ; (obj.s) (WRAM 4) the step's sprite requests: sprit
 SPRQ_MAX   = 30             ;   palette (8 bytes)
 hud_tr     = $FFCE                 ; (objs.s hud_trd) the time red now
 hud_tp     = $FFCF                 ;   the time past 9:00 with Time Over on
+; the save (save.s): cart RAM's copies A and B, their fields
+SV_A       = $A000
+SV_B       = $B000
+SV_CLR     = $04                   ; ClearedLevel (0 none)
+SV_NXT     = $05                   ; byte_6A63: CONTINUE's level ($FF: no CONTINUE)
+SV_EMR     = $06                   ; EmeraldMask
+SV_DIF     = $07                   ; DifficultyOpt, LifeCntOption, AutoPwrOffOpt, TimeOverOption
+SV_LIV     = $08
+SV_APO     = $09
+SV_TMO     = $0A
+SV_SEEN    = $0B                   ; byte_6AE9: endings (bits 0, 1), sound test, special stage (2, 3)
+SV_PZD     = $0C                   ; DonePuzzleMask
+SV_NAME    = $10                   ; byte_6AD6: the player's name (16)
+SV_TT      = $20                   ; TrialTimes_TT, _Adv: 14 x 4 each (BCD)
+SV_ADV     = $58
+SV_PUZ     = $100                  ; PuzzleMemory (96)
+SV_TOP     = $200                  ; the five best of each act and trial: 140 x (name 16, time 4)
+SV_LEN     = $0D00                 ; (all of it: the sum after)
+

@@ -341,7 +341,9 @@ work remaining, scope and plan. Commit and push it with the work.
   Chase: Sonic's half-loaded figures, the plane's coloured boxes over clouds, a crash on its second load. Its lag is open
   (269 of 2400 frames). Boss acts' results: the words
   missing after most fights, a rare freeze at their start: fixed. Still in the audit: cards, special stages, bosses 0-3, sound.
-  Next in item 5: the rest of docs/spa-plan.md "Work list" (title / card loads, intro, saves,
+  Then (2026-12-24): the save (src/save.s: two checked copies in cart RAM: progress, Emeralds, options, puzzle parts), the title's
+  CONTINUE with the original's Zone Select, the continue screen after a game over (src/cont.s; docs/spa-plan.md).
+  Next in item 5: the rest of docs/spa-plan.md "Work list" (title / card loads, intro,
   rooms), lag (Sky Chase, GA 2), then items 8 and 9.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
