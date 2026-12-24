@@ -120,7 +120,7 @@
 あずける@5=Save
 あずける@38=Leave
 へんこう=Change
-アルフの　いせき　　きねん　スタンプ=Ruins of Alph Memorial Stamp
+アルフの　いせき　　きねん　スタンプ=Ruins of Alph~Memorial Stamp
 どうしますか?=What will you do?
 つぎ=Next
 くうはく=Blank
@@ -194,7 +194,7 @@
 ゲーフリ=GameFreak
 クリーチャ@a=Creatures
 クリーチャ@42=Creatures
-エーボタンを　おすと/つうしんが　おこなわれるよ!/ビーボタンを　おすと/つうしんを　ちゅうし　します=Press the A Button~to communicate!/Press the B Button~to cancel.
+エーボタンを　おすと/つうしんが　おこなわれるよ!/ビーボタンを　おすと/つうしんを　ちゅうし　します=Press A to~communicate!/Press B to~cancel.
 が　/が　<DEX>=?
 めいれいをむしして=ignores orders
 とくしゅこうげき=Special attack
@@ -208,7 +208,7 @@
 あなたの　まけ=You lose
 　　ひきわけ=__Draw
 の　たいせん　せいせき=: Match Record
-かち　　　まけ　　ひきわけ=Won    Lost   Drawn
+かち　　　まけ　　ひきわけ=Won Lost Draw
 アンノーン　ずかん=@Unknown Encyclopedia
 けんさくタイプ　1/けんさくタイプ　2=Type 1/Type 2
 けんさく　スタート!!/やっぱリ　やめる=Start Search!!/Never Mind
@@ -255,9 +255,9 @@
 ポケモンリスト=Pokémon List
 おや　／=Parent÷
 こうげき/ぼうぎょ/とくこう/とくぼう/すばやさ=Attack/Defense/Sp.Attack/Sp.Def/Speed
-でんどういリ　おめでとう!!=Hall of Fame Honors!!
-だい…なんかいだっけ?=...How many is it?
-だい　　　かい=No.
+でんどういリ　おめでとう!!=Congratulations on~the Hall of Fame!!
+だい…なんかいだっけ?=Hall of Fame...~how many was it?
+だい　　　かい=Hall of Fame:
 どく@22=Poison
 まひ@22=Paralysis
 ねむリ@22=Sleep
@@ -312,7 +312,7 @@
 500まい　10000円=500 Coins ¥10000
 プレイヤー=Player
 さま=_
-しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します=You splendidly~completed the new~Encyclopedia. This~great achievement~is certified here.
+しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します=For splendidly~completing the~new Pokémon~Encyclopedia,~this great~achievement is~certified here.
 とったもの=Caught
 あと　かい=____left
 ようすを　みる=See Status
@@ -320,7 +320,7 @@
 ひきとる=Take
 いどう　する=Move
 てもちポケモン=Your~Pokémon
-セーブちゅう…でんげんを　きらないで=Saving...~Don't turn off~the power.
+セーブちゅう…でんげんを　きらないで=Saving... Don't~switch it off!
 ポケモンを　えらんでください=Choose a Pokémon.
 ほんとうに　にがしますか?=Really~release it?
 いどうさきを　えらんでください=Choose where to~move it.
@@ -347,9 +347,9 @@
 はやい=Fast
 おそい=Slow
 じっくリ　みる=Watch It
-とばして　みる=Skip It
-いれかえタイプ=Switch Type
-かちぬきタイプ=Knockout Type
+とばして　みる=Skip It_
+いれかえタイプ=Switch__
+かちぬきタイプ=Knockout
 うすい　　　=Light_____
 やや　うすい=Lighter___
 ふつう　　　=Normal____

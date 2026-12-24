@@ -190,7 +190,7 @@
 ははおや　の　なまえは?=Mother's name?
 ボックス　の　なまえは?=Box name?
 おともだち　の　なまえは?=Friend's name?
-げんざいのフロア=Present Floor
+げんざいのフロア=Present~Floor
 しんがた　ずかん　モード/ふるい　　ずかん　モード/アイウエオ　　　　モード=New Encyclopedia/Old Encyclopedia/Alphabetical Mode
 しゅるいべつ　モード/アイウエオ　　モード=By Category/Alphabetical Mode
 モバイルスタジアム=Mobile Stadium
@@ -304,3 +304,7 @@
 みかた=Ally
 [crystal 3cb6e-3cb7a]
 みかた=Ally
+[gold,silver,crystal 86890-86900]
+でんどういリ=_
+[gold,silver,crystal e00a0-e00b0]
+ゲームフリーク=GAME FREAK

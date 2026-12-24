@@ -843,3 +843,36 @@ end
 {crystal} f:7943 ld [hl],bc ; inc hl ; ld [hl],e2 ; inc hl ; ld [hl],b3 => ld [hl],96 ; inc hl ; ld [hl],7f ; inc hl ; ld [hl],7f
 {crystal} f:7955 ld [hl],ca ; inc hl ; ld [hl],b2 => ld [hl],8b ; inc hl ; ld [hl],7f
 {crystal} f:7964 ld [hl],dc ; inc hl ; ld [hl],b9 => ld [hl],83 ; inc hl ; ld [hl],7f
+
+# printing Unown: title in two rows
+5:7551 ld hl,c3c9 => ld hl,c3b5
+# contest: which Pokémon to keep, two boxes one above the other
+33:4013 ld hl,c3f0 ; ld b,05 ; ld c,08 ; call 0ec1 ; ld hl,c3fa ; ld b,05 ; ld c,08 ; call 0ec1 ; ld hl,c3dd => ld hl,c3a0 ; ld b,04 ; ld c,12 ; call 0ec1 ; ld hl,c418 ; ld b,04 ; ld c,12 ; call 0ec1 ; ld hl,c3b5
+33:4030 ld hl,c3e7 => ld hl,c42d
+33:4039 ld hl,c441 => ld hl,c3f1
+33:4042 ld hl,c44b => ld hl,c469
+33:4057 ld hl,c419 => ld hl,c3dd
+33:406b ld hl,c423 => ld hl,c455
+33:407c ld hl,c446 => ld hl,c3fb
+33:4088 ld hl,c450 => ld hl,c473
+# certificate
+38:403f ld hl,c40d => ld hl,c40e
+38:4051 ld hl,c4eb => ld hl,c4e8
+# settings: what is chosen stands in the row below
+39:4bc3 ld hl,c3c9 => ld hl,c3b5
+# Hall of Fame
+{gold,silver} 21:66c3 ld hl,c3c9 => ld hl,c3b5
+{gold,silver} 21:685e ld hl,c3c9 => ld hl,c3b5
+{gold,silver} 21:686c ld hl,c3cb => ld hl,c3c9
+{gold,silver} 21:6872 ld hl,c3cd => ld hl,c3d7
+# saving
+38:79a4 ld hl,c4e1 => ld hl,c4cd
+# lift
+4:793f ld hl,c3d3 => ld hl,c3bf
+{crystal} pos 21:66e7 1 1
+{crystal} pos 21:688c 1 1
+{crystal} pos 21:689a 2 1
+{crystal} 21:689d ld hl,c4cd => ld hl,c4d7
+39:4ef3 ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3d2 ; ld de,0028 ; ld c,08
+39:4d17 ld hl,c3e7 ; ld a,7f ; ld [hl+],a ; ld [hl],a => nop ; nop ; nop ; nop ; nop ; nop ; nop
+# trainer record and results of link battles

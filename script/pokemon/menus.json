@@ -4568,7 +4568,7 @@
 {
 "id": 265,
 "ja": "アルフの　いせき　　きねん　スタンプ",
-"en": "Ruins of Alph Memorial Stamp",
+"en": "Ruins of Alph~Memorial Stamp",
 "where": {
 "gold": [
 "17652"
@@ -5844,7 +5844,7 @@
 {
 "id": 339,
 "ja": "エーボタンを　おすと/つうしんが　おこなわれるよ!/ビーボタンを　おすと/つうしんを　ちゅうし　します",
-"en": "Press the A Button~to communicate!/Press the B Button~to cancel.",
+"en": "Press A to~communicate!/Press B to~cancel.",
 "where": {
 "gold": [
 "29f68"
@@ -6066,7 +6066,7 @@
 {
 "id": 353,
 "ja": "かち　　　まけ　　ひきわけ",
-"en": "Won    Lost   Drawn",
+"en": "Won Lost Draw",
 "where": {
 "gold": [
 "3f702"
@@ -6843,7 +6843,7 @@
 {
 "id": 400,
 "ja": "でんどういリ　おめでとう!!",
-"en": "Hall of Fame Honors!!",
+"en": "Congratulations on~the Hall of Fame!!",
 "where": {
 "gold": [
 "866d9"
@@ -6859,7 +6859,7 @@
 {
 "id": 401,
 "ja": "だい…なんかいだっけ?",
-"en": "...How many is it?",
+"en": "Hall of Fame...~how many was it?",
 "where": {
 "gold": [
 "868a1"
@@ -6875,7 +6875,7 @@
 {
 "id": 402,
 "ja": "だい　　　かい",
-"en": "No.",
+"en": "Hall of Fame:",
 "where": {
 "gold": [
 "868ad"
@@ -7755,7 +7755,7 @@
 {
 "id": 457,
 "ja": "しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します",
-"en": "You splendidly~completed the new~Encyclopedia. This~great achievement~is certified here.",
+"en": "For splendidly~completing the~new Pokémon~Encyclopedia,~this great~achievement is~certified here.",
 "where": {
 "gold": [
 "e0072"
@@ -7892,7 +7892,7 @@
 {
 "id": 465,
 "ja": "セーブちゅう…でんげんを　きらないで",
-"en": "Saving...~Don't turn off~the power.",
+"en": "Saving... Don't~switch it off!",
 "where": {
 "gold": [
 "e39e3"
@@ -8327,7 +8327,7 @@
 {
 "id": 492,
 "ja": "とばして　みる",
-"en": "Skip It",
+"en": "Skip It_",
 "where": {
 "gold": [
 "e4d2e"
@@ -8344,7 +8344,7 @@
 {
 "id": 493,
 "ja": "いれかえタイプ",
-"en": "Switch Type",
+"en": "Switch__",
 "where": {
 "gold": [
 "e4d67"
@@ -8360,7 +8360,7 @@
 {
 "id": 494,
 "ja": "かちぬきタイプ",
-"en": "Knockout Type",
+"en": "Knockout",
 "where": {
 "gold": [
 "e4d6f"
