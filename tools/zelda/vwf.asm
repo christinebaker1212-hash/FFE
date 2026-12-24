@@ -31,6 +31,10 @@ DEF bLine    EQU $D200          ; 16 cells x 32 bytes, as uploaded
 DEF bFull    EQU $D600          ; the completed cells of cut letters / the running text's 16-pixel window
 DEF hBank    EQU $FF97
 DEF rBank    EQU $2222
+DEF rIF   EQU $FF0F
+DEF rLCDC EQU $FF40
+DEF rLY   EQU $FF44
+DEF rIE   EQU $FFFF
 DEF OPTION   EQU $90
 DEF DOT      EQU $91
 
@@ -921,3 +925,67 @@ SECTION "widths", ROMX[$7000], BANK[VBANK]
 Widths: INCBIN "widths.bin"
 SECTION "symbols", ROMX[$7100], BANK[VBANK]
 Symbols: INCBIN "symbols.bin"
+
+; ---------------------------------------------------------------- bank 0: switching the LCD off
+; The original waits for line $91 and then writes LCDC with the sound and STAT interrupts still on: a long
+; interrupt in between lets the frame end first and the LCD goes off while it is drawing. Here the last look at
+; LY and the write cannot be separated. Interrupts that were waiting are kept (except VBlank and STAT).
+SECTION "lcdoff_jump", ROM0[LCDOFF]
+    jp LcdOff
+    ds LCDOFF + 41 - @, 0
+SECTION "lcdoff", ROM0[$3F40]
+LcdOff:
+    ldh a, [rLCDC]
+    rlca
+    ret nc
+    push bc
+    ldh a, [rIE]
+    ld b, a
+.again
+    ld a, b
+    and $FE
+    ldh [rIE], a
+.wait
+    ldh a, [rLY]
+    cp $91
+    jr c, .wait
+    xor a
+    ldh [rIE], a
+    ldh a, [rLY]
+    cp $91
+    jr c, .again
+    ld a, 3
+    ldh [LCDOFFVAR], a
+    xor a
+    ld [$C497], a
+    ld [$C48B], a
+    ld [$C485], a
+    ldh [rLCDC], a
+    ldh a, [rIF]
+    and $FC
+    ldh [rIF], a
+    ld a, b
+    ldh [rIE], a
+    pop bc
+    ret
+
+; ---------------------------------------------------------------- bank 0, Seasons only: animated tiles
+; Some rooms (the western coast) have fewer animations than the four slots; for the empty slot the original reads through
+; a pointer into the locked save RAM (open bus). The value is never used, the flags in CD30 have the slot off.
+IF DEF(ANIMREAD)
+SECTION "animread_call", ROM0[ANIMREAD]
+    call AnimRead
+SECTION "animread", ROM0[$3F80]
+AnimRead:                       ; was: ld a, [hl+] / ld [de], a / inc de
+    ld a, h
+    and $E0
+    cp $A0
+    ld a, $FF
+    jr z, .empty
+    ld a, [hl]
+.empty
+    inc hl
+    ld [de], a
+    inc de
+    ret
+ENDC

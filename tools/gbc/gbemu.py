@@ -6,6 +6,7 @@ L = ct.CDLL(os.path.join(D, 'libgbemu.so'))
 P = ct.c_void_p
 for n, r, a in (('em_new', P, [ct.c_char_p, ct.c_int, ct.c_char_p, ct.c_int, ct.c_int]), ('em_free', None, [P]),
     ('em_link', None, [P, P]), ('em_bp', None, [P, P, ct.c_int, ct.c_int]), ('em_cov', None, [P, ct.c_int]), ('em_covp', P, [P]),
+    ('em_audit', None, [P, ct.c_int]), ('em_nau', ct.c_int, [P]), ('em_au', P, [P]), ('em_splow', ct.c_int, [P]), ('em_seed', None, [ct.c_uint64]),
     ('em_watch', None, [P] + [ct.c_int] * 5), ('em_nhits', ct.c_int, [P]), ('em_hits', P, [P]), ('em_nw', ct.c_int, [P]),
     ('em_wlog', P, [P]), ('em_clear', None, [P]), ('em_keys', None, [P, ct.c_int]), ('em_run', ct.c_int, [P, ct.c_int]),
     ('em_run2', None, [P, P, ct.c_int]), ('em_px', P, [P]), ('em_mem', P, [P, ct.c_int, P, P]), ('em_read', ct.c_int, [P, ct.c_int]),
@@ -53,6 +54,14 @@ class GB:
         n = L.em_nw(s.h); a = (ct.c_uint32 * (3 * n)).from_address(L.em_wlog(s.h)) if n else []
         return [tuple(a[i * 3:i * 3 + 3]) for i in range(n)]
     def clear(s): L.em_clear(s.h)
+    AU = ('', 'VRAM write while drawing', 'VRAM read while drawing', 'OAM write while drawing', 'palette write while drawing', 'LCD off outside VBlank',
+          'save RAM while locked', 'ROM bank out of range', 'DMA too long for VBlank', 'invalid opcode', 'code run outside ROM/RAM', 'access to FEA0-FEFF',
+          'stack outside RAM', 'write to echo RAM', 'write to 6000-7FFF')
+    def audit(s, on=1): L.em_audit(s.h, on)
+    def audited(s):
+        """-> [(kind, bank, address of the code, example, count)], lowest stack pointer"""
+        n = L.em_nau(s.h); a = (ct.c_uint32 * (4 * n)).from_address(L.em_au(s.h)) if n else []
+        return [(s.AU[a[i * 4]], a[i * 4 + 1] >> 16, a[i * 4 + 1] & 0xFFFF, a[i * 4 + 2], a[i * 4 + 3]) for i in range(n)], L.em_splow(s.h)
     def cov(s, on): L.em_cov(s.h, on)
     def covmap(s): return bytes((ct.c_uint8 * 0x200000).from_address(L.em_covp(s.h)))
     def save(s):

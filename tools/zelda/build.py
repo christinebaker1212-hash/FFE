@@ -62,6 +62,13 @@ def symbols(p):
     S['CODETAB'] = t + 3
     # free end of bank 3F: filled with the bank number
     b3 = p.jp[0x3F * 0x4000:0x40 * 0x4000]; S['GLUE'] = 0x4000 + len(b3.rstrip(b'\x3f')) + 16
+    # switching the LCD off, 41 bytes; the padding at the end of bank 0 takes the new one
+    S['LCDOFF'] = o = p.jp.index(bytes.fromhex('f04007d0c5f0ff47e6fee0fff044fe9138fa3e03e0')); S['LCDOFFVAR'] = 0xFF00 + p.jp[o + 21]
+    assert p.jp[o + 22:o + 41] == bytes.fromhex('afea97c4ea8bc4ea85c4e040e00f78e0ffc1c9') and not any(p.jp[0x3F00:0x4000])
+    if p.name == 'seasons':
+        q = bytes.fromhex('e52a666f2a12137d12137c12e12323c9'); o = p.jp.index(q); assert o < 0x4000 and p.jp.find(q, o + 1) < 0; S['ANIMREAD'] = o + 4
+    else:                                               # intro: "ld (hl),$5A" with HL already overwritten writes to ROM; no effect, removed
+        q = bytes.fromhex('c03e36cdda05365a3e9bcd0b05'); o = 3 * 0x4000 + 0xFBF; assert p.jp[o:o + len(q)] == q; p.d[o + 6:o + 8] = b'\0\0'
 def _all(p, bank, h):
     b = p.jp[bank * 0x4000:(bank + 1) * 0x4000]; q = bytes.fromhex(h.replace(' ', '')); out = []; i = b.find(q)
     while i >= 0: out.append(i + 0x4000); i = b.find(q, i + 1)
@@ -202,6 +209,7 @@ def nocolour(p, st):
     st.replace(b2, a2, bytes(mp))
 def finish(p):
     p.d[0x148] = 6                                      # 2 MB
+    assert p.d[0x142] == ord('J') and p.d[0x14A] == 0; p.d[0x142] = ord('E'); p.d[0x14A] = 1      # an English cartridge: region letter, destination
     c = 0
     for x in p.d[0x134:0x14D]: c = (c - x - 1) & 255
     p.d[0x14D] = c; p.d[0x14E:0x150] = b'\0\0'; s = sum(p.d) & 0xFFFF; p.d[0x14E:0x150] = s.to_bytes(2, 'big')

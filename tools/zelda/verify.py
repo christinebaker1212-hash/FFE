@@ -11,7 +11,8 @@ FREE = {'ages': set(), 'seasons': set()}
 for n, rom in jp.items():
     src = rom.d; d = open(os.path.join(out, n + '_en.gbc'), 'rb').read(); fn = [p for p in sys.argv[1:3] if sha(open(p, 'rb').read()) == extract.SHA[n]][0]
     # cartridge header
-    assert len(d) == 0x200000 and d[0x148] == 6 and d[0x147] == src[0x147] and d[0x134:0x148] == src[0x134:0x148]
+    assert len(d) == 0x200000 and d[0x148] == 6 and d[0x147] == src[0x147] and d[0x100:0x142] + d[0x143:0x148] == src[0x100:0x142] + src[0x143:0x148]
+    assert d[0x142] == ord('E') and d[0x149:0x14D] == src[0x149:0x14A] + b'\1' + src[0x14B:0x14D] and d[0x146] == 0 and d[0x14B] == 0x33 and len(d) == 0x8000 << d[0x148]
     c = 0
     for x in d[0x134:0x14D]: c = (c - x - 1) & 255
     assert c == d[0x14D] and int.from_bytes(d[0x14E:0x150], 'big') == (sum(d) - d[0x14E] - d[0x14F]) & 0xFFFF
