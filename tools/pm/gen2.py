@@ -754,6 +754,71 @@ Num:
         s.put(o,b''.join(s.src[o+8*i:o+8*i+8] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(x^255 for x in new[8*i:8*i+8]) for i in range(128)),'font')
         if s.c: o=0x106613; s.put(o,b''.join(s.src[o+16*i:o+16*i+16] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(v for x in new[8*i:8*i+8] for v in(255,x)) for i in range(128)),'font')
         if s.c: s.mobilegraphics()
+        s.title()
+    def title(s):
+        """the lettering of the title screen"""
+        import lz,lettering as L
+        def pic(n): return [[c not in'.' for c in l.rstrip('\n')] for l in open(L.G+n+'.txt')]
+        def put(c,g,x0,y0,fill,rings):
+            """letters g with rings of colours around them (from the outside in)"""
+            h,w=len(g),len(g[0]); n=len(rings); S={(x,y) for y in range(h) for x in range(w) if g[y][x]}
+            for k,v in enumerate(rings):
+                r=n-k
+                for x,y in S:
+                    for i in range(-r,r+1):
+                        for j in range(-r,r+1):
+                            if abs(i)+abs(j)<2*r or r==1:
+                                X,Y=x0+x+i,y0+y+j; assert 0<=X<c.w and 0<=Y<c.h,(X,Y); c.p[Y][X]=v
+            for x,y in S: c.p[y0+y][x0+x]=fill(x0+x,y0+y)
+        if not s.c:
+            o=0x6469 if s.game=='gold' else s.src.index(bytes.fromhex('2110441100903e39')); assert s.src[o]==0x21 and s.src[o+3:o+8]==bytes.fromhex('1100903e39')
+            o=0x39*0x4000+s.src[o+1]+256*s.src[o+2]-0x4000; b=lz.unpack(s.src,o)[0]
+            t=0x62 if s.game=='gold' else 0x72; M=[[0xe,t,t+1]+[0xe]*15]+[[*range(16*k,16*k+16),*((0x40,0xe),(0x50,0x51),(0x60,0x61),(0x70,0x71))[k]] for k in range(4)]
+            if s.game=='silver': M[1][14]=0x74; M[1][17]=0x75
+            order=sum(M,[]); c=L.Canvas.tiles(b,18,order); c.box(0,7,144,33,2); c.box(16,0,16,8,2)
+            g=pic('title_yellow'); H,W=len(g),len(g[0]); body=[[False]*W for _ in g]; seen=set()
+            for y in range(H):            # the letters without their outline: the pieces that do not touch the background
+                for x in range(W):
+                    if not g[y][x] or(x,y) in seen: continue
+                    todo=[(x,y)]; part=set(todo)
+                    while todo:
+                        X,Y=todo.pop()
+                        for i,j in((1,0),(-1,0),(0,1),(0,-1)):
+                            q=(X+i,Y+j)
+                            if q not in part and 0<=q[0]<W and 0<=q[1]<H and g[q[1]][q[0]]: part.add(q); todo.append(q)
+                    seen|=part
+                    if min(p[0] for p in part)>3 and len(part)>20 and len(part)<250:
+                        for X,Y in part: body[Y][X]=True
+            put(c,body,-1,7,lambda x,y:1,(3,0))
+            put(c,pic('title_'+s.game),113,17,lambda x,y:0 if 21<=y<=23 else 1,(3,))
+            new=c.data(); out=bytearray(b)
+            for i,k in enumerate(order):
+                t=new[16*i:16*i+16]
+                if k==0xe: assert t==b[0xe0:0xf0],i
+                out[16*k:16*k+16]=t
+            s.lzput(o,bytes(out),'title')
+        else:
+            o=0x43*0x4000+0x332b; b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16)
+            mark=[r[119:127] for r in c.p[35:43]]
+            c.box(0,8,128,40,0); c.box(24,48,80,16,0)
+            for row,y0 in((1,9),(25,29)):
+                g=pic('title1')[row:row+21]; g=[r for i,r in enumerate(g) if i not in(3,10,17)]; H,W=len(g),len(g[0])
+                put(c,g,0,y0,lambda x,y:3,(3,))
+                for y in range(H):
+                    for x in range(W):
+                        if not g[y][x]: continue
+                        f=lambda i,j: 0<=y+j<H and 0<=x+i<W and g[y+j][x+i]
+                        Y=y0+y; v=3 if Y<37 or Y<40 and (x+Y)%2 else 2
+                        if not f(1,0) or not f(0,1): v=1
+                        elif not f(-1,0) or not f(0,-1): v=2
+                        c.p[Y][x]=v
+            for j,r in enumerate(mark):
+                for i,v in enumerate(r): c.p[19+j][120+i]=v
+            put(c,pic('title_crystal'),29,50,lambda x,y:2 if y<53 else 1,(3,))
+            z=lz.pack(c.data()[:len(b)]); q=0x43*0x4000+0x394b; e=lz.unpack(s.src,q)[1]; two=s.src[q:e]        # the picture behind it moves to the free end of the bank
+            n=s.alloc(0x43,len(two)); assert o+len(z)<=q+len(two)
+            s.put(o,z.ljust(e-o,b'\0'),'title'); s.put(n,two,'title')
+            i=s.src.index(b'\x21\x4b\x79\x11\0\x80',0x43*0x4000); assert i<0x44*0x4000; s.put(i+1,bytes([n&255,n>>8&0x3f|0x40]),'title')
     def mobilegraphics(s):
         """Crystal: words in the pictures of the mobile screens (tiles without compression)"""
         import lettering as L
