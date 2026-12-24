@@ -1402,6 +1402,10 @@ Half:                   ; four rows from hl to the address on the stack: four re
   ld a,[hl+]
   ld h,[hl]
   ld l,a
+  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  push af
+  and $fd
+  ldh [$ff],a
 .w:
   ldh a,[$41]
   and 2
@@ -1421,13 +1425,17 @@ Half:                   ; four rows from hl to the address on the stack: four re
   ldh a,[$41]           ; (the line may have begun, or an interrupt may have come in between)
   and 3
   cp 3
-  ret nz
+  jr nz,.ok
   ld a,l
   sub 8
   ld l,a
   jr nc,.w
   dec h
   jr .w
+.ok:
+  pop af
+  ldh [$ff],a
+  ret
 Flush:                  ; the last tile into video RAM (the screen may be on); keeps all registers
   push af
   ld a,[WDIRTY]
@@ -1515,6 +1523,10 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   push bc
   push de
   ld e,a
+  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  push af
+  and $fd
+  ldh [$ff],a
 .w:
   ldh a,[$41]
   and 2
@@ -1535,6 +1547,8 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   dec l
   jr .w
 .ok:
+  pop af
+  ldh [$ff],a
   inc l
   inc l
   pop de
@@ -1559,6 +1573,10 @@ Planes:                 ; colours of the letters: the long dash (e3) of the font
   ret
 .do:
   ld hl,$8e38
+  ldh a,[$ff]           ; no interrupt in every line meanwhile (staff roll)
+  push af
+  and $fd
+  ldh [$ff],a
 .w:
   ldh a,[$41]
   and 2
@@ -1570,6 +1588,8 @@ Planes:                 ; colours of the letters: the long dash (e3) of the font
   ldh a,[$41]           ; (an interrupt may have come in between)
   and 2
   jr nz,.w
+  pop af
+  ldh [$ff],a
   ld a,c
   ld hl,WPLANES
   call .one
@@ -1747,7 +1767,7 @@ Sweep:                  ; all tiles free but those on the screen
   ld [hl+],a
   dec b
   jr nz,.c
-  jr SweepScreen
+  jp SweepScreen
 SweepList:              ; list of places: address, length; 0 = end
   ld a,[hl+]
   ld e,a
@@ -1799,6 +1819,10 @@ HideOld:                ; what is on the television with letters that are not in
   ret nz
   ld b,18
 .r:
+  ldh a,[$ff]
+  push af
+  and $fd
+  ldh [$ff],a
   ld c,20
 .w:
   ldh a,[$41]
@@ -1816,6 +1840,8 @@ HideOld:                ; what is on the television with letters that are not in
   inc de
   dec c
   jr nz,.w
+  pop af
+  ldh [$ff],a
   ld a,e
   add 12
   ld e,a

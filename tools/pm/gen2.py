@@ -952,15 +952,13 @@ Line:
                     s.put(q+4*w,s.shortref(s.menu('{1}'+t+'{6}Fix{12}Done')).ljust(w,b'\x50'),'keyboard')
             s.log.append('keyboards at '+' '.join(hex(x) for x in r))
     def credits(s):
-        """the staff roll: the game draws names in column 7 and headings in column 3; here every line starts in column 0 and is centred"""
-        d=s.src; m=re.search(rb'(?s)\x21(..)\x19\x19\x2a\x56\x5f\xf1\xfe(.)\x28.\xfe.\x38.\x21(..)\x18.\x21..\x18.\x21(..)',d); n=m[2][0]; bank=m.start()&~0x3fff
-        for i in(3,4): assert m[i][0] in(0x1b,0x1f); s.put(m.start(i),b'\x18','column of the staff roll')
+        """the staff roll: headings stand in column 3 (Pokémon ... staff: 2), names in column 7, as in the original"""
+        d=s.src; m=re.search(rb'(?s)\x21(..)\x19\x19\x2a\x56\x5f\xf1\xfe(.)\x28.\xfe(.)\x38.\x21(..)\x18.\x21..\x18.\x21(..)',d); n=m[2][0]; bank=m.start()&~0x3fff
         t=bank+(s.w16(m.start(1))&0x3fff)
         for i in range(n):
-            o=bank+(s.w16(t+2*i)&0x3fff); ja,e=s.jstr(o); en=s.D['staff'][ja]; L=re.split('([~/])',en)
-            if 'Staff' in en and len(L)>1: w=(20-max(map(len,L)))//2; L=[x if x in '/~' else '_'*w+x for x in L]
-            else: L=[x if x in '/~' else '_'*((20-len(x))//2)+x for x in L]
-            assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
+            o=bank+(s.w16(t+2*i)&0x3fff); ja,e=s.jstr(o); en=s.D['staff'][ja]
+            for x in re.split('[~/]',en): assert s.rowwidth(x)<=(104 if i<m[3][0] else 136),(ja,en,i)
+            s.menuat(o,e-o,en)
         s.log.append('%d names in the staff roll'%n)
     def numorig(s):
         """the start of the routine that prints numbers"""
