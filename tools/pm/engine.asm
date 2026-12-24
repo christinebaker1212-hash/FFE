@@ -80,7 +80,7 @@ Single:                 ; a name code, or an old one byte word
 ToEdge:                 ; b = columns from hl to column 18 of the screen
   push hl
   ld a,h
-  sub $c3
+  sub SCRHI
   ld h,a
   cp 2
   ld b,99
@@ -510,6 +510,12 @@ Resolve1:               ; a = code, c = parameter; carry: nothing to print
   ld a,[hl+]
   ld h,[hl]
   ld l,a
+  ld a,[hl]
+  cp 3                  ; a routine that finds the string
+  jr nz,.here
+  inc hl
+  jp hl
+.found:
 .here:
   ld c,ENGINEBANK
   or a
@@ -820,18 +826,4 @@ Para:                   ; new page
   pop de
   ld hl,ROW0
   ld b,18
-  ret
-ArrowWait:
-  push hl
-  push de
-  push bc
-  ld a,$ee
-  ld [ARROW],a
-  call SHOWTEXT
-  call WAITBUTTON
-  ld a,$7f
-  ld [ARROW],a
-  pop bc
-  pop de
-  pop hl
   ret

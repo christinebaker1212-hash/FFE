@@ -2379,5 +2379,12332 @@
 "e9cef"
 ]
 }
+},
+{
+"id": 146,
+"ja": "トレーナー",
+"bank": 0,
+"en": "Trainer",
+"where": {
+"gold": [
+"113f"
+],
+"silver": [
+"113f"
+],
+"crystal": [
+"1282"
+]
+}
+},
+{
+"id": 147,
+"ja": "パソコン",
+"bank": 0,
+"en": "PC",
+"where": {
+"gold": [
+"1145"
+],
+"silver": [
+"1145"
+],
+"crystal": [
+"1288"
+]
+}
+},
+{
+"id": 148,
+"ja": "ロケットだん",
+"bank": 0,
+"en": "Rocket Gang",
+"where": {
+"gold": [
+"114a"
+],
+"silver": [
+"114a"
+],
+"crystal": [
+"128d"
+]
+}
+},
+{
+"id": 149,
+"ja": "ロケットだん",
+"bank": 18,
+"en": "Rocket Gang",
+"where": {
+"crystal": [
+"4b040"
+]
+}
+},
+{
+"id": 150,
+"ja": "ポケモン",
+"bank": 0,
+"en": "Pokémon",
+"where": {
+"gold": [
+"1151"
+],
+"silver": [
+"1151"
+],
+"crystal": [
+"1294"
+]
+}
+},
+{
+"id": 151,
+"ja": "ポケモン",
+"bank": 4,
+"en": "Pokémon",
+"where": {
+"gold": [
+"129a8"
+],
+"silver": [
+"129a8"
+],
+"crystal": [
+"125fb"
+]
+}
+},
+{
+"id": 152,
+"ja": "ポケモン",
+"bank": 9,
+"en": "Pokémon",
+"where": {
+"gold": [
+"24eb2",
+"24f13"
+],
+"silver": [
+"24eb2",
+"24f13"
+],
+"crystal": [
+"24f57",
+"24fb8"
+]
+}
+},
+{
+"id": 153,
+"ja": "こうげき",
+"bank": 0,
+"en": "attack",
+"where": {
+"gold": [
+"1156"
+],
+"silver": [
+"1156"
+],
+"crystal": [
+"1299"
+]
+}
+},
+{
+"id": 154,
+"ja": "てきの　",
+"bank": 0,
+"en": "The enemy_",
+"where": {
+"gold": [
+"1161"
+],
+"silver": [
+"1161"
+],
+"crystal": [
+"12a4"
+]
+}
+},
+{
+"id": 155,
+"ja": "ばん　どうろ",
+"bank": 0,
+"en": "Route",
+"where": {
+"gold": [
+"1178"
+],
+"silver": [
+"1178"
+],
+"crystal": [
+"12bb"
+]
+}
+},
+{
+"id": 156,
+"ja": "わたし",
+"bank": 0,
+"en": "I",
+"where": {
+"gold": [
+"117f",
+"35dc",
+"3603"
+],
+"silver": [
+"117f",
+"35dc",
+"3603"
+],
+"crystal": [
+"12c2",
+"3403",
+"342a"
+]
+}
+},
+{
+"id": 157,
+"ja": "ここは　",
+"bank": 0,
+"en": "Here,_",
+"where": {
+"gold": [
+"1183"
+],
+"silver": [
+"1183"
+],
+"crystal": [
+"12c6"
+]
+}
+},
+{
+"id": 158,
+"ja": "いいえ",
+"bank": 0,
+"en": "No",
+"where": {
+"gold": [
+"1c41"
+],
+"silver": [
+"1c41"
+],
+"crystal": [
+"1ded"
+]
+}
+},
+{
+"id": 159,
+"ja": "いいえ",
+"bank": 1,
+"en": "No",
+"where": {
+"gold": [
+"66af"
+],
+"silver": [
+"66ac"
+]
+}
+},
+{
+"id": 160,
+"ja": "わざマシン",
+"bank": 0,
+"en": "Move Machine",
+"where": {
+"gold": [
+"1139",
+"367b"
+],
+"silver": [
+"1139",
+"367b"
+],
+"crystal": [
+"127c",
+"34a2"
+]
+}
+},
+{
+"id": 161,
+"ja": "ひでんマシン",
+"bank": 0,
+"en": "Secret Machine",
+"where": {
+"gold": [
+"3681"
+],
+"silver": [
+"3681"
+],
+"crystal": [
+"34a8"
+]
+}
+},
+{
+"id": 162,
+"ja": "つうしんたいきちゅう!",
+"en": "Link standby!",
+"where": {
+"gold": [
+"4025"
+],
+"silver": [
+"4025"
+],
+"crystal": [
+"4025",
+"100621",
+"102e7f",
+"16d703"
+]
+}
+},
+{
+"id": 163,
+"ja": "つづきから　はじめる",
+"en": "Continue",
+"where": {
+"gold": [
+"5aa7"
+],
+"silver": [
+"5aa7"
+],
+"crystal": [
+"49c8b"
+]
+}
+},
+{
+"id": 164,
+"ja": "さいしょから　はじめる",
+"en": "New Game",
+"where": {
+"gold": [
+"5ab2"
+],
+"silver": [
+"5ab2"
+],
+"crystal": [
+"49c96"
+]
+}
+},
+{
+"id": 165,
+"ja": "せっていを　かえる",
+"en": "Change Settings",
+"where": {
+"gold": [
+"5abe"
+],
+"silver": [
+"5abe"
+],
+"crystal": [
+"49ca2"
+]
+}
+},
+{
+"id": 166,
+"ja": "ふしぎな　おくリもの",
+"en": "Mystery Gift",
+"where": {
+"gold": [
+"5ac8"
+],
+"silver": [
+"5ac8"
+],
+"crystal": [
+"49cac"
+]
+}
+},
+{
+"id": 167,
+"ja": "とけいのじこく　　ふめい",
+"en": "Clock time unknown",
+"where": {
+"gold": [
+"5baa"
+],
+"silver": [
+"5baa"
+],
+"crystal": [
+"49e48"
+]
+}
+},
+{
+"id": 168,
+"ja": "のボックス",
+"en": "_Box",
+"where": {
+"gold": [
+"5d34",
+"e3e18"
+],
+"silver": [
+"5d34",
+"e3e18"
+],
+"crystal": [
+"5cb3",
+"e3e1f"
+]
+}
+},
+{
+"id": 169,
+"ja": "???",
+"en": "???",
+"where": {
+"gold": [
+"5d7a",
+"29438",
+"50ae8",
+"511e5",
+"919c3"
+],
+"silver": [
+"5d7a",
+"29438",
+"50ae8",
+"511e5",
+"919c3"
+],
+"crystal": [
+"5cf9",
+"29554",
+"4e242",
+"50ab5",
+"91a49",
+"108a2f",
+"10b178"
+]
+}
+},
+{
+"id": 170,
+"ja": "レッド",
+"bank": 1,
+"en": "Red",
+"where": {
+"gold": [
+"5d7e"
+],
+"silver": [
+"5d7e"
+],
+"crystal": [
+"5cfd"
+]
+}
+},
+{
+"id": 171,
+"ja": "レッド",
+"bank": 14,
+"en": "Red",
+"where": {
+"gold": [
+"3b2b4"
+],
+"silver": [
+"3b2b4"
+],
+"crystal": [
+"3b63f"
+]
+}
+},
+{
+"id": 172,
+"ja": "グリーン",
+"bank": 1,
+"en": "Green",
+"where": {
+"gold": [
+"5d82"
+],
+"silver": [
+"5d82"
+],
+"crystal": [
+"5d01"
+]
+}
+},
+{
+"id": 173,
+"ja": "グリーン",
+"bank": 14,
+"en": "Green",
+"where": {
+"gold": [
+"3b2de"
+],
+"silver": [
+"3b2de"
+],
+"crystal": [
+"3b669"
+]
+}
+},
+{
+"id": 174,
+"ja": "おかあさん",
+"bank": 1,
+"en": "Mother",
+"where": {
+"gold": [
+"5d87"
+],
+"silver": [
+"5d87"
+],
+"crystal": [
+"5d06"
+]
+}
+},
+{
+"id": 175,
+"ja": "おかあさん",
+"bank": 36,
+"en": "Mother",
+"where": {
+"gold": [
+"903ea"
+],
+"silver": [
+"903ea"
+],
+"crystal": [
+"903f8"
+]
+}
+},
+{
+"id": 176,
+"ja": "おかあさん",
+"bank": 41,
+"en": "Mother",
+"where": {
+"crystal": [
+"a5815"
+]
+}
+},
+{
+"id": 177,
+"ja": "もっているバッジ　　　　こ",
+"en": "Badges Held",
+"where": {
+"gold": [
+"5efa",
+"5f2d"
+],
+"silver": [
+"5efa",
+"5f2d"
+],
+"crystal": [
+"5ed0",
+"5f03"
+]
+}
+},
+{
+"id": 178,
+"ja": "ポケモンずかん　　　　ひき",
+"en": "Encyclopedia",
+"where": {
+"gold": [
+"5f08"
+],
+"silver": [
+"5f08"
+],
+"crystal": [
+"5ede"
+]
+}
+},
+{
+"id": 179,
+"ja": "プレイじかん",
+"en": "Play Time",
+"where": {
+"gold": [
+"5f13",
+"5f3d",
+"252c1",
+"86a94",
+"e00e8"
+],
+"silver": [
+"5f13",
+"5f3d",
+"252c1",
+"86a94",
+"e00e8"
+],
+"crystal": [
+"5ee9",
+"5f13",
+"25369",
+"86ab2",
+"e00e6"
+]
+}
+},
+{
+"id": 180,
+"ja": "ふめい",
+"en": "Unknown",
+"where": {
+"gold": [
+"5bb3",
+"5f6e",
+"502f5"
+],
+"silver": [
+"5bb3",
+"5f6e",
+"502f5"
+],
+"crystal": [
+"5f44",
+"49e51",
+"4ef7b",
+"4f37d",
+"502f7"
+]
+}
+},
+{
+"id": 181,
+"ja": "じぶんできめる",
+"en": "Own Name",
+"where": {
+"gold": [
+"6295"
+],
+"silver": [
+"6295"
+],
+"crystal": [
+"882d5",
+"88302"
+]
+}
+},
+{
+"id": 182,
+"ja": "ゴールド",
+"en": "Gold",
+"where": {
+"gold": [
+"629d"
+],
+"silver": [
+"c3f4"
+],
+"crystal": [
+"fee69"
+]
+}
+},
+{
+"id": 183,
+"ja": "ヒロキ",
+"en": "Hiroki",
+"where": {
+"gold": [
+"62a2"
+],
+"crystal": [
+"3b51e"
+]
+}
+},
+{
+"id": 184,
+"ja": "テツオ",
+"en": "Tetsuo",
+"where": {
+"gold": [
+"62a6"
+]
+}
+},
+{
+"id": 185,
+"ja": "タカシ",
+"en": "Takashi",
+"where": {
+"gold": [
+"62aa"
+]
+}
+},
+{
+"id": 186,
+"ja": "なまえこうほ",
+"en": "Name Ideas",
+"where": {
+"gold": [
+"62af"
+],
+"silver": [
+"62af"
+],
+"crystal": [
+"882f0",
+"8831a"
+]
+}
+},
+{
+"id": 187,
+"ja": "はい",
+"bank": 1,
+"en": "Yes",
+"where": {
+"gold": [
+"66b3"
+],
+"silver": [
+"66b0"
+]
+}
+},
+{
+"id": 188,
+"ja": "はい",
+"bank": 0,
+"en": "Yes",
+"where": {}
+},
+{
+"id": 189,
+"ja": "ポケモンを　つれていく",
+"en": "Take Pokémon",
+"where": {
+"gold": [
+"e722"
+],
+"silver": [
+"e722"
+],
+"crystal": [
+"e6fa"
+]
+}
+},
+{
+"id": 190,
+"ja": "ポケモンを　あずける",
+"en": "Leave Pokémon",
+"where": {
+"gold": [
+"e72b"
+],
+"silver": [
+"e72b"
+],
+"crystal": [
+"e703"
+]
+}
+},
+{
+"id": 191,
+"ja": "ボックスを　かえる",
+"en": "Change Box",
+"where": {
+"gold": [
+"e733"
+],
+"silver": [
+"e733"
+],
+"crystal": [
+"e70b"
+]
+}
+},
+{
+"id": 192,
+"ja": "ボックスせいリ／メール　はずしてね",
+"en": "Tidy Boxes÷No Mail",
+"where": {
+"gold": [
+"e73d"
+],
+"silver": [
+"e73d"
+],
+"crystal": [
+"e715"
+]
+}
+},
+{
+"id": 193,
+"ja": "さようなら",
+"en": "Goodbye",
+"where": {
+"gold": [
+"e74f"
+],
+"silver": [
+"e74f"
+],
+"crystal": [
+"e727"
+]
+}
+},
+{
+"id": 194,
+"ja": "こうげきリょく",
+"en": "attack",
+"where": {
+"gold": [
+"f2be",
+"365d9"
+],
+"silver": [
+"f2be",
+"365d9"
+],
+"crystal": [
+"f208",
+"364be"
+]
+}
+},
+{
+"id": 195,
+"ja": "ぼうぎょリょく",
+"en": "defense",
+"where": {
+"gold": [
+"f2c6",
+"365de"
+],
+"silver": [
+"f2c6",
+"365de"
+],
+"crystal": [
+"f210",
+"364c3"
+]
+}
+},
+{
+"id": 196,
+"ja": "すばやさ",
+"en": "speed",
+"where": {
+"gold": [
+"f2ce",
+"365e6",
+"84bd2"
+],
+"silver": [
+"f2ce",
+"365e6",
+"84bd2"
+],
+"crystal": [
+"f218",
+"364cb",
+"84be3"
+]
+}
+},
+{
+"id": 197,
+"ja": "とくしゅのうリょく",
+"en": "Special power",
+"where": {
+"gold": [
+"f2d3"
+],
+"silver": [
+"f2d3"
+],
+"crystal": [
+"f21d"
+]
+}
+},
+{
+"id": 198,
+"ja": "つかう",
+"en": "Use",
+"where": {
+"gold": [
+"1055e",
+"10574",
+"10681",
+"106ab",
+"106ce",
+"106e4",
+"10a43"
+],
+"silver": [
+"1055e",
+"10574",
+"10681",
+"106ab",
+"106ce",
+"106e4",
+"10a43"
+],
+"crystal": [
+"1012e",
+"10144",
+"10251",
+"1027b",
+"1029e",
+"102b4",
+"10613",
+"11e9f5"
+]
+}
+},
+{
+"id": 199,
+"ja": "やめる",
+"en": "Quit",
+"where": {
+"gold": [
+"10562",
+"1057d",
+"10693",
+"106b8",
+"106d2",
+"106ed",
+"1070f",
+"1072e",
+"10a47",
+"10a59",
+"129c7",
+"1319c",
+"16cda",
+"24798",
+"24bdc",
+"27079",
+"2737e",
+"28d4e",
+"4083f",
+"47fa7",
+"4db05",
+"4dd8d",
+"4de66",
+"4df2d",
+"500c6",
+"8a1df",
+"913ba",
+"913ce",
+"9e76a",
+"9f52f",
+"9f604",
+"d85c5",
+"e2d7d",
+"e2f4a",
+"e30d1",
+"e3448"
+],
+"silver": [
+"10562",
+"1057d",
+"10693",
+"106b8",
+"106d2",
+"106ed",
+"1070f",
+"1072e",
+"10a47",
+"10a59",
+"129c7",
+"1319c",
+"16cda",
+"24798",
+"24bdc",
+"27079",
+"2737e",
+"28d4e",
+"4083f",
+"47f69",
+"4db05",
+"4dd8d",
+"4de66",
+"4df2d",
+"500c6",
+"8a1df",
+"913ba",
+"913ce",
+"9e76a",
+"9f52f",
+"9f604",
+"d85c5",
+"e2d7d",
+"e2f4a",
+"e30d1",
+"e3448"
+],
+"crystal": [
+"10132",
+"1014d",
+"10263",
+"10288",
+"102a2",
+"102bd",
+"102df",
+"102fe",
+"10617",
+"10629",
+"1261a",
+"12def",
+"16bb3",
+"24870",
+"26ea1",
+"271a6",
+"28e40",
+"4083f",
+"47e25",
+"500c8",
+"50373",
+"55cc4",
+"5628d",
+"56362",
+"5778a",
+"577d7",
+"620c5",
+"6a58e",
+"6b4c2",
+"6b597",
+"7cd48",
+"89a5c",
+"8a5cf",
+"8a5ed",
+"8aba3",
+"8bd07",
+"8bd26",
+"913f7",
+"9140b",
+"bcd59",
+"e2d85",
+"e2f52",
+"e30d9",
+"e3450",
+"102a7c",
+"1037a2",
+"103bd2",
+"11a216",
+"11c5ed",
+"17d2c4",
+"17d2ee",
+"17d326",
+"1f40b2",
+"1f4e65",
+"1f5cf6",
+"1f8087"
+]
+}
+},
+{
+"id": 200,
+"ja": "もたせる",
+"bank": 4,
+"en": "Give",
+"where": {
+"gold": [
+"10578",
+"10685",
+"106af",
+"10701",
+"10725",
+"12fb3"
+],
+"silver": [
+"10578",
+"10685",
+"106af",
+"10701",
+"10725",
+"12fb3"
+],
+"crystal": [
+"10148",
+"10255",
+"1027f",
+"102d1",
+"102f5",
+"12c06"
+]
+}
+},
+{
+"id": 201,
+"ja": "すてる",
+"bank": 4,
+"en": "Throw Out",
+"where": {
+"gold": [
+"1068a",
+"106b4",
+"10706",
+"1072a"
+],
+"silver": [
+"1068a",
+"106b4",
+"10706",
+"1072a"
+],
+"crystal": [
+"1025a",
+"10284",
+"102d6",
+"102fa"
+]
+}
+},
+{
+"id": 202,
+"ja": "すてる",
+"bank": 34,
+"en": "Throw Out",
+"where": {
+"crystal": [
+"8a29b"
+]
+}
+},
+{
+"id": 203,
+"ja": "とうろく",
+"en": "Register",
+"where": {
+"gold": [
+"1068e",
+"106e8",
+"1070a"
+],
+"silver": [
+"1068e",
+"106e8",
+"1070a"
+],
+"crystal": [
+"1025e",
+"102b8",
+"102da"
+]
+}
+},
+{
+"id": 204,
+"ja": "のてぇへひパソコンののニックネームは?",
+"en": "_: nickname?",
+"where": {
+"gold": [
+"11af8"
+],
+"silver": [
+"11af8"
+]
+}
+},
+{
+"id": 205,
+"ja": "あなた　の　なまえは?",
+"en": "What is your name?",
+"where": {
+"gold": [
+"11b1c"
+],
+"silver": [
+"11b1c"
+],
+"crystal": [
+"11733"
+]
+}
+},
+{
+"id": 206,
+"ja": "ライバル　の　なまえは?",
+"en": "What is the rival's name?",
+"where": {
+"gold": [
+"11b3b"
+],
+"silver": [
+"11b3b"
+],
+"crystal": [
+"11754"
+]
+}
+},
+{
+"id": 207,
+"ja": "は?",
+"en": "What is your mother's name?",
+"where": {}
+},
+{
+"id": 208,
+"ja": "ボックス　の　なまえは?",
+"en": "What is the Box's name?",
+"where": {
+"gold": [
+"11b95"
+],
+"silver": [
+"11b95"
+],
+"crystal": [
+"117b0"
+]
+}
+},
+{
+"id": 209,
+"ja": "メールを　かいてね",
+"en": "Write the mail",
+"where": {
+"gold": [
+"121b3"
+],
+"silver": [
+"121b3"
+],
+"crystal": [
+"11df4"
+]
+}
+},
+{
+"id": 210,
+"ja": "ずかん",
+"en": "Encyclopedia",
+"where": {
+"gold": [
+"129a4",
+"407ce",
+"919ab"
+],
+"silver": [
+"129a4",
+"407ce",
+"919ab"
+],
+"crystal": [
+"125f7",
+"407ce",
+"91a31",
+"11e6d5"
+]
+}
+},
+{
+"id": 211,
+"ja": "リュック",
+"en": "Rucksack",
+"where": {
+"gold": [
+"129ad",
+"129fe",
+"24ead"
+],
+"silver": [
+"129ad",
+"129fe",
+"24ead"
+],
+"crystal": [
+"12600",
+"12651",
+"24f52"
+]
+}
+},
+{
+"id": 212,
+"ja": "レポート",
+"en": "Report",
+"where": {
+"gold": [
+"129b4",
+"418b5"
+],
+"silver": [
+"129b4",
+"418b5"
+],
+"crystal": [
+"12607",
+"418b2"
+]
+}
+},
+{
+"id": 213,
+"ja": "せってい",
+"en": "Settings",
+"where": {
+"gold": [
+"129b9",
+"87f80",
+"87f8b",
+"87f97"
+],
+"silver": [
+"129b9",
+"87f80",
+"87f8b",
+"87f97"
+],
+"crystal": [
+"1260c",
+"10b208",
+"10b213",
+"10b21f"
+]
+}
+},
+{
+"id": 214,
+"ja": "とじる",
+"en": "Close",
+"where": {
+"gold": [
+"129be",
+"12a54"
+],
+"silver": [
+"129be",
+"12a54"
+],
+"crystal": [
+"12611",
+"126a7",
+"fdb9b"
+]
+}
+},
+{
+"id": 215,
+"ja": "ポケギア",
+"en": "Pokégear",
+"where": {
+"gold": [
+"129c2"
+],
+"silver": [
+"129c2"
+],
+"crystal": [
+"12615"
+]
+}
+},
+{
+"id": 216,
+"ja": "ポケモンの　ひみつが/きろく　されている",
+"en": "The secrets of~Pokémon are~recorded here",
+"where": {
+"gold": [
+"129cb"
+],
+"silver": [
+"129cb"
+],
+"crystal": [
+"1261e"
+]
+}
+},
+{
+"id": 217,
+"ja": "いっしょに　いる/ポケモンのステータス",
+"en": "Status of the~Pokémon that~are with you",
+"where": {
+"gold": [
+"129dc"
+],
+"silver": [
+"129dc"
+],
+"crystal": [
+"1262f"
+]
+}
+},
+{
+"id": 218,
+"ja": "どうぐを　いれておく/ポケットつきリュック",
+"en": "The rucksack~with pockets~holds your items",
+"where": {
+"gold": [
+"129ed"
+],
+"silver": [
+"129ed"
+],
+"crystal": [
+"12640"
+]
+}
+},
+{
+"id": 219,
+"ja": "トレーナーの　たびに/やくだつ　ツール",
+"en": "Handy tools for~a trainer's~journey",
+"where": {
+"gold": [
+"12a03"
+],
+"silver": [
+"12a03"
+],
+"crystal": [
+"12656"
+]
+}
+},
+{
+"id": 220,
+"ja": "げんざいの/あなたの　ステータス",
+"en": "Your present~status",
+"where": {
+"gold": [
+"12a12"
+],
+"silver": [
+"12a12"
+],
+"crystal": [
+"12665"
+]
+}
+},
+{
+"id": 221,
+"ja": "ひとやすみ　するとき/じょうたいを　きろく",
+"en": "Records how far~you got when~you take a break",
+"where": {
+"gold": [
+"12a22"
+],
+"silver": [
+"12a22"
+],
+"crystal": [
+"12675"
+]
+}
+},
+{
+"id": 222,
+"ja": "しあいのルール　など/いろいろ　へんこう",
+"en": "Changes match~rules and other~things",
+"where": {
+"gold": [
+"12a38"
+],
+"silver": [
+"12a38"
+],
+"crystal": [
+"1268b"
+]
+}
+},
+{
+"id": 223,
+"ja": "このメニューをとじる",
+"en": "Closes this menu",
+"where": {
+"gold": [
+"12a4d"
+],
+"silver": [
+"12a4d"
+],
+"crystal": [
+"126a0"
+]
+}
+},
+{
+"id": 224,
+"ja": "いまの　じょうたいで/ひょうしょう　される",
+"en": "You are honored~as you are now",
+"where": {
+"gold": [
+"12a58"
+],
+"silver": [
+"12a58"
+],
+"crystal": [
+"126ab"
+]
+}
+},
+{
+"id": 225,
+"ja": "あずかる",
+"en": "Take",
+"where": {
+"gold": [
+"12fb8"
+],
+"silver": [
+"12fb8"
+],
+"crystal": [
+"12c0b"
+]
+}
+},
+{
+"id": 226,
+"ja": "メールを　よむ",
+"en": "Read Mail",
+"where": {
+"gold": [
+"1318c"
+],
+"silver": [
+"1318c"
+],
+"crystal": [
+"12ddf"
+]
+}
+},
+{
+"id": 227,
+"ja": "メールを　とる",
+"en": "Take Mail",
+"where": {
+"gold": [
+"13194"
+],
+"silver": [
+"13194"
+],
+"crystal": [
+"12de7"
+]
+}
+},
+{
+"id": 228,
+"ja": "どこに　いどうしますか?",
+"en": "Move to where?",
+"where": {
+"gold": [
+"13584",
+"50480"
+],
+"silver": [
+"13584",
+"50480"
+],
+"crystal": [
+"131dd",
+"5050b"
+]
+}
+},
+{
+"id": 229,
+"ja": "ちか4かい",
+"en": "B4F",
+"where": {
+"gold": [
+"139c0"
+],
+"silver": [
+"139c0"
+],
+"crystal": [
+"13619"
+]
+}
+},
+{
+"id": 230,
+"ja": "ちか3かい",
+"en": "B3F",
+"where": {
+"gold": [
+"139c6"
+],
+"silver": [
+"139c6"
+],
+"crystal": [
+"1361f"
+]
+}
+},
+{
+"id": 231,
+"ja": "ちか2かい",
+"en": "B2F",
+"where": {
+"gold": [
+"139cc"
+],
+"silver": [
+"139cc"
+],
+"crystal": [
+"13625"
+]
+}
+},
+{
+"id": 232,
+"ja": "ちか1かい",
+"en": "B1F",
+"where": {
+"gold": [
+"139d2"
+],
+"silver": [
+"139d2"
+],
+"crystal": [
+"1362b"
+]
+}
+},
+{
+"id": 233,
+"ja": "1かい",
+"en": "1F",
+"where": {
+"gold": [
+"139d4",
+"139d8",
+"13a02"
+],
+"silver": [
+"139d4",
+"139d8",
+"13a02"
+],
+"crystal": [
+"1362d",
+"13631",
+"1365b"
+]
+}
+},
+{
+"id": 234,
+"ja": "2かい",
+"en": "2F",
+"where": {
+"gold": [
+"139ce",
+"139dc"
+],
+"silver": [
+"139ce",
+"139dc"
+],
+"crystal": [
+"13627",
+"13635"
+]
+}
+},
+{
+"id": 235,
+"ja": "3かい",
+"en": "3F",
+"where": {
+"gold": [
+"139c8",
+"139e0"
+],
+"silver": [
+"139c8",
+"139e0"
+],
+"crystal": [
+"13621",
+"13639"
+]
+}
+},
+{
+"id": 236,
+"ja": "4かい",
+"en": "4F",
+"where": {
+"gold": [
+"139c2",
+"139e4"
+],
+"silver": [
+"139c2",
+"139e4"
+],
+"crystal": [
+"1361b",
+"1363d"
+]
+}
+},
+{
+"id": 237,
+"ja": "5かい",
+"en": "5F",
+"where": {
+"gold": [
+"139e8"
+],
+"silver": [
+"139e8"
+],
+"crystal": [
+"13641"
+]
+}
+},
+{
+"id": 238,
+"ja": "6かい",
+"en": "6F",
+"where": {
+"gold": [
+"139ec"
+],
+"silver": [
+"139ec"
+],
+"crystal": [
+"13645"
+]
+}
+},
+{
+"id": 239,
+"ja": "7かい",
+"en": "7F",
+"where": {
+"gold": [
+"139f0"
+],
+"silver": [
+"139f0"
+],
+"crystal": [
+"13649"
+]
+}
+},
+{
+"id": 240,
+"ja": "8かい",
+"en": "8F",
+"where": {
+"gold": [
+"139f4"
+],
+"silver": [
+"139f4"
+],
+"crystal": [
+"1364d"
+]
+}
+},
+{
+"id": 241,
+"ja": "9かい",
+"en": "9F",
+"where": {
+"gold": [
+"139f8"
+],
+"silver": [
+"139f8"
+],
+"crystal": [
+"13651"
+]
+}
+},
+{
+"id": 242,
+"ja": "10かい",
+"en": "10F",
+"where": {
+"gold": [
+"139fc"
+],
+"silver": [
+"139fc"
+],
+"crystal": [
+"13655"
+]
+}
+},
+{
+"id": 243,
+"ja": "11かい",
+"en": "11F",
+"where": {
+"gold": [
+"13a01"
+],
+"silver": [
+"13a01"
+],
+"crystal": [
+"1365a"
+]
+}
+},
+{
+"id": 244,
+"ja": "おくじょう",
+"en": "Rooftop",
+"where": {
+"gold": [
+"13a06"
+],
+"silver": [
+"13a06"
+],
+"crystal": [
+"1365f"
+]
+}
+},
+{
+"id": 245,
+"ja": "の　パソコン",
+"en": "'s PC",
+"where": {
+"gold": [
+"1583f",
+"15846",
+"1584e"
+],
+"silver": [
+"1583f",
+"15846",
+"1584e"
+],
+"crystal": [
+"15696",
+"1569d",
+"156a5"
+]
+}
+},
+{
+"id": 246,
+"ja": "マサキの　パソコン",
+"en": "Masaki's PC",
+"where": {
+"gold": [
+"15843"
+],
+"silver": [
+"15843"
+],
+"crystal": [
+"1569a"
+]
+}
+},
+{
+"id": 247,
+"ja": "オーキドの　パソコン",
+"en": "Okido's PC",
+"where": {
+"gold": [
+"1584a"
+],
+"silver": [
+"1584a"
+],
+"crystal": [
+"156a1"
+]
+}
+},
+{
+"id": 248,
+"ja": "でんどういリ",
+"en": "Hall of Fame",
+"where": {
+"gold": [
+"15852",
+"8689a"
+],
+"silver": [
+"15852",
+"8689a"
+],
+"crystal": [
+"156a9",
+"868c9"
+]
+}
+},
+{
+"id": 249,
+"ja": "スイッチを　きる",
+"en": "Switch Off",
+"where": {
+"gold": [
+"15859",
+"159ed"
+],
+"silver": [
+"15859",
+"159ed"
+],
+"crystal": [
+"156b0",
+"15844"
+]
+}
+},
+{
+"id": 250,
+"ja": "どうぐを　ひきだす",
+"en": "Take Items",
+"where": {
+"gold": [
+"159c2"
+],
+"silver": [
+"159c2"
+],
+"crystal": [
+"15819"
+]
+}
+},
+{
+"id": 251,
+"ja": "どうぐを　あずける",
+"en": "Leave Items",
+"where": {
+"gold": [
+"159cc"
+],
+"silver": [
+"159cc"
+],
+"crystal": [
+"15823"
+]
+}
+},
+{
+"id": 252,
+"ja": "どうぐを　すてる",
+"en": "Throw Out Items",
+"where": {
+"gold": [
+"159d6"
+],
+"silver": [
+"159d6"
+],
+"crystal": [
+"1582d"
+]
+}
+},
+{
+"id": 253,
+"ja": "メールボックス",
+"en": "Mail Box",
+"where": {
+"gold": [
+"159df"
+],
+"silver": [
+"159df"
+],
+"crystal": [
+"15836"
+]
+}
+},
+{
+"id": 254,
+"ja": "もようがえ",
+"en": "Redecorate",
+"where": {
+"gold": [
+"159e7"
+],
+"silver": [
+"159e7"
+],
+"crystal": [
+"1583e"
+]
+}
+},
+{
+"id": 255,
+"ja": "せつぞくをきる",
+"en": "Disconnect",
+"where": {
+"gold": [
+"159f6"
+],
+"silver": [
+"159f6"
+],
+"crystal": [
+"1584d"
+]
+}
+},
+{
+"id": 256,
+"ja": "かいに　きた",
+"en": "I came to buy",
+"where": {
+"gold": [
+"16452"
+],
+"silver": [
+"16452"
+],
+"crystal": [
+"1632b"
+]
+}
+},
+{
+"id": 257,
+"ja": "うリに　きた",
+"en": "I came to sell",
+"where": {
+"gold": [
+"16459"
+],
+"silver": [
+"16459"
+],
+"crystal": [
+"16332"
+]
+}
+},
+{
+"id": 258,
+"ja": "なんでも　ないです",
+"en": "It's nothing",
+"where": {
+"gold": [
+"16460"
+],
+"silver": [
+"16460"
+],
+"crystal": [
+"16339"
+]
+}
+},
+{
+"id": 259,
+"ja": "あずけている　きんがく",
+"en": "Money saved",
+"where": {
+"gold": [
+"16c96"
+],
+"silver": [
+"16c96"
+],
+"crystal": [
+"16b6f"
+]
+}
+},
+{
+"id": 260,
+"ja": "ひきだす　きんがく",
+"en": "Amount to take",
+"where": {
+"gold": [
+"16ca2"
+],
+"silver": [
+"16ca2"
+],
+"crystal": [
+"16b7b"
+]
+}
+},
+{
+"id": 261,
+"ja": "あずける　きんがく",
+"en": "Amount to save",
+"where": {
+"gold": [
+"16cac"
+],
+"silver": [
+"16cac"
+],
+"crystal": [
+"16b85"
+]
+}
+},
+{
+"id": 262,
+"ja": "もっている　きんがく",
+"en": "Money held",
+"where": {
+"gold": [
+"16cb6"
+],
+"silver": [
+"16cb6"
+],
+"crystal": [
+"16b8f"
+]
+}
+},
+{
+"id": 263,
+"ja": "ひきだす",
+"bank": 5,
+"en": "Take",
+"where": {
+"gold": [
+"159c7",
+"16ccb"
+],
+"silver": [
+"159c7",
+"16ccb"
+],
+"crystal": [
+"1581e",
+"16ba4"
+]
+}
+},
+{
+"id": 264,
+"ja": "あずける",
+"bank": 5,
+"en": "Save",
+"where": {
+"gold": [
+"159d1",
+"16cd0"
+],
+"silver": [
+"159d1",
+"16cd0"
+],
+"crystal": [
+"15828",
+"16ba9"
+]
+}
+},
+{
+"id": 265,
+"ja": "あずける",
+"bank": 56,
+"en": "Leave",
+"where": {
+"gold": [
+"e2d6c"
+],
+"silver": [
+"e2d6c"
+],
+"crystal": [
+"e2d74"
+]
+}
+},
+{
+"id": 266,
+"ja": "へんこう",
+"en": "Change",
+"where": {
+"gold": [
+"12a48",
+"16cd5"
+],
+"silver": [
+"12a48",
+"16cd5"
+],
+"crystal": [
+"1269b",
+"16bae",
+"4ae85"
+]
+}
+},
+{
+"id": 267,
+"ja": "アルフの　いせき　　きねん　スタンプ",
+"en": "Ruins of Alph Memorial Stamp",
+"where": {
+"gold": [
+"17652"
+],
+"silver": [
+"17652"
+],
+"crystal": [
+"17558"
+]
+}
+},
+{
+"id": 268,
+"ja": "どうしますか?",
+"en": "What will you do?",
+"where": {
+"gold": [
+"13589",
+"17665",
+"50485",
+"e3c27"
+],
+"silver": [
+"13589",
+"17665",
+"50485",
+"e3c27"
+],
+"crystal": [
+"131e2",
+"1756b",
+"50510",
+"e3c2e"
+]
+}
+},
+{
+"id": 269,
+"ja": "つぎ",
+"en": "Next",
+"where": {
+"crystal": [
+"11c8aa"
+]
+}
+},
+{
+"id": 270,
+"ja": "くうはく",
+"en": "Blank",
+"where": {
+"gold": [
+"17690"
+],
+"silver": [
+"17690"
+],
+"crystal": [
+"17596"
+]
+}
+},
+{
+"id": 271,
+"ja": "コイン",
+"bank": 9,
+"en": "Coins",
+"where": {
+"gold": [
+"24aca"
+],
+"silver": [
+"24aca"
+],
+"crystal": [
+"24ba2"
+]
+}
+},
+{
+"id": 272,
+"ja": "コイン",
+"bank": 39,
+"en": "Coins",
+"where": {
+"gold": [
+"9f05d"
+],
+"silver": [
+"9f05d"
+]
+}
+},
+{
+"id": 273,
+"ja": "コイン",
+"bank": 56,
+"en": "Coins",
+"where": {
+"gold": [
+"e0cca"
+],
+"silver": [
+"e0cca"
+],
+"crystal": [
+"e0cc8"
+]
+}
+},
+{
+"id": 274,
+"ja": "まい",
+"bank": 9,
+"en": "_",
+"where": {
+"gold": [
+"24ace"
+],
+"silver": [
+"24ace"
+],
+"crystal": [
+"24ba6"
+]
+}
+},
+{
+"id": 275,
+"ja": "ボール　　　こ",
+"en": "Balls",
+"where": {
+"gold": [
+"24b16",
+"24b85"
+],
+"silver": [
+"24b16",
+"24b85"
+],
+"crystal": [
+"24bee",
+"24c5d"
+]
+}
+},
+{
+"id": 276,
+"ja": "ほかく　",
+"en": "Caught_",
+"where": {
+"gold": [
+"24b8d"
+],
+"silver": [
+"24b8d"
+],
+"crystal": [
+"24c65"
+]
+}
+},
+{
+"id": 277,
+"ja": "のこリ　　　こ",
+"en": "Left",
+"where": {
+"gold": [
+"24b92"
+],
+"silver": [
+"24b92"
+],
+"crystal": [
+"24c6a"
+]
+}
+},
+{
+"id": 278,
+"ja": "なし",
+"en": "None",
+"where": {
+"gold": [
+"24b9a",
+"40e8a",
+"510a2",
+"e3cae"
+],
+"silver": [
+"24b9a",
+"40e8a",
+"510a2",
+"e3cae"
+],
+"crystal": [
+"24c72",
+"40e8a",
+"4e034",
+"e3cb5"
+]
+}
+},
+{
+"id": 279,
+"ja": "レべル",
+"en": "Level",
+"where": {
+"gold": [
+"24b9d",
+"3b775"
+],
+"silver": [
+"24b9d",
+"3b775"
+],
+"crystal": [
+"24c75",
+"67837",
+"67875",
+"80b5d",
+"feda8",
+"11ddf5"
+]
+}
+},
+{
+"id": 280,
+"ja": "ならびかえ",
+"en": "Reorder",
+"where": {
+"gold": [
+"24c37"
+],
+"silver": [
+"24c37"
+],
+"crystal": [
+"24ccb"
+]
+}
+},
+{
+"id": 281,
+"ja": "もちもの",
+"en": "Held Item",
+"where": {
+"gold": [
+"24c3d",
+"5109d"
+],
+"silver": [
+"24c3d",
+"5109d"
+],
+"crystal": [
+"24cd1",
+"4e02f"
+]
+}
+},
+{
+"id": 282,
+"ja": "もどる",
+"en": "Return",
+"where": {
+"gold": [
+"24c42",
+"e3eb9"
+],
+"silver": [
+"24c42",
+"e3eb9"
+],
+"crystal": [
+"24cd6",
+"49fa6",
+"4a1cb",
+"4a315",
+"4a5da",
+"4ad9c",
+"4adb4",
+"4b907",
+"4b91f",
+"8a29f",
+"e3ec0",
+"1f42b3",
+"1f437b",
+"1f47b7",
+"1f48b6",
+"1f50a3",
+"1f51a2",
+"1f572e",
+"1f589f",
+"1f596c",
+"1f5e66",
+"1f5f33",
+"1f81f7",
+"1f82c4"
+]
+}
+},
+{
+"id": 283,
+"ja": "つかえるわざ",
+"en": "Usable Move",
+"where": {
+"gold": [
+"24c46"
+],
+"silver": [
+"24c46"
+],
+"crystal": [
+"24cda"
+]
+}
+},
+{
+"id": 284,
+"ja": "メール",
+"bank": 9,
+"en": "Mail",
+"where": {
+"gold": [
+"24c4d"
+],
+"silver": [
+"24c4d"
+],
+"crystal": [
+"24ce1"
+]
+}
+},
+{
+"id": 285,
+"ja": "エラー!",
+"en": "Error!",
+"where": {
+"gold": [
+"24c51"
+],
+"silver": [
+"24c51"
+],
+"crystal": [
+"24ce5"
+]
+}
+},
+{
+"id": 286,
+"ja": "いれかえる",
+"en": "Switch",
+"where": {
+"gold": [
+"24e5b"
+],
+"silver": [
+"24e5b"
+],
+"crystal": [
+"24eef",
+"100d92"
+]
+}
+},
+{
+"id": 287,
+"ja": "つよさをみる",
+"en": "See Status",
+"where": {
+"gold": [
+"24c30",
+"24e61"
+],
+"silver": [
+"24c30",
+"24e61"
+],
+"crystal": [
+"24cc4",
+"24ef5",
+"100d98"
+]
+}
+},
+{
+"id": 288,
+"ja": "キャンセル",
+"en": "Cancel",
+"where": {
+"gold": [
+"24e68"
+],
+"silver": [
+"24e68"
+],
+"crystal": [
+"24efc",
+"100d9f"
+]
+}
+},
+{
+"id": 289,
+"ja": "たたかう",
+"en": "Fight",
+"where": {
+"gold": [
+"24ea8",
+"24f04"
+],
+"silver": [
+"24ea8",
+"24f04"
+],
+"crystal": [
+"24f4d",
+"24fa9"
+]
+}
+},
+{
+"id": 290,
+"ja": "にげる",
+"en": "Run",
+"where": {
+"gold": [
+"24eb4",
+"24ee2",
+"24f15"
+],
+"silver": [
+"24eb4",
+"24ee2",
+"24f15"
+],
+"crystal": [
+"24f59",
+"24f87",
+"24fba"
+]
+}
+},
+{
+"id": 291,
+"ja": "サファリボール×　　",
+"en": "Safari Balls×",
+"where": {
+"gold": [
+"24ec9"
+],
+"silver": [
+"24ec9"
+],
+"crystal": [
+"24f6e"
+]
+}
+},
+{
+"id": 292,
+"ja": "エサをなげる",
+"en": "Throw Bait",
+"where": {
+"gold": [
+"24ed4"
+],
+"silver": [
+"24ed4"
+],
+"crystal": [
+"24f79"
+]
+}
+},
+{
+"id": 293,
+"ja": "いしをなげる",
+"en": "Throw Rock",
+"where": {
+"gold": [
+"24edb"
+],
+"silver": [
+"24edb"
+],
+"crystal": [
+"24f80"
+]
+}
+},
+{
+"id": 294,
+"ja": "パークボール×　　",
+"en": "Park Balls×",
+"where": {
+"gold": [
+"24f09"
+],
+"silver": [
+"24f09"
+],
+"crystal": [
+"24fae"
+]
+}
+},
+{
+"id": 295,
+"ja": "／のなまえ／//おこづかい",
+"en": "÷Name÷//Pocket Money",
+"where": {
+"gold": [
+"25252"
+],
+"silver": [
+"25252"
+]
+}
+},
+{
+"id": 296,
+"ja": "ポケモンずかん/プレイじかん",
+"en": "Pokémon Encyclopedia/Play Time",
+"where": {
+"gold": [
+"252bc"
+],
+"silver": [
+"252bc"
+],
+"crystal": [
+"25364"
+]
+}
+},
+{
+"id": 297,
+"ja": "ひき",
+"en": "_",
+"where": {
+"gold": [
+"252c8"
+],
+"silver": [
+"252c8"
+],
+"crystal": [
+"25370"
+]
+}
+},
+{
+"id": 298,
+"ja": "はちうえ",
+"en": "Potted Plant",
+"where": {
+"gold": [
+"26cc5"
+],
+"silver": [
+"26cc5"
+],
+"crystal": [
+"26aed"
+]
+}
+},
+{
+"id": 299,
+"ja": "ポスター",
+"en": "Poster",
+"where": {
+"gold": [
+"26cca",
+"270e7"
+],
+"silver": [
+"26cca",
+"270e7"
+],
+"crystal": [
+"26af2",
+"26f0f"
+]
+}
+},
+{
+"id": 300,
+"ja": "ゲームき",
+"en": "Game Console",
+"where": {
+"gold": [
+"26ccf"
+],
+"silver": [
+"26ccf"
+],
+"crystal": [
+"26af7"
+]
+}
+},
+{
+"id": 301,
+"ja": "おきもの",
+"en": "Ornament",
+"where": {
+"gold": [
+"26cd4"
+],
+"silver": [
+"26cd4"
+],
+"crystal": [
+"26afc"
+]
+}
+},
+{
+"id": 302,
+"ja": "おっきなぬいぐるみ",
+"en": "Big Stuffed Toy",
+"where": {
+"gold": [
+"26cd9"
+],
+"silver": [
+"26cd9"
+],
+"crystal": [
+"26b01"
+]
+}
+},
+{
+"id": 303,
+"ja": "おわる",
+"en": "Finish",
+"where": {
+"gold": [
+"26ce3",
+"2e0e3",
+"2e42e"
+],
+"silver": [
+"26ce3",
+"2e0e3",
+"2e42e"
+],
+"crystal": [
+"26b0b",
+"2e134",
+"2e47f"
+]
+}
+},
+{
+"id": 304,
+"ja": "かたづける",
+"en": "Put Away",
+"where": {
+"gold": [
+"2707d"
+],
+"silver": [
+"2707d"
+],
+"crystal": [
+"26ea5"
+]
+}
+},
+{
+"id": 305,
+"ja": "リっぱなしょくぶつ",
+"en": "Splendid Plant",
+"where": {
+"gold": [
+"27083"
+],
+"silver": [
+"27083"
+],
+"crystal": [
+"26eab"
+]
+}
+},
+{
+"id": 306,
+"ja": "なんごくしょくぶつ",
+"en": "Tropical Plant",
+"where": {
+"gold": [
+"2708d"
+],
+"silver": [
+"2708d"
+],
+"crystal": [
+"26eb5"
+]
+}
+},
+{
+"id": 307,
+"ja": "おっきなしょくぶつ",
+"en": "Big Plant",
+"where": {
+"gold": [
+"27097"
+],
+"silver": [
+"27097"
+],
+"crystal": [
+"26ebf"
+]
+}
+},
+{
+"id": 308,
+"ja": "タウンマップ",
+"en": "Town Map",
+"where": {
+"gold": [
+"270a1"
+],
+"silver": [
+"270a1"
+],
+"crystal": [
+"26ec9"
+]
+}
+},
+{
+"id": 309,
+"ja": "ファミコン",
+"en": "Famicom",
+"where": {
+"gold": [
+"270a8"
+],
+"silver": [
+"270a8"
+],
+"crystal": [
+"26ed0"
+]
+}
+},
+{
+"id": 310,
+"ja": "スーファミ",
+"en": "Super Famicom",
+"where": {
+"gold": [
+"270ae"
+],
+"silver": [
+"270ae"
+],
+"crystal": [
+"26ed6"
+]
+}
+},
+{
+"id": 311,
+"ja": "ロクヨン",
+"en": "N64",
+"where": {
+"gold": [
+"270b4"
+],
+"silver": [
+"270b4"
+],
+"crystal": [
+"26edc"
+]
+}
+},
+{
+"id": 312,
+"ja": "バーチャルボーイ",
+"en": "Virtual Boy",
+"where": {
+"gold": [
+"270b9"
+],
+"silver": [
+"270b9"
+],
+"crystal": [
+"26ee1"
+]
+}
+},
+{
+"id": 313,
+"ja": "きんのトロフィ",
+"en": "Gold Trophy",
+"where": {
+"gold": [
+"270c2"
+],
+"silver": [
+"270c2"
+],
+"crystal": [
+"26eea"
+]
+}
+},
+{
+"id": 314,
+"ja": "ぎんのトロフィ",
+"en": "Silver Trophy",
+"where": {
+"gold": [
+"270ca"
+],
+"silver": [
+"270ca"
+],
+"crystal": [
+"26ef2"
+]
+}
+},
+{
+"id": 315,
+"ja": "なみピカぬいぐるみ",
+"en": "Surf-Pika Toy",
+"where": {
+"gold": [
+"270d2"
+],
+"silver": [
+"270d2"
+],
+"crystal": [
+"26efa"
+]
+}
+},
+{
+"id": 316,
+"ja": "べッド",
+"en": "_Bed",
+"where": {
+"gold": [
+"26cbb",
+"270dc"
+],
+"silver": [
+"26cbb",
+"270dc"
+],
+"crystal": [
+"26ae3",
+"26f04"
+]
+}
+},
+{
+"id": 317,
+"ja": "じゅうたん",
+"en": "_Carpet",
+"where": {
+"gold": [
+"26cbf",
+"270e0"
+],
+"silver": [
+"26cbf",
+"270e0"
+],
+"crystal": [
+"26ae7",
+"26f08"
+]
+}
+},
+{
+"id": 318,
+"ja": "のポスター",
+"en": "_Poster",
+"where": {
+"gold": [
+"270e6"
+],
+"silver": [
+"270e6"
+],
+"crystal": [
+"26f0e"
+]
+}
+},
+{
+"id": 319,
+"ja": "ぬいぐるみ",
+"en": "_Stuffed Toy",
+"where": {
+"gold": [
+"26cdd",
+"270d6",
+"270ec"
+],
+"silver": [
+"26cdd",
+"270d6",
+"270ec"
+],
+"crystal": [
+"26b05",
+"26efe",
+"26f14"
+]
+}
+},
+{
+"id": 320,
+"ja": "おっきな",
+"en": "Big_",
+"where": {
+"gold": [
+"270f2"
+],
+"silver": [
+"270f2"
+],
+"crystal": [
+"26f1a"
+]
+}
+},
+{
+"id": 321,
+"ja": "ふかふか",
+"en": "Fluffy",
+"where": {
+"gold": [
+"270f7"
+],
+"silver": [
+"270f7"
+],
+"crystal": [
+"26f1f"
+]
+}
+},
+{
+"id": 322,
+"ja": "ピカチュウ",
+"en": "@Pikachu",
+"where": {
+"gold": [
+"270fc"
+],
+"silver": [
+"270fc"
+],
+"crystal": [
+"26f24"
+]
+}
+},
+{
+"id": 323,
+"ja": "ももいろ",
+"en": "Pink",
+"where": {
+"gold": [
+"27102"
+],
+"silver": [
+"27102"
+],
+"crystal": [
+"26f2a"
+]
+}
+},
+{
+"id": 324,
+"ja": "みずたま",
+"en": "Polka-Dot",
+"where": {
+"gold": [
+"27107"
+],
+"silver": [
+"27107"
+],
+"crystal": [
+"26f2f"
+]
+}
+},
+{
+"id": 325,
+"ja": "まっかな",
+"en": "Bright Red",
+"where": {
+"gold": [
+"2710c"
+],
+"silver": [
+"2710c"
+],
+"crystal": [
+"26f34"
+]
+}
+},
+{
+"id": 326,
+"ja": "みずいろ",
+"en": "Light Blue",
+"where": {
+"gold": [
+"27111"
+],
+"silver": [
+"27111"
+],
+"crystal": [
+"26f39"
+]
+}
+},
+{
+"id": 327,
+"ja": "きいろの",
+"en": "Yellow",
+"where": {
+"gold": [
+"27116"
+],
+"silver": [
+"27116"
+],
+"crystal": [
+"26f3e"
+]
+}
+},
+{
+"id": 328,
+"ja": "みどリの",
+"en": "Green",
+"where": {
+"gold": [
+"2711b"
+],
+"silver": [
+"2711b"
+],
+"crystal": [
+"26f43"
+]
+}
+},
+{
+"id": 329,
+"ja": "みぎがわ",
+"en": "Right Side",
+"where": {
+"gold": [
+"27373"
+],
+"silver": [
+"27373"
+],
+"crystal": [
+"2719b"
+]
+}
+},
+{
+"id": 330,
+"ja": "ひだリがわ",
+"en": "Left Side",
+"where": {
+"gold": [
+"27378"
+],
+"silver": [
+"27378"
+],
+"crystal": [
+"271a0"
+]
+}
+},
+{
+"id": 331,
+"ja": "つうしんじゅんびちゅう!",
+"en": "Preparing link!",
+"where": {
+"gold": [
+"2839e"
+],
+"silver": [
+"2839e"
+],
+"crystal": [
+"283dd"
+]
+}
+},
+{
+"id": 332,
+"ja": "ステータスをみる　　こうかんにだす",
+"en": "Status    Trade",
+"where": {
+"gold": [
+"28993"
+],
+"silver": [
+"28993"
+],
+"crystal": [
+"28a25",
+"102853"
+]
+}
+},
+{
+"id": 333,
+"ja": "こうかんちゅうし",
+"en": "Cancel Trade",
+"where": {
+"gold": [
+"28a38"
+],
+"silver": [
+"28a38"
+],
+"crystal": [
+"28ae5",
+"102e95",
+"16d68f"
+]
+}
+},
+{
+"id": 334,
+"ja": "こうかん/やめる",
+"en": "Trade/Quit",
+"where": {
+"gold": [
+"28d49"
+],
+"silver": [
+"28d49"
+],
+"crystal": [
+"28e3b",
+"102a77"
+]
+}
+},
+{
+"id": 335,
+"ja": "こうかんしゅうリょう!",
+"en": "Trade complete!",
+"where": {
+"gold": [
+"28d69"
+],
+"silver": [
+"28d69"
+],
+"crystal": [
+"28e5b",
+"102f92"
+]
+}
+},
+{
+"id": 336,
+"ja": "ざんねんながら/こうかんは　キャンセルされました",
+"en": "Unfortunately,~the trade was~canceled.",
+"where": {
+"gold": [
+"28d75"
+],
+"silver": [
+"28d75"
+],
+"crystal": [
+"28e67",
+"102f4f"
+]
+}
+},
+{
+"id": 337,
+"ja": "タマゴ/おや／?????/』・．?????",
+"en": "Egg~Parent÷?????~ID No.?????",
+"where": {
+"gold": [
+"29426"
+],
+"silver": [
+"29426"
+],
+"crystal": [
+"29542",
+"108a1d"
+]
+}
+},
+{
+"id": 338,
+"ja": "ゲーフリ",
+"en": "GameFreak",
+"where": {
+"gold": [
+"29769"
+],
+"silver": [
+"29769"
+],
+"crystal": [
+"298a6",
+"108d62"
+]
+}
+},
+{
+"id": 339,
+"ja": "クリーチャ",
+"bank": 10,
+"en": "Creatures",
+"where": {
+"gold": [
+"29772"
+],
+"silver": [
+"29772"
+],
+"crystal": [
+"298af"
+]
+}
+},
+{
+"id": 340,
+"ja": "クリーチャ",
+"bank": 66,
+"en": "Creatures",
+"where": {
+"crystal": [
+"108d71"
+]
+}
+},
+{
+"id": 341,
+"ja": "エーボタンを　おすと/つうしんが　おこなわれるよ!/ビーボタンを　おすと/つうしんを　ちゅうし　します",
+"en": "Press the A Button~to communicate!/Press the B Button~to cancel.",
+"where": {
+"gold": [
+"29f68"
+],
+"silver": [
+"29f68"
+],
+"crystal": [
+"1049b9",
+"105766"
+]
+}
+},
+{
+"id": 342,
+"ja": "が　/が　<DEX>",
+"en": "?",
+"where": {}
+},
+{
+"id": 343,
+"ja": "めいれいをむしして",
+"en": "ignores orders",
+"where": {
+"gold": [
+"345a5"
+],
+"silver": [
+"345a5"
+],
+"crystal": [
+"105e8a"
+]
+}
+},
+{
+"id": 344,
+"ja": "とくしゅこうげき",
+"en": "Special attack",
+"where": {
+"gold": [
+"365eb"
+],
+"silver": [
+"365eb"
+],
+"crystal": [
+"364d0"
+]
+}
+},
+{
+"id": 345,
+"ja": "とくしゅぼうぎょ",
+"en": "Special defense",
+"where": {
+"gold": [
+"365f1"
+],
+"silver": [
+"365f1"
+],
+"crystal": [
+"364d6"
+]
+}
+},
+{
+"id": 346,
+"ja": "めいちゅうリつ",
+"en": "accuracy",
+"where": {
+"gold": [
+"365fa"
+],
+"silver": [
+"365fa"
+],
+"crystal": [
+"364df"
+]
+}
+},
+{
+"id": 347,
+"ja": "かいひリつ",
+"en": "evasion",
+"where": {
+"gold": [
+"36602"
+],
+"silver": [
+"36602"
+],
+"crystal": [
+"364e7"
+]
+}
+},
+{
+"id": 348,
+"ja": "のうリょく",
+"en": "abilities",
+"where": {
+"gold": [
+"f2d7",
+"36608"
+],
+"silver": [
+"f2d7",
+"36608"
+],
+"crystal": [
+"f221",
+"364ed"
+]
+}
+},
+{
+"id": 349,
+"ja": "てき",
+"bank": 15,
+"en": "Foe",
+"where": {
+"gold": [
+"3cb21"
+],
+"silver": [
+"3cb21"
+],
+"crystal": [
+"3cb78"
+]
+}
+},
+{
+"id": 350,
+"ja": "どのわざを/ものまねする?",
+"en": "Which move will~you mimic?",
+"where": {
+"gold": [
+"3e456"
+],
+"silver": [
+"3e456"
+],
+"crystal": [
+"3e61e"
+]
+}
+},
+{
+"id": 351,
+"ja": "わざタイプ",
+"en": "Move Type",
+"where": {
+"gold": [
+"3e5f2"
+],
+"silver": [
+"3e5f2"
+],
+"crystal": [
+"3e768"
+]
+}
+},
+{
+"id": 352,
+"ja": "あなたの　まけ",
+"en": "You lose",
+"where": {
+"gold": [
+"3f5d0"
+],
+"silver": [
+"3f5d0"
+],
+"crystal": [
+"3f849"
+]
+}
+},
+{
+"id": 353,
+"ja": "　　ひきわけ",
+"en": "__Draw",
+"where": {
+"gold": [
+"3f5d7",
+"3f709"
+],
+"silver": [
+"3f5d7",
+"3f709"
+],
+"crystal": [
+"3f850",
+"3f9aa"
+]
+}
+},
+{
+"id": 354,
+"ja": "の　たいせん　せいせき",
+"en": ": Match Record",
+"where": {
+"gold": [
+"3f6f7"
+],
+"silver": [
+"3f6f7"
+],
+"crystal": [
+"3f998"
+]
+}
+},
+{
+"id": 355,
+"ja": "かち　　　まけ　　ひきわけ",
+"en": "Won    Lost   Drawn",
+"where": {
+"gold": [
+"3f702"
+],
+"silver": [
+"3f702"
+],
+"crystal": [
+"3f9a3"
+]
+}
+},
+{
+"id": 356,
+"ja": "みつけたか",
+"en": "Seen",
+"where": {
+"gold": [
+"406cb"
+],
+"silver": [
+"406cb"
+],
+"crystal": [
+"406cb"
+]
+}
+},
+{
+"id": 357,
+"ja": "つかまえたか",
+"en": "Caught",
+"where": {
+"gold": [
+"406d2"
+],
+"silver": [
+"406d2"
+],
+"crystal": [
+"406d2"
+]
+}
+},
+{
+"id": 358,
+"ja": "アンノーン　ずかん",
+"en": "@Unknown Encyclopedia",
+"where": {
+"gold": [
+"407c8"
+],
+"silver": [
+"407c8"
+],
+"crystal": [
+"407c8"
+]
+}
+},
+{
+"id": 359,
+"ja": "けんさくタイプ　1/けんさくタイプ　2",
+"en": "Search Type 1/Search Type 2",
+"where": {
+"gold": [
+"4081a"
+],
+"silver": [
+"4081a"
+],
+"crystal": [
+"4081a"
+]
+}
+},
+{
+"id": 360,
+"ja": "けんさく　スタート!!/やっぱリ　やめる",
+"en": "Start Search!!/Never Mind",
+"where": {
+"gold": [
+"4082e"
+],
+"silver": [
+"4082e"
+],
+"crystal": [
+"4082e"
+]
+}
+},
+{
+"id": 361,
+"ja": "けんさく　けっか/　　タイプ/　　　　しゅるい　みつかった!",
+"en": "Search Results/_/_______kinds found!",
+"where": {
+"gold": [
+"408a5"
+],
+"silver": [
+"408a5"
+],
+"crystal": [
+"408a5"
+]
+}
+},
+{
+"id": 362,
+"ja": "ポケモンの　しんかけい　を/きじゅん　に　ひょうじ　します",
+"en": "Shows Pokémon by~their evolutions",
+"where": {
+"gold": [
+"40d51"
+],
+"silver": [
+"40d51"
+],
+"crystal": [
+"40d51"
+]
+}
+},
+{
+"id": 363,
+"ja": "ポケモンを　せいしき　な/ばんごうじゅん　に　ひょうじ　します",
+"en": "Shows Pokémon in~official number~order",
+"where": {
+"gold": [
+"40d6b"
+],
+"silver": [
+"40d6b"
+],
+"crystal": [
+"40d6b"
+]
+}
+},
+{
+"id": 364,
+"ja": "ポケモンを　アイウエオ　の/じゅんばん　で　ひょうじ　します",
+"en": "Shows Pokémon in~alphabetical~order",
+"where": {
+"gold": [
+"40d87"
+],
+"silver": [
+"40d87"
+],
+"crystal": [
+"40d87"
+]
+}
+},
+{
+"id": 365,
+"ja": "つかまえた　じゅんばんで/アンノーンが　きろく　されます",
+"en": "Records @Unknown~in the order you~caught them",
+"where": {
+"gold": [
+"40da2"
+],
+"silver": [
+"40da2"
+],
+"crystal": [
+"40da2"
+]
+}
+},
+{
+"id": 366,
+"ja": "モード　を/きリかえています!!",
+"en": "Changing modes!!",
+"where": {
+"gold": [
+"40de8"
+],
+"silver": [
+"40de8"
+],
+"crystal": [
+"40de8"
+]
+}
+},
+{
+"id": 367,
+"ja": "ずかんの　なかに　その　タイプは/みつからなかった…………",
+"en": "That type was not~found in the~Encyclopedia......",
+"where": {
+"gold": [
+"40f84"
+],
+"silver": [
+"40f84"
+],
+"crystal": [
+"40f84"
+]
+}
+},
+{
+"id": 368,
+"ja": "ないようを　よむ",
+"en": "Read It",
+"where": {
+"gold": [
+"47f8d"
+],
+"silver": [
+"47f4f"
+],
+"crystal": [
+"47e0b"
+]
+}
+},
+{
+"id": 369,
+"ja": "リュックに　もどす",
+"en": "Put in Rucksack",
+"where": {
+"gold": [
+"47f95"
+],
+"silver": [
+"47f57"
+],
+"crystal": [
+"47e13"
+]
+}
+},
+{
+"id": 370,
+"ja": "ポケモンに　もたせる",
+"en": "Give to Pokémon",
+"where": {
+"gold": [
+"2ce47",
+"2cfee",
+"2d007",
+"2d024",
+"2d043",
+"2d061",
+"2d07f",
+"2d09c",
+"2d0b4",
+"2d0cb",
+"47f9f"
+],
+"silver": [
+"2ce47",
+"2cfee",
+"2d007",
+"2d024",
+"2d043",
+"2d061",
+"2d07f",
+"2d09c",
+"2d0b4",
+"2d0cb",
+"47f61"
+],
+"crystal": [
+"2ce8d",
+"2d034",
+"2d04d",
+"2d06a",
+"2d089",
+"2d0a7",
+"2d0c5",
+"2d0e2",
+"2d0fa",
+"2d111",
+"47e1d"
+]
+}
+},
+{
+"id": 371,
+"ja": "おぼえられない",
+"en": "Not able",
+"where": {
+"gold": [
+"50223",
+"fda7e"
+],
+"silver": [
+"50223",
+"fda7e"
+],
+"crystal": [
+"50225",
+"81987"
+]
+}
+},
+{
+"id": 372,
+"ja": "つかえない",
+"en": "Not able",
+"where": {
+"gold": [
+"502a4"
+],
+"silver": [
+"502a4"
+],
+"crystal": [
+"502a6"
+]
+}
+},
+{
+"id": 373,
+"ja": "ポケモンを　えらんで　ください",
+"en": "Choose a Pokémon.",
+"where": {
+"gold": [
+"5044d"
+],
+"silver": [
+"5044d"
+],
+"crystal": [
+"504d8"
+]
+}
+},
+{
+"id": 374,
+"ja": "どのポケモンに　つかいますか?",
+"en": "Use it on which~Pokémon?",
+"where": {
+"gold": [
+"5045a"
+],
+"silver": [
+"5045a"
+],
+"crystal": [
+"504e5"
+]
+}
+},
+{
+"id": 375,
+"ja": "どのポケモンを　だしますか?",
+"en": "Send out which~Pokémon?",
+"where": {
+"gold": [
+"50467"
+],
+"silver": [
+"50467"
+],
+"crystal": [
+"504f2"
+]
+}
+},
+{
+"id": 376,
+"ja": "どのポケモンに　おしえますか?",
+"en": "Teach it to which~Pokémon?",
+"where": {
+"gold": [
+"50473"
+],
+"silver": [
+"50473"
+],
+"crystal": [
+"504fe"
+]
+}
+},
+{
+"id": 377,
+"ja": "メスの　ポケモンを/えらんで　ください",
+"en": "Choose a female~Pokémon.",
+"where": {
+"gold": [
+"5048d"
+],
+"silver": [
+"5048d"
+],
+"crystal": [
+"50518"
+]
+}
+},
+{
+"id": 378,
+"ja": "オスの　ポケモンを/えらんで　ください",
+"en": "Choose a male~Pokémon.",
+"where": {
+"gold": [
+"5049e"
+],
+"silver": [
+"5049e"
+],
+"crystal": [
+"50529"
+]
+}
+},
+{
+"id": 379,
+"ja": "どのポケモンに　もたせますか?",
+"en": "Give it to which~Pokémon?",
+"where": {
+"gold": [
+"504af"
+],
+"silver": [
+"504af"
+],
+"crystal": [
+"5053a"
+]
+}
+},
+{
+"id": 380,
+"ja": "ポケモンを　もっていません!",
+"en": "You have no Pokémon!",
+"where": {
+"gold": [
+"504bc"
+],
+"silver": [
+"504bc"
+],
+"crystal": [
+"50547"
+]
+}
+},
+{
+"id": 381,
+"ja": "ふつう",
+"bank": 20,
+"en": "Normal",
+"where": {
+"gold": [
+"50fd7"
+],
+"silver": [
+"50fd7"
+]
+}
+},
+{
+"id": 382,
+"ja": "ふつう",
+"bank": 57,
+"en": "Medium",
+"where": {
+"gold": [
+"e4cc5"
+],
+"silver": [
+"e4b4b"
+],
+"crystal": [
+"e42ef"
+]
+}
+},
+{
+"id": 383,
+"ja": "ふつう",
+"bank": 19,
+"en": "Normal",
+"where": {
+"crystal": [
+"4dfb6"
+]
+}
+},
+{
+"id": 384,
+"ja": "　けいけんち　",
+"en": "_Experience_",
+"where": {
+"gold": [
+"50fdb"
+],
+"silver": [
+"50fdb"
+],
+"crystal": [
+"4dfba"
+]
+}
+},
+{
+"id": 385,
+"ja": "あと",
+"en": "_",
+"where": {
+"gold": [
+"50fe3"
+],
+"silver": [
+"50fe3"
+],
+"crystal": [
+"4dfc2"
+]
+}
+},
+{
+"id": 386,
+"ja": "で",
+"en": "to",
+"where": {
+"gold": [
+"50fe6"
+],
+"silver": [
+"50fe6"
+],
+"crystal": [
+"4dfc5"
+]
+}
+},
+{
+"id": 387,
+"ja": "ポケルス",
+"en": "Pokérus",
+"where": {
+"gold": [
+"50fe8"
+],
+"silver": [
+"50fe8"
+],
+"crystal": [
+"4dfc7"
+]
+}
+},
+{
+"id": 388,
+"ja": "　つかえるわざ　",
+"bank": 20,
+"en": "_Usable Moves_",
+"where": {
+"gold": [
+"510a5"
+],
+"silver": [
+"510a5"
+]
+}
+},
+{
+"id": 389,
+"ja": "なかから　おとが/きこえてくる/もうすぐ　うまれそう!",
+"en": "Sounds come from~inside.~It's about to~hatch!",
+"where": {
+"gold": [
+"511e9"
+],
+"silver": [
+"511e9"
+],
+"crystal": [
+"4e246"
+]
+}
+},
+{
+"id": 390,
+"ja": "ときどき　なかで/うごいて　いるようだ/うまれるまで/もうちょっと　かな?",
+"en": "It moves inside~at times.~Just a little~longer?",
+"where": {
+"gold": [
+"51205"
+],
+"silver": [
+"51205"
+],
+"crystal": [
+"4e262"
+]
+}
+},
+{
+"id": 391,
+"ja": "なにが　うまれて/くるのかな?/うまれるまで/まだまだ　かかリそう",
+"en": "What will hatch~from it?~It looks like a~long time yet.",
+"where": {
+"gold": [
+"5122b"
+],
+"silver": [
+"5122b"
+],
+"crystal": [
+"4e288"
+]
+}
+},
+{
+"id": 392,
+"ja": "この　タマゴは/うまれるまで　かなリ/かかリそう",
+"en": "It looks like~this Egg will~take a very long~time to hatch.",
+"where": {
+"gold": [
+"5124d"
+],
+"silver": [
+"5124d"
+],
+"crystal": [
+"4e2aa"
+]
+}
+},
+{
+"id": 393,
+"ja": "こうげき/ぼうぎょ/とくこう/とくぼう/すばやさ/",
+"en": "Attack/Defense/Sp.Attack/Sp.Def/Speed/",
+"where": {
+"gold": [
+"512eb"
+],
+"silver": [
+"512eb"
+],
+"crystal": [
+"50c79"
+]
+}
+},
+{
+"id": 394,
+"ja": "/せつぞくかくにん　ちゅう",
+"en": "/Checking the~connection",
+"where": {
+"gold": [
+"84770"
+],
+"silver": [
+"84770"
+],
+"crystal": [
+"84774"
+]
+}
+},
+{
+"id": 395,
+"ja": "/データてんそう　ちゅう",
+"en": "/Sending data",
+"where": {
+"gold": [
+"8477e"
+],
+"silver": [
+"8477e"
+],
+"crystal": [
+"84782"
+]
+}
+},
+{
+"id": 396,
+"ja": "/プリントアウト　ちゅう",
+"en": "/Printing",
+"where": {
+"gold": [
+"8478b"
+],
+"silver": [
+"8478b"
+],
+"crystal": [
+"8478f"
+]
+}
+},
+{
+"id": 397,
+"ja": "プリントエラー　エラー1//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 1/Please read~the Pocket~Printer's~manual.",
+"where": {
+"gold": [
+"84798"
+],
+"silver": [
+"84798"
+],
+"crystal": [
+"8479c"
+]
+}
+},
+{
+"id": 398,
+"ja": "プリントエラー　エラー2//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 2/Please read~the Pocket~Printer's~manual.",
+"where": {
+"gold": [
+"847be"
+],
+"silver": [
+"847be"
+],
+"crystal": [
+"847c2"
+]
+}
+},
+{
+"id": 399,
+"ja": "プリントエラー　エラー3//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 3/Please read~the Pocket~Printer's~manual.",
+"where": {
+"gold": [
+"847e4"
+],
+"silver": [
+"847e4"
+],
+"crystal": [
+"847e8"
+]
+}
+},
+{
+"id": 400,
+"ja": "プリントエラー　エラー4//ポケットプリンタ　の/せつめいしょを　よんでね",
+"en": "Print Error 4/Please read~the Pocket~Printer's~manual.",
+"where": {
+"gold": [
+"8480a"
+],
+"silver": [
+"8480a"
+],
+"crystal": [
+"8480e"
+]
+}
+},
+{
+"id": 401,
+"ja": "ポケモンリスト",
+"en": "Pokémon List",
+"where": {
+"gold": [
+"8487e"
+],
+"silver": [
+"8487e"
+],
+"crystal": [
+"84882"
+]
+}
+},
+{
+"id": 402,
+"ja": "おや　／",
+"en": "Parent÷",
+"where": {
+"gold": [
+"84bb6"
+],
+"silver": [
+"84bb6"
+],
+"crystal": [
+"84bc7"
+]
+}
+},
+{
+"id": 403,
+"ja": "こうげき/ぼうぎょ/とくこう/とくぼう/すばやさ",
+"en": "Attack/Defense/Sp.Attack/Sp.Def/Speed",
+"where": {
+"gold": [
+"84bbe"
+],
+"silver": [
+"84bbe"
+],
+"crystal": [
+"84bcf"
+]
+}
+},
+{
+"id": 404,
+"ja": "でんどういリ　おめでとう!!",
+"en": "Hall of Fame Honors!!",
+"where": {
+"gold": [
+"866d9"
+],
+"silver": [
+"866d9"
+],
+"crystal": [
+"866fe"
+]
+}
+},
+{
+"id": 405,
+"ja": "だい…なんかいだっけ?",
+"en": "...How many is it?",
+"where": {
+"gold": [
+"868a1"
+],
+"silver": [
+"868a1"
+],
+"crystal": [
+"868d0"
+]
+}
+},
+{
+"id": 406,
+"ja": "だい　　　かい",
+"en": "No.",
+"where": {
+"gold": [
+"868ad"
+],
+"silver": [
+"868ad"
+],
+"crystal": [
+"868dc"
+]
+}
+},
+{
+"id": 407,
+"ja": "どく",
+"bank": 34,
+"en": "Poison",
+"where": {
+"gold": [
+"8a1cd"
+],
+"silver": [
+"8a1cd"
+]
+}
+},
+{
+"id": 408,
+"ja": "まひ",
+"bank": 34,
+"en": "Paralysis",
+"where": {
+"gold": [
+"8a1d0"
+],
+"silver": [
+"8a1d0"
+]
+}
+},
+{
+"id": 409,
+"ja": "ねむリ",
+"bank": 34,
+"en": "Sleep",
+"where": {
+"gold": [
+"8a1d3"
+],
+"silver": [
+"8a1d3"
+]
+}
+},
+{
+"id": 410,
+"ja": "やけど",
+"bank": 34,
+"en": "Burn",
+"where": {
+"gold": [
+"8a1d7"
+],
+"silver": [
+"8a1d7"
+]
+}
+},
+{
+"id": 411,
+"ja": "こおリ",
+"bank": 34,
+"en": "Ice",
+"where": {
+"gold": [
+"8a1db"
+],
+"silver": [
+"8a1db"
+]
+}
+},
+{
+"id": 412,
+"ja": "くらやみの　ほらあな　からは/べつの　みちに　つづいているよ",
+"en": "Dark Cavern leads~on to another road",
+"where": {
+"gold": [
+"8ae2d",
+"d1c10"
+],
+"silver": [
+"8ae2d",
+"d1c10"
+],
+"crystal": [
+"62d6e",
+"6c196"
+]
+}
+},
+{
+"id": 413,
+"ja": "ひきゃく",
+"en": "Courier",
+"where": {
+"gold": [
+"8ae49"
+],
+"silver": [
+"8ae49"
+],
+"crystal": [
+"62d8a"
+]
+}
+},
+{
+"id": 414,
+"ja": "ユウジ",
+"en": "Yuji",
+"where": {
+"gold": [
+"8ae4e"
+],
+"silver": [
+"8ae4e"
+],
+"crystal": [
+"62d8f"
+]
+}
+},
+{
+"id": 415,
+"ja": "マサキ",
+"en": "Masaki",
+"where": {
+"gold": [
+"903f0"
+],
+"silver": [
+"903f0"
+],
+"crystal": [
+"903fe"
+]
+}
+},
+{
+"id": 416,
+"ja": "ウツギはかせ",
+"en": "Professor Utsugi",
+"where": {
+"gold": [
+"903f4"
+],
+"silver": [
+"903f4"
+],
+"crystal": [
+"90402"
+]
+}
+},
+{
+"id": 417,
+"ja": "ミラクルサイクル　てんしゅ",
+"en": "Miracle Cycle Owner",
+"where": {
+"gold": [
+"903fb"
+],
+"silver": [
+"903fb"
+],
+"crystal": [
+"90409"
+]
+}
+},
+{
+"id": 418,
+"ja": "にちようび",
+"en": "Sunday",
+"where": {
+"gold": [
+"90a38"
+],
+"silver": [
+"90a38"
+],
+"crystal": [
+"90a64"
+]
+}
+},
+{
+"id": 419,
+"ja": "げつようび",
+"en": "Monday",
+"where": {
+"gold": [
+"90a3e"
+],
+"silver": [
+"90a3e"
+],
+"crystal": [
+"90a6a"
+]
+}
+},
+{
+"id": 420,
+"ja": "かようび",
+"en": "Tuesday",
+"where": {
+"gold": [
+"90a44"
+],
+"silver": [
+"90a44"
+],
+"crystal": [
+"90a70",
+"11eb45"
+]
+}
+},
+{
+"id": 421,
+"ja": "すいようび",
+"en": "Wednesday",
+"where": {
+"gold": [
+"90a49"
+],
+"silver": [
+"90a49"
+],
+"crystal": [
+"90a75"
+]
+}
+},
+{
+"id": 422,
+"ja": "もくようび",
+"en": "Thursday",
+"where": {
+"gold": [
+"90a4f"
+],
+"silver": [
+"90a4f"
+],
+"crystal": [
+"90a7b"
+]
+}
+},
+{
+"id": 423,
+"ja": "きんようび",
+"en": "Friday",
+"where": {
+"gold": [
+"90a55"
+],
+"silver": [
+"90a55"
+],
+"crystal": [
+"90a81"
+]
+}
+},
+{
+"id": 424,
+"ja": "どようび",
+"en": "Saturday",
+"where": {
+"gold": [
+"90a5b"
+],
+"silver": [
+"90a5b"
+],
+"crystal": [
+"90a87",
+"11ebcd"
+]
+}
+},
+{
+"id": 425,
+"ja": "あさ",
+"en": "Morn",
+"where": {
+"gold": [
+"90aca"
+],
+"silver": [
+"90aca"
+],
+"crystal": [
+"4ef68",
+"90af6"
+]
+}
+},
+{
+"id": 426,
+"ja": "ひる",
+"en": "Day",
+"where": {
+"gold": [
+"90acd"
+],
+"silver": [
+"90acd"
+],
+"crystal": [
+"4ef6b",
+"4f36d",
+"90af9"
+]
+}
+},
+{
+"id": 427,
+"ja": "でんわ　する/さくじょ　する/やめる",
+"en": "Call/Delete/Quit",
+"where": {
+"gold": [
+"913ab"
+],
+"silver": [
+"913ab"
+],
+"crystal": [
+"913e8"
+]
+}
+},
+{
+"id": 428,
+"ja": "でんわ　する/やめる",
+"en": "Call/Quit",
+"where": {
+"gold": [
+"913c7"
+],
+"silver": [
+"913c7"
+],
+"crystal": [
+"91404"
+]
+}
+},
+{
+"id": 429,
+"ja": "オーキドはかせの　ポケモンこうざ",
+"en": "Professor Okido's Pokémon Lecture",
+"where": {
+"gold": [
+"91996"
+],
+"silver": [
+"91996"
+],
+"crystal": [
+"91a1c"
+]
+}
+},
+{
+"id": 430,
+"ja": "よくわかる　ポケモンずかん",
+"en": "Pokémon Dex~Made Easy",
+"where": {
+"gold": [
+"919a4"
+],
+"silver": [
+"919a4"
+],
+"crystal": [
+"91a2a"
+]
+}
+},
+{
+"id": 431,
+"ja": "ポケモンミュージック",
+"en": "Pokémon Music",
+"where": {
+"gold": [
+"919af"
+],
+"silver": [
+"919af"
+],
+"crystal": [
+"91a35",
+"b93c3"
+]
+}
+},
+{
+"id": 432,
+"ja": "ラッキーチャンネル",
+"en": "Lucky Channel",
+"where": {
+"gold": [
+"919b7"
+],
+"silver": [
+"919b7"
+],
+"crystal": [
+"91a3d",
+"b93cb"
+]
+}
+},
+{
+"id": 433,
+"ja": "あのまち　このひと",
+"en": "That Town,~This Person",
+"where": {
+"gold": [
+"919c7"
+],
+"silver": [
+"919c7"
+],
+"crystal": [
+"91a4d"
+]
+}
+},
+{
+"id": 434,
+"ja": "みんなで　うたおう!",
+"en": "Let's All~Sing!",
+"where": {
+"gold": [
+"919d1"
+],
+"silver": [
+"919d1"
+],
+"crystal": [
+"91a57"
+]
+}
+},
+{
+"id": 435,
+"ja": "ポケモンのふえ",
+"en": "Pokémon Flute",
+"where": {
+"gold": [
+"919dc"
+],
+"silver": [
+"919dc"
+],
+"crystal": [
+"91a62"
+]
+}
+},
+{
+"id": 436,
+"ja": "スぺシャル",
+"en": "Special",
+"where": {
+"gold": [
+"92897"
+],
+"silver": [
+"92897"
+],
+"crystal": [
+"92943"
+]
+}
+},
+{
+"id": 437,
+"ja": "3まい",
+"en": "x3",
+"where": {
+"gold": [
+"935af"
+],
+"silver": [
+"935af"
+],
+"crystal": [
+"9366a"
+]
+}
+},
+{
+"id": 438,
+"ja": "2まい",
+"en": "x2",
+"where": {
+"gold": [
+"935b3"
+],
+"silver": [
+"935b3"
+],
+"crystal": [
+"9366e"
+]
+}
+},
+{
+"id": 439,
+"ja": "1まい",
+"en": "x1",
+"where": {
+"gold": [
+"935b7"
+],
+"silver": [
+"935b7"
+],
+"crystal": [
+"93672"
+]
+}
+},
+{
+"id": 440,
+"ja": "たいせつポケット",
+"en": "Key Item Pocket",
+"where": {
+"gold": [
+"96efb"
+],
+"silver": [
+"96efb"
+],
+"crystal": [
+"97012"
+]
+}
+},
+{
+"id": 441,
+"ja": "ボールポケット",
+"en": "Ball Pocket",
+"where": {
+"gold": [
+"96f04"
+],
+"silver": [
+"96f04"
+],
+"crystal": [
+"9701b"
+]
+}
+},
+{
+"id": 442,
+"ja": "わざマシンポケット",
+"en": "Machine Pocket",
+"where": {
+"gold": [
+"96f0c"
+],
+"silver": [
+"96f0c"
+],
+"crystal": [
+"97023"
+]
+}
+},
+{
+"id": 443,
+"ja": "ラジオカード",
+"en": "Radio Card",
+"where": {
+"gold": [
+"9ca55"
+],
+"silver": [
+"9ca55"
+],
+"crystal": [
+"5e1f8"
+]
+}
+},
+{
+"id": 444,
+"ja": "おいしいみず　　200円",
+"en": "Tasty Water  ¥200",
+"where": {
+"gold": [
+"4dade",
+"9e743"
+],
+"silver": [
+"4dade",
+"9e743"
+],
+"crystal": [
+"55c9d",
+"6a567"
+]
+}
+},
+{
+"id": 445,
+"ja": "サイコソーダ　　300円",
+"en": "Psycho Soda  ¥300",
+"where": {
+"gold": [
+"4daeb",
+"9e750"
+],
+"silver": [
+"4daeb",
+"9e750"
+],
+"crystal": [
+"55caa",
+"6a574"
+]
+}
+},
+{
+"id": 446,
+"ja": "ミックスオレ　　350円",
+"en": "Mixed Au Lait¥350",
+"where": {
+"gold": [
+"4daf8",
+"9e75d"
+],
+"silver": [
+"4daf8",
+"9e75d"
+],
+"crystal": [
+"55cb7",
+"6a581"
+]
+}
+},
+{
+"id": 447,
+"ja": "わざマシン32　1500",
+"en": "Machine 32   1500",
+"where": {
+"gold": [
+"9f508"
+],
+"silver": [
+"9f508"
+],
+"crystal": [
+"6b49b"
+]
+}
+},
+{
+"id": 448,
+"ja": "わざマシン29　3500",
+"en": "Machine 29   3500",
+"where": {
+"gold": [
+"9f515"
+],
+"silver": [
+"9f515"
+],
+"crystal": [
+"6b4a8"
+]
+}
+},
+{
+"id": 449,
+"ja": "わざマシン15　7500",
+"en": "Machine 15   7500",
+"where": {
+"gold": [
+"9f522"
+],
+"silver": [
+"9f522"
+],
+"crystal": [
+"6b4b5"
+]
+}
+},
+{
+"id": 450,
+"ja": "バリヤード　　　3333",
+"en": "@Barrierd     3333",
+"where": {
+"gold": [
+"9f5dd"
+],
+"silver": [
+"9f5dd"
+]
+}
+},
+{
+"id": 451,
+"ja": "イーブイ　　　　6666",
+"en": "@Eievui       6666",
+"where": {
+"gold": [
+"9f5ea"
+],
+"silver": [
+"9f5ea"
+]
+}
+},
+{
+"id": 452,
+"ja": "ポリゴン　　　　9999",
+"en": "@Porygon      9999",
+"where": {
+"gold": [
+"9f5f7"
+],
+"silver": [
+"9f5f7"
+]
+}
+},
+{
+"id": 453,
+"ja": "かくちょうカード",
+"en": "Expansion Card",
+"where": {
+"gold": [
+"b6a0b"
+],
+"silver": [
+"b6a0b"
+],
+"crystal": [
+"7a4f0"
+]
+}
+},
+{
+"id": 454,
+"ja": "マップカード",
+"en": "Map Card",
+"where": {
+"gold": [
+"bc09b"
+],
+"silver": [
+"bc09b"
+],
+"crystal": [
+"7c09b"
+]
+}
+},
+{
+"id": 455,
+"ja": "てもちのポケモン",
+"en": "Your Pokémon",
+"where": {
+"gold": [
+"cc0ae"
+],
+"silver": [
+"cc0ae"
+],
+"crystal": [
+"cc0ae"
+]
+}
+},
+{
+"id": 456,
+"ja": "こんどのポケモン",
+"en": "This Pokémon",
+"where": {
+"gold": [
+"cc0b4"
+],
+"silver": [
+"cc0b4"
+],
+"crystal": [
+"cc0b4"
+]
+}
+},
+{
+"id": 457,
+"ja": "　50まい　　1000円",
+"en": "_50 Coins ¥1000",
+"where": {
+"gold": [
+"d85ab"
+],
+"silver": [
+"d85ab"
+],
+"crystal": [
+"bcd3f"
+]
+}
+},
+{
+"id": 458,
+"ja": "500まい　10000円",
+"en": "500 Coins ¥10000",
+"where": {
+"gold": [
+"d85b8"
+],
+"silver": [
+"d85b8"
+],
+"crystal": [
+"bcd4c"
+]
+}
+},
+{
+"id": 459,
+"ja": "プレイヤー",
+"en": "Player",
+"where": {
+"gold": [
+"e0069"
+],
+"silver": [
+"e0069"
+],
+"crystal": [
+"e0067"
+]
+}
+},
+{
+"id": 460,
+"ja": "さま",
+"en": "_",
+"where": {
+"gold": [
+"e006f"
+],
+"silver": [
+"e006f"
+],
+"crystal": [
+"e006d"
+]
+}
+},
+{
+"id": 461,
+"ja": "しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します",
+"en": "You splendidly~completed the new~Encyclopedia. This~great achievement~is certified here.",
+"where": {
+"gold": [
+"e0072"
+],
+"silver": [
+"e0072"
+],
+"crystal": [
+"e0070"
+]
+}
+},
+{
+"id": 462,
+"ja": "とったもの",
+"en": "Caught",
+"where": {
+"gold": [
+"e299c"
+],
+"silver": [
+"e299c"
+],
+"crystal": [
+"e29a4"
+]
+}
+},
+{
+"id": 463,
+"ja": "あと　かい",
+"en": "____left",
+"where": {
+"gold": [
+"e29a2"
+],
+"silver": [
+"e29a2"
+],
+"crystal": [
+"e29aa"
+]
+}
+},
+{
+"id": 464,
+"ja": "ようすを　みる",
+"en": "See Status",
+"where": {
+"gold": [
+"e2d71",
+"e2f3e",
+"e30c9"
+],
+"silver": [
+"e2d71",
+"e2f3e",
+"e30c9"
+],
+"crystal": [
+"e2d79",
+"e2f46",
+"e30d1"
+]
+}
+},
+{
+"id": 465,
+"ja": "にがす",
+"en": "Release",
+"where": {
+"gold": [
+"e2d79",
+"e2f46"
+],
+"silver": [
+"e2d79",
+"e2f46"
+],
+"crystal": [
+"e2d81",
+"e2f4e"
+]
+}
+},
+{
+"id": 466,
+"ja": "ひきとる",
+"en": "Take",
+"where": {
+"gold": [
+"e2f39"
+],
+"silver": [
+"e2f39"
+],
+"crystal": [
+"e2f41"
+]
+}
+},
+{
+"id": 467,
+"ja": "いどう　する",
+"en": "Move",
+"where": {
+"gold": [
+"e30c2"
+],
+"silver": [
+"e30c2"
+],
+"crystal": [
+"e30ca"
+]
+}
+},
+{
+"id": 468,
+"ja": "てへぷダのてもちポケモン",
+"en": "Your Pokémon",
+"where": {
+"gold": [
+"e32ae"
+],
+"silver": [
+"e32ae"
+]
+}
+},
+{
+"id": 469,
+"ja": "セーブちゅう…でんげんを　きらないで",
+"en": "Saving...~Don't turn off~the power.",
+"where": {
+"gold": [
+"e39e3"
+],
+"silver": [
+"e39e3"
+],
+"crystal": [
+"e39ea"
+]
+}
+},
+{
+"id": 470,
+"ja": "ポケモンを　えらんでください",
+"en": "Choose a Pokémon.",
+"where": {
+"gold": [
+"e3c1b"
+],
+"silver": [
+"e3c1b"
+],
+"crystal": [
+"e3c22"
+]
+}
+},
+{
+"id": 471,
+"ja": "ほんとうに　にがしますか?",
+"en": "Really release it?",
+"where": {
+"gold": [
+"e3c2f"
+],
+"silver": [
+"e3c2f"
+],
+"crystal": [
+"e3c36"
+]
+}
+},
+{
+"id": 472,
+"ja": "いどうさきを　えらんでください",
+"en": "Choose where to~move it.",
+"where": {
+"gold": [
+"e3c3d"
+],
+"silver": [
+"e3c3d"
+],
+"crystal": [
+"e3c44"
+]
+}
+},
+{
+"id": 473,
+"ja": "てもちポケモンが　いなくなリます!",
+"en": "You'd have no~Pokémon with you!",
+"where": {
+"gold": [
+"e3c4d"
+],
+"silver": [
+"e3c4d"
+],
+"crystal": [
+"e3c54"
+]
+}
+},
+{
+"id": 474,
+"ja": "ここは　もう　いっぱいです!",
+"en": "It's full here!",
+"where": {
+"gold": [
+"e3c5c"
+],
+"silver": [
+"e3c5c"
+],
+"crystal": [
+"e3c63"
+]
+}
+},
+{
+"id": 475,
+"ja": "たたかうポケモンが　いなくなリます!",
+"en": "You'd have no~Pokémon to fight!",
+"where": {
+"gold": [
+"e3c6b"
+],
+"silver": [
+"e3c6b"
+],
+"crystal": [
+"e3c72"
+]
+}
+},
+{
+"id": 476,
+"ja": "メールを　はずしてください",
+"en": "Take off its mail.",
+"where": {
+"gold": [
+"e3c7b"
+],
+"silver": [
+"e3c7b"
+],
+"crystal": [
+"e3c82"
+]
+}
+},
+{
+"id": 477,
+"ja": "を　そとに　にがしてあげた",
+"en": "_was set free.",
+"where": {
+"gold": [
+"e3c89"
+],
+"silver": [
+"e3c89"
+],
+"crystal": [
+"e3c90"
+]
+}
+},
+{
+"id": 478,
+"ja": "ばいばい　",
+"en": "Bye-bye,_",
+"where": {
+"gold": [
+"e3c97"
+],
+"silver": [
+"e3c97"
+],
+"crystal": [
+"e3c9e"
+]
+}
+},
+{
+"id": 479,
+"ja": "を　あずけた!",
+"en": "_was left!",
+"where": {
+"gold": [
+"e3c9d"
+],
+"silver": [
+"e3c9d"
+],
+"crystal": [
+"e3ca4"
+]
+}
+},
+{
+"id": 480,
+"ja": "を　ひきとった!",
+"en": "_was taken!",
+"where": {
+"gold": [
+"e3ca5"
+],
+"silver": [
+"e3ca5"
+],
+"crystal": [
+"e3cac"
+]
+}
+},
+{
+"id": 481,
+"ja": "ボックスが　いっぱいです!",
+"en": "The Box is full!",
+"where": {
+"gold": [
+"e3cb1"
+],
+"silver": [
+"e3cb1"
+],
+"crystal": [
+"e3cb8"
+]
+}
+},
+{
+"id": 482,
+"ja": "これいじょう　つれていけません!",
+"en": "You can't take any~more with you!",
+"where": {
+"gold": [
+"e3cbf"
+],
+"silver": [
+"e3cbf"
+],
+"crystal": [
+"e3cc6"
+]
+}
+},
+{
+"id": 483,
+"ja": "タマゴを　にがすことは　できません!",
+"en": "You can't release~an Egg!",
+"where": {
+"gold": [
+"e3cd0"
+],
+"silver": [
+"e3cd0"
+],
+"crystal": [
+"e3cd7"
+]
+}
+},
+{
+"id": 484,
+"ja": "ポケモンのかず",
+"en": "Pokémon",
+"where": {
+"gold": [
+"e3d97"
+],
+"silver": [
+"e3d97"
+],
+"crystal": [
+"e3d9e"
+]
+}
+},
+{
+"id": 485,
+"ja": "いまのボックス",
+"en": "Present Box",
+"where": {
+"gold": [
+"e3e16"
+],
+"silver": [
+"e3e16"
+],
+"crystal": [
+"e3e1d"
+]
+}
+},
+{
+"id": 486,
+"ja": "きリかえる",
+"en": "Change",
+"where": {
+"gold": [
+"e3eaa"
+],
+"silver": [
+"e3eaa"
+],
+"crystal": [
+"e3eb1"
+]
+}
+},
+{
+"id": 487,
+"ja": "なまえ",
+"en": "Name",
+"where": {
+"gold": [
+"e3eb0"
+],
+"silver": [
+"e3eb0"
+],
+"crystal": [
+"e3eb7",
+"11e72d"
+]
+}
+},
+{
+"id": 488,
+"ja": "プリント",
+"en": "Print",
+"where": {
+"gold": [
+"e3eb4"
+],
+"silver": [
+"e3eb4"
+],
+"crystal": [
+"e3ebb"
+]
+}
+},
+{
+"id": 489,
+"ja": "ボックスを　えらんでください",
+"en": "Choose a Box.",
+"where": {
+"gold": [
+"e3ec2"
+],
+"silver": [
+"e3ec2"
+],
+"crystal": [
+"e3ec9"
+]
+}
+},
+{
+"id": 490,
+"ja": "なに　するん?",
+"en": "What will you do?",
+"where": {
+"gold": [
+"e3ed6"
+],
+"silver": [
+"e3ed6"
+],
+"crystal": [
+"e3edd"
+]
+}
+},
+{
+"id": 491,
+"ja": "はなしの　はやさ/せんとう　アニメ/しあいの　ルール/サウンド/プリントの　こさ/メニューせつめい/ウインドウ",
+"en": "Talk Speed/Battle Animation/Match Rules/Sound/Print Darkness/Menu Help/Window",
+"where": {
+"gold": [
+"e4c20"
+],
+"silver": [
+"e4aa6"
+],
+"crystal": [
+"e424a"
+]
+}
+},
+{
+"id": 492,
+"ja": "タイプ/おわリ",
+"en": "Type/Done",
+"where": {
+"gold": [
+"e4c58"
+],
+"silver": [
+"e4ade"
+],
+"crystal": [
+"e4282"
+]
+}
+},
+{
+"id": 493,
+"ja": "はやい",
+"en": "Fast",
+"where": {
+"gold": [
+"e4cc1"
+],
+"silver": [
+"e4b47"
+],
+"crystal": [
+"e42eb",
+"11e5e5"
+]
+}
+},
+{
+"id": 494,
+"ja": "おそい",
+"en": "Slow",
+"where": {
+"gold": [
+"e4cc9"
+],
+"silver": [
+"e4b4f"
+],
+"crystal": [
+"e42f3"
+]
+}
+},
+{
+"id": 495,
+"ja": "じっくリ　みる",
+"en": "Watch It",
+"where": {
+"gold": [
+"e4d26"
+],
+"silver": [
+"e4bac"
+],
+"crystal": [
+"e4350",
+"1035ee"
+]
+}
+},
+{
+"id": 496,
+"ja": "とばして　みる",
+"en": "Skip It",
+"where": {
+"gold": [
+"e4d2e"
+],
+"silver": [
+"e4bb4"
+],
+"crystal": [
+"e4358",
+"1035e6"
+]
+}
+},
+{
+"id": 497,
+"ja": "いれかえタイプ",
+"en": "Switch Type",
+"where": {
+"gold": [
+"e4d67"
+],
+"silver": [
+"e4bed"
+],
+"crystal": [
+"e4391"
+]
+}
+},
+{
+"id": 498,
+"ja": "かちぬきタイプ",
+"en": "Knockout Type",
+"where": {
+"gold": [
+"e4d6f"
+],
+"silver": [
+"e4bf5"
+],
+"crystal": [
+"e4399"
+]
+}
+},
+{
+"id": 499,
+"ja": "うすい　　　",
+"en": "Light_____",
+"where": {
+"gold": [
+"e4dfb"
+],
+"silver": [
+"e4c81"
+],
+"crystal": [
+"e4425"
+]
+}
+},
+{
+"id": 500,
+"ja": "やや　うすい",
+"en": "Lighter___",
+"where": {
+"gold": [
+"e4e02"
+],
+"silver": [
+"e4c88"
+],
+"crystal": [
+"e442c"
+]
+}
+},
+{
+"id": 501,
+"ja": "ふつう　　　",
+"en": "Normal____",
+"where": {
+"gold": [
+"e4e09"
+],
+"silver": [
+"e4c8f"
+],
+"crystal": [
+"e4433"
+]
+}
+},
+{
+"id": 502,
+"ja": "やや　こい　",
+"en": "Darker____",
+"where": {
+"gold": [
+"e4e10"
+],
+"silver": [
+"e4c96"
+],
+"crystal": [
+"e443a"
+]
+}
+},
+{
+"id": 503,
+"ja": "こい　　　　",
+"en": "Dark______",
+"where": {
+"gold": [
+"e4e17"
+],
+"silver": [
+"e4c9d"
+],
+"crystal": [
+"e4441"
+]
+}
+},
+{
+"id": 504,
+"ja": "おぼえられる",
+"en": "Able",
+"where": {
+"gold": [
+"5021c",
+"fda77"
+],
+"silver": [
+"5021c",
+"fda77"
+],
+"crystal": [
+"5021e",
+"81980"
+]
+}
+},
+{
+"id": 505,
+"ja": "ひょうじ　しない",
+"en": "Off",
+"where": {
+"gold": [
+"e4e7f"
+],
+"silver": [
+"e4d05"
+],
+"crystal": [
+"e44a9"
+]
+}
+},
+{
+"id": 506,
+"ja": "ひょうじ　する　",
+"en": "On_",
+"where": {
+"gold": [
+"e4e88"
+],
+"silver": [
+"e4d0e"
+],
+"crystal": [
+"e44b2"
+]
+}
+},
+{
+"id": 507,
+"ja": "クリス",
+"en": "Kris",
+"where": {
+"crystal": [
+"625d",
+"882dd",
+"8830a",
+"17043b",
+"17d194"
+]
+}
+},
+{
+"id": 508,
+"ja": "ヨウスケ",
+"en": "Yosuke",
+"where": {
+"crystal": [
+"882e1"
+]
+}
+},
+{
+"id": 509,
+"ja": "タケヒロ",
+"en": "Takehiro",
+"where": {
+"crystal": [
+"3b527",
+"882e6"
+]
+}
+},
+{
+"id": 510,
+"ja": "タカオ",
+"en": "Takao",
+"where": {
+"crystal": [
+"882eb"
+]
+}
+},
+{
+"id": 511,
+"ja": "チホ",
+"en": "Chiho",
+"where": {
+"crystal": [
+"8830e"
+]
+}
+},
+{
+"id": 512,
+"ja": "キヨミ",
+"en": "Kiyomi",
+"where": {
+"crystal": [
+"88311"
+]
+}
+},
+{
+"id": 513,
+"ja": "サトコ",
+"en": "Satoko",
+"where": {
+"crystal": [
+"88315"
+]
+}
+},
+{
+"id": 514,
+"ja": "あとでおしえる　",
+"en": "Tell It Later_",
+"where": {
+"crystal": [
+"48202"
+]
+}
+},
+{
+"id": 515,
+"ja": "あなたの　ことを　おしえてください　",
+"en": "Please tell us~about yourself_",
+"where": {
+"crystal": [
+"48273"
+]
+}
+},
+{
+"id": 516,
+"ja": "モバイル　プロフィール",
+"en": "Mobile Profile",
+"where": {
+"crystal": [
+"48472"
+]
+}
+},
+{
+"id": 517,
+"ja": "せいべつ",
+"en": "Gender",
+"where": {
+"crystal": [
+"4847e"
+]
+}
+},
+{
+"id": 518,
+"ja": "ねんれい",
+"en": "Age",
+"where": {
+"crystal": [
+"48483"
+]
+}
+},
+{
+"id": 519,
+"ja": "じゅうしょ",
+"en": "Address",
+"where": {
+"crystal": [
+"48488"
+]
+}
+},
+{
+"id": 520,
+"ja": "ゆうびんばんごう",
+"en": "Zip Code",
+"where": {
+"crystal": [
+"4848e"
+]
+}
+},
+{
+"id": 521,
+"ja": "けってい",
+"en": "Done",
+"where": {
+"crystal": [
+"48497",
+"89a57",
+"10360f",
+"11c4de",
+"172b1f",
+"172b2e",
+"173362",
+"173371"
+]
+}
+},
+{
+"id": 522,
+"ja": "プロフィールを　へんこう　しました",
+"en": "The profile has~been changed",
+"where": {
+"crystal": [
+"4849c"
+]
+}
+},
+{
+"id": 523,
+"ja": "あなたは　おとこのこ?　おんなのこ?",
+"en": "Are you a boy?~Or a girl?",
+"where": {
+"crystal": [
+"484ad"
+]
+}
+},
+{
+"id": 524,
+"ja": "いま　なんさい　ですか?",
+"en": "How old are you now?",
+"where": {
+"crystal": [
+"484bf"
+]
+}
+},
+{
+"id": 525,
+"ja": "いま　どこに　すんでいますか?",
+"en": "Where do you live~now?",
+"where": {
+"crystal": [
+"484cc"
+]
+}
+},
+{
+"id": 526,
+"ja": "ゆうびんばんごうを　おしえてください",
+"en": "Please tell us~your zip code",
+"where": {
+"crystal": [
+"484db"
+]
+}
+},
+{
+"id": 527,
+"ja": "おとこ",
+"en": "Boy",
+"where": {
+"gold": [
+"2d3fe",
+"2d40f"
+],
+"silver": [
+"2d3fe",
+"2d40f"
+],
+"crystal": [
+"2d441",
+"2d452",
+"484f7",
+"48dfe",
+"17f2e6"
+]
+}
+},
+{
+"id": 528,
+"ja": "おんな",
+"en": "Girl",
+"where": {
+"crystal": [
+"484fb",
+"48e02",
+"17f2ea"
+]
+}
+},
+{
+"id": 529,
+"ja": "あいちけん",
+"en": "Aichi",
+"where": {
+"crystal": [
+"48556"
+]
+}
+},
+{
+"id": 530,
+"ja": "あおもリけん",
+"en": "Aomori",
+"where": {
+"crystal": [
+"4855c"
+]
+}
+},
+{
+"id": 531,
+"ja": "あきたけん",
+"en": "Akita",
+"where": {
+"crystal": [
+"48563"
+]
+}
+},
+{
+"id": 532,
+"ja": "いしかわけん",
+"en": "Ishikawa",
+"where": {
+"crystal": [
+"48569"
+]
+}
+},
+{
+"id": 533,
+"ja": "いばらきけん",
+"en": "Ibaraki",
+"where": {
+"crystal": [
+"48570"
+]
+}
+},
+{
+"id": 534,
+"ja": "いわてけん",
+"en": "Iwate",
+"where": {
+"crystal": [
+"48577"
+]
+}
+},
+{
+"id": 535,
+"ja": "えひめけん",
+"en": "Ehime",
+"where": {
+"crystal": [
+"4857d"
+]
+}
+},
+{
+"id": 536,
+"ja": "おおいたけん",
+"en": "Oita",
+"where": {
+"crystal": [
+"48583"
+]
+}
+},
+{
+"id": 537,
+"ja": "おおさかふ",
+"en": "Osaka",
+"where": {
+"crystal": [
+"4858a"
+]
+}
+},
+{
+"id": 538,
+"ja": "おかやまけん",
+"en": "Okayama",
+"where": {
+"crystal": [
+"48590"
+]
+}
+},
+{
+"id": 539,
+"ja": "おきなわけん",
+"en": "Okinawa",
+"where": {
+"crystal": [
+"48597"
+]
+}
+},
+{
+"id": 540,
+"ja": "かがわけん",
+"en": "Kagawa",
+"where": {
+"crystal": [
+"4859e"
+]
+}
+},
+{
+"id": 541,
+"ja": "かごしまけん",
+"en": "Kagoshima",
+"where": {
+"crystal": [
+"485a4"
+]
+}
+},
+{
+"id": 542,
+"ja": "かながわけん",
+"en": "Kanagawa",
+"where": {
+"crystal": [
+"485ab"
+]
+}
+},
+{
+"id": 543,
+"ja": "ぎふけん",
+"en": "Gifu",
+"where": {
+"crystal": [
+"485b2"
+]
+}
+},
+{
+"id": 544,
+"ja": "きょうとふ",
+"en": "Kyoto",
+"where": {
+"crystal": [
+"485b7"
+]
+}
+},
+{
+"id": 545,
+"ja": "くまもとけん",
+"en": "Kumamoto",
+"where": {
+"crystal": [
+"485bd"
+]
+}
+},
+{
+"id": 546,
+"ja": "ぐんまけん",
+"en": "Gunma",
+"where": {
+"crystal": [
+"485c4"
+]
+}
+},
+{
+"id": 547,
+"ja": "こうちけん",
+"en": "Kochi",
+"where": {
+"crystal": [
+"485ca"
+]
+}
+},
+{
+"id": 548,
+"ja": "さいたまけん",
+"en": "Saitama",
+"where": {
+"crystal": [
+"485d0"
+]
+}
+},
+{
+"id": 549,
+"ja": "さがけん",
+"en": "Saga",
+"where": {
+"crystal": [
+"485d7"
+]
+}
+},
+{
+"id": 550,
+"ja": "しがけん",
+"en": "Shiga",
+"where": {
+"crystal": [
+"485dc"
+]
+}
+},
+{
+"id": 551,
+"ja": "しずおかけん",
+"en": "Shizuoka",
+"where": {
+"crystal": [
+"485e1"
+]
+}
+},
+{
+"id": 552,
+"ja": "しまねけん",
+"en": "Shimane",
+"where": {
+"crystal": [
+"485e8"
+]
+}
+},
+{
+"id": 553,
+"ja": "ちばけん",
+"en": "Chiba",
+"where": {
+"crystal": [
+"485ee"
+]
+}
+},
+{
+"id": 554,
+"ja": "とうきょうと",
+"en": "Tokyo",
+"where": {
+"crystal": [
+"485f3"
+]
+}
+},
+{
+"id": 555,
+"ja": "とくしまけん",
+"en": "Tokushima",
+"where": {
+"crystal": [
+"485fa"
+]
+}
+},
+{
+"id": 556,
+"ja": "とちぎけん",
+"en": "Tochigi",
+"where": {
+"crystal": [
+"48601"
+]
+}
+},
+{
+"id": 557,
+"ja": "とっとリけん",
+"en": "Tottori",
+"where": {
+"crystal": [
+"48607"
+]
+}
+},
+{
+"id": 558,
+"ja": "とやまけん",
+"en": "Toyama",
+"where": {
+"crystal": [
+"4860e"
+]
+}
+},
+{
+"id": 559,
+"ja": "ながさきけん",
+"en": "Nagasaki",
+"where": {
+"crystal": [
+"48614"
+]
+}
+},
+{
+"id": 560,
+"ja": "ながのけん",
+"en": "Nagano",
+"where": {
+"crystal": [
+"4861b"
+]
+}
+},
+{
+"id": 561,
+"ja": "ならけん",
+"en": "Nara",
+"where": {
+"crystal": [
+"48621"
+]
+}
+},
+{
+"id": 562,
+"ja": "にいがたけん",
+"en": "Niigata",
+"where": {
+"crystal": [
+"48626"
+]
+}
+},
+{
+"id": 563,
+"ja": "ひょうごけん",
+"en": "Hyogo",
+"where": {
+"crystal": [
+"4862d"
+]
+}
+},
+{
+"id": 564,
+"ja": "ひろしまけん",
+"en": "Hiroshima",
+"where": {
+"crystal": [
+"48634"
+]
+}
+},
+{
+"id": 565,
+"ja": "ふくいけん",
+"en": "Fukui",
+"where": {
+"crystal": [
+"4863b"
+]
+}
+},
+{
+"id": 566,
+"ja": "ふくおかけん",
+"en": "Fukuoka",
+"where": {
+"crystal": [
+"48641"
+]
+}
+},
+{
+"id": 567,
+"ja": "ふくしまけん",
+"en": "Fukushima",
+"where": {
+"crystal": [
+"48648"
+]
+}
+},
+{
+"id": 568,
+"ja": "ほっかいどう",
+"en": "Hokkaido",
+"where": {
+"crystal": [
+"4864f"
+]
+}
+},
+{
+"id": 569,
+"ja": "みえけん",
+"en": "Mie",
+"where": {
+"crystal": [
+"48656"
+]
+}
+},
+{
+"id": 570,
+"ja": "みやぎけん",
+"en": "Miyagi",
+"where": {
+"crystal": [
+"4865b"
+]
+}
+},
+{
+"id": 571,
+"ja": "みやざきけん",
+"en": "Miyazaki",
+"where": {
+"crystal": [
+"48661"
+]
+}
+},
+{
+"id": 572,
+"ja": "やまがたけん",
+"en": "Yamagata",
+"where": {
+"crystal": [
+"48668"
+]
+}
+},
+{
+"id": 573,
+"ja": "やまぐちけん",
+"en": "Yamaguchi",
+"where": {
+"crystal": [
+"4866f"
+]
+}
+},
+{
+"id": 574,
+"ja": "やまなしけん",
+"en": "Yamanashi",
+"where": {
+"crystal": [
+"48676"
+]
+}
+},
+{
+"id": 575,
+"ja": "わかやまけん",
+"en": "Wakayama",
+"where": {
+"crystal": [
+"4867d"
+]
+}
+},
+{
+"id": 576,
+"ja": "さい",
+"en": "_yrs",
+"where": {
+"gold": [
+"e3ece"
+],
+"silver": [
+"e3ece"
+],
+"crystal": [
+"48808",
+"17fd2f"
+]
+}
+},
+{
+"id": 577,
+"ja": "あとでおしえる",
+"en": "Tell It Later",
+"where": {
+"crystal": [
+"48aa5"
+]
+}
+},
+{
+"id": 578,
+"ja": "めいしフォルダー/あいさつ/プロフィール/せってい/もどる",
+"en": "Card Folder/Greetings/Profile/Settings/Return",
+"where": {
+"crystal": [
+"49f8d"
+]
+}
+},
+{
+"id": 579,
+"ja": "めいしを　つくったリ/ほぞんしておける　フォルダーです",
+"en": "A folder to make~cards and keep~them in",
+"where": {
+"crystal": [
+"49faa"
+]
+}
+},
+{
+"id": 580,
+"ja": "モバイルたいせんや　じぶんのめいしで/つかう　あいさつを　つくリます",
+"en": "Makes greetings~for mobile battles~and your own card",
+"where": {
+"crystal": [
+"49fc5"
+]
+}
+},
+{
+"id": 581,
+"ja": "あなたの　じゅうしょや　ねんれいの/せっていを　かえられます",
+"en": "Changes your~address, age and~other settings",
+"where": {
+"crystal": [
+"49fe7"
+]
+}
+},
+{
+"id": 582,
+"ja": "モバイルセンターに　せつぞくするとき/ひつような　ことを　きめます",
+"en": "Decides what is~needed to connect~to the Mobile~Center",
+"where": {
+"crystal": [
+"4a003"
+]
+}
+},
+{
+"id": 583,
+"ja": "まえの　がめん　に　もどリます/",
+"en": "Goes back to the~previous screen",
+"where": {
+"crystal": [
+"4a023"
+]
+}
+},
+{
+"id": 584,
+"ja": "モバイルセンターを　えらぶ/ログインパスワードを　いれる/もどる",
+"en": "Choose Mobile Center/Enter Login Password/Return",
+"where": {
+"crystal": [
+"4a1b0"
+]
+}
+},
+{
+"id": 585,
+"ja": "いつも　せつぞくを　する/モバイルセンターを　えらびます",
+"en": "Chooses the Mobile~Center you always~connect to",
+"where": {
+"crystal": [
+"4a1fe"
+]
+}
+},
+{
+"id": 586,
+"ja": "モバイルセンターに　せつぞくするとき/つかうパスワードを　ほぞんできます",
+"en": "Keeps the password~used when you~connect to the~Mobile Center",
+"where": {
+"crystal": [
+"4a219"
+]
+}
+},
+{
+"id": 587,
+"ja": "まえの　がめん　に　もどリます",
+"en": "Goes back to the~previous screen",
+"where": {
+"crystal": [
+"4a23c",
+"4a659"
+]
+}
+},
+{
+"id": 588,
+"ja": "いれなおす/けす/もどる",
+"en": "Enter Again/Erase/Return",
+"where": {
+"crystal": [
+"4a30c"
+]
+}
+},
+{
+"id": 589,
+"ja": "じこしょうかい",
+"en": "Introduction",
+"where": {
+"crystal": [
+"4a5ad"
+]
+}
+},
+{
+"id": 590,
+"ja": "たいせん　が　はじまるとき",
+"en": "Battle Start",
+"where": {
+"crystal": [
+"4a5b5"
+]
+}
+},
+{
+"id": 591,
+"ja": "たいせん　に　かったとき",
+"en": "Battle Won",
+"where": {
+"crystal": [
+"4a5c2"
+]
+}
+},
+{
+"id": 592,
+"ja": "たいせん　に　まけたとき",
+"en": "Battle Lost",
+"where": {
+"crystal": [
+"4a5ce"
+]
+}
+},
+{
+"id": 593,
+"ja": "めいし　や　ニュース　に　のせる",
+"en": "Your greeting for~the card and the~news",
+"where": {
+"crystal": [
+"4a5de"
+]
+}
+},
+{
+"id": 594,
+"ja": "モバイル　たいせんが　はじまるとき",
+"en": "The greeting your~opponent sees when~a mobile battle~starts",
+"where": {
+"crystal": [
+"4a5f9"
+]
+}
+},
+{
+"id": 595,
+"ja": "モバイル　たいせんで　かったとき",
+"en": "The greeting your~opponent sees when~you have won a~mobile battle",
+"where": {
+"crystal": [
+"4a619"
+]
+}
+},
+{
+"id": 596,
+"ja": "モバイル　たいせんで　まけたとき",
+"en": "The greeting your~opponent sees when~you have lost a~mobile battle",
+"where": {
+"crystal": [
+"4a639"
+]
+}
+},
+{
+"id": 597,
+"ja": "あいてに　みえる　あいさつです",
+"en": "_",
+"where": {
+"crystal": [
+"4a60a",
+"4a62a",
+"4a64a"
+]
+}
+},
+{
+"id": 598,
+"ja": "つよさをみる/つかえるわざ/もどる",
+"en": "See Status/Usable Moves/Return",
+"where": {
+"crystal": [
+"4ad8e",
+"4b8f9"
+]
+}
+},
+{
+"id": 599,
+"ja": "さんかする",
+"en": "Take Part",
+"where": {
+"crystal": [
+"4ada0",
+"4b90b"
+]
+}
+},
+{
+"id": 600,
+"ja": "さんかしない",
+"en": "Don't",
+"where": {
+"crystal": [
+"4ada6",
+"4b911",
+"50366"
+]
+}
+},
+{
+"id": 601,
+"ja": "つよさをみる/もどる",
+"en": "See Status/Return",
+"where": {
+"crystal": [
+"4adad",
+"4b918"
+]
+}
+},
+{
+"id": 602,
+"ja": "パレットへんこう",
+"en": "Change Palette",
+"where": {
+"crystal": [
+"4ae81"
+]
+}
+},
+{
+"id": 603,
+"ja": "リセット",
+"en": "Reset",
+"where": {
+"crystal": [
+"4ae8a"
+]
+}
+},
+{
+"id": 604,
+"ja": "デバックモード　オン",
+"en": "Debug Mode On",
+"where": {
+"crystal": [
+"4ae8f"
+]
+}
+},
+{
+"id": 605,
+"ja": "デバックモード　オフ",
+"en": "Debug Mode Off",
+"where": {
+"crystal": [
+"4ae9a"
+]
+}
+},
+{
+"id": 606,
+"ja": "シュウイチ",
+"en": "Shuichi",
+"where": {
+"gold": [
+"39e11",
+"39e97",
+"39ea3"
+],
+"silver": [
+"39e11",
+"39e97",
+"39ea3"
+],
+"crystal": [
+"39e89",
+"39f0f",
+"39f1b",
+"39f53",
+"39f61",
+"4af2f"
+]
+}
+},
+{
+"id": 607,
+"ja": "メグミ",
+"en": "Megumi",
+"where": {
+"gold": [
+"3b27b",
+"3b28d",
+"3b296"
+],
+"silver": [
+"3b27b",
+"3b28d",
+"3b296"
+],
+"crystal": [
+"3b5fd",
+"3b60f",
+"3b618",
+"4af35"
+]
+}
+},
+{
+"id": 608,
+"ja": "ゲンキ",
+"en": "Genki",
+"where": {
+"gold": [
+"3a8f3",
+"3a95c",
+"3a966"
+],
+"silver": [
+"3a8f3",
+"3a95c",
+"3a966"
+],
+"crystal": [
+"3aafd",
+"3ab66",
+"3ab70",
+"3ab7a",
+"4af39"
+]
+}
+},
+{
+"id": 609,
+"ja": "シュン",
+"en": "Shun",
+"where": {
+"gold": [
+"3a0b5",
+"3a0cd",
+"3a109"
+],
+"silver": [
+"3a0b5",
+"3a0cd",
+"3a109"
+],
+"crystal": [
+"3a1cb",
+"3a1e3",
+"3a222",
+"4af40"
+]
+}
+},
+{
+"id": 610,
+"ja": "ヒトミ",
+"en": "Hitomi",
+"where": {
+"gold": [
+"3a1fe",
+"3a22e",
+"3a274"
+],
+"silver": [
+"3a1fe",
+"3a22e",
+"3a274"
+],
+"crystal": [
+"3a323",
+"3a353",
+"3a399",
+"4af44"
+]
+}
+},
+{
+"id": 611,
+"ja": "エイジ",
+"en": "Eiji",
+"where": {
+"gold": [
+"39f57",
+"39f6c",
+"39f87"
+],
+"silver": [
+"39f57",
+"39f6c",
+"39f87"
+],
+"crystal": [
+"3a03f",
+"3a054",
+"3a06f",
+"4af48"
+]
+}
+},
+{
+"id": 612,
+"ja": "ナツホ",
+"en": "Natsuho",
+"where": {
+"gold": [
+"3a20a",
+"3a280",
+"3a28c"
+],
+"silver": [
+"3a20a",
+"3a280",
+"3a28c"
+],
+"crystal": [
+"3a32f",
+"3a3a6",
+"3a3b2",
+"4af4c"
+]
+}
+},
+{
+"id": 613,
+"ja": "ゴロウ",
+"en": "Goro",
+"where": {
+"gold": [
+"39d97",
+"39dd6",
+"39dde"
+],
+"silver": [
+"39d97",
+"39dd6",
+"39dde"
+],
+"crystal": [
+"39df7",
+"39e36",
+"39e3e",
+"39e71",
+"39e7d",
+"4af50"
+]
+}
+},
+{
+"id": 614,
+"ja": "コウイチ",
+"en": "Koichi",
+"where": {
+"gold": [
+"3a5ab",
+"3a5ec",
+"3a5fb"
+],
+"silver": [
+"3a5ab",
+"3a5ec",
+"3a5fb"
+],
+"crystal": [
+"3a712",
+"3a753",
+"3a762",
+"3a78e",
+"3a7ad",
+"4af54"
+]
+}
+},
+{
+"id": 615,
+"ja": "ヤスアキ",
+"en": "Yasuaki",
+"where": {
+"gold": [
+"3a635",
+"3a6e5",
+"3a6ee"
+],
+"silver": [
+"3a635",
+"3a6e5",
+"3a6ee"
+],
+"crystal": [
+"3a7fd",
+"3a8ad",
+"3a8b6",
+"3a908",
+"3a913",
+"4af59"
+]
+}
+},
+{
+"id": 616,
+"ja": "カオリ",
+"en": "Kaori",
+"where": {
+"gold": [
+"3ae9a",
+"3aef9",
+"3af03"
+],
+"silver": [
+"3ae9a",
+"3aef9",
+"3af03"
+],
+"crystal": [
+"3b122",
+"3b181",
+"3b18b",
+"3b203",
+"3b20f",
+"4af5e"
+]
+}
+},
+{
+"id": 617,
+"ja": "ツトム",
+"en": "Tsutomu",
+"where": {
+"gold": [
+"3ab02",
+"3ab30",
+"3ab8b"
+],
+"silver": [
+"3ab02",
+"3ab30",
+"3ab8b"
+],
+"crystal": [
+"3ad37",
+"3ad65",
+"3adc2",
+"3ae30",
+"3ae3c",
+"4af62"
+]
+}
+},
+{
+"id": 618,
+"ja": "ヨウイチ",
+"en": "Yoichi",
+"where": {
+"gold": [
+"3af76",
+"3afda",
+"3afe7"
+],
+"silver": [
+"3af76",
+"3afda",
+"3afe7"
+],
+"crystal": [
+"3b260",
+"3b2c4",
+"3b2d1",
+"3b32b",
+"3b33a",
+"4af66"
+]
+}
+},
+{
+"id": 619,
+"ja": "ミズホ",
+"en": "Mizuho",
+"where": {
+"gold": [
+"3aea2",
+"3aee4",
+"3af23"
+],
+"silver": [
+"3aea2",
+"3aee4",
+"3af23"
+],
+"crystal": [
+"3b12a",
+"3b16c",
+"3b1ab",
+"3b227",
+"3b233",
+"4af6b"
+]
+}
+},
+{
+"id": 620,
+"ja": "マイク",
+"en": "Mike",
+"where": {
+"gold": [
+"3ace9",
+"3ad14",
+"3ad22"
+],
+"silver": [
+"3ace9",
+"3ad14",
+"3ad22"
+],
+"crystal": [
+"3af53",
+"3af7e",
+"3af8c",
+"3af9a",
+"4af6f"
+]
+}
+},
+{
+"id": 621,
+"ja": "ヨウタ",
+"en": "Yota",
+"where": {
+"gold": [
+"3a5da",
+"3a613",
+"3a61b"
+],
+"silver": [
+"3a5da",
+"3a613",
+"3a61b"
+],
+"crystal": [
+"3a741",
+"3a77a",
+"3a782",
+"3a7cc",
+"3a7d8",
+"4af73"
+]
+}
+},
+{
+"id": 622,
+"ja": "マナブ",
+"en": "Manabu",
+"where": {
+"gold": [
+"39e2c",
+"39eaf",
+"39eb9"
+],
+"silver": [
+"39e2c",
+"39eaf",
+"39eb9"
+],
+"crystal": [
+"39ea4",
+"39f27",
+"39f31",
+"39f7b",
+"39f89",
+"4af77"
+]
+}
+},
+{
+"id": 623,
+"ja": "リカ",
+"en": "Rika",
+"where": {
+"gold": [
+"3a326"
+],
+"silver": [
+"3a326"
+],
+"crystal": [
+"3a121",
+"4af7c"
+]
+}
+},
+{
+"id": 624,
+"ja": "クリオ",
+"en": "Kurio",
+"where": {
+"gold": [
+"39e7a",
+"39ec7",
+"39ed1"
+],
+"silver": [
+"39e7a",
+"39ec7",
+"39ed1"
+],
+"crystal": [
+"39ef2",
+"39f3f",
+"39f49",
+"39fa7",
+"39fb1",
+"4af7f"
+]
+}
+},
+{
+"id": 625,
+"ja": "ミエハル",
+"en": "Mieharu",
+"where": {
+"gold": [
+"3b14b",
+"3b1b3",
+"3b1bd"
+],
+"silver": [
+"3b14b",
+"3b1b3",
+"3b1bd"
+],
+"crystal": [
+"3b492",
+"3b4fa",
+"3b504",
+"4af83"
+]
+}
+},
+{
+"id": 626,
+"ja": "ミノル",
+"en": "Minoru",
+"where": {
+"gold": [
+"3a66e",
+"3a6f9",
+"3a701"
+],
+"silver": [
+"3a66e",
+"3a6f9",
+"3a701"
+],
+"crystal": [
+"3a836",
+"3a8c1",
+"3a8c9",
+"3a926",
+"4af88"
+]
+}
+},
+{
+"id": 627,
+"ja": "マコト",
+"en": "Makoto",
+"where": {
+"gold": [
+"3a366",
+"3a381",
+"3a38b"
+],
+"silver": [
+"3a366",
+"3a381",
+"3a38b"
+],
+"crystal": [
+"3a4bb",
+"3a4d6",
+"3a4de",
+"3a50a",
+"4af8c"
+]
+}
+},
+{
+"id": 628,
+"ja": "チサト",
+"en": "Chisato",
+"where": {
+"gold": [
+"3af2f",
+"3af3b",
+"3af58"
+],
+"silver": [
+"3af2f",
+"3af3b",
+"3af58"
+],
+"crystal": [
+"3b1b7",
+"3b1c3",
+"3b1e0",
+"3b24b",
+"4af90"
+]
+}
+},
+{
+"id": 629,
+"ja": "モトヒロ",
+"en": "Motohiro",
+"where": {
+"gold": [
+"39f22",
+"39f8f",
+"39f9a"
+],
+"silver": [
+"39f22",
+"39f8f",
+"39f9a"
+],
+"crystal": [
+"3a00a",
+"3a07b",
+"3a086",
+"4af94"
+]
+}
+},
+{
+"id": 630,
+"ja": "ヒデノリ",
+"en": "Hidenori",
+"where": {
+"gold": [
+"3a68e",
+"3a70d",
+"3a727"
+],
+"silver": [
+"3a68e",
+"3a70d",
+"3a727"
+],
+"crystal": [
+"3a856",
+"3a8d5",
+"3a8ef",
+"4af99"
+]
+}
+},
+{
+"id": 631,
+"ja": "タケノリ",
+"en": "Takenori",
+"where": {
+"gold": [
+"3ad30",
+"3ad4c",
+"3ad93"
+],
+"silver": [
+"3ad30",
+"3ad4c",
+"3ad93"
+],
+"crystal": [
+"3afa8",
+"3afc4",
+"3b01b",
+"4af9e"
+]
+}
+},
+{
+"id": 632,
+"ja": "タロウ",
+"en": "Taro",
+"where": {
+"gold": [
+"39d6d",
+"3a9ec",
+"3ab5f",
+"3abd9",
+"3abe1"
+],
+"silver": [
+"39d6d",
+"3a9ec",
+"3ab5f",
+"3abd9",
+"3abe1"
+],
+"crystal": [
+"39dcd",
+"3ac08",
+"3ad94",
+"3ae10",
+"3ae28",
+"4afa3"
+]
+}
+},
+{
+"id": 633,
+"ja": "エミ",
+"en": "Emi",
+"where": {
+"crystal": [
+"4afa7"
+]
+}
+},
+{
+"id": 634,
+"ja": "アオイ",
+"en": "Aoi",
+"where": {
+"crystal": [
+"4afaa"
+]
+}
+},
+{
+"id": 635,
+"ja": "メガラジオとう",
+"en": "Mega Radio Tower",
+"where": {
+"crystal": [
+"4b02e"
+]
+}
+},
+{
+"id": 636,
+"ja": "ポケモンリーグ",
+"en": "Pokémon League",
+"where": {
+"crystal": [
+"4b036"
+]
+}
+},
+{
+"id": 637,
+"ja": "てつどう",
+"en": "Railway",
+"where": {
+"crystal": [
+"4b03b"
+]
+}
+},
+{
+"id": 638,
+"ja": "ぜんぶオフ",
+"en": "All Off",
+"where": {
+"crystal": [
+"4b042"
+]
+}
+},
+{
+"id": 639,
+"ja": "エックス",
+"en": "X",
+"where": {
+"crystal": [
+"4b0a1"
+]
+}
+},
+{
+"id": 640,
+"ja": "ワイ",
+"en": "Y",
+"where": {
+"crystal": [
+"4b0a6"
+]
+}
+},
+{
+"id": 641,
+"ja": "でんわ",
+"en": "Phone",
+"where": {
+"crystal": [
+"4b13d",
+"11e715"
+]
+}
+},
+{
+"id": 642,
+"ja": "でんわフラグ",
+"en": "Phone Flag",
+"where": {
+"crystal": [
+"4b141"
+]
+}
+},
+{
+"id": 643,
+"ja": "ラジオせんきょ",
+"en": "Radio Takeover",
+"where": {
+"crystal": [
+"4b148"
+]
+}
+},
+{
+"id": 644,
+"ja": "アオイポイント",
+"en": "Aoi Points",
+"where": {
+"crystal": [
+"4b150"
+]
+}
+},
+{
+"id": 645,
+"ja": "ジーエスボール",
+"en": "GS Ball",
+"where": {
+"crystal": [
+"7448",
+"4b158"
+]
+}
+},
+{
+"id": 646,
+"ja": "カウンター",
+"en": "Counter",
+"where": {
+"gold": [
+"417e6"
+],
+"silver": [
+"417e6"
+],
+"crystal": [
+"417e3",
+"4b160"
+]
+}
+},
+{
+"id": 647,
+"ja": "みんな",
+"en": "All",
+"where": {
+"crystal": [
+"4b1f2",
+"11db7d"
+]
+}
+},
+{
+"id": 648,
+"ja": "ライコウ",
+"en": "@Raikou",
+"where": {
+"gold": [
+"53ec3"
+],
+"silver": [
+"53ec3"
+],
+"crystal": [
+"4b1f6",
+"538d4"
+]
+}
+},
+{
+"id": 649,
+"ja": "エンテイ",
+"en": "@Entei",
+"where": {
+"gold": [
+"53ec8"
+],
+"silver": [
+"53ec8"
+],
+"crystal": [
+"4b1fb",
+"538d9"
+]
+}
+},
+{
+"id": 650,
+"ja": "スイクン",
+"en": "@Suikun",
+"where": {
+"gold": [
+"53ecd"
+],
+"silver": [
+"53ecd"
+],
+"crystal": [
+"4b200",
+"538de",
+"1f4784",
+"1f4d40",
+"1f5070",
+"1f562c"
+]
+}
+},
+{
+"id": 651,
+"ja": "よる",
+"en": "Night",
+"where": {
+"gold": [
+"90ac7"
+],
+"silver": [
+"90ac7"
+],
+"crystal": [
+"4ef6e",
+"4f370",
+"90af3"
+]
+}
+},
+{
+"id": 652,
+"ja": "タイプ／",
+"en": "Type÷",
+"where": {
+"gold": [
+"2db72",
+"50fd2"
+],
+"silver": [
+"2db72",
+"50fd2"
+],
+"crystal": [
+"2dbc3",
+"4dfb1"
+]
+}
+},
+{
+"id": 653,
+"ja": "タマゴ",
+"bank": 19,
+"en": "Egg",
+"where": {
+"crystal": [
+"4e23c"
+]
+}
+},
+{
+"id": 654,
+"ja": "タマゴ",
+"bank": 66,
+"en": "Egg",
+"where": {
+"crystal": [
+"108a57"
+]
+}
+},
+{
+"id": 655,
+"ja": "……オス",
+"en": "...Male",
+"where": {
+"gold": [
+"502e8"
+],
+"silver": [
+"502e8"
+],
+"crystal": [
+"502ea"
+]
+}
+},
+{
+"id": 656,
+"ja": "……メス",
+"en": "...Female",
+"where": {
+"gold": [
+"502ee"
+],
+"silver": [
+"502ee"
+],
+"crystal": [
+"502f0"
+]
+}
+},
+{
+"id": 657,
+"ja": "ばんめ　　",
+"en": "_No.",
+"where": {
+"crystal": [
+"50360"
+]
+}
+},
+{
+"id": 658,
+"ja": "けってい　　やめる",
+"en": "Done       Quit",
+"where": {
+"crystal": [
+"5036d"
+]
+}
+},
+{
+"id": 659,
+"ja": "　　　　100",
+"en": "@Casey         100",
+"where": {
+"crystal": [
+"56340"
+]
+}
+},
+{
+"id": 660,
+"ja": "カラカラ　　　　　800",
+"en": "@Karakara      800",
+"where": {
+"crystal": [
+"56348"
+]
+}
+},
+{
+"id": 661,
+"ja": "ソーナンス　　　1500",
+"en": "@Sonans       1500",
+"where": {
+"crystal": [
+"56355"
+]
+}
+},
+{
+"id": 662,
+"ja": "ポケモン　つうしん　クラブ",
+"en": "Pokémon Link Club",
+"where": {
+"crystal": [
+"57776"
+]
+}
+},
+{
+"id": 663,
+"ja": "モバイルセンター",
+"en": "Mobile Center",
+"where": {
+"crystal": [
+"57781"
+]
+}
+},
+{
+"id": 664,
+"ja": "でんわを　つかうとき",
+"en": "When Using the Phone",
+"where": {
+"crystal": [
+"577c0"
+]
+}
+},
+{
+"id": 665,
+"ja": "でんわが　つながらないとき",
+"en": "When You Can't Get Through",
+"where": {
+"crystal": [
+"577ca"
+]
+}
+},
+{
+"id": 666,
+"ja": "ピカチュウ　　　2222",
+"en": "@Pikachu       2222",
+"where": {
+"crystal": [
+"6b570"
+]
+}
+},
+{
+"id": 667,
+"ja": "ポリゴン　　　　5555",
+"en": "@Porygon       5555",
+"where": {
+"crystal": [
+"6b57d"
+]
+}
+},
+{
+"id": 668,
+"ja": "ヨーギラス　　　8888",
+"en": "@Yogiras       8888",
+"where": {
+"crystal": [
+"6b58a"
+]
+}
+},
+{
+"id": 669,
+"ja": "なかま",
+"en": "Pals",
+"where": {
+"crystal": [
+"7153a",
+"11db35"
+]
+}
+},
+{
+"id": 670,
+"ja": "てした",
+"en": "Followers",
+"where": {
+"crystal": [
+"7153e"
+]
+}
+},
+{
+"id": 671,
+"ja": "ともだち",
+"en": "Friends",
+"where": {
+"crystal": [
+"71542",
+"11db2d"
+]
+}
+},
+{
+"id": 672,
+"ja": "さくせん",
+"en": "Tactics",
+"where": {
+"crystal": [
+"71551",
+"11dc8d"
+]
+}
+},
+{
+"id": 673,
+"ja": "そだてる",
+"en": "Raising",
+"where": {
+"crystal": [
+"71556"
+]
+}
+},
+{
+"id": 674,
+"ja": "インチキ",
+"en": "Cheating",
+"where": {
+"crystal": [
+"7155b"
+]
+}
+},
+{
+"id": 675,
+"ja": "よわいひと",
+"en": "The Weak",
+"where": {
+"crystal": [
+"7156a"
+]
+}
+},
+{
+"id": 676,
+"ja": "つよいひと",
+"en": "The Strong",
+"where": {
+"crystal": [
+"71570"
+]
+}
+},
+{
+"id": 677,
+"ja": "だれとでも",
+"en": "Anyone",
+"where": {
+"crystal": [
+"71576"
+]
+}
+},
+{
+"id": 678,
+"ja": "あいじょう",
+"en": "Love",
+"where": {
+"crystal": [
+"71586"
+]
+}
+},
+{
+"id": 679,
+"ja": "ぼうリょく",
+"en": "Violence",
+"where": {
+"crystal": [
+"7158c"
+]
+}
+},
+{
+"id": 680,
+"ja": "ちしき",
+"en": "Knowledge",
+"where": {
+"crystal": [
+"71592"
+]
+}
+},
+{
+"id": 681,
+"ja": "つよいの",
+"en": "The Strong One",
+"where": {
+"crystal": [
+"715a0"
+]
+}
+},
+{
+"id": 682,
+"ja": "どっちも",
+"en": "Both",
+"where": {
+"crystal": [
+"715a5"
+]
+}
+},
+{
+"id": 683,
+"ja": "よわいの",
+"en": "The Weak One",
+"where": {
+"crystal": [
+"715aa"
+]
+}
+},
+{
+"id": 684,
+"ja": "かえんほうしゃ",
+"en": "[Kaenhosha]",
+"where": {
+"gold": [
+"41780"
+],
+"silver": [
+"41780"
+],
+"crystal": [
+"4177d",
+"7cd30"
+]
+}
+},
+{
+"id": 685,
+"ja": "10まんボルト",
+"en": "[Jumanbolt]",
+"where": {
+"gold": [
+"41859"
+],
+"silver": [
+"41859"
+],
+"crystal": [
+"41856",
+"7cd38"
+]
+}
+},
+{
+"id": 686,
+"ja": "れいとうビーム",
+"en": "[Reito Beam]",
+"where": {
+"gold": [
+"417a2"
+],
+"silver": [
+"417a2"
+],
+"crystal": [
+"4179f",
+"7cd40"
+]
+}
+},
+{
+"id": 687,
+"ja": "でんわばんごうが　ただしく/はいって　いません!",
+"en": "Your phone number~isn't correct!",
+"where": {
+"crystal": [
+"89125",
+"17a9b2"
+]
+}
+},
+{
+"id": 688,
+"ja": "データが　かわって　いますが/かきかえないで　やめますか?",
+"en": "The data has~changed. Quit~without saving it?",
+"where": {
+"crystal": [
+"8913e"
+]
+}
+},
+{
+"id": 689,
+"ja": "メッセージは　あリません",
+"en": "There are no~messages",
+"where": {
+"crystal": [
+"8915c"
+]
+}
+},
+{
+"id": 690,
+"ja": "めいし",
+"en": "'s Card",
+"where": {
+"crystal": [
+"899b7",
+"8a5c3",
+"8a5e9",
+"11e75d"
+]
+}
+},
+{
+"id": 691,
+"ja": "ひらく",
+"en": "Open",
+"where": {
+"crystal": [
+"8a297"
+]
+}
+},
+{
+"id": 692,
+"ja": "めいしの　せいリと　へんしゅうを/おこないます",
+"en": "Sorts and edits~the cards",
+"where": {
+"crystal": [
+"8a2bf"
+]
+}
+},
+{
+"id": 693,
+"ja": "めいしフォルダーの　めいしと/あんしょうばんごうを　けします",
+"en": "Deletes the cards~and the PIN of the~card folder",
+"where": {
+"crystal": [
+"8a2d6"
+]
+}
+},
+{
+"id": 694,
+"ja": "まえの　がめんに　もどリます",
+"en": "Goes back to the~previous screen",
+"where": {
+"crystal": [
+"8a2f3",
+"8a614"
+]
+}
+},
+{
+"id": 695,
+"ja": "めいしリスト",
+"en": "Card List",
+"where": {
+"crystal": [
+"8a5b7",
+"8a5dd"
+]
+}
+},
+{
+"id": 696,
+"ja": "じぶんの　めいし",
+"en": "My Own Card",
+"where": {
+"crystal": [
+"8a5be",
+"8a5e4"
+]
+}
+},
+{
+"id": 697,
+"ja": "めいしこうかん",
+"en": "Swap Cards",
+"where": {
+"crystal": [
+"8a5c7",
+"1035a5"
+]
+}
+},
+{
+"id": 698,
+"ja": "おともだちの　めいしは/ここに　いれておきます",
+"en": "Your friends'~cards are kept~here",
+"where": {
+"crystal": [
+"8a621"
+]
+}
+},
+{
+"id": 699,
+"ja": "でんわばんごうを　いれると/めいしこうかんが　できます",
+"en": "With your phone~number entered you~can swap cards",
+"where": {
+"crystal": [
+"8a637"
+]
+}
+},
+{
+"id": 700,
+"ja": "ともだちと　じぶんの　めいしを/せきがいせんで　こうかん　します",
+"en": "Swaps your card~with a friend's by~infrared",
+"where": {
+"crystal": [
+"8a651"
+]
+}
+},
+{
+"id": 701,
+"ja": "めいしを　かきかえ　ました!",
+"en": "'s card~has been rewritten!",
+"where": {
+"crystal": [
+"8aa06"
+]
+}
+},
+{
+"id": 702,
+"ja": "おともだちの　なまえが/かかれて　いません!",
+"en": "Your friend's name~isn't written!",
+"where": {
+"crystal": [
+"8aa29"
+]
+}
+},
+{
+"id": 703,
+"ja": "このデータを　けしますか?",
+"en": "Delete this data?",
+"where": {
+"crystal": [
+"8aab7"
+]
+}
+},
+{
+"id": 704,
+"ja": "データを　けしました!",
+"en": "The data has been~deleted!",
+"where": {
+"crystal": [
+"8aac4"
+]
+}
+},
+{
+"id": 705,
+"ja": "へんしゅう",
+"en": "Edit",
+"where": {
+"crystal": [
+"8ab9a",
+"8bcfc",
+"8bd18"
+]
+}
+},
+{
+"id": 706,
+"ja": "みる",
+"en": "Look",
+"where": {
+"crystal": [
+"8aba0"
+]
+}
+},
+{
+"id": 707,
+"ja": "あたらしい　めいしが　できました!",
+"en": "_: a new~card is ready!",
+"where": {
+"crystal": [
+"8ac8e"
+]
+}
+},
+{
+"id": 708,
+"ja": "この　ともだちに　でんわを/かけますか?",
+"en": "Call this friend~on the phone?",
+"where": {
+"crystal": [
+"8add9"
+]
+}
+},
+{
+"id": 709,
+"ja": "この　めいしを　けして/いれかえますか?",
+"en": "Delete this card~and put the other~in its place?",
+"where": {
+"crystal": [
+"8af3a"
+]
+}
+},
+{
+"id": 710,
+"ja": "おともだちの　なまえを/のこして　おきますか?",
+"en": "Keep the name of~your friend?",
+"where": {
+"crystal": [
+"8af4d"
+]
+}
+},
+{
+"id": 711,
+"ja": "ポイント",
+"en": "Points",
+"where": {
+"crystal": [
+"4b153",
+"8b275",
+"11dd55"
+]
+}
+},
+{
+"id": 712,
+"ja": "めいしを　えらんでください",
+"en": "Choose a card",
+"where": {
+"crystal": [
+"8bc4c"
+]
+}
+},
+{
+"id": 713,
+"ja": "どの　めいしと　いれかえますか?",
+"en": "Replace which card?",
+"where": {
+"crystal": [
+"8bc5a"
+]
+}
+},
+{
+"id": 714,
+"ja": "あいてを　えらんでください",
+"en": "Choose the other~trainer",
+"where": {
+"crystal": [
+"8bc6b"
+]
+}
+},
+{
+"id": 715,
+"ja": "いれる　ところを　えらんでください",
+"en": "Choose where to~put it",
+"where": {
+"crystal": [
+"8bc79"
+]
+}
+},
+{
+"id": 716,
+"ja": "いれかえ",
+"en": "Swap",
+"where": {
+"crystal": [
+"8bd02",
+"8bd1e"
+]
+}
+},
+{
+"id": 717,
+"ja": "けす",
+"en": "Delete",
+"where": {
+"crystal": [
+"8bd23",
+"fdf48"
+]
+}
+},
+{
+"id": 718,
+"ja": "アオイ　　　ディージェイ",
+"en": "Aoi          DJ",
+"where": {
+"crystal": [
+"90417"
+]
+}
+},
+{
+"id": 719,
+"ja": "アオイの　あいことば",
+"en": "Aoi's Password",
+"where": {
+"crystal": [
+"91928",
+"b94aa"
+]
+}
+},
+{
+"id": 720,
+"ja": "バトルタワー",
+"en": "Battle Tower",
+"where": {
+"crystal": [
+"9293c"
+]
+}
+},
+{
+"id": 721,
+"ja": "マダツボミのとう",
+"en": "Madatsubomi Tower",
+"where": {
+"gold": [
+"9268b",
+"d8d29"
+],
+"silver": [
+"9268b",
+"d8d29"
+],
+"crystal": [
+"92730",
+"a4077"
+]
+}
+},
+{
+"id": 722,
+"ja": "ヤドンのいど",
+"en": "Yadon Well",
+"where": {
+"gold": [
+"926a6",
+"d8d39"
+],
+"silver": [
+"926a6",
+"d8d39"
+],
+"crystal": [
+"9274b",
+"a4087"
+]
+}
+},
+{
+"id": 723,
+"ja": "ラジオとう",
+"en": "Radio Tower",
+"where": {
+"gold": [
+"926ad",
+"92763",
+"d8d47"
+],
+"silver": [
+"926ad",
+"92763",
+"d8d47"
+],
+"crystal": [
+"4b030",
+"92752",
+"92808",
+"a4095"
+]
+}
+},
+{
+"id": 724,
+"ja": "しぜんこうえん",
+"en": "Nature Park",
+"where": {
+"gold": [
+"926ba",
+"d9655"
+],
+"silver": [
+"926ba",
+"d9655"
+],
+"crystal": [
+"9275f",
+"a5721"
+]
+}
+},
+{
+"id": 725,
+"ja": "とうだい",
+"en": "Lighthouse",
+"where": {
+"gold": [
+"926cc",
+"d965d"
+],
+"silver": [
+"926cc",
+"d965d"
+],
+"crystal": [
+"92771",
+"a5729"
+]
+}
+},
+{
+"id": 726,
+"ja": "ちかがい",
+"en": "Underground",
+"where": {
+"gold": [
+"d9662"
+],
+"silver": [
+"d9662"
+],
+"crystal": [
+"a572e"
+]
+}
+},
+{
+"id": 727,
+"ja": "くらやみのほらあな",
+"en": "Dark Cavern",
+"where": {
+"gold": [
+"9285b",
+"d9667"
+],
+"silver": [
+"9285b",
+"d9667"
+],
+"crystal": [
+"92900",
+"a5733"
+]
+}
+},
+{
+"id": 728,
+"ja": "すリばちやま",
+"en": "Mt. Suribachi",
+"where": {
+"gold": [
+"d9671"
+],
+"silver": [
+"d9671"
+],
+"crystal": [
+"a573d"
+]
+}
+},
+{
+"id": 729,
+"ja": "26ばんどうろ",
+"en": "Route 26",
+"where": {
+"gold": [
+"d9678"
+],
+"silver": [
+"d9678"
+],
+"crystal": [
+"a5744"
+]
+}
+},
+{
+"id": 730,
+"ja": "27ばんどうろ",
+"en": "Route 27",
+"where": {
+"gold": [
+"d9680"
+],
+"silver": [
+"d9680"
+],
+"crystal": [
+"a574c"
+]
+}
+},
+{
+"id": 731,
+"ja": "30ばんどうろ",
+"en": "Route 30",
+"where": {
+"gold": [
+"d9688"
+],
+"silver": [
+"d9688"
+],
+"crystal": [
+"a5754"
+]
+}
+},
+{
+"id": 732,
+"ja": "31ばんどうろ",
+"en": "Route 31",
+"where": {
+"gold": [
+"d9690"
+],
+"silver": [
+"d9690"
+],
+"crystal": [
+"a575c"
+]
+}
+},
+{
+"id": 733,
+"ja": "32ばんどうろ",
+"en": "Route 32",
+"where": {
+"gold": [
+"d9698"
+],
+"silver": [
+"d9698"
+],
+"crystal": [
+"a5764"
+]
+}
+},
+{
+"id": 734,
+"ja": "33ばんどうろ",
+"en": "Route 33",
+"where": {
+"gold": [
+"d96a0"
+],
+"silver": [
+"d96a0"
+],
+"crystal": [
+"a576c"
+]
+}
+},
+{
+"id": 735,
+"ja": "34ばんどうろ",
+"en": "Route 34",
+"where": {
+"gold": [
+"d96a8"
+],
+"silver": [
+"d96a8"
+],
+"crystal": [
+"a5774"
+]
+}
+},
+{
+"id": 736,
+"ja": "35ばんどうろ",
+"en": "Route 35",
+"where": {
+"gold": [
+"d96b0"
+],
+"silver": [
+"d96b0"
+],
+"crystal": [
+"a577c"
+]
+}
+},
+{
+"id": 737,
+"ja": "36ばんどうろ",
+"en": "Route 36",
+"where": {
+"gold": [
+"d96b8"
+],
+"silver": [
+"d96b8"
+],
+"crystal": [
+"a5784"
+]
+}
+},
+{
+"id": 738,
+"ja": "37ばんどうろ",
+"en": "Route 37",
+"where": {
+"gold": [
+"d96c0"
+],
+"silver": [
+"d96c0"
+],
+"crystal": [
+"a578c"
+]
+}
+},
+{
+"id": 739,
+"ja": "38ばんどうろ",
+"en": "Route 38",
+"where": {
+"gold": [
+"d96c8"
+],
+"silver": [
+"d96c8"
+],
+"crystal": [
+"a5794"
+]
+}
+},
+{
+"id": 740,
+"ja": "39ばんどうろ",
+"en": "Route 39",
+"where": {
+"gold": [
+"d96d0"
+],
+"silver": [
+"d96d0"
+],
+"crystal": [
+"a579c"
+]
+}
+},
+{
+"id": 741,
+"ja": "42ばんどうろ",
+"en": "Route 42",
+"where": {
+"gold": [
+"d96d8"
+],
+"silver": [
+"d96d8"
+],
+"crystal": [
+"a57a4"
+]
+}
+},
+{
+"id": 742,
+"ja": "43ばんどうろ",
+"en": "Route 43",
+"where": {
+"gold": [
+"d96e0"
+],
+"silver": [
+"d96e0"
+],
+"crystal": [
+"a57ac"
+]
+}
+},
+{
+"id": 743,
+"ja": "44ばんどうろ",
+"en": "Route 44",
+"where": {
+"gold": [
+"d96e8"
+],
+"silver": [
+"d96e8"
+],
+"crystal": [
+"a57b4"
+]
+}
+},
+{
+"id": 744,
+"ja": "45ばんどうろ",
+"en": "Route 45",
+"where": {
+"gold": [
+"d96f0"
+],
+"silver": [
+"d96f0"
+],
+"crystal": [
+"a57bc"
+]
+}
+},
+{
+"id": 745,
+"ja": "46ばんどうろ",
+"en": "Route 46",
+"where": {
+"gold": [
+"d96f8"
+],
+"silver": [
+"d96f8"
+],
+"crystal": [
+"a57c4"
+]
+}
+},
+{
+"id": 746,
+"ja": "エリートトレーナー",
+"en": "Elite Trainer",
+"where": {
+"gold": [
+"2d38e",
+"2d398"
+],
+"silver": [
+"2d38e",
+"2d398"
+],
+"crystal": [
+"2d3d1",
+"2d3db",
+"a57cc"
+]
+}
+},
+{
+"id": 747,
+"ja": "おとなのおねえさん",
+"en": "Grown-up Lady",
+"where": {
+"gold": [
+"2d3a2"
+],
+"silver": [
+"2d3a2"
+],
+"crystal": [
+"2d3e5",
+"a57d2"
+]
+}
+},
+{
+"id": 748,
+"ja": "ロケットだんいん",
+"en": "Rocket Gang Member",
+"where": {
+"gold": [
+"2d3b5",
+"2d440",
+"2d461",
+"2d4ac"
+],
+"silver": [
+"2d3b5",
+"2d440",
+"2d461",
+"2d4ac"
+],
+"crystal": [
+"2d3f8",
+"2d483",
+"2d4a4",
+"2d4ef",
+"a57dc"
+]
+}
+},
+{
+"id": 749,
+"ja": "せんせい",
+"en": "Teacher",
+"where": {
+"gold": [
+"2d3cc"
+],
+"silver": [
+"2d3cc"
+],
+"crystal": [
+"2d40f",
+"a57e0",
+"11e6e5"
+]
+}
+},
+{
+"id": 750,
+"ja": "",
+"en": "Bikini Lady",
+"where": {
+"gold": [
+"f2f",
+"1144",
+"11f5",
+"121a",
+"1274",
+"1418",
+"1428",
+"313e",
+"35ce",
+"3ea7",
+"50b6",
+"50b8",
+"50ba",
+"50bc",
+"50f6",
+"5f07",
+"5f3c",
+"6c6b",
+"721b",
+"7452",
+"7473",
+"7511",
+"7521",
+"7549",
+"7575",
+"75cd",
+"75ea",
+"773c",
+"77f1",
+"7877",
+"78e5",
+"79ca",
+"79ea",
+"7dc9",
+"80a4",
+"80c4",
+"9010",
+"9e00",
+"c9a8",
+"d036",
+"d0fe",
+"d419",
+"f2cd",
+"f9cf",
+"11b47",
+"11efa",
+"12a21",
+"12fa9",
+"139d1",
+"13a00",
+"170b5",
+"1766c",
+"17ff3",
+"18556",
+"1855c",
+"19534",
+"1a3fc",
+"1bc43",
+"1bc4f",
+"1bcdb",
+"1bd12",
+"1d15b",
+"1d648",
+"1fdc8",
+"21a48",
+"21b5a",
+"22220",
+"23200",
+"24c4c",
+"24f12",
+"24f40",
+"24ffc",
+"25ef4",
+"26205",
+"2708c",
+"270f1",
+"27101",
+"29221",
+"29404",
+"29c05",
+"2c1ac",
+"2c281",
+"2c5f7",
+"2c7d9",
+"2c8f6",
+"2cec4",
+"2cf07",
+"2d0ba",
+"2d0d1",
+"2d0d7",
+"2d0d9",
+"2d0e3",
+"2d44f",
+"2ec6a",
+"2f73a",
+"32208",
+"32c18",
+"32c38",
+"32c3c",
+"3397b",
+"34321",
+"35ccd",
+"37004",
+"37fa3",
+"39a7f",
+"39c14",
+"39c23",
+"39d1e",
+"39e5c",
+"39f26",
+"39f3a",
+"3a018",
+"3a219",
+"3a320",
+"3a361",
+"3a416",
+"3a41f",
+"3a551",
+"3a61e",
+"3a62a",
+"3a663",
+"3a71e",
+"3a764",
+"3a932",
+"3a95f",
+"3ab62",
+"3abfa",
+"3ad17",
+"3af26",
+"3af66",
+"3b038",
+"3b121",
+"3b210",
+"3b360",
+"3b8e1",
+"3c1fa",
+"3cb20",
+"3cff0",
+"3ec30",
+"3f1cf",
+"3f5cf",
+"3f5dd",
+"40eb6",
+"40ec5",
+"40eca",
+"41001",
+"416da",
+"417e5",
+"4180b",
+"41811",
+"418fa",
+"41900",
+"4191f",
+"41923",
+"41929",
+"41a00",
+"41a1b",
+"41a3d",
+"41b18",
+"41b5a",
+"41b73",
+"41bcd",
+"41e35",
+"42601",
+"440ac",
+"44363",
+"44ab7",
+"44b53",
+"44ec3",
+"4503b",
+"450fe",
+"4516a",
+"45728",
+"45a05",
+"47766",
+"4837a",
+"4915b",
+"49d2a",
+"49d36",
+"4a4c5",
+"4b019",
+"4bb7d",
+"4bb80",
+"4bc07",
+"4bd2d",
+"4bee1",
+"4cfe0",
+"4cfe3",
+"4dd7f",
+"5022a",
+"50b00",
+"50b04",
+"50b16",
+"50bcd",
+"50fe7",
+"5100f",
+"51032",
+"5103c",
+"5106e",
+"510a1",
+"510c3",
+"51fcb",
+"5244e",
+"5248f",
+"52c2d",
+"52dcd",
+"535ef",
+"53918",
+"53a1c",
+"53ab7",
+"53d1e",
+"53d37",
+"53d41",
+"53d64",
+"53e31",
+"53ed1",
+"54477",
+"544c0",
+"54b0d",
+"56051",
+"560bf",
+"57e7f",
+"5841e",
+"59754",
+"5a7e0",
+"5a8a7",
+"5b031",
+"5b484",
+"5b843",
+"5bc70",
+"5bdff",
+"5c318",
+"5d701",
+"5dd67",
+"5e05f",
+"5e09c",
+"5e607",
+"5f187",
+"5f78c",
+"5fe9e",
+"5ff41",
+"5ff71",
+"60019",
+"61070",
+"62100",
+"63df1",
+"63fc1",
+"64fff",
+"661e0",
+"67610",
+"67c80",
+"69a46",
+"6a0e3",
+"6bf04",
+"6dfec",
+"6e1d9",
+"6e239",
+"70b1f",
+"71200",
+"71ee1",
+"720a7",
+"7230c",
+"72778",
+"72e82",
+"733ff",
+"738e0",
+"76fbe",
+"7805f",
+"78402",
+"78601",
+"790af",
+"7b26e",
+"7b8e3",
+"7c03e",
+"7c247",
+"7c93a",
+"7cc70",
+"7dc5f",
+"7ec72",
+"8015f",
+"80487",
+"80488",
+"807f9",
+"809c6",
+"80a86",
+"83f01",
+"8476f",
+"84797",
+"86906",
+"87dff",
+"87e44",
+"87ec9",
+"87f21",
+"87f30",
+"87f3e",
+"87f45",
+"87f61",
+"87f84",
+"87f8f",
+"87fbe",
+"88a4c",
+"8cb82",
+"8dbb0",
+"8dbd9",
+"903ef",
+"90f01",
+"90f3e",
+"917ea",
+"92588",
+"9277f",
+"935b6",
+"93bd1",
+"94a0b",
+"952a1",
+"96f03",
+"97065",
+"9907e",
+"991d9",
+"991e6",
+"99200",
+"9bfd9",
+"9cfb2",
+"9cfbd",
+"9cfc3",
+"9cfca",
+"9cfd3",
+"9cfd6",
+"a5343",
+"a535d",
+"aa731",
+"ab169",
+"abb7e",
+"b0fe7",
+"b5e4c",
+"baa39",
+"baa74",
+"baa9d",
+"bb121",
+"bb81f",
+"c304c",
+"c3f4c",
+"c59a7",
+"c96d0",
+"c9fcf",
+"ca0cd",
+"cac14",
+"cb440",
+"cb81e",
+"cd053",
+"d093c",
+"d5000",
+"d500f",
+"d5033",
+"d967f",
+"d96cf",
+"d96d7",
+"dac0d",
+"dddfc",
+"dde00",
+"e0ccd",
+"e299b",
+"e2f3d",
+"e30c8",
+"e3c3c",
+"e3c4c",
+"e4e01",
+"e607f",
+"e7473",
+"e7500",
+"e7a91",
+"e7e0c",
+"e7f7f",
+"e8b3b",
+"e8fa0",
+"e9020",
+"eb131",
+"eb17e",
+"eb7a6",
+"eb9d5",
+"ebbf3",
+"ebc16",
+"ec135",
+"ec191",
+"ec302",
+"ec32b",
+"ec331",
+"ec333",
+"ec343",
+"ec377",
+"ec555",
+"ec5d3",
+"ec6a3",
+"ed1ab",
+"ed1b3",
+"ed1b7",
+"ed1c1",
+"ed76f",
+"ed778",
+"eda40",
+"edbff",
+"ee311",
+"ee727",
+"ef085",
+"ef091",
+"f0823",
+"f0907",
+"f1074",
+"f1081",
+"f39de",
+"f41b7",
+"f41f0",
+"f43f0",
+"f5085",
+"f50d2",
+"f50d5",
+"f56fe",
+"f5703",
+"f8423",
+"f8654",
+"fb808",
+"fbbbf",
+"fcc21",
+"fcc51",
+"fcd20",
+"fcf47",
+"fd7fa"
+],
+"silver": [
+"f2f",
+"1144",
+"11f5",
+"121a",
+"1274",
+"1418",
+"1428",
+"313e",
+"35ce",
+"3ea7",
+"50b6",
+"50b8",
+"50ba",
+"50bc",
+"50f6",
+"5f07",
+"5f3c",
+"6945",
+"7170",
+"7211",
+"7309",
+"7648",
+"7675",
+"76ea",
+"7701",
+"770c",
+"7722",
+"773e",
+"77ce",
+"78ea",
+"78fa",
+"7dcd",
+"80a4",
+"80c4",
+"9010",
+"9e00",
+"c9a8",
+"d036",
+"d0fe",
+"d419",
+"f2cd",
+"f9cf",
+"11b47",
+"11efa",
+"12a21",
+"12fa9",
+"139d1",
+"13a00",
+"170b5",
+"1766c",
+"17ff3",
+"18556",
+"1855c",
+"19534",
+"1a3fc",
+"1bc43",
+"1bc4f",
+"1bcdb",
+"1bd12",
+"1d15b",
+"1d648",
+"1fdc8",
+"21a48",
+"21b5a",
+"22220",
+"23200",
+"24c4c",
+"24f12",
+"24f40",
+"24ffc",
+"25ef4",
+"26205",
+"2708c",
+"270f1",
+"27101",
+"29221",
+"29404",
+"29c05",
+"2c1ac",
+"2c281",
+"2c5f7",
+"2c7d9",
+"2c8f6",
+"2cec4",
+"2cf07",
+"2d0ba",
+"2d0d1",
+"2d0d7",
+"2d0d9",
+"2d0e3",
+"2d44f",
+"2ec6a",
+"2f73a",
+"32208",
+"32c18",
+"32c38",
+"32c3c",
+"3397b",
+"34321",
+"35ccd",
+"37004",
+"37fa3",
+"39a7f",
+"39c14",
+"39c23",
+"39d1e",
+"39e5c",
+"39f26",
+"39f3a",
+"3a018",
+"3a219",
+"3a320",
+"3a361",
+"3a416",
+"3a41f",
+"3a551",
+"3a61e",
+"3a62a",
+"3a663",
+"3a71e",
+"3a764",
+"3a932",
+"3a95f",
+"3ab62",
+"3abfa",
+"3ad17",
+"3af26",
+"3af66",
+"3b038",
+"3b121",
+"3b210",
+"3b360",
+"3b8e1",
+"3c1fa",
+"3cb20",
+"3cff0",
+"3ec30",
+"3f1cf",
+"3f5cf",
+"3f5dd",
+"40eb6",
+"40ec5",
+"40eca",
+"41001",
+"416da",
+"417e5",
+"4180b",
+"41811",
+"418fa",
+"41900",
+"4191f",
+"41923",
+"41929",
+"41a00",
+"41a1b",
+"41a3d",
+"41b18",
+"41b5a",
+"41b73",
+"41bcd",
+"41e35",
+"42601",
+"440ac",
+"44ab5",
+"44e53",
+"44ebe",
+"45412",
+"47805",
+"47f60",
+"48020",
+"48313",
+"4847f",
+"48ece",
+"49b47",
+"49b48",
+"49c04",
+"4cfe0",
+"4cfe3",
+"4dd7f",
+"5022a",
+"50b00",
+"50b04",
+"50b16",
+"50bcd",
+"50fe7",
+"5100f",
+"51032",
+"5103c",
+"5106e",
+"510a1",
+"510c3",
+"51fcb",
+"5244e",
+"5248f",
+"52c2d",
+"52dcd",
+"535ef",
+"53918",
+"53a1c",
+"53ab7",
+"53d1e",
+"53d37",
+"53d41",
+"53d64",
+"53e31",
+"53ed1",
+"5423f",
+"55cd0",
+"55d3e",
+"56763",
+"56d7e",
+"57088",
+"57e84",
+"58181",
+"58305",
+"59043",
+"59d81",
+"5a0d7",
+"5a488",
+"5acff",
+"5bcff",
+"5bd00",
+"5c327",
+"5c328",
+"5c681",
+"5d000",
+"5d104",
+"5e400",
+"5e933",
+"5f0c0",
+"5fc70",
+"5ffcf",
+"604bc",
+"613e0",
+"6445c",
+"65130",
+"65716",
+"658af",
+"66050",
+"67f02",
+"68038",
+"6857a",
+"6b08f",
+"6b642",
+"6bf22",
+"6bf43",
+"6c31c",
+"6c7fe",
+"6c7ff",
+"6c835",
+"6c940",
+"705f8",
+"70900",
+"70d72",
+"72b90",
+"7307c",
+"74101",
+"741f1",
+"74377",
+"770e0",
+"7924f",
+"7afc1",
+"7be7e",
+"7c005",
+"7f3f0",
+"7fbbc",
+"82080",
+"83200",
+"83fcd",
+"83fe5",
+"8476f",
+"84797",
+"86906",
+"87dff",
+"87e44",
+"87ec9",
+"87f21",
+"87f30",
+"87f3e",
+"87f45",
+"87f61",
+"87f84",
+"87f8f",
+"87fbe",
+"88a4c",
+"8cb82",
+"8db90",
+"8dbbf",
+"903ef",
+"90f01",
+"90f3e",
+"917ea",
+"92588",
+"9277f",
+"935b6",
+"93bd1",
+"94a0b",
+"952a1",
+"96f03",
+"97065",
+"9907e",
+"991d9",
+"991e6",
+"99200",
+"9bfd9",
+"9cfb2",
+"9cfbd",
+"9cfc3",
+"9cfca",
+"9cfd3",
+"9cfd6",
+"a5343",
+"a535d",
+"aa731",
+"ab169",
+"abb7e",
+"b0fe7",
+"b5e4c",
+"baa39",
+"baa74",
+"baa9d",
+"bb121",
+"bb81f",
+"c304c",
+"c3f4c",
+"c59a7",
+"c96d0",
+"c9fcf",
+"ca0cd",
+"cac14",
+"cb440",
+"cb81e",
+"cd053",
+"d093c",
+"d5000",
+"d500f",
+"d5033",
+"d967f",
+"d96cf",
+"d96d7",
+"dac0d",
+"dddfc",
+"dde00",
+"e0ccd",
+"e299b",
+"e2f3d",
+"e30c8",
+"e3c3c",
+"e3c4c",
+"e4b4a",
+"e5f05",
+"e5fce",
+"e6008",
+"e6f77",
+"e7917",
+"e7e05",
+"e7e4a",
+"e8b3b",
+"e8fa0",
+"e9020",
+"eb131",
+"eb17e",
+"eb7a6",
+"eb9d5",
+"ebbf3",
+"ebc16",
+"ec135",
+"ec191",
+"ec302",
+"ec32b",
+"ec331",
+"ec333",
+"ec343",
+"ec377",
+"ec555",
+"ec5d3",
+"ec6a3",
+"ed1ab",
+"ed1b3",
+"ed1b7",
+"ed1c1",
+"ed76f",
+"ed778",
+"eda40",
+"edbff",
+"ee311",
+"ee727",
+"ef085",
+"ef091",
+"f0823",
+"f0907",
+"f1074",
+"f1081",
+"f39de",
+"f41b7",
+"f41f0",
+"f43f0",
+"f5085",
+"f50d2",
+"f50d5",
+"f56fe",
+"f5703",
+"f8423",
+"f8654",
+"fb808",
+"fbbbf",
+"fcc21",
+"fcc51",
+"fcd20",
+"fcf47",
+"fd7fa"
+],
+"crystal": [
+"134",
+"804",
+"838",
+"1040",
+"12b7",
+"12c1",
+"12cd",
+"13a5",
+"1405",
+"2113",
+"342b",
+"5043",
+"5b21",
+"5e06",
+"5ecf",
+"5f02",
+"6261",
+"7221",
+"7366",
+"7420",
+"7675",
+"76cb",
+"77d1",
+"77e1",
+"77f1",
+"856b",
+"9fc9",
+"ae72",
+"c91f",
+"c949",
+"d0c8",
+"fedc",
+"1061a",
+"108cb",
+"11a76",
+"12bfc",
+"13644",
+"1364c",
+"138c2",
+"1443e",
+"14456",
+"14611",
+"15623",
+"15854",
+"15fd5",
+"15fde",
+"1790e",
+"17923",
+"17da5",
+"1855c",
+"19824",
+"1b1ff",
+"1cf20",
+"2090e",
+"20916",
+"22202",
+"24f01",
+"24f56",
+"24fcd",
+"250a6",
+"250b0",
+"250b3",
+"25372",
+"292fe",
+"29d54",
+"2c748",
+"2c7f6",
+"2ce43",
+"2ceb2",
+"2ceca",
+"2cf3d",
+"2d11b",
+"2d41f",
+"2d449",
+"2d44f",
+"2d455",
+"2df92",
+"2dfcb",
+"2e411",
+"2f255",
+"2f3cd",
+"2f56f",
+"2f78b",
+"2f809",
+"2f82b",
+"2f846",
+"2f8c1",
+"2f92f",
+"3382c",
+"3640e",
+"36bea",
+"37ed0",
+"37edc",
+"387c6",
+"38a08",
+"39b21",
+"39cca",
+"39e39",
+"39f20",
+"39f2a",
+"3a018",
+"3a123",
+"3a213",
+"3a256",
+"3a27b",
+"3a293",
+"3a406",
+"3a40e",
+"3a461",
+"3a4fa",
+"3a519",
+"3a621",
+"3a62a",
+"3a766",
+"3a941",
+"3a989",
+"3ad2c",
+"3ad7f",
+"3b01f",
+"3b22a",
+"3b26c",
+"3b31a",
+"3b35e",
+"3b612",
+"3d051",
+"3ede9",
+"3ef21",
+"3f806",
+"407c7",
+"40eb6",
+"40ec5",
+"40eca",
+"41001",
+"41656",
+"416c0",
+"41734",
+"417ca",
+"4180e",
+"41885",
+"41895",
+"41926",
+"41931",
+"41afb",
+"41e32",
+"41fdd",
+"420b6",
+"443ac",
+"446dc",
+"44eca",
+"458e7",
+"45d4e",
+"45fc2",
+"483ff",
+"484fe",
+"4af2a",
+"4c075",
+"4c0e5",
+"4c155",
+"4c235",
+"4c545",
+"4c695",
+"4c8e0",
+"4cc45",
+"4cd95",
+"4d401",
+"4d451",
+"4d554",
+"4f710",
+"502a5",
+"502ab",
+"50631",
+"50ad1",
+"50b82",
+"50bc0",
+"51069",
+"5108b",
+"5153e",
+"515a0",
+"51680",
+"51a3c",
+"51a7d",
+"5213f",
+"52400",
+"524be",
+"53000",
+"53349",
+"5345a",
+"53509",
+"535ef",
+"537c5",
+"53800",
+"5382d",
+"538c9",
+"538dd",
+"58745",
+"5c02a",
+"5d090",
+"6684e",
+"6cd09",
+"6cf87",
+"6d557",
+"6d5d8",
+"70f09",
+"70f1e",
+"7136f",
+"71575",
+"78e42",
+"80ab8",
+"84773",
+"8566d",
+"859cd",
+"85c64",
+"890bc",
+"892c0",
+"8aacd",
+"8b9a4",
+"8bc78",
+"8bd0a",
+"8cae5",
+"8d867",
+"8d890",
+"903fd",
+"90401",
+"908f0",
+"917d0",
+"91931",
+"91a29",
+"91f45",
+"92604",
+"927cb",
+"927ea",
+"92829",
+"93747",
+"9495d",
+"94acc",
+"9507d",
+"95093",
+"9702c",
+"989e4",
+"98fb7",
+"99360",
+"9d470",
+"a501b",
+"a57ab",
+"a57b3",
+"a57df",
+"a5806",
+"a6834",
+"a6c34",
+"a7434",
+"aa731",
+"ab169",
+"abb7e",
+"b4b7c",
+"b4b7f",
+"b5124",
+"b6a00",
+"b6a80",
+"b78e2",
+"b78ff",
+"b793d",
+"b79fd",
+"b7a00",
+"b7a01",
+"b7a09",
+"b7a0a",
+"b8a98",
+"b8ad3",
+"b8afc",
+"b8fd0",
+"b8fd2",
+"b8fdc",
+"b8fe0",
+"b913e",
+"b944f",
+"b9734",
+"bd136",
+"bd369",
+"c304c",
+"c3f4c",
+"c9735",
+"c9747",
+"c981f",
+"c9a42",
+"ca155",
+"ca400",
+"cce44",
+"cd050",
+"cd202",
+"cfd09",
+"d079e",
+"d41d3",
+"d4836",
+"d4e3c",
+"d503e",
+"d50bc",
+"d5233",
+"d5448",
+"d5905",
+"d5958",
+"d8238",
+"ddc01",
+"dec3c",
+"e100e",
+"e29a3",
+"e3cb4",
+"e4281",
+"e43df",
+"e4440",
+"e8b3b",
+"e8fa0",
+"e9020",
+"eae21",
+"eb1d5",
+"eb698",
+"eb7ff",
+"ec135",
+"ec191",
+"ec302",
+"ec32b",
+"ec331",
+"ec333",
+"ec343",
+"ec377",
+"ec555",
+"ec5d3",
+"ec6a3",
+"ed1ab",
+"ed1b3",
+"ed1b7",
+"ed1c1",
+"ed76f",
+"ed778",
+"eda40",
+"edbff",
+"ee311",
+"ee727",
+"ef085",
+"ef091",
+"f0823",
+"f1074",
+"f1081",
+"f21d5",
+"f41b7",
+"f41f0",
+"f43f0",
+"f5085",
+"f50d2",
+"f50d5",
+"f56fe",
+"f5703",
+"fbc5f",
+"fd006",
+"fd0c3",
+"fd775",
+"fd7fa",
+"fdbff",
+"fde2b",
+"fe333",
+"10173a",
+"101f13",
+"103593",
+"104ccd",
+"1083c0",
+"1084cf",
+"108c02",
+"10af6e",
+"10af78",
+"10b088",
+"10b223",
+"10c68d",
+"110df0",
+"1120ce",
+"112137",
+"11423e",
+"114743",
+"114fc3",
+"1160fe",
+"118ffa",
+"11a19d",
+"11d013",
+"11d01b",
+"11d081",
+"11d087",
+"11d810",
+"11d821",
+"11d828",
+"11d840",
+"11d848",
+"11d850",
+"11d858",
+"11d870",
+"11d878",
+"11d899",
+"11d958",
+"11db21",
+"11dc50",
+"11dc51",
+"11dd01",
+"11de3f",
+"11de50",
+"11dec0",
+"11def0",
+"11df01",
+"11df08",
+"11dfcf",
+"11e000",
+"11e001",
+"11e040",
+"11e058",
+"11e061",
+"11e068",
+"11e069",
+"11e070",
+"11e078",
+"11e080",
+"11e121",
+"11e200",
+"11e449",
+"11e450",
+"11e4d8",
+"11e5b8",
+"11e620",
+"11e650",
+"11e721",
+"11e818",
+"11e840",
+"11e848",
+"11e850",
+"11e870",
+"11e921",
+"11e968",
+"11ea50",
+"11eb20",
+"11ebc9",
+"11ec20",
+"11ed21",
+"11ee50",
+"1200e0",
+"1203e3",
+"12119b",
+"1215ae",
+"12241a",
+"122f02",
+"123d45",
+"123ef0",
+"124038",
+"124916",
+"125ef3",
+"12674b",
+"126822",
+"126854",
+"127917",
+"128504",
+"1290d0",
+"129727",
+"12a889",
+"12bf79",
+"12c60a",
+"12c779",
+"12d5d4",
+"12e146",
+"12e31c",
+"130020",
+"1317af",
+"132f42",
+"1338c0",
+"133a02",
+"1352d8",
+"13709f",
+"137340",
+"1381e0",
+"13926f",
+"139800",
+"13a322",
+"13a36c",
+"13a45c",
+"13b507",
+"13bf21",
+"13bf55",
+"13f8b8",
+"13ff7c",
+"1400ff",
+"140101",
+"1417e8",
+"1420e2",
+"142161",
+"142980",
+"1429af",
+"14307c",
+"143d7e",
+"143d7f",
+"144223",
+"1447ff",
+"144f40",
+"1460fe",
+"146139",
+"14793b",
+"147ce4",
+"148149",
+"14841c",
+"148438",
+"14bf0f",
+"14c318",
+"14c3f1",
+"14c4c4",
+"14d95f",
+"14e30f",
+"14fa04",
+"14ffe8",
+"1504fc",
+"152ae7",
+"153f6a",
+"1541fe",
+"1561df",
+"1569c0",
+"157a8b",
+"157e44",
+"1584c0",
+"1586e0",
+"15a09f",
+"15a103",
+"15bbfc",
+"15c0d5",
+"15c500",
+"15df01",
+"15f19e",
+"15f5ff",
+"15f8bf",
+"160679",
+"160cb6",
+"161204",
+"161dec",
+"163804",
+"163e03",
+"17035f",
+"1757e6",
+"17754f",
+"1776e0",
+"178076",
+"178080",
+"17b181",
+"17fcfa",
+"17fd31",
+"17ffde",
+"1f508c"
+]
+}
+},
+{
+"id": 751,
+"ja": "まいこはん",
+"en": "Maiko",
+"where": {
+"gold": [
+"2d47f"
+],
+"silver": [
+"2d47f"
+],
+"crystal": [
+"2d4c2",
+"a57ef"
+]
+}
+},
+{
+"id": 752,
+"ja": "スキーヤー",
+"en": "Skier",
+"where": {
+"gold": [
+"2d3c6"
+],
+"silver": [
+"2d3c6"
+],
+"crystal": [
+"2d409",
+"a57f5"
+]
+}
+},
+{
+"id": 753,
+"ja": "イタコ",
+"en": "Itako",
+"where": {
+"gold": [
+"2d46e"
+],
+"silver": [
+"2d46e"
+],
+"crystal": [
+"2d4b1",
+"a57fb"
+]
+}
+},
+{
+"id": 754,
+"ja": "おばあちゃん",
+"en": "Grandmother",
+"where": {
+"crystal": [
+"a5807"
+]
+}
+},
+{
+"id": 755,
+"ja": "おじいちゃん",
+"en": "Grandfather",
+"where": {
+"crystal": [
+"a580e"
+]
+}
+},
+{
+"id": 756,
+"ja": "おとうさん",
+"en": "Father",
+"where": {
+"crystal": [
+"a581b"
+]
+}
+},
+{
+"id": 757,
+"ja": "おねえちゃん",
+"en": "Big Sister",
+"where": {
+"crystal": [
+"a5821"
+]
+}
+},
+{
+"id": 758,
+"ja": "おにいちゃん",
+"en": "Big Brother",
+"where": {
+"crystal": [
+"a5828"
+]
+}
+},
+{
+"id": 759,
+"ja": "ワカバタウン",
+"en": "Wakaba Town",
+"where": {
+"gold": [
+"92632"
+],
+"silver": [
+"92632"
+],
+"crystal": [
+"926d7",
+"b938f"
+]
+}
+},
+{
+"id": 760,
+"ja": "ヨシノシティ",
+"en": "Yoshino City",
+"where": {
+"gold": [
+"92639"
+],
+"silver": [
+"92639"
+],
+"crystal": [
+"926de",
+"b9396"
+]
+}
+},
+{
+"id": 761,
+"ja": "ヒワダタウン",
+"en": "Hiwada Town",
+"where": {
+"gold": [
+"92648"
+],
+"silver": [
+"92648"
+],
+"crystal": [
+"926ed",
+"b939d"
+]
+}
+},
+{
+"id": 762,
+"ja": "とリポケモン",
+"en": "Bird Pokémon",
+"where": {
+"crystal": [
+"b93a6"
+]
+}
+},
+{
+"id": 763,
+"ja": "むしポケモン",
+"en": "Bug Pokémon",
+"where": {
+"crystal": [
+"b93aa"
+]
+}
+},
+{
+"id": 764,
+"ja": "くさポケモン",
+"en": "Grass Pokémon",
+"where": {
+"crystal": [
+"b93ae"
+]
+}
+},
+{
+"id": 765,
+"ja": "ポケモンこうざ",
+"en": "Pokémon Lecture",
+"where": {
+"gold": [
+"9199f"
+],
+"silver": [
+"9199f"
+],
+"crystal": [
+"91a25",
+"b93be"
+]
+}
+},
+{
+"id": 766,
+"ja": "つうしんを　キャンセル　しました",
+"en": "The link has been~canceled",
+"where": {
+"crystal": [
+"10024d"
+]
+}
+},
+{
+"id": 767,
+"ja": "おともだちと　えらんだ　へやが/ちがうようです",
+"en": "The room your~friend chose is~a different one",
+"where": {
+"crystal": [
+"10025e"
+]
+}
+},
+{
+"id": 768,
+"ja": "かける",
+"en": "Call",
+"where": {
+"gold": [
+"2fad2"
+],
+"silver": [
+"2fad2"
+],
+"crystal": [
+"2fb24",
+"100606"
+]
+}
+},
+{
+"id": 769,
+"ja": "まつ",
+"en": "Wait",
+"where": {
+"crystal": [
+"10060a"
+]
+}
+},
+{
+"id": 770,
+"ja": "ふん　",
+"en": "_min_",
+"where": {
+"crystal": [
+"1006c2"
+]
+}
+},
+{
+"id": 771,
+"ja": "びょう",
+"en": "_sec",
+"where": {
+"crystal": [
+"fdf3e",
+"1006c6",
+"11ac70"
+]
+}
+},
+{
+"id": 772,
+"ja": "1じかんいじょう",
+"en": "Over an hour",
+"where": {
+"crystal": [
+"1006ca"
+]
+}
+},
+{
+"id": 773,
+"ja": "モバイルたいせん　できる/じかん",
+"en": "Time left for~mobile battles",
+"where": {
+"crystal": [
+"10088e"
+]
+}
+},
+{
+"id": 774,
+"ja": "　むせいげん",
+"en": "_No limit",
+"where": {
+"crystal": [
+"10089f"
+]
+}
+},
+{
+"id": 775,
+"ja": "たいせん　しゅうリょう",
+"en": "The battle is over",
+"where": {
+"crystal": [
+"10095a"
+]
+}
+},
+{
+"id": 776,
+"ja": "のこリ　　　ふん!",
+"en": "____min. left!",
+"where": {
+"crystal": [
+"100966"
+]
+}
+},
+{
+"id": 777,
+"ja": "モバイルアダプタを　つかって/おともだちと　つうしんします",
+"en": "You use a Mobile~Adapter to link~with your friend",
+"where": {
+"crystal": [
+"101f14"
+]
+}
+},
+{
+"id": 778,
+"ja": "でんわを　かけるひとには/つうわリょうきんが　かかリます",
+"en": "The one who calls~will be charged~for the call",
+"where": {
+"crystal": [
+"101f32"
+]
+}
+},
+{
+"id": 779,
+"ja": "モバイルアダプタの　じゅんびは/できて　いますか?",
+"en": "Is your Mobile~Adapter ready?",
+"where": {
+"crystal": [
+"101f4f",
+"11abaa"
+]
+}
+},
+{
+"id": 780,
+"ja": "あなたが　おともだちに/でんわを　かけますか?",
+"en": "Will you call your~friend?",
+"where": {
+"crystal": [
+"101f69"
+]
+}
+},
+{
+"id": 781,
+"ja": "めいしフォルダーを/つかいますか?",
+"en": "Use the card~folder?",
+"where": {
+"crystal": [
+"101f81"
+]
+}
+},
+{
+"id": 782,
+"ja": "でんわばんごうを　にゅうリょく/してください",
+"en": "Please enter the~phone number",
+"where": {
+"crystal": [
+"101f93"
+]
+}
+},
+{
+"id": 783,
+"ja": "それでは　おともだちからの/でんわを　おまちします…",
+"en": "Then we will wait~for your friend's~call...",
+"where": {
+"crystal": [
+"101faa"
+]
+}
+},
+{
+"id": 784,
+"ja": "/に　でんわを　かけます",
+"en": "/will be called",
+"where": {
+"crystal": [
+"101fc5"
+]
+}
+},
+{
+"id": 785,
+"ja": "/に　でんわを　かけています",
+"en": "/is being called",
+"where": {
+"crystal": [
+"101fd2"
+]
+}
+},
+{
+"id": 786,
+"ja": "でんわが　つながリました!",
+"en": "The call went~through!",
+"where": {
+"crystal": [
+"101fe1"
+]
+}
+},
+{
+"id": 787,
+"ja": "つうわを/しゅうリょう　します…",
+"en": "The call is being~ended...",
+"where": {
+"crystal": [
+"101fef"
+]
+}
+},
+{
+"id": 788,
+"ja": "つうしん　しゅうリょう",
+"en": "Link over",
+"where": {
+"crystal": [
+"102000",
+"11ac4f"
+]
+}
+},
+{
+"id": 789,
+"ja": "つうわ　じかん",
+"en": "Call Time",
+"where": {
+"crystal": [
+"10200c"
+]
+}
+},
+{
+"id": 790,
+"ja": "それでは　つうしんの/せっていを　してください",
+"en": "Now please set up~the link",
+"where": {
+"crystal": [
+"102014"
+]
+}
+},
+{
+"id": 791,
+"ja": "こうかんを　キャンセルしました",
+"en": "The trade was~canceled",
+"where": {
+"crystal": [
+"102f75"
+]
+}
+},
+{
+"id": 792,
+"ja": "しょうしょう　おまち　ください",
+"en": "Please wait a~moment",
+"where": {
+"crystal": [
+"102fab"
+]
+}
+},
+{
+"id": 793,
+"ja": "しゅうリょう　します",
+"en": "Ending now",
+"where": {
+"crystal": [
+"102fc8"
+]
+}
+},
+{
+"id": 794,
+"ja": "あいてがわが　えらんだ　/いじょうが　あるようです!!",
+"en": "The other side has~chosen a faulty~Pokémon!!",
+"where": {
+"crystal": [
+"103000"
+]
+}
+},
+{
+"id": 795,
+"ja": "そのポケモンを　こうかんすると/せんとう　できなく　なっちゃうよ!",
+"en": "If you trade this~Pokémon you will~have none left to~fight with!",
+"where": {
+"crystal": [
+"103050"
+]
+}
+},
+{
+"id": 796,
+"ja": "あいてが　ちゅうしを　えらんだので/こうかんを　ちゅうし　します",
+"en": "The other side~chose to cancel.~The trade is~canceled",
+"where": {
+"crystal": [
+"10307c"
+]
+}
+},
+{
+"id": 797,
+"ja": "せんとう　アニメ",
+"en": "Battle Animation",
+"where": {
+"crystal": [
+"103594"
+]
+}
+},
+{
+"id": 798,
+"ja": "でんわばんごう",
+"en": "Phone Number",
+"where": {
+"crystal": [
+"10359d"
+]
+}
+},
+{
+"id": 799,
+"ja": "でんわを　かけるひとが　きめられる",
+"en": "The one who calls~can decide this",
+"where": {
+"crystal": [
+"1035ad"
+]
+}
+},
+{
+"id": 800,
+"ja": "でんわばんごうの　にゅうリょくのしかた",
+"en": "How the phone~number is entered",
+"where": {
+"crystal": [
+"1035bf"
+]
+}
+},
+{
+"id": 801,
+"ja": "あたらしいめいしが　あれば　こうかん",
+"en": "New cards will be~swapped",
+"where": {
+"crystal": [
+"1035d3"
+]
+}
+},
+{
+"id": 802,
+"ja": "めいしからえらぶ",
+"en": "From a Card",
+"where": {
+"crystal": [
+"1035f6"
+]
+}
+},
+{
+"id": 803,
+"ja": "すうじで　いれる",
+"en": "By Digits",
+"where": {
+"crystal": [
+"1035ff"
+]
+}
+},
+{
+"id": 804,
+"ja": "する",
+"en": "Do It",
+"where": {
+"gold": [
+"2c748"
+],
+"silver": [
+"2c748"
+],
+"crystal": [
+"2e574",
+"2ef93",
+"103608"
+]
+}
+},
+{
+"id": 805,
+"ja": "しない",
+"en": "Don't",
+"where": {
+"gold": [
+"e4e84"
+],
+"silver": [
+"e4d0a"
+],
+"crystal": [
+"4ada9",
+"4b914",
+"50369",
+"e44ae",
+"10360b",
+"11e9b5"
+]
+}
+},
+{
+"id": 806,
+"ja": "モバイル",
+"en": "Mobile",
+"where": {
+"crystal": [
+"49cb7",
+"103698"
+]
+}
+},
+{
+"id": 807,
+"ja": "ケーブル",
+"en": "Cable",
+"where": {
+"crystal": [
+"10369d"
+]
+}
+},
+{
+"id": 808,
+"ja": "せつめい",
+"en": "Explanation",
+"where": {
+"crystal": [
+"1037a6",
+"103bd6",
+"17d2bf",
+"1f4095",
+"1f571d",
+"1f5ce5",
+"1f8076"
+]
+}
+},
+{
+"id": 809,
+"ja": "かびーん",
+"en": "Freeze",
+"where": {
+"crystal": [
+"108d6a"
+]
+}
+},
+{
+"id": 810,
+"ja": "マツミヤ",
+"en": "Matsumiya",
+"where": {
+"crystal": [
+"108d79"
+]
+}
+},
+{
+"id": 811,
+"ja": "はい/いいえ",
+"en": "Yes/No",
+"where": {
+"crystal": [
+"117a80",
+"117d87",
+"11b31d",
+"11ca0e"
+]
+}
+},
+{
+"id": 812,
+"ja": "この　パスワードを　ほぞんして/おきますか?",
+"en": "Keep this password?",
+"where": {
+"crystal": [
+"117a87"
+]
+}
+},
+{
+"id": 813,
+"ja": "パスワードが　にゅうリょく/されていません!",
+"en": "No password has~been entered!",
+"where": {
+"crystal": [
+"117a9c"
+]
+}
+},
+{
+"id": 814,
+"ja": "レべル10　",
+"en": "Lv. 10_",
+"where": {
+"crystal": [
+"11a196",
+"11a1ee"
+]
+}
+},
+{
+"id": 815,
+"ja": "レべル20　",
+"en": "Lv. 20_",
+"where": {
+"crystal": [
+"11a19e",
+"11a1f6"
+]
+}
+},
+{
+"id": 816,
+"ja": "レべル30　",
+"en": "Lv. 30_",
+"where": {
+"crystal": [
+"11a1a6",
+"11a1fe"
+]
+}
+},
+{
+"id": 817,
+"ja": "レべル40　",
+"en": "Lv. 40_",
+"where": {
+"crystal": [
+"11a1ae",
+"11a206"
+]
+}
+},
+{
+"id": 818,
+"ja": "レべル50　",
+"en": "Lv. 50_",
+"where": {
+"crystal": [
+"11a1b6"
+]
+}
+},
+{
+"id": 819,
+"ja": "レべル60　",
+"en": "Lv. 60_",
+"where": {
+"crystal": [
+"11a1be"
+]
+}
+},
+{
+"id": 820,
+"ja": "レべル70　",
+"en": "Lv. 70_",
+"where": {
+"crystal": [
+"11a1c6"
+]
+}
+},
+{
+"id": 821,
+"ja": "レべル80　",
+"en": "Lv. 80_",
+"where": {
+"crystal": [
+"11a1ce"
+]
+}
+},
+{
+"id": 822,
+"ja": "レべル90　",
+"en": "Lv. 90_",
+"where": {
+"crystal": [
+"11a1d6"
+]
+}
+},
+{
+"id": 823,
+"ja": "レべル100",
+"en": "Lv. 100",
+"where": {
+"crystal": [
+"11a1de"
+]
+}
+},
+{
+"id": 824,
+"ja": "　　やめる　",
+"en": "__Quit",
+"where": {
+"crystal": [
+"11a1e6",
+"11a20e"
+]
+}
+},
+{
+"id": 825,
+"ja": "これから　モバイルセンターに/でんわを　かけます",
+"en": "A call to the~Mobile Center will~be made now",
+"where": {
+"crystal": [
+"11ab92"
+]
+}
+},
+{
+"id": 826,
+"ja": "でんわを　かけています/しばらく　おまちください",
+"en": "Calling. Please~wait a moment",
+"where": {
+"crystal": [
+"11abc3"
+]
+}
+},
+{
+"id": 827,
+"ja": "でんわをかけると　つうわリょう/せつぞくリょうが　かかリます",
+"en": "Calling costs a~call charge and a~connection charge",
+"where": {
+"crystal": [
+"11abdb"
+]
+}
+},
+{
+"id": 828,
+"ja": "せつぞく　しました",
+"en": "Connected",
+"where": {
+"crystal": [
+"11abf9"
+]
+}
+},
+{
+"id": 829,
+"ja": "つうしん　ちゅう",
+"en": "Linking",
+"where": {
+"crystal": [
+"11ac03"
+]
+}
+},
+{
+"id": 830,
+"ja": "つうしん　ちゅう/セレクト　エーでちゅうし",
+"en": "Linking/SELECT+A to stop",
+"where": {
+"crystal": [
+"11ac0c"
+]
+}
+},
+{
+"id": 831,
+"ja": "この　サービスには/つうわリょうの　ほかに",
+"en": "Besides the call~charge, this~service costs",
+"where": {
+"crystal": [
+"11ac22"
+]
+}
+},
+{
+"id": 832,
+"ja": "おかねが　",
+"en": "_",
+"where": {
+"crystal": [
+"11ac37"
+]
+}
+},
+{
+"id": 833,
+"ja": "えん/かかリます　よろしい　ですか?",
+"en": "_yen.~Is that all right?",
+"where": {
+"crystal": [
+"11ac3c"
+]
+}
+},
+{
+"id": 834,
+"ja": "つないだ　じかん/　　やく　　　ふん　　　びょう",
+"en": "Connection Time/_approx.   min.   sec.",
+"where": {
+"crystal": [
+"11ac5b"
+]
+}
+},
+{
+"id": 835,
+"ja": "もっていない　データが/あリます!",
+"en": "There is data you~don't have!",
+"where": {
+"crystal": [
+"11ac74"
+]
+}
+},
+{
+"id": 836,
+"ja": "データを　よみこみますか?",
+"en": "Load the data?",
+"where": {
+"crystal": [
+"11ac86"
+]
+}
+},
+{
+"id": 837,
+"ja": "おなじ　データを　よみこんだ/ことが　あリますが",
+"en": "You have loaded~the same data~before, but",
+"where": {
+"crystal": [
+"11ac93"
+]
+}
+},
+{
+"id": 838,
+"ja": "そのデータは　なくなっているか/こわれて　います",
+"en": "that data is lost~or damaged",
+"where": {
+"crystal": [
+"11acaa"
+]
+}
+},
+{
+"id": 839,
+"ja": "おなじデータしか　あリません!",
+"en": "There is only the~same data!",
+"where": {
+"crystal": [
+"11accd"
+]
+}
+},
+{
+"id": 840,
+"ja": "データの　よみこみを/ちゅうし　しますか?",
+"en": "Stop loading the~data?",
+"where": {
+"crystal": [
+"11acdd"
+]
+}
+},
+{
+"id": 841,
+"ja": "あたらしい　ニュースは/あリません　でした",
+"en": "There was no new~news",
+"where": {
+"crystal": [
+"11acf2"
+]
+}
+},
+{
+"id": 842,
+"ja": "あたらしいニュースが　あリます/ニュースを　よみこみますか?",
+"en": "There is new news.~Load the news?",
+"where": {
+"crystal": [
+"11ad08"
+]
+}
+},
+{
+"id": 843,
+"ja": "この　じょうけんで/よろしいですか?",
+"en": "Are these terms~all right?",
+"where": {
+"crystal": [
+"11b2f2"
+]
+}
+},
+{
+"id": 844,
+"ja": "こうかんを/ちゅうししますか?",
+"en": "Cancel the trade?",
+"where": {
+"crystal": [
+"11b305"
+]
+}
+},
+{
+"id": 845,
+"ja": "あげるポケモン",
+"en": "You give",
+"where": {
+"crystal": [
+"11b600"
+]
+}
+},
+{
+"id": 846,
+"ja": "ほしいポケモン",
+"en": "You want",
+"where": {
+"crystal": [
+"11b605"
+]
+}
+},
+{
+"id": 847,
+"ja": "みはっけん",
+"en": "Not found",
+"where": {
+"crystal": [
+"11b610"
+]
+}
+},
+{
+"id": 848,
+"ja": "グループから　いれかえたい/たんごを　えらんでください",
+"en": "_",
+"where": {
+"crystal": [
+"11c4b7"
+]
+}
+},
+{
+"id": 849,
+"ja": "6つのことばを　くみあわせます/かえたいところを　えらぶと　でてくる/ことばのグループから　いれかえたい/たんごを　えらんでください",
+"en": "You put six words~together. Choose~the part you want~to change and",
+"where": {
+"crystal": [
+"11c492"
+]
+}
+},
+{
+"id": 850,
+"ja": "ぜんぶけす　やめる　　　けってい",
+"en": "Erase All  Quit  Done",
+"where": {
+"crystal": [
+"11c4d2"
+]
+}
+},
+{
+"id": 851,
+"ja": "けす　　　　モード　　　やめる",
+"en": "Erase      Mode      Quit",
+"where": {
+"crystal": [
+"11c5e1"
+]
+}
+},
+{
+"id": 852,
+"ja": "まえ",
+"en": "Prev.",
+"where": {
+"crystal": [
+"11c8a7"
+]
+}
+},
+{
+"id": 853,
+"ja": "とうろくちゅうの　あいさつを　ぜんぶ/けしても　よろしいですか?",
+"en": "Erase the whole~greeting you have~so far?",
+"where": {
+"crystal": [
+"11c9ef"
+]
+}
+},
+{
+"id": 854,
+"ja": "あいさつの　とうろくを　ちゅうし/しますか?",
+"en": "Stop making the~greeting?",
+"where": {
+"crystal": [
+"11cad3"
+]
+}
+},
+{
+"id": 855,
+"ja": "とうろくちゅうの　あいさつは　ほぞん/されませんが　よろしい　ですか?",
+"en": "The greeting you~have so far won't~be kept. All right?",
+"where": {
+"crystal": [
+"11cae8"
+]
+}
+},
+{
+"id": 856,
+"ja": "じこしょうかい　は/この　あいさつで　いいですか?",
+"en": "Is this greeting~all right as your~introduction?",
+"where": {
+"crystal": [
+"11cbc0"
+]
+}
+},
+{
+"id": 857,
+"ja": "たいせん　が　はじまるとき　は/この　あいさつで　いいですか?",
+"en": "Is this greeting~all right for the~start of a battle?",
+"where": {
+"crystal": [
+"11cbda"
+]
+}
+},
+{
+"id": 858,
+"ja": "たいせん　に　かったとき　は/この　あいさつで　いいですか?",
+"en": "Is this greeting~all right for when~you have won?",
+"where": {
+"crystal": [
+"11cbf9"
+]
+}
+},
+{
+"id": 859,
+"ja": "たいせん　に　まけたとき　は/この　あいさつで　いいですか?",
+"en": "Is this greeting~all right for when~you have lost?",
+"where": {
+"crystal": [
+"11cc17"
+]
+}
+},
+{
+"id": 860,
+"ja": "じこしょうかい　の/あいさつを　とうろくした!",
+"en": "The greeting of~your introduction~has been set!",
+"where": {
+"crystal": [
+"11cc3d"
+]
+}
+},
+{
+"id": 861,
+"ja": "たいせん　が　はじまるとき　の/あいさつを　とうろくした!",
+"en": "The greeting for~the start of a~battle is set!",
+"where": {
+"crystal": [
+"11cc54"
+]
+}
+},
+{
+"id": 862,
+"ja": "たいせん　に　かったとき　の/あいさつを　とうろくした!",
+"en": "The greeting for~when you have won~is set!",
+"where": {
+"crystal": [
+"11cc70"
+]
+}
+},
+{
+"id": 863,
+"ja": "たいせん　に　まけたとき　の/あいさつを　とうろくした!",
+"en": "The greeting for~when you have lost~is set!",
+"where": {
+"crystal": [
+"11cc8b"
+]
+}
+},
+{
+"id": 864,
+"ja": "なにか　ことばを　いれてください",
+"en": "Please put in some~words",
+"where": {
+"crystal": [
+"11ccc7"
+]
+}
+},
+{
+"id": 865,
+"ja": "ことばを　しゅるいべつに/えらべます",
+"en": "You can choose the~words by kind",
+"where": {
+"crystal": [
+"11cd7e"
+]
+}
+},
+{
+"id": 866,
+"ja": "ことばを　アイウエオ　の/じゅんばんで　ひょうじ　します",
+"en": "Shows the words in~alphabetical~order",
+"where": {
+"crystal": [
+"11cd90"
+]
+}
+},
+{
+"id": 867,
+"ja": "タイプ",
+"en": "Types",
+"where": {
+"gold": [
+"3e5f4",
+"e4d6b",
+"e4d73"
+],
+"silver": [
+"3e5f4",
+"e4bf1",
+"e4bf9"
+],
+"crystal": [
+"3e76a",
+"e4395",
+"e439d",
+"11d795",
+"11d845"
+]
+}
+},
+{
+"id": 868,
+"ja": "あいさつ",
+"en": "Greetings",
+"where": {
+"crystal": [
+"11d79b"
+]
+}
+},
+{
+"id": 869,
+"ja": "ひと",
+"en": "People",
+"where": {
+"crystal": [
+"11d7a1"
+]
+}
+},
+{
+"id": 870,
+"ja": "バトル",
+"en": "Battle",
+"where": {
+"crystal": [
+"11d7a7",
+"11dd3d"
+]
+}
+},
+{
+"id": 871,
+"ja": "こえ",
+"en": "Voices",
+"where": {
+"crystal": [
+"11d7ad"
+]
+}
+},
+{
+"id": 872,
+"ja": "かいわ",
+"en": "Talk",
+"where": {
+"crystal": [
+"11d7b3"
+]
+}
+},
+{
+"id": 873,
+"ja": "きもち",
+"en": "Feelings",
+"where": {
+"crystal": [
+"11d7b9"
+]
+}
+},
+{
+"id": 874,
+"ja": "じょうたい",
+"en": "Condition",
+"where": {
+"crystal": [
+"11d7bf"
+]
+}
+},
+{
+"id": 875,
+"ja": "せいかつ",
+"en": "Life",
+"where": {
+"crystal": [
+"11d7c5",
+"11e6dd"
+]
+}
+},
+{
+"id": 876,
+"ja": "しゅみ",
+"en": "Hobbies",
+"where": {
+"crystal": [
+"11d7cb",
+"11e815"
+]
+}
+},
+{
+"id": 877,
+"ja": "こうどう",
+"en": "Actions",
+"where": {
+"crystal": [
+"11d7d1"
+]
+}
+},
+{
+"id": 878,
+"ja": "じかん",
+"bank": 71,
+"en": "Time",
+"where": {
+"crystal": [
+"11d7d7",
+"11eb85"
+]
+}
+},
+{
+"id": 879,
+"ja": "むすび",
+"en": "Endings",
+"where": {
+"crystal": [
+"11d7dd"
+]
+}
+},
+{
+"id": 880,
+"ja": "あれこれ",
+"en": "This/That",
+"where": {
+"crystal": [
+"11d7e3"
+]
+}
+},
+{
+"id": 881,
+"ja": "ルーム",
+"en": "_Room",
+"where": {
+"crystal": [
+"11a2a8",
+"170680"
+]
+}
+},
+{
+"id": 882,
+"ja": "れきだいリーダーいちらん",
+"en": "Past Leaders",
+"where": {
+"crystal": [
+"170684"
+]
+}
+},
+{
+"id": 883,
+"ja": "モバイルアダプタに/せつぞく　しています/しばらく　おまちください",
+"en": "Connecting to the~Mobile Adapter.~Please wait",
+"where": {
+"crystal": [
+"1719f7"
+]
+}
+},
+{
+"id": 884,
+"ja": "モバイルセンターを　けってい/しました",
+"en": "The Mobile Center~has been set",
+"where": {
+"crystal": [
+"171bc3"
+]
+}
+},
+{
+"id": 885,
+"ja": "パスワードを　いれてください",
+"en": "Enter the password",
+"where": {
+"crystal": [
+"172b07"
+]
+}
+},
+{
+"id": 886,
+"ja": "きリかえ　やめる　　けってい",
+"en": "Switch  Quit  Done",
+"where": {
+"crystal": [
+"172b15",
+"172b24",
+"173358",
+"173367"
+]
+}
+},
+{
+"id": 887,
+"ja": "せつぞくする　モバイルセンターを/えらんで　ください",
+"en": "Choose the Mobile~Center to connect~to",
+"where": {
+"crystal": [
+"172b33",
+"173376"
+]
+}
+},
+{
+"id": 888,
+"ja": "こんにちは",
+"en": "Hello",
+"where": {
+"crystal": [
+"17d1c3"
+]
+}
+},
+{
+"id": 889,
+"ja": "ニュースを　よみこむ",
+"en": "Load News",
+"where": {
+"crystal": [
+"17d2ad"
+]
+}
+},
+{
+"id": 890,
+"ja": "ニュースを　みる",
+"en": "See News",
+"where": {
+"crystal": [
+"17d2b7"
+]
+}
+},
+{
+"id": 891,
+"ja": "ちょうせんする",
+"en": "Challenge",
+"where": {
+"crystal": [
+"17d2d2",
+"17d2fc",
+"17d316"
+]
+}
+},
+{
+"id": 892,
+"ja": "れきだいリーダーをみる",
+"en": "See Past Leaders",
+"where": {
+"crystal": [
+"17d2da",
+"17d304"
+]
+}
+},
+{
+"id": 893,
+"ja": "せつめいをきく",
+"en": "Hear Explanation",
+"where": {
+"crystal": [
+"17d2e6",
+"17d31e"
+]
+}
+},
+{
+"id": 894,
+"ja": "メガちょうせんする",
+"en": "Mega Challenge",
+"where": {
+"crystal": [
+"17d2fa"
+]
+}
+},
+{
+"id": 895,
+"ja": "まえのへやに　ちょうせんする",
+"en": "Challenge Last Room",
+"where": {
+"crystal": [
+"17d310"
+]
+}
+},
+{
+"id": 896,
+"ja": "ログインパスワードを　ほぞん/しました",
+"en": "The login password~has been kept",
+"where": {
+"crystal": [
+"117ab2"
+]
+}
 }
 ]

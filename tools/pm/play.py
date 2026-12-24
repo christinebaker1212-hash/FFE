@@ -47,6 +47,11 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
                 press('b' if m[2] else 'a',int(m[4] or 20))
         elif w.startswith('rd:'):
             a,n=w[3:].split(','); print(a,' '.join('%02x'%p.memory[int(a,16)+i] for i in range(int(n))))
+        elif w[:3] in('tmj','tme'):      # the tile map in RAM as text (Japanese or English letters)
+            import textlib,enc; b=0xc4a0 if 'crystal' in rom else 0xc3a0; C=textlib.codes('crystal' if b==0xc4a0 else 'gold')
+            if w[2]=='e': T={**{0x79+i:c for i,c in enumerate('+-+|++')},**enc.CHAR}
+            else: T={**textlib.D,**{k:v for k,v in C.items() if v and len(v)==1},**{0x79+i:c for i,c in enumerate('┌─┐│└┘')}}
+            print('--- '+w[3:]); [print('%2d '%y+''.join(T.get(p.memory[b+20*y+x],'·')[:1] for x in range(20)).replace(' ' if w[2]=='j' else '\0','　')) for y in range(18)]
         else: raise SystemExit('? '+w)
     if so: p.save_state(open(so,'wb'))
     p.stop(False); shutil.rmtree(t); return pics

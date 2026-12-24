@@ -83,6 +83,12 @@ if __name__=='__main__':
                 if d[x-1]==0x50 and d[x]==0 and (x>>14,x&0x3fff|(0x4000 if x>>14 else 0)) in refs and x not in A[g]:
                     m=stream(d,x,g); r=rows.setdefault(m['ja'],dict(id=0,ja=m['ja'],en='',where={}))
                     if '%x'%x not in r['where'].setdefault(g,[]): r['where'][g].append('%x'%x)
+    U=[0x3b35d,0x3b44a,0x3b5d3,0x3b8ef,0x3badd,0x3bcad,0x3bf9c]; UNREF={'gold':U,'silver':U,'crystal':[0x80730,0x809bb,0x80cd7,0x81079,0x81095,0x176808]}
+    for g,L in UNREF.items():           # complete texts that nothing in the game points to
+        d=open(os.path.join(sys.argv[1],GAMES[g]),'rb').read()
+        for x in L:
+            m=stream(d,x,g); r=rows.setdefault(m['ja'],dict(id=0,ja=m['ja'],en='',where={})); w=r['where'].setdefault(g,[])
+            if '%x'%x not in w: w.append('%x'%x)
     nid=max([r['id'] for r in old.values()],default=0)
     used=set()
     for ja,r in rows.items():

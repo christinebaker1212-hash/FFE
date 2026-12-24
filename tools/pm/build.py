@@ -83,7 +83,9 @@ class Build:
     # ---- texts ----
     def text(s,blob):
         """number of a text"""
-        if blob not in s.tid: s.tid[blob]=len(s.texts); s.texts.append(blob)
+        if blob not in s.tid:
+            while len(s.texts)&255==0x50: s.texts.append(b'\x50')      # an index of 50 would end a string that is copied
+            s.tid[blob]=len(s.texts); s.texts.append(blob)
         return s.tid[blob]
     def ref2(s,blob,code):
         n=s.text(blob); return bytes([code,n&255,n>>8])
@@ -179,7 +181,9 @@ class Build:
             body=en[len(lead):]; m=A.ENDS.search(body); end=m[1] if m else ''; body=body[:m.start()] if m else body
             blob=s.stream_blob(body,st['args'])
             ref=b'\0'+s.ref2(blob,cT); room=e-z
-            if end in('<DONE>','<PROMPT>'): b=ref+bytes([0x57 if end=='<DONE>' else 0x58])
+            if end in('<DONE>','<PROMPT>'):
+                if room<5: ref=b'\0'+s.shortref(blob,cW)
+                b=ref+bytes([0x57 if end=='<DONE>' else 0x58])
             elif end=='{ASM}':
                 b=ref+b'\x50'; p=room-len(b)
                 if p==1 or p==-1: b=b'\0'+s.shortref(blob,cW)+b'\x50'; p=room-len(b)
@@ -224,7 +228,7 @@ class Build:
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
         D.update(LENTAB=0x4600,EXPLO=0x4700,EXPHI=0x4800,NAMETABS=0x4c00)
         words=s.engine_strings(); w=b''; ws={}
-        code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0))
+        code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
         for k,t in words.items(): ws[k]=o+len(w); w+=(t if isinstance(t,bytes) else s.words(t)+b'\x50')
         ext=b''.join(bytes([ws[k]&255,ws[k]>>8]) for k in s.extstr); EXT=o+len(w)

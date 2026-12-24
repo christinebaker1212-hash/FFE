@@ -13,7 +13,7 @@ class Gen1(build.Build):
         a=s.adr
         s.defs=dict(PLACESTRING=ps,TEXTCMD=a(0,0x5f1,18),LETTERDELAY=a(0,0x390b,20),DELAYFRAMES=a(0,0x376f,7),SHOWTEXT=a(0,0x5eb,6),
           CLEARAREA=a(0,0x374,12),SCROLL1=a(0,0x5c9,20),PRINTNUM=a(0,0x3c7d,20),PRINTBCD=a(0,0x2fb2,14),
-          ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
+          SCRHI=0xc3,ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
         # the wait-for-button call in the prompt code, the names and turn flag in the name codes
         o=s.src.index(bytes.fromhex('3eeeeaf2c4cd'),ps); s.defs['WAITBUTTON']=s.w16(o+9)
         assert s.src[o+8]==0xcd
@@ -27,7 +27,21 @@ class Gen1(build.Build):
         s.defs.update(xSTRINGS=3)
         s.extstr=['sAC']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS'}
-    def engine_extra(s): return ''
+    def engine_extra(s): return '''ArrowWait:
+  push hl
+  push de
+  push bc
+  ld a,$ee
+  ld [ARROW],a
+  call SHOWTEXT
+  call WAITBUTTON
+  ld a,$7f
+  ld [ARROW],a
+  pop bc
+  pop de
+  pop hl
+  ret
+'''
     def engine_strings(s):
         en=lambda t: s.words(t)+s.coder.text(' ')+bytes([4,s.defs['wENMON']&255,s.defs['wENMON']>>8,0x50])
         return dict(sA=enc.plain('a ')+b'\x50',sAN=enc.plain('an ')+b'\x50',sAC=enc.plain('A ')+b'\x50',sANCAP=enc.plain('An ')+b'\x50',sTHEENEMY=en('The enemy'),sTHEENEMY2=en('the enemy'),
@@ -35,12 +49,13 @@ class Gen1(build.Build):
     # ---- names: the lists of the ROM hold tokens ----
     def load_names(s):
         s.D={k:dict(map(tuple,v)) for k,v in NAMES.items()}; sec=None; s.shortcl={}
-        for l in open(os.path.join(R,'translations/pokemon/gen1_names.txt')):
+        F=[open(os.path.join(R,'translations/pokemon/gen%d_names.txt'%i)).readlines() for i in range(1,s.gen+1)]
+        for l in sum(F,[]):
             l=l.rstrip('\n')
             if not l or l[0]=='#': continue
             if l[0]=='[': sec=l[1:-1]; continue
             a,b=l.split('=',1); (s.shortcl if sec=='short classes' else s.D.setdefault(sec,{}))[a]=b
-        s.D['people']['オーキド']='Okido'; s.D['people']['マチス']='Matis'
+        s.D['people'].update({'オーキド':'Okido','マチス':'Matis','ウツギ':'Utsugi'})
         s.lists={k:[''] for k in KIND}
         N=NAMES; sp=[b for a,b in N['pokemon_localized' if s.loc else 'pokemon']]; mv=[b for a,b in N['moves_localized' if s.loc else 'moves']]
         s.lists['pokemon']=['']+sp; s.lists['moves']=['']+mv
@@ -49,7 +64,10 @@ class Gen1(build.Build):
         s.C=T.codes(s.game)
     def token(s,kind,en):
         L=s.lists[kind]
-        if en not in L[1:]: L.append(en); assert len(L)<=256,kind
+        if en not in L[1:]:
+            if kind=='people' and len(L)>=250: return s.token('words',en)
+            if len(L)==0xaf and s.gen==2: L.append('')                      # no code for this one (see nametoken)
+            L.append(en); assert len(L)<=256,kind
         return s.nametoken(kind,L.index(en,1))
     def name_lists(s): return [s.lists[k] for k in KIND]
     def en(s,kind,ja):

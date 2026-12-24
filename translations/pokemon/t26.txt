@@ -1,0 +1,5 @@
+# complete battle texts that nothing in the game points to
+8075=<TARGET> endured the attack!
+8076=<TARGET>'s $1 lost %1 points!
+8077=$1's attack!
+8078=See ya!
