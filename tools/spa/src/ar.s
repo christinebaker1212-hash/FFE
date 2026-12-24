@@ -4291,6 +4291,30 @@ pq_rec:     ld a, [pa_slot]
 pq_tune:    ld a, [fc_tick]
             and 3
             ret nz
+            ld a, 4                         ; first every borrower whose own colours are loaded by now: they are his at once
+            ldh [rSVBK], a
+            ld hl, OBJS + $27
+            ld b, NOBJ
+.q:         ld a, [hl]
+            cp $FF
+            jr z, .q1
+            and $C0
+            cp $80
+            call z, .own
+.q1:        inc l
+            ld a, [hl]
+            dec l
+            cp $FF
+            jr z, .q2
+            and $C0
+            cp $80
+            jr nz, .q2
+            inc l
+            call .own
+            dec l
+.q2:        call .nx
+            dec b
+            jr nz, .q
             ld a, 6                         ; (the record after the last one tried: one search a time)
             ldh [rSVBK], a
             ld hl, PQ_NEXT
@@ -4379,6 +4403,23 @@ pq_tune:    ld a, [fc_tick]
             ret nz
             ld h, high(OBJS)
             ret
+; HL: a borrowed slot: the id it wants loaded? .try gives it that (HL, B kept)
+.own:       call pq_get
+            push hl
+            ld hl, pal_ids
+            ld c, 4
+.w:         ld a, [hl+]
+            cp e
+            ld a, [hl+]
+            jr nz, .w1
+            cp d
+            jr z, .w2
+.w1:        inc hl
+            dec c
+            jr nz, .w
+            pop hl
+            ret
+.w2:        pop hl
 ; HL: a borrowed slot -> carry: seen to (or no use looking on in this step)
 .try:       call pq_get
             ld a, d

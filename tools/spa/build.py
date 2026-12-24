@@ -354,9 +354,11 @@ def capsules(rom, L, index):
     base = L.cap_base = len(L.tiles)
     L.tiles = list(L.tiles) + rom.tile_data(CAP_TILES[two])
     assert len(L.tiles) <= 0x200
-    L.p2 = list(L.p2) + [[0, 0, 0]] * (16 - len(L.p2))
+    # (lines 14, 15 are loaded with the capsule at the act's end; the level may draw with its own till then (Secret Plant
+    #  2's pink water): the capsule's are lines 30, 31 here, bit 13 of an entry the line's fifth)
+    L.p2 = list(L.p2) + [[0, 0, 0]] * (32 - len(L.p2))
     for line, pid in rom.pal_list(CAP_PALS):
-        L.p2[line - 32] = rom.palette(pid)
+        L.p2[line - 32 + 16] = rom.palette(pid)
     hgt = L.lv['size_y'] * 32
     syn = {}
     for X, Y in caps:
@@ -380,7 +382,7 @@ def capsules(rom, L, index):
                     if 0x140 <= tl < 0x140 + len(L.tiles) - base:
                         L.coll_alias[base + tl - 0x140] = tl
                         tl = base + tl - 0x140
-                    blk[cy & 3][cx & 3] = (e2 & 0xC000) | tl | (attr & 0x1E) << 8
+                    blk[cy & 3][cx & 3] = (e2 & 0xC000) | 0x2000 | tl | (attr & 0x1E) << 8
     # its closed look's dome panels (the sprites that fly off at the burst as pieces): drawn into the
     # background here (the GBC's 10 sprites a line would drop some), cells removable (L.walls) so that
     # the burst takes them away (src/boss.s cap_burst: wall_rm); the switch and the base stay sprites.
@@ -562,10 +564,13 @@ def level_banks(rom, index, bank0, hb):
     cf = os.path.join(cdir, '%02d_%s.pkl' % (index, h.hexdigest()[:16]))
     if os.path.exists(cf):
         rel, info, n, start, loc = pickle.load(open(cf, 'rb'))
-        LOCAL.update(loc)                           # (the assembler's constants of its local palette)
+        if 'slots' in loc:                          # (Cosmic Casino's slot machines: their symbols' cells)
+            SLOT_IDS[index] = loc['slots']
+        else:
+            LOCAL.update(loc)                       # (the assembler's constants of its local palette)
     else:
         rel, info, n, start = _level_banks(rom, index, 0)
-        loc = dict(LOCAL) if index in LOCAL_PALS else {}
+        loc = dict(LOCAL) if index in LOCAL_PALS else {'slots': SLOT_IDS[index]} if index in SLOT_IDS else {}
         os.makedirs(cdir, exist_ok=True)
         pickle.dump((rel, info, n, start, loc), open(cf, 'wb'))
     banks = {}
@@ -616,6 +621,34 @@ KEEP_AREAS = {7: [(6320, 6530, 640, 880, 3)]}
 # (NSI 1: the tan line at the foot of the big waterfall)
 LOCAL_PALS = {0: (92, 67, 112, 68, 0)}
 LOCAL = {}                                          # (the assembler's constants for bgc.s bgc_tick)
+
+
+# Cosmic Casino's slot machines (Obj4E, entry +6 set; slot.s): each of the three windows of 3 x 3 cells shows a symbol
+# of 9 tiles, which the original copies over the windows' own tiles ($170, $180, $190; at the level's start those of the
+# symbols 0, 1, 2), with the symbol's palette line. Here a cell for each tile of each symbol: 0, 1, 2 the windows' own
+# cells, 3, 4, 5 cells more; the windows' cells are numbered 228-254 in the ring bank's table and ring.s ring_sub puts the
+# cell of what turns there now in their place. SLOT_IDS: the first cell of each symbol's nine (they follow each other)
+SLOT_TILES, SLOT_PALS, SLOT_N, SLOT_W = 0x1D032A, 0x1D06D2, 228, 24
+SLOT_IDS = {}
+
+
+def slot_keys(rom, L, index):
+    """the six symbols' cells (plane 1 / plane 2 entries); the tiles of 3-5 go after the level's"""
+    if index not in (4, 5):
+        return []
+    e1 = {k1 for cy in range(L.lv['size_y'] * 4) for cx in range(L.lv['size_x'] * 4)
+          for k1, k2 in [L.entry(cx, cy)] if 0x170 <= k2 & 0x1FF <= 0x198}
+    assert len(e1) == 1, 'the slot machines\' plane 1'
+    e1 = e1.pop()
+    px = [rom.tile_px(rom.b[SLOT_TILES + 16 * i:SLOT_TILES + 16 * i + 16]) for i in range(54)]
+    base = len(L.tiles)
+    L.tiles = list(L.tiles) + px[27:]
+    out = []
+    for q in range(6):
+        t0 = 0x170 + 16 * q if q < 3 else base + 9 * (q - 3)
+        assert [L.tiles[t0 + i] for i in range(9)] == px[9 * q:9 * q + 9]
+        out.append([(e1, rom.u16(SLOT_PALS + 2 * q) & 0x1E00 | t0 + i) for i in range(9)])
+    return out
 
 
 def _local_pal(L, index):
@@ -679,10 +712,14 @@ def _level_banks(rom, index, bank0):
     L = Level(rom, index)
     L.coll_alias = {}
     L.keep_areas = KEEP_AREAS.get(index, [])
+    slots = slot_keys(rom, L, index)                 # (before the capsule's tiles)
+    L.keep_cells = {k: SLOT_W for q in slots for k in q}
+    if slots:                                        # (the machines' bars, Sonic behind them)
+        L.PR_W = {0x9AE: 40, 0x9AF: 40}
     cap = capsules(rom, L, index) | ga2_floor(rom, L, index)
     tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
     endb2 = bad_end(rom, L) if index == boss.END_LEVEL else None      # (Last Utopia's bad ending: plane 2 changed)
-    L.merge(wall_cells(rom, index) | cap, extra=list(tcard.variants()) + [
+    L.merge(wall_cells(rom, index) | cap, extra=list(tcard.variants()) + [k for q in slots for k in q] + [
         (e1, e2) for (bx, by), v in sorted((endb2 or {}).items())
         for r1, r2 in zip(L.block(L.b1[by][bx]), L.block(v)) for e1, e2 in zip(r1, r2)])
     LE = None
@@ -786,7 +823,11 @@ def _level_banks(rom, index, bank0):
     assert len(cy) < 0x4F0
     hdr[0x900] = ncy
     hdr[0x901:0x901 + len(cy)] = cy
-    rw = set(L.rings) | set(L.walls)                 # (bit 4: a ring's or a wall's cell, view.s line_put)
+    if slots:
+        SLOT_IDS[index] = [cell_id[q[0]] for q in slots]
+        assert all(cell_id[k] == cell_id[q[0]] + i for q in slots for i, k in enumerate(q)) and len(L.walls) <= SLOT_N - 184
+        assert len(cell_keys) <= 1980                # (slot.s keeps its table at CELL_SLOT's end)
+    rw = set(L.rings) | set(L.walls) | {k for q in slots[:3] for k in q}     # (bit 4: a ring's or a wall's cell, view.s line_put)
     for i, k in enumerate(cell_keys):
         hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0) | (0x10 if k in rw else 0)
     mb_bank = bank0 + 1                              # merged blocks, 512 a bank
@@ -843,6 +884,9 @@ def _level_banks(rom, index, bank0):
         rb[2 * c:2 * c + 2] = bytes([184 + k, 0])
         v = cell_id[(0, key[1])]
         rb[0x1000 + 2 * (184 + k):0x1002 + 2 * (184 + k)] = bytes([v & 255, v >> 8])
+    for k, key in enumerate(k for q in slots[:3] for k in q):    # (the slot machines' windows)
+        c = cell_id[key]
+        rb[2 * c:2 * c + 2] = bytes([SLOT_N + k, 0])
     for k, key in enumerate(L.rings):
         c = cell_id[key]
         rb[2 * c:2 * c + 2] = bytes([k, 0])
@@ -1772,7 +1816,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1800,6 +1844,8 @@ def main():
             'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             **dict(dict(LOC_LV=255, LOC_X=0, LOC_W=0, LOC_Y=0, LOC_H=0, LOC_K=0, LOC_N=0), **LOCAL),
             'NGPCODE': b'\xff\xff', 'NGP_N': 0, 'BGC_TAB': BGC_TAB, 'DEMO_TAB': DEMO_TAB, 'START_LEVEL': 0 if only else first, 'LVL_BASE': first if only else 0, 'T_LOADALL': 1 if '--loadall' in a else 0, 'SC_CAM': card.SC_CAM, 'T_PROF': 1 if '--prof' in a or '--profobj' in a else 0, 'T_PROFO': 1 if '--profobj' in a else 0, 'T_SAMP': 1 if '--samp' in a or '--samp6' in a else 0, 'T_SNDPROF': 1 if '--sndprof' in a else 0, 'T_REFCHK': 1 if '--refchk' in a else 0, 'T_SNAP': 1 if '--snap' in a else 0,
+            'SL_IDS': b''.join(struct.pack('<6H', *SLOT_IDS.get(i, [0] * 6)) for i in (4, 5)), 'SLOT_N': SLOT_N,
+            'SL_STRIP': rom.b[0x1D06A2:0x1D06C2], 'SL_PRIZE': rom.b[0x1D068A:0x1D06A2],      # (the reels' strip, SlotTriples, SlotPairs)
             'N_LEVELS': len(hdr_banks), 'TAB': TAB, 'T_LEVELS': TAB + 0xD00,
             'T_SINE': TAB, 'T_ATAN': TAB + 0x280, 'T_ANGLED': TAB + 0x400,
             'T_SCRIPT': TAB + SCRIPTS_AT, 'T_OBJPAL': TAB + 0xC00, 'T_SUPB': TAB + 0xC20, 'SUP_PALS': SUP_PALS}

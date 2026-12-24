@@ -841,7 +841,10 @@ rc_clr:     ld a, $FF                       ; (no row yet for the next step: bow
             ld [bw_cr], a
             ret
 ; (obj.s obj_level_init's start: no object, no sprite requests, no object palettes)
-oli_clr:    ld a, 1                         ; (the first step reads the lists)
+oli_clr:    ld hl, slm_init                 ; (Cosmic Casino's slot machines: slot.s)
+            ld a, MOVB
+            call far_call
+            ld a, 1                         ; (the first step reads the lists)
             ld [ld_all], a
             ld a, 4
             ldh [rSVBK], a

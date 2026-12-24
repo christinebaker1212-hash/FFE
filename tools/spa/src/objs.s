@@ -1804,7 +1804,16 @@ ngp_39FB34: call o_ent
 ; the step left too little of it (that step's pictures keep the order). DE kept; leaves WRAM 1.
 SPL_CNT    = $D400                          ; (WRAM 6, 256 bytes: zero between calls)
 SPL_U      = $D500                          ; (WRAM 6) the units' first entries
-sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s cd_rot orders the entries)
+sp_ovf:     ld a, [cur_level]               ; (Cosmic Casino's slot machines turning: their windows, slot.s)
+            sub 4 - LVL_BASE
+            cp 2
+            jr nc, .nsm
+            ld a, [SLM_F]
+            and a
+            ld hl, slm_go
+            ld a, MOVB
+            call nz, far_call
+.nsm:       ld a, [cd_on]                   ; (not under the title card: card.s cd_rot orders the entries)
             and a
             ret nz
             ldh a, [vbl_last]               ; (in the spare time after the step: none when it is late or

@@ -48,7 +48,7 @@ def dist(a, b):
 def merged_cell(tiles, n, p1, p2, bg, e1, e2):
     """8x8 colours (12-bit) of plane-1 entry e1 over plane-2 entry e2"""
     t1, t2 = e1 & 0x1FF, e2 & 0x1FF
-    c1, c2 = (e1 >> 9) & 15, (e2 >> 9) & 15
+    c1, c2 = (e1 >> 9) & 15, (e2 >> 9) & 31          # (plane 2's bit 13, unused by the levels: build.py capsules)
     out = []
     for y in range(8):
         row = []
@@ -190,6 +190,8 @@ class Level:
                   for cx in range(x0 // 8, x1 // 8 + 1)}                                  #   objects')
             for k in ks:
                 self.uses[k] *= w
+        for k, w in getattr(self, 'keep_cells', {}).items():    # (cells of their own weight: build.py slot_keys)
+            self.uses[k] = max(self.uses[k], w)
         cb = getattr(self, 'cap_base', None)       # (the capsule's cells, build.py capsules: seen once,
         if cb is not None:                          #   at the act's end: weighted to keep their colours)
             for k in self.uses:
@@ -228,6 +230,8 @@ class Level:
         return self
 
     RING_PAL = False
+    PR_W = {}                                   # (plane-1 entries, flips off: Sonic is held behind them, their priority
+                                                #   weighs more: build.py)
     CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
     RING_W = 5                                  # (a ring pixel's error counts this much more)
@@ -440,41 +444,80 @@ class Level:
             self.cell_pal[key] = exact[0] if exact else int(E[r].argmin())
         return total
 
-    def priority(self):
-        """the GBC's BG priority for the foreground: a cell with plane-1 pixels gets it (its colours
-        1-3 cover sprites, colour 0 does not); each palette's colour 0 becomes the colour most of its
-        priority cells show behind the foreground, and a foreground pixel of that colour takes a copy
-        of it at another index (or the nearest other colour when the palette is full)"""
-        Level._use(self)
-        from collections import Counter
-        self.prio = {k: any(any(r) for r in self.front[k]) for k in self.cells}
-        back = [Counter() for _ in self.pals]   # behind the foreground, in priority cells
-        frnt = [Counter() for _ in self.pals]   # in the foreground
-        for k, pr in self.prio.items():
-            if not pr:
-                continue
-            p = self.cell_pal[k]
-            pal = self.pals[p]
+    def ring_pals(self):
+        """each ring cell on the palette that draws the whole cell best, the ring's own pixels first (the packing saw it
+        cut down to 4 colours, often without one of the ring's)"""
+        arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 0)
+        for k in getattr(self, 'rings', ()):
+            px = merged_cell(self.tiles, len(self.tiles), self.p1, self.p2, self.bg, k[0], k[1])
+            fm = self.front[k]
+            w = Counter()
             for y in range(8):
                 for x in range(8):
-                    c = pal[self._near(self.cells[k][y][x], pal)]
-                    (frnt if self.front[k][y][x] else back)[p][c] += self.uses[k]
-        for i, pal in enumerate(self.pals):
-            if back[i]:
-                full = len(pal) >= 4
-                c0 = max(pal, key=lambda c: (back[i][c] - (frnt[i][c] if full else 0), -pal.index(c)))
-                pal.remove(c0)
-                pal.insert(0, c0)
+                    w[px[y][x]] += self.RING_W if fm[y][x] else 1
+            e = [sum(n * min(dist(c, q) for q in pal) for c, n in w.items()) if k not in arena or i < ak else 1e18
+                 for i, pal in enumerate(self.pals)]
+            p = self.cell_pal[k]
+            q = min(range(len(e)), key=lambda i: (e[i], i != p))
+            if e[q] < e[p]:
+                self.cell_pal[k] = q
+                self.cells[k] = px
+
+    def priority(self):
+        """the GBC's BG priority for the foreground: a cell with plane-1 pixels gets it (its colours
+        1-3 cover sprites, colour 0 does not), if that shows less wrong than the sprites in front of it"""
+        Level._use(self)
+        self.ring_pals()
+        self.prio = {k: any(any(r) for r in self.front[k]) for k in self.cells}
+        # each palette's colour 0 the one that shows the least wrong over its cells, each cell with priority or without,
+        # whichever is better (_pr_cost); then a cell whose colours several palettes hold on the one where it is
+        # best; and again. (A palette of 3 colours takes colour 0's copy: its foreground is never on colour 0)
+        rings = set(getattr(self, 'rings', ()))
+        arena, ak = getattr(self, 'arena', ()), getattr(self, 'arena_k', 0)
+        keys = [k for k, pr in self.prio.items() if pr and k not in rings]
+        cc = {}
+
+        def cost(k, p, c0):
+            pal = self.pals[p]
+            q = (k, tuple(pal), c0, len(pal) >= 4)
+            if q not in cc:
+                fr = bk = f0 = 0
+                for y in range(8):
+                    for x in range(8):
+                        c = pal[self._near(self.cells[k][y][x], pal)]
+                        if self.front[k][y][x]:
+                            fr += 1
+                            f0 += c == c0 and len(pal) >= 4
+                        else:
+                            bk += c != c0
+                cc[q] = min(fr, 2 * bk + f0) * self.uses[k] * self.PR_W.get(k[0] & 0x1FFF, 1)
+            return cc[q]
+        for rnd in range(4):
+            for i, pal in enumerate(self.pals):
+                mine = [k for k in keys if self.cell_pal[k] == i]
+                if mine:
+                    c0 = min(pal, key=lambda c: (sum(cost(k, i, c) for k in mine), pal.index(c)))
+                    pal.remove(c0)
+                    pal.insert(0, c0)
+            mv = 0
+            for k in keys:
+                p = self.cell_pal[k]
+                if self.colsets[k] <= set(self.pals[p]):
+                    ok = [i for i, pal in enumerate(self.pals) if self.colsets[k] <= set(pal) and (k not in arena or i < ak)]
+                    q = min(ok, key=lambda i: (cost(k, i, self.pals[i][0]), i != p))
+                    mv += q != p
+                    self.cell_pal[k] = q
+            if not mv:
+                break
         self.dup = {}                           # palette -> index of colour 0's copy
         for i, pal in enumerate(self.pals):
-            if len(pal) < 4 and frnt[i][pal[0]]:
+            if len(pal) < 4 and any(self.cell_pal[k] == i for k in keys):
                 pal.append(pal[0])
                 self.dup[i] = len(pal) - 1
         # a priority cell's pixels off colour 0 cover the sprites whole, also those of the background behind the
         # foreground (a flower before the hills cut an 8 x 8 hole into Sonic); the foreground's on colour 0 let them
         # through. No priority where that would show worse than the sprites passing in front of the cell, and none for
         # the rings (taken as Sonic gets to them)
-        rings = set(getattr(self, 'rings', ()))
         for k, pr in self.prio.items():
             if pr:
                 p, pal = self.cell_pal[k], self.pals[self.cell_pal[k]]
@@ -487,7 +530,7 @@ class Level:
                             f0 += i == 0 and p not in self.dup
                         else:
                             bk += i != 0
-                if k in rings or 2 * f0 >= fr or 2 * bk + f0 >= fr:
+                if k in rings or 2 * bk + f0 >= fr:
                     self.prio[k] = False
         return self
 

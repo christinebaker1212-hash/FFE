@@ -19,10 +19,10 @@ ring_init:  ld a, [lvl_bank]
             ld [lv_ring], a
             ld a, [$4053]
             ld [lv_nring], a
-            ld a, [lv_sx]                   ; width / 16 = 2 sx
+            ld hl, lv_sx                    ; width / 16 = 2 sx
+            ld a, [hl+]
+            ld h, [hl]
             ld l, a
-            ld a, [lv_sx + 1]
-            ld h, a
             add hl, hl
             ld a, l
             ld [rbw], a
@@ -69,11 +69,9 @@ ring_k:     push hl
             ld a, [hl+]
             ld l, [hl]
             inc l
-            jr z, .no                       ; ($FFFF)
-            pop hl
-            ret
-.no:        ld a, $FF
-            pop hl
+            jr nz, .y
+            ld a, $FF                       ; ($FFFF)
+.y:         pop hl
             ret
 
 ; the bitmap bit of cell (t_wx, t_wy) (8-pixel cells): WRAM bank mapped, HL its byte, A its mask
@@ -82,10 +80,10 @@ ring_bit:   ldh a, [t_wy]                   ; (y / 16) x (width / 16) + x / 16
             ldh a, [t_wy + 1]
             srl a
             rr c                            ; C = row (< 256)
-            ld a, [rbw]
+            ld hl, rbw
+            ld a, [hl+]
             ld e, a
-            ld a, [rbw + 1]
-            ld d, a
+            ld d, [hl]
             ld hl, 0
             ld b, 8
 .m:         add hl, hl
@@ -133,6 +131,8 @@ ring_sub:   ld a, $FF
             call ring_k
             cp $FF
             ret z
+            cp SLOT_N                       ; (a slot machine's window: the cell there now, slot.s SLM_TAB)
+            jr nc, .slm
             push hl
             push de
             push af
@@ -154,11 +154,16 @@ ring_sub:   ld a, $FF
             ld a, [lv_ring]
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            ld a, [hl+]
+.w:         ld a, [hl+]
             ld e, a
             ld d, [hl]
             pop hl
             ret
+.slm:       push hl
+            add a, a
+            ld l, a
+            ld h, high(SLM_TAB)
+            jr .w
 
 ; slot_new's ring step: a new slot BC for ring cell t_rk: RSLOT, and the tile from the current frame
 ; -> A = bank, DE = address (carry clear); not a ring: carry
@@ -456,10 +461,10 @@ wpt:        ldh a, [c_y]                    ; Y >= height: none
             ld e, a
             ldh a, [c_y + 1]
             ld d, a
-            ld a, [lv_h]
+            ld hl, lv_h
+            ld a, [hl+]
+            ld h, [hl]
             ld l, a
-            ld a, [lv_h + 1]
-            ld h, a
             ld a, e
             sub l
             ld a, d

@@ -2106,20 +2106,13 @@ cc_neg:     xor a
             ret
 
 ; ---- Obj4E: the points machine (Obj4E_Load, Obj4E_Main, Obj4E_ChkGrab, Obj4E_GivePts, Obj4E_AniSnd,
-; Obj4E_WaitLeave; entry +6 = 0; the slot machine, +6 set, is drawn only until its reels are written). The player
+; Obj4E_WaitLeave; entry +6 = 0; +6 set: the slot machine, Obj4E_WaitReels, Obj4E_WaitPrize, slot.s). The player
 ; touching it within 15 px of its middle is held in it (Plr_CCPtsGrab, its sound): entry +7 (at least 1) times 100
 ; points, one each 16 steps with the points' picture, its sound each 8 steps; then let go up at $200. Touched
 ; further out, the player bounces off (the speed toward it turned, the bumper's sound)
 O4EBOX     = $3D030A
 O4EANI     = $3D0310
-ngp_3D07F3: call o_ent
-            ld a, [t_ent + 6]
-            and a
-            jr z, .pts
-            ld hl, obj_draw                 ; (the slot machine)
-            xor a
-            jp obj_setprg
-.pts:       ld hl, O4EBOX & $FFFF
+ngp_3D07F3: ld hl, O4EBOX & $FFFF
             ld b, O4EBOX >> 16
             ld a, $2E
             call cc_set3
@@ -2162,7 +2155,11 @@ ngp_3D07F3: call o_ent
             ld a, h
             ld [P_Y + 1], a
             call o_ent
-            ld a, [t_ent + 7]
+            ld hl, t_ent + 6
+            ld a, [hl+]
+            and a
+            jr nz, .slot
+            ld a, [hl]
             and a
             jr nz, .n
             inc a
@@ -2176,12 +2173,7 @@ ngp_3D07F3: call o_ent
             ld hl, .give
             ld a, OBJ2B
             call obj_setprg
-.give:      ld a, [g_timer]                 ; Obj4E_AniSnd
-            and 7
-            jr nz, .g
-            ld hl, $9B
-            call snd_play
-.g:         call o_anim
+.give:      call .snd
             ld a, $44
             call ozf
             dec [hl]
@@ -2210,6 +2202,47 @@ ngp_3D07F3: call o_ent
             ld hl, .main
             ld a, OBJ2B
             jp obj_setprg
+.snd:       ld a, [g_timer]                 ; Obj4E_AniSnd
+            and 7
+            jr nz, .g
+            ld hl, $9B
+            call snd_play
+.g:         jp o_anim
+; the slot machine: the reels made (slot.s: they put the prize into +42), held at screen X $50; then the prize
+; (its signal at +0C when it is paid)
+.slot:      ld hl, slm_reels
+            call .new
+            ld de, 0
+            ld a, $42
+            call os16
+            ld hl, .wreel
+            ld a, OBJ2B
+            call obj_setprg
+.wreel:     call .hold
+            ld a, $42
+            call og16
+            ld a, l
+            or h
+            ret z
+            ld hl, slm_pay
+            call .new
+            ld e, 0
+            ld a, $0C
+            call os8
+            ld hl, .wpay
+            ld a, OBJ2B
+            call obj_setprg
+.wpay:      call .hold
+            ld a, $0C
+            call og8
+            and a
+            ret z
+            jr .done
+.hold:      ld a, $50                       ; (SetPlrScrPosX)
+            ld [scr_x + 1], a
+            jr .snd
+.new:       ld a, MOVB
+            jp obj_newa
 ; Obj4E_ChkGrab: carry to hold; a bounce off its side
 .chk:       call o_touch
             ret nc

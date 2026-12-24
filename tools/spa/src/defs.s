@@ -259,3 +259,10 @@ CE_LST     = $D6E0
 CE_SET0    = 160
 CE_SET1    = 208
 gm_top     = $CF8B                 ; (troom.s's TMV + 11) the trial just over: its time's place among the act's five best (5: none)
+; Cosmic Casino's slot machines (slot.s; WRAM 1, the cells' table's end):
+SLM_TAB    = $DFC8                 ; the windows' cells now (27 words; 2 x SLOT_N's low byte: ring.s)
+SLM_F      = $DFC7                 ; the windows to be drawn again
+SLM_R      = $DFBE                 ; the row codes: window 1's rows from the top, window 2's, 3's
+SLM_X      = $DFBC                 ; the machine's windows: the first cell's column, row
+SLM_Y      = $DFBA
+SLM_I      = $DFAE                 ; the six symbols' first cells (words)
