@@ -29,6 +29,7 @@ WPLANES = W+43          ; for both planes of a tile: columns that depend on the 
   jp Entry
   jp Redraw
 Entry:                  ; from Hook: de = a code in the bank hTB, hl = position; returns de behind it
+  call Planes
   call Fetch
   cp $80
   jp nc,Raw
@@ -1136,25 +1137,8 @@ PutLetter:
   ldh [hTL],a
   push bc
   push de
-  ld hl,WBUF
-  ld c,8
-.r:
-  ld a,[de]
-  inc de
-  and $f8
-  push bc
-  inc b
-  jr .s1
-.s:
-  srl a
-.s1:
-  dec b
-  jr nz,.s
-  or [hl]
-  ld [hl+],a
-  pop bc
-  dec c
-  jr nz,.r
+  ld a,b
+  call Shift
   ld a,1
   ld [WDIRTY],a
   pop de
@@ -1171,22 +1155,8 @@ PutLetter:
   call NewTile
   push bc
   push hl
-  ld b,a
-  ld hl,WBUF
-  ld c,8
-.l:
-  ld a,[de]
-  inc de
-  and $f8
-  push bc
-.sl:
-  add a
-  dec b
-  jr nz,.sl
-  ld [hl+],a
-  pop bc
-  dec c
-  jr nz,.l
+  add 7
+  call Shift
   ld a,1
   ld [WDIRTY],a
   pop hl
@@ -1204,17 +1174,270 @@ PutLetter__sign:        ; not one of ours: a column of its own
   dec b
   pop de
   jp Tick
+Shift:                  ; the eight rows of a letter (de) into the buffer: a = 0-7 to the right, a = 8-14 1-7 to the left
+  add a
+  add <.tab
+  ld l,a
+  ld a,>.tab
+  adc 0
+  ld h,a
+  ld a,[hl+]
+  ld h,[hl]
+  ld l,a
+  push hl
+  ld hl,WBUF
+  ld c,8
+  ret
+.tab:
+  dw .r0,.r1,.r2,.r3,.r4,.r5,.r6,.r7,.l1,.l2,.l3,.l4,.l5,.l6,.l7
+.r0:
+  ld a,[de]
+  inc de
+  and $f8
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r0
+  ret
+.r1:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r1
+  ret
+.r2:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r2
+  ret
+.r3:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r3
+  ret
+.r4:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r4
+  ret
+.r5:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r5
+  ret
+.r6:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r6
+  ret
+.r7:
+  ld a,[de]
+  inc de
+  and $f8
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  srl a
+  or [hl]
+  ld [hl+],a
+  dec c
+  jr nz,.r7
+  ret
+.l1:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l1
+  ret
+.l2:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l2
+  ret
+.l3:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l3
+  ret
+.l4:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l4
+  ret
+.l5:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  add a
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l5
+  ret
+.l6:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  add a
+  add a
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l6
+  ret
+.l7:
+  ld a,[de]
+  inc de
+  and $f8
+  add a
+  add a
+  add a
+  add a
+  add a
+  add a
+  add a
+  ld [hl+],a
+  dec c
+  jr nz,.l7
+  ret
+Half:                   ; four rows from hl to the address on the stack: four registers, written within 20 cycles, because
+  ld b,[hl]             ; the pause between two lines is short when there are many sprites in them; hl = behind them
+  inc l
+  ld c,[hl]
+  inc l
+  ld d,[hl]
+  inc l
+  ld e,[hl]
+  ld a,[WPLANES+1]
+  or a
+  jr z,.n
+  ld a,b
+  cpl
+  ld b,a
+  ld a,c
+  cpl
+  ld c,a
+  ld a,d
+  cpl
+  ld d,a
+  ld a,e
+  cpl
+  ld e,a
+.n:
+  ld hl,sp+2
+  ld a,[hl+]
+  ld h,[hl]
+  ld l,a
+.w:
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  ld a,b
+  ld [hl+],a
+  ld [hl+],a
+  ld a,c
+  ld [hl+],a
+  ld [hl+],a
+  ld a,d
+  ld [hl+],a
+  ld [hl+],a
+  ld a,e
+  ld [hl+],a
+  ld [hl+],a
+  ldh a,[$41]           ; (the line may have begun, or an interrupt may have come in between)
+  and 3
+  cp 3
+  ret nz
+  ld a,l
+  sub 8
+  ld l,a
+  jr nc,.w
+  dec h
+  jr .w
 Flush:                  ; the last tile into video RAM (the screen may be on); keeps all registers
   push af
   ld a,[WDIRTY]
   or a
-  jr z,.no
+  jp z,.no
   push bc
   push de
   push hl
   xor a
   ld [WDIRTY],a
-  call Planes
   ld a,[WCUR]
   swap a
   ld l,a
@@ -1228,49 +1451,97 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   ld a,l
   and $f0
   ld l,a
-  ld b,8
-.r:
-  push bc
-  ld de,WPLANES
+  ld de,WPLANES         ; both planes alike: ff 0 ff 0 or ff ff ff ff
+  ld a,[de]
+  inc e
+  inc a
+  jr nz,.mixed
+  ld a,[de]
+  inc e
+  ld c,a                ; colour behind the letters
+  ld a,[de]
+  inc e
+  inc a
+  jr nz,.mixed
+  ld a,[de]
+  cp c
+  jr nz,.mixed
   push hl
-  ld a,b                ; row 8-b
-  cpl
-  add <WBUF+9
-  ld l,a
-  ld h,>WBUF
-  ld b,[hl]
+  ld hl,WBUF
+  call Half
+  pop de
+  push hl
+  ld hl,WBUF+4
+  call Half
+  pop de
+  jp .end
+.mixed:
+  push hl
+  ld hl,WBUF+7          ; the rows of both planes, last one first
+.r:
+  ld de,WPLANES
   ld a,[de]
   inc e
-  and b
-  ld h,a
+  and [hl]
+  ld b,a
   ld a,[de]
   inc e
-  xor h
+  xor b
   ld c,a
   ld a,[de]
   inc e
-  and b
-  ld h,a
-  ld a,[de]
-  xor h
+  and [hl]
   ld b,a
+  ld a,[de]
+  xor b
+  ld b,a
+  ld d,h
+  ld a,l
+  pop hl                ; (the address stays on top)
+  push bc
+  push hl
+  ld h,d
+  ld l,a
+  dec l
+  cp <WBUF
+  jr nz,.r
   pop hl
+  ld e,4
+.two:
+  pop bc
+  ld d,b
+  ld a,c
+  pop bc
+  push bc
+  push de
+  ld e,a
 .w:
   ldh a,[$41]
   and 2
   jr nz,.w
+  ld a,e
+  ld [hl+],a
+  ld a,d
+  ld [hl+],a
   ld a,c
   ld [hl+],a
   ld a,b
   ld [hl-],a
-  ldh a,[$41]
-  and 2
-  jr nz,.w
+  ldh a,[$41]           ; (the line may have begun, or an interrupt may have come in between)
+  and 3
+  cp 3
+  jr nz,.ok
+  dec l
+  dec l
+  jr .w
+.ok:
   inc l
   inc l
+  pop de
   pop bc
-  dec b
-  jr nz,.r
+  dec e
+  jr nz,.two
+.end:
   pop hl
   pop de
   pop bc
@@ -1278,6 +1549,15 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   pop af
   ret
 Planes:                 ; colours of the letters: the long dash (e3) of the font that is loaded shows them
+  push de
+  push bc
+  push hl
+  call .do
+  pop hl
+  pop bc
+  pop de
+  ret
+.do:
   ld hl,$8e38
 .w:
   ldh a,[$41]
@@ -1328,18 +1608,24 @@ NewTile:                ; a free tile at hl, inc hl; keeps a
   call Extra
   jr nc,.set
   call Sweep            ; none: see which ones are still in use
-  call SweepScreen
   call SweepWindows
+  call SweepShown
   call Pools
+  jr nc,.got
+  call Sweep            ; the picture that is about to be replaced has to go
+  call SweepWindows
+  call .hide
   jr nc,.got
   call Sweep            ; the windows that wait behind others have to go
-  call SweepScreen
   call SweepTop
-  call Pools
+  call .hide
   jr nc,.got
   call Sweep
-  call SweepScreen
-  call Pools
+  call SweepPart
+  call .hide
+  jr nc,.got
+  call Sweep
+  call .hide
 .got:
   call Mark
 .set:
@@ -1350,6 +1636,8 @@ NewTile:                ; a free tile at hl, inc hl; keeps a
   pop de
   pop af
   ret
+.hide:
+  call HideOld
 Pools:                  ; a free tile: 80-e2, or c1-e2 with a keyboard on the screen; carry: there is none (a = any)
   ld hl,WRING
   ld de,$6300           ; number of tiles, first one
@@ -1397,12 +1685,46 @@ Bit:                    ; a = tile (without bit 7) -> hl = byte in WUSED, a = bi
   ld a,b
   and 7
   ld b,a
-  inc b
+  add a
+  add a
+  add b                 ; 5 bytes each
+  add <.one
+  ld c,a
+  ld a,>.one
+  adc 0
+  ld b,a
+  push bc
+  ret
+.one:
+  ld a,1
+  pop bc
+  ret
+  nop
+  ld a,2
+  pop bc
+  ret
+  nop
+  ld a,4
+  pop bc
+  ret
+  nop
+  ld a,8
+  pop bc
+  ret
+  nop
+  ld a,$10
+  pop bc
+  ret
+  nop
+  ld a,$20
+  pop bc
+  ret
+  nop
+  ld a,$40
+  pop bc
+  ret
+  nop
   ld a,$80
-.b:
-  rlca
-  dec b
-  jr nz,.b
   pop bc
   ret
 Mark:                   ; a = tile in use; keeps a
@@ -1415,7 +1737,7 @@ Mark:                   ; a = tile in use; keeps a
   pop af
   pop hl
   ret
-Sweep:                  ; all tiles free
+Sweep:                  ; all tiles free but those on the screen
   ld hl,WEXTRA
   ld [hl],$60
   ld hl,WUSED
@@ -1425,7 +1747,7 @@ Sweep:                  ; all tiles free
   ld [hl+],a
   dec b
   jr nz,.c
-  ret
+  jr SweepScreen
 SweepList:              ; list of places: address, length; 0 = end
   ld a,[hl+]
   ld e,a
@@ -1441,27 +1763,81 @@ SweepList:              ; list of places: address, length; 0 = end
   call .one
   pop hl
   jr SweepList
-.one:
+.one:                   ; bc places from de
+  inc b
+  inc c
+  jr .d
+.o:
   ld a,[de]
   inc de
   cp $80
-  jr c,.x
+  jr nc,.m
+.d:
+  dec c
+  jr nz,.o
+  dec b
+  jr nz,.o
+  ret
+.m:
   cp $e3
   call c,Mark
-.n:
-  dec bc
-  ld a,b
-  or c
-  jr nz,.one
-  ret
-.x:
-  cp $60
-  jr nc,.n
-  ld hl,WEXTRA
-  cp [hl]
+  jr .d
+SweepShown:             ; the tiles that are on the television now, which may be the ones before the next change
+  ld h,0
+  jr HideOld__go
+HideOld:                ; what is on the television with letters that are not in use any more: blank
+  ld h,1
+.go:
+  ldh a,[hMAPLO]
+  or a
+  ret nz
+  ld e,a
+  ldh a,[hMAPHI]
+  ld d,a
+  and $fb
+  cp $98
+  ret nz
+  ld b,18
+.r:
+  ld c,20
+.w:
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  ld a,[de]
+  cp $80
   jr c,.n
-  inc a
-  ld [hl],a
+  cp $e3
+  jr nc,.n
+  bit 0,h
+  jr nz,.h
+  call Mark
+.n:
+  inc de
+  dec c
+  jr nz,.w
+  ld a,e
+  add 12
+  ld e,a
+  jr nc,.s
+  inc d
+.s:
+  dec b
+  jr nz,.r
+  ret
+.h:
+  push hl
+  and $7f
+  call Bit
+  and [hl]
+  pop hl
+  jr nz,.n
+.v:
+  ldh a,[$41]
+  and 2
+  jr nz,.v
+  ld a,$7f
+  ld [de],a
   jr .n
 SweepScreen:
   ld de,ROW0-261
@@ -1522,6 +1898,7 @@ Redraw:                 ; hl = behind the number, WNPOS = its first column: draw
   jr nz,.skip
   ret
 .go:
+  call Planes
   ldh a,[hFL]
   push af
   ldh a,[hTL]

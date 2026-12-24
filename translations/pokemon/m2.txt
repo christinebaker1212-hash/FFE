@@ -98,7 +98,7 @@
 10かい=10F
 11かい=11F
 おくじょう=Rooftop
-の　パソコン='s PC
+の　パソコン={j}'s PC
 マサキの　パソコン=Masaki's PC
 オーキドの　パソコン=Okido's PC
 でんどういリ=Hall of Fame

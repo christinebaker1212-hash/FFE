@@ -22,7 +22,7 @@ class Gen2(gen1.Gen1):
           WAITBUTTON=a(0,0xa55,20),ARROWON=0x13f4 if c else 0x1264,ARROWOFF=0x13fa if c else 0x126a,WEEKDAY=a(0,0x351b,12),
           LOADTRAINER=0x5957 if c else 0x5910,LTBANK=0xe,wCLASS=0xd264 if c else 0xd10f,wCLASSNAME=0xc64c if c else 0xcb2a,wTRNAME=0xd05b if c else 0xcf87,
           SCRHI=0xc4 if c else 0xc3,ROW0=0xc5a5 if c else 0xc4a5,ROW1=0xc5b9 if c else 0xc4b9,ROW2=0xc5cd if c else 0xc4cd,ROW3=0xc5e1 if c else 0xc4e1,wLINK=0xc2dc if c else 0xd03c,
-          hBANK=0xff9d if c else 0xff9f,hTB=0xffee,hFL=0xff99,hTL=0xfff2 if c else 0xff9b,hLSL=0xffeb,hLSH=0xffed,
+          hMAPLO=0xffd6 if c else 0xffd8,hMAPHI=0xffd7 if c else 0xffd9,hBANK=0xff9d if c else 0xff9f,hTB=0xffee,hFL=0xff99,hTL=0xfff2 if c else 0xff9b,hLSL=0xffeb,hLSH=0xffed,
           hTURN=0xffe4 if c else 0xffe6,wBATTLE=0xd25e if c else 0xd108,wMYMON=0xc61c if c else 0xcafc,wENMON=0xc616 if c else 0xcaf6)
         assert s.src[s.defs['CLEARAREA']:][:2]==b'\x3e\x7f'
         s.W=0xc000 if c else 0xdf00
@@ -42,6 +42,9 @@ class Gen2(gen1.Gen1):
                 for i in range(o,o+n): s.owner[i]='padding'
                 s.free(o,n)
     def engine_extra(s): return ('''SweepTop:               ; the newest window alone
+  ld a,2
+  jr SweepWindows__go
+SweepPart:              ; the same, if it is smaller than the screen
   xor a
   jr SweepWindows__go
 SweepWindows:           ; the parts of the screen that lie under open windows: WRAM bank 7, from the pointer up to dfff
@@ -61,7 +64,7 @@ SweepWindows:           ; the parts of the screen that lie under open windows: W
 .r:
   ld a,b
   push af
-  or a
+  bit 0,a
   ld hl,$cf65
   ld a,[hl+]
   ld e,a
@@ -78,7 +81,7 @@ SweepWindows:           ; the parts of the screen that lie under open windows: W
   ld b,a
   or c
   ret z
-  ld a,h                ; the newest alone: only if it is smaller than the screen
+  ld a,h
   or a
   ld a,1
   jr z,.m
@@ -88,8 +91,14 @@ SweepWindows:           ; the parts of the screen that lie under open windows: W
   ret z
   ret c
   inc de
-  jp SweepList__one
+  ld a,[WEXTRA]
+  add a
+  jp nc,SweepList__one
+  jp ScanExtra
 ''' if s.c else '''SweepTop:               ; the newest window alone
+  ld a,2
+  jr SweepWindows__go
+SweepPart:              ; the same, if it is smaller than the screen
   xor a
   jr SweepWindows__go
 SweepWindows:           ; the parts of the screen that lie under open windows: SRAM bank 0, from the pointer up to bfff
@@ -116,7 +125,7 @@ SweepWindows:           ; the parts of the screen that lie under open windows: S
   ld d,[hl]
   ld a,b
   push af
-  or a
+  bit 0,a
   ld bc,$bfff
   call z,Below
   pop hl
@@ -129,7 +138,7 @@ SweepWindows:           ; the parts of the screen that lie under open windows: S
   ld b,a
   or c
   ret z
-  ld a,h                ; the newest alone: only if it is smaller than the screen
+  ld a,h
   or a
   ld a,1
   jr z,.m
@@ -139,7 +148,10 @@ SweepWindows:           ; the parts of the screen that lie under open windows: S
   ret z
   ret c
   inc de
-  jp SweepList__one
+  ld a,[WEXTRA]
+  add a
+  jp nc,SweepList__one
+  jp ScanExtra
 ''')+'''Below:                  ; bc = end of the newest window: the pointer before it stands at its beginning
   inc de
   ld a,[de]             ; (the tiles stand between it and 16 bytes about the window)
@@ -149,6 +161,31 @@ SweepWindows:           ; the parts of the screen that lie under open windows: S
   ld a,[de]
   sbc 0
   ld b,a
+  ret
+ScanExtra:              ; WEXTRA = $80 + one behind the last of the tiles 00-5f in bc places from de
+  ld a,[WEXTRA]
+  and $7f
+  ld l,a
+  inc b
+  inc c
+  jr .d
+.o:
+  ld a,[de]
+  inc de
+  cp $60
+  jr nc,.d
+  cp l
+  jr c,.d
+  inc a
+  ld l,a
+.d:
+  dec c
+  jr nz,.o
+  dec b
+  jr nz,.o
+  ld a,l
+  or $80
+  ld [WEXTRA],a
   ret
 Extra:                  ; the list of the party, outside of a battle: the tiles of the map are loaded again after it
   ld a,[wBATTLE]
@@ -172,11 +209,14 @@ Extra:                  ; the list of the party, outside of a battle: the tiles 
   ld a,[WEXTRA]
   cp $60
   jr c,.has
-  xor a
+  ld a,$80
   ld [WEXTRA],a
-  call SweepScreen
-  call SweepTop
+  ld de,ROW0-261
+  ld bc,360
+  call ScanExtra
+  call SweepPart
   ld a,[WEXTRA]
+  and $7f
   cp $60
   jr nc,.full
 .has:
@@ -652,6 +692,7 @@ Line:
         c.text(17,4,'Choose a pocket',0,room=63); c.text(97,4,'Choose an item',0,room=63); s.put(p,c.data(),'rucksack')
         # trainer card: the labels and the names of the Gym Leaders (number, name 3 tiles, face 6 tiles)
         p=at(9,0x5720,0x50); c=L.Canvas.tiles(s.src[p:p+0x50],5); c.box(0,1,40,7,0); c.text(1,1,'Status',3); s.put(p,c.data(),'card')
+        q=s.src.index(bytes.fromhex('00005c5c525652525252525 65c5c0000'.replace(' ',''))); c=L.Canvas(2,1); c.text(1,0,'ID No',3); s.put(q,c.data(),'card')
         p+=0x60
         for q in(p,p+0x560):
             assert s.src[q:q+0x560]==s.src[p:p+0x560]
@@ -667,7 +708,7 @@ Line:
         o=lzat(0x10,0x5245); b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16)
         for k,n,t in((0x13,4,'Options'),(0x1a,4,'Search'),(0x20,4,'Print'),(0x24,3,'Habitat'),(0x27,4,'Cry')):
             x,y=k%16*8,k//16*8; c.box(x,y,8*n,8,3); c.text(x,y,t,0,room=8*n,center=True)
-        s.lzput(o,c.data()[:len(b)],'encyclopedia')
+        s.lzput(o,s.signin(c.data()[:len(b)]),'encyclopedia')
         # Pokégear and map
         for a,L2 in((lzat(0x24,0x5475),((0x28,6,'Tuning'),)),(lzat(0x3e,0x4c92),((0x28,4,'Joto'),(0x2c,4,'Kanto')))):
             b=lz.unpack(s.src,a)[0]; c=L.Canvas.tiles(b,16)
@@ -937,9 +978,9 @@ Line:
     def patches(s):
         s.home(); s.numbers(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.spelled(); s.at(); s.menus(); s.windows(); s.graphics(); s.alphabet()
         import layout
-        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',QUIT='Quit',SECRET='S',SEEN='Seen',CAUGHT='Caught',HEIGHT='Height',WEIGHT='Weight',WON='won',LOST='lost',DRAW='draw',COLON=':').items()})
+        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',QUIT='Quit',SECRET='S',SEEN='Seen',CAUGHT='Caught',HEIGHT='Height',WEIGHT='Weight',WON='won',LOST='lost',DRAW='draw',COLON=':',OF30='÷30').items()})
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
-        b=enc.font(s.fontsrc()); s.fontload(); s.powerpoints(); s.put(s.fonto,b,'font')
+        b=enc.font(s.fontsrc()); s.fontload(); s.signs(); s.put(s.fonto,b,'font')
     def fontsrc(s):
         s.fonto=FONT[s.game]; return s.src[s.fonto:s.fonto+1024]
 FONT={'gold':0xf82f2,'silver':0xf82f2,'crystal':0xf8200}

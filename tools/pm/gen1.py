@@ -13,7 +13,7 @@ class Gen1(build.Build):
         a=s.adr
         s.defs=dict(PLACESTRING=ps,TEXTCMD=a(0,0x5f1,18),LETTERDELAY=a(0,0x390b,20),DELAYFRAMES=a(0,0x376f,7),SHOWTEXT=a(0,0x5eb,6),
           CLEARAREA=a(0,0x374,12),SCROLL1=a(0,0x5c9,20),PRINTNUM=a(0,0x3c7d,20),PRINTBCD=a(0,0x2fb2,14),
-          SCRHI=0xc3,ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
+          SCRHI=0xc3,ROW0=0xc4a5,ROW1=0xc4b9,ROW2=0xc4cd,ROW3=0xc4e1,ARROW=0xc4f2,hBANK=0xffb8,hMAPLO=0xffbc,hMAPHI=0xffbd,hTB=0xffe2,hFL=0xfff5 if g!='yellow' else 0xfff6,hTL=0xfff6 if g!='yellow' else 0xfffd,hLSL=0xfff7,hLSH=0xfffb)
         # the wait-for-button call in the prompt code, the names and turn flag in the name codes
         o=s.src.index(bytes.fromhex('3eeeeaf2c4cd'),ps); s.defs['WAITBUTTON']=s.w16(o+9)
         assert s.src[o+8]==0xcd
@@ -35,6 +35,7 @@ class Gen1(build.Build):
   db $7c,$cd,$68,$01
   db 0,0
 SweepTop:
+SweepPart:
   ld de,$c508
   ld bc,360
   jp SweepList__one
@@ -300,9 +301,6 @@ ArrowWait:
             o=m.start(); a=s.w16(o+1)+0x63*8
             s.put(o,bytes([s.src[o],a&255,a>>8,s.src[o+3],0x30,0x8e,1])+(b'\xe8\0' if m[1] else b'\x1d\4'),'font loading')
             s.log.append('font loading at %x'%o)
-    def powerpoints(s):
-        for m in re.finditer(re.escape(bytes.fromhex('3e3e22222e2e28282828383800000000'))+b'|'+re.escape(bytes.fromhex('0000fcfcc6c6c6c6c6c6fcfcc0c00000')),s.src):          # the tile is in two sets
-            s.put(m.start(),b''.join(bytes([sum(v<<7-x|v<<3-x for x,v in enumerate(r))])*2 for r in enc.NARROW['P']),'PP')
     def keyboards(s):
         up=s.KEYS; lo=[k.lower() if i<3 else k for i,k in enumerate(up)]
         for ja,k,label in(('80858a8f94999da2',up,'Lower Case'),('b1b6bbc0c5cacfd4',lo,'Upper Case')):
@@ -383,7 +381,7 @@ ArrowWait:
             i=[m.start() for m in re.finditer(rb'(?s)\x01..\x00'+bytes([c])+rb'\x50\x08',s.src[:end])]; assert len(i)==1; i=i[0]
             s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+b'\x50\0\x50',why)
     def patches(s):
-        s.home(); s.numbers(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.fontload(); s.powerpoints(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.numbers(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.fontload(); s.signs(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',TO='{j} to').items()})
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn

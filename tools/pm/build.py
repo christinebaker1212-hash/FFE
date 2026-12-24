@@ -319,6 +319,34 @@ class Build:
     def strings(s): return []
     def fontoff(s):
         s.fontsrc(); return s.fonto
+    # signs that are one tile: what they look like in the Japanese games, and in our letters
+    SIGNS={'00005c5252525c00':[('ID',0)],'000090d7f5b59700':[('No',0)],'000000185818581e':[(':L',1)],'3e222e2828380000':[('P',0),('P',4)],'00fcc6c6c6fcc000':[('P',0),('P',4)],
+           '0000007e5b5b5b00':[('m',1)],'0060666c786c6600':[('kg',1)],'00007ccccc7c0cf8':[]}
+    def signtab(s):
+        import lettering as L; T=[]
+        for k,v in s.SIGNS.items():
+            a=bytes.fromhex(k); r=[0]*8
+            for t,x in v:
+                for c in t:
+                    for y,q in enumerate(enc.NARROW[c]): r[y]|=sum(b<<7-x-i for i,b in enumerate(q) if b)
+                    x+=enc.width(c)
+            assert max(r)<256; T.append((a,bytes(r)))
+        return T
+    def signin(s,d):
+        """replace them in tiles of two planes that are alike"""
+        d=bytearray(d)
+        for a,b in s.signtab():
+            for inv in(0,255):
+                p=bytes(v^inv for v in a for _ in(0,1)); q=bytes(v^inv for v in b for _ in(0,1))
+                for m in re.finditer(re.escape(p),bytes(d)): d[m.start():m.start()+16]=q; s.signed+=1
+        return bytes(d)
+    signed=0
+    def signs(s):
+        n=bytearray(s.signin(s.src)); a,b=[x for x in s.signtab() if x[0][3:]==bytes.fromhex('185818581e')][0]
+        for m in re.finditer(re.escape(a),s.src): n[m.start():m.start()+8]=b; s.signed+=1          # (one plane)
+        for i in range(0,len(n)):
+            if n[i]!=s.src[i]: s.d[i]=n[i]
+        s.log.append('%d tiles with signs'%s.signed)
     def numorig(s):
         n=s.defs['PRINTNUM']; assert s.src[n:n+3]==b'\xc5\xaf\xe0'; return ' push bc\n xor a\n ldh [$%02x],a\n jp %d\n'%(s.src[n+3],n+4)
     def numbers(s):
@@ -346,7 +374,7 @@ class Build:
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
         D=dict(s.defs,W=s.W,ENGINEBANK=eng,NAMEBANK=names,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
-        D.update(LENTAB=0x4b00,EXPLO=0x4c00,EXPHI=0x4d00,NAMETABS=0x5100,FONT=0x7800,cNAT=cNAT,cNOP=cNOP,FONTADR=sig.adr(s.fontoff()),FONTBANK=s.fontoff()>>14,SPACE=enc.width(' '))
+        D.update(LENTAB=0x4f00,EXPLO=0x5000,EXPHI=0x5100,NAMETABS=0x5500,FONT=0x7800,cNAT=cNAT,cNOP=cNOP,FONTADR=sig.adr(s.fontoff()),FONTBANK=s.fontoff()>>14,SPACE=enc.width(' '))
         words=s.engine_strings(); w=b''; ws={}
         code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
@@ -355,11 +383,11 @@ class Build:
         old=b''.join(bytes([c,ws[k]&255,ws[k]>>8]) for c,k in s.oldwords.items())+b'\0'
         D.update(ws,EXTSTR=EXT,OLDWORDS=EXT+len(ext))
         code,L=asm.assemble(src,0x4000,D); full=code+w+ext+old
-        assert len(full)<=0xb00,len(full)
-        tabs=s.coder.tables(0x4b00); assert 0x4b00+len(tabs)<=0x5100,hex(len(tabs))
-        nt,nd=s.name_tables(0x5100); assert 0x5100+len(nt)<=0x7800 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
-        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xb00,tabs,'tables'); s.put(eng*0x4000+0x1100,nt,'names'); s.put(names*0x4000,nd,'names'); s.put(eng*0x4000+0x3800,enc.narrowfont(),'letters')
-        s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt)+len(nd),len(alltexts),bank,s.size//0x4000-1))
+        assert len(full)<=0xf00,len(full)
+        tabs=s.coder.tables(0x4f00); assert 0x4f00+len(tabs)<=0x5500,hex(len(tabs))
+        nt,nd=s.name_tables(0x5500); assert 0x5500+len(nt)<=0x7800 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xf00,tabs,'tables'); s.put(eng*0x4000+0x1500,nt,'names'); s.put(names*0x4000,nd,'names'); s.put(eng*0x4000+0x3800,enc.narrowfont(),'letters')
+        s.log.append('engine %d bytes, tables %d, names %d+%d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt),len(nd),len(alltexts),bank,s.size//0x4000-1))
     def header(s):
         n=0; k=len(s.d)
         while 0x8000<<n<k: n+=1

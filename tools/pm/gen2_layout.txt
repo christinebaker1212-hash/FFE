@@ -196,8 +196,32 @@ help 11 Point
  ld [NUMPOS1],a
  jp NumAgain
 end
-# habitat map: "X's Habitat"
-24:5eb0 ld hl,c3ba ; ld de,5eba => ld h,b ; ld l,c ; nop ; ld de,5eba
+# habitat map: "Habitat of X"
+24:5eaa ld hl,c3b5 ; call 0f46 ; ld hl,c3ba ; ld de,5eba ; call 0f46 ; ret => push de ; ld hl,c3b5 ; ld de,5eba ; call 0f46 ; ld h,b ; ld l,c ; pop de ; jp 0f46
+# Masaki's PC: the question is written again when a screen of the storage system closes
+3:66f1 call 34a8 => call BoxQuestion
+help 3 BoxQuestion
+ call 34a8
+ jp 66c3
+end
+5:580b call 1dbe => call PCAgain
+help 5 PCAgain
+ call 1dbe
+ ret c
+ ld hl,5cfb
+ call 5a0d
+ ld hl,581a
+ call 1b59
+ and a
+ ret
+end
+# number of Pokémon in a box
+38:7d9c db f3 ; db f9 ; db f6 => db 22 ; db tOF30 ; db 50
+# status, page 3: name of the parent
+{gold,silver} 14:512a ld hl,c3e8 => ld hl,c3e9
+{gold,silver} 14:5195 ld hl,c3e8 => ld hl,c3e9
+{crystal} 13:607d ld hl,c4e8 => ld hl,c4e9
+{crystal} 13:61ee ld hl,c4e8 => ld hl,c4e9
 # keyboards: the letters of the font come back, the words in the last row are ours
 asm 4:5c07 4:5c32
  push de
