@@ -4108,7 +4108,7 @@ pq_used:    push bc
             jr z, .u
             inc l
             call .is
-            dec l
+            dec hl                          ; (16 bits: the flags kept)
             jr nz, .n
 .u:         call pq_near
             jr c, .y

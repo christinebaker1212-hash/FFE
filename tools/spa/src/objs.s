@@ -2116,7 +2116,8 @@ hq_put:     ld a, [hud_qn]
             inc l
             inc l
             inc l
-            ld a, [hud_pal]
+            ld a, [hud_pal]                 ; (bits 3-7: no object, ospr.s FCU)
+            or $F0
             cp [hl]
             ret z
             ld [hl], a
@@ -2136,6 +2137,7 @@ hq_put:     ld a, [hud_qn]
             ld [hl], $18
             inc l
             ld a, [hud_pal]
+            or $F0
             ld [hl], a
 .m:         ld a, b
             add a, low(hud_pd)
@@ -2150,6 +2152,8 @@ hq_put:     ld a, [hud_qn]
 ; hud_on bytes; per request hud_off, hud_len) are rebuilt only for a changed request
 hud_go:     ld a, 6
             ldh [rSVBK], a
+            ld a, 1                         ; (the upload queue: not in the V-Blank meanwhile, ospr.s fl_mid)
+            ld [FC_BZ], a
             ld de, hud_fn                   ; the shown frames kept (ospr.s fc_ent: FC + 8 x frame, its step at + 4)
             ldh a, [fc_tick]
             ld c, a
@@ -2320,7 +2324,11 @@ hud_go:     ld a, 6
             ld a, [hud_rb]
             and a
             jr nz, .all
-.x:         ld a, 4
+.x:         ld a, 6
+            ldh [rSVBK], a
+            xor a
+            ld [FC_BZ], a
+            ld a, 4
             ldh [rSVBK], a
             jp rbank
 .rb:        ld a, 1

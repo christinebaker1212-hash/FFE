@@ -24,6 +24,7 @@ import sonic
 ROM_BASE = 0x200000
 TCARD_PTS = 0x3CE98D                    # TCard_SonicPTS: palette list, then (tiles, first tile, maps)
 BANDS_IN = 0x3CE9DD                     # TCard_BandsIn: the first line, then (delay, speed, X, lines)
+BANDS_OUT = 0x3CE9F2                   # TCard_BandsOut: the first line, then (place, speed, X, lines)
 TIME_BONUS, TIME_LIMS, COUNT_STEP = 0x3CEA0F, 0x3CEA33, 0x3CEA45
 LVL_ANI, ANI_TAB = 0x3CEA58, 0x3CEA50   # TCard_LvlAni, off_3CEA50: the act sprite's script
 FONT = 0x03F5CA                         # the font's tiles (ROM offset; code n at FONT + 16 n)
@@ -81,6 +82,26 @@ def slide(rom):
         out.append([b[2] for b in bands])
         if not moved:
             return out
+
+
+def bands_out(rom):
+    o = BANDS_OUT - ROM_BASE
+    assert rom.u8(o) == bands_in(rom)[0]
+    out = [list(rom.b[o + 1 + 4 * i:o + 5 + 4 * i]) for i in range(len(bands_in(rom)[1]))]
+    assert out[-1][3] == 0xFF and [b[3] for b in out] == [b[3] for b in bands_in(rom)[1]]
+    return out
+
+
+def slide_out(rom):
+    """the bands' X after each step of SlideBands_Out (TCardOut_Slide), until all are at their places"""
+    bands, out = bands_out(rom), []
+    while any(b[2] != b[0] for b in bands):
+        for b in bands:
+            if b[2] != b[0]:
+                x = (b[2] + b[1]) & 255
+                b[2] = max(x, b[0]) if b[1] >= 128 else min(x, b[0])
+        out.append([b[2] for b in bands])
+    return out
 
 
 def band_of(rom, y):
@@ -154,7 +175,7 @@ SKIP = 2        # the slide's first pictures left out: over before the original'
 
 
 class Results:
-    def __init__(self, rom, L, cam, sign=None):
+    def __init__(self, rom, L, cam, sign=None, out=False):
         self.rom, self.L = rom, L
         self.cx, self.cy = cam
         # the signpost at rest (sign: its object's place on the screen), drawn into the pictures: with Sonic beside it
@@ -175,6 +196,9 @@ class Results:
         self.slines = (sign[1] - 23, sign[1] - 16, sign[1] - 9) if sign else ()     # (colour lines of its own)
         self.px, self.nums, self.pal = text_layer(rom)
         self.states = slide(rom)[SKIP:]
+        self.nin = len(self.states)         # (then, for the card that slides out again (Silver Sonic's act), those,
+        if out:                             #   the last with nothing left: the level's own cells)
+            self.states += slide_out(rom)
 
     def bgcell(self, r, c):
         """the level's cell in 12-bit colours, the signpost on it"""
@@ -195,7 +219,8 @@ class Results:
             return None
         k = L.entry(cx, cy)
         if k[0] & 0x1FF or k[0] >> 16:      # (plane 1 is cleared at the act clear: DoActClear)
-            k = (0, k[1])
+            if (0, k[1]) in L.cell_pal:     # (not a cell of the level's own: a front tile that changes nothing,
+                k = (0, k[1])               #   Aerobase's arena)
         return k
 
     def screen(self, xs):
@@ -420,14 +445,14 @@ class Results:
         return out
 
     def alloc(self):
-        """slots of the pool per state: a tile shown in a state keeps its slot while the next shows it too (same
-        bytes); the new tiles take a block of slots neither the state before nor this one shows (state k+1's tiles go up while
+        """slots of the pool per state: a tile shown in a state keeps its slot while one of the next two shows it too (same
+        bytes: bands of 12 px a step show the same cells every second one); the new tiles take a block of slots neither the state before nor this one shows (state k+1's tiles go up while
         state k, or k - 1 when the map is a step late, shows). Per state: the cells [(cell, kind, slot)] and the uploads [(slot, bytes)]"""
         held, held2 = {}, {}                        # bytes -> slot (the state before's, the one before that)
         states, peak = [], 0
         for k, d in enumerate(self.tl):
             need = sorted({b for (X, b, _) in d.values()})
-            now = {b: held[b] for b in need if b in held}
+            now = {b: held[b] if b in held else held2[b] for b in need if b in held or b in held2}
             busy = set(held.values()) | set(held2.values())     # (the map can show a step late)
             new = [b for b in need if b not in now]            # the new ones in the largest free gaps under
             top = max(busy, default=-1) + 1                    #   the slots in use, then above them (few
@@ -453,6 +478,12 @@ class Results:
             cells = [(cl, X, now[b]) for cl, (X, b, _) in sorted(d.items())]
             states.append(dict(cells=cells, ups=ups))
             held2, held = held, now
+        k = self.nin                                # (the way out's first picture: half its tiles with the resting one's)
+        if k < len(states) and len(states[k]['ups']) > 60:
+            rest = [{b for (_, b, _) in d.values()} for d in self.tl[k - 3:k]]
+            assert not states[k - 1]['ups'] and rest[0] >= rest[1] == rest[2]
+            u = states[k]['ups']
+            states[k - 1]['ups'], states[k]['ups'] = u[:len(u) // 2], u[len(u) // 2:]
         self.pool = peak
         self.alloc_states = states
         return states
@@ -544,7 +575,8 @@ CAP_CAMS = {1: (5920, 550), 3: (5280, 740), 5: (5280, 1435)}
 # camera at screen Y $7B; measured in play: the right end, where the fight mostly ends)
 # Sky Chase: the camera stops at the level's right end (X width - 224), Y where TlsPln_ToEnd's plane holds
 # it (measured in play, the original and the port alike); the plane has flown off (bo_off) before the results
-BOSS_CAMS = {7: (6352, 497), 8: (3744, 107)}
+BOSS_CAMS = {7: (6352, 497), 8: (3744, 107), 9: (4304, 230)}
+OUT_LEVELS = (9,)                       # (the card slides out again: TCardOut_Load)
 
 
 def end_camera(rom, L, lvlobjlist, index):
@@ -626,7 +658,9 @@ def pack(rom, L, index, lvlobjlist):
     script = ANI_TAB + rom.u16(ANI_TAB - ROM_BASE + 2 * ani)
     first, bands = bands_in(rom)
     bb = bytes([first]) + b''.join(bytes(b) for b in bands)
-    assert len(bb) <= 0x30
+    assert len(bb) <= 0x18
+    bb = bb.ljust(0x18, b'\0') + b''.join(bytes(b) for b in bands_out(rom))    # ($4028: the way out)
+    assert len(bb) <= 0x2C
     # the time bonus tables (TCard_TimeLims to $FFFF, TCard_TimeBonus: bonus, step) at $43A0 / $43C0
     lims = bytearray()
     k = 0
@@ -653,7 +687,7 @@ def pack(rom, L, index, lvlobjlist):
         b0[0x3C0:0x3C0 + len(tbon)] = tbon
         return {0: bytes(b0[:0x400]) + dg}
     s = signpost(rom, lvlobjlist, index) if index in RES_LEVELS else None
-    res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]))
+    res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]), index in OUT_LEVELS)
     res.build()
     res.tiles()
     sts = res.alloc()
@@ -684,7 +718,8 @@ def pack(rom, L, index, lvlobjlist):
     nrows = res.rows[-1] - rt + 1
     b0 = bytearray(0x4000)
     cx, cy = cam
-    b0[0:16] = bytes([len(sts), res.pool, res.P, res.Q, cx & 255, cx >> 8, cy & 255, cy >> 8, len(recs), rt, nrows,
+    b0[0x3C] = len(sts)                         # (with the way out's)
+    b0[0:16] = bytes([res.nin, res.pool, res.P, res.Q, cx & 255, cx >> 8, cy & 255, cy >> 8, len(recs), rt, nrows,
                       digit_pid & 255, digit_pid >> 8, script & 255, (script >> 8) & 255, 0])
     b0[0x10:0x10 + len(bb)] = bb
     b0[0x40:0x40 + EV_LEN * len(recs)] = b''.join(recs)

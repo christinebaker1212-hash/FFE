@@ -1478,12 +1478,19 @@ ngp_3A0614: call o_ent
             dec a
             jp z, boss2_load
             dec a
-            ret nz
-            ld hl, k3_load                  ; (Boss3_Load: knux.s, in the objects' second bank)
-            ld a, OBJ2B
-            call obj_setprg
+            ld b, OBJ2B                     ; (Boss3_Load: knux.s, in the objects' second bank; Boss4_Load: silver.s)
             ld hl, k3_load
-            ld a, OBJ2B
+            jr z, .far
+            dec a
+            ret nz
+            ld b, OBJ4B
+            ld hl, k4_load
+.far:       ld a, b
+            push hl
+            push bc
+            call obj_setprg
+            pop af
+            pop hl
             jp far_call
 
 ; ---- shared: SetBossHits (Opts_BossHitCnt: 6 on easy, else 8), +3A / +38 / +3C 0, +3B 1

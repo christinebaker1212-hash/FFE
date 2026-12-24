@@ -69,6 +69,7 @@ SS2B = 255                                       # the special stage's objects (
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
 SAVEB = 251                                      # the save, Zone Select, the continue screen (save.s)
 VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
+OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
@@ -1259,7 +1260,7 @@ def ram_check(src):
     fixed = {'OAMBUF': 160, 'HUDB': 80, 'HUDQ': 80, 'CK8': 128, 'PL': 0x50, 'AN_CMD': 8, 'IDBUF': 64,
              'HBL': 192, 'HBC': 128, 'MAPT': 0x800, 'stat_vec': 12, 'hc_sv': 1, 'vbl_vec': 3, 'rs_mc': 1,
              'sv_py': 2, 'vh_t': 2, 'sv_v0': 1, 'hc_sf': 1, 'hud_tr': 1, 'hud_tp': 1, 'fd_lv': 1, 'fd_t': 1, 'fd_f': 1,
-             'sup_jf': 1}
+             'sup_jf': 1, 'rw_k': 1}
     at = {n: int(re.search(r'^%s\s*=\s*\$([0-9A-Fa-f]{4})' % n, src, re.M).group(1), 16) for n in fixed}
     areas = [(at[n], at[n] + z, n) for n, z in fixed.items()] + [(0xC780, 0xC800, 'the stack')]
     areas += [(a, b, 'the section at line %d' % ln) for a, b, ln in set(asm_sm83.RAM_SECTIONS)
@@ -1422,8 +1423,8 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
-    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s'))
+    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1496,6 +1497,7 @@ def main():
     syms['SS2B'] = SS2B
     syms['OBJ2B'] = OBJ2B
     syms['OBJ3B'] = OBJ3B
+    syms['OBJ4B'] = OBJ4B
     syms['VOICEB'] = VOICEB
     syms['SAVEB'] = SAVEB
     syms['FONT8'] = bytes(font)
@@ -1512,6 +1514,9 @@ def main():
     syms['GA_WAYS'] = rom.b[0x1E0BC2:0x1E0BC2 + 8]
     syms['GA_SLIDE'] = rom.b[0x1DA1BA:0x1DA1BA + 7]
     syms['GA_CORK'] = b''.join(rom.b[0x1D0E3A + 4 * i:][:2] for i in range(8))      # Corkscr_FrmLst: its sprites
+    syms['S4_MVT'] = rom.b[0x1A2841:0x1A2841 + 12]                   # Boss4_Moves1, PanelBreakSpd, DebrisShapes (silver.s)
+    syms['S4_BRT'] = rom.b[0x1E3676:0x1E3676 + 10]
+    syms['S4_DBT'] = rom.b[0x1E3680:0x1E3680 + 8]
     syms['AB_79F'] = rom.b[0x1E40EC:0x1E40EC + 24]                  # Obj79_Frames
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))
     syms['SS_SINE'] = sonic.sine_table(rom)

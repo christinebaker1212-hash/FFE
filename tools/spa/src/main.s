@@ -340,7 +340,7 @@ vbl_isr:    push af
             push af
             ldh a, [rVBK]
             push af
-            call flush                      ; (it maps the step's bank back: cur_rb)
+            call fl_mid                     ; (it maps the step's bank back: cur_rb)
             ldh a, [rs_mc]                  ; (the act's results: their tiles and picture's map copy:
             and a                           ;   res.s rs_vbk)
             call nz, rs_vbk

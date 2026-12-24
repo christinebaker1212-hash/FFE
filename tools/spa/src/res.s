@@ -99,6 +99,7 @@ H_ROWS     = 10
 H_DGS      = 15                    ; (the picture whose upload brings the digits' tiles)
 H_DPAL     = 11
 H_SCR      = 13
+H_NO       = $3C                   ; (after the bands: the pictures with the way out's)
 
 ; the object's fields (TCard: +38 .. ; +7A .. the half move, obj.s)
 F_J        = $38                   ; the slide's step (the picture due)
@@ -197,6 +198,8 @@ rs_pull:    ld a, [cur_level]
             dw RC_Y5
             db 7
             dw RC_Y7
+            db 9
+            dw RC_Y9
             db $FF
 
 ; ---- the copies of rs_load, made ahead (objs.s: the signpost's wait, 20 steps before; the step's load
@@ -565,9 +568,37 @@ rs_fn:      call cd_danim
             ld a, CARDB
             call obj_setprg
             jr rs_end
-; TCard_Idle
+; TCard_Idle (Param bit 1, Silver Sonic's act: the card slides out again, TCardOut_Load; the creator told a step ago
+; makes it in the original, here the same object goes on)
 rs_idle:    call rs_hd
             call cd_danim
+            ld a, $0D
+            call og8
+            bit 1, a
+            jr z, rs_end
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, RS_BAND + $18            ; TCard_BandsOut (place, speed, X, lines), the way out's pictures
+            ld de, RS_BAND + 1
+            ld b, 20
+.c:         ld a, [hl+]
+            ld [de], a
+            inc e
+            dec b
+            jr nz, .c
+            ld hl, RS_HDR + H_N
+            ld a, [hl]
+            sub 2 + RS_SKIP
+            ld e, a
+            ld a, [RS_HDR + H_NO]
+            ld [hl], a
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, F_J
+            call os8
+            ld hl, rs_oslid
+            ld a, CARDB
+            call obj_setprg
             ; (fall through)
 ; the step's end: the numbers, the counting sound (TallySnd_Main: the card's object list runs before it)
 rs_end:     call rs_nums
@@ -593,6 +624,146 @@ rs_end:     call rs_nums
             ld [hl], 0
             ld hl, $A8                      ; (Score Results Counting)
             jp snd_play
+
+; TCardOut_Slide: the bands to their places, a picture a step; each line's number off as its band passes 176-188
+rs_oslid:   call rs_hd
+            call rs_bando
+            jr nc, .m
+            ld hl, rs_oend
+            ld a, CARDB
+            call obj_setprg
+.m:         call rs_pic
+            ld a, F_J
+            call og8
+            inc [hl]
+            ld a, 1
+            call rs_bx
+            cpl
+            add a, $81
+            ld e, a
+            ld d, 0
+            ld a, $12
+            call os16
+            ld a, e
+            cp $50
+            jr c, .na
+            cp $A0
+            call c, cd_danim
+.na:        ld bc, $02FE                    ; (B the band, C its line's bit off)
+.n:         ld a, b
+            push bc
+            call rs_chk
+            pop bc
+            jr nc, .k
+            ld a, F_SHOW
+            call og8
+            and c
+            ld [hl], a
+.k:         sla c
+            inc c
+            inc b
+            ld a, b
+            cp 5
+            jr nz, .n
+            jp rs_nums
+; TCardOut_End: the card gone, the creator told
+rs_oend:    ld a, F_SHOW                    ; (the digits' entries off)
+            call ozf
+            ld [hl], 0
+            call rs_nums
+            call rs_gone
+            call rs_pq
+            ld a, $08
+            call og16
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], 1
+            jp obj_kill
+; P's and Q's own colours into the palettes themselves too: the level goes on (rs_gone: only into the fade's)
+rs_pq:      ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_PV]
+            and a
+            jr z, .x
+            ld hl, $4390
+            ld de, RS_CEL
+            ld bc, 16
+            ld a, [RS_RB]
+            call rs_rcopy
+            ld hl, RS_CEL
+            ld a, [RS_HDR + H_P]
+            call .p
+            ld a, [RS_HDR + H_Q]
+            call .p
+.x:         ld a, 4
+            ldh [rSVBK], a
+            ret
+.p:         add a, a
+            add a, a
+            add a, a
+            or $80
+            ld b, a
+            ld c, 4
+.c:         ld a, [hl+]
+            ld d, a
+            ld e, [hl]
+            inc hl
+            di
+            ld a, b
+            ldh [rBCPS], a
+.w1:        ldh a, [rSTAT]                  ; (from an H-Blank's start, or in the V-Blank)
+            and 3
+            jr z, .w1
+.w0:        ldh a, [rSTAT]
+            bit 1, a
+            jr nz, .w0
+            ld a, d
+            ldh [rBCPD], a
+            ld a, e
+            ldh [rBCPD], a
+            ei
+            inc b
+            inc b
+            dec c
+            jr nz, .c
+            ret
+
+; SlideBands_Out: each band's X by its speed to its place; carry when none moved
+rs_bando:   ld a, 2
+            ldh [rSVBK], a
+            ld hl, RS_BAND + 1
+            ld c, 0                         ; (moved)
+.b:         ld a, [hl+]                     ; the place
+            ld d, a
+            ld a, [hl+]                     ; the speed
+            ld b, a
+            ld a, [hl]                      ; X
+            cp d
+            jr z, .n
+            inc c
+            add a, b
+            bit 7, b
+            jr z, .pos
+            cp d
+            jr nc, .w
+            ld a, d
+            jr .w
+.pos:       cp d
+            jr c, .w
+            ld a, d
+.w:         ld [hl], a
+.n:         inc hl
+            ld a, [hl+]
+            inc a
+            jr nz, .b
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, c
+            and a
+            ret nz
+            scf
+            ret
 
 ; the object's half move none (the pictures change a step at a time: the numbers and ACT with them)
 rs_hd:      ld de, $5050

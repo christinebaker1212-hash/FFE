@@ -4394,6 +4394,14 @@ p_kxwait:   call setup_ani
             ld hl, p_stop
             jp set_state
 
+; Plr_ScnRunInit / ScnRunRight (Silver Sonic gone: silver.s, the speeds there): off to the right
+p_ssrun:    call hb_unroll
+            call def_ani
+            ld hl, p_ssrr
+            call set_state
+p_ssrr:     call add_spx
+            jp setup_ani
+
 ; ---- Sky Chase's start (Plr_InitRout on level 8, Plr_WaitReady; card.s sets it): the waiting script, held in the
 ; air (Tails's plane places him: tails.s) until byte_6714 (the plane in: the player's Signal), then Plr_Stop
 p_scwt0:    ld hl, ANI_WAITSTART
