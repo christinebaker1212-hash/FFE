@@ -155,6 +155,7 @@ class Gen1(build.Build):
     def menuat(s,o,room,en,short=False):
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
         blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
+        if s.gen==2: t=t[:-1]+bytes([cNOP])*(room-len(t))+b'\x50'      # lists are read by counting the 50s
         s.put(o,t+bytes(room-len(t)),'menu'); s.free(o+len(t),room-len(t))
     def menus(s):
         # yes/no and the other small choices

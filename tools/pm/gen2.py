@@ -6,6 +6,7 @@ from build import *
 DAYS=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday')
 class Gen2(gen1.Gen1):
     first=0x40
+    SKIP={657,3686,3687,3689,3690,3691,3692,3694}      # parts of the questions about the time: see clock()
     def setup(s):
         g=s.game; c=g=='crystal'; a=s.adr; s.c=c
         s.cart=s.src[0x147]
@@ -23,14 +24,21 @@ class Gen2(gen1.Gen1):
           hBANK=0xff9d if c else 0xff9f,hTB=0xffee,hFL=0xff99,hTL=0xfff2 if c else 0xff9b,hLSL=0xffeb,hLSH=0xffed,
           hTURN=0xffe4 if c else 0xffe6,wMYMON=0xc61c if c else 0xcafc,wENMON=0xc616 if c else 0xcaf6)
         assert s.src[s.defs['CLEARAREA']:][:2]==b'\x3e\x7f'
-        if c: s.defs['PRINTNUM']=s.src.index(bytes.fromhex('c5afe0b3e0b4e0b5'))
+        if c: s.defs['PRINTNUM']=0x3164; assert s.src[0x3164:0x3169]==b'\xf0\x9d\xf5\x3e\x03'
         else: assert s.src[0x31f9:0x31fd]==bytes.fromhex('c5afe0b5')
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
+        assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
         s.defs.update(xSTRINGS=3)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
+        for b in range(s.first):                # the zeros at the end of each bank
+            x=s.src[b*0x4000:b*0x4000+0x4000]; n=len(x)-len(x.rstrip(b'\0'))-4
+            if n>=8:
+                o=b*0x4000+0x4000-n
+                for i in range(o,o+n): s.owner[i]='padding'
+                s.free(o,n)
     def engine_extra(s): return '''ArrowWait:
   push hl
   push de
@@ -209,6 +217,7 @@ FindDay:                ; the day of the week
                 if not r or r[0]!=w: break
                 L.append((q,r[2])); q=r[2]
             if len(L)==7: s.weekdays(o,L,(T.chars(d,q,s.C) or ' ')[0]=='ようび')
+        o=[x for x in s.lookfor('いいえ',0,None) if x<0x4000][0]-3; assert s.src[o:o+3]==b'\xca\xb2\x50'; s.menuat(o,3,'Yes')
         rows=[r for r in json.load(open(PM('menus.json'))) if any(g in r['where'] for g in('gold','silver','crystal'))]
         for r in sorted(rows,key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
             for h in r['where'].get(s.game,[]):
@@ -221,6 +230,136 @@ FindDay:                ; the day of the week
                 if m: en=A.names(m[1],s.loc).ljust(11,'_')+m[2].rjust(4,'_')       # prizes: names and prices
                 s.menuat(o,e-o,en if en!='_' else ' '); n+=1
         s.log.append('%d words of menus'%n)
+    def tm(s,x,y): return (0xc4a0 if s.c else 0xc3a0)+20*y+x
+    def clock(s):
+        """Okido's and the mother's questions about the time: period of the day, hour, minutes, day of the week"""
+        B=0x24; tm=s.tm; w=lambda v: bytes([v&255,v>>8]); d=s.src
+        def f(a,n=8):
+            o=B*0x4000+a-0x4000+(0x2c if s.c else 0); r=sig.pattern(s.ref,sig.off(B,a),n) if n else b''; assert re.match(b'(?s)'+r,d[o:o+40]),hex(a); return o
+        ad=lambda a: a+(0x2c if s.c else 0)
+        HR=s.w16(f(0x47d2)+1); MIN=s.w16(f(0x4819)+2); RAM=s.w16(f(0x4a9a)+1); f(0x4aae); f(0x4ad0); f(0x482b); per=ad(0x4ac7)
+        for a,b in((0x4893,0x48ab),(0x48be,0x48d3),(0x48d3,0x4933),(0x4a6d,0x4a86)):
+            o=f(a,1); e=f(b,1); s.put(o+4,bytes(e-o-4),'question'); s.free(o+4,e-o-4)
+        for i,x in enumerate(('Night__','Morning','Day____')): s.menuat(f(0x4ac7,1)+3*i,3,x)
+        s.menuat(f(0x48bb,1),3,'min')
+        D=dict(HR=HR,MIN=MIN,RAM=RAM,NUM=ad(0x482b),PERIOD=ad(0x4aae),H12=ad(0x4ad0),PLACE=s.ps,COLON=enc.CODE[':'],PER0=per&255,Num=0)
+        L=s.code(f(0x4a86),"""
+ ld l,e
+ ld h,d
+ push bc
+ push hl
+ call PERIOD
+ call PLACE
+ pop hl
+ ld bc,8
+ add hl,bc
+ pop bc
+ call Num
+ inc hl
+ inc hl
+ ld [hl],COLON
+ ret
+Num:
+ push hl
+ call H12
+ ld [RAM],a
+ ld de,RAM
+ call NUM
+ pop hl
+ ret
+""",0x28,**{k:v for k,v in D.items() if k!='Num'})
+        D['Num']=L['Num']; n=lambda v,k: '%02x%02x'%(v&255,v>>8)+k; st=lambda t: s.stream(t,{'NUM1':n(RAM,'12'),'NUM2':n(MIN,'92'),'NUM3':n(MIN,'12')})
+        t=f(0x4a28,0); b=b''.join(s.shortref(s.menu(x))+b'\x50' for x in DAYS); o=s.alloc(B,21); s.put(o,b,'days')
+        s.put(t,b''.join(w(sig.adr(o)+3*(i%7)) for i in range(8)),'days'); o=f(0x4a38,0); e=f(0x4a60,0); assert T.chars(d,o,s.C)[0]=='にちようび' and d[e]==0; s.put(o,bytes(e-o),'days'); s.free(o,e-o)
+        D['T7']=s.streams_at(B,[st(x+". That's right, isn't it?") for x in DAYS])
+        def asm_(a,b,src):                       # bc, the place on the screen, has to survive
+            k,_=s.helper(B,' push bc\n call Ask\n pop bc\n ret\nAsk:\n'+src,**D); o=f(a,1); e=f(b,1); s.put(o,b'\x08\xc3'+w(k),'question')
+        OH='Oh, no! It seems I overslept.'
+        D['T4']=s.streams_at(B,[st('{NUM1}:{NUM2} '+x+'!/'+y) for x,y in(('at night',"No wonder it's so dark!"),('in the morning',OH),('in the daytime',OH),('in the daytime','This is bad! I really overslept!'))])
+        asm_(0x48d3,0x4933,"""
+ ld a,[HR]
+ ld c,a
+ push bc
+ call H12
+ ld [RAM],a
+ pop bc
+ ld a,c
+ ld hl,T4
+ ld de,6
+ cp 4
+ ret c
+ cp 18
+ ret nc
+ add hl,de
+ cp 10
+ ret c
+ add hl,de
+ cp 11
+ ret c
+ add hl,de
+ ret
+""")
+        D['OC'],_=s.helper(B,' db '+','.join('$%02x'%x for x in enc.plain(" o'clock")+b'\x50'))
+        pk,_=s.helper(B,"""
+ ld a,[HR]
+ ld c,a
+ push hl
+ push bc
+ call PERIOD
+ call PLACE
+ pop bc
+ pop hl
+ ld de,20
+ add hl,de
+ call Num
+ inc hl
+ inc hl
+ ld de,OC
+ jp PLACE
+""",**D)
+        s.put(f(0x47d2),b'\xc3'+w(pk)+bytes(5),'hour')
+        for a,b in((0x46ee,(8,7)),(0x46f7,(13,7)),(0x46fc,(13,10)),(0x4701,(9,8)),(0x47c5,(9,8)),(0x4746,(13,9)),(0x480c,(13,9)),(0x4980,(9,7)),(0x4989,(14,7)),(0x498e,(14,10)),(0x4993,(10,9)),(0x4a00,(10,8)),(0x4a09,(10,9))):
+            o=f(a,3); assert d[o]==0x21; s.put(o+1,w(tm(*b)),'place')
+        for a,c in((0x46f1,10),(0x4983,9),(0x4a03,9)): o=f(a,1); assert d[o]==1; s.put(o+1,bytes([c]),'width')
+        D['T3']=s.streams_at(B,[st('What! {NUM1} o\'clock %s, you say?'%x) for x in('at night','in the morning','in the daytime')])
+        asm_(0x4893,0x48ab,"""
+ ld a,[HR]
+ ld c,a
+ call H12
+ ld [RAM],a
+ call PERIOD
+ ld a,e
+ sub a,PER0
+ add a
+ ld e,a
+ ld d,0
+ ld hl,T3
+ add hl,de
+ ret
+""")
+        D['T1']=s.streams_at(B,[st('My goodness! 1 minute?'),st('My goodness! {NUM3} minutes?')])
+        asm_(0x48be,0x48d3,"""
+ ld hl,T1
+ ld a,[MIN]
+ dec a
+ ret z
+ ld de,6
+ add hl,de
+ ret
+""")
+        D['DAY']=s.w16(f(0x4a14)+2)
+        asm_(0x4a6d,0x4a86,"""
+ ld a,[DAY]
+ ld c,a
+ add a
+ add c
+ add a
+ ld c,a
+ ld b,0
+ ld hl,T7
+ add hl,bc
+ ret
+""")
     def moved(s,o,en):
         """a string of one letter: the code that draws it gets another one"""
         bank=o&~0x3fff; a=o&0x3fff|(0x4000 if bank else 0); q=[bank+m.start() for m in re.finditer(re.escape(bytes([0x11,a&255,a>>8])),s.src[bank:bank+0x4000])]; assert len(q)==1,(hex(o),en,q)
@@ -275,7 +414,7 @@ FindDay:                ; the day of the week
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.menus()
+        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.menus()
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):
         s.fonto=FONT[s.game]; return s.src[s.fonto:s.fonto+1024]

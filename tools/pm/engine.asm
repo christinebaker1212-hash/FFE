@@ -732,6 +732,10 @@ Number:                 ; address, bytes and digits
   swap a
   and $f
   or $40
+  bit 3,a               ; 9x: with leading zeros
+  jr z,.n
+  xor $c8
+.n:
   ld b,a
   call PRINTNUM
   pop de

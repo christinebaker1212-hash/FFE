@@ -80,6 +80,15 @@ class Build:
         c,L=asm.assemble(src,sig.adr(o),dict(s.defs,**defs))
         assert room is None or len(c)<=room,'%x: %d bytes for %d'%(o,len(c),room)
         s.put(o,c,'code'); return L
+    def helper(s,bank,src,why='helper',**defs):
+        """a new routine or table in the padding of a bank -> its address and labels"""
+        D=dict(s.defs,**defs); n=len(asm.assemble(src,0x4000,D)[0]); o=s.alloc(bank,n); a=sig.adr(o); c,L=asm.assemble(src,a,D); s.put(o,c,why); return a,L
+    def stream(s,en,args={},end=0x57):
+        """a text stream of the game that prints an English text"""
+        return b'\0'+s.ref2(s.stream_blob(en,args),cT)+bytes([end])
+    def streams_at(s,bank,L):
+        """equal sized streams in a row -> address of the first"""
+        b=b''.join(x.ljust(6,b'\x57') for x in L); o=s.alloc(bank,len(b)); s.put(o,b,'streams'); return sig.adr(o)
     # ---- texts ----
     def text(s,blob):
         """number of a text"""

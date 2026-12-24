@@ -82,6 +82,7 @@ class Layout:
                 p=o; mp={}
                 for c,wide in old:
                     t=B.src[p:p+len(c)]
+                    if s.b.game=='crystal' and wide and 0xc3a0<=(c[1]|c[2]<<8)<0xc508: c=bytes([c[0],c[1],c[2]+1])
                     if t!=c:
                         v=c[1]|c[2]<<8 if wide else 0; w=t[1]|t[2]<<8 if wide else 0
                         assert wide and t[0]==c[0] and not 0xc3a0<=v<0xc508,'%s: found %s at %x, not %s'%(oldt,t.hex(),p,c.hex())
@@ -95,6 +96,7 @@ class Layout:
         s.todo=todo
         assert not s.err,'\n'.join(s.err)
     def operand(s,v,mp={}):
+        if 0xc3a0<=v<0xc508 and s.b.game=='crystal': return v+0x100
         if 0xc3a0<=v<0xc508 or v<0x100 or v>=0xff80: return v
         if v in mp: return mp[v]
         if v in s.map: return s.map[v]
