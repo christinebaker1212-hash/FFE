@@ -114,6 +114,31 @@ VScrollB:
  cp [hl]
  ret c
  jp $267B                 ; back to state 6
+; GBC item screen: the Japanese switched the screen off in the middle of a frame; wait for VBlank first
+LcdOff:
+ ldh a, [$FF40]
+ rla
+ jr nc, .off
+.wait:
+ ldh a, [$FF44]
+ cp $91
+ jr nz, .wait
+.off:
+ ld a, [$D6FD]
+ and $7F
+ ldh [$FF40], a
+ ldh a, [$FF0F]
+ and $FE                   ; this VBlank is over: its interrupt must not come late
+ ldh [$FF0F], a
+ ret
+; start-up: the Japanese turned the screen on and then copied tiles, which the LCD blocks a third of the
+; time (they are loaded again before anything shows). Here the copy comes first.
+BootHook:
+ ld a, bank(ClearBanks)
+ ld [$2100], a
+ call ClearBanks
+ call $2BCB                ; leaves bank 1 in place
+ jp $4110                  ; screen on
 
  section bank 64, $4000
 DlgMain:
@@ -177,6 +202,29 @@ StInit:                    ; every frame until the box may open
  ld a, [hl]
  ld [vPtr+1], a
  jp $2362
+
+; GBC: work RAM banks 2-7 hold noise at power-on; no stack and no interrupts until bank 1 is back
+ClearBanks:
+ ldh a, [hCGB]
+ and a
+ ret z
+ ld c, 7
+.bank:
+ ld a, c
+ ldh [$FF70], a
+ ld hl, $D000
+ xor a
+.l:
+ ld [hl+], a
+ bit 5, h                  ; $E000 reached
+ jr z, .l
+ dec c
+ ld a, c
+ cp 1
+ jr nz, .bank
+ xor a
+ ldh [$FF70], a
+ ret
 
 ; clear the visible part of the bitmap (rows 0-4) and the blank part below it
 ClearBits:
@@ -962,6 +1010,10 @@ Half:
  pop af
  dec a
  jr nz, .row
+ ldh a, [hCGB]
+ and a
+ ret z
+ xor a
  ldh [$FF70], a
  ret
 Shift:

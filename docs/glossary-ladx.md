@@ -9,6 +9,7 @@ Every name is decided from the Japanese alone. Check here before writing a new s
 | Tarin, the raccoon | おら / だよ / だーよ: country speech ("ya", "yer", "-in'", "o'") |
 | Papaal | っス: easy-going "sir"-ish slang ("ya know", "gonna") |
 | Animals' cries | written as cries, stretched like the Japanese |
+| {ICON:EE}キー / スタート, セレクトボタン | +Control Pad / START Button, SELECT Button: the official names |
 | ルピー | Rupees, always written "Rupees" / "Rupee" |
 
 ## Names, places, items

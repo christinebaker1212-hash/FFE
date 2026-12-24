@@ -51,5 +51,19 @@ python3 tools/ladx/build.py JP.gbc EN.gbc EN.bps     # 2 MB ROM and patch
 python3 tools/ladx/check.py JP.gbc EN.gbc EN.bps     # decodes the finished ROM and compares it with the script
 ```
 The build blanks the old Japanese text, fails on a line over 128 px, a page over three lines or a page count that differs from
-the Japanese, and refuses overlapping writes. Tested in PyBoy 2.9.1, driven by `tools/ladx/play.py`: all 665 dialogues on GBC
+the Japanese, and refuses overlapping writes. Tested in PyBoy 2.9.1 and Gambatte (cycle-accurate; every dialogue compared on screen), driven by `tools/ladx/play.py`: all 665 dialogues on GBC
 (every pixel compared) and on GB (every line on view).
+
+## Hardware audit (`tools/ladx/lotcheck`)
+`audit.py ROM.gbc cgb|gb TOUR` runs the ROM in a strict bus model (`strict.c`) with random RAM at power-on and lists what the
+hardware forbids: video memory while drawing, OAM, echo RAM, FEA0-FEFF, locked save RAM, reads of RAM never written, LCD off
+outside VBlank, stray jumps, bad banks, stack. Tours: boot, dialogue, menus, album, names (random bytes as the name), badsave
+(noise in save RAM), ending, fuzz (random buttons). Faults planted on purpose are found.
+
+Result on GBC: none, apart from the ending's reads below. On GB: only the writes to FF70 that the Japanese does in every frame (no effect there).
+- Changed for it: GB letters by fast copy; third lines end a pixel earlier (tip of the arrow); no FF70 access of our own on GB.
+- Faults of the Japanese ROM, mended: tiles copied with the screen on at start-up (`BootHook`), work RAM banks 2-7 not cleared
+  (`ClearBanks`), screen switched off in mid-frame by the GBC item screen (`LcdOff`, one frame longer at most).
+- Left as in the Japanese: a few stray *reads* in the ending (03:64FD, 650D, 6517, 17:59F5); nothing visible depends on them.
+- Header: 2 MB, region letter E, destination 01 (not Japan), version 0.
+- Buttons are named the official way: +Control Pad, A Button, B Button, START Button, SELECT Button.

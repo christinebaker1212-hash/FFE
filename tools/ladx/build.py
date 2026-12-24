@@ -53,6 +53,8 @@ def build(jp, partial=False, over={}):
     lo8 = lambda n: bytes([L[n] & 255, L[n] >> 8])
     put(0, 0x0490, b'\xCD' + lo8('VHook') + b'\0\0', bytes.fromhex('fa9fc1e67f'))
     put(0, 0x04AE, lo8('VScrollA'), b'\x16\x27'); put(0, 0x04C4, lo8('VScrollB'), b'\x6A\x27')
+    put(0, 0x01A8, b'\xCD' + lo8('BootHook') + b'\0\0\0', bytes.fromhex('cd1041cdcb2b'))
+    put(0x20, 0x6673, b'\xCD' + lo8('LcdOff') + b'\0' * 4, bytes.fromhex('fafdd6e67fe040'))
     # ---- menus and pictures
     import menus
     assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
@@ -67,7 +69,8 @@ def build(jp, partial=False, over={}):
             b, a = start >> 14, (start & 0x3FFF) + 0x4000; put(b, a, bytes(o + 1 - start))
             if k + 1 < len(used): start = used[k + 1]
     # ---- header
-    rom[0x148] = 6
+    rom[0x148] = 6                                 # 2 MB
+    rom[0x142] = ord('E'); rom[0x14A] = 1; rom[0x14C] = 0   # English, not for Japan, first version
     x = 0
     for i in range(0x134, 0x14D): x = (x - rom[i] - 1) & 255
     rom[0x14D] = x; rom[0x14E:0x150] = b'\0\0'; s = sum(rom) & 0xFFFF; rom[0x14E:0x150] = bytes([s >> 8, s & 255])

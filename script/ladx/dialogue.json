@@ -429,7 +429,7 @@
   "id": "047",
   "addr": "1C:56E6",
   "ja": "そうか・・・では　{ICON:EE}　キーの\n{LEFT}{RIGHT}　でポイントがかわるから{PAGE}あとはボタンを　れんしゃしなさい\nガンバルのだよ！{END}",
-  "en": "I see... Well then, {LEFT}{RIGHT}\non the {ICON:EE} Pad changes\nwhere you cast.{PAGE}After that, hammer\naway at the buttons!\nGive it all you've got!{END}"
+  "en": "I see... Well then, {LEFT}{RIGHT} on\nthe {ICON:EE}Control Pad changes\nwhere you cast.{PAGE}After that, hammer\naway at the buttons!\nGive it all you've got!{END}"
  },
  {
   "id": "048",
@@ -477,7 +477,7 @@
   "id": "04F",
   "addr": "1C:585D",
   "ja": "ハートのかけらをてにいれた！\n{PAGE}サブがめんでセレクトボタンを\nおせば　かくにんできるよ！{END}",
-  "en": "You got a Piece of Heart!\n{PAGE}Press SELECT on the\nsubscreen to check\nhow many you have!{END}"
+  "en": "You got a Piece of Heart!\n{PAGE}Press the SELECT Button\non the subscreen to check\nhow many you have!{END}"
  },
  {
   "id": "050",
@@ -999,7 +999,7 @@
   "id": "0A6",
   "addr": "1C:60F2",
   "ja": "やっと　ちずをみつけた！\nスタートボタンで　みよう！{END}",
-  "en": "At last, you found the map!\nLook at it with the\nSTART button!{END}"
+  "en": "At last, you found the map!\nLook at it with the\nSTART Button!{END}"
  },
  {
   "id": "0A7",
@@ -1077,7 +1077,7 @@
   "id": "0B3",
   "addr": "1C:6294",
   "ja": "オメーか「かぜのさかな」を\nおこしにきた、よそもんは・・・・{PAGE}キシシシシッ！　キシシシシッ！\n　　　　　くっちゃる！！{END}",
-  "en": "So yer the outsider\nwho's come to wake the\n\"Fish of the Wind\"...{PAGE}Kee-shi-shi-shi-shi!\nKee-shi-shi-shi-shi!\n{X:59}I'll gobble ya up!!{END}"
+  "en": "So yer the outsider\nwho's come to wake the\n\"Fish of the Wind\"...{PAGE}Kee-shi-shi-shi-shi!\nKee-shi-shi-shi-shi!\n{X:58}I'll gobble ya up!!{END}"
  },
  {
   "id": "0B4",
@@ -1143,7 +1143,7 @@
   "id": "0BE",
   "addr": "1C:653D",
   "ja": "ホホウ！ふしぎのもりに、ようこそ\nめざめをつげし、ゆうしゃどの{PAGE}このしまは、コホリントという\nちずにはけっして、のらぬしまぢゃ{PAGE}ぼうやのせかいと、ちとちがう\nことわりで　なりたっておる。{PAGE}しまからでるのは、むりぢゃのう。\nコホリントじまを、おさめるカミ{PAGE}「かぜのさかな」がねむるかぎり\nそとへのみちは、ひらかれぬ。{PAGE}・・ところで、むらのミナミの\n「テールのほらあな」は、みたか？{PAGE}このもりにある　カギをもって\n「テールのほらあな」にいくがよい{PAGE}「かぜのさかな」は、みておるぞ\n　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": "Ho-hoo! Welcome to the\nMysterious Forest, O hero\nwho heralds the awakening!{PAGE}This island is called Koholint.\n'Tis an island that shall\nnever appear on any map.{PAGE}It abides by laws\nsomewhat different from\nthose of your world, lad.{PAGE}Leaving this island is quite\nimpossible, I fear. The god who\nreigns over Koholint Island...{PAGE}So long as the \"Fish of\nthe Wind\" sleeps, the way\nout shall never open.{PAGE}..By the by, have you\nseen the \"Tail Cave\"\nsouth of the village?{PAGE}Take the key that lies\nin this forest and go\nto the \"Tail Cave\".{PAGE}The \"Fish of the\nWind\" is watching you.\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
+  "en": "Ho-hoo! Welcome to the\nMysterious Forest, O hero\nwho heralds the awakening!{PAGE}This island is called Koholint.\n'Tis an island that shall\nnever appear on any map.{PAGE}It abides by laws\nsomewhat different from\nthose of your world, lad.{PAGE}Leaving this island is quite\nimpossible, I fear. The god who\nreigns over Koholint Island...{PAGE}So long as the \"Fish of\nthe Wind\" sleeps, the way\nout shall never open.{PAGE}..By the by, have you\nseen the \"Tail Cave\"\nsouth of the village?{PAGE}Take the key that lies\nin this forest and go\nto the \"Tail Cave\".{PAGE}The \"Fish of the\nWind\" is watching you.\n{X:53}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0BF",
@@ -1161,13 +1161,13 @@
   "id": "0C1",
   "addr": "1C:663E",
   "ja": "　ホッ！　そのカギをもって\n「テールのほらあな」にいくがよい{PAGE}そのおくにねむる　がっきを\nみつけだしてみよ！{PAGE}「かぜのさかな」は、まっておるぞ\n　　　ホッホウ！　ホッホウ！{PAGE}{END}",
-  "en": "   Hoo! Take that key and\ngo to the \"Tail Cave\".{PAGE}Seek out the instrument\nthat sleeps in its depths!{PAGE}The \"Fish of the\nWind\" is waiting.\n{X:54}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
+  "en": "   Hoo! Take that key and\ngo to the \"Tail Cave\".{PAGE}Seek out the instrument\nthat sleeps in its depths!{PAGE}The \"Fish of the\nWind\" is waiting.\n{X:53}Hoo-hoo! Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0C2",
   "addr": "1C:669F",
   "ja": "　　ホッホウ！　ホッホウ！\nそれこそ「セイレーンのがっき」！{PAGE}やはり　ぼうやは、ほんものぢゃ！\nかさなるぶれいを、ゆるされよ・・{PAGE}そのがっきは、「かぜのさかな」を\nおこすちからを、もっておる。{PAGE}がっきは、ぜんぶで　８つある。\n８つ　すべてあつめるのぢゃ。{PAGE}ワシは、ぼうやの　ゆくべきみちを\nしめさんがため、つかわされたもの{PAGE}キタにある「ゴポンガのぬま」に\nいきなされ。　ホッホウ！{PAGE}{END}",
-  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nThat is indeed an\n\"Instrument of the Sirens\"!{PAGE}So you are the true one\nafter all, lad! Forgive\nmy many discourtesies...{PAGE}That instrument holds\nthe power to wake\nthe \"Fish of the Wind\".{PAGE}There are 8 instruments in all.\nYou must gather all 8 of them.{PAGE}I am one who was sent\nto show you, lad, the\npath you must travel.{PAGE}Go now to the \"Goponga\nSwamp\" in the north.\n{X:93}Hoo-hoo!{PAGE}{END}"
+  "en": "{X:27}Hoo-hoo! Hoo-hoo!\nThat is indeed an\n\"Instrument of the Sirens\"!{PAGE}So you are the true one\nafter all, lad! Forgive\nmy many discourtesies...{PAGE}That instrument holds\nthe power to wake\nthe \"Fish of the Wind\".{PAGE}There are 8 instruments in all.\nYou must gather all 8 of them.{PAGE}I am one who was sent\nto show you, lad, the\npath you must travel.{PAGE}Go now to the \"Goponga\nSwamp\" in the north.\n{X:92}Hoo-hoo!{PAGE}{END}"
  },
  {
   "id": "0C3",
@@ -1185,7 +1185,7 @@
   "id": "0C5",
   "addr": "1C:6861",
   "ja": "ホホウ！「セイレーンのがっき」は\nいくつ　あつめられたかな？{PAGE}８つのがっきを、かなでるとき\n「かぜのさかな」はめざめるのぢゃ{PAGE}そのときこそ、ぼうやは\nこのしまを、でることになろう。{PAGE}ヤーナさばくにいきなされ。\nすなにすむ、くろきマモノが、{PAGE}ゆくみちの、てがかりとなろう。\n　　　ホッホウ！　ホッホウ！{END}",
-  "en": "Ho-hoo! How many\n\"Instruments of the Sirens\"\nhave you gathered?{PAGE}When the 8 instruments\nare played, the \"Fish of\nthe Wind\" shall awaken.{PAGE}And when that time comes,\nlad, you shall leave this island.{PAGE}Go to the Yarna Desert.\nThe black monster that\nlives in the sand{PAGE}shall be a clue to\nthe path ahead.\n{X:54}Hoo-hoo! Hoo-hoo!{END}"
+  "en": "Ho-hoo! How many\n\"Instruments of the Sirens\"\nhave you gathered?{PAGE}When the 8 instruments\nare played, the \"Fish of\nthe Wind\" shall awaken.{PAGE}And when that time comes,\nlad, you shall leave this island.{PAGE}Go to the Yarna Desert.\nThe black monster that\nlives in the sand{PAGE}shall be a clue to\nthe path ahead.\n{X:53}Hoo-hoo! Hoo-hoo!{END}"
  },
  {
   "id": "0C6",
@@ -1395,7 +1395,7 @@
   "id": "0E8",
   "addr": "1C:75C4",
   "ja": "「おうごんのはっぱ」をみつけた！\nスタートボタンでかくにんしよう！{PAGE}{END}",
-  "en": "You found a \"Golden\nLeaf\"! Check it with\nthe START button!{PAGE}{END}"
+  "en": "You found a \"Golden\nLeaf\"! Check it with\nthe START Button!{PAGE}{END}"
  },
  {
   "id": "0E9",
@@ -1695,7 +1695,7 @@
   "id": "11A",
   "addr": "1D:433E",
   "ja": "このしまの、ちずをみるときはね\nセレクトボタンをおすんだってさ。{PAGE}でも、おいらこどもだから、なんの\nことやら、さっぱりわかんないや。{PAGE}{END}",
-  "en": "When you want to look at the\nmap of this island, they say\nyou push the SELECT button.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
+  "en": "When you want to look at the\nmap of this island, they say\nyou push the SELECT Button.{PAGE}But I'm just a kid, so I\nhaven't got a clue what\nany of that means.{PAGE}{END}"
  },
  {
   "id": "11B",
@@ -2361,7 +2361,7 @@
   "id": "189",
   "addr": "1D:5EEB",
   "ja": "ボク、マンボウのこども\nなまえは、マンボためごろう！{PAGE}ボクのきょくを　ふけば\nマンボガいけへ、ワープできるよ！{PAGE}ダンジョン　のなかでも\nふいてみてよね。　　　うーっ！{END}",
-  "en": "I'm a baby ocean sunfish, and\nmy name is Mambo Tamegoro!{PAGE}Play my tune, and you\ncan warp to Mambo Pond!{PAGE}Try playing it even when\nyou're inside a dungeon.\n{X:107}Oooh!{END}"
+  "en": "I'm a baby ocean sunfish, and\nmy name is Mambo Tamegoro!{PAGE}Play my tune, and you\ncan warp to Mambo Pond!{PAGE}Try playing it even when\nyou're inside a dungeon.\n{X:106}Oooh!{END}"
  },
  {
   "id": "18A",
@@ -2589,7 +2589,7 @@
   "id": "1AF",
   "addr": "1D:657D",
   "ja": "じゅんぎょうのため　たびにでます\n　　　　　　　　　　　マムー{PAGE}{END}",
-  "en": "We are off on the road\non a concert tour.\n{X:107}Mamu{PAGE}{END}"
+  "en": "We are off on the road\non a concert tour.\n{X:106}Mamu{PAGE}{END}"
  },
  {
   "id": "1B0",
@@ -3105,7 +3105,7 @@
   "id": "205",
   "addr": "14:5A79",
   "ja": "セレクトボタンをおすと、しまの\nちずをみることが、できます。{PAGE}くろくなって　みえないところは、\nまだ、いってないところです。{PAGE}カーソルをあわせて　Ａ　ボタンを\nおせば、ちめいや　フクロウの{PAGE}メッセージなどをよむことができ、\nメモをとらなくてもよいわけです。{PAGE}ううーーん　べんり！{END}",
-  "en": "Press the SELECT\nbutton and you can see\nthe map of the island.{PAGE}The places that are black\nand can't be seen are places\nyou haven't been to yet.{PAGE}Move the cursor and\npress the A Button, and\nyou can read place names,{PAGE}the owl's messages and\nmore, so there's no\nneed to take memos.{PAGE}Hmmmmm, how handy!{END}"
+  "en": "Press the SELECT\nButton and you can see\nthe map of the island.{PAGE}The places that are black\nand can't be seen are places\nyou haven't been to yet.{PAGE}Move the cursor and\npress the A Button, and\nyou can read place names,{PAGE}the owl's messages and\nmore, so there's no\nneed to take memos.{PAGE}Hmmmmm, how handy!{END}"
  },
  {
   "id": "206",
@@ -3339,7 +3339,7 @@
   "id": "22C",
   "addr": "14:64BB",
   "ja": "どのしゃしんが　みたい？\n{ICON:EE}キーで　しゃしんを　えらんで{PAGE}Ａボタンでけってい！\nＢボタンでキャンセルだよ。{PAGE}{END}",
-  "en": "Which photo do you\nwant to see? Choose a\nphoto with the {ICON:EE} Pad.{PAGE}The A Button picks it!\nThe B Button cancels.{PAGE}{END}"
+  "en": "Which photo do you want\nto see? Choose a photo\nwith the {ICON:EE}Control Pad.{PAGE}The A Button picks it!\nThe B Button cancels.{PAGE}{END}"
  },
  {
   "id": "22D",
@@ -3885,7 +3885,7 @@
   "id": "287",
   "addr": "14:7733",
   "ja": "ミチツクル　イワ　{ICON:EE}　キーニテ\nアヤツリ　ユカ　スベテウメルベシ{PAGE}{END}",
-  "en": "STEER THE PATH-MAKING\nROCK WITH THE {ICON:EE} PAD, AND\nFILL IN ALL OF THE FLOOR.{PAGE}{END}"
+  "en": "STEER THE PATH-MAKING ROCK\nWITH THE {ICON:EE}CONTROL PAD, AND\nFILL IN ALL OF THE FLOOR.{PAGE}{END}"
  },
  {
   "id": "288",

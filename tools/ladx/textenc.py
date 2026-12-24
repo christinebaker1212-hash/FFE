@@ -4,7 +4,7 @@
 in addition `{X:n}` moves to pixel n of the line, and `{1}` and `{2}` stand before the two answers of a choice."""
 import re
 from font import GLYPH, width, SPACE, DOT
-WIDTH = 128; MAXLINES = 3
+WIDTH = 128; MAXLINES = 3           # a third line ends one pixel earlier: the arrow of a full page reaches in there
 ARROWS = {'{UP}': 1, '{DOWN}': 2, '{LEFT}': 3, '{RIGHT}': 4}
 TOK = re.compile(r'\{[^}]*\}|.', re.S)
 NAMEW = 5 * 7                       # widest name: five cells of a wide letter
@@ -35,7 +35,7 @@ def ask(line):
     """x of the two answers: the Japanese columns when they fit"""
     m = re.fullmatch(r'\{1\}(.*)\{2\}(.*)', line); assert m, 'choice line: ' + line
     a, b = linew(m[1]), linew(m[2]); x, y = 32, 72
-    if y + b > WIDTH: y = WIDTH - b
+    if y + b > WIDTH - 1: y = WIDTH - 1 - b
     if x + a + 12 > y: x = y - 12 - a
     assert x >= 10, 'answers too wide: ' + line
     return m[1], m[2], x, y
@@ -70,7 +70,7 @@ def encode(en, ja, check=True):
                 e1, g1 = enc_line(a); e2, g2 = enc_line(b)
                 body += bytes([6, x]) + e1 + bytes([6, y]) + e2; glyphs += g1 + g2; tail = bytes([x + 16, y + 16])
             else:
-                if linew(l) > WIDTH: err.append('page %d line %d: %d px: %s' % (n + 1, k + 1, linew(l), l))
+                if linew(l) > WIDTH - (k == 2): err.append('page %d line %d: %d px: %s' % (n + 1, k + 1, linew(l), l))
                 e, g = enc_line(l); body += e; glyphs += g
         layout, turn = len(lines), 5
         if n and len(lines) == 1: layout = 4; turn = 3 if prev == 3 else 2
