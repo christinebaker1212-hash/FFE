@@ -46,6 +46,8 @@ SCRIPTS = {
     'arlook': 0x198CD1, 'arwalkk': 0x198CD7, 'arpunch': 0x198D1B,   # the Knuckles cutscene (Plr_AR*)
     'scpunch': 0x198A7F, 'scplane': 0x19876C,      # the scene before Sky Chase (Plr_SCPunched, Plr_SCFallToPln)
     'fan': 0x198BE8, 'grab': 0x198C0D,              # Aerobase's fans, its boxes (Plr_FanStart, Plr_GrabBox)
+    'grab0': 0x198D4A, 'grab1': 0x198D50, 'grab2': 0x198D56, 'grab3': 0x198D5C, 'grab4': 0x198D62, 'grab5': 0x198D68,
+                                                    # in Last Utopia's boss's hand (Plr_LUGrabbed)
     'corkr': 0x19A014, 'corkl': 0x19A0D5,        # PAniList_CorkR / L: 16 entries of 5 bytes
 }
 
@@ -407,7 +409,52 @@ def synth_sprites(rom):
     gap = max(range(1, len(xs)), key=lambda i: xs[i] - xs[i - 1])
     split = xs[gap]
     return [(last + 2, cut_cells({k: v for k, v in px.items() if k[0] < split}, True)),
-            (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))]
+            (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))] + [
+                (last + 6 + 2 * i, cut_cells(px)) for i, (_, _, px) in enumerate(boss6_masked(rom))]
+
+
+# Last Utopia's boss (boss.py Utopia): the sprites that go with it lie behind its tile map on the NGPC (their priority
+# is below scroll plane 1's), but the Color can only put a sprite behind all of a cell's colours 1-3, the sky's too.
+# They keep their place on it, so their pixels under the map are left out here (utopia.s k6_mask): its face and
+# laugh, the pieces seen as it turns (picture 1-6), the Chaos Emerald on its dish (its place by the picture:
+# Boss6_EmrOfs; r: turned the other way than the map)
+B6_FACE = (0xA228, 0xA23A, 0xA6EC, 0xA426, 0xA6FE, 0xA59A, 0xA71E, 0xA5D2, 0xA734, 0xA5F0, 0xA73A, 0xA60E,
+           0xA710, 0xA5B8, 0xA750, 0xA62C, 0xA76A, 0xA64E)
+B6_TURN = {1: (0xA3FA, 0xA3CE), 2: (0xA3E8, 0xA3B0), 3: (0xA228, 0xA23A), 4: (0xA444, 0xA40C),
+           6: (0xA444, 0xA40C)}
+B6_EMR, B6_EMROFS = 0x77B4, 0x1A54C6
+
+
+def boss6_masked(rom):
+    """[(picture x 2 + r, the sprite, its pixels left)]"""
+    import boss
+    b = boss.Boss(rom, 6)
+    W, out = b.w * 8, []
+
+    def cut(spr, pic, ex=0, ey=0, flip=False):
+        im = b.image(flip, frame=pic)
+        ax = W - b.ax if flip else b.ax
+        px = sprite_px(rom, spr)
+        left = {(x, y): v for (x, y), v in px.items()
+                if not (0 <= ex + x + ax < W and 0 <= b.cy - ey + y < b.h * 8 and im[b.cy - ey + y][ex + x + ax])}
+        if len(left) < len(px):
+            out.append((2 * pic + flip, spr, left))
+    for pic, l in [(0, B6_FACE)] + sorted(B6_TURN.items()):
+        for spr in l:
+            cut(spr, pic)
+    for pic in range(7):
+        ex, ey = rom.b[B6_EMROFS + 2 * pic], rom.b[B6_EMROFS + 2 * pic + 1]
+        ex -= 256 * (ex > 127)
+        cut(B6_EMR, pic, ex, ey)
+        cut(B6_EMR, pic, -ex, ey, True)
+    return out
+
+
+def boss6_masks(rom):
+    """utopia.s k6_mask's list: picture x 2 + r, the sprite, the one to show instead; $FF"""
+    last = collection_offsets(rom)[-1]
+    return b''.join(struct.pack('<BHH', k, spr, last + 6 + 2 * i)
+                    for i, (k, spr, _) in enumerate(boss6_masked(rom))) + b'\xff'
 
 
 # the special stage's message letters and clear signs (SSMsg_AddLtrs' tables, AniScr_3D455F / 3D4563): drawn in

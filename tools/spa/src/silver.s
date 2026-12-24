@@ -368,7 +368,9 @@ s4_flash:   ld a, 1
             ld [hl], a
             ret
 ; PlrKnockAway: the player's speeds along the way from him to the player, $400
-s4_knock:   ld a, $16
+s4_knock:   ld de, $400
+s4_knkd:    push de                         ; (DE the speed)
+            ld a, $16
             call og16
             ld a, [P_Y]
             sub l
@@ -387,7 +389,7 @@ s4_knock:   ld a, $16
             sbc h
             ld h, a
             call o_atan
-            ld de, $400
+            pop de
             call o_sine
             ld a, l
             ld [P_XSP], a

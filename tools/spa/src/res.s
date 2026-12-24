@@ -3228,7 +3228,7 @@ bw_skc:     cp $C0
             cp h
             jr nc, .no
 .y:         ld a, [BW_SKP]                  ; the record's number: (DE - BW_BUF) / 16
-            cp low(BW_SK) + 16
+            cp low(BW_SK) + 24
             jr nc, .no
             ld l, a
             inc a
@@ -3248,6 +3248,27 @@ bw_skc:     cp $C0
             ld [hl], a
             pop hl
             scf
+            ret
+; (one arena colour) the record at DE noted: its cell takes palette 1 instead of 0 (carry; none: the list is full)
+bw_alt:     push hl
+            jr bw_skc.y
+; (view.s rw_ev) the next row of the row colours
+bw_rnx:     ldh a, [rw_p]
+            add a, 10
+            ldh [rw_p], a
+            ld l, a
+            ldh a, [rw_p + 1]
+            ld h, a
+            ld a, [hl]
+            inc a
+            jr z, .e
+            ldh a, [rw_ln]
+            add a, 8
+            ldh [rw_ln], a
+            cp 143
+            ret c
+.e:         xor a
+            ldh [rw_ln], a
             ret
 ; 16 bytes HL -> DE (16-aligned; DE kept)
 bw_c16:

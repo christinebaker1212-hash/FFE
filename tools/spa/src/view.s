@@ -1835,7 +1835,7 @@ rw_ev:      push hl
             dec c
             dec b
             jr nz, .l
-.nx:        call BOW_ARM                    ; (bow.s bw_rnx: rw_p, rw_ln)
+.nx:        call bw_rnx                     ; (res.s: rw_p, rw_ln)
             pop af
             ldh [rSVBK], a
             ldh a, [fx_lyc]

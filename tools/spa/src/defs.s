@@ -87,7 +87,6 @@ BOW        = $D340                 ; (code, up to $540 bytes; the sound driver's
 BOW_BUILD  = BOW
 BOW_VBL    = BOW + 3
 BOW_TUP    = BOW + 6
-BOW_ARM    = BOW + 9
 BW_DIR     = $D880
 D_W        = BW_DIR + $01
 D_H        = BW_DIR + $02
@@ -123,7 +122,9 @@ D_GH       = BW_DIR + $ED
 D_GWH      = BW_DIR + $EE          ; (GW's high byte)
 D_TQB      = BW_DIR + $E2          ; the first bank of the tiles in ROM (boss.py 'tq'), the sequences a bank
 D_TQQ      = BW_DIR + $E3
-D_NUM      = BW_DIR + $EF          ; (an arena of several colours: its cells; then one plain cell per class)
+D_NUM      = BW_DIR + $EF          ; (an arena of several colours: its cells; then one plain cell per class; else: the
+D_ALTF     = BW_DIR + $3F          ; (NP 5)   first arena cell a cell of palette 0 takes palette 1 over, $FF none; D_ALTF the
+                                   ;   one that is all palette 1's colour 0: boss.py ALT, bow.s, res.s bw_alt)
 BW_V       = BW_DIR + $F0
 bw_req     = BW_V + $00            ; the boss's map shown (boss.s)
 bw_flip    = BW_V + $01            ; its mirroring (0 / 1), then its map's origin (level pixels,
@@ -185,10 +186,10 @@ BW_L1      = BW_V + $40            ;   (over rw_cur, BW_AP: not used then; bow.s
 BW_MB      = $DAF6                 ; (bow.s) the tiles made in BW_BUF (merged with the arena): a bit by record (8)
 bw_nm      = $DAFE                 ; (bow.s) their count
 bw_tqd     = $DAFF                 ; (boss.s bw_tup) the ROM part of the step's tiles up
-BW_SK      = $DFE4                 ; (res.s bw_skc) the records left as the level's cells (16, then $FF), the list's place
-BW_SKP     = $DFF5                 ;   (low), the slots' first tile, the next one's tile
-BW_SKB     = $DFF6
-BW_SKN     = $DFF7
+BW_SK      = $DFE4                 ; (res.s bw_skc) the records left as the level's cells (24, then $FF), the list's place
+BW_SKP     = $DFFD                 ;   (low), the slots' first tile, the next one's tile (without several colours:
+BW_SKB     = $DFFE                 ;   the records of palette 0 that take palette 1, bw_alt)
+BW_SKN     = $DFFF
 BW_BUF     = $DC60                 ; the boss's tiles merged with the arena (16 bytes a cell: up to 56)
 ; the interrupts' routines in RAM (main.s $40, $48; scr.s vec_init, hc_sw: a screen's per-line palettes)
 stat_vec   = $C0A4                 ; the LCD STAT interrupt's routine: 12 bytes (jp stat_isr; hc_ent)
@@ -229,4 +230,7 @@ SV_PUZ     = $100                  ; PuzzleMemory (96), the finished boards, pic
                                    ;   DonePuzzleMask)
 SV_TOP     = $200                  ; the five best of each act and trial: 140 x (name 16, time 4)
 SV_LEN     = $0D00                 ; (all of it: the sum after)
-
+; the player's states of k5_plr from 16 on (utopia.s)
+K6P_GRAB   = 16                     ; the player's states (k5_plr goes on here): Plr_GrabbedInit, LUGrabbed,
+K6P_THROW  = 18                     ;   ThrownStart, ThrownFly
+K6P_LU     = 20                     ;   the opening: LUWaitStart, LURunIn, LUSlowDown

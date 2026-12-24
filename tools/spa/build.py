@@ -790,6 +790,10 @@ def _level_banks(rom, index, bank0):
             hdr[0xFC6:0xFC9] = g = put('gr')
             for j in range(d['NP']):
                 hdr[0xFC9 + 3 * j:0xFCC + 3 * j] = put('ae%d' % j, 16)
+            hdr[0xFEF] = d['altn']                           # (D_NUM, D_ALTF)
+            if d['altn'] < 0xFF:
+                assert d['NP'] == 5
+                hdr[0xF3F] = d['altf']
             hdr[0xFC1:0xFC3] = bytes([16 * d['nae'] & 255, 16 * d['nae'] >> 8])      # (D_MIR: the mirrored ones after)
         hdr[0xFDB:0xFDB + d['NP']] = d['own']         # (D_OWN: each boss palette's NGPC slot)
         hdr[0xFE8:0xFEF] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'] & 255,
@@ -1440,7 +1444,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1473,6 +1477,7 @@ def main():
     sc = rom.b[0x3A1FFB - 0x200000:0x3A1FFB - 0x200000 + 22]   # AniScr_3A1FFB (boss 1's platform: boss.s b1_pdraw)
     assert sc[0:2] == b'\x07\x2e' and sc[6:8] == b'\x07\x32' and sc[12:14] == b'\x0e\x00' and sc[16:18] == b'\x0e\x01' \
         and sc[20] == 3 and sc[21] == 0, 'boss 1 platform script: not as expected'
+    syms['K6_MASKS'] = cached('b6mask', rom, lambda: sonic.boss6_masks(rom))
     syms['B1_PLTBOX'] = int.from_bytes(sc[2:6], 'little')
     syms['B1_PLTATK'] = int.from_bytes(sc[8:12], 'little')
     syms['B1_PLTS0'] = sc[14] | sc[15] << 8

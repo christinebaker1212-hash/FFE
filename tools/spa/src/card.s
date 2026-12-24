@@ -847,7 +847,17 @@ gc_wait1:   call gc_bgm
             ld a, low(p_scwt0)
             ld [hl+], a
             ld [hl], high(p_scwt0)
-.nw:        ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
+.nw:        ld a, [cur_level]               ; Last Utopia: Plr_LUWaitStart (utopia.s k6l_wait)
+            add a, LVL_BASE
+            cp 12
+            jr nz, .nu
+            ld hl, P_STATE
+            ld a, low(p_far)
+            ld [hl+], a
+            ld [hl], high(p_far)
+            ld a, 20
+            ld [P_3C], a
+.nu:        ld hl, hud_load                 ; the HUD (as the original's: made here, hidden until the play; its
             ld a, OBJB                      ;   frames loaded meanwhile)
             call obj_new
             ld a, [cur_level]               ; Sky Chase: Tails's plane (tails.s)
@@ -944,6 +954,9 @@ gc_play:    call gc_bgm
             jr nz, .pf
             ld a, 1
             ld [CD_OFF], a
+            ld hl, bo_rsv                   ; (but a big boss's)
+            ld a, BOSSB
+            call far_call
             ld a, 4
             ldh [rSVBK], a
             xor a

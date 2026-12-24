@@ -18,7 +18,6 @@ section bank 1, $5340
 bw_top:     jp bw_build                     ; $D340: the step's overlay (SVBK 7)
             jp bw_vbl                       ; $D343: the V-Blank's part (SVBK 7; boss.s, bank BOSSB mapped)
             jp bw_tup                       ; $D346: the tiles' upload (SVBK 7, in a V-Blank; boss.s, BOSSB)
-            jp bw_rnx                       ; $D349: the next row (view.s rw_ev)
 
 ; ---- the step: the overlay for the map at (bw_mx, bw_my) (bw_req: shown), flip bw_flip.
 ; The tiles are made first, for the slot set not on screen (they go up in the next step's V-Blank,
@@ -238,8 +237,22 @@ bw_build:
             jr nz, .gc
             ld a, b
             cp $F0
+            jr nc, .plain
+            ld hl, D_NUM                    ; (an arena cell nearer to palette 1's colour 0, a cell of palette 0:
+            cp [hl]                         ;   palette 1 for it: res.s bw_alt)
             jr c, .tl
-            jr .plain
+            ld a, c
+            and $0F
+            ld a, b
+            jr nz, .tl
+            call bw_alt
+            ld a, b
+            jr nc, .tl
+            ld hl, D_ALTF
+            cp [hl]
+            jr z, .plain
+            ld c, 3
+            jr .tl
 .gc:        ld a, c                         ; (several colours: the row's class for P, BW_RC: none yet, the row
             swap a                          ;   counted now; marked used this step, bit 4)
             and 7
@@ -456,6 +469,7 @@ bw_build:
             jr z, .dead
             ld b, a
             ld a, [hl]                      ; the boss's attribute, tile C; the old ones kept
+.at:        add a, 0
             ld [de], a
             push hl
 .sv:        ld hl, 0                        ; (the list's place: patched)
@@ -476,8 +490,26 @@ bw_build:
             ld [.sv + 2], a
             pop hl
             jr .dead
+.rst:       xor a
+            ld [.at + 1], a
+            ld a, low(.ap)
+            ld [.aj + 1], a
+            ld a, high(.ap)
+            ld [.aj + 2], a
+            jp .ap
 .skp:       call bw_sk1
-            inc hl
+            ld a, [D_GCF]
+            and a
+            jr nz, .skq
+            inc a                           ; (its attribute + 1, this once)
+            ld [.at + 1], a
+            ld a, low(.rst)
+            ld [.aj + 1], a
+            ld a, high(.rst)
+            ld [.aj + 2], a
+            ld a, b
+            jr .lr
+.skq:       inc hl
 .dead:      inc hl                          ; (the attribute)
             ld a, [hl+]
             add a, a
@@ -485,7 +517,7 @@ bw_build:
             inc hl
             inc hl
 .af:        inc c
-            jr .ap
+.aj:        jp .ap
 .fin:       ld a, [.sv + 1]                  ; the records: (the list's end - BW_L0) / 4
 .lsb:       sub low(BW_L0)                  ; (patched as .lsa)
             ld l, a
@@ -581,8 +613,7 @@ bw_cnt:     push bc
             push de
             push hl
             ld a, [bw_stb]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             ld hl, BW_Z
             ld c, 6
             ld a, $FF
@@ -641,8 +672,7 @@ bw_cnt:     push bc
             adc a, h
             ld h, a
             ld a, [D_GR]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             ld a, [hl]
             cp $FF
             jr z, .nx
@@ -663,8 +693,7 @@ bw_cnt:     push bc
             ld e, a
             ld d, high(D_AE)
             ld a, [de]
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             inc e
             ld a, [de]
             add a, l
@@ -690,8 +719,7 @@ bw_cnt:     push bc
             dec b
             jr nz, .ad
 .nx:        ld a, [bw_stb]                  ; (the list's bank)
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             pop bc
             pop hl
             jr .r
@@ -739,8 +767,7 @@ bw_cnt:     push bc
             cp 6
             jr c, .dp
             ld a, [bw_stb]                  ; (the list's bank back)
-            ldh [cur_rb], a
-            ld [MBC5_BANKL], a
+            call bw_map
             pop hl
             pop de
             pop bc
@@ -792,21 +819,4 @@ bw_skip:    ld a, [hd_attr]
             ret
 ; the mirror's entries the boss replaced back in (the list: place, attribute, tile)
 ; the next row (view.s rw_ev, WRAM 7 mapped): its record, its line (none past line 143 or after the last row)
-bw_rnx:     ldh a, [rw_p]
-            add a, 10
-            ldh [rw_p], a
-            ld l, a
-            ldh a, [rw_p + 1]
-            ld h, a
-            ld a, [hl]
-            inc a
-            jr z, .e
-            ldh a, [rw_ln]
-            add a, 8
-            ldh [rw_ln], a
-            cp 143
-            ret c
-.e:         xor a
-            ldh [rw_ln], a
-            ret
 bw_end:

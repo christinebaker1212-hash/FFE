@@ -983,32 +983,43 @@ bw_arm:     ldh a, [rLY]
 .o:         ldh a, [fx_lyc]
             jp set_lyc
 ; the level's start (game.s level_load, far_call): the boss's VRAM slots (the last CW x CH tiles of VRAM bank 1
-; $9000-$97FF: slots 383 down) kept out of the tile cache, nothing shown (the directory's first bytes read
-; into the OAM shadow's free end: oam_init clears it after)
+; $9000-$97FF: slots 383 down, then 511 down) kept out of the tile cache, nothing shown
 bo_lvl:     xor a
             ldh [bo_v], a
             ldh [bo_flp], a
             ldh [bo_shk], a
             ld [bo_shp + 2], a
-            ld a, [lvl_bank]
+; (and at the title card's end, card.s: its pool was slots 384 up) a big boss's further slots: 511 down
+bo_rsv:     ld a, [lvl_bank]
             ld hl, $4F00
-            ld de, OAMBUF + $60
-            ld bc, 13
+            ld de, pt_buf
+            ld bc, 1
             call bo_bcopy
-            ld a, [OAMBUF + $60]
+            ld a, [pt_buf]
             dec a
             ret nz
-            ld a, [OAMBUF + $6C]            ; (the slots: two sets of the most cells of the boss at once)
+            ld a, [lvl_bank]
+            ld hl, $4F0C
+            ld de, pt_buf
+            ld bc, 1
+            call bo_bcopy
+            ld a, [pt_buf]                  ; (the slots: two sets of the most cells of the boss at once)
             add a, a
             ld b, a
+            ldh a, [rSVBK]
+            push af
             ld a, 2
             ldh [rSVBK], a
             ld hl, SLOT_REF + 383
 .r:         ld [hl], $FF
             dec hl
-            dec b
+            ld a, h
+            cp high(SLOT_REF)               ; (slot 255: VRAM bank 0; bank 1's tiles go on at $8FF0)
+            jr nz, .rn
+            ld hl, SLOT_REF + 511
+.rn:        dec b
             jr nz, .r
-            ld a, 1
+            pop af
             ldh [rSVBK], a
             ret
 ; (main.s vbl_isr's, while bo_v is set: bw_vbl, card.s cdv) the hidden BG map whole (view.s map_copy), and the
@@ -1408,10 +1419,12 @@ bo_cam:     ld a, 7                         ; (LoadBossCamera alone: the map as 
             and a
             ld [bw_req], a
             ld a, b
-            rlca
-            and 1
+            and 7                           ; (bits 0-2: Last Utopia's boss's picture as it turns)
+            rlc b
+            rla
             ld [bw_flip], a
-            jr z, .nf
+            rra
+            jr nc, .nf
             ld a, [D_W]                     ; mirrored: 8 W - A
             add a, a
             add a, a
@@ -1646,9 +1659,10 @@ ngp_3A0614: call o_ent
             ld b, OBJ4B
             ld hl, k4_load
             jr z, .far
-            dec a                           ; (Boss5_Load: angel.s)
-            ret nz
+            dec a                           ; (Boss5_Load: angel.s; Boss6_Load: utopia.s)
             ld hl, k5_load
+            jr z, .far
+            ld hl, k6_load
 .far:       ld a, b
             push hl
             push bc
@@ -2365,10 +2379,10 @@ eggface:    xor a
             call os8
             ld a, $39
             call os8
-            ld hl, .main
+            ld hl, eggf_main
             ld a, BOSSB
             call obj_setprg
-.main:      ld a, $38                       ; Eggface_Main
+eggf_main:  ld a, $38                       ; Eggface_Main
             call pg8
             ld e, a
             ld a, $38

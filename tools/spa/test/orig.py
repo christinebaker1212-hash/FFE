@@ -20,7 +20,7 @@ import sys
 from emu import Emu, ram, ROOT
 
 CORE = os.path.join(ROOT, 'build', 'ext', 'beetle-ngp-libretro', 'mednafen_ngp_libretro.so')
-NGC = os.path.join(ROOT, 'roms', 'spa.ngc')
+NGC = os.environ.get('ORIG_NGC') or os.path.join(ROOT, 'roms', 'spa.ngc')      # (a changed copy to force something)
 LVSET = 0x39E1AB - 0x200000                     # sub_39E1AB: LD A, (XIZ+0Ch) / LD (CurLevel), A
 PLAYER = 0x6708                                 # PlayerObject (the port's PL has the same offsets)
 CAMERA = 0x506C                                 # Plane2_PosX, Plane2_PosY (the port: obj.s scam_x, scam_y)
@@ -40,7 +40,7 @@ class Orig:
             b = bytearray(open(NGC, 'rb').read())
             assert b[LVSET:LVSET + 3] == bytes.fromhex('8e0c21')
             b[LVSET:LVSET + 3] = bytes([0x21, level, 0])        # LD A, level / NOP
-            rom = os.path.join(ROOT, 'build', 'spa_lv%d.ngc' % level)
+            rom = os.path.join(ROOT, 'build', 'spa_lv%d%s.ngc' % (level, os.environ.get('ORIG_NGC') and '_' + os.path.basename(NGC)[:-4] or ''))
             if not os.path.exists(rom) or open(rom, 'rb').read() != b:      # (not written again: runs side by side)
                 open(rom + '.tmp%d' % os.getpid(), 'wb').write(b)
                 os.replace(rom + '.tmp%d' % os.getpid(), rom)

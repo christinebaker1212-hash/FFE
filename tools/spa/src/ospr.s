@@ -344,18 +344,68 @@ fc_upload:  ld a, [upq_n]
             ret
 
 ; ---- the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry)
+; The table full last step (sp_end; more sprites than 40): every other step the second half of the requests first, so
+; what does not fit changes (flicker) instead of the same pieces missing (from an object's first request: fc_own)
 spr_objs:   ld a, [sprq_n]
+            ld c, a
             ld hl, SPRQ
+            ld a, [sp_end]
+            cp 160
+            jr c, .all
+            ld a, [g_timer]
+            rra
+            jr nc, .all
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, c
+            and $FE
+            add a, a
+            add a, a
+            add a, low(SPRQ) + 7            ; (request n / 2's palette byte: its object, bits 3-7)
+            ld l, a
+            ld b, [hl]
+.al:        ld a, l
+            cp 8
+            jr c, .al0
+            sub 8
+            ld l, a
+            ld a, [hl]
+            xor b
+            and $F8
+            jr z, .al
+            ld a, l
+            add a, 8
+            ld l, a
+.al0:       ld a, 1
+            ldh [rSVBK], a
+            ld a, l
+            and $F8
+            ld l, low(SPRQ)
+            sub l
+            rrca
+            rrca
+            rrca
+            ld b, a                         ; (its number)
+            push bc
+            ld a, c
+            ld [so_n], a
+            cp b
+            ld a, b
+            call nz, spr_qi
+            pop bc
+            ld c, b
+            ld hl, SPRQ
+.all:       ld a, c
 ; the requests (so_n = A) at HL (one page) into OAM at DE
 spr_q:      and a
             ret z
             ld [so_n], a
+            xor a
+spr_qi:     ld [so_i], a
             ld a, l
             ld [so_qb], a
             ld a, h
             ld [so_qb + 1], a
-            xor a
-            ld [so_i], a
 .r:         ld a, e
             cp 160
             ret nc

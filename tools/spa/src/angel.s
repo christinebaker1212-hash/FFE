@@ -124,6 +124,8 @@ k5_pst:     ld [P_3C], a
 ; the player's states' bodies (ar.s ps_run, in his stage): Plr_ScnWalkInit / WalkToX (10, 11; on their way 12, 13),
 ; Plr_ScnLookUp (14), standing or looking (15)
 k5_plr:     ld a, [P_3C]
+            cp K6P_GRAB                     ; (16 on: Last Utopia's, utopia.s)
+            jp nc, k6_plr
             cp 15
             jr z, .an
             cp 14

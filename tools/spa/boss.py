@@ -31,7 +31,10 @@ DYN_ARENA = {0, 2}                               # (bosses over an arena of seve
                                                 # colour 0 follows the arena under the boss: bow.s bw_col0)
 AREA = {0: (-240, 240, -200, 300), 2: (-160, 160, -296, 32), 5: (130, 500, 0, 200), 6: (-128, 128, -40, 160)}
 MARGIN = {6: 20}                                # (cells beyond the view's sides and below it: the boss leaves it there)
-FREE = {6: ((0xDDC, 1.5),)}                     # (the arena's colours beside colour 0 seen in a boss's edge cells: pal_search)
+FREE = {6: ((0xC00, .1),)}                      # (the arena's colours beside colour 0 seen in a boss's edge cells: pal_search)
+PICK = {6: .4}                                  # (and their weight when a cell takes its palette)
+ALT = {6: (0x000, 0xAAA, 0xFFF)}                # (the colours of palette 0; palette 1 is the same with colour 0 FREE's: a
+                                                # cell of palette 0 over an arena cell nearer it takes 1, bow.s bw_alt)
 
 
 REV8 = bytes(int('{:08b}'.format(v)[::-1], 2) for v in range(256))
@@ -307,9 +310,10 @@ def boss_data(L, li, cell_id):
     else:
         return {}
     NF = b.frames
-    free_cost = plane_sky if li == PLANE_LEVEL else None
+    cell_cost = free_cost = plane_sky if li == PLANE_LEVEL else None
     if bid in FREE:                             # (the arena's other colours at the map's edge)
         free_cost = lambda t: sum(w * min(dist(c, q) for q in t) for c, w in FREE[bid])
+        cell_cost = lambda t: 0 if t == ALT[bid] else sum(PICK[bid] * min(dist(c, q) for q in t) for c, w in FREE[bid])
     allp = range(getattr(b, 'npic', NF))
     for row in [r for f in allp for r in b.image(frame=f)]:                       # (a line its list does not load: the level's plane-1 line)
         for p in row:
@@ -329,7 +333,12 @@ def boss_data(L, li, cell_id):
         pals = [[acol] + list(p) for p in plane_pals(b, NP)]
         deads = [list(p) for p in pals]
     if bid in FREE:
-        pals = [[acol] + list(p) for p in pal_search(b, NP, free_cost, [c for c, _ in FREE[bid]])]
+        alt = FREE[bid][0][0]
+        free_cost = lambda t: 0 if t == ALT[bid] else sum(w * min(dist(c, q) for q in t) for c, w in FREE[bid])
+        pals = [[acol] + list(p) for p in pal_search(b, NP - 1, free_cost)]
+        pals.sort(key=lambda p: tuple(p[1:]) != ALT[bid])
+        assert tuple(pals[0][1:]) == ALT[bid], 'the palette with another colour 0'
+        pals.insert(1, [alt] + pals[0][1:])
         hit = {}                                # (hit: each colour as its lines' lists change it)
         for l in lines:
             for c, d in zip(b.lines[l], b.dead.get(l, b.lines[l])):
@@ -354,6 +363,18 @@ def boss_data(L, li, cell_id):
     # the arena: each area cell in each boss palette (nearest colour of 4), and the area's grid of them
     area = area_keys(L, li, bid)
     keys = sorted(set(area.values()))
+    altn = altf = 0xFF
+    if bid in FREE:                             # (the cells nearer palette 1's colour 0 last, all of it the very last)
+        def alt_key(k):
+            pal, ix = L.pal_of(k), L.gbc_index(k)
+            cs = [pal[i] & 0xFFF for row in ix for i in row]
+            e = [sum(min(dist(c, q) for q in pals[P] if q or not c) for c in cs) for P in (0, 1)]
+            return (e[1] < e[0]) + (set(cs) == {alt})
+        keys.sort(key=lambda k: (alt_key(k), k))
+        ks = [alt_key(k) for k in keys]
+        altn = ks.index(1)
+        altf = ks.index(2) if 2 in ks else 0xFF
+        assert ks.count(2) <= 1
     num = {}
     ent = [bytearray() for _ in range(NP)]
     dyn = bid in DYN_ARENA or li == PLANE_LEVEL
@@ -372,7 +393,9 @@ def boss_data(L, li, cell_id):
             gcnt[m] += area_n[k]
             continue
         for P in range(NP):
-            ent[P] += gb_tile_rows([[min(range(4), key=lambda i: (dist(c, pals[P][i]), i)) for c in row] for row in cols])
+            js = [i for i in range(4) if bid not in FREE or pals[P][i]]     # (the sky's blue never as the black)
+            ent[P] += gb_tile_rows([[min(js if c else range(4), key=lambda i: (dist(c, pals[P][i]), i)) for c in row]
+                                    for row in cols])
     assert len(num) <= 0xF0, len(num)
     gcols = [c for c, _ in gcnt.most_common()]
     cls = {}
@@ -471,9 +494,9 @@ def boss_data(L, li, cell_id):
                 if not any(pxs):
                     continue
                 allpx = [q for px in pxs for q in px]
-                nf = sum(64 - len(px) for px in pxs) if free_cost else 0
-                P = min(range(NP), key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
-                                                     for l, v in allpx) + nf * free_cost(pals[P][1:]) if nf else
+                nf = sum(64 - len(px) for px in pxs) if cell_cost else 0
+                P = min([P for P in range(NP) if P != 1 or bid not in FREE], key=lambda P: (sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]])
+                                                     for l, v in allpx) + nf * cell_cost(pals[P][1:]) if nf else
                                                   sum(dist(b.lines[l][v - 1], pals[P][remap(l, P)[v]]) for l, v in allpx), P))
                 full = all(len(px) == 64 for px in pxs)
                 tl = []
@@ -569,7 +592,7 @@ def boss_data(L, li, cell_id):
             v = rgb555(c)
             pb += bytes([v & 255, v >> 8])
     out['dir'] = dict(W=W, H=H, CW=CW, CH=CH, A=b.ax, C=b.cy, K=K, NP=NP, SR=SR, pals=bytes(pb),
-                      nl=len(lines), nae=len(num), bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH,
+                      nl=len(lines), nae=len(num), altn=altn, altf=altf, bid=bid, nmax=nmax, gx0=gx0, gy0=gy0, GW=GW, GH=GH,
                       own=bytes(16 + l & 255 for l in plines), flips=flips, frames=NF, share=share, nsq=nsq, psz=psz)
     return out
 
