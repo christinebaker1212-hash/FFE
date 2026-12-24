@@ -294,6 +294,10 @@ the owner's ROM byte for byte.
   before it (a switch's 3 px plate on the floor was not stood on). `convert.py priority`: a foreground cell with a few
   pixels on colour 0 had no BG priority at all, so platforms showed over walls; now it has, unless half its pixels are.
   `objs.s sp_ovf`: an object wider than 10 sprites takes turns with itself (it lost its end for good).
+- The SEGA voice (2026-12-24; SegaScr_PlaySnd, WAVE_OUT): the owner's 13024 samples (8-bit, 8000 Hz) on the wave
+  channel, 4 bits with a volume a block of 31 samples (NR50): `voice.py`, `voice.s` (bank 252), played with the
+  interrupts off while the screen stands still; keys and steps counted meanwhile. Recorded in SameBoy: correlation
+  0.90-0.94 with the original's samples along the whole of it.
 - Crushing (2026-12-24; CheckBGDeath): walls or solid objects pushing into Sonic from both sides, or from above and
   below, kill him: `tails.s bg_death` (death 2, then `plr.s death_chk`). The terrain alone can do it in 0-6 % of a
   level's 32 px blocks: worked out at build time (`crush.py`, a bit a block at $7000 of the level's header bank), so the
@@ -453,7 +457,6 @@ changes, matched at an offset of 188 frames):
   pictures' tiles, the program in another WRAM bank, the map at $9C00), then only a switch in the black step.
   The music's first sound frame takes over a frame of CPU (seen with the sampler), so the step after it takes 3
   frames: pointing and PRESS a frame late. To look at: the driver's song start (also a lag source in levels).
-Next: the demo (DemoKeys), the SEGA voice.
 
 ### The zone title card (Game_TitleCard / ShowTitleCard; card.py, src/card.s in bank CARDB = 14)
 The NGPC draws the card on plane 1 (in front) over plane 2 at the player's start: white, the silhouette (a
@@ -991,7 +994,7 @@ checked off with what was done.
 5. [ ] Every "later" / unfinished item, level by level from NSI 1: the single-step comparison's tabled items
    (object pool, SP 2's straight Spiny shot, the death a step early), water (SP 2, AR), the objects still to port,
    ring scatter [x], shield / invincibility visuals [x] (the shoes have none), the title's load (8 frames for 2), the card's Sonic after a
-   reload, the last lag in bomb bends, the SEGA voice, the intro, saves / CONTINUE / options kept, the rooms (Trial,
+   reload, the last lag in bomb bends, the intro, saves / CONTINUE / options kept, the rooms (Trial,
    Puzzle Build / View / Initialize, Ranking), the Game Option's SPECIAL STAGE.
 6. [x] A playable Super Sonic. The NGPC game has Super Sonic only in Chaotic Space (flying) and in the scene before it
    (SonicTurnSuper / Boss6_SupRise); the rules for playing as him are Sonic 2's, on this game's own pieces

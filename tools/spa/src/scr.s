@@ -978,7 +978,7 @@ fade:       ld [sv_t], a
 ; pressed since the last step (JoypadPress)
 scr_step:   call scr_frame
 scr_step1:  call scr_frame
-            ldh a, [pad]
+scr_key1:   ldh a, [pad]
             ld hl, sv_pp
             ld b, [hl]
             ld [hl], a
@@ -999,6 +999,8 @@ scr_step1:  call scr_frame
             pop bc
 .x:         ld a, [sv_sp]
             ret
+scr_keys:   call read_pad                   ; (the SEGA screen's voice: voice.s)
+            jr scr_key1
 ; A steps, the tick each
 scr_steps:  push af
             call scr_tick
@@ -1082,7 +1084,17 @@ scr_title:  ld sp, $C800
             jr c, .bl
             xor a
             call scr_pst
-            ld a, 90
+            call scr_step                   ; (the last colours up)
+            and $30
+            jr nz, .sk1
+            ld a, SCR_BANK                  ; (far_call comes back to it)
+            ldh [hbank], a
+            ld hl, vo_play                  ; SegaScr_PlaySnd: the voice (voice.s), the steps' first part
+            ld a, VOICEB
+            call far_call
+            jr c, .sk1
+            ld a, 89
+            sub b
 .w:         push af
             call scr_step
             ld a, [sv_sp]
@@ -1094,6 +1106,7 @@ scr_title:  ld sp, $C800
             call fade_out
             jp t_anim
 .sk:        pop af
+.sk1:
             ld a, 1
             jp sw_title
 

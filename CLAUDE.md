@@ -191,7 +191,7 @@ work remaining, scope and plan. Commit and push it with the work.
   loads behind black with the display on (no white frames); a stack overrun and a V-Blank DMA overrun
   fixed; screen data in banks 256+ (8 MB ROM). Next: the rooms' screens (Trial, Duel, puzzle Build /
   View / Initialize), saves, then results / title cards / pause / game over, bosses, special stages,
-  ending, intro animation, SEGA voice, demo play. Checklist: `docs/spa-plan.md`.
+  ending, intro animation, demo play. Checklist: `docs/spa-plan.md`.
   Then (2026-12-01, decomp in use): the NSI boss in play (its map composited into the background from WRAM 7;
   hits, hammer, defeat, escape), the camera's InitCamera limits, Plr_LockScrX; the end-of-act capsule (its
   body and dome panels drawn into the background at build time, switch / base as sprites; opens, bursts,
@@ -335,7 +335,8 @@ work remaining, scope and plan. Commit and push it with the work.
   (src/ar.s, src/ga.s) and Sonic's states there, paths identical to the NGPC's: every level's object list is complete but
   GA 2's scene (with boss 5). Fixed with them on every level: solid objects' tops tested before the ground (coll.s
   chk4), platforms showing over walls (convert.py priority), wide objects cut at 10 sprites (objs.s sp_ovf), ring colours.
-  Next in item 5: the rest of docs/spa-plan.md "Work list" (CC's updaters, title / card loads, SEGA voice, intro, saves,
+  Then: Sonic crushed between walls / machines as the NGPC's (crush.py, tails.s bg_death), the SEGA voice (voice.py, src/voice.s).
+  Next in item 5: the rest of docs/spa-plan.md "Work list" (title / card loads, intro, saves,
   rooms), lag (Sky Chase, GA 2), then items 8 and 9.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

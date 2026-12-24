@@ -50,6 +50,7 @@ import card                                 # noqa: E402
 import results                              # noqa: E402
 import sstage                               # noqa: E402
 import crush                                # noqa: E402
+import voice                                # noqa: E402
 
 LVL_BANK0 = 16
 SS_BANK0 = 300                                   # the special stage's tube and scripts (sstage.py): banks 300-383
@@ -64,6 +65,7 @@ BOSSB = 15                                       # the bosses' code (boss.s); bo
 CARDB = 14                                       # the title cards (card.s)
 SS2B = 255                                       # the special stage's objects (ss2.s)
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
+VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
 RING_TILES = 0x042442                             # RingTileData: 4 frames of 4 tiles
@@ -1281,7 +1283,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1338,7 +1340,7 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= OBJ3B, 'the low banks: %d' % nxt
+    assert nxt <= VOICEB, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     src += sdata + 'section bank SCR_BANK, scr_code_end\n' + stabs
     syms['SCR_BANK'] = scr_bank
@@ -1350,6 +1352,8 @@ def main():
     syms['SS2B'] = SS2B
     syms['OBJ2B'] = OBJ2B
     syms['OBJ3B'] = OBJ3B
+    syms['VOICEB'] = VOICEB
+    syms['VO_DATA'], syms['VO_N'] = voice.blocks(rom)
     syms.update(cc_tabs(rom))
     syms['AR_DNUM'] = rom.b[0x19DBAF:0x19DBAF + 12]                  # DrownNumSprOfs (ar.s)
     syms['AR_SWING'] = rom.b[0x1DA01D:0x1DA01D + 29]                 # Obj3E_Swing: the swinging platform's angles
