@@ -25,7 +25,9 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
         elif re.match(r'^w\d+$',w): p.tick(int(w[1:]),True)
         elif w.startswith('wr:'):
             a,v=w[3:].split('='); 
-            for i,x in enumerate(bytes.fromhex(v)): p.memory[int(a,16)+i]=x
+            for i,x in enumerate(bytes.fromhex(v)):
+                if 0xd000<=int(a,16)+i<0xe000 and rom.endswith('gbc'): p.memory[1,int(a,16)+i]=x
+                else: p.memory[int(a,16)+i]=x
         elif w.startswith('call:'):      # call:ADDR[,b=..,c=..,a=..]  a routine of bank 0, from WRAM
             f=w[5:].split(','); r=dict((x.split('=')[0],int(x.split('=')[1],16)) for x in f[1:]); a=int(f[0],16); R=p.register_file
             code=bytes([0,0xfb,0xf5,0xc5,0xd5,0xe5]); 

@@ -192,7 +192,7 @@
 おともだち　の　なまえは?=Friend's name?
 げんざいのフロア=Present~Floor
 しんがた　ずかん　モード/ふるい　　ずかん　モード/アイウエオ　　　　モード=New Encyclopedia/Old Encyclopedia/Alphabetical Mode
-しゅるいべつ　モード/アイウエオ　　モード=By Category/Alphabetical Mode
+しゅるいべつ　モード/アイウエオ　　モード=By Category/Alphabetical
 モバイルスタジアム=Mobile Stadium
 あなたの　あいさつです=_
 どうぐポケット=Item Pocket
@@ -310,3 +310,5 @@
 ゲームフリーク=GAME FREAK
 [crystal 48a90-48ab0]
 いまおしえる/あとでおしえる=Now/Later
+[crystal 11d78f-11d794]
+ポケモン=Pokémon

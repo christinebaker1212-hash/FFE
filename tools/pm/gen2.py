@@ -819,20 +819,42 @@ Num:
             s.put(o,t+bytes(room-len(t)),'days')
             for (a,_),z in zip(L,at):
                 q=[bank+m.start() for m in re.finditer(re.escape(b'\x44'+w(adr(a))+b'\0\x90'),d[bank:bank+0x4000])]; assert len(q)==1,(hex(a),q); s.put(q[0]+1,w(adr(z)),'days')
+    def species(s,i,D):
+        return D[T.chars(s.src[(0x5341a if s.c else 0x53a09)+5*i-5:][:5]+b'\x50',0,s.C)[0]]
     def easychat(s):
         if not s.c: return
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/easychat.txt')) if l.strip() and l[0]!='#' or l[:2] in('==',))
-        o=0x11d805; k=0
+        o=0x11d805; k=0; W=[]
         while s.src[o+6]<8 and s.src[o+7]==0 and k<747:
             ja=''.join(s.C.get(x) or T.D[x] for x in s.src[o:o+5] if x!=0x50); en=D[ja]; assert len(en)<=13,en
-            s.put(o,s.ref2(s.menu(en),cU)+b'\x50\x50','greeting word'); o+=8; k+=1
+            W.append((o,en)); o+=8; k+=1
+        # alphabetical order: 26 letters and one group for the rest; each word holds twice its place in the order
+        group=lambda w: ord(w[0].upper())-65 if w[0].isalpha() else 26
+        order=sorted(W,key=lambda w:(group(w[1]),w[1].lower(),w[0])); count=[0]*45
+        for i,(o,en) in enumerate(order):
+            count[group(en)]+=1; s.put(o,s.ref2(s.menu(en),cU)+b'\x50\x50'+bytes([2*i&255,2*i>>8]),'greeting word')
+        t=b''; n=0
+        for c in count: t+=bytes([2*n&255,2*n>>8,c,0]); n+=c
+        s.put(0x11ef79,t,'greeting words by letter')
+        assert [s.src[0x11ef5d+2*i] for i in range(2)]==[18,36]
+        s.put(0x11ef5d,bytes(x for i in range(14) for x in(s.src[0x11ef5d+2*i],(s.src[0x11ef5d+2*i]-1)//7)),'pages of the greeting words')
+        s.put(0x11cf30,b'\x4e'.join(enc.plain(' '.join(r)) for r in('ABCDEFGHI','JKLMNOPQR','STUVWXYZ?')).ljust(59,b'\x50')+b'\x50','letters of the greeting words')
+        # the Pokémon under each letter
+        N=json.load(open(PM('names.json')))['pokemon_localized' if s.loc else 'pokemon']; N=dict(N); L=[[] for _ in range(27)]
+        for i in sorted(range(1,252),key=lambda i:s.species(i,N).lower()): L[group(s.species(i,N))].append(i)
+        a=0x550f; ptr=[]; out=b''
+        for i in range(45):
+            if i<27 and L[i]: ptr.append(a+len(out)); out+=bytes(L[i])+b'\xff'
+            else: ptr.append(None)
+        if None in ptr[:27] or 1: ptr=[x if x else a+len(out)-1 for x in ptr]
+        assert len(out)<=0x5635-0x550f; s.put(0x11d4b5,b''.join(bytes([x&255,x>>8]) for x in ptr)+out,'Pokémon by letter')
         assert k==747
     KEYS=['ABCDE FGHIJ KLM !','NOPQR STUVW XYZ ?',"01234 56789 é.,-'",'♂♀():  ;/&+% *"×¥ ']
     def keyboards(s):
         d=s.src; U=['ABCDE FGHIJ KLM !','NOPQR STUVW XYZ ?',"01234 56789 é.,-'",'()/:; &+%*" ♂♀×¥ ']; V=['ABCDE FGHIJ KLMNO.','PQRST UVWXY Z?!-,\'','01234 56789 é():;/','♂♀×¥" &+%*         ']
         low=lambda K: [k.lower() if i<2 else k for i,k in enumerate(K)]
         for first,K,w in((bytes.fromhex('b1b2b3b4b57fc5c6'),U,17),(bytes.fromhex('b1b2b3b4b57fb6b7'),V,18)):
-            r=[m.start() for m in re.finditer(re.escape(first),d)]; assert r,first
+            r=[m.start() for m in re.finditer(re.escape(first),d) if m.start()!=0x11cf30]; assert r,first      # (that one: the letters of the greeting words)
             for o in r:
                 for q,k,t in((o,low(K),'ABC'),(o+5*w,K,'abc')):
                     rows=k[:4]+[t.ljust(6)+'Fix'.ljust(6)+'Done']

@@ -23,10 +23,13 @@ class Layout:
             if not l.strip(): continue
             m=re.match(r'\{([\w,]+)\} (?=help)',l)
             if m: l=l[m.end():]
-            t=l.split()
+            t=l.split(); own_asm=None
+            if t[1]=='asm' and t[0][0]=='{': own_asm=build.game in t[0][1:-1].split(','); t=t[1:]
             if m and build.game not in m[1].split(','): cur=[]; continue
             if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur); s.own=getattr(s,'own',set())|({t[2]} if m and m[1]=='crystal' else set())      # {crystal} help: its own addresses
-            elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
+            elif t[0]=='asm':          # {crystal} asm: its own addresses
+                cur=[]
+                if own_asm is not False: s.items.append((n,'ownasm' if own_asm else 'asm',t[1],t[2],cur))
             elif t[0]=='pos' or t[0][0]=='{' and t[1]=='pos':          # {games} pos BANK:ADDRESS ROW COLUMN [row column before]: place of the string drawn by the call there
                 g=t[0][1:-1].split(',') if t[0][0]=='{' else ['gold','silver']; t=t[t.index('pos'):]
                 if build.game in g: s.place_string(n,t[1],int(t[2]),int(t[3]))
@@ -76,6 +79,8 @@ class Layout:
                     old=bytes.fromhex(it[3]); r=[i for i in range(len(B.src)) if B.src.startswith(old,i)] if B.game not in('red','gold') else [b*0x4000+(x&0x3fff) if b else x]
                     r=[i for i in r if i//0x4000==b or len(r)==1]; assert len(r)==1,('raw',len(r)); B.put(r[0],bytes.fromhex(it[4]),'layout %d'%n,old); continue
                 dummy={k:0x4000 for k in s.helps}
+                if kind=='ownasm':
+                    o=b*0x4000-0x4000+x; todo.append((n,o,'\n'.join(syntax(l) for l in it[4]),s.place(it[3])[1]-x)); s.raw=getattr(s,'raw',set())|{n}; continue
                 if kind=='asm':
                     b2,y=s.place(it[3]); room=y-x
                     try: o=B.find(b,x,24)
@@ -134,7 +139,7 @@ class Layout:
             src[k]='\n'.join(l if '[' in l and re.search(r'\[\w+:\w+\]',l) else syntax(l) for l in lines)
         for n,o,what,room in s.todo:          # new versions of whole routines: what is left over is free
             if room is not None:
-                c,_=asm.assemble(s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
+                c,_=asm.assemble(what if n in getattr(s,'raw',()) else s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
                 B.put(o,c+bytes(room-len(c)),'layout %d'%n); B.free(o+len(c),room-len(c))
         used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
         for k in src:

@@ -957,3 +957,344 @@ end
 {crystal} pos 40:7078 13 1
 {crystal} 46:713a db 40 ; db 0a ; db 0a ; db 11 ; db 11 => db 40 ; db 0a ; db 0a ; db 11 ; db 13
 {crystal} 46:70a9 ld hl,ce9f ; ld bc,0808 => ld hl,ce9f ; ld bc,080a
+
+# --- Crystal: greetings put together from words: one word to a row, the message in a box of six rows
+{crystal} help 47 Walk
+ ld a,[hl]
+ push hl
+ ld h,00
+ ld l,a
+ add hl,hl
+ add hl,hl
+ add hl,de
+ ldh a,[ffa9]
+ bit 6,a
+ jr nz,.got
+ inc hl
+ bit 4,a
+ jr nz,.got
+ inc hl
+ bit 7,a
+ jr nz,.got
+ inc hl
+ bit 5,a
+ jr nz,.got
+.no:
+ pop hl
+ ret
+.got:
+ ld a,[hl]
+ cp a,ff
+ jr z,.no
+ pop hl
+ ld [hl],a
+ ret
+end
+{crystal} help 47 WordCursor
+ cp a,d
+ push af
+ push hl
+ push de
+ ld a,27
+ jr c,.s
+ dec a
+.s:
+ call 3ac9
+ pop de
+ pop hl
+ pop af
+ sla a
+ jp 50d5
+end
+{crystal} help 47 LetterChosen
+ cp a,2d
+ jp nc,4e26
+ ld hl,c6a8
+ ld b,00
+ ld c,a
+ add hl,bc
+ add hl,bc
+ ld a,[hl]
+ and a,a
+ ret z
+ jp 4e49
+end
+{crystal} help 47 SlotTable
+ db ff ff 01 ff
+ db 00 ff 02 ff
+ db 01 ff 03 ff
+ db 02 ff 04 ff
+ db 03 ff 05 ff
+ db 04 ff 06 ff
+ db 05 07 ff ff
+ db 05 08 ff 06
+ db 05 ff ff 07
+end
+{crystal} help 47 KindTable
+ db ff 01 02 ff
+ db ff ff 03 00
+ db 00 03 04 ff
+ db 01 ff 05 02
+ db 02 05 06 ff
+ db 03 ff 07 04
+ db 04 07 08 ff
+ db 05 ff 09 06
+ db 06 09 0a ff
+ db 07 ff 0b 08
+ db 08 0b 0c ff
+ db 09 ff 0d 0a
+ db 0a 0d 0e ff
+ db 0b ff 10 0c
+ db 0c ff 0f ff
+ db 0e 10 ff ff
+ db 0e 11 ff 0f
+ db 0d ff ff 10
+end
+{crystal} help 7b WordsTalk
+ ld de,c5a5
+ ld a,01
+ jp WordsGo
+end
+{crystal} help 7b WordsShow
+ xor a,a
+ jp WordsGo
+end
+{crystal} help 7b WordsGo
+ ld [c632],a
+ ld h,d
+ ld l,e
+ ld a,06
+ ld [c633],a
+ ld a,h
+ sub a,c4
+ ld d,a
+ ld a,l
+ sub a,a0
+ ld e,a
+ jr nc,.col
+ dec d
+.col:
+ ld a,e
+ sub a,14
+ ld e,a
+ jr nc,.col
+ dec d
+ bit 7,d
+ jr z,.col
+ cpl
+ ld d,a
+ ld a,[c632]
+ cpl
+ inc a
+ add a,d
+ ld [c634],a
+ ld [c635],a
+ ld a,l
+ ld [c636],a
+ ld a,h
+ ld [c637],a
+ xor a,a
+ ld [c638],a
+.word:
+ ld a,[bc]
+ inc bc
+ ld e,a
+ ld a,[bc]
+ inc bc
+ ld d,a
+ or a,e
+ jr z,.next
+ ld a,d
+ and a,e
+ inc a
+ jr z,.next
+ push bc
+ push hl
+ ld a,47
+ ld hl,4110
+ db cf
+ ld hl,c61c
+ call 1057
+ ld a,c
+ sub a,1c
+ ld b,a
+ pop hl
+ call .put
+ pop bc
+.next:
+ ld a,[c633]
+ dec a
+ ld [c633],a
+ jr nz,.word
+ ret
+.put:
+ ld a,[c634]
+ ld d,a
+ ld a,[c635]
+ cp a,d
+ ld c,a
+ jr z,.letters
+ ld a,[c61c]
+ cp a,e6
+ jr z,.close
+ cp a,e7
+ jr z,.close
+ cp a,e8
+ jr z,.close
+ cp a,b8
+ jr z,.close
+ cp a,b6
+ jr nz,.space
+ ld a,b
+ cp a,02
+ jr nz,.space
+.close:
+ ld a,c
+ cp a,b
+ jr c,.row
+ jr .letters
+.space:
+ ld a,c
+ cp a,b
+ jr c,.row
+ jr z,.row
+ dec c
+ inc hl
+.letters:
+ ld a,c
+ sub a,b
+ ld [c635],a
+ ld de,c61c
+.l:
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[c632]
+ and a,a
+ call nz,3109
+ dec b
+ jr nz,.l
+ ret
+.row:
+ ld a,[c634]
+ ld c,a
+ ld a,[c636]
+ ld l,a
+ ld a,[c637]
+ ld h,a
+ ld a,[c632]
+ and a,a
+ jr z,.down
+ ld a,[c638]
+ cp a,03
+ jr nc,.scroll
+ inc a
+ ld [c638],a
+.down:
+ ld de,0014
+ add hl,de
+ ld a,l
+ ld [c636],a
+ ld a,h
+ ld [c637],a
+ jr .letters
+.scroll:
+ push hl
+ push bc
+ ld c,3c
+ call 0468
+ ld hl,c5b9
+ ld de,c5a5
+ ld bc,003a
+ call 2ff2
+ ld hl,c5e1
+ ld bc,0012
+ ld a,7f
+ call 300d
+ pop bc
+ pop hl
+ jr .letters
+end
+{crystal} 47:407c ld l,e ; ld h,d ; push hl ; ld a,03 ; push af ; ld a,[bc] => ld a,7b ; ld hl,WordsShow ; db cf ; ret
+{crystal} 47:40b3 ld hl,c618 ; ld a,00 ; ld [hl+],a ; push de => ld a,7b ; ld hl,WordsTalk ; db cf ; ret
+{crystal} 47:4f71 db 00 ; db 00 ; db 14 ; db 06 ; db 00 ; db 0e ; db 14 ; db 04 ; db 00 ; db 06 ; db 14 ; db 0a ; db 00 ; db 0c ; db 14 ; db 06 => db 00 ; db 00 ; db 14 ; db 08 ; db 00 ; db 0e ; db 14 ; db 04 ; db 00 ; db 08 ; db 14 ; db 09 ; db 00 ; db 0c ; db 14 ; db 06
+{crystal} 47:4f81 db 0e ; db 07 ; db 06 ; db 05 => db 0e ; db 08 ; db 06 ; db 04
+{crystal} 47:422e ld a,7f ; ld hl,c518 ; ld bc,00f0 => ld a,7f ; ld hl,c540 ; ld bc,00c8
+{crystal} 47:4382 ld hl,c52d => ld hl,c541
+{crystal} 47:4475 ld a,01 ; ld hl,ce45 ; ld bc,00a0 => ld a,01 ; ld hl,ce6d ; ld bc,0078
+{crystal} 47:45cf ld a,02 ; ld hl,ce45 ; ld bc,00c8 => ld a,02 ; ld hl,ce6d ; ld bc,00a0
+{crystal} 47:4d61 ld a,02 ; ld hl,ce45 ; ld bc,0078 => ld a,02 ; ld hl,ce6d ; ld bc,0050
+{crystal} 47:43b9 ld de,ffa9 ; ld a,[de] ; and a,40 ; jr nz,4433 => ld de,SlotTable ; jp Walk ; nop ; nop
+{crystal} 47:4405 ld de,c4c9 => ld de,c4b5
+{crystal} 47:450e ld de,ffa9 ; ld a,[de] ; and a,40 ; jr nz,456c => ld de,KindTable ; jp Walk ; nop ; nop
+{crystal} asm 47:43c1 47:43d1
+end
+{crystal} asm 47:4433 47:445a
+end
+{crystal} asm 47:4516 47:4526
+end
+{crystal} asm 47:456c 47:45a5
+end
+{crystal} 47:45f1 db 2d ; db c5 ; db 33 ; db c5 ; db 39 ; db c5 ; db 55 ; db c5 ; db 5b ; db c5 ; db 61 ; db c5 ; db 7d ; db c5 ; db 83 ; db c5 => db 42 ; db c5 ; db 4c ; db c5 ; db 56 ; db c5 ; db 60 ; db c5 ; db 6a ; db c5 ; db 74 ; db c5 ; db 7e ; db c5 ; db 88 ; db c5
+{crystal} 47:4601 db 89 ; db c5 ; db a5 ; db c5 ; db ab ; db c5 ; db b1 ; db c5 ; db cd ; db c5 ; db d3 ; db c5 ; db d9 ; db c5 => db 92 ; db c5 ; db 9c ; db c5 ; db a6 ; db c5 ; db b0 ; db c5 ; db ba ; db c5 ; db c4 ; db c5 ; db ce ; db c5
+{crystal} 47:51bf db 0d ; db 1a ; db 3d ; db 1a ; db 6d ; db 1a ; db 0d ; db 2a ; db 3d ; db 2a ; db 6d ; db 2a ; db 0d ; db 8a ; db 3d ; db 8a => db 10 ; db 18 ; db 10 ; db 20 ; db 10 ; db 28 ; db 10 ; db 30 ; db 10 ; db 38 ; db 10 ; db 40 ; db 0d ; db 8a ; db 3d ; db 8a
+{crystal} 47:51d1 db 0d ; db 42 ; db 3d ; db 42 ; db 6d ; db 42 ; db 0d ; db 52 ; db 3d ; db 52 ; db 6d ; db 52 ; db 0d ; db 62 ; db 3d ; db 62 => db 10 ; db 50 ; db 60 ; db 50 ; db 10 ; db 58 ; db 60 ; db 58 ; db 10 ; db 60 ; db 60 ; db 60 ; db 10 ; db 68 ; db 60 ; db 68
+{crystal} 47:51e1 db 6d ; db 62 ; db 0d ; db 72 ; db 3d ; db 72 ; db 6d ; db 72 ; db 0d ; db 82 ; db 3d ; db 82 ; db 6d ; db 82 ; db 0d ; db 92 => db 10 ; db 70 ; db 60 ; db 70 ; db 10 ; db 78 ; db 60 ; db 78 ; db 10 ; db 80 ; db 60 ; db 80 ; db 10 ; db 88 ; db 0d ; db 92
+{crystal} 47:5094 ld a,[cd14] ; sla a ; ld hl,51bf ; ld e,01 ; jr 50d5 => ld a,[cd14] ; ld hl,51bf ; ld de,0601 ; jp WordCursor
+{crystal} 47:50a0 ld a,[cd15] ; sla a ; ld hl,51d1 ; ld e,02 ; jr 50d5 => ld a,[cd15] ; ld hl,51d1 ; ld de,0f02 ; jp WordCursor
+{crystal} 47:493d db c9 ; db c4 ; db cf ; db c4 ; db d5 ; db c4 ; db f1 ; db c4 ; db f7 ; db c4 ; db fd ; db c4 => db b6 ; db c4 ; db ca ; db c4 ; db de ; db c4 ; db f2 ; db c4 ; db 06 ; db c5 ; db 1a ; db c5
+{crystal} 47:4924 ld a,05 ; ld c,a ; ld a,7f ; ld [hl+],a ; dec c ; jr nz,4929 ; dec hl => ld a,0d ; ld c,a ; ld a,7f ; ld [hl+],a ; dec c ; jr nz,4929 ; dec hl
+{crystal} 47:492e ld bc,ffec ; add hl,bc ; ld a,05 ; ld c,a => pop hl ; ret ; nop ; nop ; nop ; nop ; nop
+{crystal} 47:480b db 42 ; db c5 ; db 48 ; db c5 ; db 4e ; db c5 ; db 6a ; db c5 ; db 70 ; db c5 ; db 76 ; db c5 ; db 92 ; db c5 ; db 98 ; db c5 => db 56 ; db c5 ; db 6a ; db c5 ; db 7e ; db c5 ; db 92 ; db c5 ; db a6 ; db c5 ; db ba ; db c5 ; db ce ; db c5 ; db ff ; db ff
+{crystal} 47:5255 db 10 ; db 50 ; db 40 ; db 50 ; db 70 ; db 50 ; db 10 ; db 60 ; db 40 ; db 60 ; db 70 ; db 60 ; db 10 ; db 70 => db 10 ; db 58 ; db 10 ; db 60 ; db 10 ; db 68 ; db 10 ; db 70 ; db 10 ; db 78 ; db 10 ; db 80 ; db 10 ; db 88
+{crystal} 47:526d db 80 ; db 50 ; db 80 ; db 60 => db 80 ; db 58 ; db 80 ; db 60
+{crystal} 47:464b sub a,0c => sub a,07
+{crystal} 47:4655 ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
+{crystal} 47:46bf ld a,[hl] ; cp a,03 ; jr c,46c8 ; sub a,03 => ld a,[hl] ; cp a,01 ; jr c,46c8 ; sub a,01
+{crystal} 47:46c8 ld a,[cd1a] ; sub a,03 => ld a,[cd1a] ; sub a,01
+{crystal} 47:46d3 ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
+{crystal} 47:46de ld a,[cd1a] ; add a,03 => ld a,[cd1a] ; add a,01
+{crystal} 47:46e8 ld a,[cd1c] ; ld b,a ; ld a,[cd1a] ; add a,[hl] ; add a,03 => ld a,[cd1c] ; ld b,a ; ld a,[cd1a] ; add a,[hl] ; add a,01
+{crystal} 47:46f4 ld a,[hl] ; cp a,09 ; jr nc,46d3 ; add a,03 => ld a,[hl] ; cp a,06 ; jr nc,46d3 ; add a,01
+{crystal} 47:46fd ld a,[hl] ; and a,a ; ret z => jp 4646
+{crystal} 47:470c ld a,[cd1c] => jp 4655
+{crystal} 47:4756 ld c,0c => ld c,07
+{crystal} 47:484c ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
+{crystal} 47:4877 ld c,07 => ld c,09
+{crystal} 47:4949 ld a,08 ; ld hl,c52e => ld a,07 ; ld hl,c555
+{crystal} 47:4952 ld bc,0011 => ld bc,0012
+{crystal} 47:4e70 db ff ; db 01 ; db 05 ; db ff ; db ff ; db 02 ; db 06 ; db 00 ; db ff ; db 03 ; db 07 ; db 01 ; db ff ; db 04 ; db 08 ; db 02 => db ff ; db 01 ; db 09 ; db ff ; db ff ; db 02 ; db 0a ; db 00 ; db ff ; db 03 ; db 0b ; db 01 ; db ff ; db 04 ; db 0c ; db 02
+{crystal} 47:4e80 db ff ; db 14 ; db 09 ; db 03 ; db 00 ; db 06 ; db 0a ; db ff ; db 01 ; db 07 ; db 0b ; db 05 ; db 02 ; db 08 ; db 0c ; db 06 => db ff ; db 05 ; db 0d ; db 03 ; db ff ; db 06 ; db 0e ; db 04 ; db ff ; db 07 ; db 0f ; db 05 ; db ff ; db 08 ; db 10 ; db 06
+{crystal} 47:4e90 db 03 ; db 09 ; db 0d ; db 07 ; db 04 ; db 19 ; db 0e ; db 08 ; db 05 ; db 0b ; db 0f ; db ff ; db 06 ; db 0c ; db 10 ; db 0a => db ff ; db ff ; db 11 ; db 07 ; db 00 ; db 0a ; db 12 ; db ff ; db 01 ; db 0b ; db 13 ; db 09 ; db 02 ; db 0c ; db 14 ; db 0a
+{crystal} 47:4ea0 db 07 ; db 0d ; db 11 ; db 0b ; db 08 ; db 0e ; db 12 ; db 0c ; db 09 ; db 1e ; db 13 ; db 0d ; db 0a ; db 10 ; db 2d ; db ff => db 03 ; db 0d ; db 15 ; db 0b ; db 04 ; db 0e ; db 16 ; db 0c ; db 05 ; db 0f ; db 17 ; db 0d ; db 06 ; db 10 ; db 18 ; db 0e
+{crystal} 47:4eb0 db 0b ; db 11 ; db 2d ; db 0f ; db 0c ; db 12 ; db 2d ; db 10 ; db 0d ; db 13 ; db 2d ; db 11 ; db 0e ; db 26 ; db 2d ; db 12 => db 07 ; db 11 ; db 19 ; db 0f ; db 08 ; db ff ; db 1a ; db 10 ; db 09 ; db 13 ; db 2d ; db ff ; db 0a ; db 14 ; db 2d ; db 12
+{crystal} 47:4ec0 db ff ; db 15 ; db 19 ; db 04 ; db ff ; db 16 ; db 1a ; db 14 ; db ff ; db 17 ; db 1b ; db 15 ; db ff ; db 18 ; db 1c ; db 16 => db 0b ; db 15 ; db 2d ; db 13 ; db 0c ; db 16 ; db 2e ; db 14 ; db 0d ; db 17 ; db 2e ; db 15 ; db 0e ; db 18 ; db 2e ; db 16
+{crystal} 47:4ed0 db ff ; db 23 ; db 1d ; db 17 ; db 14 ; db 1a ; db 1e ; db 09 ; db 15 ; db 1b ; db 1f ; db 19 ; db 16 ; db 1c ; db 20 ; db 1a => db 0f ; db 19 ; db 2f ; db 17 ; db 10 ; db 1a ; db 2f ; db 18 ; db 11 ; db ff ; db 2f ; db 19 ; db ff ; db ff ; db ff ; db ff
+{crystal} 47:4ee0 db 17 ; db 1d ; db 21 ; db 1b ; db 18 ; db 2b ; db 22 ; db 1c ; db 19 ; db 1f ; db 26 ; db 0e ; db 1a ; db 20 ; db 27 ; db 1e => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
+{crystal} 47:4ef0 db 1b ; db 21 ; db 28 ; db 1f ; db 1c ; db 22 ; db 29 ; db 20 ; db 1d ; db 2c ; db 2a ; db 21 ; db ff ; db 24 ; db 2b ; db 18 => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
+{crystal} 47:4f00 db ff ; db 25 ; db 2b ; db 23 ; db ff ; db ff ; db 2b ; db 24 ; db 1e ; db 27 ; db 2e ; db 13 ; db 1f ; db 28 ; db 2e ; db 26 => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
+{crystal} 47:4f10 db 20 ; db 29 ; db 2e ; db 27 ; db 21 ; db 2a ; db 2e ; db 28 ; db 22 ; db ff ; db 2e ; db 29 ; db 23 ; db ff ; db 2c ; db 1d => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
+{crystal} 47:4f20 db 2b ; db ff ; db 2f ; db 22 ; db 0f ; db 2e ; db ff ; db ff ; db 26 ; db 2f ; db ff ; db 2d ; db 2c ; db ff ; db ff ; db 2e => db ff ; db ff ; db ff ; db ff ; db 13 ; db 2e ; db ff ; db ff ; db 16 ; db 2f ; db ff ; db 2d ; db 19 ; db ff ; db ff ; db 2e
+{crystal} 47:51f5 db 10 ; db 48 ; db 18 ; db 48 ; db 20 ; db 48 ; db 28 ; db 48 ; db 30 ; db 48 ; db 10 ; db 58 ; db 18 ; db 58 ; db 20 ; db 58 => db 10 ; db 58 ; db 20 ; db 58 ; db 30 ; db 58 ; db 40 ; db 58 ; db 50 ; db 58 ; db 60 ; db 58 ; db 70 ; db 58 ; db 80 ; db 58
+{crystal} 47:5205 db 28 ; db 58 ; db 30 ; db 58 ; db 10 ; db 68 ; db 18 ; db 68 ; db 20 ; db 68 ; db 28 ; db 68 ; db 30 ; db 68 ; db 10 ; db 78 => db 90 ; db 58 ; db 10 ; db 68 ; db 20 ; db 68 ; db 30 ; db 68 ; db 40 ; db 68 ; db 50 ; db 68 ; db 60 ; db 68 ; db 70 ; db 68
+{crystal} 47:5215 db 18 ; db 78 ; db 20 ; db 78 ; db 28 ; db 78 ; db 30 ; db 78 ; db 40 ; db 48 ; db 48 ; db 48 ; db 50 ; db 48 ; db 58 ; db 48 => db 80 ; db 68 ; db 90 ; db 68 ; db 10 ; db 78 ; db 20 ; db 78 ; db 30 ; db 78 ; db 40 ; db 78 ; db 50 ; db 78 ; db 60 ; db 78
+{crystal} 47:5225 db 60 ; db 48 ; db 40 ; db 58 ; db 48 ; db 58 => db 70 ; db 78 ; db 80 ; db 78 ; db 90 ; db 78
+{crystal} 47:5295 db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 29 => db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28
+{crystal} 47:4dc5 ld hl,c52d => ld hl,c555
+{crystal} 47:4e1f ld a,[cd16] ; cp a,2d ; jr c,4e49 => ld a,[cd16] ; jp LetterChosen ; nop
+{crystal} 47:4a4a ld hl,c550 => ld hl,c564
+{crystal} 47:49b8 ld hl,ce67 ; ld de,0014 ; ld a,05 => ld hl,ce7b ; ld de,0014 ; ld a,04
+{crystal} help 47 LetterStart
+ ld a,[cd21]
+ ld e,a
+ ld a,[cd22]
+ ld d,a
+ push bc
+ ld a,b
+ or a,c
+ jp z,53dc
+ jp 53bd
+end
+{crystal} 47:53b4 ld a,[cd21] ; ld e,a ; ld a,[cd22] => jp LetterStart ; nop ; nop ; nop ; nop
+{crystal} 47:4302 ld a,02 ; ld [cd22],a ; ld [cd23],a ; ld [cd24],a => ld hl,cd22 ; ld [hl],03 ; inc hl ; ld a,02 ; ld [hl+],a ; ld [hl],a ; nop
+{crystal} 47:4871 ld a,7f ; ld [hl],a => ld a,7f ; nop
