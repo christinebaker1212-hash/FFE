@@ -535,9 +535,9 @@
 つよいの=The Strong One
 どっちも=Both
 よわいの=The Weak One
-かえんほうしゃ=[Kaenhosha]
-10まんボルト=[Jumanbolt]
-れいとうビーム=[Reito Beam]
+かえんほうしゃ=[Flamethrower]
+10まんボルト=[100000 Volts]
+れいとうビーム=[Freeze Beam]
 でんわばんごうが　ただしく/はいって　いません!=Your phone number~isn't correct!
 データが　かわって　いますが/かきかえないで　やめますか?=The data has~changed. Quit~without saving it?
 メッセージは　あリません=There are no~messages

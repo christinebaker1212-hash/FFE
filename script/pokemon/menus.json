@@ -10766,7 +10766,7 @@
 {
 "id": 680,
 "ja": "かえんほうしゃ",
-"en": "[Kaenhosha]",
+"en": "[Flamethrower]",
 "where": {
 "gold": [
 "41780"
@@ -10783,7 +10783,7 @@
 {
 "id": 681,
 "ja": "10まんボルト",
-"en": "[Jumanbolt]",
+"en": "[100000 Volts]",
 "where": {
 "gold": [
 "41859"
@@ -10800,7 +10800,7 @@
 {
 "id": 682,
 "ja": "れいとうビーム",
-"en": "[Reito Beam]",
+"en": "[Freeze Beam]",
 "where": {
 "gold": [
 "417a2"
