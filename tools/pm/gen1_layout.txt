@@ -328,7 +328,7 @@ end
 {red,green,blue} 1c:55cd ld de,c3a9 => ld de,c3aa
 {yellow} 1c:50ea ld de,c3bd => ld de,c3be
 # shops, prizes, counters
-7:5c63 ld hl,c3a0 ; ld b,04 ; ld c,0f => ld hl,c3a0 ; ld b,04 ; ld c,10
+7:5c63 ld hl,c3a0 ; ld b,04 ; ld c,0f => ld hl,c3a0 ; ld b,04 ; ld c,11
 7:7e85 ld hl,c3a0 ; ld b,0a ; ld c,09 => ld hl,c3a0 ; ld b,0a ; ld c,0d
 1d:4e64 ld hl,c3dc ; ld b,08 ; ld c,0c => ld hl,c3dc ; ld b,08 ; ld c,12
 14:7adc ld a,04 ; ld [cc24],a => ld a,03 ; ld [cc24],a
@@ -428,3 +428,36 @@ end
 1:5593 ld hl,c3e8 ; ld bc,0028 => ld hl,c441 ; ld bc,0014
 1:5574 ld hl,c4cc ; ld b,01 ; ld c,09 => ld hl,c4cc ; ld b,01 ; ld c,0d
 1:49ed ld hl,c46b ; ld b,01 ; ld c,0b => ld hl,c46b ; ld b,01 ; ld c,0d
+# trade: the plate of the Pokémon two columns wider, the parent on a row of its own; the other trainer's name above the Game Boy
+10:69c3 ld a,7e ; ldh [ff4b],a => ld a,86 ; ldh [ff4b],a
+10:69cc ld hl,c3a5 ; ld b,06 ; ld c,09 => ld hl,c3a4 ; ld b,06 ; ld c,0b
+10:69e7 ld a,7e ; push af => ld a,86 ; push af
+10:6ab4 ld hl,c46d ; ld b,06 ; ld c,09 => ld hl,c46c ; ld b,06 ; ld c,0b
+10:6ae0 ld hl,c46d ; ld bc,070b => ld hl,c46c ; ld bc,070d
+10:7f68 ld hl,c3a6 => ld hl,c3a5
+10:7f7c ld hl,c3aa => ld hl,c3a9
+10:7f88 ld hl,c3ce => ld hl,c3cd
+10:7f91 ld hl,c3f9 => ld hl,c40a
+10:7f9a ld hl,c421 => ld hl,c420
+10:7fa6 ld hl,c46e => ld hl,c46d
+10:7fba ld hl,c472 => ld hl,c471
+10:7fc6 ld hl,c496 => ld hl,c495
+10:7fcf ld hl,c4c1 => ld hl,c4d2
+10:7fd8 ld hl,c4e9 => ld hl,c4e8
+10:6bff ld hl,c468 ; ld b,02 ; ld c,05 => ld hl,c404 ; ld b,01 ; ld c,07
+10:6c09 ld hl,c491 => ld hl,c419
+# (the pipe is drawn two rows high into the next screen and would erase the upper edge of the plate)
+10:6b5c call 6c15 ; ld hl,9c94 => call TradePipe ; ld hl,9c94
+help 10 TradePipe
+ call 6c15
+ ld hl,c410
+ ld a,79
+ ld [hl+],a
+ inc a
+ ld b,07
+.l:
+ ld [hl+],a
+ dec b
+ jr nz,.l
+ ret
+end

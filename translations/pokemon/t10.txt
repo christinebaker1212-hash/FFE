@@ -58,7 +58,7 @@
 3586=I sent my favorite Pokémon to the kid next to me!
 3587=Huh? The Pokémon that got sent to me is holding something!?
 3588=...If you have a Pokémon hold a berry, it recovers its strength by itself.|There are lots of other items that Pokémon can hold...|It's hard work to take proper notes...
-3589=On the blackboard, it's written about the changes in condition that happen when Pokémon fight.
+3589=The blackboard describes the changes in condition that happen when Pokémon fight.
 3590=When a Pokémon is poisoned, its strength goes down bit by bit.|The poison stays even after the battle, so its strength drops with every step you take.\Heal it with an Antidote.
 3591=When a Pokémon is paralyzed, its speed drops and sometimes it can't use its moves.|It stays paralyzed even after the fight.\Heal it with a Paralysis Cure.
 3592=When a Pokémon falls asleep, it can't attack until it wakes.|It stays asleep even after the battle.\Wake it up with a Wake-Up Aid.

@@ -145,6 +145,9 @@ class Gen1(build.Build):
             q=t+5*i; a=s.w16(q+3); ja,e=s.jstr(a); 
             if a not in done: done.add(a); s.menuat(a,e-a,tr[ja])
             if i in(1,2,4,5,6): s.put(q,b'\6','width')
+        # the plate of a Pokémon that is traded
+        old=bytes.fromhex('7a7a74f24e4eb5d4f34e7374f250'); o=s.src.index(old)          # (Blue has remains of a second one)
+        s.put(o,old[:6]+s.shortref(s.menu('Parent÷'))+b'\x4e'+old[10:],'trade plate',old)
         # words that no pointer of their bank leads to, or that a loop counts
         F={'つづきから/さいしょから':'Continue/New Game','トレードセンター/コロシアム/コロシアム2/やめる':'Trade Center/Colosseum/Colosseum 2/Quit','…　300まい':'- 300 Coins','…　100まい':'- 100 Coins','…　　　8まい':'-   8 Coins','…　　15まい':'-  15 Coins','しんきとうろく':'New Entry'}
         for ja,en in F.items():

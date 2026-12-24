@@ -153,7 +153,7 @@
 1924=If you connect to a friend's Game Boy with the cable,|the lady at the counter on the right side of the Pokémon Center will show you the way.
 1925=The Colosseum is the room you go into to compete with a friend.
 1926=The Trade Center is the room you go into to trade Pokémon with a friend.
-1927=On the blackboard, it's written about the changes in condition that happen when Pokémon fight.
+1927=The blackboard describes the changes in condition that happen when Pokémon fight.
 1928=Which topic will you look at?
 1929=When a Pokémon falls asleep, it can't attack until it wakes!|It stays asleep even after the fight. It wakes up with a Wake-Up Aid.
 1930=When a Pokémon is poisoned, its strength goes down bit by bit.|The poison stays even after the fight, but it goes away with an Antidote!

@@ -544,6 +544,13 @@ Resolve1:               ; a = code, c = parameter; carry: nothing to print
   ld l,a
   call Fetch
   ld h,a
+  ld a,[hl+]            ; the name of a person without a name is the one letter TRAINER
+  cp $5d
+  ld a,[hl-]
+  jr nz,.here
+  cp $50
+  jr nz,.here
+  ld hl,wTRAINER
   jr .here
 
 First:                  ; a = first letter of the string command that follows at de
