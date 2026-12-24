@@ -106,7 +106,8 @@ class Duck:
         self.root = os.path.abspath(root); data = self.root + '/duckstation'; os.makedirs(data, exist_ok=True)
         pad = '\n'.join('%s = Keyboard/%s' % (n[0].upper() + n[1:], QT.get(k, k.upper())) for n, k in KEYS.items())
         pad2 = '\n'.join('%s = Keyboard/%s' % (n[0].upper() + n[1:], k.upper()) for n, k in KEYS2.items())
-        open(data + '/settings.ini', 'w').write(INI.format(speed=speed, bios=bios, port=port, pad=pad, pad2=pad2))
+        ini = INI if not os.environ.get('PUYO_TAP') else INI + '[ControllerPorts]\nMultitapMode = %s\n' % os.environ['PUYO_TAP'] + ''.join('[Pad%d]\nType = DigitalController\nCircle = Keyboard/%d\n' % (i, 7 + i % 3) for i in range(3, 9))      # four players
+        open(data + '/settings.ini', 'w').write(ini.format(speed=speed, bios=bios, port=port, pad=pad, pad2=pad2))
         self.env = dict(os.environ, DISPLAY=':%d' % disp)
         self.x = subprocess.Popen(['Xvfb', ':%d' % disp, '-screen', '0', '1024x800x24', '-nolisten', 'tcp'],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
