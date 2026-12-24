@@ -678,33 +678,63 @@ bo_pcpy:    ld hl, D_PAL
 ; a palette's first need, also into bw_c0v and BW_PC); then for rows 1-7 the changes at their first line (n up to
 ; 3, n x BCPS, low, high; n $FF: no more rows). bow.s bw_arm writes the top ones in the V-Blank, view.s rw_ev the
 ; others in the H-Blank before each row
-bo_rwb:     ld de, BW_AC                    ; BW_AC: the classes of the palettes with cells in each row this step
-            ld c, 0                         ;   (BW_RC's bit 4, cleared for the next step), $FF the others; the
-.er:        ld a, c                         ;   rows' places in BW_RC: BW_RT (bo_rt)
+bo_rwb:     ld hl, BW_AC                    ; BW_AC: the classes of the palettes with cells in each row this step
+            ld a, $FF                       ;   (BW_RC's bit 4, cleared for the next step), $FF the others; the
+            ld b, 7                         ;   rows' places in BW_RC: BW_RT (bo_rt); rw_cur: each palette's first
+.cl:
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            dec b
+            jr nz, .cl
+            ld hl, rw_cur
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld [hl+], a
+            ld b, 0                         ; B: the last row with a need
+            ld c, b
+            ld de, BW_AC
+.er:        ld a, c
             add a, low(BW_RT)
             ld l, a
             ld h, high(BW_RT)
             ld l, [hl]
             ld h, high(BW_RC)
-            ld b, 6
-.ef:        ld a, [hl]
-            cp $FF
-            jr z, .e1
-            res 4, [hl]
-            bit 4, a
-            jr nz, .e0
-            ld a, $FF
-            jr .e1
-.e0:        and 7
-.e1:        ld [de], a
+            ld a, [hl+]
+            inc a
+            call nz, .n0
             inc e
-            inc hl
-            dec b
-            jr nz, .ef
+            ld a, [hl+]
+            inc a
+            call nz, .n1
+            inc e
+            ld a, [hl+]
+            inc a
+            call nz, .n2
+            inc e
+            ld a, [hl+]
+            inc a
+            call nz, .n3
+            inc e
+            ld a, [hl+]
+            inc a
+            call nz, .n4
+            inc e
+            ld a, [hl+]
+            inc a
+            call nz, .n5
+            inc e
             inc c
             ld a, c
             cp 7
             jr c, .er
+            push bc
             ld de, BW_RS
             ld a, [bw_set]
             and a
@@ -714,26 +744,11 @@ bo_rwb:     ld de, BW_AC                    ; BW_AC: the classes of the palettes
             ld [de], a
             inc de
             ld c, 0                         ; C = P
-.ip:        ld a, low(BW_AC)                ; its first row with a need
-            add a, c
-            ld l, a
-            ld h, high(BW_AC)
-            ld b, 7
-.ir:        ld a, [hl]
-            cp $FF
-            jr nz, .if
-            ld a, l
-            add a, 6
-            ld l, a
-            dec b
-            jr nz, .ir
-            ld a, $FF
-.if:        ld b, a
-            ld a, low(rw_cur)
+.ip:        ld a, low(rw_cur)               ; its first row's need
             add a, c
             ld l, a
             ld h, high(rw_cur)
-            ld [hl], b
+            ld b, [hl]
             ld a, c                         ; HL = bw_c0v + 2 P
             add a, a
             add a, low(bw_c0v)
@@ -778,23 +793,8 @@ bo_rwb:     ld de, BW_AC                    ; BW_AC: the classes of the palettes
             ld a, c
             cp 6
             jr c, .ip
-            ld hl, BW_AC + 41               ; B = the last row with a need
-            ld b, 42
-.lr:        ld a, [hl-]
-            inc a
-            jr nz, .lf
-            dec b
-            jr nz, .lr
-.lf:        ld a, b
-            ld b, 0
-            and a
-            jr z, .l1
-            dec a
-            dec b
-.dv:        inc b
-            sub 6
-            jr nc, .dv
-.l1:        ld hl, BW_AC + 6                ; rows 1 to B: their changes
+            pop bc
+            ld hl, BW_AC + 6                ; rows 1 to B: their changes
             ld a, b
             and a
             jr z, .end
@@ -837,6 +837,39 @@ bo_rwb:     ld de, BW_AC                    ; BW_AC: the classes of the palettes
             jr nz, .row
 .end:       ld a, $FF
             ld [de], a
+            jr rc_clr
+.n0:        ld a, low(rw_cur) + 0
+            jr .nd
+.n1:        ld a, low(rw_cur) + 1
+            jr .nd
+.n2:        ld a, low(rw_cur) + 2
+            jr .nd
+.n3:        ld a, low(rw_cur) + 3
+            jr .nd
+.n4:        ld a, low(rw_cur) + 4
+            jr .nd
+.n5:        ld a, low(rw_cur) + 5
+.nd:        dec hl                          ; the cell's class wanted in this step?
+            bit 4, [hl]
+            jr z, .nx
+            res 4, [hl]
+            push hl
+            push af
+            ld a, [hl]
+            and 7
+            ld [de], a
+            ld b, c
+            pop af
+            ld l, a
+            ld h, high(rw_cur)
+            ld a, [hl]
+            inc a
+            jr nz, .nk
+            ld a, [de]
+            ld [hl], a
+.nk:        pop hl
+.nx:        inc hl
+            ret
 rc_clr:     ld a, $FF                       ; (no row yet for the next step: bow.s bw_nr)
             ld [bw_cr], a
             ret
@@ -5251,8 +5284,7 @@ boss2_update:
             ld hl, $17C
 .q:         ld e, 16 + 10
             call bo_lpal
-            call bo_map
-            call o_anim
+            call b2_mapani
             ld a, $46
             call ozf
             inc [hl]
@@ -5477,7 +5509,39 @@ boss2_dwait:
             ld h, d
             ld [hl], 4
 b2_mapani:  call bo_map
-            jp o_anim
+            call o_anim
+; the spike's point (white and pink in turn) and the springs (the lights' colour), as sprites with the map (boss.py
+; b2_sprites)
+b2_parts:   ld a, $3A
+            call og8
+            and a
+            ret z
+            call o_scr
+            ld a, $46
+            call og8
+            ld de, SPR_B2P
+            rra
+            jr nc, .w                       ; (+46 counts on after this: even steps show line 10's $16E, pink)
+            jr .t
+.w:         inc de
+            inc de
+.t:         ld a, $10
+            ld c, 2
+            call o_putspr
+            ld a, $4C
+            call og8
+            ld de, SPR_B2P + 8
+            cp (B2_PSCR - 12) & 255         ; (cyan, blue, black)
+            jr z, .s
+            dec de
+            dec de
+            cp (B2_PSCR - 8) & 255
+            jr z, .s
+            dec de
+            dec de
+.s:         ld a, $10
+            ld c, 0
+            jp o_putspr
 boss2_dw2:  ld a, $3D
             call odec
             jr nz, b2_mapani
@@ -5544,6 +5608,10 @@ b2_pscr:    ld e, 1
             ld a, [hl]
             adc 0
             ld [hl], a
+            ld a, [pt_buf + 1]              ; (which of the three lists, 4 apart: the boss's +4C, b2_parts)
+            ld e, a
+            ld a, $4C
+            call ps8
             ld a, [pt_buf + 1]
             ld l, a
             ld a, [pt_buf + 2]

@@ -87,7 +87,30 @@ class Boss:
         return object.__new__(Utopia if bid == 6 else Boss)
 
     def image(self, flip=False, frame=0):
-        return map_image(self.ents, self.w, self.h, self.tiles, TILE0, flip)
+        im = map_image(self.ents, self.w, self.h, self.tiles, TILE0, flip)
+        if self.bid == 2:
+            im = [[None if b2_part(x, y) else p for x, p in enumerate(row)] for y, row in enumerate(im)]
+        return im
+
+
+# Cosmic Casino's: its spike's point and its two springs, a few pixels to a cell over the arena's yellow and blue, are
+# drawn as sprites (sonic.py synth_sprites; boss.s b2_parts): (x, y) in its picture -> 1 the point, 2 the springs
+def b2_part(x, y):
+    return 1 if y >= 32 and 7 <= x < 33 else 2 if y >= 28 and (x < 7 or x >= 33) else 0
+
+
+def b2_sprites(rom):
+    """the parts' pixels {(x, y): number in Sonic's palettes}, from the object's place: the point white, the point pink
+    (white and red in turn: palette 2, white / red / black), the springs black, blue, light blue (palette 0, white /
+    blue / black)"""
+    b = Boss(rom, 2)
+    im = map_image(b.ents, b.w, b.h, b.tiles, TILE0)
+    px = [{(x - b.ax, y - b.cy): p for y, row in enumerate(im) for x, p in enumerate(row) if p and b2_part(x, y) == k}
+          for k in (1, 2)]
+    out = [{q: {1: 1, 2: 1, 3: 3}[p[1]] for q, p in px[0].items()},
+           {q: {1: 1, 2: 1 + (q[0] + q[1] & 1), 3: 3}[p[1]] for q, p in px[0].items()}]
+    return out + [{q: 3 if p[1] == 3 else 1 if p[1] == 2 else v(q) for q, p in px[1].items()}
+                  for v in (lambda q: 3, lambda q: 2, lambda q: 2 - (q[0] + q[1] & 1))]
 
 
 class Utopia(Boss):

@@ -373,6 +373,8 @@ work remaining, scope and plan. Commit and push it with the work.
   (tails.s late_pres's VRAM bank); `test/mapchk.py` checks the map on screen against the mirror.
   Then: Last Utopia's Emerald knocked loose as the NGPC's (it stuck to the edge), sprites over the 40 shared between the two
   pictures of a step (ar.s so_objs) instead of a figure gone for two pictures.
+  Then (2026-12-24): object colours given back quickly on every level (a fault in `pq_tune`), the HUD lends its palette to objects;
+  Cosmic Casino's boss whole (its spike and springs as sprites) and in its colours (docs/spa-plan.md "Object colours, Cosmic ...").
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

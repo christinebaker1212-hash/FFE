@@ -403,6 +403,7 @@ GAME_OVER = 0x4602
 
 def synth_sprites(rom):
     """[(key, cells)]: GAME and OVER of GAME OVER (split at the widest gap between its pixel columns)"""
+    import boss
     last = collection_offsets(rom)[-1]
     px = sprite_px(rom, GAME_OVER)
     xs = sorted({x for x, _ in px})
@@ -411,17 +412,22 @@ def synth_sprites(rom):
     return [(last + 2, cut_cells({k: v for k, v in px.items() if k[0] < split}, True)),
             (last + 4, cut_cells({k: v for k, v in px.items() if k[0] >= split}, True))] + [
                 (last + 6 + 2 * i, cut_cells(px)) for i, (_, _, px) in enumerate(boss6_masked(rom))] + [
-                    (k, cut_cells(px)) for k, px in zip(hud_keys(rom), hud_px(rom))]
+                    (k, cut_cells(px)) for k, px in zip(hud_keys(rom), hud_px(rom))] + [
+                        (k, cut_cells(px)) for k, px in zip(b2_keys(rom), boss.b2_sprites(rom))]
+
+
+def b2_keys(rom):
+    return [hud_keys(rom)[-1] + 2 * (i + 1) for i in range(5)]
 
 
 # the trials' HUD (objs.s hud_*): the time's two ':' as one sprite (the HUD's ten places: no eleventh), white and red;
 # OK! (Spr_002C_03D6) in three pieces for the ring digits' places
-HUD_COLON, HUD_COLR, HUD_OK = 0x02D2, 0x03D0, 0x03D6
+HUD_COLON, HUD_COLR, HUD_OK, HUD_RING = 0x02D2, 0x03D0, 0x03D6, 0x28FC
 
 
 def hud_keys(rom):
     k = collection_offsets(rom)[-1] + 6 + 2 * len(boss6_masked(rom))
-    return [k + 2 * i for i in range(5)]
+    return [k + 2 * i for i in range(9)]
 
 
 def hud_px(rom):
@@ -430,7 +436,10 @@ def hud_px(rom):
         px = sprite_px(rom, s)
         out.append({(x + d, y): v for (x, y), v in px.items() for d in (0, 24)})
     ok = sprite_px(rom, HUD_OK)
-    return out + [{(x - 8 - 8 * k, y): v for (x, y), v in ok.items() if (x - 1) // 8 == k} for k in range(3)]
+    out += [{(x - 8 - 8 * k, y): v for (x, y), v in ok.items() if (x - 1) // 8 == k} for k in range(3)]
+    # the ring icon's 4 frames in the colours of Sonic's fourth palette (3 its gold, 2 black): the HUD without a palette
+    # of its own (objs.s hud_run)
+    return out + [{p: (0, 3, 3, 2)[v] for p, v in sprite_px(rom, HUD_RING + 6 * f).items()} for f in range(4)]
 
 
 # Last Utopia's boss (boss.py Utopia): the sprites that go with it lie behind its tile map on the NGPC (their priority

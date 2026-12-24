@@ -1831,7 +1831,7 @@ def main():
     lol = [rom.u32(LVLOBJLIST + 4 * min(i, 12)) for i in ([first] if only else range(14))]     # (13: none, card.s)
     syn = sonic.synth_sprites(rom)
     hk = sonic.hud_keys(rom)
-    syms = {'SPR_COL2': hk[0], 'SPR_COL2R': hk[1], 'SPR_OK': hk[2], 'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
+    syms = {'SPR_COL2': hk[0], 'SPR_COL2R': hk[1], 'SPR_OK': hk[2], 'SPR_HUDR': hk[5], 'SPR_B2P': sonic.b2_keys(rom)[0], 'SPR_GAME': syn[0][0], 'SPR_OVER': syn[1][0], 'LINE_BANK': LINE_BANK, 'SPR_BANK': SPR_BANK, 'COLL_BANK': coll_bank, 'NCOLL': ncoll, 'COLL_END': 0x10000 if ncoll == 0 else max(cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)) + 0x100,
             'CHUNKMAP': bytes(chunkmap), 'OBJPTRLIST': 0x200000 + OBJPTRLIST,
             'LVLOBJS': b''.join(struct.pack('<I', v + 2) for v in lol), 'PALCOLL': 0x200000 + 0x03C748,
             'RGN_BANK': RGN_BANK, 'RGN_AT': RGN_AT, 'RGN_D': RGN_D,

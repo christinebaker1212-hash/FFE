@@ -3923,6 +3923,8 @@ ab_79f:     incbin_bytes AB_79F
 ; the loaded palette nearest in colour (bit 7); what it really wants is kept in PQ_WANT (WRAM 6: an id for each
 ; object's two slots, $FFFF none), and pq_tune gives it its own colours as soon as a slot can be had
 PQ_WANT    = $DC80                          ; (112 bytes, after FD_BUF)
+PQ_SUM     = $DCF6                          ; (2) pq_same
+PQ_CNT     = $DCF8                          ; (1)
 PQ_NEXT    = $DCF0                          ; (2) the record pq_tune looks at next (its +27; 0: the first)
 ; the current object's +27 + pa_s -> HL
 pq_slot:    ld a, [pa_s]
@@ -3978,6 +3980,21 @@ pq_put:     push hl
             ldh [rSVBK], a
             pop hl
             ret
+; (objs.s hud_yld) the HUD (the current object) gives its palette away
+pq_hud:     xor a
+            call pal_rem
+            ldh a, [oz + 1]
+            ld h, a
+            ldh a, [oz]
+            or $27
+            ld l, a
+            ld a, $80
+            ld [hl-], a
+            ld [hl+], a
+            ld a, $80 + 60
+            ld [hud_yl], a
+            ld de, 8
+            jr pq_put
 ; its wanted id -> DE
 pq_get:     push hl
             call pq_ent
@@ -4034,7 +4051,22 @@ pq_add:     ld a, [pa_id]
             ld [hl], c
             ret
 ; the palette pa_id in a slot of its own, counted -> carry, A the GBC palette (4-7); no carry: none to be had
-pq_find:    ld a, [pa_id]
+pq_find:    call .f0
+            ret c
+            ld a, [hud_yl]                  ; (none: the HUD asked for its own, objs.s hud_yld; without one: not to
+            rlca                            ;   take one for a time)
+            jr c, .fw
+            and a
+            ret nz
+            ld a, [hud_kp]
+            rlca
+            ld a, 6
+            jr nc, .fs
+.fw:        ld a, $80 + 60
+.fs:        ld [hud_yl], a
+            and a
+            ret
+.f0:        ld a, [pa_id]
             ld e, a
             ld a, [pa_id + 1]
             ld d, a
@@ -4080,12 +4112,13 @@ pq_find:    ld a, [pa_id]
             ret nc
             ld a, 24
             ld [ps_k], a
-.w:         ld c, 4
-.s:         ld a, [ln_on]
+.w:         call pq_used
+            ld c, 4
+.s:         srl d
+            jr c, .sn
+            ld a, [ln_on]
             cp c
-            jr z, .sn
-            call pq_used
-            jr nc, .take
+            jr nz, .take
 .sn:        inc c
             ld a, c
             cp 8
@@ -4131,20 +4164,25 @@ pq_find:    ld a, [pa_id]
             ld a, c
             scf
             ret
-; palette C (4-7): a user near the view? carry: yes (WRAM 4; BC, DE kept). A borrower that wants pa_id does not count
-; (it gets it with the asker)
-pq_used:    push bc
-            push de
+; the palettes in use, for the asker of pa_id (WRAM 4): D bits 0-3 the slots 4-7 with a user near the view (the margin
+; ps_k: pq_near). A borrower that wants pa_id does not count (it gets it with the asker), nor one of a palette
+; without an owner any more (it gets the nearest again in its turn). One pass over the objects
+pq_used:    xor a
+            ld [ps_hud], a                  ; (the slots with a borrower near)
+            ld d, a                         ; D: an owner near, E: an owner
+            ld e, a
             ld hl, OBJS + $27
             ld b, NOBJ
-.l:         call .is
-            jr z, .u
-            inc l
-            call .is
-            dec hl                          ; (16 bits: the flags kept)
-            jr nz, .n
-.u:         call pq_near
-            jr c, .y
+.l:         ld a, [hl+]
+            ld c, [hl]
+            dec l
+            and $3C                         ; (one of 4-7 in either?)
+            cp 4
+            jr z, .in
+            ld a, c
+            and $3C
+            cp 4
+            jr z, .in
 .n:         ld a, l
             add a, $80
             ld l, a
@@ -4152,27 +4190,102 @@ pq_used:    push bc
             inc h
 .k:         dec b
             jr nz, .l
-            and a
-.y:         pop de
-            pop bc
+            ld a, [ps_hud]                  ; (borrowers only where there is an owner)
+            and e
+            or d
+            ld d, a
+            xor a
+            ld [ps_hud], a
             ret
-.is:        ld a, [hl]                      ; Z: the slot at HL is palette C and counts
-            and $3F
-            cp c
+.in:        ld a, [ps_hud]                  ; (its slots known as in use by now: the rings of a hit, all with one)
+            and e
+            or d
+            ld c, a
+            call .kn
+            jr nz, .i2
+            inc l
+            call .kn
+            dec l
+            jr z, .n
+.i2:        push de
+            call pq_near
+            pop de
+            sbc a, a
+            ld c, a                         ; C: $FF near
+            call .r
+            inc l
+            call .r
+            dec l
+            jr .n
+.kn:        ld a, [hl]                      ; Z: the slot at HL is in C, or none of 4-7
+            and $3C
+            cp 4
+            jr nz, .kz
+            ld a, [hl]
+            and 3
+            push hl
+            add a, low(.bit)
+            ld l, a
+            ld a, high(.bit)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
+            bit 7, [hl]                     ; (an owner is looked at: E)
+            jr z, .ko
+            and c
+            jr z, .k1
+.kz:        xor a
+            ret
+.ko:        and e
+            and c
+            jr nz, .kz
+.k1:        inc a
+            ret
+.r:         ld a, [hl]                      ; the slot at HL
+            and $3C
+            cp 4
             ret nz
+            ld a, [hl]
+            and 3
+            push hl
+            add a, low(.bit)
+            ld l, a
+            ld a, high(.bit)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            pop hl
             bit 7, [hl]
-            jr z, .z
+            jr nz, .b
+            push af
+            or e
+            ld e, a
+            pop af
+            and c
+            or d
+            ld d, a
+            ret
+.b:         and c
+            ret z
+            push de
+            push af
             call pq_get
+            pop af
+            ld c, a
             ld a, [pa_id]
             cp e
-            jr nz, .z
+            jr nz, .bs
             ld a, [pa_id + 1]
             cp d
-            jr nz, .z
-            inc a                           ; (NZ: ids are under $400)
+            jr z, .bx
+.bs:        ld a, [ps_hud]
+            or c
+            ld [ps_hud], a
+.bx:        pop de
+            ld c, $FF
             ret
-.z:         xor a
-            ret
+.bit:       db 1, 2, 4, 8
 ; the record HL points into: near the view (64 px)? carry: yes; an object in screen places (X under 256): always; an
 ; empty record: no (HL, BC kept)
 pq_near:    push hl
@@ -4288,34 +4401,55 @@ pq_rec:     ld a, [pa_slot]
 .o:         set 7, [hl]
             jp pq_put
 ; every 4th step (game.s): one borrower in the view (else one near it) gets its own colours, when a slot can be had
-pq_tune:    ld a, [fc_tick]
-            and 3
+pq_tune:    ld bc, $0304                    ; (each 4th step; with a boss each 8th: in turn those in the view, those near)
+            ldh a, [bo_v]
+            and a
+            jr z, .g
+            ld bc, $0708
+.g:         ld a, [fc_tick]
+            and b
             ret nz
-            ld a, 4                         ; first every borrower whose own colours are loaded by now: they are his at once
+            ld a, 4
             ldh [rSVBK], a
-            ld hl, OBJS + $27
+            ld a, [fc_tick]
+            and c
             ld b, NOBJ
-.q:         ld a, [hl]
-            cp $FF
+            jr nz, .go
+            xor a                           ; first every borrower whose own colours are loaded by now: they are his at once
+            ld [ps_hud], a
+            ld hl, OBJS + $27
+.q:         ld a, [hl+]
+            bit 7, a
             jr z, .q1
-            and $C0
-            cp $80
-            call z, .own
-.q1:        inc l
-            ld a, [hl]
+            bit 6, a                        ; (borrowed, not lent; not $FF, none)
+            jr nz, .q1
             dec l
-            cp $FF
-            jr z, .q2
-            and $C0
-            cp $80
-            jr nz, .q2
-            inc l
             call .own
-            dec l
-.q2:        call .nx
-            dec b
+            inc l
+.q1:        ld a, [hl]
+            bit 7, a
+            jr z, .q2
+            bit 6, a
+            call z, .own
+.q2:        ld a, l
+            add a, $7F
+            ld l, a
+            jr nc, .q3
+            inc h
+.q3:        dec b
             jr nz, .q
-            ld a, 6                         ; (the record after the last one tried: one search a time)
+            ld a, [ps_hud]                  ; (no borrower: done)
+            and a
+            jp z, .qx
+            xor a
+            ld [ps_hud], a
+            ldh a, [bo_v]                   ; (with a boss, a search in vain not again for a second while the same
+            and a                           ;   palettes are loaded)
+            jr z, .qs
+            call pq_same
+            jp c, .qx
+.qs:        ld b, NOBJ | $80                ; (bit 7: those in the view)
+.go:        ld a, 6                         ; (the record after the last one tried: one search a time)
             ldh [rSVBK], a
             ld hl, PQ_NEXT
             ld a, [hl+]
@@ -4326,64 +4460,35 @@ pq_tune:    ld a, [fc_tick]
             ld hl, OBJS + $27
 .st:        ld a, 4
             ldh [rSVBK], a
-            ld b, NOBJ | $80                ; (bit 7: those in the view)
-            ld a, [hud_kp]                  ; (the HUD borrowing: every other time it is the first tried)
-            and $84
-            cp $84
-            jr nz, .l
-            ld a, [fc_tick]
-            and 4
-            jr nz, .l
-            push hl
-            ld hl, OBJS
-.hu:        ld a, [hl+]
-            cp low(hud_run)
-            ld a, [hl-]
-            jr nz, .hn
-            cp high(hud_run)
-            jr z, .hg
-.hn:        ld a, l
-            add a, $80
-            ld l, a
-            jr nc, .hu
-            inc h
-            ld a, h
-            cp high(OBJS + NOBJ * $80)
-            jr c, .hu
-            pop hl
-            jr .l
-.hg:        ld a, l
-            or $27
-            ld l, a
-            pop de
-.l:         ld a, [hl]
-            cp $FF
+.l:         ld a, [hl+]
+            bit 7, a
             jr z, .b
-            and $C0                         ; (borrowed, not lent)
-            cp $80
-            call z, .try
-            jr c, .done
-.b:         inc l
-            ld a, [hl]
+            bit 6, a
+            jr nz, .b
             dec l
-            cp $FF
+            call .try
+            jr c, .done
+            inc l
+.b:         ld a, [hl-]
+            bit 7, a
             jr z, .n
-            and $C0
-            cp $80
+            bit 6, a
             jr nz, .n
             inc l
             call .try
             dec l
             jr c, .done
-.n:         call .nx
-            dec b
+.n:         ld a, l                         ; (.nx, but at the last of a page)
+            rla
+            jr c, .n1
+            set 7, l
+            jr .n2
+.n1:        call .nx
+.n2:        dec b
             ld a, b
             and $7F
             jr nz, .l
-            bit 7, b
-            jr z, .e
-            ld b, NOBJ
-            jr .l
+            jr .e
 .done:      call .nx
 .e:         ld d, h
             ld e, l
@@ -4393,7 +4498,7 @@ pq_tune:    ld a, [fc_tick]
             ld a, e
             ld [hl+], a
             ld [hl], d
-            ld a, 1
+.qx:        ld a, 1
             ldh [rSVBK], a
             ret
 .nx:        ld a, l                         ; the next record (round)
@@ -4409,7 +4514,9 @@ pq_tune:    ld a, [fc_tick]
             ld h, high(OBJS)
             ret
 ; HL: a borrowed slot: the id it wants loaded? .try gives it that (HL, B kept)
-.own:       call pq_get
+.own:       ld a, 1
+            ld [ps_hud], a
+            call pq_get
             push hl
             ld hl, pal_ids
             ld c, 4
@@ -4430,7 +4537,29 @@ pq_tune:    ld a, [fc_tick]
             ld a, d
             inc a
             ret z                           ; (Sonic's own colours: as it should be; carry clear)
-            ld a, 24                        ; in the view?
+            ld a, d                         ; the HUD ($8): only a palette nobody has
+            and a
+            jr nz, .ob
+            ld a, e
+            cp 8
+            jr nz, .ob
+            ld a, [hud_yl]
+            and a
+            ret nz
+            push hl
+            ld hl, pal_ids + 2
+            ld c, 4
+.hf:        ld a, [hl+]
+            and a
+            jr z, .hg
+            inc hl
+            inc hl
+            dec c
+            jr nz, .hf
+            pop hl
+            ret
+.hg:        pop hl
+.ob:        ld a, 24                        ; in the view?
             ld [ps_k], a
             call .nr
             ld a, 65
@@ -4475,10 +4604,17 @@ pq_tune:    ld a, [fc_tick]
             pop hl
             scf
             ret
-.fail:      ld h, b                         ; (none: the nearest of the colours loaded now)
-            ld l, c
+.fail:      ld h, b                         ; (none: the nearest of the colours loaded now; not again and again while
+            ld l, c                         ;   the same are loaded)
+            push hl
+            call pq_same
+            pop hl
+            ld a, [hl]
+            jr c, .kp
             push hl
             call pal_near
+            pop hl
+.kp:        push hl
             call pal_cnt
             or $80
             pop hl
@@ -4502,6 +4638,48 @@ pq_tune:    ld a, [fc_tick]
             adc a, 0
             ld h, a
             and a
+            ret
+; carry: the palettes loaded are those of the last 6 calls (PQ_SUM: a sum of their ids, PQ_CNT the calls left)
+pq_same:    ld hl, pal_ids
+            ld de, 0
+            ld c, 4
+.l:         ld a, [hl+]
+            add a, e
+            rlca
+            ld e, a
+            ld a, [hl+]
+            add a, d
+            rlca
+            add a, e
+            ld d, a
+            inc hl
+            dec c
+            jr nz, .l
+            ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, PQ_SUM
+            ld a, [hl]
+            ld [hl], e
+            inc l
+            cp e
+            jr nz, .n
+            ld a, [hl]
+            cp d
+            jr z, .s
+.n:         ld [hl], d
+            inc l
+            ld [hl], 6
+            dec l
+.s:         inc l
+            ld a, [hl]
+            sub 1                           ; (carry: none left)
+            jr c, .x
+            ld [hl], a
+.x:         pop de                          ; (the flags kept)
+            ld a, d
+            ldh [rSVBK], a
             ret
 ; ---- (spr.s spr_build) the OAM after Sonic: each request's frame, if ready (DE = the next OAM entry). More sprites than
 ; the 40: those over it are made too, and take the places from entry SO_X0 on in the picture between (OAMMID), the

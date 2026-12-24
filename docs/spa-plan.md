@@ -328,6 +328,18 @@ fades, cards, results, deaths, behind a level's black start, nor with Start down
 frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
 rough play, eight bots: 431 -> 66.
 
+### Object colours, Cosmic Casino's machine (2026-12-24)
+- Colours that objects had borrowed came back very slowly on every level: `ar.s pq_tune`'s round stopped at the first object
+  with its own colours (a carry left set). Fixed. A palette held only by borrowers no longer counts as in use (`pq_used`).
+- The HUD gives its palette away when an object in the view finds none (`objs.s hud_yld`, `ar.s pq_hud`): its digits then come
+  from Sonic's palette 0, its ring from his gold / black one (`SPR_HUDR`, made from the ROM's by `sonic.py hud_px`). It takes one
+  back when one is free.
+- Cosmic Casino's boss: Robotnik's face and the light band in their own colours; the spike's point and the two springs, lost
+  or in black boxes over the arena's yellow and blue (a background cell holds 4 colours), are sprites now (`boss.py b2_part` /
+  `b2_sprites`, `boss.s b2_parts`): the pink point as white and red in turn, the springs in the lights' colour (black, blue, cyan).
+- Its lag (8 bots x 1800 frames, 50 rings): 163 -> 110-160 with the new sprites (the palette search ends early, `bo_rwb` rewritten,
+  the lost rings' animation copy unrolled). What is left falls in the seconds after a hit, with 8 rings about: open.
+
 ### Work list (kept current)
 - Order from here (2026-12-24, later): boss 6, Chaotic Space, the endings and the Trial Room are done; next the lag
   pass (Sky Chase about 60 lag frames of 2400, Last Utopia 30, GA 2 17, AR 2 7, boss fights in rough play) and the 1:1

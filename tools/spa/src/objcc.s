@@ -2858,14 +2858,47 @@ lr_main:    ldh a, [oz + 1]                 ; (up to 8 of them a step: straight 
             and $80
             or $1E
             ld l, a
-            ld b, 8
-.cp:        ld a, [de]
+.cp:
+            ld a, [de]
             cp [hl]
             jr nz, .full
             inc e
             inc l
-            dec b
-            jr nz, .cp
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
+            ld a, [de]
+            cp [hl]
+            jr nz, .full
+            inc e
+            inc l
             pop bc
             push bc
             bit 4, b
@@ -2891,12 +2924,30 @@ lr_main:    ldh a, [oz + 1]                 ; (up to 8 of them a step: straight 
             and $80
             or $1E
             ld l, a
-            ld b, 8
-.tk:        ld a, [de]
+            ld a, [de]
             ld [hl+], a
             inc e
-            dec b
-            jr nz, .tk
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
             pop bc
             bit 4, b
             ret z

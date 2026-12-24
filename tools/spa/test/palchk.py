@@ -34,11 +34,11 @@ def one(args):
             vis = x < 256 or ((x - cx + 16) & 0xFFFF < 192 and (y - cy + 16) & 0xFFFF < 176)   # (in the view)
             for r in (0x27, 0x28):
                 s = b[r]
-                if s == 0xFF or not 4 <= (s & 0x7F) < 8:
+                if s == 0xFF or not 4 <= (s & 0x3F) < 8:
                     continue
-                refs[(s & 0x7F) - 4] += 1
+                refs[(s & 0x3F) - 4] += 1
                 k = (o, r)
-                now[k] = (prg, s, sl[(s & 0x7F) - 4][0])
+                now[k] = (prg, s, sl[(s & 0x3F) - 4][0])
                 if vis and k in held and held[k][:2] == now[k][:2] and held[k][2] != now[k][2]:
                     bad += 1
                     if len(ex) < 8:

@@ -1311,8 +1311,7 @@ hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its
             jp obj_kill
 .on:        xor a                           ; (nothing changed: the requests as they are)
             ld [hud_chg], a
-            ld a, $27
-            call og8
+            call hud_yld                    ; (A: its palette, $80 none)
             ld hl, hud_kp
             cp [hl]
             jr z, .k1
@@ -1393,11 +1392,11 @@ hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its
             jp z, hud_go
             ldh a, [hud_tr]                 ; the time: M:SS at (15, 15)
             and a
-            ld a, $27
+            ld a, [hud_kp]
             jr z, .tp
-            inc a                           ; (red: the zero rings' palette)
-.tp:        call og8
-            ld [hud_pal], a
+            ld a, $28                       ; (red: the zero rings' palette)
+            call og8
+.tp:        ld [hud_pal], a
             xor a
             ld [hud_qn], a
             ld [o_sy + 1], a
@@ -1430,15 +1429,31 @@ hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its
             ld a, [gmode]
             and a
             call nz, hud_hh
-            ld a, $27                       ; the rings: icon at (15, 31), 3 digits from 23 (the HUD's
-            call og8                        ;   palette again after the time's red)
-            ld [hud_pal], a
-            ld a, 31
-            ld [o_sy], a
+            ld a, 31                        ; the rings: icon at (15, 31), 3 digits from 23 (the HUD's
+            ld [o_sy], a                    ;   palette again after the time's red)
             ld a, [hud_kf]
-            srl a
-            srl a
+            rrca
+            rrca
             ld c, a
+            ld a, [hud_kp]
+            ld [hud_pal], a
+            rlca
+            jr nc, .ow
+            ld a, 3                         ; (none of its own: the icon in Sonic's gold and black)
+            ld [hud_pal], a
+            ld a, c
+            add a, a
+            add a, low(SPR_HUDR)
+            ld e, a
+            ld a, high(SPR_HUDR)
+            adc a, 0
+            ld d, a
+            ld c, 15
+            call hq_put
+            ld a, [hud_kp]
+            ld [hud_pal], a
+            jr .ri
+.ow:        ld a, c
             add a, a
             add a, c
             add a, a                        ; 6 x frame
@@ -1450,7 +1465,7 @@ hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its
             ld e, l
             ld c, 15
             call hq_put
-            ld a, [hud_red]
+.ri:        ld a, [hud_red]
             dec a
             jr nz, .nr
             ld a, $28
@@ -2483,7 +2498,36 @@ hud_reset:  ld hl, HUDB
             ld [hud_fr], a
             xor a
             ld [hud_on], a
+            ld [hud_yl], a
             jp rbank
+; the HUD's palette -> A, $80 without one: its white and black are in Sonic's palette 0 too, and the ring icon has pictures
+; for his palette 3 (SPR_HUDR, sonic.py hud_px). An object that finds no palette asks for it (hud_yl, ar.s pq_find): the
+; HUD first changes its look, then gives the palette away; pq_tune gives it back when one is free
+hud_yld:    ld a, $27
+            call ozf
+            ld a, [hl]
+            rlca
+            jr c, .al
+            ld a, [hud_yl]
+            and a
+            ld a, [hl]
+            ret z
+            ld a, [hud_yl]
+            dec a
+            ld [hud_yl], a
+            jr nz, .as
+            ld hl, pq_hud
+            ld a, OBJ3B
+            call far_call
+            jr .as
+.al:        ld a, [hud_yl]                  ; (given away: $80 + the steps before it may ask for one again)
+            and $7F
+            jr z, .a0
+            ld a, [hud_yl]
+            dec a
+.a0:        ld [hud_yl], a
+.as:        ld a, $80
+            ret
 
 ; ---- obj2.s code_find's search: the original address cf_a -> DE our routine, A its bank (carry: none). NGP_CODE
 ; (build.py): NGP_N entries of 6 bytes sorted by address: address (3), routine (2), bank
@@ -7033,7 +7077,7 @@ t29:        ds 56
 p29_t:      ds 1
 drn:        ds 1                            ; (ar.s) the drowning's jingle: 1 on, 2 its end
 air_on:     ds 1                            ; (ar.s) the air object's slot + 1, 0 none
-            ds 1
+hud_yl:     ds 1                            ; (ar.s pq_find) the HUD asked for its palette: steps until it gives it
 wtr_lvl:    ds 2                            ; curWaterLevel (0: none)
 hud_pal:    ds 1
 hud_red:    ds 1
