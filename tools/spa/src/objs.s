@@ -629,7 +629,18 @@ m_icon:     call m_child
             ld a, l
             cp $18
             jr nc, .top
-.up:        ld a, $16                       ; (Y += 1; the sounds at 16 come with the driver)
+.up:        ld a, l                         ; at 16: the ring's sound, the shoes'
+            cp 16
+            jr nz, .inc
+            ld a, $42
+            call og8
+            ld hl, $9A
+            cp 2
+            jr z, .snd
+            ld l, $89
+            cp 5
+.snd:       call z, snd_play
+.inc:       ld a, $16                       ; (Y += 1)
             call og16
             inc hl
             ld d, h
