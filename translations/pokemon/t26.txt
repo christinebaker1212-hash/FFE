@@ -3,3 +3,6 @@
 8076=<TARGET>'s $1 lost %1 points!
 8077=$1's attack!
 8078=See ya!
+# two Crystal texts of the telephone that code of another bank points to
+8079=My @Kamonegi brought me something beautiful in its beak.|I promised, so I'll give it to you.|I'm at $1, so come and get it when you're nearby.
+8080=And listen... The other day, I was so close,\and the $1 got away from me...|It's a Pokémon you see a lot, but...|it got away while I was trying to catch it, so I feel kind of bitter about it...

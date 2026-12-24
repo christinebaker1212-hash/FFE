@@ -3,6 +3,7 @@ import re,os,asm
 def syntax(i):
     """disassembly notation (hexadecimal without prefix) -> assembler"""
     i=i.strip()
+    if re.match(r'db( [0-9a-f]{2})+$',i): return 'db '+','.join('$'+x for x in i.split()[1:])
     if re.match(r'(add|sbc|adc) hl,(bc|de|hl|sp)$',i) or i.startswith(('db ','dw ','.')) or i.endswith(':'): return i
     i=re.sub(r'\[([0-9a-f]{4})\]',r'[$\1]',i)
     i=re.sub(r'(?<=,)([0-9a-f]{4}|[0-9a-f]{2})$',r'$\1',i)

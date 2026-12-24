@@ -153,6 +153,7 @@ class Gen1(build.Build):
         for o in range(0x72000 if g!='yellow' else 0x71b00,0x72400):
             if d[o:o+2]==b'\x5d\x50' : s.log.append('trainer name at %x'%o)
     def menuat(s,o,room,en,short=False):
+        s.enat[o]=en
         if room==2: assert en==' '; s.put(o,bytes([cNOP,0x50]),'menu'); return
         blob=s.stream_blob(en.replace('<P>','<PLAYER>'),{}) if '<P>' in en else s.menu(en); t=(s.ref2(blob,cU) if room>=4 and not short else s.shortref(blob))+b'\x50'; assert len(t)<=room,(hex(o),en)
         if s.gen==2: t=t[:-1]+bytes([cNOP])*(room-len(t))+b'\x50'      # lists are read by counting the 50s

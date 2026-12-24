@@ -1,6 +1,37 @@
 # Names that only the Generation 2 games need: Japanese=English
 # (trainers: romanised like all names; long vowels are written single, foreign names as such)
 [people]
+# traded inside the game: nicknames and parents
+きんにく=Muscle
+ナオキ=Naoki
+ブルブル=Shivers
+コンタ=Konta
+ビリー=Billy
+ゲン=Gen
+ドンドコ=Dondoko
+ミサコ=Misako
+カケアシ=Canter
+デンジ=Denji
+プッチー=Putchi
+キヨミ=Kiyomi
+ドリス=Doris
+ポール=Pole
+てつまる=Tetsumaru
+モリオ=Morio
+# names to choose from
+ゴールド=Gold
+シルバー=Silver
+テツオ=Tetsuo
+ヨウスケ=Yosuke
+タカオ=Takao
+チホ=Chiho
+サトコ=Satoko
+タカシ=Takashi
+カモン=Kamon
+トオル=Toru
+マサオ=Masao
+クリス=Kris
+# trainers
 ハヤト=Hayato
 アカネ=Akane
 ツクシ=Tsukushi
@@ -380,6 +411,10 @@
 [classes]
 じゅくがえリ=Cram School Kid
 ジムリーダー=Gym Leader
+ポケモンはかせ=Pokémon Professor
+してんのう=Heavenly King
+チャンピオン=Champion
+はぐれけんきゅういん=Stray Researcher
 スキーヤー=Skier
 せんせい=Teacher
 むしとリ=Bug-Catching Boy

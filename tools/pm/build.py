@@ -24,7 +24,7 @@ class Build:
         assert hashlib.sha1(s.src).hexdigest()==SHA[game],'not the expected ROM: '+game
         s.ref=open(os.path.join(romdir,T.GAMES['red' if s.gen==1 else 'gold']),'rb').read()
         s.d=bytearray(s.src); s.owner={}; s.log=[]
-        s.coder=enc.Coder(enc.load()); s.texts=[]; s.tid={}; s.short=[]; s.pool={}; s.opm={}
+        s.coder=enc.Coder(enc.load()); s.texts=[]; s.tid={}; s.short=[]; s.pool={}; s.opm={}; s.enat={}
     # ---- places ----
     def find(s,b,a,n=24,loose=False,bank=None,pick=None):
         """offset of the code that is at bank b, address a in the reference game"""

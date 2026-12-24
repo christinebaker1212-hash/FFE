@@ -137,21 +137,31 @@ FindDay:                ; the day of the week
         s.pack(pick(0x4163e,0x4163e,0x4163b),251,'moves')
         s.lists['items'][0]='?'                       # number 0 is the last of the list
         s.items=s.pack(pick(0x7293,0x7258,0x70fa),255,'items')
-        s.pack(pick(0x2d36b,0x2d36b,0x2d3ae),46 if s.c else 45,'classes')
+        s.pack(pick(0x2d2d6,0x2d2d6,0x2d319),67 if s.c else 66,'classes')
         o=pick(0x53a09,0x53a09,0x5341a); keys=[a for a,b in NAMES['pokemon']]; s.lists['pokemon']+=['Egg']; out=b''
         for i in range(253):
             ja=T.chars(d[o+5*i:o+5*i+5]+b'\x50',0,s.C)[0]
             if ja=='?????': out+=d[o+5*i:o+5*i+5]; continue
             out+=s.nametoken('pokemon',keys.index(ja)+1 if ja!='タマゴ' else len(s.lists['pokemon'])-1)+b'\x50\x50\x50'
         s.put(o,out,'species')
-        for o,n in((pick(0x50ad6,0x50ad6,0x50aa3),19),(s.lookfor('ほのお　')[0] if 0 else pick(0x40e8f,0x40e8f,0),17)):
+        for o,n in((pick(0x50ad6,0x50ad6,0x50aa3),19),(s.lookfor('ほのお　')[0] if 0 else pick(0x40e8f,0x40e8f,0x40e8f),17)):
             for i in range(n if o else 0):
                 ja,e=s.jstr(o); s.replace(o,'types','type',s.D['types'][ja.strip('　')]); o=e
         for o in s.lookfor('たんパン',0x50000,None):
             for i in range(21): ja,e=s.jstr(o); s.replace(o,'words','short class',s.shortcl[ja]); o=e
         o=pick(0x92632,0x92632,0x926d7)
         for i in range(100): o=s.replace(o,'places','place')
-        s.trainers(pick(0x3995c,0x3995c,0x399ba))
+        s.trainers(pick(0x3995c,0x3995c,0x399ba)); s.trades()
+        for o in s.lookfor('じぶんできめる',0,None):          # names to choose from, and the one the player gets without a choice
+            o=s.jstr(o)[1]; s.menuat(o-8,8,'Own Name')
+            for i in range(4): ja,e=s.jstr(o); t=s.token('people',s.en('people',ja)); s.put(o,t+bytes([cNOP])*(e-o-3)+b'\x50','name to choose'); s.enat[o]=s.en('people',ja); o=e   # (read by counting the 50s)
+        if s.c: ja,e=s.jstr(0x625d); assert ja=='クリス'; s.replace(0x625d,'people','own name')
+    def trades(s):
+        """Pokémon that are traded inside the game: 16 bytes each, nickname (4) and parent (3)"""
+        a=s.src.index(bytes.fromhex('42b7dec6b83766'))-2
+        for k in range(7 if s.c else 6):
+            for o,n in((a+16*k+3,4),(a+16*k+12,3)):
+                ja=T.chars(s.src[o:o+n]+b'\x50',0,s.C)[0]; t=s.token('people',s.en('people',ja)); s.put(o,t+b'\x50'*(n-len(t)),'trade')
     def trainers(s,t):
         """parties of the trainers: name, kind, Pokémon, FF.  The game counts the FFs, so a name may become shorter."""
         L=[]; p=t; first=0x8000; d=s.src; n=0
@@ -217,6 +227,7 @@ FindDay:                ; the day of the week
                 if not r or r[0]!=w: break
                 L.append((q,r[2])); q=r[2]
             if len(L)==7: s.weekdays(o,L,(T.chars(d,q,s.C) or ' ')[0]=='ようび')
+        for o in [m.start() for m in re.finditer(rb'(?s)[\xbc\xbe]\xe1\x2c\xde\xba\xb3\x7f\x52\x50',d[:0x8000])]: s.menuat(o,9,'Hero         <P>')
         o=[x for x in s.lookfor('いいえ',0,None) if x<0x4000][0]-3; assert s.src[o:o+3]==b'\xca\xb2\x50'; s.menuat(o,3,'Yes')
         rows=[r for r in json.load(open(PM('menus.json'))) if any(g in r['where'] for g in('gold','silver','crystal'))]
         for r in sorted(rows,key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
@@ -364,6 +375,63 @@ Num:
         """a string of one letter: the code that draws it gets another one"""
         bank=o&~0x3fff; a=o&0x3fff|(0x4000 if bank else 0); q=[bank+m.start() for m in re.finditer(re.escape(bytes([0x11,a&255,a>>8])),s.src[bank:bank+0x4000])]; assert len(q)==1,(hex(o),en,q)
         t=s.shortref(s.menu(en))+b'\x50'; z=s.alloc(o>>14,3); s.put(z,t,'word'); a=z&0x3fff|(0x4000 if bank else 0); s.put(q[0]+1,bytes([a&255,a>>8]),'word')
+    def at(s):
+        """strings that are looked up inside a range only (translations/pokemon/at.txt)"""
+        import extract_menus as X
+        cur=None; opt={}; R=[]
+        for l in open(PM('../../translations/pokemon/at.txt')):
+            l=l.rstrip('\n')
+            if not l or l[0]=='#': continue
+            if l[0]=='[':
+                g,r,*o=l[1:-1].split(); lo,hi=(int(x,16) for x in r.split('-')); cur=(lo,hi) if s.game in g.split(',') else None; opt=dict(x.split('=') for x in o); continue
+            if cur: ja,en=l.split('=',1); R.append((ja,en,cur,opt))
+        en_=X.encoder(s.game); n=0
+        for ja,en,(lo,hi),o in sorted(R,key=lambda r:-len(r[0])):
+            rx=re.compile(b'(?s)'+b'\x51'.join(X.regex(p,en_).pattern[7:-2] if p else b'' for p in ja.split('|'))+(b'\x57' if o.get('end')=='57' else b'\x50')); k=0
+            for m in rx.finditer(s.src,lo,hi):
+                a,e=m.start(),m.end()
+                if any(i in s.owner for i in range(a,e)): continue
+                k+=1
+                if 'wrap' in o:
+                    w,h=map(int,o['wrap'].split('x')); L=textwrap.wrap(en,w) if '_' not in en else [en]; assert len(L)<=h and max(map(len,L))<=w,(en,L); en='~'.join(L)
+                t=b''.join((b'' if i==0 else b'\x51')+(s.ref2(s.menu(p),cU) if p else b'') for i,p in enumerate(en.split('|')))+s.src[e-1:e]
+                if len(t)>e-a: t=b'\x51'.join(s.shortref(s.menu(p)) if p else b'' for p in en.split('|'))+s.src[e-1:e]
+                if len(t)>e-a: s.log.append('at: no room at %x for %s'%(a,en)); continue
+                s.put(a,t[:-1]+bytes([cNOP])*(e-a-len(t))+t[-1:],'string'); s.enat[a]=en
+            n+=k
+            if not k: s.log.append('at: NOT FOUND %s'%ja)
+        s.log.append('%d strings by range'%n)
+    def headers(s):
+        """menu windows: flags, top, left, bottom, right, address of (flags, number, strings)"""
+        d=s.src; out=[]
+        for m in re.finditer(rb'(?s)(?=[\x40\x00\x50\x10][\x00-\x10][\x00-\x10][\x02-\x11][\x03-\x13])',d):
+            o=m.start(); y0,x0,y1,x1=d[o+1:o+5]
+            if not(y0+2<=y1 and x0+3<=x1): continue
+            p=s.w16(o+5); b=o&~0x3fff
+            if not(0x4000<=p<0x8000 if b else p<0x4000): continue
+            q=b+(p&0x3fff if b else p); n=d[q+1]; q+=2; L=[]
+            if not 1<=n<=12: continue
+            for i in range(n):
+                r=T.chars(d,q,s.C)
+                if not r or r[1]!=0x50 or not 2<=r[2]-q<=20: L=[]; break
+                L.append((q,r[0])); q=r[2]
+            if L and any('ぁ'<=c<='ヶ' for _,x in L for c in x): out.append((o,y0,x0,y1,x1,L))
+        return out
+    def windows(s):
+        """make the windows wide enough for the English words"""
+        n=0; left=[]
+        for o,y0,x0,y1,x1,L in s.headers():
+            if (y0,x0,y1,x1)==(0,0,9,14) and L[0][1].startswith('しゅじんこう'): continue
+            for a,ja in L:
+                if ja in('はい','いいえ') and a not in s.enat and a not in s.owner: s.menuat(a,s.jstr(a)[1]-a,'Yes' if ja=='はい' else 'No')
+                if a not in s.enat: left.append((hex(a),ja,s.owner.get(a)))
+            w=max(len(A.names(s.enat.get(a,ja),s.loc).replace('<P>','_____')) for a,ja in L)+2; k=x1-x0
+            if w<=k: continue
+            if x1==19: x0=19-w
+            elif x0+w<=19: x1=x0+w
+            else: x0=19-w; x1=19
+            assert x0>=0,(hex(o),w,[s.enat.get(a) for a,_ in L]); s.put(o+2,bytes([x0]),'window'); s.put(o+4,bytes([x1]),'window'); n+=1
+        s.log.append('%d windows are wider; no English for %s'%(n,left))
     def weekdays(s,o,L,suffix):
         """the seven days: a list with the word for day behind it (drawn by code), or strings that are copied into a text"""
         d=s.src; en=DAYS; bank=o&~0x3fff; adr=lambda x: x&0x3fff|(0x4000 if bank else 0); w=lambda v: bytes([v&255,v>>8])
@@ -414,7 +482,9 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.menus()
+        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows()
+        import layout
+        L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
     def fontsrc(s):
         s.fonto=FONT[s.game]; return s.src[s.fonto:s.fonto+1024]

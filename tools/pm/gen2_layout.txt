@@ -1,0 +1,25 @@
+# Screen layouts of the Generation 2 games: code changes at addresses of Gold (Rev 1), see gen1_layout.txt
+
+{crystal} 18:60a6 db 0b => db 0d
+{crystal} 18:60ac db 06 => db 08
+# main menu: day of the week, then period, hour and minutes ("Morning 10:00" is 13 letters)
+{gold,silver} 1:5b7b ld de,c4e2 => ld de,c4e1
+{gold,silver} 1:5b87 ld hl,c4e9 => ld hl,c4ec
+{gold,silver} 1:5b96 ld de,5b9d ; call 0f46 => nop ; nop ; nop ; nop ; nop ; nop
+{crystal} 12:5e13 ld de,c5e1 => ld de,c5cd
+{crystal} 12:5e19 ld de,c5e8 => ld de,c5e1
+{crystal} 12:5e25 ld hl,c5ef => ld hl,c5ec
+{crystal} 12:5e34 ld de,5e3b ; call 1057 => nop ; nop ; nop ; nop ; nop ; nop
+# report: hero, badges, encyclopedia, time played; the box is 20 columns wide
+1:5e9f ld de,0508 => ld de,0008
+1:5ea6 ld de,0508 => ld de,0008
+1:5f48 ld de,005a => ld de,0061
+1:5f51 ld de,0081 => ld de,0088
+1:5f5a ld de,00a8 => ld de,00ad
+1:5f62 ld de,00a8 => ld de,00ac
+{gold,silver} 5:4a93 ld de,0500 => ld de,0000
+{crystal} 5:4a0e ld de,0500 => ld de,0000
+{gold,silver} 1:5eeb db 0e => db 13
+{gold,silver} 1:5f1e db 0e => db 13
+{crystal} 1:5ec1 db 0e => db 13
+{crystal} 1:5ef4 db 0e => db 13

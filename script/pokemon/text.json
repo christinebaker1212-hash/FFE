@@ -2993,8 +2993,8 @@
 {"id": 3023, "ja": "<USER>は　もっていた/{RAM}を　つかって　にげた<PROMPT>", "en": "<USER> used the {RAM} it was holding to get away.<PROMPT>", "where": {"gold": ["3b693"], "silver": ["3b693"], "crystal": ["80a7b"]}},
 {"id": 3024, "ja": "にげることが　できない!<PROMPT>", "en": "It can't get away!<PROMPT>", "where": {"gold": ["3b6a9"], "silver": ["3b6a9"], "crystal": ["80a91"]}},
 {"id": 3025, "ja": "<USER>は　まきびしの/ダメージを　うけた!<PROMPT>", "en": "<USER> took damage from the [Caltrops]!<PROMPT>", "where": {"gold": ["3b6b6"], "silver": ["3b6b6"], "crystal": ["80a9e"]}},
-{"id": 3026, "ja": "<TARGET>は　もっていた/{RAM}で　かいふくした!<PROMPT>", "en": "<TARGET> recovered with the {RAM} it was holding!<PROMPT>", "where": {"gold": ["3b6c8"], "silver": ["3b6c8"]}},
-{"id": 3027, "ja": "<USER>が　もっていた/{RAM}が　さどうした!<PROMPT>", "en": "The {RAM} that <USER> was holding went to work!<PROMPT>", "where": {"gold": ["3b6de"], "silver": ["3b6de"]}},
+{"id": 3026, "ja": "<TARGET>は　もっていた/{RAM}で　かいふくした!<PROMPT>", "en": "<TARGET> recovered with the {RAM} it was holding!<PROMPT>", "where": {"gold": ["3b6c8"], "silver": ["3b6c8"], "crystal": ["80ab0"]}},
+{"id": 3027, "ja": "<USER>が　もっていた/{RAM}が　さどうした!<PROMPT>", "en": "The {RAM} that <USER> was holding went to work!<PROMPT>", "where": {"gold": ["3b6de"], "silver": ["3b6de"], "crystal": ["80ac6"]}},
 {"id": 3028, "ja": "はもうでています<PROMPT>", "en": " is already out.<PROMPT>", "where": {"gold": ["3b70b"], "silver": ["3b70b"], "crystal": ["80af3"]}},
 {"id": 3029, "ja": "を　もどすことが/できない!<PROMPT>", "en": " can't be called back!<PROMPT>", "where": {"gold": ["3b718"], "silver": ["3b718"], "crystal": ["80b00"]}},
 {"id": 3030, "ja": "は　だすことの　できる/わざが　ない!<DONE>", "en": " has no moves that it can use!<DONE>", "where": {"gold": ["3b749"], "silver": ["3b749"], "crystal": ["80b31"]}},
@@ -8033,6 +8033,8 @@
 {"id": 8074, "ja": "/{NUM}　けいけんちを　もらった!<PROMPT>", "en": " got {NUM} experience points!<PROMPT>", "where": {"red": ["57c6c"], "green": ["57c6c"], "blue": ["554e5"], "yellow": ["554f9"], "gold": ["3ef7e"], "silver": ["3ef7e"], "crystal": ["3f147"]}},
 {"id": 8075, "ja": "<TARGET>は　/こうげきを　こらえた!<PROMPT>", "en": "<TARGET> endured the attack!<PROMPT>", "where": {"gold": ["3b8ef"], "silver": ["3b8ef"], "crystal": ["80cd7"]}},
 {"id": 8076, "ja": "<TARGET>の/{RAM}を　{NUM}けずった!<PROMPT>", "en": "<TARGET>'s {RAM} lost {NUM} points!<PROMPT>", "where": {"gold": ["3badd"], "silver": ["3badd"]}},
-{"id": 8077, "ja": "{RAM}の　こうげき!<DONE>", "en": "{RAM}'s attack!<DONE>", "where": {"gold": ["3bf9c"], "silver": ["3bf9c"]}},
-{"id": 8078, "ja": "じゃね!<DONE>", "en": "See ya!<DONE>", "where": {"crystal": ["176808"]}}
+{"id": 8077, "ja": "{RAM}の　こうげき!<DONE>", "en": "{RAM}'s attack!<DONE>", "where": {"gold": ["3bf9c"], "silver": ["3bf9c"], "crystal": ["81384"]}},
+{"id": 8078, "ja": "じゃね!<DONE>", "en": "See ya!<DONE>", "where": {"crystal": ["176808"]}},
+{"id": 8079, "ja": "ボクの　カモネギが/きれいなものを　くわえてきたんだ|やくそくしてたから　きみに　あげるよ|{RAM}に　いるから/ちかくにきたら　とリにくるといいよ<DONE>", "en": "My @Kamonegi brought me something beautiful in its beak.|I promised, so I'll give it to you.|I'm at {RAM}, so come and get it when you're nearby.<DONE>", "where": {"crystal": ["174a96"]}},
+{"id": 8080, "ja": "それと…/このまえ　もうすこしって　ところで\\{RAM}を　にがしちゃったんだ…|よくみる　ポケモンだけど…|つかまえようと　していて/にげられたから　なんか　くやしいよ…<DONE>", "en": "And listen... The other day, I was so close,\\and the {RAM} got away from me...|It's a Pokémon you see a lot, but...|it got away while I was trying to catch it, so I feel kind of bitter about it...<DONE>", "where": {"crystal": ["174ef9"]}}
 ]
