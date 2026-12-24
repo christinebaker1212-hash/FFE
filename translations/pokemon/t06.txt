@@ -5,7 +5,7 @@
 2111=You newcomer, neither fish nor fowl, whoever you are!|All I've got is fish!
 2112=Tch! The one that got away.
 2113=I was thinking of making you the angler's errand boy if I beat you.
-2114=My partner @Goriki is super strong!|It can move even really heavy rocks with its [Mighty Strength]!
+2114=My partner @Goriki is super strong!|It can move even really heavy rocks with its [Brute Force]!
 2115=@Goriki: "Gooo, gogogooo."
 2116=President: "Oh, my boy! Thank you for saving me!|I am sure I'll never forget how you rescued me from this pinch!|Oh! That's right, I must give you a token of my thanks!|I am a generous man, you see.|There, how about something like thiiis?"
 2117=<P> got $1 from the president!
@@ -106,7 +106,7 @@
 2215=The attack of all your Pokémon gets a little higher.|And you'll be able to use the move [Flash] even when you aren't fighting.
 2216=Pokémon up to level 30 will obey you meekly.|If their level is higher than that, you can't handle them well.|And you'll be able to use the move [Iai Slash] even when you aren't fighting.
 2217=The speed of all your Pokémon gets a little higher.|And you'll be able to use the move [Fly] even when you aren't fighting.
-2218=Pokémon up to level 50 will obey you meekly.|If their level is higher than that, you can't handle them well.|And you'll be able to use the move [Mighty Strength] even when you aren't fighting.
+2218=Pokémon up to level 50 will obey you meekly.|If their level is higher than that, you can't handle them well.|And you'll be able to use the move [Brute Force] even when you aren't fighting.
 2219=The defense of all your Pokémon gets a little higher.|And you'll be able to use the move [Surf] even when you aren't fighting.
 2220=Pokémon up to level 70 will obey you meekly.|If their level is higher than that, you can't handle them well.
 2221=The Special power of all your Pokémon gets a little higher.
@@ -127,7 +127,7 @@
 2236=The warden got his Gold False Teeth from <P>!{SFX0B}|He hurriedly put the teeth he got into his mouth!
 2237=Warden: "Sorry 'bout that! Ya really saved me!\I'd say somethin', and nobody'd get a word of it.|I was so embarrassed, I couldn't even show my face at the office.\Hey, kid! Thanks, huh?\I'll give ya somethin' good for it!"
 2238=<P> got $1 from the warden!
-2239=Warden: "Inside Secret Machine 04 is [Mighty Strength]!|Yer Pokémon'll get real strong, and when it ain't fightin', it'll push rocks for ya!|Oh yeah... And have ya found the Treasure House in the Safari Zone?\Ya can get a Secret Machine there!|It's [Surf], and ya hardly ever come across that one!"
+2239=Warden: "Inside Secret Machine 04 is [Brute Force]!|Yer Pokémon'll get real strong, and when it ain't fightin', it'll push rocks for ya!|Oh yeah... And have ya found the Treasure House in the Safari Zone?\Ya can get a Secret Machine there!|It's [Surf], and ya hardly ever come across that one!"
 2240=Aw, yer bags are full!
 2241=Pokémon fossils and photos are on display!
 2242=Old Pokémon goods are on display!

@@ -420,7 +420,7 @@
 872=Hellooo... Lovely weather, isn't it? It feels so nice...|...Zzz... Zzz... ...Oh, dear.\I've fallen asleep... Welcome.|I am Erika of the Tamamushi Gym.|My hobby is flower arranging, and my Pokémon are all Grass types.|...Oh, my. Is this a request for a match?|My... I shall not lose, you know.
 873=...! I concede.|You gentlemen are strong indeed.|I must present you with this Rainbow Badge.
 874=Oh my... You are making an encyclopedia? How very admirable.|As for me, I only want Pokémon that are beautiful.
-875=With the Rainbow Badge, Pokémon up to level 50 will obey you meekly.|And... the move [Mighty Strength] can be used even outside of battle.|Also...\if you like, please use this, too!
+875=With the Rainbow Badge, Pokémon up to level 50 will obey you meekly.|And... the move [Brute Force] can be used even outside of battle.|Also...\if you like, please use this, too!
 876=<P> got $1 from Erika!{SFX0B}|Inside Move Machine 21 is [Mega Drain].|Half of the damage dealt becomes nourishment for your Pokémon.\It is a wonderful move.
 877=Your bags are full.
 878=Aah! A man!|You know, only girls are allowed in here!

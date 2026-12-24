@@ -51,7 +51,7 @@
 6847=I came to explore Mt. Suribachi, but I lost my friend...|Did you meet a Trainer who uses\a @Seadra that uses [Waterfall Climb]?
 6848=Heeey! Gakujiii!
 6849=Sorry, wrong person...
-6850=I came to explore Mt. Suribachi, but I lost my friend...|Did you meet a Trainer who uses\a @Yadon that uses [Mighty Strength]?
+6850=I came to explore Mt. Suribachi, but I lost my friend...|Did you meet a Trainer who uses\a @Yadon that uses [Brute Force]?
 6851=Utsugi: "Oh, <PLAYERKUN>! I've been waiting for you!|I called you today because I have a favor to ask!|I'm doing some new research on Pokémon right now,|and I'd like you to help me, too, <PLAYERKUN>!|You see...|I'm writing a paper to present at an academic conference,\but there's something I don't understand...|So!|I'd like you to raise a Pokémon that I caught recently.
 6852=Thank you, <PLAYERKUN>! You're a big help!"
 6853=Don't say that! Please!
@@ -152,8 +152,8 @@
 6951=I'm good at fishing, but I won't lose to you youngsters at Pokémon, either!
 6952=One, two, three... Oho ho, a big haul, a big haul!|I've got enough, so you catch a lot, youngster!
 6953=Ooh! Where can I take out this frustration!?
-6954=The man of the sea eating next door at the Asagi Diner is really generous!|He taught me the secret move [Mighty Strength] for free.\It lets you push big rocks!
-6955=What's this? Those are some feeble-looking Pokémon.|With those, you probably can't even push a big rock.|Use this and teach them the move [Mighty Strength]!
+6954=The man of the sea eating next door at the Asagi Diner is really generous!|He taught me the secret move [Brute Force] for free.\It lets you push big rocks!
+6955=What's this? Those are some feeble-looking Pokémon.|With those, you probably can't even push a big rock.|Use this and teach them the move [Brute Force]!
 6956=The Asagi Diner has lots on the menu to satisfy\men of the sea who are proud of their strength!
 6957=When I come to this town, I always come to the Asagi Diner.|Whatever you eat here, it gives you strength, so I can't quit!
 6958=I'm Old Man Fishing! The older of the fishing brothers!|Do you know the Master Angler at the Lake of Rage?|His dream is to see the world's greatest @Koiking.|If you feel like it, show him the @Koiking you've caught!|The @Koiking he's looking for might be among them.

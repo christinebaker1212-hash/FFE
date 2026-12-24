@@ -357,7 +357,7 @@ names, such as `@Pippi Doll` and `@Digda's Hole`). Items, places, people and all
 | けたぐリ | Ankle Kick | Low Kick |
 | カウンター | Counter | Counter |
 | ちきゅうなげ | Earth Throw | Seismic Toss |
-| かいリき | Mighty Strength | Strength |
+| かいリき | Brute Force | Strength |
 | すいとる | Absorb | Absorb |
 | メガドレイン | Mega Drain | Mega Drain |
 | やどリぎのタネ | Mistletoe Seed | Leech Seed |

@@ -23,8 +23,9 @@ class Gen2(gen1.Gen1):
           LOADTRAINER=0x5957 if c else 0x5910,LTBANK=0xe,wCLASS=0xd264 if c else 0xd10f,wCLASSNAME=0xc64c if c else 0xcb2a,wTRNAME=0xd05b if c else 0xcf87,
           SCRHI=0xc4 if c else 0xc3,ROW0=0xc5a5 if c else 0xc4a5,ROW1=0xc5b9 if c else 0xc4b9,ROW2=0xc5cd if c else 0xc4cd,ROW3=0xc5e1 if c else 0xc4e1,wLINK=0xc2dc if c else 0xd03c,
           hBANK=0xff9d if c else 0xff9f,hTB=0xffee,hFL=0xff99,hTL=0xfff2 if c else 0xff9b,hLSL=0xffeb,hLSH=0xffed,
-          hTURN=0xffe4 if c else 0xffe6,wMYMON=0xc61c if c else 0xcafc,wENMON=0xc616 if c else 0xcaf6)
+          hTURN=0xffe4 if c else 0xffe6,wBATTLE=0xd25e if c else 0xd108,wMYMON=0xc61c if c else 0xcafc,wENMON=0xc616 if c else 0xcaf6)
         assert s.src[s.defs['CLEARAREA']:][:2]==b'\x3e\x7f'
+        s.W=0xc000 if c else 0xdf00
         if c: s.defs['PRINTNUM']=0x3164; assert s.src[0x3164:0x3169]==b'\xf0\x9d\xf5\x3e\x03'
         else: assert s.src[0x31f9:0x31fd]==bytes.fromhex('c5afe0b5')
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
@@ -40,7 +41,152 @@ class Gen2(gen1.Gen1):
                 o=b*0x4000+0x4000-n
                 for i in range(o,o+n): s.owner[i]='padding'
                 s.free(o,n)
-    def engine_extra(s): return '''ArrowWait:
+    def engine_extra(s): return ('''SweepTop:               ; the newest window alone
+  xor a
+  jr SweepWindows__go
+SweepWindows:           ; the parts of the screen that lie under open windows: WRAM bank 7, from the pointer up to dfff
+  ld a,1
+.go:
+  ld b,a
+  ldh a,[$70]
+  push af
+  ld a,7
+  ldh [$70],a
+  push bc
+  call .r
+  pop bc
+  pop af
+  ldh [$70],a
+  ret
+.r:
+  ld a,b
+  push af
+  or a
+  ld hl,$cf65
+  ld a,[hl+]
+  ld e,a
+  ld d,[hl]
+  ld bc,$dfff
+  call z,Below
+  pop hl
+  ld a,c
+  sub e
+  ld c,a
+  ld a,b
+  sbc d
+  ret c
+  ld b,a
+  or c
+  ret z
+  ld a,h                ; the newest alone: only if it is smaller than the screen
+  or a
+  ld a,1
+  jr z,.m
+  ld a,$10
+.m:
+  cp b
+  ret z
+  ret c
+  inc de
+  jp SweepList__one
+''' if s.c else '''SweepTop:               ; the newest window alone
+  xor a
+  jr SweepWindows__go
+SweepWindows:           ; the parts of the screen that lie under open windows: SRAM bank 0, from the pointer up to bfff
+  ld a,1
+.go:
+  ld b,a
+  ld hl,$bff0           ; is the memory open already?
+  ld a,$ff
+.t:
+  and [hl]
+  inc l
+  jr nz,.t
+  inc a
+  jr nz,.open
+  push bc
+  call $309d
+  pop bc
+  call .open
+  jp $30ad
+.open:
+  ld hl,$cedc
+  ld a,[hl+]
+  ld e,a
+  ld d,[hl]
+  ld a,b
+  push af
+  or a
+  ld bc,$bfff
+  call z,Below
+  pop hl
+  ld a,c
+  sub e
+  ld c,a
+  ld a,b
+  sbc d
+  ret c
+  ld b,a
+  or c
+  ret z
+  ld a,h                ; the newest alone: only if it is smaller than the screen
+  or a
+  ld a,1
+  jr z,.m
+  ld a,$20
+.m:
+  cp b
+  ret z
+  ret c
+  inc de
+  jp SweepList__one
+''')+'''Below:                  ; bc = end of the newest window: the pointer before it stands at its beginning
+  inc de
+  ld a,[de]             ; (the tiles stand between it and 16 bytes about the window)
+  sub 16
+  ld c,a
+  inc de
+  ld a,[de]
+  sbc 0
+  ld b,a
+  ret
+Extra:                  ; the list of the party, outside of a battle: the tiles of the map are loaded again after it
+  ld a,[wBATTLE]
+  or a
+  scf
+  ret nz
+  ld hl,ROW1-253        ; column 8 of the rows 1, 3 ... 11: ":L" (a submenu covers everything from column 10 on)
+  ld de,40
+  ld b,6
+.p:
+  ld a,[hl]
+  cp $6e
+  jr z,.yes
+  add hl,de
+  dec b
+  jr nz,.p
+.full:
+  scf
+  ret
+.yes:
+  ld a,[WEXTRA]
+  cp $60
+  jr c,.has
+  xor a
+  ld [WEXTRA],a
+  call SweepScreen
+  call SweepTop
+  ld a,[WEXTRA]
+  cp $60
+  jr nc,.full
+.has:
+  ld b,a
+  inc a
+  ld [WEXTRA],a
+  ld a,b
+  or a
+  ret
+ArrowWait:
   ldh a,[hFL]
   and $f7
   ldh [hFL],a
@@ -187,8 +333,8 @@ FindDay:                ; the day of the week
         e=s.jstr(o)[1]; s.menuat(o,room or e-o,en)
     def rowsof(s,en):
         """wrapped rows of a text box: up to three rows start in its second row"""
-        L=textwrap.wrap(A.names(en,s.loc).replace('/','÷'),18); assert len(L)<=4 and max(map(len,L))<=18,(en,L)
-        return '~'*(len(L)<4)+'~'.join(L)
+        L=s.wrap(A.names(en,s.loc).replace('/','÷')); assert len(L)<=3,(en,L)
+        return ('/' if len(L)<3 else '~').join(L)
     def desc(s):
         """what items and moves do: two tables of pointers in bank 0B"""
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/desc.txt')) if l.strip() and l[0]!='#')
@@ -210,10 +356,11 @@ FindDay:                ; the day of the week
         s.dexlines={}; T2={int(h,16):r for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='dex'}
         for p,c in rows:
             ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=T2[q]; end=s.src[q:].index(b'\x5f' if b'\x5f' in s.src[q:q+80] else b'\x50')+q+1
-            new=s.ref2(s.menu('~'.join(A.wrap({'Caterpillar':'Cater-/pillar','Hibernating':'Hiber-/nating','Thunderbolt':'Thunder-/bolt','Green Caterpillar':'Green Cater-/pillar','Psychokinesis':'Psycho-/kinesis'}.get(c['en'],c['en'])+' Pokémon',10))),cU)+b'\x50'+num
-            L=A.wrap(A.names(t['en'],s.loc)); assert len(L)<=7 and max(map(len,L))<=18,t
-            L=[x.replace('/','÷') for x in L]; L=['',*L] if len(L)==6 else ['','',*L] if len(L)<6 else [L[0].ljust(18,'_')]+L[1:]        # seven rows cover the line above them
-            new+=s.ref2(s.menu('~'.join(L)),cU)+b'\x50'
+            cat=s.squeeze(c['en']+' Pokémon',80); assert s.rowwidth(cat)<=80,(cat,s.rowwidth(cat))
+            new=s.ref2(s.menu(cat),cU)+b'\x50'+num
+            L=s.wrap(A.names(t['en'],s.loc)); assert len(L)<=3,t
+            L=[x.replace('/','÷') for x in L]
+            new+=s.ref2(s.menu('/'.join(L)),cU)+b'\x50'
             assert len(new)<=end-p; s.put(p,new+bytes(end-p-len(new)),'dex'); s.free(p+len(new),end-p-len(new)); n+=1
             s.dexlines[q]=(c['en']+' Pokémon',A.names(t['en'],s.loc))
         s.log.append('%d encyclopedia entries'%n)
@@ -225,9 +372,9 @@ FindDay:                ; the day of the week
             p=0x44000+s.w16(0x40000+t1+2*i if i<99 else 0x40000+t2+2*(i-99))-0x4000; q=s.src.index(b'\x50',p)+4
             c,t=s.dexlines[q]; L=['']
             for w in t.split(' '):          # the arrow has its place at the end of every second row
-                if L[-1] and len(L[-1])+1+len(w)>19-(len(L)%2 or 2): L.append(w)
+                if L[-1] and s.rowwidth(L[-1]+' '+w)>(144 if len(L)%2 else 136): L.append(w)
                 else: L[-1]=(L[-1]+' '+w).strip()
-            L=[c]+[' '.join(L[k:k+2]) for k in range(0,len(L),2)]; assert len(L)<=5 and len(A.wrap(c))<=2,(L)
+            L=[c]+[' '.join(L[k:k+2]) for k in range(0,len(L),2)]; assert len(L)<=5,(L)
             n+=len(L); tab+=b''.join(s.ref2(s.words(x)+b'\x50',cT)[1:3] for x in L)+bytes(12-2*len(L))
         s.extrabank(); T,_=s.helper(s.XBANK,' db '+','.join(map(str,tab)))
         J=[s.src.index(x,o)-0 for x in(bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x23]),bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x3e,0x11]))]; J.append(s.src.index(bytes([0x21,(buf-2)&255,buf-2>>8,0x2a,0x66,0x6f,0x3e,0x11]),J[1]+1))
@@ -290,168 +437,6 @@ Line:
         s.extra=1
         if len(s.d)<0x200000: s.d+=bytes(0x200000-len(s.d))
         o=s.XBANK*0x4000; s.put(o,bytes(0x4000),'extra bank'); s.free(o,0x4000)
-    def narrow(s):
-        """names in narrow letters: Narrow draws what stands on the screen at de (up to 12 letters) into c tiles from number b"""
-        import lettering as L
-        new=enc.font(s.fontsrc()); wide=L.trimmed(new,enc.CODE); inv={v:k for k,v in enc.CODE.items()}; t=b''
-        for i in range(0x80,0x100):
-            g=L.NARROW.get(inv.get(i)) or wide.get(inv.get(i)) or [[False]*3]*8
-            t+=bytes([len(g[0])+1])+bytes(sum(v<<7-x for x,v in enumerate(r)) for r in g)
-        s.extrabank(); F,_=s.helper(s.XBANK,' db '+','.join(map(str,t)))
-        s.defs['Narrow'],_=s.helper(s.XBANK,"""
- push bc
- push de
- ld hl,BUF
- ld b,68
- xor a
-.clear:
- ld [hl+],a
- dec b
- jr nz,.clear
- ld a,c
- add a
- add a
- add a
- ld c,a                 ; pixels that are there
- ld b,0                 ; pixels that are used
- ld a,12
-.letter:
- push af
- ld a,[de]
- inc de
- push de
- sub $80
- jr nc,.known
- ld a,b
- add 3
- ld b,a
- jr .next
-.known:
- ld l,a
- ld h,0
- ld d,h
- ld e,l
- add hl,hl
- add hl,hl
- add hl,hl
- add hl,de
- ld de,NFONT
- add hl,de
- ld a,[hl+]             ; width
- push af
- add b
- dec a
- dec a
- cp c
- jr nc,.full
- push bc
- ld a,b
- and $f8
- ld e,a
- ld d,0
- ld a,b
- and 7
- ld c,a
- push hl
- ld hl,BUF
- add hl,de
- ld d,h
- ld e,l
- pop hl
- ld b,8
-.row:
- push bc
- ld a,[hl+]
- push hl
- ld h,a
- ld l,0
- inc c
-.shift:
- dec c
- jr z,.put
- srl h
- rr l
- jr .shift
-.put:
- ld a,[de]
- or h
- ld [de],a
- push de
- ld a,e
- add 8
- ld e,a
- jr nc,.nc
- inc d
-.nc:
- ld a,[de]
- or l
- ld [de],a
- pop de
- inc de
- pop hl
- pop bc
- dec b
- jr nz,.row
- pop bc
- pop af
- add b
- ld b,a
- jr .next
-.full:
- pop af
- ld b,c
-.next:
- pop de
- pop af
- dec a
- jr nz,.letter
- pop hl                 ; the tiles in the place of the letters
- pop bc
- push bc
- push hl
- ld a,$7f
- ld d,12
-.blank:
- ld [hl+],a
- dec d
- jr nz,.blank
- pop hl
- ld a,b
-.tiles:
- ld [hl+],a
- inc a
- dec c
- jr nz,.tiles
- pop bc
- ld a,b
- swap a
- ld h,a
- and $f0
- ld l,a
- ld a,h
- and $0f
- add $80
- ld h,a
- ld de,BUF
- ld b,XB
- call COPY1
- ld hl,BUF
- ld b,68
- ld a,$7f
-.back:
- ld [hl+],a
- dec b
- jr nz,.back
- ret""",NFONT=F,BUF=s.defs['SCREEN']+280,XB=s.XBANK,COPY1=0xf87 if s.c else 0xe76)
-    def movewords(s):
-        """status screen: names of moves in ten columns; long words get a hyphen"""
-        mv=json.load(open(PM('names.json')))['moves_localized' if s.loc else 'moves']; t=b''
-        H={'Autosuggestion':'Autosug-~gestion','Destruction Ray':'Destruc-~tion Ray','Flamethrower':'Flame-~thrower','Photosynthesis':'Photo-~synthesis','Precognition':'Precog-~nition','Psychedelic Ray':'Psychede-~lic Ray','Psychokinesis':'Psycho-~kinesis','Smokescreen':'Smoke-~screen','Telekinesis':'Tele-~kinesis','Frustration':'Frus-~tration','Thunderbolt':'Thunder-~bolt'}
-        for i,(ja,en) in enumerate(mv):
-            L=textwrap.wrap(en,10)
-            if max(map(len,re.split('[ -]',en)))<=10: assert len(L)<=2,en; continue
-            assert all(len(x)<=10 for x in H[en].split('~')); n=s.text(s.menu(H[en])); t+=bytes([i+1,n&255,n>>8])
-        s.defs['MOVEWORDS'],_=s.helper(s.XBANK,' db '+','.join(map(str,t+b'\0')))
     def alphabet(s):
         """the order of the alphabetical mode"""
         t=s.ref[0x40b31:0x40b31+251]; o=s.src.index(t[:40]); assert sorted(s.src[o:o+251])==list(range(1,252)); p=0x5341a if s.c else 0x53a09
@@ -473,7 +458,7 @@ Line:
                 if not r or r[0]!=w: break
                 L.append((q,r[2])); q=r[2]
             if len(L)==7: s.weekdays(o,L,(T.chars(d,q,s.C) or ' ')[0]=='ようび')
-        for o in [m.start() for m in re.finditer(rb'(?s)[\xbc\xbe]\xe1\x2c\xde\xba\xb3\x7f\x52\x50',d[:0x8000])]: s.menuat(o,9,'Hero         <P>')
+        for o in [m.start() for m in re.finditer(rb'(?s)[\xbc\xbe]\xe1\x2c\xde\xba\xb3\x7f\x52\x50',d[:0x8000])]: s.menuat(o,9,'Hero     <P>')
         o=[x for x in s.lookfor('いいえ',0,None) if x<0x4000][0]-3; assert s.src[o:o+3]==b'\xca\xb2\x50'; s.menuat(o,3,'Yes')
         rows=[r for r in json.load(open(PM('menus.json'))) if any(g in r['where'] for g in('gold','silver','crystal'))]
         for r in sorted(rows,key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
@@ -497,37 +482,10 @@ Line:
         HR=s.w16(f(0x47d2)+1); MIN=s.w16(f(0x4819)+2); RAM=s.w16(f(0x4a9a)+1); f(0x4aae); f(0x4ad0); f(0x482b); per=ad(0x4ac7)
         for a,b in((0x4893,0x48ab),(0x48be,0x48d3),(0x48d3,0x4933),(0x4a6d,0x4a86)):
             o=f(a,1); e=f(b,1); s.put(o+4,bytes(e-o-4),'question'); s.free(o+4,e-o-4)
-        for i,x in enumerate(('Night__','Morning','Day____')): s.menuat(f(0x4ac7,1)+3*i,3,x)
+        for i,x in enumerate(('Night','Morning','Day')): s.menuat(f(0x4ac7,1)+3*i,3,x)
         s.menuat(f(0x48bb,1),3,'min')
-        D=dict(HR=HR,MIN=MIN,RAM=RAM,NUM=ad(0x482b),PERIOD=ad(0x4aae),H12=ad(0x4ad0),PLACE=s.ps,COLON=enc.CODE[':'],PER0=per&255,Num=0)
-        L=s.code(f(0x4a86),"""
- ld l,e
- ld h,d
- push bc
- push hl
- call PERIOD
- call PLACE
- pop hl
- ld bc,8
- add hl,bc
-Tail:
- pop bc
- call Num
- inc hl
- inc hl
- ld [hl],COLON
- ret
-Num:
- push hl
- call H12
- ld [RAM],a
- ld de,RAM
- call NUM
- pop hl
- ret
-""",0x28,**{k:v for k,v in D.items() if k!='Num'})
-        s.defs['ClockTail']=L['Tail']
-        D['Num']=L['Num']; n=lambda v,k: '%02x%02x'%(v&255,v>>8)+k; st=lambda t: s.stream(t,{'NUM1':n(RAM,'12'),'NUM2':n(MIN,'92'),'NUM3':n(MIN,'12')})
+        D=dict(HR=HR,MIN=MIN,RAM=RAM,NUM=ad(0x482b),PERIOD=ad(0x4aae),H12=ad(0x4ad0),PLACE=s.ps,PER0=per&255)
+        n=lambda v,k: '%02x%02x'%(v&255,v>>8)+k; st=lambda t: s.stream(t,{'NUM1':n(RAM,'12'),'NUM2':n(MIN,'92'),'NUM3':n(MIN,'12')})
         t=f(0x4a28,0); b=b''.join(s.shortref(s.menu(x))+b'\x50' for x in DAYS); o=s.alloc(B,21); s.put(o,b,'days')
         s.put(t,b''.join(w(sig.adr(o)+3*(i%7)) for i in range(8)),'days'); o=f(0x4a38,0); e=f(0x4a60,0); assert T.chars(d,o,s.C)[0]=='にちようび' and d[e]==0; s.put(o,bytes(e-o),'days'); s.free(o,e-o)
         D['T7']=s.streams_at(B,[st(x+". That's right, isn't it?") for x in DAYS])
@@ -558,8 +516,20 @@ Num:
  add hl,de
  ret
 """)
-        D['OC'],_=s.helper(B,' db '+','.join('$%02x'%x for x in enc.plain(" o'clock")+b'\x50'))
+        num=lambda a,fmt: bytes([5,a&255,a>>8,fmt]); db=lambda b: ' db '+','.join('$%02x'%x for x in b+b'\x50'); W=s.words; hh,mm=(0xff94,0xff96) if s.c else (0xff96,0xff98)
+        D['OC'],_=s.helper(B,db(s.ref2(num(RAM,0x12)+s.menu(" o'clock  "),cU)))
+        s.defs.update(CLOCKRAM=RAM,hHOUR=hh,hMIN=mm,
+          tTIME=s.shortref(b'\0\7'+W(' ',False,False)+num(RAM,0x12)+W(':')+num(mm,0x92)+b'\x50')[1],
+          tAM=s.shortref(num(RAM,0x12)+W(':')+num(mm,0x92)+W(' ',False,False)+W('AM')+b'\x50')[1],tPM=s.shortref(num(RAM,0x12)+W(':')+num(mm,0x92)+W(' ',False,False)+W('PM')+b'\x50')[1])
         pk,_=s.helper(B,"""
+ push hl
+ ld b,6
+ ld a,$7f
+.c:
+ ld [hl+],a
+ dec b
+ jr nz,.c
+ pop hl
  ld a,[HR]
  ld c,a
  push hl
@@ -570,16 +540,13 @@ Num:
  pop hl
  ld de,20
  add hl,de
- call Num
- inc hl
- inc hl
+ call H12
+ ld [RAM],a
  ld de,OC
  jp PLACE
 """,**D)
         s.put(f(0x47d2),b'\xc3'+w(pk)+bytes(5),'hour')
-        for a,b in((0x46ee,(8,7)),(0x46f7,(13,7)),(0x46fc,(13,10)),(0x4701,(9,8)),(0x47c5,(9,8)),(0x4746,(13,9)),(0x480c,(13,9)),(0x4980,(9,3)),(0x4989,(14,3)),(0x498e,(14,6)),(0x4993,(10,5)),(0x4a00,(10,4)),(0x4a09,(10,5))):
-            o=f(a,3); assert d[o]==0x21; s.put(o+1,w(tm(*b)),'place')
-        for a,c in((0x46f1,10),(0x4983,9),(0x4a03,9)): o=f(a,1); assert d[o]==1; s.put(o+1,bytes([c]),'width')
+        for a in(0x4701,0x47c5): o=f(a,3); assert d[o]==0x21 and s.w16(o+1)==tm(13,9); s.put(o+1,w(tm(13,8)),'place')
         D['T3']=s.streams_at(B,[st('What! {NUM1} o\'clock %s, you say?'%x) for x in('at night','in the morning','in the daytime')])
         asm_(0x4893,0x48ab,"""
  ld a,[HR]
@@ -643,7 +610,7 @@ Num:
                 if any(i in s.owner for i in range(a,e)): continue
                 k+=1
                 if 'wrap' in o:
-                    w,h=map(int,o['wrap'].split('x')); L=textwrap.wrap(en,w) if '_' not in en else [en]; assert len(L)<=h and max(map(len,L))<=w,(en,L); en='~'.join(L)
+                    w,h=map(int,o['wrap'].split('x')); L=s.wrap(en,8*w) if '_' not in en else [en]; assert len(L)<=h,(en,L); en='/'.join(L)
                 t=b''.join((b'' if i==0 else b'\x51')+(s.ref2(s.menu(p),cU) if p else b'') for i,p in enumerate(en.split('|')))+s.src[e-1:e]
                 if len(t)>e-a: t=b'\x51'.join(s.shortref(s.menu(p)) if p else b'' for p in en.split('|'))+s.src[e-1:e]
                 if len(t)>e-a: s.log.append('at: no room at %x for %s'%(a,en)); continue
@@ -667,96 +634,6 @@ Num:
                 L.append((q,r[0])); q=r[2]
             if L and any('ぁ'<=c<='ヶ' for _,x in L for c in x): out.append((o,y0,x0,y1,x1,L))
         return out
-    def bags(s):
-        """lists beside the picture of the rucksack: two columns wider, names of two rows, the number in the second"""
-        n=0
-        for m in re.finditer(rb'(?s)\x40\x02\x08\x0b\x13(..)\x01[\xae\x2e]\x05\x08',s.src[0x10000:0x14000]):
-            o=0x10000+m.start(); s.put(o+2,b'\6','bag'); s.put(o+10,b'\x0a','bag'); n+=1
-        s.log.append('%d lists of the rucksack'%n)
-    HYPHENS={'Autosuggestion':'Autosug-~gestion','Destruction Ray':'Destruc-~tion Ray','Earthquake':'Earth-~quake','Psychokinesis':'Psycho-~kinesis','Anticipate':'Antici-~pate','Lovestruck':'Love-~struck','Frustration':'Frus-~tration'}
-    def machines(s):
-        """names of the moves of the machines: nine columns and two rows in the rucksack"""
-        d=s.src; i=d.index(bytes([223,29,174,205,46])); mv=json.load(open(PM('names.json')))['moves_localized' if s.loc else 'moves']; t=b''
-        for m in d[i:i+57]:
-            en=mv[m-1][1]; L=textwrap.wrap(en,9)
-            if max(map(len,re.split('[ -]',en)))<=9: assert len(L)<=2 and all(len(x)<=9 for x in L),en; continue
-            assert all(len(x)<=9 for x in s.HYPHENS[en].split('~')); n=s.text(s.menu(s.HYPHENS[en])); t+=bytes([m,n&255,n>>8])
-        i=re.search(rb'(?s)\x3e\x0f\xcd..\xfa(..)\xea',d[0x2dba0:0x2dd00]); num=i[1][0]|i[1][1]<<8
-        s.defs['TmName'],_=s.helper(0xb,"""
- push hl
- push bc
- ld a,[NUM]
- ld b,a
- ld hl,.table
-.next:
- ld a,[hl+]
- or a
- jr z,.plain
- cp b
- ld a,[hl+]
- ld c,[hl]
- inc hl
- jr nz,.next
- ld h,d
- ld l,e
- ld [hl],$21
- inc hl
- ld [hl+],a
- ld [hl],c
- inc hl
- ld [hl],$50
-.plain:
- pop bc
- pop hl
- jp PLACE
-.table:
- db """+','.join(map(str,t+b'\0')),NUM=num,PLACE=s.ps)
-    def quizmenus(s):
-        """Crystal: windows with the answers of the radio quiz, list of the prizes for points"""
-        if not s.c: return
-        d=s.src; at=lambda b,a: b*0x4000+a-0x4000; js=json.load(open(PM('names.json'))); suf='_localized' if s.loc else ''
-        def items():
-            o=0x70fa; L=['']
-            while len(L)<256:
-                ja,e=T.chars(d,o,s.C)[0],s.jstr(o)[1]; L.append(s.D['items'].get(ja,'?')); o=e
-            return L
-        I=items(); mv=[e for _,e in js['moves'+suf]]
-        W=[]
-        for i in range(11):
-            o=at(0x2e,s.w16(at(0x2e,0x5359)+2*i)); k,n=d[o],d[o+1]; q=d[o+2:o+5]
-            if k==0: L=[s.species(x,s.D['pokemon']) for x in q]
-            elif k==1: L=[I[x] for x in q]
-            elif k==2: L=[mv[x-1] for x in q]
-            else:
-                L=[]; a=o+2
-                for _ in range(3): L.append(A.names(s.enat[a],s.loc)); a=s.jstr(a)[1]
-            w=max(map(len,L)); assert w<=17,L; W.append(L)
-            if w>n: s.put(o+1,bytes([w]),'quiz')
-        s.log.append('answers of the quiz: %s'%W)
-        # prizes: names of nine columns in two rows
-        t=b''
-        for q in range(9):
-            en=I[d[at(0x22,0x7307)+2*q]]; en={'Indomethacin':'Indo-~methacin','Bromhexine':'Brom-~hexine'}.get(en) or '~'.join(textwrap.wrap(en,9)); assert max(map(len,en.split('~')))<=9,en
-            t+=s.ref2(s.menu(en),cU)+b'\x50'
-        a,_=s.helper(0x22,"""
- ld a,[ROW]
- dec a
- ld h,d
- ld l,e
- push hl
- ld l,a
- ld h,0
- add hl,hl
- add hl,hl
- ld de,.table
- add hl,de
- ld d,h
- ld e,l
- pop hl
- jp PLACE
-.table:
- db """+','.join(map(str,t)),ROW=0xcf68,PLACE=s.ps)
-        s.put(at(0x22,0x72dd),bytes([0xc3,a&255,a>>8]),'prizes')
     def lzput(s,o,b,why):
         """compressed graphics, in the place of the original"""
         import lz
@@ -935,6 +812,13 @@ Num:
         s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+s.words('...')+b'\x50',cT)+b'\x57').ljust(9,b'\0'),'radio: place')
         i=[m for m in re.finditer(rb'(?s)\x00\x4f\x50\x01(..)\x50\xcd',s.src[o:o+0x4000])]; assert len(i)==1
         s.put(o+i[0].start(),(b'\0'+s.ref2(R(i[0][1])+b'\x50',cT)+b'\x57').ljust(7,b'\0'),'radio: Pokémon')
+    def spelled(s):
+        """names that code writes letter by letter"""
+        n=0
+        for ja,t in(('8f9d09',s.nametoken('pokemon',len(s.lists['pokemon'])-1)),('97ac8be3',s.token('people','Nessie')),('9d9580',s.token('people','Maniac')),('a28c8086',s.token('people','Yasuaki'))):
+            b=bytes.fromhex(ja); f=lambda x: b''.join(bytes([0x3e,v,0x22]) for v in x)
+            for m in re.finditer(re.escape(f(b))+rb'(?=\x36\x50|\x3e\x50\x77)',s.src): s.put(m.start(),f(t.ljust(len(b),b'\x50')),'name in code'); n+=1
+        s.log.append('%d names in code'%n)
     def pieces(s):
         """short strings with tiles of their own among the letters, names that code puts into buffers"""
         d=s.src; n=0
@@ -954,27 +838,17 @@ Num:
                 if any(re.match(rb'(?s)\x21..(\x28.|\x11..\x01\x06\x00)|\x11..\xcd(\x75\x2f|..)\xc9',d[k:k+9]) and not re.match(rb'(?s)\x11..\xcd(\x46\x0f|\x57\x10)',d[k:k+9]) for k in q) and x not in s.owner:
                     k=len(m[0]); s.put(x,t+b'\x50'*(k-len(t)),'name for a buffer'); s.enat[x]='(name)'; n+=1; s.log.append('name at %x'%x)
         s.log.append('%d pieces'%n)
-    def battle(s):
-        """the menus of a battle: over the whole width"""
-        W={8:9,0:0xb,2:9}; n=0
-        for m in re.finditer(rb'(?s)\x40\x0c(.)\x11\x13..\x01\x81\x22.\x09',s.src[0x24000:0x28000]):
-            o=0x24000+m.start(); x=m[1][0]; s.put(o+2,b'\0','battle menu'); s.put(o+10,bytes([W[x]]),'battle menu'); n+=1
-        assert n==3
     def windows(s):
-        """make the windows wide enough for the English words"""
-        n=0; left=[]
+        """yes and no; the windows keep the size of the original, so every row has to fit"""
+        left=[]; wide=[]
         for o,y0,x0,y1,x1,L in s.headers():
             if (y0,x0,y1,x1)==(0,0,9,14) and L[0][1].startswith('しゅじんこう'): continue
             for a,ja in L:
                 if ja in('はい','いいえ') and a not in s.enat and a not in s.owner: s.menuat(a,s.jstr(a)[1]-a,'Yes' if ja=='はい' else 'No')
-                if a not in s.enat: left.append((hex(a),ja,s.owner.get(a)))
-            w=max(len(A.names(s.enat.get(a,ja),s.loc).replace('<P>','_____')) for a,ja in L)+2; k=x1-x0
-            if w<=k: continue
-            if x1==19: x0=19-w
-            elif x0+w<=19: x1=x0+w
-            else: x0=19-w; x1=19
-            assert x0>=0,(hex(o),w,[s.enat.get(a) for a,_ in L]); s.put(o+2,bytes([x0]),'window'); s.put(o+4,bytes([x1]),'window'); n+=1
-        s.log.append('%d windows are wider; no English for %s'%(n,left))
+                if a not in s.enat: left.append((hex(a),ja,s.owner.get(a))); continue
+                w=max(map(s.rowwidth,s.plainrows(s.enat[a])))
+                if w>8*max(x1-x0-2,len(ja)): wide.append((hex(o),s.enat[a],w,8*(x1-x0-2)))
+        s.log.append('no English for %s'%left); s.log.append('too wide for their windows: %s'%wide)
     def weekdays(s,o,L,suffix):
         """the seven days: a list with the word for day behind it (drawn by code), or strings that are copied into a text"""
         d=s.src; en=DAYS; bank=o&~0x3fff; adr=lambda x: x&0x3fff|(0x4000 if bank else 0); w=lambda v: bytes([v&255,v>>8])
@@ -1032,8 +906,9 @@ Num:
             r=[m.start() for m in re.finditer(re.escape(first),d) if m.start()!=0x11cf30]; assert r,first      # (that one: the letters of the greeting words)
             for o in r:
                 for q,k,t in((o,low(K),'ABC'),(o+5*w,K,'abc')):
-                    rows=k[:4]+[t.ljust(6)+'Fix'.ljust(6)+'Done']
+                    rows=k[:4]
                     for i,x in enumerate(rows): x=x[:w].ljust(w); s.put(q+i*w,enc.plain(x),'keyboard')
+                    s.put(q+4*w,s.shortref(s.menu('{1}'+t+'{6}Fix{12}Done')).ljust(w,b'\x50'),'keyboard')
             s.log.append('keyboards at '+' '.join(hex(x) for x in r))
     def credits(s):
         """the staff roll: the game draws names in column 7 and headings in column 3; here every line starts in column 0 and is centred"""
@@ -1046,12 +921,25 @@ Num:
             else: L=[x if x in '/~' else '_'*((20-len(x))//2)+x for x in L]
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
+    def numorig(s):
+        """the start of the routine that prints numbers"""
+        if not s.c: return super().numorig()
+        assert s.src[0x3164:0x3170]==bytes.fromhex('f09df53e03d7cde044f1d7c9'); return ' ldh a,[$9d]\n push af\n ld a,3\n rst $10\n call $44e0\n pop af\n rst $10\n ret\n'
+    def fontload(s):
+        """the letters 80-e2 of the font are not loaded any more: their tiles belong to the text engine"""
+        a=s.fonto&0x3fff|0x4000; w=lambda v: bytes([v&255,v>>8]); b=s.fonto>>14; n=0
+        for m in re.finditer(re.escape(b'\x11'+w(a)+b'\x21\0\x88\x01')+rb'([\x80\x0c\x20])'+bytes([b]),s.src):
+            o=m.start(); k=m[1][0]
+            if k==0x20: s.code(o,' ld de,%d\n ld hl,$8e30\n ld bc,%d\n jp $dc6\n'%(a+0x63*8,b<<8|0x1d),0x2d)
+            else: s.put(o+1,w(a+0x63*8)+b'\x21\x30\x8e\x01'+bytes([0x1d]),'font loading')
+            n+=1
+        s.log.append('font loading at %d places'%n)
     def patches(s):
-        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.quizmenus(); s.graphics(); s.alphabet()
-        s.narrow(); s.movewords()
+        s.home(); s.numbers(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.dexradio(); s.keyboards(); s.credits(); s.pieces(); s.spelled(); s.at(); s.menus(); s.windows(); s.graphics(); s.alphabet()
         import layout
+        s.defs.update({'t'+k:s.shortref(s.menu(v))[1] for k,v in dict(DYING='Dying',NUMB='Numb',FROZEN='Frozen',BURN='Burn',POISON='Poison',SLEEP='Sleep',QUIT='Quit',SECRET='S',SEEN='Seen',CAUGHT='Caught',HEIGHT='Height',WEIGHT='Weight',WON='won',LOST='lost',DRAW='draw',COLON=':').items()})
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
-        b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
+        b=enc.font(s.fontsrc()); s.fontload(); s.powerpoints(); s.put(s.fonto,b,'font')
     def fontsrc(s):
         s.fonto=FONT[s.game]; return s.src[s.fonto:s.fonto+1024]
 FONT={'gold':0xf82f2,'silver':0xf82f2,'crystal':0xf8200}

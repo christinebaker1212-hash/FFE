@@ -1,6 +1,6 @@
 1=%1 ERROR
 2=The ground has risen somewhere!
-3="[Mighty Strength]" might be able to move this...
+3="[Brute Force]" might be able to move this...
 4=All the Pokémon goods you could want!/Friendly Shop
 5=We restore your Pokémon's health!/Pokémon Center
 6=Welcome! Are you looking for something?
@@ -70,8 +70,8 @@
 72=You're full of items. You can't carry any more!
 73=What will you throw away?
 74=How many will you throw away?
-75=$1 showed off its [Mighty Strength]!
-76=Thanks to $1's [Mighty Strength], you can now push rocks!
+75=$1 showed off its [Brute Force]!
+76=Thanks to $1's [Brute Force], you can now push rocks!
 77=The current is too fast! It's no good!
 78=We're out cycling! ...Let's not go surfing.
 79=It dodged! This one doesn't look like it can be caught!

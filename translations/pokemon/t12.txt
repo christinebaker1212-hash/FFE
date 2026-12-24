@@ -104,7 +104,7 @@
 4278=When you shake a tree with [Headbutt], every now and then\a sleepin' Pokémon falls out of it.
 4279=The trees grow so thick in this Ubame Forest that you can't even see the sky.|It's dim, so please keep an eye out for things people have dropped at your feet.
 4280=The shrine of Ubame Forest...|The god of the forest is enshrined here.
-4281=Men of the sea are generous!|They taught me [Mighty Strength], the move that pushes big rocks along,\for free.
+4281=Men of the sea are generous!|They taught me [Brute Force], the move that pushes big rocks along,\for free.
 4282=In Tanba City, across the sea, there's a man who brags that he has a rare Pokémon.
 4283="...Thank you very much for what you did at the lighthouse.|...But a match is a different matter. Let me introduce myself again.|I am the Gym Leader, Mikan. The Pokémon I use are the Steel type.|...Do you know about the Steel type?|It's a type of Pokémon that was discovered only recently.|...U-um, then let us begin."
 4284="...As a Pokémon Trainer, you seem to be better than me,\in both strength and kindness.|...Then by the rules of the League, I give you this Badge.
@@ -125,7 +125,7 @@
 4299=You should use that fishing rod not just in the sea, but anywhere there's water.
 4300=What?! You hate fishing?! I can't believe it.
 4301=Well? Have you caught a big one?
-4302=What's this? That's a pretty frail-looking Pokémon you've got.|With that, you won't even be able to push a big rock.|Use this and teach it the move [Mighty Strength]!|But to use it when you're not fighting,\you need Kogane's Gym Badge!
+4302=What's this? That's a pretty frail-looking Pokémon you've got.|With that, you won't even be able to push a big rock.|Use this and teach it the move [Brute Force]!|But to use it when you're not fighting,\you need Kogane's Gym Badge!
 4303=Out at sea, the only thing you can rely on is your own body!\I'm proud of my strength!
 4304=You going to cross the sea? Then listen to me!|From here to Tanba, there are whirlpools here and there.|Unless you teach a special move, you can't get over the whirlpools!
 4305=Do your Pokémon already know the move for crossing the sea with people on their backs?

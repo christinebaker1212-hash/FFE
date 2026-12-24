@@ -1,1370 +1,281 @@
-# Screen layouts of the Generation 2 games: code changes at addresses of Gold (Rev 1), see gen1_layout.txt
+# Screens of the Generation 2 games: code changes at addresses of Gold (Rev 1), see gen1_layout.txt.
+# All windows keep the place and size they have in the Japanese games.  What is changed here: words and
+# letters that code writes to the screen one by one, and places where English has another order of words.
 
 {crystal} 18:60a6 db 0b => db 0d
 {crystal} 18:60ac db 06 => db 08
-# main menu: day of the week, then period, hour and minutes ("Morning 10:00" is 13 letters)
-{gold,silver} 1:5b7b ld de,c4e2 => ld de,c4e1
-{gold,silver} 1:5b87 ld hl,c4e9 => ld hl,c4ec
-{gold,silver} 1:5b96 ld de,5b9d ; call 0f46 => nop ; nop ; nop ; nop ; nop ; nop
-{crystal} 12:5e13 ld de,c5e1 => ld de,c5cd
-{crystal} 12:5e19 ld de,c5e8 => ld de,c5e1
-{crystal} 12:5e25 ld hl,c5ef => ld hl,c5ec
-{crystal} 12:5e34 ld de,5e3b ; call 1057 => nop ; nop ; nop ; nop ; nop ; nop
-# report: hero, badges, encyclopedia, time played; the box is 20 columns wide
-1:5e9f ld de,0508 => ld de,0008
-1:5ea6 ld de,0508 => ld de,0008
-1:5f48 ld de,005a => ld de,0061
-1:5f51 ld de,0081 => ld de,0088
-1:5f5a ld de,00a8 => ld de,00ad
-1:5f62 ld de,00a8 => ld de,00ac
-{gold,silver} 5:4a93 ld de,0500 => ld de,0000
-{crystal} 5:4a0e ld de,0500 => ld de,0000
-{gold,silver} 1:5eeb db 0e => db 13
-{gold,silver} 1:5f1e db 0e => db 13
-{crystal} 1:5ec1 db 0e => db 13
-{crystal} 1:5ef4 db 0e => db 13
-{gold,silver} 1:5a9b db 0d => db 11
-{gold,silver} 4:6960 db 0c => db 05
-{crystal} 4:65b3 db 0c => db 05
-{crystal} 12:5c7f db 0d => db 11
-# start menu: one row for each line, 15 columns wide; its explanations run across the screen below it
-4:6883 call 1c96 => call StartBox
-4:694e call 1c96 => call StartBox
-4:68fa call 1c87 => call StartDraw
-help 4 StartBox
- call 1aa6
- call 1cd4
- ld a,[cefd]
- inc a
- ld b,a
- ld a,[ceed]
- add a,b
- ld [ceef],a
- jp 1afb
-end
-help 4 StartDraw
- call StartBox
- xor a,a
- ldh [ffd6],a
- call 1cd4
- call 1b3d
- ld bc,0016
- add hl,bc
-.line:
- inc de
- ld a,[de]
- cp a,ff
- jr z,.shown
- ld [cedf],a
+# condition of a Pokémon
+asm 14:5432 14:543c
  push de
- push hl
- ld d,h
- ld e,l
- ld hl,cf00
- call 1d12
- pop hl
- ld de,0014
- add hl,de
- pop de
- jr .line
-.shown:
- call 2ead
- ldh a,[ffda]
- push af
- ld a,01
- ldh [ffda],a
- call 33d4
- pop af
- ldh [ffda],a
- call 1d16
- ld hl,cf0c
- dec [hl]
- ld a,10
- ld [cf12],a
- ld hl,cf10
- set 7,[hl]
- ret
+ ld de,CondTab
+ jp CondWord
 end
-4:6b30 ld hl,c4a4 ; ld bc,0514 ; call 0e8f ; ld hl,c4a4 ; ld b,03 ; ld c,12 => ld hl,c4b8 ; ld bc,0414 ; call 0e8f ; ld hl,c4b8 ; ld b,02 ; ld c,12
-4:6b54 ld hl,c4a4 ; ld bc,050c ; call 0e8f ; ld hl,c4a4 ; ld b,03 ; ld c,0b => ld hl,c4b8 ; ld bc,0414 ; call 0e8f ; ld hl,c4b8 ; ld b,02 ; ld c,12
-# bug-catching contest: balls, catch and level between the menu and the explanation
-9:4b1e ld hl,c3a0 ; ld b,05 ; ld c,09 => ld hl,c454 ; ld b,03 ; ld c,12
-9:4b33 ld hl,c3b5 => ld hl,c469
-9:4b3c ld hl,c3b9 => ld hl,c474
-9:4b48 ld hl,c3dd => ld hl,c47d
-9:4b60 ld hl,c3e1 => ld hl,c484
-9:4b6c ld hl,c405 => ld hl,c491
-9:4b78 ld hl,c409 => ld hl,c497
-# party: the name in the upper row, level and condition below it
-14:4099 ld hl,c3b7 => ld hl,c3a3
-14:40bd dec hl ; dec hl ; ld de,40c6 ; call 0f46 => ld de,40c6 ; call PartyQuit ; nop ; nop
-help 14 PartyQuit
- push de
- ld de,0012
- add hl,de
- pop de
- jp 0f46
-end
-14:413b ld hl,c3ac => ld hl,c3ad
-14:4179 ld hl,c3bc => ld hl,c3b7
-14:41b5 ld hl,c3a8 => ld hl,c3bb
-# what to do with a Pokémon: 12 letters; 15 when a long field move is in the list
-9:4ccf ld [ceed],a ; call 1afb => call MonMenu ; call 1afb
-help 9 MonMenu
- ld [ceed],a
- ld hl,d0c6
-.next:
- ld a,[hl+]
- cp a,04
- jr z,.long
- cp a,05
- jr z,.long
- inc a
- jr nz,.next
- ret
-.long:
- ld a,XLONG
- ld [ceee],a
- ret
-end
-{gold,silver} 9:4cbe db 0b => db 05
-{crystal} 9:4d52 db 0b => db 05
-# condition in three letters
-14:5432 ld a,cb ; ld [hl+],a ; ld a,de ; ld [hl+],a ; ld [hl],bc => ld a,85 ; ld [hl+],a ; ld a,8d ; ld [hl+],a ; ld [hl],93
 asm 14:543c 14:5477
  ld a,[de]
  and 7f
  ret z
  push de
- push bc
- ld de,.words-3
- ld b,05
- add a,a
-.l:
- inc de
- inc de
- inc de
- dec b
- jr z,.w
- add a,a
- jr nc,.l
+ ld de,CondTab+3
+ cp 08
+ jr c,.w
+ ld de,CondTab+6
+ bit 3,a
+ jr nz,.w
+ ld de,CondTab+9
+ bit 4,a
+ jr nz,.w
+ ld de,CondTab+12
+ bit 5,a
+ jr nz,.w
+ ld de,CondTab+15
 .w:
- ld a,[de]
- inc de
- ld [hl+],a
- ld a,[de]
- inc de
- ld [hl+],a
- ld a,[de]
- ld [hl],a
+ jp CondWord
+end
+help 14 CondWord
+ push bc
+ call 0f46
  pop bc
  pop de
  or a,h
  ret
-.words:
- db $8f,$80,$91,$85,$91,$99,$81,$91,$8d,$8f,$92,$8d,$92,$8b,$8f
 end
-# descriptions of items and moves: four rows from row 13
-9:4412 ld de,c4b9 => ld de,c4a5
-b:5af1 ld hl,c4b9 => ld hl,c4a5
-# lists: how many, one row below the name
-9:4a0d ld [hl],f1 ; inc hl ; ld de,cee0 => call ListCount ; ld de,cee0
-help 9 ListCount
- ld bc,0014
- add hl,bc
- ld [hl],f1
- inc hl
- ret
+help 14 CondTab
+ db $22,tDYING,$50,$22,tSLEEP,$50,$22,tPOISON,$50,$22,tBURN,$50,$22,tFROZEN,$50,$22,tNUMB,$50
 end
-# colour of the cursor in the rucksack
-{gold,silver} 2:58d9 ld hl,cd11 ; ld bc,0901 => ld hl,ccfb ; ld bc,0a01
-{crystal} 2:53ca ld hl,ce11 ; ld bc,0901 => ld hl,cdfb ; ld bc,0a01
-# machines in the rucksack: cursor, number, name (two rows), how many in the second row
-b:5a5f ld a,03 ; ld [cf0c],a ; ld a,08 => ld a,02 ; ld [cf0c],a ; ld a,06
-b:5c1b ld hl,c3ba => ld hl,c3a7
-b:5bec ld bc,0008 ; add hl,bc ; ld [hl],f1 ; inc hl => call TmCount ; nop ; nop ; nop ; nop
-help b TmCount
- ld bc,001b
- add hl,bc
- ld a,[hl+]
- cp a,7f
- ret nz
- dec hl
- ld [hl],f1
- inc hl
- ret
-end
-b:5bbd ld [hl],cb => ld [hl],92
-b:5c0f inc hl ; inc hl ; inc hl ; ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => nop ; nop ; nop ; ld a,d4 ; nop ; ld a,d2 ; nop ; jp TmQuit
-b:5c58 ld hl,c3e5 ; ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => ld hl,c3cf ; ld a,d4 ; nop ; ld a,d2 ; nop ; jp TmQuit
-help b TmQuit
- ld a,90
- ld [hl+],a
- ld a,ae
- ld [hl+],a
- ld a,a2
- ld [hl+],a
- ld [hl],ad
- ret
-end
-b:5bdc ld bc,0003 ; add hl,bc ; push hl ; call 0f46 => ld bc,0003 ; add hl,bc ; push hl ; call TmName
-b:5c3a call 36a1 ; push hl ; call 0f46 => call 36a1 ; push hl ; call TmName
-# the window over the list of the rucksack covers the column of the red cursor
-{gold,silver} 4:4a25 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-{crystal} 4:45f5 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-{gold,silver} 4:4540 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-{crystal} 4:4110 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-{gold,silver} 4:4663 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-{crystal} 4:4233 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
-help 4 BagMenu
- call 1b59
- ld a,02
- ld hl,BagAttrOn
- db cf
- call 1ba0
- call 1a51
+# start menu: the explanation is written again only when the arrow has moved
+4:6902 call 6b43 ; call 1d31 => call StartLoop ; nop ; nop ; nop
+help 4 StartLoop
+ call 6b43
+.same:
+ ld a,[cedf]
  push af
- ld a,02
- ld hl,BagAttrOff
- db cf
- pop af
+ call 1d31
+ pop bc
+ ld a,[cede]
+ and a,a
+ ret nz
+ ld a,[cedf]
+ cp a,b
+ jr z,.same
  ret
 end
-help 2 BagAttrOn
- ld hl,ceed
- ld a,[ceef]
- sub [hl]
- inc a
- ld b,a
- ld a,[hl]
- ld c,00
- jp BagAttr
-end
-help 2 BagAttrOff
- ld b,0a
- ld a,02
- ld c,03
- jp BagAttr
-end
-help 2 BagAttr
- ld d,a
- ldh a,[ff4f]
- inc a
- ret z
- ldh a,[BGMAPLO]
- add a,06
- ld l,a
- ldh a,[BGMAPLO+1]
- ld h,a
- ld a,d
- ld de,0020
-.down:
+# battle: names always begin in the first of their five columns
+f:5f9f push de ; inc hl ; inc hl => ret ; nop ; nop
+# "PP" is one tile
+14:5388 ld a,3e ; call 53f1 => ld a,3e ; call PowerPoints
+help 14 PowerPoints
+ ld [hl],a
  add hl,de
- dec a
- jr nz,.down
-.row:
- di
-.wait:
- ldh a,[ff41]
- and 03
- jr nz,.wait
- ld a,01
- ldh [ff4f],a
- ld [hl],c
- xor a
- ldh [ff4f],a
- ei
- add hl,de
- dec b
- jr nz,.row
+ dec c
+ jr nz,PowerPoints
  ret
 end
-# trainer card
-9:5211 ld hl,c3ce ; ld de,d1b5 => ld hl,c3cf ; ld de,d1b5
-9:528f ld b,20 ; call 3504 ; ld de,d143 ; ld hl,c475 => ld b,20 ; call 3504 ; ld de,d143 ; ld hl,c477
-9:5283 ld hl,c4d8 => ld hl,c4d1
+# main menu: period of the day and time in one piece
+{gold,silver} 1:5b7b ld de,c4e2 ; ldh a,[ff96] ; ld c,a ; ld a,24 ; ld hl,4a86 => ld de,c4e2 ; ldh a,[ff96] ; ld c,a ; ld a,24 ; ld hl,MainClock
+{gold,silver} 1:5b87 ld hl,c4e9 => ret ; nop ; nop
+{crystal} 12:5e19 ld de,c5e8 ; ldh a,[ff94] ; ld c,a ; ld a,24 ; ld hl,4ab2 => ld de,c5e8 ; ldh a,[ff94] ; ld c,a ; ld a,24 ; ld hl,MainClock
+{crystal} 12:5e25 ld hl,c5ef => ret ; nop ; nop
+{gold,silver} help 24 MainClock
+ push bc
+ push de
+ call 4aae
+ pop hl
+ call 0f46
+ pop de
+ ld h,b
+ ld l,c
+ ld c,e
+ call 4ad0
+ ld [CLOCKRAM],a
+ ld de,ClockTime
+ jp 0f46
+end
+{crystal} help 24 MainClock
+ push bc
+ push de
+ call 4ada
+ pop hl
+ call 1057
+ pop de
+ ld h,b
+ ld l,c
+ ld c,e
+ call 4afc
+ ld [CLOCKRAM],a
+ ld de,ClockTime
+ jp 1057
+end
+help 24 ClockTime
+ db $22,tTIME,$50
+end
+# Pokégear, clock: "10:52 AM"
+24:4ecb ld hl,c444 ; call 0f46 ; ld hl,c436 => ld hl,c446 ; call 0f46 ; jp 4ef4
+24:4efe ld a,[hl+] ; ld l,de ; ld d,b ; ld a,[hl+] ; ld a,[hl+] ; ld d,b => db 22 ; db tAM ; db 50 ; db 50 ; db 22 ; db tPM ; db 50
+# move machines in the rucksack
+b:5bbd ld [hl],cb ; inc hl => call HmMark
+help b HmMark
+ push hl
+ ld de,.s
+ call 0f46
+ pop hl
+ inc hl
+ ret
+.s:
+ db $22,tSECRET,$50
+end
+b:5c12 ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => ld de,TmQuit ; jp 0f46 ; nop ; nop ; nop
+b:5c5b ld a,d4 ; ld [hl+],a ; ld a,d2 ; ld [hl+],a ; ld [hl],d9 ; ret => ld de,TmQuit ; jp 0f46 ; nop ; nop ; nop
+help b TmQuit
+ db $22,tQUIT,$50
+end
+# trainer card: the label over the badges has six tiles
 9:52d9 ld hl,c442 ; ld de,530f => ld hl,c442 ; ld de,LeagueLabel
 help 9 LeagueLabel
  db 79 7a 7b 7c 7d 7e ff
 end
-# encyclopedia, list and search results: picture at the left edge, names of 11 letters behind it
-10:463a ld hl,c3a0 ; ld bc,0707 => ld hl,c3a0 ; ld bc,0706
-10:464a ld hl,c3a9 ; ld bc,0f07 ; call 49a7 ; ld hl,c3b2 ; ld bc,0f00 ; call 49a7 => ld hl,c3a7 ; ld bc,0f0b ; call 49a7 ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
-10:4668 ld hl,c3a9 ; ld bc,0f09 => ld hl,c3a7 ; ld bc,0f0b
-10:467b ld hl,c468 ; ld bc,0507 => ld hl,c468 ; ld bc,0506
-10:4695 ld de,d143 ; ld hl,c495 => ld de,d143 ; ld hl,c494
-10:46b2 ld de,d143 ; ld hl,c4d1 => ld de,d143 ; ld hl,c4d0
-10:46be ld hl,c4f5 ; ld de,46da ; call 499f ; call 4984 => ld hl,c4f5 ; ld de,46da ; call 499f ; call PicLeft
-10:4846 ld hl,c3a0 ; ld bc,0707 ; call 49a7 ; ld hl,c3a9 ; ld bc,0909 => ld hl,c3a0 ; ld bc,0706 ; call 49a7 ; ld hl,c3a7 ; ld bc,090b
-10:489c ld hl,c4c5 ; ld [hl],f3 ; call 4984 => nop ; nop ; nop ; nop ; nop ; call PicLeft
-help 10 PicLeft
- ld hl,c3b4
- jp 4987
+# encyclopedia, list: how many
+10:4684 ld hl,c47d ; ld de,46cb ; call 499f => ld hl,c47d ; ld de,DexSeen ; call 0f46
+10:46a1 ld hl,c4b9 ; ld de,46d2 ; call 499f => ld hl,c4b9 ; ld de,DexCaught ; call 0f46
+help 10 DexSeen
+ db $22,tSEEN,$50
 end
-10:49e8 ld c,07 => ld c,0b
-10:49ec ld c,09 ; ld hl,c3be => ld c,0b ; ld hl,c3bc
-10:49f5 inc a ; ld b,a ; ld a,7f ; call 5130 => inc a ; ld b,a ; ld a,7f ; call ListArea
-help 10 ListArea
- push bc
- call 5130
- pop bc
- ld hl,c3bb
- ld de,0014
-.row:
- ld [hl],36
- add hl,de
- dec b
- jr nz,.row
- ret
+help 10 DexCaught
+ db $22,tCAUGHT,$50
 end
-10:4a08 ld hl,c3d2 => ld hl,c3cf
-10:4a44 ld de,d143 ; ld bc,8103 ; call 31f9 ; ret => push hl ; ld bc,ffee ; add hl,bc ; jp DexNumber ; nop ; nop
-help 10 DexNumber
- ld de,d143
- ld bc,8103
- call 31f9
- pop hl
- ret
-end
-asm 10:4fb3 10:4ffc
- db 1a 40 30 00 1a 48 31 00 1a 90 31 00 1a 98 32 00
- db 22 40 33 00 22 48 34 00 22 90 34 00 22 98 35 00 00 00 7f 00 00 00 7f 00 ff
-end
-asm 10:5003 10:503c
- db 1a 40 30 00 1a 48 31 00 1a 90 31 00 1a 98 32 00
- db 22 40 33 00 22 48 34 00 22 90 34 00 22 98 35 00 00 00 7f 00 00 00 7f 00 ff
-end
-10:508c ld a,14 ; add a,b ; pop hl ; ld [hl+],a ; ld a,9c => ld a,14 ; add a,b ; pop hl ; ld [hl+],a ; ld a,a0
-{gold,silver} 2:5503 ld hl,cce2 ; ld bc,0707 => call DexPic ; ld bc,0707
-{crystal} 2:4f93 ld hl,cde2 ; ld bc,0707 => call DexPic ; ld bc,0707
-help 2 DexPic
- ld a,[cffe]
- inc a
- ld hl,ATTRS+20
- ret z
- inc hl
- ret
-end
-# encyclopedia, entry: name, category and Pokémon under each other, height, weight, text from row 10
-10:4718 ld hl,c421 ; ld de,473a ; call 499f ; ld hl,c449 ; ld de,4744 => ld hl,c421 ; ld de,DexHeight ; call 499f ; ld hl,c435 ; ld de,DexWeight
+# encyclopedia, entry: the labels, and the numbers with their decimal point
+10:4718 ld hl,c421 ; ld de,473a ; call 499f ; ld hl,c449 ; ld de,4744 ; call 499f => ld hl,c421 ; ld de,473a ; call DexHeight ; ld hl,c449 ; ld de,4744 ; call DexWeight
 help 10 DexHeight
- db 87 9e a2 a0 a1 ad e6 e6 e6 5e ff
+ ld de,.s
+ call 0f46
+ ld hl,c426
+ ld de,473f
+ jp 499f
+.s:
+ db $22,tHEIGHT,$50
 end
 help 10 DexWeight
- db 96 9e a2 a0 a1 ad 7f 7f 7f 7f 37 36 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f 7f e6 e6 e6 5f 60 ff
-end
-11:426a ld hl,c3d1 ; call 0f46 => ld hl,c3bd ; call DexName
-11:4288 ld hl,c3f9 => ld hl,c3d1
-help 11 DexName
- ld a,[d143]
- cp a,01
- jr z,.long
- cp a,03
- jr z,.long
- cp a,45
- jr z,.long
- cp a,4a
- jr nz,.go
-.long:
- dec hl
-.go:
- jp 0f46
+ ld de,.s
+ call 0f46
+ ld hl,c44e
+ ld de,4749
+ jp 499f
+.s:
+ db $22,tWEIGHT,$50
 end
 {gold,silver} 11:4319 db 54 => db 23
 {crystal} 11:4335 db 54 => db 23
-{crystal} 11:42d5 ld hl,c525 => ld hl,c526
-{crystal} 11:42e2 ld hl,c526 => ld hl,c527
-{gold,silver} 11:42bd ld hl,c425 ; ld bc,0103 ; call 31f9 ; ld hl,c426 => ld hl,c426 ; ld bc,0103 ; call 31f9 ; ld hl,c427
-11:4312 ld hl,c47d => ld hl,c455
-10:4a6c ld hl,c3c5 ; ld a,62 ; ld [hl+],a ; inc a ; ld [hl],a ; ld hl,c3d9 => ld hl,c401 ; ld a,62 ; ld [hl+],a ; inc a ; ld [hl],a ; ld hl,c415
-# encyclopedia, options
-10:4782 ld hl,c3f3 => ld hl,c3f2
-10:4790 ld hl,c46b => ld hl,c46a
-10:4303 ld de,4332 => ld de,DexOptions3
-10:4308 ld de,433a => ld de,DexOptions4
-help 10 DexOptions3
- db c0 03
- dw SCREEN+81
- dw SCREEN+121
- dw SCREEN+161
+{gold,silver} 11:42c0 ld bc,0103 ; call 31f9 => ld bc,0103 ; call NumOrig
+{gold,silver} 11:42f0 ld bc,0204 ; call 31f9 => ld bc,0204 ; call NumOrig
+{crystal} 11:42d9 ld bc,0103 ; call 3164 => ld bc,0103 ; call NumOrig
+{crystal} 11:430c ld bc,0204 ; call 3164 => ld bc,0204 ; call NumOrig
+{gold,silver} 11:42d1 ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; inc de ; ld a,[de] ; ld b,a => call Height ; nop ; inc de ; ld a,[de] ; ld b,a
+{crystal} 11:42ed ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; inc de ; ld a,[de] ; ld b,a => call Height ; nop ; inc de ; ld a,[de] ; ld b,a
+{gold,silver} 11:4306 ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; pop af => call Weight ; nop ; pop af
+{crystal} 11:4322 ld a,[hl+] ; ld [hl-],a ; ld [hl],f2 ; pop af => call Weight ; nop ; pop af
+help 11 Height
+ ld b,04
+ jp Point
 end
-help 10 DexOptions4
- db c0 04
- dw SCREEN+81
- dw SCREEN+121
- dw SCREEN+161
- dw SCREEN+201
+help 11 Weight
+ ld b,05
+ jp Point
 end
-# encyclopedia, search: types of 8 letters
-10:47e7 ld hl,c3fc ; ld de,4813 ; call 499f ; ld hl,c424 ; ld de,4813 => ld hl,c3f9 ; ld de,TypeField ; call 499f ; ld hl,c421 ; ld de,TypeField
-help 10 TypeField
- db 3d 7f 7f 7f 7f 7f 7f 7f 7f 3e ff
-end
-10:4e55 ld hl,c3e9 ; ld bc,0404 => ld hl,c3e6 ; ld bc,0408
-10:4e60 ld a,[c6d5] ; ld hl,c3fd => ld a,[c6d5] ; ld hl,c3fa
-10:4e69 ld a,[c6d6] ; ld hl,c425 => ld a,[c6d6] ; ld hl,c422
-10:4880 ld a,[c6d5] ; ld hl,c4c1 => ld a,[c6d5] ; ld hl,c4bb
-10:4896 ld hl,c4c6 ; call 4e77 => ld hl,c4bb ; call TypeTwo
-help 10 TypeTwo
- push af
- ld a,[c6d5]
- call 4e77
- ld h,b
- ld l,c
- ld [hl],f3
+help 11 Point
+ ld a,[hl+]
+ ld [hl-],a
+ ld [hl],f2
  inc hl
- pop af
- jp 4e77
+ inc hl
+ xor a
+ ld [NUMFLAG],a
+ ld a,l
+ sub b
+ ld [NUMPOS],a
+ ld a,h
+ sbc a,00
+ ld [NUMPOS1],a
+ jp NumAgain
 end
-10:46cb db d0 ; db c2 ; db b9 ; db c0 ; db b6 ; db 50 ; db ff => db 92 9e 9e a7 ff ff ff
-10:46d2 db c2 ; db b6 ; db cf ; db b4 ; db c0 ; db b6 ; db 50 ; db ff => db 82 9a ae a0 a1 ad ff ff
-
-# habitat map: title in two rows
-{gold,silver} 24:5eb0 ld hl,c3ba => ld hl,c3a1
-{crystal} 24:5f36 ld hl,c4ba => ld hl,c4a1
-
-# status screen: names in narrow letters
-{gold,silver} 14:4e49 ld e,l ; ld hl,c469 ; call 0f46 => ld e,l ; ld hl,c469 ; call NickName
-{gold,silver} 14:4e73 call 35e0 ; call 0f46 => call 35e0 ; call SpecName
-{crystal} 13:5dbd ld hl,c569 ; call 1057 => ld hl,c569 ; call NickName
-{crystal} 13:5dd5 call 3407 ; call 1057 => call 3407 ; call SpecName
-{gold,silver} help 14 NickName
+# habitat map: "X's Habitat"
+24:5eb0 ld hl,c3ba ; ld de,5eba => ld h,b ; ld l,c ; nop ; ld de,5eba
+# keyboards: the letters of the font come back, the words in the last row are ours
+asm 4:5c07 4:5c32
+ push de
+ ld hl,c441
+ ld bc,0712
+ call 0e8f
+ ld hl,c4e1
+ ld bc,0112
+ call 0e8f
+ pop de
+ ld hl,c442
+ ld b,11
+ jp KeyRows
+end
+asm 4:61e2 4:61f9
+ ld hl,c441
+ ld b,12
+ jp KeyRows
+end
+help 4 KeyRows
+ push de
+ push bc
+ ld de,.s
  call 0f46
- ld de,c469
- ld bc,c107
- ld hl,Narrow
- ld a,7b
- db cf
- ret
-end
-{gold,silver} help 14 SpecName
- call 0f46
- ld de,c491
- ld bc,c807
- ld hl,Narrow
- ld a,7b
- db cf
- ret
-end
-{crystal} help 13 NickName
- call 1057
- ld de,c569
- ld bc,c107
- ld hl,Narrow
- ld a,7b
- db cf
- ret
-end
-{crystal} help 13 SpecName
- call 1057
- ld de,c591
- ld bc,c807
- ld hl,Narrow
- ld a,7b
- db cf
- ret
-end
-# page 1: condition and types under their labels
-{gold,silver} 14:4ef4 ld hl,c3ff ; push hl => ld hl,c40f ; push hl
-{gold,silver} 14:4f04 ld hl,c3ff => ld hl,c40f
-{gold,silver} 14:4f12 ld hl,c426 ; call 4a30 => ld hl,c437 ; call StatTypes
-{gold,silver} help 14 StatTypes
- call 4a30
- ld a,31
- ld [c45b],a
- ld hl,c45f
- ld a,[hl]
- cp a,7f
- ret z
- ld de,c44b
- ld b,09
-.a:
- ld a,[hl]
- ld [hl],7f
- inc hl
- ld [de],a
- inc de
- dec b
- jr nz,.a
- ret
-end
-{gold,silver} 14:4f22 ld hl,c472 => ld hl,c471
-{gold,silver} 14:4f53 ld hl,c4ae ; ld bc,0307 ; call 31f9 ; ld hl,c4ad => ld hl,c4ad ; ld bc,0307 ; call 31f9 ; ld hl,c4b4
-{crystal} 13:5eda ld hl,c4ff ; push hl => ld hl,c50f ; push hl
-{crystal} 13:5eee ld hl,c4ff => ld hl,c50f
-{crystal} 13:5efc ld hl,c526 ; ld a,2c ; call 2d55 => ld hl,c537 ; call StatTypes ; nop ; nop
-{crystal} help 13 StatTypes
- ld a,2c
- call 2d55
- ld a,31
- ld [c55b],a
- ld hl,c55f
- ld a,[hl]
- cp a,7f
- ret z
- ld de,c54b
- ld b,09
-.a:
- ld a,[hl]
- ld [hl],7f
- inc hl
- ld [de],a
- inc de
- dec b
- jr nz,.a
- ret
-end
-{crystal} 13:5f11 ld hl,c572 => ld hl,c571
-{crystal} 13:5f2c ld hl,c5ae ; ld bc,0307 ; ld de,d21b ; call 3164 ; ld de,5fc2 ; ld hl,c5ad => ld hl,c5ad ; ld bc,0307 ; ld de,d21b ; call 3164 ; ld de,5fc2 ; ld hl,c5b4
-# page 2: item and moves in two rows
-14:5493 push bc ; call 0f46 => push bc ; call StatMove
-help 14 StatMove
- ld a,[d0c5]
- cp a,3c
- jp nz,0f46
- ld d,h
- ld e,l
- ld hl,StatMove2
- ld a,7b
- db cf
- ret
-end
-help 7b StatMove2
- ld h,d
- ld l,e
+ pop bc
+ pop de
+ ld c,04
+.row:
+ push bc
  push hl
- ld bc,ffec
- add hl,bc
- ld a,[ce54]
- ld c,a
- ld de,MOVEWORDS
-.next:
- ld a,[de]
- inc de
- or a,a
- jr z,.plain
- cp a,c
- inc de
- inc de
- jr nz,.next
- dec de
- dec de
- ld b,h
- ld c,l
- ld hl,cf87
- ld [hl],21
- inc hl
- ld a,[de]
- inc de
- ld [hl+],a
+.l:
  ld a,[de]
  ld [hl+],a
- ld [hl],50
- ld h,b
- ld l,c
-.plain:
- ld de,cf87
- call 0f46
- pop hl
- ld a,[hl]
- cp a,7f
- ret nz
- ld d,h
- ld e,l
- ld bc,ffec
- add hl,bc
- ld b,0a
-.up:
- ld a,[hl]
- ld [hl],7f
- inc hl
- ld [de],a
  inc de
  dec b
- jr nz,.up
- ret
-end
-# page 3: the parent's name under its label, values under their names
-{gold,silver} 14:512a ld hl,c3e8 => ld hl,c3fc
-{gold,silver} 14:5195 ld hl,c3e8 => ld hl,c3fc
-{crystal} 13:607d ld hl,c4e8 => ld hl,c4fc
-{crystal} 13:61ee ld hl,c4e8 => ld hl,c4fc
-{crystal} 13:6095 ld hl,c4ee => ld hl,c4ed
-{gold,silver} 14:50ce ld hl,c449 ; ld bc,0006 => ld hl,c435 ; ld bc,001b
-{crystal} 13:604d ld hl,c549 ; ld bc,0006 => ld hl,c535 ; ld bc,001b
-
-# battle: names in a row of their own, level and gender below
-f:5e1f ld hl,c44a ; call 5f9f ; call 0f46 ; push bc => ld hl,c435 ; call OwnName ; nop ; nop ; nop ; push bc
-f:5ec6 ld hl,c3b6 ; call 5f9f ; call 0f46 ; ld h,b => ld hl,c3a1 ; call EnemyName ; nop ; nop ; nop ; ld h,b
-help f OwnName
- call 0f46
- ld hl,c44f
- jp LevelAt
-end
-help f EnemyName
- call 0f46
- ld hl,c3bb
- jp LevelAt
-end
-help f LevelAt
- dec bc
- ld a,[bc]
- inc bc
- cp a,ef
- ret z
- cp a,f5
- ret z
- ld b,h
- ld c,l
- ret
-end
-# battle: moves in a box over the whole width, type and power points above it
-f:6329 ld hl,c440 ; ld b,08 ; ld c,08 ; ld a,[d111] ; cp a,02 ; jr nz,633e ; ld hl,c44a ; ld b,08 ; ld c,08 ; call 0ec1 ; ld hl,c46a ; ld a,[d111] ; cp a,02 ; jr nz,634e ; ld hl,c474 ; ld a,28 => ld hl,c490 ; ld bc,0412 ; ld a,[d111] ; and a,a ; jr z,633b ; ld hl,c3cb ; ld bc,080f ; call 0ec1 ; ld hl,c4a6 ; ld a,[d111] ; and a,a ; ld a,14 ; jr z,634e ; ld hl,c3e1 ; ld a,28 ; nop ; nop
-f:6358 ld b,01 ; ld a,[d111] ; cp a,02 ; jr nz,6363 ; ld b,0b ; ld a,0a ; ld [cf0c],a ; ld a,b ; ld [cf0d],a => ld bc,0d01 ; ld a,[d111] ; and a,a ; jr z,6364 ; ld bc,0304 ; ld a,b ; ld [cf0c],a ; ld a,c ; ld [cf0d],a
-f:63af ld a,20 ; ld [cf12],a => call MoveStep ; nop ; nop
-help f MoveStep
- ld a,[d111]
- and a,a
- ld a,10
- jr z,.s
- ld a,20
-.s:
- ld [cf12],a
- ret
-end
-f:63bd ld hl,c4c3 => ld hl,c4b9
-f:63d1 ld hl,c469 ; dec a ; ld bc,0028 => ld hl,c4a5 ; dec a ; ld bc,0014
-f:654d ld hl,c499 ; ld b,04 ; ld c,09 => ld hl,c440 ; ld b,03 ; ld c,08
-f:6568 ld hl,c4d6 ; ld de,65e8 ; call 0f46 => ld hl,c455 ; ld de,65e8 ; call 0f46
-{gold,silver} f:65aa ld hl,c4d6 ; ld de,65f2 ; call 0f46 ; ld hl,c4b4 ; ld [hl],f3 ; ld hl,c4ee ; ld [hl],f3 ; ld hl,c4b2 => ld hl,c455 ; ld de,65f2 ; call 0f46 ; ld hl,c482 ; ld [hl],f3 ; ld hl,c459 ; ld [hl],f3 ; ld hl,c480
-{gold,silver} f:65c9 ld hl,c4b5 => ld hl,c483
-{gold,silver} f:65df ld hl,c4ef => ld hl,c469
-{crystal} f:673d ld hl,c5d6 => ld hl,c555
-{crystal} f:6746 ld hl,c5ee => ld hl,c559
-{crystal} f:6755 ld hl,c5ef => ld hl,c569
-{crystal} f:676e ld hl,c5b2 => ld hl,c580
-{crystal} f:6778 ld hl,c5ae => ld hl,c580
-{gold,silver} 9:4ee6 ld hl,c4b5 => ld hl,c4d4
-{gold,silver} 9:4f19 ld hl,c4c9 => ld hl,c4dd
-{crystal} 9:4f8b ld hl,c5b5 => ld hl,c5d4
-{crystal} 9:4fbe ld hl,c5c9 => ld hl,c5dd
-
-# party: line at the bottom may have two rows
-14:4430 ld hl,c4e1 ; call 0f46 => ld hl,c4cd ; call 0f46
-
-# level up: values under their names
-3:737f ld hl,c3a9 ; ld b,0a ; ld c,09 => ld hl,c3a8 ; ld b,0a ; ld c,0a
-3:7389 ld hl,c3d3 ; ld bc,0004 => ld hl,c3bd ; ld bc,001b
-f:6ea9 ld hl,c3a9 ; ld b,0a ; ld c,09 => ld hl,c3a8 ; ld b,0a ; ld c,0a
-f:6eb3 ld hl,c3d3 ; ld bc,0004 => ld hl,c3bd ; ld bc,001b
-{gold,silver} 14:504d ld hl,c3d4 => ld hl,c3d0
-{crystal} 13:5fd8 ld hl,c4d4 => ld hl,c4d0
-
-# shop: price in the row below the name
-5:613b push de ; ld d,h ; ld e,l ; pop hl ; ld c,83 ; call 3a42 => push de ; ld d,h ; ld e,l ; pop hl ; call PriceRow ; nop ; nop
-help 5 PriceRow
- ld bc,0016
+ jr nz,.l
+ pop hl
+ ld bc,0028
  add hl,bc
- ld c,83
- jp 3a42
+ pop bc
+ dec c
+ jr nz,.row
+ jp 0f46
+.s:
+ db $26,$50
 end
-
-
-# which move should be forgotten
-1:68d6 ld hl,c44a ; ld b,08 ; ld c,08 ; call 0ec1 ; ld hl,c474 => ld hl,c3cb ; ld b,08 ; ld c,0f ; call 0ec1 ; ld hl,c3e1
-1:68ed ld a,0a ; ld [cf0c],a ; ld a,0b ; ld [cf0d],a => ld a,03 ; ld [cf0c],a ; ld a,04 ; ld [cf0d],a
-# mobile battle: move menu like the ordinary one
-{crystal} 40:4c74 ld hl,c540 ; ld b,08 ; ld c,08 => ld hl,c590 ; ld b,04 ; ld c,12
-{crystal} 40:4c8a ld a,28 ; ld [d21b],a ; ld hl,c56a => ld a,14 ; ld [d21b],a ; ld hl,c5a6
-{crystal} 40:4cad ld a,[bc] ; ld bc,01ff ; and a,b ; nop ; jr nz,4c78 => db 0d ; db 01 ; db ff ; db 01 ; db a0 ; db 00 ; db 10 ; db c3
-
-# Pokégear, clock: "10:52 AM"
-24:4d66 ld hl,c3c1 => ld hl,c3c0
-24:4ecb ld hl,c444 ; call 0f46 ; ld hl,c436 ; ld [hl],e5 ; ld de,d143 ; ld hl,c448 => ld hl,c44c ; call 0f46 ; ld hl,c436 ; ld [hl],7f ; ld de,d143 ; ld hl,c446
-24:4ee2 ld a,bc ; ld [hl+],a ; inc hl => ld a,b9 ; ld [hl+],a ; nop
-24:4eef ld a,cc ; ld [hl+],a ; ld [hl],de => nop ; nop ; nop ; nop ; nop
-24:4efe ld a,[hl+] ; ld l,de ; ld d,b ; ld a,[hl+] ; ld a,[hl+] ; ld d,b => db 80 ; db 8c ; db 50 ; db 50 ; db 8f ; db 8c ; db 50
-
-# phone call: the name may have two rows
-24:4369 ld hl,c3c9 => ld hl,c3b5
+# winner of the contest: "class name"
+4:7c67 ld [hl],c9 ; inc hl ; ld [hl],7f ; inc hl => ld [hl],7f ; inc hl ; nop ; nop ; nop
 # radio: every line but the first is printed in the lower half of the box
 2e:6673 jr nc,6688 => jr nc,6680
 # radio: the first two lines of a programme keep their first code (the Japanese "next line" was taken out here)
 2e:6675 inc hl ; ld [hl],00 ; inc a => nop ; nop ; nop ; inc a
 # it turned e8 into a space, also in the number of a text
 2e:669e ld [hl],7f => nop ; nop
-
-# the player's PC
-5:5996 ld b,b ; nop ; nop ; inc c ; dec bc => db 40 ; db 00 ; db 00 ; db 0c ; db 12
 # names of the boxes at the start: "Box 1"
 1:5d35 inc e ; xor a,h ; add a,a ; adc a,h => db 81 ; db a8 ; db b1 ; db 7f
-
-# storage boxes: name in narrow letters, sex next to the level, list as wide as the names, title in two rows
-38:7315 ld hl,c47d ; call 0f46 => ld hl,c47d ; call BoxName
-38:7334 ld hl,c483 => ld hl,c45a
-38:72a9 ld de,72b3 ; ld hl,c3d2 ; call 0f46 => ld de,72b3 ; nop ; nop ; nop ; call BoxTitle
-38:7499 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
-38:74c5 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
-38:74f6 ld de,cf87 ; call 0f46 => ld de,cf87 ; call ListName
-38:7672 db 2f ; db 50 ; db 06 ; db 00 ; db 33 ; db 58 ; db 01 ; db 00 ; db 33 ; db 60 ; db 01 ; db 00 ; db 33 ; db 68 ; db 01 ; db 00 ; db 33 ; db 70 ; db 01 ; db 00 ; db 33 ; db 78 ; db 01 ; db 00 ; db 33 ; db 80 ; db 01 ; db 00 ; db 33 ; db 88 ; db 01 ; db 00 ; db 33 ; db 90 ; db 01 ; db 00 ; db 2f ; db 98 ; db 07 ; db 00 => db 2f ; db 50 ; db 06 ; db 00 ; db 33 ; db 59 ; db 01 ; db 00 ; db 33 ; db 62 ; db 01 ; db 00 ; db 33 ; db 6b ; db 01 ; db 00 ; db 33 ; db 74 ; db 01 ; db 00 ; db 33 ; db 7d ; db 01 ; db 00 ; db 33 ; db 86 ; db 01 ; db 00 ; db 33 ; db 8f ; db 01 ; db 00 ; db 33 ; db 98 ; db 01 ; db 00 ; db 2f ; db a0 ; db 07 ; db 00
-38:7609 db 32 ; db 56 ; db 00 ; db 00 ; db 32 ; db 5e ; db 01 ; db 00 ; db 32 ; db 66 ; db 01 ; db 00 ; db 32 ; db 6e ; db 01 ; db 00 ; db 32 ; db 76 ; db 01 ; db 00 ; db 32 ; db 7e ; db 01 ; db 00 ; db 32 ; db 86 ; db 01 ; db 00 ; db 32 ; db 8e ; db 01 ; db 00 ; db 32 ; db 96 ; db 02 ; db 00 ; db 3a ; db 56 ; db 03 ; db 00 ; db 3a ; db 5e ; db 04 ; db 00 ; db 3a ; db 66 ; db 04 ; db 00 ; db 3a ; db 6e ; db 04 ; db 00 ; db 3a ; db 76 ; db 04 ; db 00 ; db 3a ; db 7e ; db 04 ; db 00 ; db 3a ; db 86 ; db 04 ; db 00 ; db 3a ; db 8e ; db 04 ; db 00 ; db 3a ; db 96 ; db 05 ; db 00 => db 32 ; db 56 ; db 00 ; db 00 ; db 32 ; db 5f ; db 01 ; db 00 ; db 32 ; db 68 ; db 01 ; db 00 ; db 32 ; db 71 ; db 01 ; db 00 ; db 32 ; db 7a ; db 01 ; db 00 ; db 32 ; db 83 ; db 01 ; db 00 ; db 32 ; db 8c ; db 01 ; db 00 ; db 32 ; db 95 ; db 01 ; db 00 ; db 32 ; db 9e ; db 02 ; db 00 ; db 3a ; db 56 ; db 03 ; db 00 ; db 3a ; db 5f ; db 04 ; db 00 ; db 3a ; db 68 ; db 04 ; db 00 ; db 3a ; db 71 ; db 04 ; db 00 ; db 3a ; db 7a ; db 04 ; db 00 ; db 3a ; db 83 ; db 04 ; db 00 ; db 3a ; db 8c ; db 04 ; db 00 ; db 3a ; db 95 ; db 04 ; db 00 ; db 3a ; db 9e ; db 05 ; db 00
-help 38 BoxName
- push de
- ld hl,ca2a
- dec h
- dec h
- ld d,h
- ld e,l
- ld hl,c4b8
- ld bc,0050
- call 30d6
- pop de
- ld hl,c484
- ld b,06
-.save:
- ld a,[hl]
- push af
- ld a,7f
- ld [hl+],a
- dec b
- jr nz,.save
- ld hl,c47d
- call 0f46
- ld de,c47d
- ld bc,c107
- ld hl,Narrow
- ld a,7b
- db cf
- ld hl,c489
- ld b,06
-.back:
- pop af
- ld [hl],a
- dec hl
- dec b
- jr nz,.back
- ld hl,ca2a
- dec h
- dec h
- ld de,c4b8
- ld bc,0050
- jp 30d6
-end
-38:726f ld hl,c4e1 => ld hl,c4cd
-help 38 BoxTitle
- ld hl,72b3
- ld a,l
- cp a,e
- jr nz,.name
- ld a,h
- cp a,d
- jr nz,.name
- ld hl,c3be
+# trainer record: won, lost, drew
+{gold,silver} f:76a9 ld [hl],bc ; inc hl ; ld [hl],e2 ; inc hl ; ld [hl],b3 ; inc hl => call RecWon ; inc hl ; inc hl ; inc hl ; nop ; nop ; nop
+{gold,silver} f:76be ld [hl],ca ; inc hl ; ld [hl],b2 ; inc hl => call RecLost ; inc hl ; inc hl ; nop
+{gold,silver} f:76d0 ld [hl],dc ; inc hl ; ld [hl],b9 ; ret => ld de,RecDraw ; jp 0f46
+{crystal} f:7943 ld [hl],bc ; inc hl ; ld [hl],e2 ; inc hl ; ld [hl],b3 ; inc hl => call RecWon ; inc hl ; inc hl ; inc hl ; nop ; nop ; nop
+{crystal} f:7955 ld [hl],ca ; inc hl ; ld [hl],b2 ; inc hl => call RecLost ; inc hl ; inc hl ; nop
+{crystal} f:7964 ld [hl],dc ; inc hl ; ld [hl],b9 ; ret => ld de,RecDraw ; jp 1057
+help f RecWon
+ ld de,.s
  jp 0f46
-.name:
- ld hl,c3d2
- jp 0f46
-end
-help 38 ListName
- push hl
- push de
- call 0f46
- pop de
- pop hl
- push hl
- ld bc,0014
- add hl,bc
- ld a,[hl]
- cp a,80
- jr c,.fits
- ld [hl],7f
- pop hl
- dec hl
- jp 0f46
-.fits:
- pop hl
- ret
-end
-# storage boxes: the name in the first row of a message, the rest in the second
-38:7887 ld hl,c4e1 => ld hl,c4cd
-38:7890 ld hl,c4e6 => ld hl,c4e1
-38:7902 ld hl,c4e1 => ld hl,c4cd
-38:790b ld hl,c4e6 => ld hl,c4e1
-38:795c ld hl,c4e1 ; ld de,cf87 ; call 0f46 ; ld l,c ; ld h,b ; ld de,7c89 ; call 0f46 => ld de,7c89 ; call BoxFreed ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
-38:797b ld hl,c4e1 => ld hl,c4cd
-38:7984 ld l,c ; ld h,b ; inc hl => ld hl,c4e1
-help 38 BoxFreed
- push de
- ld hl,c4cd
- ld de,cf87
- call 0f46
- pop de
- ld hl,c4e1
- jp 0f46
-end
-# change of the box: the label above the name
-38:7dfe ld hl,c3c9 => ld hl,c3b5
-
-# trade: box of the traded Pokémon wide enough for "Parent/" and a name
-{gold,silver} a:53e3 ld hl,c3a5 ; ld b,06 ; ld c,09 ; call 0ec1 ; ld hl,c3a6 => ld hl,c3a3 ; ld b,06 ; ld c,0c ; call 0ec1 ; ld hl,c3a4
-{gold,silver} a:540f ld hl,c3a5 ; ld b,06 ; ld c,09 ; call 0ec1 ; ld hl,c3ce => ld hl,c3a3 ; ld b,06 ; ld c,0c ; call 0ec1 ; ld hl,c3cc
-{gold,silver} a:5447 ld hl,c3aa => ld hl,c3a8
-{gold,silver} a:5451 ld hl,c3ce => ld hl,c3cc
-{gold,silver} a:5458 ld hl,c3f9 => ld hl,c3fb
-{gold,silver} a:545f ld hl,c421 => ld hl,c41f
-{crystal} a:54ff ld hl,c4a4 ; ld b,06 ; ld c,0a ; call 0fd2 ; ld hl,c4a5 => ld hl,c4a2 ; ld b,06 ; ld c,0e ; call 0fd2 ; ld hl,c4a3
-{crystal} a:552b ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4ce => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4cc
-{crystal} a:5563 ld hl,c4a9 => ld hl,c4a7
-{crystal} a:556d ld hl,c4cd => ld hl,c4cb
-{crystal} a:557a ld hl,c4f8 => ld hl,c4fa
-{crystal} a:558f ld hl,c520 => ld hl,c51e
-{crystal} 42:4a06 ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4ce => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4cc
-{crystal} 42:4a3d ld hl,c4a5 ; ld b,06 ; ld c,09 ; call 0fd2 ; ld hl,c4f7 => ld hl,c4a3 ; ld b,06 ; ld c,0c ; call 0fd2 ; ld hl,c4f5
-{crystal} 42:4a65 ld hl,c4a4 ; ld b,06 ; ld c,0a ; call 0fd2 ; ld hl,c4a5 => ld hl,c4a2 ; ld b,06 ; ld c,0e ; call 0fd2 ; ld hl,c4a3
-{crystal} 42:4a92 ld hl,c4a9 => ld hl,c4a7
-{crystal} 42:4a9c ld hl,c4cd => ld hl,c4cb
-{crystal} 42:4aa9 ld hl,c4f8 => ld hl,c4fa
-{crystal} 42:4abe ld hl,c520 => ld hl,c51e
-# list of moves: type in the first row, power in the second
-{gold,silver} 4:7666 ld hl,c491 => ld hl,c47d
-{gold,silver} 4:7673 ld hl,c495 => ld hl,c482
-{gold,silver} 4:768d ld hl,c49f => ld hl,c497
-{crystal} 4:72bf ld hl,c591 => ld hl,c57d
-{crystal} 4:72cc ld hl,c595 => ld hl,c582
-{crystal} 4:72e6 ld hl,c59f => ld hl,c597
-# coins and money
-{gold,silver} 9:4a96 ld hl,c3bf => ld hl,c3c0
-{gold,silver} 9:4aa2 ld hl,c3c5 => ld hl,c3c6
-{crystal} 9:4b6e ld hl,c4bf => ld hl,c4c0
-{crystal} 9:4b7a ld hl,c4c5 => ld hl,c4c6
-# radio: "Pokémon Pokémon / Pokémon Channel"
-{gold,silver} 2e:6a3f ld hl,c4be => ld hl,c4c1
-# record of battles (Crystal): W, L, D behind the numbers
-{crystal} f:7943 ld [hl],bc ; inc hl ; ld [hl],e2 ; inc hl ; ld [hl],b3 => ld [hl],96 ; inc hl ; ld [hl],7f ; inc hl ; ld [hl],7f
-{crystal} f:7955 ld [hl],ca ; inc hl ; ld [hl],b2 => ld [hl],8b ; inc hl ; ld [hl],7f
-{crystal} f:7964 ld [hl],dc ; inc hl ; ld [hl],b9 => ld [hl],83 ; inc hl ; ld [hl],7f
-
-# printing Unown: title in two rows
-5:7551 ld hl,c3c9 => ld hl,c3b5
-# contest: which Pokémon to keep, two boxes one above the other
-33:4013 ld hl,c3f0 ; ld b,05 ; ld c,08 ; call 0ec1 ; ld hl,c3fa ; ld b,05 ; ld c,08 ; call 0ec1 ; ld hl,c3dd => ld hl,c3a0 ; ld b,04 ; ld c,12 ; call 0ec1 ; ld hl,c418 ; ld b,04 ; ld c,12 ; call 0ec1 ; ld hl,c3b5
-33:4030 ld hl,c3e7 => ld hl,c42d
-33:4039 ld hl,c441 => ld hl,c3f1
-33:4042 ld hl,c44b => ld hl,c469
-33:4057 ld hl,c419 => ld hl,c3dd
-33:406b ld hl,c423 => ld hl,c455
-33:407c ld hl,c446 => ld hl,c3fb
-33:4088 ld hl,c450 => ld hl,c473
-# certificate
-38:403f ld hl,c40d => ld hl,c40e
-38:4051 ld hl,c4eb => ld hl,c4e8
-# settings: what is chosen stands in the row below
-39:4bc3 ld hl,c3c9 => ld hl,c3b5
-# Hall of Fame
-{gold,silver} 21:66c3 ld hl,c3c9 => ld hl,c3b5
-{gold,silver} 21:685e ld hl,c3c9 => ld hl,c3b5
-{gold,silver} 21:686c ld hl,c3cb => ld hl,c3c9
-{gold,silver} 21:6872 ld hl,c3cd => ld hl,c3d7
-# saving
-38:79a4 ld hl,c4e1 => ld hl,c4cd
-# lift
-4:793f ld hl,c3d3 => ld hl,c3bf
-{crystal} pos 21:66e7 1 1
-{crystal} pos 21:688c 1 1
-{crystal} pos 21:689a 2 1
-{crystal} 21:689d ld hl,c4cd => ld hl,c4d7
-39:4ef3 ld hl,c3be ; ld de,0014 ; ld c,10 => ld hl,c3d2 ; ld de,0028 ; ld c,08
-39:4d17 ld hl,c3e7 ; ld a,7f ; ld [hl+],a ; ld [hl],a => nop ; nop ; nop ; nop ; nop ; nop ; nop
-# trainer record and results of link battles
-{gold,silver} pos f:768e 1 1
-{crystal} pos f:7926 1 1
-# --- Crystal: mobile screens
-{crystal} 46:6476 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6496 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:64b6 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6505 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:664f ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6671 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:668d ld hl,c4cc => ld hl,c4b8
-{crystal} 46:66b0 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:66dc ld hl,c4cc => ld hl,c4b8
-{crystal} 46:66fc ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6822 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6842 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:688b ld hl,c4cc => ld hl,c4b8
-{crystal} 46:68ab ld hl,c4cc => ld hl,c4b8
-{crystal} 46:68d7 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:68f9 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6919 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6939 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6965 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6986 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:699a ld hl,c4cc => ld hl,c4b8
-{crystal} 46:69bc ld hl,c4cc => ld hl,c4b8
-{crystal} 46:69e8 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6a12 ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6a1c ld hl,c4cc => ld hl,c4b8
-{crystal} 46:6a48 ld hl,c4cc => ld hl,c4b8
-{crystal} 12:413b ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:424c ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:4291 ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:4308 ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:4413 ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:476d ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:48d3 ld hl,c5e1 => ld hl,c5cd
-{crystal} 12:431d ld hl,c4aa ; ld b,0c ; ld c,08 => ld hl,c4a8 ; ld b,0c ; ld c,0a
-{crystal} 12:44ff db 40 ; db 00 ; db 0a ; db 11 ; db 13 => db 40 ; db 00 ; db 08 ; db 11 ; db 13
-{crystal} 12:450e db 40 ; db 01 ; db 0b ; db 0c ; db 12 => db 40 ; db 01 ; db 09 ; db 0c ; db 12
-{crystal} 12:4125 ld hl,c54b => ld hl,c54a
-{crystal} 12:43d8 ld b,02 ; ld c,08 ; ld hl,c537 => ld b,02 ; ld c,09 ; ld hl,c536
-{crystal} 12:43e2 ld hl,c54b => ld hl,c54a
-{crystal} 12:41d2 ld bc,0208 ; ld hl,c537 => ld bc,0209 ; ld hl,c536
-# card menu of the mobile service: wider
-{crystal} 12:626d ld hl,c4ac ; ld b,05 ; ld c,06 => ld hl,c4a6 ; ld b,05 ; ld c,0c
-{crystal} 12:6277 ld hl,c4c2 => ld hl,c4bc
-{crystal} 12:60df ld a,0d => ld a,07
-# choosing Pokémon for a mobile battle
-{crystal} 12:6c69 ld hl,c5af ; ld b,03 ; ld c,07 ; call 0fd2 ; ld hl,c5c5 => ld hl,c5a9 ; ld b,03 ; ld c,0d ; call 0fd2 ; ld hl,c5bf
-{crystal} 12:6c7e ld hl,c55f ; ld b,07 ; ld c,07 => ld hl,c559 ; ld b,07 ; ld c,0d
-{crystal} 12:6c97 db 40 ; db 09 ; db 0b => db 40 ; db 09 ; db 05
-{crystal} 12:6cc1 ld a,0b => ld a,06
-{crystal} 12:6d6e ld hl,c59d => ld hl,c597
-{crystal} 12:6d7c ld hl,c575 => ld hl,c56f
-{crystal} 12:6d84 ld hl,c575 => ld hl,c56f
-{crystal} 12:77d4 ld hl,c5af ; ld b,03 ; ld c,07 ; call 0fd2 ; ld hl,c5c5 => ld hl,c5a9 ; ld b,03 ; ld c,0d ; call 0fd2 ; ld hl,c5bf
-{crystal} 12:77e9 ld hl,c55f ; ld b,07 ; ld c,07 => ld hl,c559 ; ld b,07 ; ld c,0d
-{crystal} 12:7802 db 40 ; db 09 ; db 0b => db 40 ; db 09 ; db 05
-{crystal} 12:782c ld a,0b => ld a,06
-{crystal} 12:78d9 ld hl,c59d => ld hl,c597
-{crystal} 12:78e7 ld hl,c575 => ld hl,c56f
-{crystal} 12:78ef ld hl,c575 => ld hl,c56f
-# cartridge notice on an older Game Boy
-{crystal} 13:69dd ld hl,c56b => ld hl,c557
-# trade corner: the question boxes one row higher
-{crystal} 46:72ea db 40 ; db 0c ; db 09 ; db 11 ; db 13 => db 40 ; db 0c ; db 07 ; db 11 ; db 13
-{crystal} pos 46:715f 13 8
-{crystal} pos 46:7215 13 8
-{crystal} 12:5e3e ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:5f00 ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:5f6f ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:613d ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:6194 ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:6507 ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:657f ld hl,c5b9 => ld hl,c5a5
-{crystal} 12:5edf ld hl,c4a4 ; ld b,0a ; ld c,0a => ld hl,c4a4 ; ld b,0a ; ld c,0c
-{crystal} pos 40:7025 13 1
-{crystal} pos 40:704c 13 1
-{crystal} pos 40:7078 13 1
-{crystal} 46:713a db 40 ; db 0a ; db 0a ; db 11 ; db 11 => db 40 ; db 0a ; db 0a ; db 11 ; db 13
-{crystal} 46:70a9 ld hl,ce9f ; ld bc,0808 => ld hl,ce9f ; ld bc,080a
-
-# --- Crystal: greetings put together from words: one word to a row, the message in a box of six rows
-{crystal} help 47 Walk
- ld a,[hl]
- push hl
- ld h,00
- ld l,a
- add hl,hl
- add hl,hl
- add hl,de
- ldh a,[ffa9]
- bit 6,a
- jr nz,.got
- inc hl
- bit 4,a
- jr nz,.got
- inc hl
- bit 7,a
- jr nz,.got
- inc hl
- bit 5,a
- jr nz,.got
-.no:
- pop hl
- ret
-.got:
- ld a,[hl]
- cp a,ff
- jr z,.no
- pop hl
- ld [hl],a
- ret
-end
-{crystal} help 47 WordCursor
- cp a,d
- push af
- push hl
- push de
- ld a,27
- jr c,.s
- dec a
 .s:
- call 3ac9
- pop de
- pop hl
- pop af
- sla a
- jp 50d5
+ db $22,tWON,$50
 end
-{crystal} help 47 LetterChosen
- cp a,2d
- jp nc,4e26
- ld hl,c6a8
- ld b,00
- ld c,a
- add hl,bc
- add hl,bc
- ld a,[hl]
- and a,a
- ret z
- jp 4e49
+help f RecLost
+ ld de,.s
+ jp 0f46
+.s:
+ db $22,tLOST,$50
 end
-{crystal} help 47 SlotTable
- db ff ff 01 ff
- db 00 ff 02 ff
- db 01 ff 03 ff
- db 02 ff 04 ff
- db 03 ff 05 ff
- db 04 ff 06 ff
- db 05 07 ff ff
- db 05 08 ff 06
- db 05 ff ff 07
+help f RecDraw
+ db $22,tDRAW,$50
 end
-{crystal} help 47 KindTable
- db ff 01 02 ff
- db ff ff 03 00
- db 00 03 04 ff
- db 01 ff 05 02
- db 02 05 06 ff
- db 03 ff 07 04
- db 04 07 08 ff
- db 05 ff 09 06
- db 06 09 0a ff
- db 07 ff 0b 08
- db 08 0b 0c ff
- db 09 ff 0d 0a
- db 0a 0d 0e ff
- db 0b ff 10 0c
- db 0c ff 0f ff
- db 0e 10 ff ff
- db 0e 11 ff 0f
- db 0d ff ff 10
-end
-{crystal} help 7b WordsTalk
- ld de,c5a5
- ld a,01
- jp WordsGo
-end
-{crystal} help 7b WordsShow
- xor a,a
- jp WordsGo
-end
-{crystal} help 7b WordsGo
- ld [c632],a
- ld h,d
- ld l,e
- ld a,06
- ld [c633],a
- ld a,h
- sub a,c4
- ld d,a
- ld a,l
- sub a,a0
- ld e,a
- jr nc,.col
- dec d
-.col:
- ld a,e
- sub a,14
- ld e,a
- jr nc,.col
- dec d
- bit 7,d
- jr z,.col
- cpl
- ld d,a
- ld a,[c632]
- cpl
- inc a
- add a,d
- ld [c634],a
- ld [c635],a
- ld a,l
- ld [c636],a
- ld a,h
- ld [c637],a
- xor a,a
- ld [c638],a
-.word:
- ld a,[bc]
- inc bc
- ld e,a
- ld a,[bc]
- inc bc
- ld d,a
- or a,e
- jr z,.next
- ld a,d
- and a,e
- inc a
- jr z,.next
- push bc
- push hl
- ld a,47
- ld hl,4110
- db cf
- ld hl,c61c
- call 1057
- ld a,c
- sub a,1c
- ld b,a
- pop hl
- call .put
- pop bc
-.next:
- ld a,[c633]
- dec a
- ld [c633],a
- jr nz,.word
- ret
-.put:
- ld a,[c634]
- ld d,a
- ld a,[c635]
- cp a,d
- ld c,a
- jr z,.letters
- ld a,[c61c]
- cp a,e6
- jr z,.close
- cp a,e7
- jr z,.close
- cp a,e8
- jr z,.close
- cp a,b8
- jr z,.close
- cp a,b6
- jr nz,.space
- ld a,b
- cp a,02
- jr nz,.space
-.close:
- ld a,c
- cp a,b
- jr c,.row
- jr .letters
-.space:
- ld a,c
- cp a,b
- jr c,.row
- jr z,.row
- dec c
- inc hl
-.letters:
- ld a,c
- sub a,b
- ld [c635],a
- ld de,c61c
-.l:
- ld a,[de]
- inc de
- ld [hl+],a
- ld a,[c632]
- and a,a
- call nz,3109
- dec b
- jr nz,.l
- ret
-.row:
- ld a,[c634]
- ld c,a
- ld a,[c636]
- ld l,a
- ld a,[c637]
- ld h,a
- ld a,[c632]
- and a,a
- jr z,.down
- ld a,[c638]
- cp a,03
- jr nc,.scroll
- inc a
- ld [c638],a
-.down:
- ld de,0014
- add hl,de
- ld a,l
- ld [c636],a
- ld a,h
- ld [c637],a
- jr .letters
-.scroll:
- push hl
- push bc
- ld c,3c
- call 0468
- ld hl,c5b9
- ld de,c5a5
- ld bc,003a
- call 2ff2
- ld hl,c5e1
- ld bc,0012
- ld a,7f
- call 300d
- pop bc
- pop hl
- jr .letters
-end
-{crystal} 47:407c ld l,e ; ld h,d ; push hl ; ld a,03 ; push af ; ld a,[bc] => ld a,7b ; ld hl,WordsShow ; db cf ; ret
-{crystal} 47:40b3 ld hl,c618 ; ld a,00 ; ld [hl+],a ; push de => ld a,7b ; ld hl,WordsTalk ; db cf ; ret
-{crystal} 47:4f71 db 00 ; db 00 ; db 14 ; db 06 ; db 00 ; db 0e ; db 14 ; db 04 ; db 00 ; db 06 ; db 14 ; db 0a ; db 00 ; db 0c ; db 14 ; db 06 => db 00 ; db 00 ; db 14 ; db 08 ; db 00 ; db 0e ; db 14 ; db 04 ; db 00 ; db 08 ; db 14 ; db 09 ; db 00 ; db 0c ; db 14 ; db 06
-{crystal} 47:4f81 db 0e ; db 07 ; db 06 ; db 05 => db 0e ; db 08 ; db 06 ; db 04
-{crystal} 47:422e ld a,7f ; ld hl,c518 ; ld bc,00f0 => ld a,7f ; ld hl,c540 ; ld bc,00c8
-{crystal} 47:4382 ld hl,c52d => ld hl,c541
-{crystal} 47:4475 ld a,01 ; ld hl,ce45 ; ld bc,00a0 => ld a,01 ; ld hl,ce6d ; ld bc,0078
-{crystal} 47:45cf ld a,02 ; ld hl,ce45 ; ld bc,00c8 => ld a,02 ; ld hl,ce6d ; ld bc,00a0
-{crystal} 47:4d61 ld a,02 ; ld hl,ce45 ; ld bc,0078 => ld a,02 ; ld hl,ce6d ; ld bc,0050
-{crystal} 47:43b9 ld de,ffa9 ; ld a,[de] ; and a,40 ; jr nz,4433 => ld de,SlotTable ; jp Walk ; nop ; nop
-{crystal} 47:4405 ld de,c4c9 => ld de,c4b5
-{crystal} 47:450e ld de,ffa9 ; ld a,[de] ; and a,40 ; jr nz,456c => ld de,KindTable ; jp Walk ; nop ; nop
-{crystal} asm 47:43c1 47:43d1
-end
-{crystal} asm 47:4433 47:445a
-end
-{crystal} asm 47:4516 47:4526
-end
-{crystal} asm 47:456c 47:45a5
-end
-{crystal} 47:45f1 db 2d ; db c5 ; db 33 ; db c5 ; db 39 ; db c5 ; db 55 ; db c5 ; db 5b ; db c5 ; db 61 ; db c5 ; db 7d ; db c5 ; db 83 ; db c5 => db 42 ; db c5 ; db 4c ; db c5 ; db 56 ; db c5 ; db 60 ; db c5 ; db 6a ; db c5 ; db 74 ; db c5 ; db 7e ; db c5 ; db 88 ; db c5
-{crystal} 47:4601 db 89 ; db c5 ; db a5 ; db c5 ; db ab ; db c5 ; db b1 ; db c5 ; db cd ; db c5 ; db d3 ; db c5 ; db d9 ; db c5 => db 92 ; db c5 ; db 9c ; db c5 ; db a6 ; db c5 ; db b0 ; db c5 ; db ba ; db c5 ; db c4 ; db c5 ; db ce ; db c5
-{crystal} 47:51bf db 0d ; db 1a ; db 3d ; db 1a ; db 6d ; db 1a ; db 0d ; db 2a ; db 3d ; db 2a ; db 6d ; db 2a ; db 0d ; db 8a ; db 3d ; db 8a => db 10 ; db 18 ; db 10 ; db 20 ; db 10 ; db 28 ; db 10 ; db 30 ; db 10 ; db 38 ; db 10 ; db 40 ; db 0d ; db 8a ; db 3d ; db 8a
-{crystal} 47:51d1 db 0d ; db 42 ; db 3d ; db 42 ; db 6d ; db 42 ; db 0d ; db 52 ; db 3d ; db 52 ; db 6d ; db 52 ; db 0d ; db 62 ; db 3d ; db 62 => db 10 ; db 50 ; db 60 ; db 50 ; db 10 ; db 58 ; db 60 ; db 58 ; db 10 ; db 60 ; db 60 ; db 60 ; db 10 ; db 68 ; db 60 ; db 68
-{crystal} 47:51e1 db 6d ; db 62 ; db 0d ; db 72 ; db 3d ; db 72 ; db 6d ; db 72 ; db 0d ; db 82 ; db 3d ; db 82 ; db 6d ; db 82 ; db 0d ; db 92 => db 10 ; db 70 ; db 60 ; db 70 ; db 10 ; db 78 ; db 60 ; db 78 ; db 10 ; db 80 ; db 60 ; db 80 ; db 10 ; db 88 ; db 0d ; db 92
-{crystal} 47:5094 ld a,[cd14] ; sla a ; ld hl,51bf ; ld e,01 ; jr 50d5 => ld a,[cd14] ; ld hl,51bf ; ld de,0601 ; jp WordCursor
-{crystal} 47:50a0 ld a,[cd15] ; sla a ; ld hl,51d1 ; ld e,02 ; jr 50d5 => ld a,[cd15] ; ld hl,51d1 ; ld de,0f02 ; jp WordCursor
-{crystal} 47:493d db c9 ; db c4 ; db cf ; db c4 ; db d5 ; db c4 ; db f1 ; db c4 ; db f7 ; db c4 ; db fd ; db c4 => db b6 ; db c4 ; db ca ; db c4 ; db de ; db c4 ; db f2 ; db c4 ; db 06 ; db c5 ; db 1a ; db c5
-{crystal} 47:4924 ld a,05 ; ld c,a ; ld a,7f ; ld [hl+],a ; dec c ; jr nz,4929 ; dec hl => ld a,0d ; ld c,a ; ld a,7f ; ld [hl+],a ; dec c ; jr nz,4929 ; dec hl
-{crystal} 47:492e ld bc,ffec ; add hl,bc ; ld a,05 ; ld c,a => pop hl ; ret ; nop ; nop ; nop ; nop ; nop
-{crystal} 47:480b db 42 ; db c5 ; db 48 ; db c5 ; db 4e ; db c5 ; db 6a ; db c5 ; db 70 ; db c5 ; db 76 ; db c5 ; db 92 ; db c5 ; db 98 ; db c5 => db 56 ; db c5 ; db 6a ; db c5 ; db 7e ; db c5 ; db 92 ; db c5 ; db a6 ; db c5 ; db ba ; db c5 ; db ce ; db c5 ; db ff ; db ff
-{crystal} 47:5255 db 10 ; db 50 ; db 40 ; db 50 ; db 70 ; db 50 ; db 10 ; db 60 ; db 40 ; db 60 ; db 70 ; db 60 ; db 10 ; db 70 => db 10 ; db 58 ; db 10 ; db 60 ; db 10 ; db 68 ; db 10 ; db 70 ; db 10 ; db 78 ; db 10 ; db 80 ; db 10 ; db 88
-{crystal} 47:526d db 80 ; db 50 ; db 80 ; db 60 => db 80 ; db 58 ; db 80 ; db 60
-{crystal} 47:464b sub a,0c => sub a,07
-{crystal} 47:4655 ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
-{crystal} 47:46bf ld a,[hl] ; cp a,03 ; jr c,46c8 ; sub a,03 => ld a,[hl] ; cp a,01 ; jr c,46c8 ; sub a,01
-{crystal} 47:46c8 ld a,[cd1a] ; sub a,03 => ld a,[cd1a] ; sub a,01
-{crystal} 47:46d3 ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
-{crystal} 47:46de ld a,[cd1a] ; add a,03 => ld a,[cd1a] ; add a,01
-{crystal} 47:46e8 ld a,[cd1c] ; ld b,a ; ld a,[cd1a] ; add a,[hl] ; add a,03 => ld a,[cd1c] ; ld b,a ; ld a,[cd1a] ; add a,[hl] ; add a,01
-{crystal} 47:46f4 ld a,[hl] ; cp a,09 ; jr nc,46d3 ; add a,03 => ld a,[hl] ; cp a,06 ; jr nc,46d3 ; add a,01
-{crystal} 47:46fd ld a,[hl] ; and a,a ; ret z => jp 4646
-{crystal} 47:470c ld a,[cd1c] => jp 4655
-{crystal} 47:4756 ld c,0c => ld c,07
-{crystal} 47:484c ld hl,cd1c ; ld a,[cd1a] ; add a,0c => ld hl,cd1c ; ld a,[cd1a] ; add a,07
-{crystal} 47:4877 ld c,07 => ld c,09
-{crystal} 47:4949 ld a,08 ; ld hl,c52e => ld a,07 ; ld hl,c555
-{crystal} 47:4952 ld bc,0011 => ld bc,0012
-{crystal} 47:4e70 db ff ; db 01 ; db 05 ; db ff ; db ff ; db 02 ; db 06 ; db 00 ; db ff ; db 03 ; db 07 ; db 01 ; db ff ; db 04 ; db 08 ; db 02 => db ff ; db 01 ; db 09 ; db ff ; db ff ; db 02 ; db 0a ; db 00 ; db ff ; db 03 ; db 0b ; db 01 ; db ff ; db 04 ; db 0c ; db 02
-{crystal} 47:4e80 db ff ; db 14 ; db 09 ; db 03 ; db 00 ; db 06 ; db 0a ; db ff ; db 01 ; db 07 ; db 0b ; db 05 ; db 02 ; db 08 ; db 0c ; db 06 => db ff ; db 05 ; db 0d ; db 03 ; db ff ; db 06 ; db 0e ; db 04 ; db ff ; db 07 ; db 0f ; db 05 ; db ff ; db 08 ; db 10 ; db 06
-{crystal} 47:4e90 db 03 ; db 09 ; db 0d ; db 07 ; db 04 ; db 19 ; db 0e ; db 08 ; db 05 ; db 0b ; db 0f ; db ff ; db 06 ; db 0c ; db 10 ; db 0a => db ff ; db ff ; db 11 ; db 07 ; db 00 ; db 0a ; db 12 ; db ff ; db 01 ; db 0b ; db 13 ; db 09 ; db 02 ; db 0c ; db 14 ; db 0a
-{crystal} 47:4ea0 db 07 ; db 0d ; db 11 ; db 0b ; db 08 ; db 0e ; db 12 ; db 0c ; db 09 ; db 1e ; db 13 ; db 0d ; db 0a ; db 10 ; db 2d ; db ff => db 03 ; db 0d ; db 15 ; db 0b ; db 04 ; db 0e ; db 16 ; db 0c ; db 05 ; db 0f ; db 17 ; db 0d ; db 06 ; db 10 ; db 18 ; db 0e
-{crystal} 47:4eb0 db 0b ; db 11 ; db 2d ; db 0f ; db 0c ; db 12 ; db 2d ; db 10 ; db 0d ; db 13 ; db 2d ; db 11 ; db 0e ; db 26 ; db 2d ; db 12 => db 07 ; db 11 ; db 19 ; db 0f ; db 08 ; db ff ; db 1a ; db 10 ; db 09 ; db 13 ; db 2d ; db ff ; db 0a ; db 14 ; db 2d ; db 12
-{crystal} 47:4ec0 db ff ; db 15 ; db 19 ; db 04 ; db ff ; db 16 ; db 1a ; db 14 ; db ff ; db 17 ; db 1b ; db 15 ; db ff ; db 18 ; db 1c ; db 16 => db 0b ; db 15 ; db 2d ; db 13 ; db 0c ; db 16 ; db 2e ; db 14 ; db 0d ; db 17 ; db 2e ; db 15 ; db 0e ; db 18 ; db 2e ; db 16
-{crystal} 47:4ed0 db ff ; db 23 ; db 1d ; db 17 ; db 14 ; db 1a ; db 1e ; db 09 ; db 15 ; db 1b ; db 1f ; db 19 ; db 16 ; db 1c ; db 20 ; db 1a => db 0f ; db 19 ; db 2f ; db 17 ; db 10 ; db 1a ; db 2f ; db 18 ; db 11 ; db ff ; db 2f ; db 19 ; db ff ; db ff ; db ff ; db ff
-{crystal} 47:4ee0 db 17 ; db 1d ; db 21 ; db 1b ; db 18 ; db 2b ; db 22 ; db 1c ; db 19 ; db 1f ; db 26 ; db 0e ; db 1a ; db 20 ; db 27 ; db 1e => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
-{crystal} 47:4ef0 db 1b ; db 21 ; db 28 ; db 1f ; db 1c ; db 22 ; db 29 ; db 20 ; db 1d ; db 2c ; db 2a ; db 21 ; db ff ; db 24 ; db 2b ; db 18 => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
-{crystal} 47:4f00 db ff ; db 25 ; db 2b ; db 23 ; db ff ; db ff ; db 2b ; db 24 ; db 1e ; db 27 ; db 2e ; db 13 ; db 1f ; db 28 ; db 2e ; db 26 => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
-{crystal} 47:4f10 db 20 ; db 29 ; db 2e ; db 27 ; db 21 ; db 2a ; db 2e ; db 28 ; db 22 ; db ff ; db 2e ; db 29 ; db 23 ; db ff ; db 2c ; db 1d => db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff ; db ff
-{crystal} 47:4f20 db 2b ; db ff ; db 2f ; db 22 ; db 0f ; db 2e ; db ff ; db ff ; db 26 ; db 2f ; db ff ; db 2d ; db 2c ; db ff ; db ff ; db 2e => db ff ; db ff ; db ff ; db ff ; db 13 ; db 2e ; db ff ; db ff ; db 16 ; db 2f ; db ff ; db 2d ; db 19 ; db ff ; db ff ; db 2e
-{crystal} 47:51f5 db 10 ; db 48 ; db 18 ; db 48 ; db 20 ; db 48 ; db 28 ; db 48 ; db 30 ; db 48 ; db 10 ; db 58 ; db 18 ; db 58 ; db 20 ; db 58 => db 10 ; db 58 ; db 20 ; db 58 ; db 30 ; db 58 ; db 40 ; db 58 ; db 50 ; db 58 ; db 60 ; db 58 ; db 70 ; db 58 ; db 80 ; db 58
-{crystal} 47:5205 db 28 ; db 58 ; db 30 ; db 58 ; db 10 ; db 68 ; db 18 ; db 68 ; db 20 ; db 68 ; db 28 ; db 68 ; db 30 ; db 68 ; db 10 ; db 78 => db 90 ; db 58 ; db 10 ; db 68 ; db 20 ; db 68 ; db 30 ; db 68 ; db 40 ; db 68 ; db 50 ; db 68 ; db 60 ; db 68 ; db 70 ; db 68
-{crystal} 47:5215 db 18 ; db 78 ; db 20 ; db 78 ; db 28 ; db 78 ; db 30 ; db 78 ; db 40 ; db 48 ; db 48 ; db 48 ; db 50 ; db 48 ; db 58 ; db 48 => db 80 ; db 68 ; db 90 ; db 68 ; db 10 ; db 78 ; db 20 ; db 78 ; db 30 ; db 78 ; db 40 ; db 78 ; db 50 ; db 78 ; db 60 ; db 78
-{crystal} 47:5225 db 60 ; db 48 ; db 40 ; db 58 ; db 48 ; db 58 => db 70 ; db 78 ; db 80 ; db 78 ; db 90 ; db 78
-{crystal} 47:5295 db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 29 => db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28 ; db 28
-{crystal} 47:4dc5 ld hl,c52d => ld hl,c555
-{crystal} 47:4e1f ld a,[cd16] ; cp a,2d ; jr c,4e49 => ld a,[cd16] ; jp LetterChosen ; nop
-{crystal} 47:4a4a ld hl,c550 => ld hl,c564
-{crystal} 47:49b8 ld hl,ce67 ; ld de,0014 ; ld a,05 => ld hl,ce7b ; ld de,0014 ; ld a,04
-{crystal} help 47 LetterStart
- ld a,[cd21]
- ld e,a
- ld a,[cd22]
- ld d,a
- push bc
- ld a,b
- or a,c
- jp z,53dc
- jp 53bd
-end
-{crystal} 47:53b4 ld a,[cd21] ; ld e,a ; ld a,[cd22] => jp LetterStart ; nop ; nop ; nop ; nop
-{crystal} 47:4302 ld a,02 ; ld [cd22],a ; ld [cd23],a ; ld [cd24],a => ld hl,cd22 ; ld [hl],03 ; inc hl ; ld a,02 ; ld [hl+],a ; ld [hl],a ; nop
-{crystal} 47:4871 ld a,7f ; ld [hl],a => ld a,7f ; nop
-{crystal} 22:59ab inc bc ; ld h,b => nop ; ld h,b
-{crystal} 22:5894 ld hl,c4b9 => ld hl,c4b8
-{crystal} 22:6562 ld c,09 => ld c,0a
-{crystal} 22:6571 ld c,09 => ld c,0a
-{crystal} 22:6b67 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
-{crystal} 22:6b6d ld de,c4fb => ld de,c4fc
-{crystal} 22:6b90 db 40 ; db 04 ; db 0b ; db 0b ; db 12 => db 40 ; db 04 ; db 0c ; db 0b ; db 13
-38:698b ld hl,c3af => ld hl,c3ad
-38:6764 ld hl,c3b1 => ld hl,c3ad
-# nickname screen: "Fushigidane's" / "nickname?"
-help 04 NickTitle
-ld hl,c3b9
-call 0f46
-ld h,b
-ld l,c
-ld a,b6
-ld [hl+],a
-ld [hl],ac
-ld hl,c3cd
-ld de,5aff
-jp 0f46
-end
-4:5adb ld hl,c3cd ; call 0f46 ; ld l,c ; ld h,b ; ld de,5aff ; call 0f46 => call NickTitle ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop ; nop
-# move screen: name in the frame's upper row, a move and its points in two rows
-{gold,silver} 4:75f3 ld hl,c3ab ; ld bc,0109 ; jp 0e8f => jp MovesTitle ; nop ; nop ; nop ; nop ; nop ; nop
-{gold,silver} 4:75e0 ld hl,c3b7 ; ld a,22 ; call 2e05 => ld a,14 ; ld hl,StatNoName ; db cf ; nop ; nop
-{gold,silver} help 04 MovesTitle
-ld hl,c3ab
-ld bc,0109
-call 0e8f
-ld hl,db34
-ld a,[cfff]
-call 3a29
-ld hl,c3a3
-jp 0f46
-end
-{gold,silver} help 14 StatNoName
-ld hl,c3b7
-push hl
-jp 5407
-end
-{crystal} 4:724c ld hl,c4ab ; ld bc,0109 ; jp 0fa0 => jp MovesTitle ; nop ; nop ; nop ; nop ; nop ; nop
-{crystal} 4:7239 ld hl,c4b7 ; ld a,22 ; call 2d55 => ld a,14 ; ld hl,StatNoName ; db cf ; nop ; nop
-{crystal} help 04 MovesTitle
-ld hl,c4ab
-ld bc,0109
-call 0fa0
-ld hl,dde9
-ld a,[d0c9]
-call 3872
-ld hl,c4a3
-jp 1057
-end
-{crystal} help 14 StatNoName
-ld hl,c4b7
-push hl
-jp 4d95
-end
-4:761b ld hl,c3de => ld hl,c3ca
-4:757c inc bc ; ld bc,0103 ; ld b,b => ld [bc],a ; ld bc,0103 ; ld b,b
-4:76a8 ld hl,c4b9 => ld hl,c4a5
-# Hall of Fame: species in the first row, nickname in the second
-21:6949 ld hl,c4b9 ; ld a,74 => ld hl,c4a5 ; ld a,74
-21:6951 ld hl,c4bb => ld hl,c4a7
-21:6960 ld hl,c4bf => ld hl,c4ab
-21:697b ld hl,c4c4 ; ld [hl+],a ; ld a,f3 ; ld [hl+],a => ld hl,c4b6 ; ld [hl],a ; ld hl,c4bf
-21:698e ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; ld a,74 ; ld [hl+],a ; ld [hl],f3 ; ld hl,c4ea => ld hl,c4e7 ; ld a,73 ; ld [hl+],a ; inc a ; ld [hl+],a ; ld a,f3 ; ld [hl+],a ; ld [c4be],a
 # mobile screens: a text printed letter by letter (through a copy in RAM) -> the normal text routine
 {crystal} asm 46:6e47 46:6ea1
 ld a,[c341]
@@ -1379,66 +290,90 @@ ld a,03
 ldh [ff70],a
 ret
 end
-# setting the clock with a password: day and period above, "10:35" to the right
-8:4190 ld c,07 ; call 41ef => ld c,0b ; call 41ef
-{gold,silver} 8:419d ld hl,4a86 => ld hl,ClockTime
-{crystal} 8:419d ld hl,4ab2 => ld hl,ClockTime
-8:41a1 ld c,0e => ld c,0f
+# setting the clock with a password: "Morning 10:35"
+{gold,silver} 8:419d ld hl,4a86 => ld hl,ClockParts
+{crystal} 8:419d ld hl,4ab2 => ld hl,ClockParts
 8:41f9 db cc ; db de ; db 50 => db 23 ; db 23 ; db 50
-{gold,silver} 8:4018 db 03 ; db c9 ; db d0 ; db 18 ; db 09 ; db ca ; db d0 ; db 3c ; db 0f => db 03 ; db c9 ; db d0 ; db 18 ; db 0d ; db ca ; db d0 ; db 3c ; db 10
-{crystal} 8:4018 db 03 ; db 1f ; db d2 ; db 18 ; db 09 ; db 20 ; db d2 ; db 3c ; db 0f => db 03 ; db 1f ; db d2 ; db 18 ; db 0d ; db 20 ; db d2 ; db 3c ; db 10
-{gold,silver} help 24 ClockTime
-ld hl,ffec
-add hl,de
-push bc
-push hl
-call 4aae
-call 0f46
-pop hl
-ld bc,0015
-add hl,bc
-jp ClockTail
+{gold,silver} help 24 ClockParts
+ push hl
+ push bc
+ ld h,d
+ ld l,e
+ dec hl
+ push hl
+ call 4aae
+ call 0f46
+ pop hl
+ ld bc,0004
+ add hl,bc
+ pop bc
+ push hl
+ call 4ad0
+ ld [CLOCKRAM],a
+ ld de,CLOCKRAM
+ call 482b
+ pop hl
+ inc hl
+ inc hl
+ ld de,.s
+ call 0f46
+ pop hl
+ ret
+.s:
+ db $22,tCOLON,$50
 end
-{crystal} help 24 ClockTime
-ld hl,ffec
-add hl,de
-push bc
-push hl
-call 4ada
-call 1057
-pop hl
-ld bc,0015
-add hl,bc
-jp ClockTail
+{crystal} help 24 ClockParts
+ push hl
+ push bc
+ ld h,d
+ ld l,e
+ dec hl
+ push hl
+ call 4ada
+ call 1057
+ pop hl
+ ld bc,0004
+ add hl,bc
+ pop bc
+ push hl
+ call 4afc
+ ld [CLOCKRAM],a
+ ld de,CLOCKRAM
+ call 4857
+ pop hl
+ inc hl
+ inc hl
+ ld de,.s
+ call 1057
+ pop hl
+ ret
+.s:
+ db $22,tCOLON,$50
 end
-# card game: the game moves its low digits up one row; ours already stand there. Slots: one row down, clear of the labels
-38:4910 call 4d2e => nop ; nop ; nop
-24:6c19 call 0454 => call SlotDig
-help 24 SlotDig
-ld a,7b
-ld hl,SlotDigits
-db cf
-ret
+# greetings: letters without words
+{crystal} help 47 LetterChosen
+ cp a,2d
+ jp nc,4e26
+ ld hl,c6a8
+ ld b,00
+ ld c,a
+ add hl,bc
+ add hl,bc
+ ld a,[hl]
+ and a,a
+ ret z
+ jp 4e49
 end
-help 7b SlotDigits
-ld hl,8ffd
-ld de,8fff
-ld bc,009e
-.a:
-ld a,[hl-]
-ld [de],a
-dec de
-dec bc
-ld a,b
-or a,c
-jr nz,.a
-xor a,a
-ld [de],a
-dec de
-ld [de],a
-jp 0454
+{crystal} 47:4e1f ld a,[cd16] ; cp a,2d ; jr c,4e49 => ld a,[cd16] ; jp LetterChosen ; nop
+{crystal} help 47 LetterStart
+ ld a,[cd21]
+ ld e,a
+ ld a,[cd22]
+ ld d,a
+ push bc
+ ld a,b
+ or a,c
+ jp z,53dc
+ jp 53bd
 end
-# Battle Tower, former leaders: level, room and heading in rows of their own
-{crystal} 5c:4558 ld hl,c4dd => ld hl,c4c9
-{crystal} 5c:4561 ld hl,c4e0 => ld hl,c4ce
-{crystal} 5c:456a ld hl,c4e4 => ld hl,c4dd
+{crystal} 47:53b4 ld a,[cd21] ; ld e,a ; ld a,[cd22] => jp LetterStart ; nop ; nop ; nop ; nop

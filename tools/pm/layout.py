@@ -133,14 +133,15 @@ class Layout:
         return '\n'.join(one(l) for l in src.split('\n'))
     def finish(s):
         B=s.b; defs=dict(B.defs)
-        src={}
+        src={}; blocks=[]
         for k,(b,lines) in s.helps.items():
             t='\n'.join(re.sub(r'\[(\w+):(\w+)\]',lambda m:'['+m[1]+'~'+m[2]+']',l) if 0 else l for l in lines)
             src[k]='\n'.join(l if '[' in l and re.search(r'\[\w+:\w+\]',l) else syntax(l) for l in lines)
         for n,o,what,room in s.todo:          # new versions of whole routines: what is left over is free
             if room is not None:
-                c,_=asm.assemble(what if n in getattr(s,'raw',()) else s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,defs); assert len(c)<=room,(n,len(c),room)
-                B.put(o,c+bytes(room-len(c)),'layout %d'%n); B.free(o+len(c),room-len(c))
+                f=lambda D,n=n,o=o,what=what: asm.assemble(what if n in getattr(s,'raw',()) else s.fix(what),o if o<0x4000 else 0x4000+o%0x4000,D)[0]
+                c=f(dict(defs,**{j:0x4000 for j in src})); assert len(c)<=room,(n,len(c),room)
+                B.put(o,bytes(room),'layout %d'%n); B.free(o+len(c),room-len(c)); blocks.append((o,f,len(c),n))
         used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
         for k in src:
             if not re.search(r'\b%s\b'%k,used): continue
@@ -148,6 +149,7 @@ class Layout:
             o=B.alloc(b,len(c)); a=o if b==0 else 0x4000+o%0x4000; defs[k]=a; src[k]=(t,a,o,len(c))
         for k,v in src.items():
             if isinstance(v,tuple): c,_=asm.assemble(v[0],v[1],defs); assert len(c)==v[3]; B.put(v[2],c,'helper '+k)
+        for o,f,k,n in blocks: c=f(defs); assert len(c)==k; B.d[o:o+k]=c
         for n,o,what,room in s.todo:
             if room is not None: continue
             text,x,mp,size=what; out=b''; pc=x

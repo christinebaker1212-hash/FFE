@@ -106,7 +106,7 @@
 2549=Show the certificate to everyone else in development, too!
 2550=...! I concede.|You gentlemen are strong indeed.|I must present you with this Rainbow Badge.
 2551=Oh my... You are making an encyclopedia? How very admirable.|As for me, I only want Pokémon that are beautiful.
-2552=With the Rainbow Badge, Pokémon up to level 50 will obey you meekly.|And... the move [Mighty Strength] can be used even outside of battle.|Also...\if you like, please use this, too!
+2552=With the Rainbow Badge, Pokémon up to level 50 will obey you meekly.|And... the move [Brute Force] can be used even outside of battle.|Also...\if you like, please use this, too!
 2553=Your bags are full.
 2554=Hold it!!
 2555=The fossil belongs to us, the Rocket Gang!
@@ -284,10 +284,10 @@
 2733=You can't use that here!
 2734=Returning to the last Pokémon Center you visited.
 2735=You can't use that here!|
-2736=[Mighty Strength] is already at work.
-2737=$1 showed its [Mighty Strength]!
-2738=It's a big rock, but... maybe a Pokémon's move could push it?|Will you use [Mighty Strength]?
-2739=Thanks to [Mighty Strength], you can push and move rocks!
+2736=[Brute Force] is already at work.
+2737=$1 showed its [Brute Force]!
+2738=It's a big rock, but... maybe a Pokémon's move could push it?|Will you use [Brute Force]?
+2739=Thanks to [Brute Force], you can push and move rocks!
 2740=It's a big rock, but... maybe a Pokémon's move could push it?
 2741=$1 used [Whirlpool]!
 2742=The water is whirling fiercely!|...Maybe a Pokémon's move could do something about it.

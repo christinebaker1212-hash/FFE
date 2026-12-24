@@ -118,7 +118,7 @@
 {
 "id": 6,
 "ja": "ざんねんながら/こうかんは　キャンセルされました",
-"en": "Unfortunately,~the trade was~canceled.",
+"en": "Unfortunately, the/trade was canceled.",
 "where": {
 "red": [
 "5811"
@@ -1337,7 +1337,7 @@
 {
 "id": 72,
 "ja": "どのわざを/ものまねする?",
-"en": "_Mimic which move?~__________________~__________________~__________________",
+"en": "Which move will/you mimic?",
 "where": {
 "red": [
 "3d4e9"
@@ -1871,7 +1871,7 @@
 {
 "id": 101,
 "ja": "だい　　　かい　でんどういリ",
-"en": "Hall of Fame~No",
+"en": "Hall of Fame No",
 "where": {
 "red": [
 "77d3b"
@@ -2086,7 +2086,7 @@
 {
 "id": 120,
 "ja": "/せつぞくかくにん　ちゅう",
-"en": "/Checking the~connection",
+"en": "/Checking the connection",
 "where": {
 "yellow": [
 "e8849"
@@ -2116,7 +2116,7 @@
 {
 "id": 123,
 "ja": "プリントエラー　エラー1//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 1/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 1//Please read the/Pocket Printer's manual.",
 "where": {
 "yellow": [
 "e8871"
@@ -2126,7 +2126,7 @@
 {
 "id": 124,
 "ja": "プリントエラー　エラー2//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 2/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 2//Please read the/Pocket Printer's manual.",
 "where": {
 "yellow": [
 "e8897"
@@ -2136,7 +2136,7 @@
 {
 "id": 125,
 "ja": "プリントエラー　エラー3//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 3/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 3//Please read the/Pocket Printer's manual.",
 "where": {
 "yellow": [
 "e88bd"
@@ -2146,7 +2146,7 @@
 {
 "id": 126,
 "ja": "プリントエラー　エラー4//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 4/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 4//Please read the/Pocket Printer's manual.",
 "where": {
 "yellow": [
 "e88e3"
@@ -2166,7 +2166,7 @@
 {
 "id": 128,
 "ja": "ピカチュウのサマービーチ",
-"en": "Pikachu's~Summer Beach",
+"en": "Pikachu's Summer Beach",
 "where": {
 "yellow": [
 "e8a3d"
@@ -2228,7 +2228,7 @@
 {
 "id": 134,
 "ja": "3びきのレべルは　50から55まで/レべルの　ごうけいは　155まで/ミュウは　エントリーできません",
-"en": "Three at levels~from 50 to 55~Levels may total~up to 155~@Mew can't enter",
+"en": "Three at levels from 50 to 55/Levels may total up to 155/@Mew can't enter",
 "where": {
 "yellow": [
 "f499b"
@@ -2238,7 +2238,7 @@
 {
 "id": 135,
 "ja": "3びきのレべルは　15から20まで/レべルの　ごうけいは　50まで/ミュウは　エントリーできません",
-"en": "Three at levels~from 15 to 20~Levels may total~up to 50~@Mew can't enter",
+"en": "Three at levels from 15 to 20/Levels may total up to 50/@Mew can't enter",
 "where": {
 "yellow": [
 "f49ce"
@@ -2248,7 +2248,7 @@
 {
 "id": 136,
 "ja": "しんか　していない　ポケモン3びき/レべル25から30　あわせて80まで/たかさ2メートル　おもさ20キロいか",
-"en": "Three unevolved~Pokémon, level 25~to 30, total to 80~Height up to 2 m~Weight up to 20 kg",
+"en": "Three unevolved Pokémon/Levels 25 to 30, up to 80 in total/No taller than 2 m or over 20 kg",
 "where": {
 "yellow": [
 "f4a00"
@@ -2258,7 +2258,7 @@
 {
 "id": 137,
 "ja": "ルールを/えらんで!",
-"en": "Choose Rules!",
+"en": "Choose/Rules!",
 "where": {
 "yellow": [
 "f4a35"
@@ -2323,7 +2323,7 @@
 {
 "id": 142,
 "ja": "あなたは　ポケモンずかんを/みごと　かんせい　させました!/その　いだいな　こうせきを/しょうめい　します",
-"en": "You splendidly~completed the~Pokémon~Encyclopedia!~We certify~this great~achievement.",
+"en": "You splendidly completed the/Pokémon Encyclopedia! We/certify this great achievement.",
 "where": {
 "red": [
 "57d68"
@@ -2373,7 +2373,7 @@
 "id": 145,
 "ja": "こうげき/ぼうぎょ/すばやさ/とくしゅ",
 "bank": 58,
-"en": "Attack~Defense~Speed~Special",
+"en": "Attack/Defense/Speed/Special",
 "where": {
 "yellow": [
 "e9cef"
@@ -3139,7 +3139,7 @@
 {
 "id": 191,
 "ja": "ボックスせいリ／メール　はずしてね",
-"en": "Tidy Boxes~(Take Mail Off)",
+"en": "Tidy Boxes (Take Mail Off)",
 "where": {
 "gold": [
 "e73d"
@@ -3456,7 +3456,7 @@
 "id": 200,
 "ja": "すてる",
 "bank": 4,
-"en": "Throw Out",
+"en": "Toss",
 "where": {
 "gold": [
 "1068a",
@@ -3482,7 +3482,7 @@
 "id": 201,
 "ja": "すてる",
 "bank": 34,
-"en": "Throw Out",
+"en": "Toss",
 "where": {
 "crystal": [
 "8a29b"
@@ -3709,7 +3709,7 @@
 {
 "id": 214,
 "ja": "ポケモンの　ひみつが/きろく　されている",
-"en": "The secrets of~Pokémon are~recorded here",
+"en": "Pokémon secrets/are kept here",
 "where": {
 "gold": [
 "129cb"
@@ -3725,7 +3725,7 @@
 {
 "id": 215,
 "ja": "いっしょに　いる/ポケモンのステータス",
-"en": "Status of the~Pokémon that are~with you",
+"en": "Status of the Pokémon/that are with you",
 "where": {
 "gold": [
 "129dc"
@@ -3741,7 +3741,7 @@
 {
 "id": 216,
 "ja": "どうぐを　いれておく/ポケットつきリュック",
-"en": "The rucksack with~pockets that holds~your items",
+"en": "Pocketed rucksack/to store items in",
 "where": {
 "gold": [
 "129ed"
@@ -3757,7 +3757,7 @@
 {
 "id": 217,
 "ja": "トレーナーの　たびに/やくだつ　ツール",
-"en": "Handy tools for a~trainer's journey",
+"en": "Handy tools for a/trainer's journey",
 "where": {
 "gold": [
 "12a03"
@@ -3773,7 +3773,7 @@
 {
 "id": 218,
 "ja": "げんざいの/あなたの　ステータス",
-"en": "Your present~status",
+"en": "Your present status",
 "where": {
 "gold": [
 "12a12"
@@ -3789,7 +3789,7 @@
 {
 "id": 219,
 "ja": "ひとやすみ　するとき/じょうたいを　きろく",
-"en": "Records how far you~got when you take~a break",
+"en": "Records progress/when taking a break",
 "where": {
 "gold": [
 "12a22"
@@ -3805,7 +3805,7 @@
 {
 "id": 220,
 "ja": "しあいのルール　など/いろいろ　へんこう",
-"en": "Changes the match~rules and various~other things",
+"en": "Changes match/rules and more",
 "where": {
 "gold": [
 "12a38"
@@ -3837,7 +3837,7 @@
 {
 "id": 222,
 "ja": "いまの　じょうたいで/ひょうしょう　される",
-"en": "You are honored~as you are now",
+"en": "You are honored/as you are now",
 "where": {
 "gold": [
 "12a58"
@@ -4315,7 +4315,7 @@
 {
 "id": 250,
 "ja": "どうぐを　すてる",
-"en": "Throw Out Items",
+"en": "Toss Items",
 "where": {
 "gold": [
 "159d6"
@@ -4568,7 +4568,7 @@
 {
 "id": 265,
 "ja": "アルフの　いせき　　きねん　スタンプ",
-"en": "Ruins of Alph~Memorial Stamp",
+"en": "Ruins of Alph Memorial Stamp",
 "where": {
 "gold": [
 "17652"
@@ -5765,7 +5765,7 @@
 {
 "id": 334,
 "ja": "ざんねんながら/こうかんは　キャンセルされました",
-"en": "Unfortunately,~the trade was~canceled.",
+"en": "Unfortunately, the/trade was canceled.",
 "where": {
 "gold": [
 "28d75"
@@ -5844,7 +5844,7 @@
 {
 "id": 339,
 "ja": "エーボタンを　おすと/つうしんが　おこなわれるよ!/ビーボタンを　おすと/つうしんを　ちゅうし　します",
-"en": "Press A to~communicate!/Press B to~cancel.",
+"en": "If you press the A Button,/you will be linked!/If you press the B Button,/the link will be canceled.",
 "where": {
 "gold": [
 "29f68"
@@ -5983,7 +5983,7 @@
 {
 "id": 348,
 "ja": "どのわざを/ものまねする?",
-"en": "Which move will~you mimic?",
+"en": "Which move will/you mimic?",
 "where": {
 "gold": [
 "3e456"
@@ -6130,7 +6130,7 @@
 {
 "id": 357,
 "ja": "けんさく　けっか/　　タイプ/　　　　しゅるい　みつかった!",
-"en": "Search Results~Type~~~____kinds found!",
+"en": "Search Results/__Type/____kinds found!",
 "where": {
 "gold": [
 "408a5"
@@ -6146,7 +6146,7 @@
 {
 "id": 358,
 "ja": "ポケモンの　しんかけい　を/きじゅん　に　ひょうじ　します",
-"en": "Shows Pokémon by~their evolutions",
+"en": "Shows Pokémon/by their evolutions",
 "where": {
 "gold": [
 "40d51"
@@ -6162,7 +6162,7 @@
 {
 "id": 359,
 "ja": "ポケモンを　せいしき　な/ばんごうじゅん　に　ひょうじ　します",
-"en": "Shows Pokémon in~official number~order",
+"en": "Shows Pokémon in official number order",
 "where": {
 "gold": [
 "40d6b"
@@ -6178,7 +6178,7 @@
 {
 "id": 360,
 "ja": "ポケモンを　アイウエオ　の/じゅんばん　で　ひょうじ　します",
-"en": "Shows Pokémon in~alphabetical~order",
+"en": "Shows Pokémon in alphabetical order",
 "where": {
 "gold": [
 "40d87"
@@ -6194,7 +6194,7 @@
 {
 "id": 361,
 "ja": "つかまえた　じゅんばんで/アンノーンが　きろく　されます",
-"en": "Records @Unknown~in the order you~caught them",
+"en": "Records @Unknown in the/order you caught them",
 "where": {
 "gold": [
 "40da2"
@@ -6226,7 +6226,7 @@
 {
 "id": 363,
 "ja": "ずかんの　なかに　その　タイプは/みつからなかった…………",
-"en": "That type was not~found in the~Encyclopedia......",
+"en": "That type was not found/in the Encyclopedia......",
 "where": {
 "gold": [
 "40f84"
@@ -6371,7 +6371,7 @@
 {
 "id": 370,
 "ja": "どのポケモンに　つかいますか?",
-"en": "Use it on which~Pokémon?",
+"en": "Use it on which Pokémon?",
 "where": {
 "gold": [
 "5045a"
@@ -6387,7 +6387,7 @@
 {
 "id": 371,
 "ja": "どのポケモンを　だしますか?",
-"en": "Send out which~Pokémon?",
+"en": "Send out which Pokémon?",
 "where": {
 "gold": [
 "50467"
@@ -6403,7 +6403,7 @@
 {
 "id": 372,
 "ja": "どのポケモンに　おしえますか?",
-"en": "Teach it to which~Pokémon?",
+"en": "Teach it to which Pokémon?",
 "where": {
 "gold": [
 "50473"
@@ -6419,7 +6419,7 @@
 {
 "id": 373,
 "ja": "メスの　ポケモンを/えらんで　ください",
-"en": "Choose a female~Pokémon.",
+"en": "Choose a female/Pokémon.",
 "where": {
 "gold": [
 "5048d"
@@ -6435,7 +6435,7 @@
 {
 "id": 374,
 "ja": "オスの　ポケモンを/えらんで　ください",
-"en": "Choose a male~Pokémon.",
+"en": "Choose a male/Pokémon.",
 "where": {
 "gold": [
 "5049e"
@@ -6451,7 +6451,7 @@
 {
 "id": 375,
 "ja": "どのポケモンに　もたせますか?",
-"en": "Give it to which~Pokémon?",
+"en": "Give it to which Pokémon?",
 "where": {
 "gold": [
 "504af"
@@ -6557,7 +6557,7 @@
 {
 "id": 382,
 "ja": "で",
-"en": "to",
+"en": "{j} to",
 "where": {
 "gold": [
 "50fe6"
@@ -6603,7 +6603,7 @@
 {
 "id": 385,
 "ja": "なかから　おとが/きこえてくる/もうすぐ　うまれそう!",
-"en": "You can hear~sounds from~inside.~It's about~to hatch!",
+"en": "You can hear/sounds from inside./It's about to hatch!",
 "where": {
 "gold": [
 "511e9"
@@ -6619,7 +6619,7 @@
 {
 "id": 386,
 "ja": "ときどき　なかで/うごいて　いるようだ/うまれるまで/もうちょっと　かな?",
-"en": "It seems to~move inside~at times.~A little~longer till~it hatches?",
+"en": "It seems to move/inside at times. A little/longer till it hatches?",
 "where": {
 "gold": [
 "51205"
@@ -6635,7 +6635,7 @@
 {
 "id": 387,
 "ja": "なにが　うまれて/くるのかな?/うまれるまで/まだまだ　かかリそう",
-"en": "What will~hatch from~it?~It looks to~be a long~time yet.",
+"en": "What will hatch/from it? It looks to/be a long time yet.",
 "where": {
 "gold": [
 "5122b"
@@ -6651,7 +6651,7 @@
 {
 "id": 388,
 "ja": "この　タマゴは/うまれるまで　かなリ/かかリそう",
-"en": "It looks~like this~Egg will~take a very~long time~to hatch.",
+"en": "It looks like this/Egg will take a very/long time to hatch.",
 "where": {
 "gold": [
 "5124d"
@@ -6683,7 +6683,7 @@
 {
 "id": 390,
 "ja": "/せつぞくかくにん　ちゅう",
-"en": "/Checking the~connection",
+"en": "/Checking the connection",
 "where": {
 "gold": [
 "84770"
@@ -6731,7 +6731,7 @@
 {
 "id": 393,
 "ja": "プリントエラー　エラー1//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 1/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 1//Please read the/Pocket Printer's manual.",
 "where": {
 "gold": [
 "84798"
@@ -6747,7 +6747,7 @@
 {
 "id": 394,
 "ja": "プリントエラー　エラー2//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 2/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 2//Please read the/Pocket Printer's manual.",
 "where": {
 "gold": [
 "847be"
@@ -6763,7 +6763,7 @@
 {
 "id": 395,
 "ja": "プリントエラー　エラー3//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 3/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 3//Please read the/Pocket Printer's manual.",
 "where": {
 "gold": [
 "847e4"
@@ -6779,7 +6779,7 @@
 {
 "id": 396,
 "ja": "プリントエラー　エラー4//ポケットプリンタ　の/せつめいしょを　よんでね",
-"en": "Print Error 4/Please read~the Pocket~Printer's~manual.",
+"en": "Print Error 4//Please read the/Pocket Printer's manual.",
 "where": {
 "gold": [
 "8480a"
@@ -6843,7 +6843,7 @@
 {
 "id": 400,
 "ja": "でんどういリ　おめでとう!!",
-"en": "Congratulations on~the Hall of Fame!!",
+"en": "Congratulations on the Hall of Fame!!",
 "where": {
 "gold": [
 "866d9"
@@ -6859,7 +6859,7 @@
 {
 "id": 401,
 "ja": "だい…なんかいだっけ?",
-"en": "Hall of Fame...~how many was it?",
+"en": "No. ... What was it?",
 "where": {
 "gold": [
 "868a1"
@@ -6961,7 +6961,7 @@
 {
 "id": 408,
 "ja": "くらやみの　ほらあな　からは/べつの　みちに　つづいているよ",
-"en": "Dark Cavern leads~on to another road",
+"en": "Dark Cavern leads/on to another road",
 "where": {
 "gold": [
 "8ae2d",
@@ -7044,7 +7044,7 @@
 {
 "id": 413,
 "ja": "ミラクルサイクル　てんしゅ",
-"en": "Miracle Cycle~Owner",
+"en": "Miracle Cycle Owner",
 "where": {
 "gold": [
 "903fb"
@@ -7241,7 +7241,7 @@
 {
 "id": 425,
 "ja": "オーキドはかせの　ポケモンこうざ",
-"en": "Professor Okido's~Pokémon Lecture",
+"en": "Professor Okido's Pokémon Lecture",
 "where": {
 "gold": [
 "91996"
@@ -7257,7 +7257,7 @@
 {
 "id": 426,
 "ja": "よくわかる　ポケモンずかん",
-"en": "Pokémon Dex~Made Easy",
+"en": "Pokémon Dex Made Easy",
 "where": {
 "gold": [
 "919a4"
@@ -7307,7 +7307,7 @@
 {
 "id": 429,
 "ja": "あのまち　このひと",
-"en": "That Town,~This Person",
+"en": "That Town, This Person",
 "where": {
 "gold": [
 "919c7"
@@ -7323,7 +7323,7 @@
 {
 "id": 430,
 "ja": "みんなで　うたおう!",
-"en": "Let's All~Sing!",
+"en": "Let's All Sing!",
 "where": {
 "gold": [
 "919d1"
@@ -7755,7 +7755,7 @@
 {
 "id": 457,
 "ja": "しんがた　ポケモンずかんを/みごと　かんせい　させた/いだいな　こうせきを　たたえ/ここに　しょうめい　します",
-"en": "For splendidly~completing the~new Pokémon~Encyclopedia,~this great~achievement is~certified here.",
+"en": "For splendidly completing the/new Pokémon Encyclopedia,/this great achievement is/certified here.",
 "where": {
 "gold": [
 "e0072"
@@ -7876,7 +7876,7 @@
 {
 "id": 464,
 "ja": "てもちポケモン",
-"en": "Your~Pokémon",
+"en": "Your Pokémon",
 "where": {
 "gold": [
 "e32b3"
@@ -7892,7 +7892,7 @@
 {
 "id": 465,
 "ja": "セーブちゅう…でんげんを　きらないで",
-"en": "Saving... Don't~switch it off!",
+"en": "Saving... Don't switch it off!",
 "where": {
 "gold": [
 "e39e3"
@@ -7924,7 +7924,7 @@
 {
 "id": 467,
 "ja": "ほんとうに　にがしますか?",
-"en": "Really~release it?",
+"en": "Really release it?",
 "where": {
 "gold": [
 "e3c2f"
@@ -7940,7 +7940,7 @@
 {
 "id": 468,
 "ja": "いどうさきを　えらんでください",
-"en": "Choose where to~move it.",
+"en": "Choose where to move it.",
 "where": {
 "gold": [
 "e3c3d"
@@ -7956,7 +7956,7 @@
 {
 "id": 469,
 "ja": "てもちポケモンが　いなくなリます!",
-"en": "You'd have no~Pokémon with you!",
+"en": "You'd have no Pokémon with you!",
 "where": {
 "gold": [
 "e3c4d"
@@ -7988,7 +7988,7 @@
 {
 "id": 471,
 "ja": "たたかうポケモンが　いなくなリます!",
-"en": "You'd have no~Pokémon to fight!",
+"en": "You'd have no Pokémon to fight!",
 "where": {
 "gold": [
 "e3c6b"
@@ -8100,7 +8100,7 @@
 {
 "id": 478,
 "ja": "これいじょう　つれていけません!",
-"en": "You can't take any~more with you!",
+"en": "You can't take any more with you!",
 "where": {
 "gold": [
 "e3cbf"
@@ -8116,7 +8116,7 @@
 {
 "id": 479,
 "ja": "タマゴを　にがすことは　できません!",
-"en": "You can't release~an Egg!",
+"en": "You can't release an Egg!",
 "where": {
 "gold": [
 "e3cd0"
@@ -8592,7 +8592,7 @@
 {
 "id": 511,
 "ja": "あなたの　ことを　おしえてください　",
-"en": "Please tell us~about yourself_",
+"en": "Please tell us about yourself_",
 "where": {
 "crystal": [
 "48273"
@@ -8669,7 +8669,7 @@
 {
 "id": 518,
 "ja": "プロフィールを　へんこう　しました",
-"en": "The profile has~been changed",
+"en": "The profile has been changed",
 "where": {
 "crystal": [
 "4849c"
@@ -8679,7 +8679,7 @@
 {
 "id": 519,
 "ja": "あなたは　おとこのこ?　おんなのこ?",
-"en": "Are you a boy?~Or a girl?",
+"en": "Are you a boy? Or a girl?",
 "where": {
 "crystal": [
 "484ad"
@@ -8689,7 +8689,7 @@
 {
 "id": 520,
 "ja": "いま　なんさい　ですか?",
-"en": "How old are~you now?",
+"en": "How old are you now?",
 "where": {
 "crystal": [
 "484bf"
@@ -8699,7 +8699,7 @@
 {
 "id": 521,
 "ja": "いま　どこに　すんでいますか?",
-"en": "Where do you live~now?",
+"en": "Where do you live now?",
 "where": {
 "crystal": [
 "484cc"
@@ -8709,7 +8709,7 @@
 {
 "id": 522,
 "ja": "ゆうびんばんごうを　おしえてください",
-"en": "Please tell us~your zip code",
+"en": "Please tell us your zip code",
 "where": {
 "crystal": [
 "484db"
@@ -9260,7 +9260,7 @@
 {
 "id": 575,
 "ja": "めいしを　つくったリ/ほぞんしておける　フォルダーです",
-"en": "A folder to make~cards and keep~them in",
+"en": "A folder to make cards/and keep them in",
 "where": {
 "crystal": [
 "49faa"
@@ -9270,7 +9270,7 @@
 {
 "id": 576,
 "ja": "モバイルたいせんや　じぶんのめいしで/つかう　あいさつを　つくリます",
-"en": "Makes greetings~for mobile battles~and your own card",
+"en": "Makes greetings for mobile/battles and your own card",
 "where": {
 "crystal": [
 "49fc5"
@@ -9280,7 +9280,7 @@
 {
 "id": 577,
 "ja": "あなたの　じゅうしょや　ねんれいの/せっていを　かえられます",
-"en": "Changes your~address, age and~other settings",
+"en": "Changes your address,/age and other settings",
 "where": {
 "crystal": [
 "49fe7"
@@ -9290,7 +9290,7 @@
 {
 "id": 578,
 "ja": "モバイルセンターに　せつぞくするとき/ひつような　ことを　きめます",
-"en": "Decides what is~needed to connect~to the Mobile~Center",
+"en": "Decides what is needed to/connect to the Mobile Center",
 "where": {
 "crystal": [
 "4a003"
@@ -9300,7 +9300,7 @@
 {
 "id": 579,
 "ja": "まえの　がめん　に　もどリます/",
-"en": "Goes back to the~previous screen",
+"en": "Goes back to the previous screen",
 "where": {
 "crystal": [
 "4a023"
@@ -9320,7 +9320,7 @@
 {
 "id": 581,
 "ja": "いつも　せつぞくを　する/モバイルセンターを　えらびます",
-"en": "Chooses the Mobile~Center you always~connect to",
+"en": "Chooses the Mobile Center/you always connect to",
 "where": {
 "crystal": [
 "4a1fe"
@@ -9330,7 +9330,7 @@
 {
 "id": 582,
 "ja": "モバイルセンターに　せつぞくするとき/つかうパスワードを　ほぞんできます",
-"en": "Keeps the password~used when you~connect to the~Mobile Center",
+"en": "Keeps the password used when/you connect to the Mobile Center",
 "where": {
 "crystal": [
 "4a219"
@@ -9340,7 +9340,7 @@
 {
 "id": 583,
 "ja": "まえの　がめん　に　もどリます",
-"en": "Goes back to the~previous screen",
+"en": "Goes back to the previous screen",
 "where": {
 "crystal": [
 "4a23c",
@@ -9401,7 +9401,7 @@
 {
 "id": 589,
 "ja": "めいし　や　ニュース　に　のせる",
-"en": "Your greeting for~the card and the~news",
+"en": "Your greeting for the card and the news",
 "where": {
 "crystal": [
 "4a5de"
@@ -9411,7 +9411,7 @@
 {
 "id": 590,
 "ja": "モバイル　たいせんが　はじまるとき",
-"en": "The greeting your~opponent sees when~a mobile battle~starts",
+"en": "When a mobile battle starts",
 "where": {
 "crystal": [
 "4a5f9"
@@ -9421,7 +9421,7 @@
 {
 "id": 591,
 "ja": "モバイル　たいせんで　かったとき",
-"en": "The greeting your~opponent sees when~you have won a~mobile battle",
+"en": "When you win a mobile battle",
 "where": {
 "crystal": [
 "4a619"
@@ -9431,7 +9431,7 @@
 {
 "id": 592,
 "ja": "モバイル　たいせんで　まけたとき",
-"en": "The greeting your~opponent sees when~you have lost a~mobile battle",
+"en": "When you lose a mobile battle",
 "where": {
 "crystal": [
 "4a639"
@@ -10817,7 +10817,7 @@
 {
 "id": 683,
 "ja": "でんわばんごうが　ただしく/はいって　いません!",
-"en": "Your phone number~isn't correct!",
+"en": "Your phone number/isn't correct!",
 "where": {
 "crystal": [
 "89125",
@@ -10828,7 +10828,7 @@
 {
 "id": 684,
 "ja": "データが　かわって　いますが/かきかえないで　やめますか?",
-"en": "The data has~changed. Quit~without saving it?",
+"en": "The data has changed./Quit without saving it?",
 "where": {
 "crystal": [
 "8913e"
@@ -10838,7 +10838,7 @@
 {
 "id": 685,
 "ja": "メッセージは　あリません",
-"en": "There are no~messages",
+"en": "There are no messages",
 "where": {
 "crystal": [
 "8915c"
@@ -10870,7 +10870,7 @@
 {
 "id": 688,
 "ja": "めいしの　せいリと　へんしゅうを/おこないます",
-"en": "Sorts and edits~the cards",
+"en": "Sorts and edits the cards",
 "where": {
 "crystal": [
 "8a2bf"
@@ -10880,7 +10880,7 @@
 {
 "id": 689,
 "ja": "めいしフォルダーの　めいしと/あんしょうばんごうを　けします",
-"en": "Deletes the cards~and the PIN of the~card folder",
+"en": "Deletes the cards and the/PIN of the card folder",
 "where": {
 "crystal": [
 "8a2d6"
@@ -10890,7 +10890,7 @@
 {
 "id": 690,
 "ja": "まえの　がめんに　もどリます",
-"en": "Goes back to the~previous screen",
+"en": "Goes back to the previous screen",
 "where": {
 "crystal": [
 "8a2f3",
@@ -10934,7 +10934,7 @@
 {
 "id": 694,
 "ja": "おともだちの　めいしは/ここに　いれておきます",
-"en": "Your friends'~cards are kept~here",
+"en": "Your friends' cards/are kept here",
 "where": {
 "crystal": [
 "8a621"
@@ -10944,7 +10944,7 @@
 {
 "id": 695,
 "ja": "でんわばんごうを　いれると/めいしこうかんが　できます",
-"en": "With your phone~number entered you~can swap cards",
+"en": "With your phone number/entered you can swap cards",
 "where": {
 "crystal": [
 "8a637"
@@ -10954,7 +10954,7 @@
 {
 "id": 696,
 "ja": "ともだちと　じぶんの　めいしを/せきがいせんで　こうかん　します",
-"en": "Swaps your card~with a friend's by~infrared",
+"en": "Swaps your card with/a friend's by infrared",
 "where": {
 "crystal": [
 "8a651"
@@ -10964,7 +10964,7 @@
 {
 "id": 697,
 "ja": "めいしを　かきかえ　ました!",
-"en": "The card has been~rewritten!",
+"en": "The card has been rewritten!",
 "where": {
 "crystal": [
 "8aa06"
@@ -10974,7 +10974,7 @@
 {
 "id": 698,
 "ja": "おともだちの　なまえが/かかれて　いません!",
-"en": "Your friend's name~isn't written!",
+"en": "Your friend's name/isn't written!",
 "where": {
 "crystal": [
 "8aa29"
@@ -10994,7 +10994,7 @@
 {
 "id": 700,
 "ja": "データを　けしました!",
-"en": "The data has been~deleted!",
+"en": "Data deleted!",
 "where": {
 "crystal": [
 "8aac4"
@@ -11026,7 +11026,7 @@
 {
 "id": 703,
 "ja": "あたらしい　めいしが　できました!",
-"en": "_: a new~card is ready!",
+"en": "A new card is ready!",
 "where": {
 "crystal": [
 "8ac8e"
@@ -11036,7 +11036,7 @@
 {
 "id": 704,
 "ja": "この　ともだちに　でんわを/かけますか?",
-"en": "Call this friend~on the phone?",
+"en": "Call this friend on the phone?",
 "where": {
 "crystal": [
 "8add9"
@@ -11046,7 +11046,7 @@
 {
 "id": 705,
 "ja": "この　めいしを　けして/いれかえますか?",
-"en": "Delete this card~and put the other~in its place?",
+"en": "Delete this card and put/the other in its place?",
 "where": {
 "crystal": [
 "8af3a"
@@ -11056,7 +11056,7 @@
 {
 "id": 706,
 "ja": "おともだちの　なまえを/のこして　おきますか?",
-"en": "Keep the name of~your friend?",
+"en": "Keep the name/of your friend?",
 "where": {
 "crystal": [
 "8af4d"
@@ -11098,7 +11098,7 @@
 {
 "id": 710,
 "ja": "あいてを　えらんでください",
-"en": "Choose the other~trainer",
+"en": "Choose the other trainer",
 "where": {
 "crystal": [
 "8bc6b"
@@ -11108,7 +11108,7 @@
 {
 "id": 711,
 "ja": "いれる　ところを　えらんでください",
-"en": "Choose where to~put it",
+"en": "Choose where to put it",
 "where": {
 "crystal": [
 "8bc79"
@@ -11890,7 +11890,7 @@
 {
 "id": 762,
 "ja": "つうしんを　キャンセル　しました",
-"en": "The link has been~canceled",
+"en": "The link has been canceled",
 "where": {
 "crystal": [
 "10024d"
@@ -11900,7 +11900,7 @@
 {
 "id": 763,
 "ja": "おともだちと　えらんだ　へやが/ちがうようです",
-"en": "The room your~friend chose is~a different one",
+"en": "The room your friend/chose is a different one",
 "where": {
 "crystal": [
 "10025e"
@@ -11969,7 +11969,7 @@
 {
 "id": 769,
 "ja": "モバイルたいせん　できる/じかん",
-"en": "Time left for~mobile battles",
+"en": "Time left for/mobile battles",
 "where": {
 "crystal": [
 "10088e"
@@ -12009,7 +12009,7 @@
 {
 "id": 773,
 "ja": "モバイルアダプタを　つかって/おともだちと　つうしんします",
-"en": "You use a Mobile~Adapter to link~with your friend",
+"en": "You use a Mobile Adapter/to link with your friend",
 "where": {
 "crystal": [
 "101f14"
@@ -12019,7 +12019,7 @@
 {
 "id": 774,
 "ja": "でんわを　かけるひとには/つうわリょうきんが　かかリます",
-"en": "The one who calls~will be charged~for the call",
+"en": "The one who calls will/be charged for the call",
 "where": {
 "crystal": [
 "101f32"
@@ -12029,7 +12029,7 @@
 {
 "id": 775,
 "ja": "モバイルアダプタの　じゅんびは/できて　いますか?",
-"en": "Is your Mobile~Adapter ready?",
+"en": "Is your Mobile Adapter ready?",
 "where": {
 "crystal": [
 "101f4f",
@@ -12040,7 +12040,7 @@
 {
 "id": 776,
 "ja": "あなたが　おともだちに/でんわを　かけますか?",
-"en": "Will you call your~friend?",
+"en": "Will you call your friend?",
 "where": {
 "crystal": [
 "101f69"
@@ -12050,7 +12050,7 @@
 {
 "id": 777,
 "ja": "めいしフォルダーを/つかいますか?",
-"en": "Use the card~folder?",
+"en": "Use the card folder?",
 "where": {
 "crystal": [
 "101f81"
@@ -12060,7 +12060,7 @@
 {
 "id": 778,
 "ja": "でんわばんごうを　にゅうリょく/してください",
-"en": "Please enter the~phone number",
+"en": "Please enter the phone number",
 "where": {
 "crystal": [
 "101f93"
@@ -12070,7 +12070,7 @@
 {
 "id": 779,
 "ja": "それでは　おともだちからの/でんわを　おまちします…",
-"en": "Then we will wait~for your friend's~call...",
+"en": "Then we will wait for/your friend's call...",
 "where": {
 "crystal": [
 "101faa"
@@ -12100,7 +12100,7 @@
 {
 "id": 782,
 "ja": "でんわが　つながリました!",
-"en": "The call went~through!",
+"en": "The call went through!",
 "where": {
 "crystal": [
 "101fe1"
@@ -12110,7 +12110,7 @@
 {
 "id": 783,
 "ja": "つうわを/しゅうリょう　します…",
-"en": "The call is being~ended...",
+"en": "The call is being ended...",
 "where": {
 "crystal": [
 "101fef"
@@ -12141,7 +12141,7 @@
 {
 "id": 786,
 "ja": "それでは　つうしんの/せっていを　してください",
-"en": "Now please set up~the link",
+"en": "Now please set up the link",
 "where": {
 "crystal": [
 "102014"
@@ -12151,7 +12151,7 @@
 {
 "id": 787,
 "ja": "こうかんを　キャンセルしました",
-"en": "The trade was~canceled",
+"en": "The trade was canceled",
 "where": {
 "crystal": [
 "102f75"
@@ -12161,7 +12161,7 @@
 {
 "id": 788,
 "ja": "しょうしょう　おまち　ください",
-"en": "Please wait a~moment",
+"en": "Please wait a moment",
 "where": {
 "crystal": [
 "102fab"
@@ -12181,7 +12181,7 @@
 {
 "id": 790,
 "ja": "あいてがわが　えらんだ　/いじょうが　あるようです!!",
-"en": "The other side has~chosen a faulty~Pokémon!!",
+"en": "The other side has chosen/a faulty Pokémon!!",
 "where": {
 "crystal": [
 "103000"
@@ -12191,7 +12191,7 @@
 {
 "id": 791,
 "ja": "そのポケモンを　こうかんすると/せんとう　できなく　なっちゃうよ!",
-"en": "If you trade this~Pokémon you will~have none left to~fight with!",
+"en": "If you trade this Pokémon you/will have none left to fight with!",
 "where": {
 "crystal": [
 "103050"
@@ -12201,7 +12201,7 @@
 {
 "id": 792,
 "ja": "あいてが　ちゅうしを　えらんだので/こうかんを　ちゅうし　します",
-"en": "The other side~chose to cancel.~The trade is~canceled",
+"en": "The other side chose to/cancel. The trade is canceled",
 "where": {
 "crystal": [
 "10307c"
@@ -12231,7 +12231,7 @@
 {
 "id": 795,
 "ja": "でんわを　かけるひとが　きめられる",
-"en": "The one who calls~can decide this",
+"en": "The one who calls can decide this",
 "where": {
 "crystal": [
 "1035ad"
@@ -12241,7 +12241,7 @@
 {
 "id": 796,
 "ja": "でんわばんごうの　にゅうリょくのしかた",
-"en": "How the phone~number is entered",
+"en": "How the phone number is entered",
 "where": {
 "crystal": [
 "1035bf"
@@ -12251,7 +12251,7 @@
 {
 "id": 797,
 "ja": "あたらしいめいしが　あれば　こうかん",
-"en": "New cards will be~swapped",
+"en": "New cards will be swapped",
 "where": {
 "crystal": [
 "1035d3"
@@ -12391,7 +12391,7 @@
 "id": 808,
 "ja": "はい/いいえ",
 "bank": 71,
-"en": "Yes~No",
+"en": "Yes/No",
 "where": {
 "crystal": [
 "11ca0e"
@@ -12401,7 +12401,7 @@
 {
 "id": 809,
 "ja": "この　パスワードを　ほぞんして/おきますか?",
-"en": "Keep this~password?",
+"en": "Keep this password?",
 "where": {
 "crystal": [
 "117a87"
@@ -12411,7 +12411,7 @@
 {
 "id": 810,
 "ja": "パスワードが　にゅうリょく/されていません!",
-"en": "No password has~been entered!",
+"en": "No password has/been entered!",
 "where": {
 "crystal": [
 "117a9c"
@@ -12536,7 +12536,7 @@
 {
 "id": 822,
 "ja": "これから　モバイルセンターに/でんわを　かけます",
-"en": "A call to the~Mobile Center~will be made~now",
+"en": "A call to the Mobile/Center will be made now",
 "where": {
 "crystal": [
 "11ab92"
@@ -12546,7 +12546,7 @@
 {
 "id": 823,
 "ja": "でんわを　かけています/しばらく　おまちください",
-"en": "Calling. Please~wait a moment",
+"en": "Calling. Please/wait a moment",
 "where": {
 "crystal": [
 "11abc3"
@@ -12556,7 +12556,7 @@
 {
 "id": 824,
 "ja": "でんわをかけると　つうわリょう/せつぞくリょうが　かかリます",
-"en": "Calling costs a~call charge and~a connection~charge",
+"en": "Calling costs a call charge/and a connection charge",
 "where": {
 "crystal": [
 "11abdb"
@@ -12586,7 +12586,7 @@
 {
 "id": 827,
 "ja": "つうしん　ちゅう/セレクト　エーでちゅうし",
-"en": "Linking/SELECT+A to~stop",
+"en": "Linking/SELECT+A to stop",
 "where": {
 "crystal": [
 "11ac0c"
@@ -12596,7 +12596,7 @@
 {
 "id": 828,
 "ja": "この　サービスには/つうわリょうの　ほかに",
-"en": "Besides the~call charge,~this service~costs",
+"en": "Besides the call charge,/this service costs",
 "where": {
 "crystal": [
 "11ac22"
@@ -12616,7 +12616,7 @@
 {
 "id": 830,
 "ja": "えん/かかリます　よろしい　ですか?",
-"en": "_yen.~All right?",
+"en": "_yen./All right?",
 "where": {
 "crystal": [
 "11ac3c"
@@ -12636,7 +12636,7 @@
 {
 "id": 832,
 "ja": "もっていない　データが/あリます!",
-"en": "There is data~you don't have!",
+"en": "There is data/you don't have!",
 "where": {
 "crystal": [
 "11ac74"
@@ -12656,7 +12656,7 @@
 {
 "id": 834,
 "ja": "おなじ　データを　よみこんだ/ことが　あリますが",
-"en": "You have loaded~the same data~before, but",
+"en": "You have loaded the/same data before, but",
 "where": {
 "crystal": [
 "11ac93"
@@ -12666,7 +12666,7 @@
 {
 "id": 835,
 "ja": "そのデータは　なくなっているか/こわれて　います",
-"en": "that data is~lost or damaged",
+"en": "that data is lost or damaged",
 "where": {
 "crystal": [
 "11acaa"
@@ -12676,7 +12676,7 @@
 {
 "id": 836,
 "ja": "おなじデータしか　あリません!",
-"en": "There is only the~same data!",
+"en": "There is only the same data!",
 "where": {
 "crystal": [
 "11accd"
@@ -12686,7 +12686,7 @@
 {
 "id": 837,
 "ja": "データの　よみこみを/ちゅうし　しますか?",
-"en": "Stop loading~the data?",
+"en": "Stop loading the data?",
 "where": {
 "crystal": [
 "11acdd"
@@ -12696,7 +12696,7 @@
 {
 "id": 838,
 "ja": "あたらしい　ニュースは/あリません　でした",
-"en": "There was no~new news",
+"en": "There was no new news",
 "where": {
 "crystal": [
 "11acf2"
@@ -12706,7 +12706,7 @@
 {
 "id": 839,
 "ja": "あたらしいニュースが　あリます/ニュースを　よみこみますか?",
-"en": "There is new~news. Load it?",
+"en": "There is new news. Load it?",
 "where": {
 "crystal": [
 "11ad08"
@@ -12716,7 +12716,7 @@
 {
 "id": 840,
 "ja": "この　じょうけんで/よろしいですか?",
-"en": "Are these~terms all~right?",
+"en": "Are these/terms all right?",
 "where": {
 "crystal": [
 "11b2f2"
@@ -12726,7 +12726,7 @@
 {
 "id": 841,
 "ja": "こうかんを/ちゅうししますか?",
-"en": "Cancel the~trade?",
+"en": "Cancel the trade?",
 "where": {
 "crystal": [
 "11b305"
@@ -12776,7 +12776,7 @@
 {
 "id": 846,
 "ja": "6つのことばを　くみあわせます/かえたいところを　えらぶと　でてくる/ことばのグループから　いれかえたい/たんごを　えらんでください",
-"en": "You put six words~together. Choose~the part you want~to change and swap~in a word from the~groups that appear.",
+"en": "You put six words together./Choose the part you want to/change, then swap in a word/from the groups that appear.",
 "where": {
 "crystal": [
 "11c492"
@@ -12816,7 +12816,7 @@
 {
 "id": 850,
 "ja": "とうろくちゅうの　あいさつを　ぜんぶ/けしても　よろしいですか?",
-"en": "Erase the whole~greeting you have~so far?",
+"en": "Erase the whole greeting/you have so far?",
 "where": {
 "crystal": [
 "11c9ef"
@@ -12826,7 +12826,7 @@
 {
 "id": 851,
 "ja": "あいさつの　とうろくを　ちゅうし/しますか?",
-"en": "Stop making the~greeting?",
+"en": "Stop making the greeting?",
 "where": {
 "crystal": [
 "11cad3"
@@ -12836,7 +12836,7 @@
 {
 "id": 852,
 "ja": "とうろくちゅうの　あいさつは　ほぞん/されませんが　よろしい　ですか?",
-"en": "The greeting you~have so far won't~be kept. All right?",
+"en": "The greeting you have so/far won't be kept. All right?",
 "where": {
 "crystal": [
 "11cae8"
@@ -12846,7 +12846,7 @@
 {
 "id": 853,
 "ja": "じこしょうかい　は/この　あいさつで　いいですか?",
-"en": "Is this greeting~all right as your~introduction?",
+"en": "Is this greeting all right/as your introduction?",
 "where": {
 "crystal": [
 "11cbc0"
@@ -12856,7 +12856,7 @@
 {
 "id": 854,
 "ja": "たいせん　が　はじまるとき　は/この　あいさつで　いいですか?",
-"en": "Is this greeting~all right for the~start of a battle?",
+"en": "Is this greeting all right/for the start of a battle?",
 "where": {
 "crystal": [
 "11cbda"
@@ -12866,7 +12866,7 @@
 {
 "id": 855,
 "ja": "たいせん　に　かったとき　は/この　あいさつで　いいですか?",
-"en": "Is this greeting~all right for when~you have won?",
+"en": "Is this greeting all right/for when you have won?",
 "where": {
 "crystal": [
 "11cbf9"
@@ -12876,7 +12876,7 @@
 {
 "id": 856,
 "ja": "たいせん　に　まけたとき　は/この　あいさつで　いいですか?",
-"en": "Is this greeting~all right for when~you have lost?",
+"en": "Is this greeting all right/for when you have lost?",
 "where": {
 "crystal": [
 "11cc17"
@@ -12886,7 +12886,7 @@
 {
 "id": 857,
 "ja": "じこしょうかい　の/あいさつを　とうろくした!",
-"en": "The greeting of~your introduction~has been set!",
+"en": "The greeting of your/introduction has been set!",
 "where": {
 "crystal": [
 "11cc3d"
@@ -12896,7 +12896,7 @@
 {
 "id": 858,
 "ja": "たいせん　が　はじまるとき　の/あいさつを　とうろくした!",
-"en": "The greeting for~the start of a~battle is set!",
+"en": "The greeting for the/start of a battle is set!",
 "where": {
 "crystal": [
 "11cc54"
@@ -12906,7 +12906,7 @@
 {
 "id": 859,
 "ja": "たいせん　に　かったとき　の/あいさつを　とうろくした!",
-"en": "The greeting for~when you have won~is set!",
+"en": "The greeting for when/you have won is set!",
 "where": {
 "crystal": [
 "11cc70"
@@ -12916,7 +12916,7 @@
 {
 "id": 860,
 "ja": "たいせん　に　まけたとき　の/あいさつを　とうろくした!",
-"en": "The greeting for~when you have lost~is set!",
+"en": "The greeting for when/you have lost is set!",
 "where": {
 "crystal": [
 "11cc8b"
@@ -12926,7 +12926,7 @@
 {
 "id": 861,
 "ja": "なにか　ことばを　いれてください",
-"en": "Please put in some~words",
+"en": "Please put in some words",
 "where": {
 "crystal": [
 "11ccc7"
@@ -12936,7 +12936,7 @@
 {
 "id": 862,
 "ja": "ことばを　しゅるいべつに/えらべます",
-"en": "You can choose the~words by kind",
+"en": "You can choose/the words by kind",
 "where": {
 "crystal": [
 "11cd7e"
@@ -12946,7 +12946,7 @@
 {
 "id": 863,
 "ja": "ことばを　アイウエオ　の/じゅんばんで　ひょうじ　します",
-"en": "Shows the words in~alphabetical~order",
+"en": "Shows the words in/alphabetical order",
 "where": {
 "crystal": [
 "11cd90"
@@ -13147,7 +13147,7 @@
 {
 "id": 881,
 "ja": "モバイルアダプタに/せつぞく　しています/しばらく　おまちください",
-"en": "Connecting to the~Mobile Adapter.~Please wait",
+"en": "Connecting to the Mobile/Adapter. Please wait",
 "where": {
 "crystal": [
 "1719f7"
@@ -13157,7 +13157,7 @@
 {
 "id": 882,
 "ja": "モバイルセンターを　けってい/しました",
-"en": "The Mobile Center~has been set",
+"en": "The Mobile Center has been set",
 "where": {
 "crystal": [
 "171bc3"
@@ -13190,7 +13190,7 @@
 {
 "id": 885,
 "ja": "せつぞくする　モバイルセンターを/えらんで　ください",
-"en": "Choose the Mobile~Center to connect~to",
+"en": "Choose the Mobile/Center to connect to",
 "where": {
 "crystal": [
 "172b33",
@@ -13288,7 +13288,7 @@
 {
 "id": 894,
 "ja": "ログインパスワードを　ほぞん/しました",
-"en": "The login password~has been kept",
+"en": "The login password/has been kept",
 "where": {
 "crystal": [
 "117ab2"

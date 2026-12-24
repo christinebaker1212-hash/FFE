@@ -309,7 +309,7 @@ class Build:
         return bytes(tab+pt),bytes(data)
     def name(s,n,k):
         """an entry of a name list; the longest names are set closer, so that they fit the columns the game has for them"""
-        t=s.squeeze(A.names(n,s.loc),ROOM[k]); w=s.rowwidth(t)
+        t=A.names(n,s.loc); t=s.squeeze(t,48 if t=='Waterfall Climb' else ROOM[k]); w=s.rowwidth(t)          # (a move for the submenu of the party)
         if w>ROOM[k]: s.log.append('name of %d columns of pixels, room for %d: %s'%(w,ROOM[k],t))
         return s.menuwords(t)+b'\x50'
     def nametoken(s,kind,i,size=5):
@@ -319,13 +319,15 @@ class Build:
     def strings(s): return []
     def fontoff(s):
         s.fontsrc(); return s.fonto
+    def numorig(s):
+        n=s.defs['PRINTNUM']; assert s.src[n:n+3]==b'\xc5\xaf\xe0'; return ' push bc\n xor a\n ldh [$%02x],a\n jp %d\n'%(s.src[n+3],n+4)
     def numbers(s):
         """the two routines that print numbers: the result is drawn again in our letters"""
-        n,b=s.defs['PRINTNUM'],s.defs['PRINTBCD']; assert s.src[n:n+2]==b'\xc5\xaf' and s.src[n+2]==0xe0 and s.src[b:b+3]==b'\x41\xcb\xb9',(hex(n),hex(b))
+        n,b=s.defs['PRINTNUM'],s.defs['PRINTBCD']; assert s.src[b:b+3]==b'\x41\xcb\xb9',(hex(n),hex(b))
         k=dict(W=s.W,ENGINEBANK=s.first); h=lambda src: s.helper(0,src,'numbers',**k)[0]          # (bank 0 has only small gaps)
         k['Save']=h(' ld [W+42],a\n ld a,l\n ld [W+40],a\n ld a,h\n ld [W+41],a\n ret\n')
         k['Again']=h(' push af\n push bc\n push de\n push hl\n ldh a,[hBANK]\n push af\n ld a,ENGINEBANK\n call SetBank\n call $4003\n pop af\n call SetBank\n pop hl\n pop de\n pop bc\n pop af\n ret\n')
-        k['NumOrig']=h(' push bc\n xor a\n ldh [$%02x],a\n jp %d\n'%(s.src[n+3],n+4)); k['BcdOrig']=h(' ld b,c\n res 7,c\n jp %d\n'%(b+3))
+        k['NumOrig']=h(s.numorig()); k['BcdOrig']=h(' ld b,c\n res 7,c\n jp %d\n'%(b+3))
         L={x:h(' ld a,%s\n call Save\n call %s\n jp Again\n'%(r,o)) for x,r,o in(('NumWrap','b','NumOrig'),('BcdWrap','c\n res 7,a','BcdOrig'))}
         s.defs.update(NUMPOS=s.W+40,NUMPOS1=s.W+41,NUMFLAG=s.W+42,NumAgain=k['Again'],NumOrig=k['NumOrig'])
         s.put(n,bytes([0xc3,L['NumWrap']&255,L['NumWrap']>>8,0]),'print number'); s.put(b,bytes([0xc3,L['BcdWrap']&255,L['BcdWrap']>>8]),'print money')
@@ -344,7 +346,7 @@ class Build:
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
         D=dict(s.defs,W=s.W,ENGINEBANK=eng,NAMEBANK=names,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)
-        D.update(LENTAB=0x4a00,EXPLO=0x4b00,EXPHI=0x4c00,NAMETABS=0x5000,FONT=0x7800,cNAT=cNAT,cNOP=cNOP,FONTADR=sig.adr(s.fontoff()),FONTBANK=s.fontoff()>>14,SPACE=enc.width(' '))
+        D.update(LENTAB=0x4b00,EXPLO=0x4c00,EXPHI=0x4d00,NAMETABS=0x5100,FONT=0x7800,cNAT=cNAT,cNOP=cNOP,FONTADR=sig.adr(s.fontoff()),FONTBANK=s.fontoff()>>14,SPACE=enc.width(' '))
         words=s.engine_strings(); w=b''; ws={}
         code,L=asm.assemble(src,0x4000,dict(D,**{k:0 for k in words},EXTSTR=0,OLDWORDS=0)); s.labels=L; words=s.engine_strings()
         o=0x4000+len(code)
@@ -353,10 +355,10 @@ class Build:
         old=b''.join(bytes([c,ws[k]&255,ws[k]>>8]) for c,k in s.oldwords.items())+b'\0'
         D.update(ws,EXTSTR=EXT,OLDWORDS=EXT+len(ext))
         code,L=asm.assemble(src,0x4000,D); full=code+w+ext+old
-        assert len(full)<=0xa00,len(full)
-        tabs=s.coder.tables(0x4a00); assert 0x4a00+len(tabs)<=0x5000,hex(len(tabs))
-        nt,nd=s.name_tables(0x5000); assert 0x5000+len(nt)<=0x8000 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
-        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xa00,tabs,'tables'); s.put(eng*0x4000+0x1000,nt,'names'); s.put(names*0x4000,nd,'names'); s.put(eng*0x4000+0x3800,enc.narrowfont(),'letters'); assert 0x5000+len(nt)<=0x7800
+        assert len(full)<=0xb00,len(full)
+        tabs=s.coder.tables(0x4b00); assert 0x4b00+len(tabs)<=0x5100,hex(len(tabs))
+        nt,nd=s.name_tables(0x5100); assert 0x5100+len(nt)<=0x7800 and len(nd)<=0x4000,(hex(len(nt)),hex(len(nd)))
+        s.put(eng*0x4000,full,'engine'); s.put(eng*0x4000+0xb00,tabs,'tables'); s.put(eng*0x4000+0x1100,nt,'names'); s.put(names*0x4000,nd,'names'); s.put(eng*0x4000+0x3800,enc.narrowfont(),'letters')
         s.log.append('engine %d bytes, tables %d, names %d, %d texts, last bank %02x of %02x'%(len(full),len(tabs),len(nt)+len(nd),len(alltexts),bank,s.size//0x4000-1))
     def header(s):
         n=0; k=len(s.d)

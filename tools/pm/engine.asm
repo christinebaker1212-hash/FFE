@@ -20,6 +20,8 @@ WNUM = W+27             ; 12 letters for numbers
 WTL = W+39              ; hTL at the end of the text before
 WNPOS = W+40            ; where a number was printed
 WNFLAG = W+42           ; bit 6 or 7 (zeros in front): it stands at the left of its columns
+WEXTRA = W+47           ; tiles 00-5f: one behind the last that is in use (see Extra)
+WPLANES = W+43          ; for both planes of a tile: columns that depend on the letter, colour behind it
 ;
 ; codes in a text: 00 xx extended command, 01-0F commands, 10-1F xx names, 20/21 xx xx text
 ; number, 22 xx short text number, 25 xx the same for the text box, 23-FF letters and groups of letters, 50 end
@@ -1212,33 +1214,61 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   push hl
   xor a
   ld [WDIRTY],a
+  call Planes
   ld a,[WCUR]
   swap a
   ld l,a
   and $f
+  cp 8                  ; tiles 00-5f stand behind the others
+  jr nc,.a
+  or $10
+.a:
   or $80
   ld h,a
   ld a,l
   and $f0
   ld l,a
-  ld de,WBUF
   ld b,8
 .r:
+  push bc
+  ld de,WPLANES
+  push hl
+  ld a,b                ; row 8-b
+  cpl
+  add <WBUF+9
+  ld l,a
+  ld h,>WBUF
+  ld b,[hl]
   ld a,[de]
-  inc de
+  inc e
+  and b
+  ld h,a
+  ld a,[de]
+  inc e
+  xor h
   ld c,a
+  ld a,[de]
+  inc e
+  and b
+  ld h,a
+  ld a,[de]
+  xor h
+  ld b,a
+  pop hl
 .w:
   ldh a,[$41]
   and 2
   jr nz,.w
   ld a,c
   ld [hl+],a
+  ld a,b
   ld [hl-],a
   ldh a,[$41]
   and 2
   jr nz,.w
   inc l
   inc l
+  pop bc
   dec b
   jr nz,.r
   pop hl
@@ -1246,6 +1276,38 @@ Flush:                  ; the last tile into video RAM (the screen may be on); k
   pop bc
 .no:
   pop af
+  ret
+Planes:                 ; colours of the letters: the long dash (e3) of the font that is loaded shows them
+  ld hl,$8e38
+.w:
+  ldh a,[$41]
+  and 2
+  jr nz,.w
+  ld c,[hl]
+  inc l
+  ld b,[hl]
+  dec l
+  ldh a,[$41]           ; (an interrupt may have come in between)
+  and 2
+  jr nz,.w
+  ld a,c
+  ld hl,WPLANES
+  call .one
+  ld a,b
+.one:
+  ld de,$ff00
+  cp $81                ; light on dark
+  jr z,.dark
+  inc a
+  jr nz,.put
+  ld d,a                ; this plane is full everywhere
+.dark:
+  dec e
+.put:
+  ld a,d
+  ld [hl+],a
+  ld a,e
+  ld [hl+],a
   ret
 NewTile:                ; a free tile at hl, inc hl; keeps a
   call Flush
@@ -1263,6 +1325,8 @@ NewTile:                ; a free tile at hl, inc hl; keeps a
   jr nz,.c
   call Pools
   jr nc,.got
+  call Extra
+  jr nc,.set
   call Sweep            ; none: see which ones are still in use
   call SweepScreen
   call SweepWindows
@@ -1270,10 +1334,16 @@ NewTile:                ; a free tile at hl, inc hl; keeps a
   jr nc,.got
   call Sweep            ; the windows that wait behind others have to go
   call SweepScreen
+  call SweepTop
+  call Pools
+  jr nc,.got
+  call Sweep
+  call SweepScreen
   call Pools
 .got:
-  ld [WCUR],a
   call Mark
+.set:
+  ld [WCUR],a
   pop hl
   ld [hl+],a
   pop bc
@@ -1346,6 +1416,8 @@ Mark:                   ; a = tile in use; keeps a
   pop hl
   ret
 Sweep:                  ; all tiles free
+  ld hl,WEXTRA
+  ld [hl],$60
   ld hl,WUSED
   ld b,13
   xor a
@@ -1373,7 +1445,7 @@ SweepList:              ; list of places: address, length; 0 = end
   ld a,[de]
   inc de
   cp $80
-  jr c,.n
+  jr c,.x
   cp $e3
   call c,Mark
 .n:
@@ -1382,6 +1454,15 @@ SweepList:              ; list of places: address, length; 0 = end
   or c
   jr nz,.one
   ret
+.x:
+  cp $60
+  jr nc,.n
+  ld hl,WEXTRA
+  cp [hl]
+  jr c,.n
+  inc a
+  ld [hl],a
+  jr .n
 SweepScreen:
   ld de,ROW0-261
   ld bc,360

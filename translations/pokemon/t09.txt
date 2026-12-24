@@ -27,7 +27,7 @@
 3237=Waaaaah!!|Waaaaah!!|...*Sniffle*, *hic*... You're so meeean!!
 3238=...*Sniff*|What? You still want something? Oh, the Badge?|Sorry, I forgot. Here, the Regular Badge.\This is what you want, right!
 3239=<P> got the Regular Badge from Akane!
-3240=With the Regular Badge, ya can use the move [Mighty Strength]|even when ya ain't fightin', and yer Pokémon get faster, too.|And I'll give ya this, too!
+3240=With the Regular Badge, ya can use the move [Brute Force]|even when ya ain't fightin', and yer Pokémon get faster, too.|And I'll give ya this, too!
 3241=Inside is [Lovestruck], a move that uses a Pokémon's charm\to the fullest!\It's just perfect for a cutie like me, right?
 3242=Phew! I feel all better now that I've had a cry!|Come and play again, okay? Bye-bye!
 3243=Don't let your guard down just because we're girls!

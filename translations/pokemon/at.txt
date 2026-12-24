@@ -42,11 +42,11 @@
 いろいろな　ランキングが/みれます=You can look at/various rankings
 ランキングの　せつめいです=About the rankings
 さいしんの　ランキングを/ダウンロード　します=Downloads the/latest rankings
-ポケモンの　なきごえを　あててね!=Name the Pokémon/by its cry!
+ポケモンの　なきごえを　あててね!=Name the Pokémon by its cry!
 ニュースを　みるのを/やめます=Stops looking at/the news
 ランキングを　みるのを/やめます=Stops looking at/the rankings
-ゲームフリークからの　メッセージです=A message from/Game Freak
-ポケモンニュース　デバッグかいしごう=Pokémon News:~First Debug Issue
+ゲームフリークからの　メッセージです=A message from Game Freak
+ポケモンニュース　デバッグかいしごう=Pokémon News: First Debug Issue
 バトルタワーで　かった　かいすう=Battle Tower Wins
 コロシアムで　かった　かいすう=Colosseum Wins
 むしとリたいかい　こうとくてん=Bug Contest Score
@@ -190,7 +190,7 @@
 ははおや　の　なまえは?=Mother's name?
 ボックス　の　なまえは?=Box name?
 おともだち　の　なまえは?=Friend's name?
-げんざいのフロア=Present~Floor
+げんざいのフロア=Present Floor
 しんがた　ずかん　モード/ふるい　　ずかん　モード/アイウエオ　　　　モード=New Encyclopedia/Old Encyclopedia/Alphabetical Mode
 しゅるいべつ　モード/アイウエオ　　モード=By Category/Alphabetical
 モバイルスタジアム=Mobile Stadium
@@ -199,14 +199,14 @@
 たいせつポケット=Key Pocket
 ボールポケット=Ball Pocket
 わざマシンポケット=Machine Pocket
-このカートリッジは/ゲームボーイカラーせんようです．/ゲームボーイカラーで/しようしてください．=This Game Pak~works only on~the Game Boy~Color. Please~use it on a~Game Boy Color.
+このカートリッジは/ゲームボーイカラーせんようです．/ゲームボーイカラーで/しようしてください．=This Game Pak works only on/the Game Boy Color. Please/use it on a Game Boy Color.
 どちらでも/♂オス/♀メス=Either/♂Male/♀Female
 なぞナゾ=Riddle
 　つかえるわざ　=_Moves_
 [gold,silver,crystal e3e00-e4000 end=57]
 ポケモンが　はいっていません!=There's no Pokémon in it!
 [crystal 103000-103100 end=57]
-あいてがわの　せんたくに/いじょうが　あるようです!!=The other side's/choice seems to be/faulty!!
+あいてがわの　せんたくに/いじょうが　あるようです!!=The other side's choice/seems to be faulty!!
 [crystal 620b0-620d0]
 どく=Poison
 まひ=Numb
@@ -258,19 +258,19 @@
 [crystal 4e230-4e244]
 タマゴ=Egg
 [gold,silver,crystal 24e90-24fc4]
-サファリボール×　　=Safari~Balls×
-エサをなげる=Throw~Bait
-パークボール×　　=Park~Balls×
+サファリボール×　　=Safari Ball{7}×
+エサをなげる=Throw Bait
+パークボール×　　=Park Ball{6}×
 [gold,silver,crystal 50430-50570]
-ポケモンを　えらんで　ください=~Choose a Pokémon.
-どこに　いどうしますか?=~Move to where?
-ポケモンを　もっていません!=~You have no Pokémon!
+ポケモンを　えらんで　ください=Choose a Pokémon.
+どこに　いどうしますか?=Move to where?
+ポケモンを　もっていません!=You have no Pokémon!
 [gold,silver,crystal 90d70-90dc0]
 きリかえ　▶=Switch▶
 [gold,silver 136b0-136d0]
-タイプ／　　　　　いリょく／=Type÷~Power÷
+タイプ／　　　　　いリょく／=Type÷{9}Power÷
 [crystal 13300-13330]
-タイプ／　　　　　いリょく／=Type÷~Power÷
+タイプ／　　　　　いリょく／=Type÷{9}Power÷
 [gold,silver,crystal 24ac0-24ba8]
 おかね=Money
 [gold,silver,crystal 3e5e0-3e770]
