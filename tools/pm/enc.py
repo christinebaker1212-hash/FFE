@@ -3,7 +3,7 @@ import os,sys,re,json,collections
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,'../..')
 sys.path[:0]=[H,os.path.join(R,'tools')]
 import latin_font as LF
-CODE={' ':0x7f,'?':0xe6,'!':0xe7,'.':0xe8,'/':0xf3,'♂':0xef,'♀':0xf5,'×':0xf1,'¥':0xf0}
+CODE={' ':0x7f,'?':0xe6,'!':0xe7,'.':0xe8,'/':0xf3,'♂':0xef,'♀':0xf5,'×':0xf1,'¥':0xf0,'▶':0xed}
 for i in range(26): CODE[chr(65+i)]=0x80+i; CODE[chr(97+i)]=0x9a+i
 for i in range(10): CODE[str(i)]=0xf6+i
 for i,c in enumerate("é,'\"-:;()&+%*"): CODE[c]=0xb4+i

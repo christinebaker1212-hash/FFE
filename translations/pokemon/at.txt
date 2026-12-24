@@ -237,3 +237,9 @@
 いリょく／=Power÷
 ーーー=---
 タイプ／=Type÷
+[gold,silver 252c0-252d3]
+ひき=_
+バッジがめん▶=Badge Screen▶
+[crystal 25368-25380]
+ひき=_
+バッジがめん▶=Badge Screen▶

@@ -149,8 +149,8 @@
 エサをなげる=Throw Bait
 いしをなげる=Throw Rock
 パークボール×　　=Park Balls×
-／のなまえ／//おこづかい=÷Name÷//Pocket Money
-ポケモンずかん/プレイじかん=Pokémon Encyclopedia/Play Time
+なまえ／//おこづかい=Name÷//Money
+ポケモンずかん/プレイじかん=Encyclopedia/Play Time
 ひき=_
 はちうえ=Potted Plant
 ポスター=Poster

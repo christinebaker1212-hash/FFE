@@ -9,7 +9,7 @@ H=os.path.dirname(os.path.abspath(__file__)); R=os.path.join(H,'../..'); sys.pat
 import textlib as T
 from charmap import D
 def encoder(game):
-    C=dict(D); C.update(T.codes(game)); inv={}
+    C=dict(D); C.update(T.codes(game)); C.setdefault(0xed,"▶"); inv={}
     for c,t in C.items():
         if t and c not in(0x4b,): inv.setdefault(t,[]).append(c)
     return inv

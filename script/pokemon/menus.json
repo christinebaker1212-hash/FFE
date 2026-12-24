@@ -5101,21 +5101,24 @@
 },
 {
 "id": 294,
-"ja": "／のなまえ／//おこづかい",
-"en": "÷Name÷//Pocket Money",
+"ja": "なまえ／//おこづかい",
+"en": "Name÷//Money",
 "where": {
 "gold": [
-"25252"
+"25254"
 ],
 "silver": [
-"25252"
+"25254"
+],
+"crystal": [
+"252fc"
 ]
 }
 },
 {
 "id": 295,
 "ja": "ポケモンずかん/プレイじかん",
-"en": "Pokémon Encyclopedia/Play Time",
+"en": "Encyclopedia/Play Time",
 "where": {
 "gold": [
 "252bc"

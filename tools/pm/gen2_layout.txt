@@ -177,8 +177,8 @@ help 9 ListCount
  ret
 end
 # colour of the cursor in the rucksack
-{gold,silver} 2:58d9 ld hl,cd11 => ld hl,cd0f
-{crystal} 2:53ca ld hl,ce11 => ld hl,ce0f
+{gold,silver} 2:58d9 ld hl,cd11 ; ld bc,0901 => ld hl,ccfb ; ld bc,0a01
+{crystal} 2:53ca ld hl,ce11 ; ld bc,0901 => ld hl,cdfb ; ld bc,0a01
 # machines in the rucksack: cursor, number, name (two rows), how many in the second row
 b:5a5f ld a,03 ; ld [cf0c],a ; ld a,08 => ld a,02 ; ld [cf0c],a ; ld a,06
 b:5c1b ld hl,c3ba => ld hl,c3a7
@@ -206,4 +206,84 @@ help b TmQuit
  ld [hl+],a
  ld [hl],ad
  ret
+end
+b:5bdc ld bc,0003 ; add hl,bc ; push hl ; call 0f46 => ld bc,0003 ; add hl,bc ; push hl ; call TmName
+b:5c3a call 36a1 ; push hl ; call 0f46 => call 36a1 ; push hl ; call TmName
+# the window over the list of the rucksack covers the column of the red cursor
+{gold,silver} 4:4a25 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+{crystal} 4:45f5 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+{gold,silver} 4:4540 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+{crystal} 4:4110 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+{gold,silver} 4:4663 push de ; call 1b59 ; call 1ba0 ; call 1a51 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+{crystal} 4:4233 push de ; call 1d00 ; call 1d4c ; call 1bd2 => push de ; call BagMenu ; nop ; nop ; nop ; nop ; nop ; nop
+help 4 BagMenu
+ call 1b59
+ ld a,02
+ ld hl,BagAttrOn
+ db cf
+ call 1ba0
+ call 1a51
+ push af
+ ld a,02
+ ld hl,BagAttrOff
+ db cf
+ pop af
+ ret
+end
+help 2 BagAttrOn
+ ld hl,ceed
+ ld a,[ceef]
+ sub [hl]
+ inc a
+ ld b,a
+ ld a,[hl]
+ ld c,00
+ jp BagAttr
+end
+help 2 BagAttrOff
+ ld b,0a
+ ld a,02
+ ld c,03
+ jp BagAttr
+end
+help 2 BagAttr
+ ld d,a
+ ldh a,[ff4f]
+ inc a
+ ret z
+ ldh a,[BGMAPLO]
+ add a,06
+ ld l,a
+ ldh a,[BGMAPLO+1]
+ ld h,a
+ ld a,d
+ ld de,0020
+.down:
+ add hl,de
+ dec a
+ jr nz,.down
+.row:
+ di
+.wait:
+ ldh a,[ff41]
+ and 03
+ jr nz,.wait
+ ld a,01
+ ldh [ff4f],a
+ ld [hl],c
+ xor a
+ ldh [ff4f],a
+ ei
+ add hl,de
+ dec b
+ jr nz,.row
+ ret
+end
+# trainer card
+9:5211 ld hl,c3ce ; ld de,d1b5 => ld hl,c3cf ; ld de,d1b5
+9:528f ld b,20 ; call 3504 ; ld de,d143 ; ld hl,c475 => ld b,20 ; call 3504 ; ld de,d143 ; ld hl,c477
+9:5283 ld hl,c4d8 => ld hl,c4d1
+9:52d9 ld hl,c442 ; ld de,530f => ld hl,c442 ; ld de,LeagueLabel
+help 9 LeagueLabel
+ db 79 7a 7b 7c 7d 7e ff
 end

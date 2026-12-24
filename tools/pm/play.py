@@ -8,7 +8,7 @@ warnings.filterwarnings('ignore')
 from pyboy import PyBoy
 from PIL import Image
 STUB=0xde80
-def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
+def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
     import tempfile,shutil,os
     t=tempfile.mkdtemp(); r=os.path.join(t,os.path.basename(rom)); shutil.copy(rom,r)
     p=PyBoy(r,window='null',sound_emulated=False,**({} if cgb is None else {'cgb':cgb})); p.set_emulation_speed(0)
@@ -54,6 +54,7 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None):
             print('--- '+w[3:]); [print('%2d '%y+''.join(T.get(p.memory[b+20*y+x],'·')[:1] for x in range(20)).replace(' ' if w[2]=='j' else '\0','　')) for y in range(18)]
         else: raise SystemExit('? '+w)
     if so: p.save_state(open(so,'wb'))
+    if hook: hook(p)
     p.stop(False); shutil.rmtree(t); return pics
 def sheet(pics,cols=5,z=2):
     if not pics: return None

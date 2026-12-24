@@ -29,7 +29,7 @@ class Gen2(gen1.Gen1):
         for k,x in(('wPLAYER',0x52),('wRIVAL',0x53),('wMOM',0x49),('wRED',0x38),('wGREEN',0x39)):
             p=jz(x)[1]; assert s.src[p:p+2]==b'\xd5\x11'; s.defs[k]=s.w16(p+2)
         assert all(v<0x4000 for k,v in s.defs.items() if k in('PLACESTRING','TEXTCMD','LETTERDELAY','DELAYFRAMES','CLEARAREA','SCROLL1','SHOWTEXT','PRINTNUM','PRINTBCD','WAITBUTTON','ARROWON','ARROWOFF','WEEKDAY'))
-        s.defs.update(xSTRINGS=3,XLONG=5 if s.loc else 2)
+        s.defs.update(xSTRINGS=3,XLONG=5 if s.loc else 2,BGMAPLO=0xffd6 if s.c else 0xffd8)
         s.extstr=['sAC','sENEMY','sDAY','sMOM','sRED','sGREEN']
         s.oldwords={0x54:'wPOKEMON',0x5b:'wPC',0x5c:'wTM',0x5d:'wTRAINER',0x5e:'wROCKET',0x56:'wDOTS',0x3f:'sENEMY'}
         if c: s.oldwords[0x14]='sPLAYER'
@@ -431,8 +431,7 @@ Num:
             en=mv[m-1][1]; L=textwrap.wrap(en,9)
             if max(map(len,re.split('[ -]',en)))<=9: assert len(L)<=2 and all(len(x)<=9 for x in L),en; continue
             assert all(len(x)<=9 for x in s.HYPHENS[en].split('~')); n=s.text(s.menu(s.HYPHENS[en])); t+=bytes([m,n&255,n>>8])
-        o=s.lookfor('ひんし',0x4000)[0] if 0 else 0
-        NUM=s.w16(d.index(bytes.fromhex('3e0fcd'),0x2dba0)+6); assert d[d.index(bytes.fromhex('3e0fcd'),0x2dba0)+5]==0xfa
+        i=re.search(rb'(?s)\x3e\x0f\xcd..\xfa(..)\xea',d[0x2dba0:0x2dd00]); num=i[1][0]|i[1][1]<<8
         s.defs['TmName'],_=s.helper(0xb,"""
  push hl
  push bc
@@ -448,22 +447,67 @@ Num:
  ld c,[hl]
  inc hl
  jr nz,.next
- ld b,a
- ld hl,BUF
+ ld h,d
+ ld l,e
  ld [hl],$21
  inc hl
- ld [hl],b
- inc hl
+ ld [hl+],a
  ld [hl],c
  inc hl
  ld [hl],$50
- ld de,BUF
 .plain:
  pop bc
  pop hl
  jp PLACE
 .table:
- db """+','.join(map(str,t+b'\0')),NUM=NUM,BUF=s.defs['wMON'] if 'wMON' in s.defs else 0,PLACE=s.ps)
+ db """+','.join(map(str,t+b'\0')),NUM=num,PLACE=s.ps)
+    def lzput(s,o,b,why):
+        """compressed graphics, in the place of the original"""
+        import lz
+        _,e=lz.unpack(s.src,o); c=lz.pack(b); assert len(c)<=e-o,(why,len(c),e-o); s.put(o,c+s.src[o+len(c):e],why)
+    def graphics(s):
+        """words in graphics; places are those of Gold, found by their contents in the other games"""
+        import lz,lettering as L
+        def at(b,a,n):
+            r=s.ref[b*0x4000+a-0x4000:][:n]; i=s.src.find(r); assert i>=0 and s.src.find(r,i+1)<0,(hex(b),hex(a)); return i
+        def lzat(b,a): _,e=lz.unpack(s.ref,b*0x4000+a-0x4000); return at(b,a,e-(b*0x4000+a-0x4000))
+        # rucksack: names of the pockets (white on black, 4 x 2 tiles) and the line at the top
+        o=at(4,0x4f8b,0x500)
+        for i,t in enumerate(('Items','Key','Machines','Balls')):
+            p=o+0x40+0x80*i; c=L.Canvas.tiles(s.src[p:p+0x80],4); c.box(0,2,32,12,3); c.text(0,4,t,0,room=32,center=True); s.put(p,c.data(),'pocket')
+        p=o+0x280; c=L.Canvas.tiles(s.src[p:p+0x280],20); c.box(16,0,64,16,3); c.box(96,0,64,16,3)
+        c.text(17,4,'Choose a pocket',0,room=63); c.text(97,4,'Choose an item',0,room=63); s.put(p,c.data(),'rucksack')
+        # trainer card: the labels and the names of the Gym Leaders (number, name 3 tiles, face 6 tiles)
+        p=at(9,0x5720,0x50); c=L.Canvas.tiles(s.src[p:p+0x50],5); c.box(0,1,40,7,0); c.text(1,1,'Status',3); s.put(p,c.data(),'card')
+        p+=0x60
+        for q in(p,p+0x560):
+            assert s.src[q:q+0x560]==s.src[p:p+0x560]
+            for i,t in enumerate(('Hayato','Tsukushi','Akane','Matsuba','Shijima','Mikan','Yanagi','Ibuki')):
+                a=q+0xa0*i; c=L.Canvas(4,1); c.text(int(i==2),0,str(i+1),2)
+                if t=='Tsukushi': c.text(4,0,'T',3); c.text(7,0,t[1:],3,room=25)
+                else: c.text(min(5+(i==2),32-L.width(t)),0,t,3,room=28)
+                s.put(a,c.data(),'leader')
+            a=q+0x500; c=L.Canvas.tiles(s.src[a:a+0x60],6); c.box(0,1,48,7,0); c.text(1,1,'Leaɡue Badɡe',3,room=47); s.put(a,c.data(),'card')
+        # status screen: page
+        p=at(0x3e,0x4ac2-16,0x30); c=L.Canvas(3,1); c.text(0,0,'Page',3,room=24,center=True); s.put(p,c.data(),'page')
+        # encyclopedia: labels at the edge
+        o=lzat(0x10,0x5245); b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16)
+        for k,n,t in((0x13,4,'Options'),(0x1a,4,'Search'),(0x20,4,'Print'),(0x24,3,'Habitat'),(0x27,4,'Cry')):
+            x,y=k%16*8,k//16*8; c.box(x,y,8*n,8,3); c.text(x,y,t,0,room=8*n,center=True)
+        s.lzput(o,c.data()[:len(b)],'encyclopedia')
+        # Pokégear and map
+        for a,L2 in((lzat(0x24,0x5475),((0x28,6,'Tuning'),)),(lzat(0x3e,0x4c92),((0x28,4,'Joto'),(0x2c,4,'Kanto')))):
+            b=lz.unpack(s.src,a)[0]; c=L.Canvas.tiles(b,16)
+            for k,n,t in L2: x,y=k%16*8,k//16*8; c.box(x,y,8*n,8,0); c.text(x,y,t,3,room=8*n,center=True)
+            s.lzput(a,c.data()[:len(b)],'label')
+        # letter puzzle
+        o=lzat(0x38,0x600a); b=lz.unpack(s.src,o)[0]; c=L.Canvas.tiles(b,16); c.box(0x0c*8,0,24,8,3); c.text(0x0c*8+1,0,'Button',0,room=23); c.box(0,8,24,8,3); c.text(1,8,'Quit',0,room=23)
+        s.lzput(o,c.data()[:len(b)],'puzzle')
+        # other copies of the letters: white on black, and on grey
+        new=enc.font(s.fontsrc()); old=s.fontsrc()
+        o=0xe453a if s.c else 0xe4f10; assert s.src[o+8*0x63:][:8]==bytes(x^255 for x in old[8*0x63:][:8])
+        s.put(o,b''.join(s.src[o+8*i:o+8*i+8] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(x^255 for x in new[8*i:8*i+8]) for i in range(128)),'font')
+        if s.c: o=0x106613; s.put(o,b''.join(s.src[o+16*i:o+16*i+16] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(v for x in new[8*i:8*i+8] for v in(255,x)) for i in range(128)),'font')
     def windows(s):
         """make the windows wide enough for the English words"""
         n=0; left=[]
@@ -529,7 +573,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines()
+        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines(); s.graphics()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')
