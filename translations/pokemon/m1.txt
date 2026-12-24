@@ -148,3 +148,5 @@
 あなたは　ポケモンずかんを/みごと　かんせい　させました!/その　いだいな　こうせきを/しょうめい　します=You splendidly~completed the~Pokémon~Encyclopedia!~We certify~this great~achievement.
 ゲームフリーク=Game Freak
 # Pokémon Stadium's copy of the box list, the shortened name of a page in the Hall of Fame etc.
+おや／@3a=Parent÷
+こうげき/ぼうぎょ/すばやさ/とくしゅ@3a=Attack~Defense~Speed~Special

@@ -2357,5 +2357,27 @@
 "e9297"
 ]
 }
+},
+{
+"id": 144,
+"ja": "おや／",
+"bank": 58,
+"en": "Parent÷",
+"where": {
+"yellow": [
+"e9ce7"
+]
+}
+},
+{
+"id": 145,
+"ja": "こうげき/ぼうぎょ/すばやさ/とくしゅ",
+"bank": 58,
+"en": "Attack~Defense~Speed~Special",
+"where": {
+"yellow": [
+"e9cef"
+]
+}
 }
 ]

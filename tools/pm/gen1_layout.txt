@@ -461,3 +461,26 @@ help 10 TradePipe
  jr nz,.l
  ret
 end
+# Yellow: the printed page of one Pokémon. Names one below the other, abilities at the right, moves in a box of full width
+{yellow} 3a:5be7 ld hl,c44a ; ld bc,0808 => ld hl,c490 ; ld bc,0412
+{yellow} 3a:5c14 ld hl,c3d0 ; call 1798 ; ld hl,c3d5 ; ld [hl],f3 => ld hl,c3bc ; call 1798 ; call PrintSlash ; nop ; nop
+{yellow} 3a:5c22 ld hl,c3d6 => ld hl,c3d0
+{yellow} 3a:5c3f ld hl,c422 => ld hl,c40e
+{yellow} 3a:5c69 ld hl,c469 => ld hl,c449
+{yellow} 3a:5c72 ld hl,c46e => ld hl,c450
+{yellow} 3a:5c84 ld bc,0028 => ld bc,0014
+{yellow} 3a:5c8f ld hl,c473 => ld hl,c4a6
+{yellow} 3a:5c98 ld hl,c49b => ld hl,c4ba
+{yellow} 3a:5ca1 ld hl,c4c3 => ld hl,c4ce
+{yellow} 3a:5caa ld hl,c4eb => ld hl,c4e2
+{yellow} help 3a PrintSlash
+ ld h,b
+ ld l,c
+ ld a,l
+ cp a,c7
+ ret z
+ ld [hl],f3
+ ret
+end
+# naming: the question one column further left
+1:681e ld hl,c3c9 => ld hl,c3c8

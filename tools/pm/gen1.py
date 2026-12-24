@@ -156,7 +156,7 @@ class Gen1(build.Build):
             for o in s.lookfor(ja,0,None):
                 if not(en=='Continue/New Game' and s.src[o-1]!=0x50) and T.chars(s.src,o,s.C)[0]==ja: s.menuat(o,s.jstr(o)[1]-o,en)
         if s.game=='yellow': [s.replace(o,'people','other name') for o in s.lookfor('オーキド',0x3d000,None) if o<0x3d200]
-        for r in sorted(json.load(open(PM('menus.json'))),key=lambda r:-len(r['ja'])):       # long ones first: a string may end like a shorter one
+        for r in sorted(json.load(open(PM('menus.json'))),key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
             for h in r['where'].get(s.game,[]):
                 o=int(h,16); ja,e=s.jstr(o); en=r['en']
                 if any(i in s.owner for i in range(o,e)): continue

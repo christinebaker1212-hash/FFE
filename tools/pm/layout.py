@@ -20,7 +20,10 @@ class Layout:
                 elif l.strip(): cur.append(l)
                 continue
             if not l.strip(): continue
+            m=re.match(r'\{([\w,]+)\} (?=help)',l)
+            if m: l=l[m.end():]
             t=l.split()
+            if m and build.game not in m[1].split(','): cur=[]; continue
             if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur)
             elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
             elif t[0]=='tmpl': s.b.window(*[int(v,16) for v in t[1:]])
