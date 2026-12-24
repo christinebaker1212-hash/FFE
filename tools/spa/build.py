@@ -460,7 +460,7 @@ BOW_LABELS = {}                                     # (bow.s's labels at their W
 def bow_code(flags, syms):
     """src/bow.s for WRAM 7 $D300: assembled at $5300 and at $5400 (bank 1 as a stand-in); the bytes that
     differ by one are the high bytes of its own addresses, moved by $80 to $D3xx"""
-    text = ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
+    text = ''.join(inline_fields(condp(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
                    for f in ('hw.s', 'defs.s'))
     body = cond(open(os.path.join(HERE, 'src', 'bow.s')).read(), flags)
     ra = asm(text + body, syms=dict(syms))
@@ -1065,6 +1065,14 @@ def cond(text, flags):
             out.append(line if all(stack) else '')
     assert not stack, 'an #if without #endif'
     return '\n'.join(out)
+
+
+def condp(t, f):
+    """cond, and the stage marks (prof_mk) only in the builds that read them"""
+    t = cond(t, f)
+    if f['T_PROF']:                                  # (at $0000)
+        return re.sub(r'(?m)^([ \t]+)call prof_mk\b', r'\1rst $00', t)
+    return t if f['T_SAMP'] else re.sub(r'(?m)^[ \t]+call prof_(mk|go|end)\b', '            ; ', t)
 
 
 def inline_fields(text):
@@ -1799,7 +1807,7 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
-    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
+    src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(condp(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
                   for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):

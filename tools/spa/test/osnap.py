@@ -21,7 +21,7 @@ for i in range(n):
     if o.time() < last:                 # (the level anew, after a death: the first time through is compared)
         break
     last = o.time()
-    O[last] = (po, o.mem(CAMERA, 4))
+    O.setdefault(last, (po, o.mem(CAMERA, 4)))   # (the time stands still from a death on: its first step only)
 P, last = {}, 0
 cnt = int(p.e.cmd('c 100 1'), 16)
 rd, rl = 0, p.e.r(0xC780, 1)[0]
@@ -38,7 +38,7 @@ for i in range(2 * n + 40):
             last = 1 << 20
         else:
             last = t
-            P[t] = (pl, b[21:25])
+            P.setdefault(t, (pl, b[21:25]))
         cnt = (cnt + 1) & 255
 bad = 0
 for t in sorted(O):

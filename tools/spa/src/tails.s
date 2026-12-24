@@ -1487,3 +1487,56 @@ oam_init_b: ld hl, .code
 .pal:       incbin_bytes SON_PALS
 
 tails_end:
+
+; the next step's part of the level drawn in this step's spare time (game.s, after pre_run: the camera is the next
+; step's by then): the columns and rows it still lacks, if all of them fit before the step's V-Blank. The next
+; step's scroll stage then has nothing to do. (Not during the act's results, which draw in the spare time.)
+SA_LN       = 64                            ; (the lines of the frame one takes, at most)
+sc_ahd:     ld a, [co_st]                   ; (the player's stage made, all of it)
+            and a
+            ret nz
+            ld a, [pre_f]
+            and a
+            ret z
+            ldh a, [rs_mc]
+            and a
+            ret nz
+            ld a, [cur_level]               ; (Chaotic Space's map is whole)
+            cp 13 - LVL_BASE
+            ret z
+            call cam_cells
+            ld a, [cx]
+            ld hl, dc0
+            call .d
+            ld b, a
+            ld a, [cy]
+            ld hl, dr0
+            call .d
+            add a, b
+            ret z
+            ld b, a
+            ldh a, [vbl_last]
+            ld c, a
+            ldh a, [vbl_cnt]
+            sub c
+            jr z, .go                       ; (its first frame)
+            dec a
+            ret nz
+            ldh a, [rLY]
+            cp 144
+            jr nc, .go                      ; (the V-Blank in the middle of it)
+.l:         add a, SA_LN
+            ret c
+            cp 143
+            ret nc
+            dec b
+            jr nz, .l
+.go:        ld hl, scroll_cells
+            ld a, OBJ2B
+            jp far_call
+.d:         sub [hl]                        ; (|A - (HL)|: a few)
+            bit 7, a
+            ret z
+            cpl
+            inc a
+            ret

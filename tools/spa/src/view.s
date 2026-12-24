@@ -129,7 +129,10 @@ sc_late:    ldh a, [vbl_last]
             add a, l
             ret
 ; the lines kept for what follows the region's in the step: the sprites, and the boss's map (main.s bo_step)
-sc_res:     ldh a, [bo_v]
+sc_res:     ld a, [pre_f]                   ; (drawn ahead in the spare time, tails.s sc_ahd: nothing follows)
+            and a
+            ret nz
+            ldh a, [bo_v]
             rra
             ld a, SC_RES
             ret nc

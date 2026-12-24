@@ -362,6 +362,8 @@ work remaining, scope and plan. Commit and push it with the work.
   missing: added, checked with the NGPC's. Background colours: palettes by region (`regions.py`, `src/regpal.s`): each hardware
   palette has its own colours in different parts of a level; the levels' pictures compared with the NGPC's all over the
   maps (`test/pictour.py`): most places now show no wrong cell.
+  Then (2026-12-24, the audit, later): every level's state compared with the NGPC's: identical on all 13; the sounds compared place by
+  place (`test/sndcmp.py`): the item box's icons and the pipes' entry sound added; Sky Chase's lag halved.
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)

@@ -103,12 +103,15 @@ bw_build:
             ldh a, [vbl_cnt]
             sub b
             dec a
-            jr nz, .go
             ldh a, [rLY]
+            jr nz, .a
             cp 144
             jr nc, .sk
             cp BW_LATE
             jr nc, .go
+            jr .sk
+.a:         cp BW_LAT1                      ; (its first frame)
+            jr c, .go
 .sk:        ld a, 0                         ; (patched: skipped last time)
             cpl
             ld [.sk + 1], a

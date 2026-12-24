@@ -418,11 +418,21 @@ the owner's ROM byte for byte.
     the same state stands under time 0 there and the step's own time here.
   - Scattered rings in the boss fights were red and green (Sonic's shoe palette was the nearest): the HUD's ring palette.
   - Play began a step after the NGPC's: Sonic has the keys from the card's last step on now.
-  - The state at each step's end is the NGPC's on levels 0-9 (`osnap.py`). GA 1 differs from step 0 (the original a step
-    ahead), GA 2 has no scene yet, Last Utopia compares only one step: to look at.
+  - The state at each step's end is the NGPC's on all 13 levels (`osnap.py`, 600 steps each; the "differences" on GA 1, GA 2
+    and Last Utopia were the test's: at a death the level's time stands still and the last step's record was written over).
+    Last Utopia's boss picks its attacks at random (as the original: another seed, another fight).
   - Seen, to do: NSI 1's palm trunk behind THROUGH / TIME BONUS turns partly black for a few frames while words pass.
 - Build: 14 s (was 4 min): the assembler caches its parsing and relaxes all far `jr`s of a pass together (byte-identical).
-- Lag to do: AR's water (up to 20 frames in 140 steps at some places), Sky Chase (48 of 2400), GA 2 (13).
+- Audit, 2026-12-24 (later): the picture tour over all levels with the palettes by region: a few cells a level; the sounds asked
+  for in both games compared place by place (`test/sndcmp.py`): the item box's icon sounds and the pipes' entry sound (Secret
+  Plant, Gigantic Angel) were missing: added, now the same everywhere.
+- Lag, same day: a step ready in the first lines after its V-Blank counts as on time (`main.s WV_LN`: the V-Blank's handler runs
+  that long with the boss compositor on; a whole frame was lost for it); the map's new columns / rows drawn in the step before's spare
+  time in boss levels (`tails.s sc_ahd`); a boss picture that would come late waits a step from line 80 of the step's first
+  frame on too (`defs.s BW_LAT1`); no push-box check when there is none; `far_call` shorter. Sky Chase over eight different bots
+  (a scratch test: 12000 frames, rings lost and given back all the time): 555 -> 238. Lag is best judged over several bots:
+  one run changes by a factor of 3 from small timing changes.
+- Lag to do: Sky Chase (21 of 2400 on the test route), GA 2's start (30: the balls on chains, 21 objects), Last Utopia (24), AR 2 (12).
 - Per-level init routines (LevelTable's LvlInit_*): palette cycling done (above; three small cycles
   left still); their object updaters (AR's, AB's, GA's done: game.s lvl_tick; CC's counter, slot reels too)
   - done.

@@ -3,9 +3,7 @@
 
 #if T_PROF
 section bank 0, $0000
-; test builds (--prof): a step's marks (game.s prof_end keeps them)
-prof_go:    xor a
-            ld [prof_i], a
+; test builds (--prof): a step's marks (rst $00: build.py condp; game.s prof_end keeps them)
 prof_mk:    ld a, [prof_i]
             cp 17
             ret nc
@@ -21,6 +19,9 @@ prof_mk:    ld a, [prof_i]
             ldh a, [vbl_cnt]
             ld [hl], a
             ret
+prof_go:    xor a
+            ld [prof_i], a
+            jr prof_mk
 #endif
 #if T_PROFO
 prof_o0:    dec l                           ; (HL = base + 1)
@@ -373,6 +374,7 @@ vbl_tail:   ldh a, [cur_rbh]
 ; wait for the game step: the NGPC game runs at 30 steps a second (spa.asm WaitSomeFrames with
 ; FrameWaitCnt 2), so a step starts at every second V-Blank. A step that ran past it: a lag
 ; frame, counted (lag_n), and the step starts at once.
+WV_LN       = 4
 wait_vbl:   call oq_idle                    ; (released lines' counts in the spare time)
             ldh a, [vbl_last]
             add a, 2
@@ -380,10 +382,11 @@ wait_vbl:   call oq_idle                    ; (released lines' counts in the spa
             ldh a, [vbl_cnt]
             sub b
             jr nz, .nz
-            ldh a, [rSTAT]                  ; (its V-Blank already over: late too; mode 1, as LY reads 0
-            and 3                           ;   in most of line 153)
-            dec a
-            jr z, .go
+            ldh a, [rLY]                    ; (its V-Blank only just over: the handler's own work ran to its end,
+            cp WV_LN                        ;   as it does before a step that waits for it: on time)
+            jr c, .go
+            cp 144
+            jr nc, .go
             ld a, 1
 .nz:        bit 7, a
             jr nz, .w

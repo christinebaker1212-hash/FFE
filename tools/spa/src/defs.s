@@ -171,6 +171,7 @@ BW_RT      = D_PAL + 48            ; (boss.s bo_pre) each of the map's 7 cell ro
                                    ;   the level's cell row mod 7, so a class stays with the arena row it was counted
                                    ;   over as the boss moves (D_PAL's last 16 bytes: NP 6 at most with several colours)
 BW_LATE    = 100                   ; (bow.s bw_build) up to this line of a step's second frame the picture is left out
+BW_LAT1    = 80                   ;   and from this line of its first
 bw_ly      = BW_V + $3A            ; (boss.s bo_pre) the map's cell row (low byte) a step ago ($FF: none)
 BW_APK     = $DC5A                 ; (bow.s bw_ap) the class each boss palette's BW_AP entry is for (6; $FF none)
 bw_rr      = BW_V + $2B            ; (bow.s bw_build) the cell row whose classes are counted this step

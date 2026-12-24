@@ -273,6 +273,11 @@ c_fin:      ld d, [hl]                      ; the angle
 c_none:     ldh a, [hbank]                  ; nothing in the background: the push boxes
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
+            ld b, a
+            ld a, [pb_n]
+            and a
+            jr z, pb_no0
+            ld a, b
             cp OBJ2B                        ; (the checks in bank OBJ2B: tails.s pb_go)
             jp z, pb_go
             ld hl, pb_far
@@ -286,6 +291,9 @@ pb_no0:     ld hl, 0
             ret
 ; the scan's kind A and start (for the push boxes)
 c_mark:     ld [c_kind], a
+            ld a, [pb_n]                    ; (none about: its start not needed)
+            and a
+            jr z, .nb
             ldh a, [c_x]
             ld [pb_x], a
             ldh a, [c_x + 1]
@@ -294,7 +302,7 @@ c_mark:     ld [c_kind], a
             ld [pb_y], a
             ldh a, [c_y + 1]
             ld [pb_y + 1], a
-            ldh a, [hbank]                  ; no collision in the point's block or those round it (a bit a block, 32
+.nb:        ldh a, [hbank]                  ; no collision in the point's block or those round it (a bit a block, 32
             dec a                           ;   bytes a row of blocks from the bottom up, at $5000 of the level's header
             jr nz, .go                      ;   bank: build.py): the scan finds nothing: out of it, to its end. Not for
             ld a, [lv_cfr]                  ;   the player (bank 1; the ground is nearly always near), but in Sky Chase
@@ -317,15 +325,19 @@ c_mark:     ld [c_kind], a
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             ld b, [hl]
-            ldh a, [c_x]
-            swap a
-            rrca
-            and 7
-            inc a
-.b:         srl b
-            dec a
-            jr nz, .b
-            ret c
+            ldh a, [c_x]                    ; (bit c_x / 32 & 7 of it: the 128s, the 64s, the 32s)
+            bit 7, a
+            jr z, .b1
+            swap b
+.b1:        bit 6, a
+            jr z, .b2
+            srl b
+            srl b
+.b2:        bit 5, a
+            jr z, .b3
+            srl b
+.b3:        bit 0, b
+            ret nz
             pop hl
             ld a, [c_kind]
             cp 4

@@ -532,9 +532,10 @@ p_path:     ld a, [PL + $0D]                ; PathMove_Init
             ld [P_GSP], a
             ld a, $0E
             ld [P_GSP + 1], a
-            ld hl, ANI_PIPE
+.pip:       ld hl, ANI_PIPE
             call set_ani
-            ret
+            ld hl, $A3                      ; (Spindash Revving)
+            jp snd_play
 .i0:        call pt_get                     ; type 0: at the first point, |speed|, running up
             call pt_pos
             ld a, [P_GSP]
@@ -573,8 +574,7 @@ p_path:     ld a, [PL + $0D]                ; PathMove_Init
             ld [P_GSP], a
             ld a, h
             ld [P_GSP + 1], a
-            ld hl, ANI_PIPE
-            call set_ani
+            call .pip
 .loop:      ld hl, p_pathr
             call set_state
 p_pathr:    ld a, [P_INV + 1]               ; SetInvulTimeMin 2

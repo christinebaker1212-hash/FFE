@@ -1356,14 +1356,13 @@ far_call:   ld c, a                         ; (HL routine, A bank; returns its A
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             call .go
-            push af
-            ld hl, sp + 3
-            ld a, [hl]
+            pop hl                          ; (H the caller's bank; the flags stay)
+            ld l, a
+            ld a, h
             ldh [hbank], a
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
-            pop af
-            pop hl
+            ld a, l
             ret
 .go:        jp hl
 

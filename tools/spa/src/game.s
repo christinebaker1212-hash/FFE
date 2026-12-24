@@ -221,6 +221,9 @@ game_loop:  call wait_vbl
             and a
             jp nz, game_loop
 .pr:        call pre_run
+            ld hl, sc_ahd                   ; (the level's lines the next camera needs: tails.s)
+            ld a, OBJ2B
+            call far_call
             ld a, [pz_req]                  ; (a pause waiting: nothing begun that it would wait for)
             and a
             call z, snd_pre
@@ -269,17 +272,16 @@ CO_MAX     = 128
 pre_run:    ldh a, [bo_v]
             rla
             ret c
-            ldh a, [rLY]
-            cp 144
-            jr c, .t
-            ldh a, [vbl_last]               ; (in the step's own V-Blank: its V-Blank work now)
+            ldh a, [vbl_last]               ; (the step's V-Blank there or over: its V-Blank work now)
             ld b, a
             ldh a, [vbl_cnt]
             sub b
             cp 2
-            ret z
-            jr .go
-.t:         ld b, a
+            ret nc
+            ldh a, [rLY]
+            cp 144
+            jr nc, .go
+            ld b, a
             ldh a, [rs_mc]                  ; (the act's results draw in the spare time: only with room for a
             and a                           ;   whole player stage then)
             ld a, b
