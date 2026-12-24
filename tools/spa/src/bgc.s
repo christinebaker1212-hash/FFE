@@ -460,11 +460,31 @@ fd_vbl0:    ldh a, [rSVBK]
             res 1, a
             ldh [fd_f], a
             ld hl, FD_BUF
-            ld de, rBCPS
+            ldh a, [rLY]                    ; (in the V-Blank's first lines: both in one run, under 3 lines)
+            cp 144
+            jr c, .ws
+            cp 150
+            jr nc, .ws
+            ld a, $80
+            ldh [rBCPS], a
+            ldh [rOCPS], a
+            ld c, low(rBCPD)
+            call .fw
+            ld c, low(rOCPD)
+            call .fw
+            jr .wd
+.ws:        ldh a, [fd_lv]                  ; (bend.s's flicker, late: with the next picture instead)
+            cp $10
+            jr c, .ws1
+            ldh a, [fd_f]
+            set 1, a
+            ldh [fd_f], a
+            jr .x
+.ws1:       ld de, rBCPS
             call .wr
             ld de, rOCPS
             call .wr
-            ldh a, [fd_f]                   ; (bit 2: a cutscene's fade in over: the palettes back to normal)
+.wd:        ldh a, [fd_f]                   ; (bit 2: a cutscene's fade in over: the palettes back to normal)
             bit 2, a
             jr z, .x
             xor a
@@ -473,6 +493,26 @@ fd_vbl0:    ldh a, [rSVBK]
             ld [pal_dirty], a
 .x:         pop af
             ldh [rSVBK], a
+            ret
+.fw:        ld b, 8                         ; (64 bytes, the index counting on)
+.f8:        ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            ld a, [hl+]
+            ldh [c], a
+            dec b
+            jr nz, .f8
             ret
 ; (64 bytes; palette RAM not while a line is drawn: past the V-Blank in the H-Blanks, the index set for each
 ; byte, as reading does not count up and the act results' line interrupt sets it too)

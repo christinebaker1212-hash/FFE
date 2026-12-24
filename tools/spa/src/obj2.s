@@ -164,16 +164,34 @@ do_anim:    xor a
             ld a, e
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
+            ldh a, [oz]                     ; D = the timer's frames (+23): each entry's wait against it first
+            or $23
+            ld e, a
             ldh a, [oz + 1]
             ld d, a
-.rl:        ld a, [hl]
+            ld a, [de]
+            ld d, a
+.rl:        ld e, l                         ; (E: the entry's start; an entry never runs over a page)
+            ld a, [hl+]
             cp c
             jr nz, .rno
-            push hl
-            call .try
-            pop hl
-            jr nc, .hit
-            ld a, l                         ; (6 entries a page)
+            ld a, [hl+]
+            cp b
+            jr nz, .rn
+            inc l
+            ld a, [hl+]
+            rlca                            ; (bit 7: the wait just over)
+            ld a, [hl]
+            jr c, .rq
+            and a
+            jr z, .rt                       ; (for ever)
+            dec a
+            cp d
+            jr nc, .rt
+            jr .rn
+.rq:        cp d
+            jr z, .rt
+.rn:        ld a, e                         ; (6 entries a page)
             add a, 42
             ld l, a
             cp 252
@@ -181,6 +199,18 @@ do_anim:    xor a
             inc h
             ld l, 0
             jr .rl
+.rt:        ld l, e
+            ld a, d
+            push hl
+            push af
+            ldh a, [oz + 1]
+            ld d, a
+            call .try
+            pop de                          ; (D = the timer again)
+            pop hl
+            jr nc, .hit
+            ld e, l
+            jr .rn
 .rno:       xor a                           ; not there (a script the table's maker could not follow): the
             ldh [an_tf], a                  ;   table in RAM, kept as the scripts run
             ldh [cur_rbh], a

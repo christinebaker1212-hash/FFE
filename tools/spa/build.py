@@ -69,6 +69,7 @@ SS2B = 255                                       # the special stage's objects (
 OBJ2B = 254                                      # Cosmic Casino's objects (objcc.s)
 SAVEB = 251                                      # the save, Zone Select, the continue screen (save.s)
 VOICEB = 252                                     # the SEGA screen's voice (voice.py, voice.s)
+OBJ5B = 249                                      # Last Utopia's bad ending (bend.s)
 OBJ4B = 250                                      # the later bosses: Silver Sonic (silver.s)
 OBJ3B = 253                                      # water, Aquatic Relix's objects (ar.s)
 BOW_LEN = 0x540                                  # (bow.s: WRAM 7 $D340-$D87F)
@@ -234,7 +235,7 @@ def obj_index(rom, index):
         q = 2 + 2 * (64 * y + x)
         b[q:q + 2] = bytes([done[off] & 255, done[off] >> 8])
     assert pos <= 0x4000
-    return b
+    return b[:pos]
 
 
 def wall_cells(rom, index):
@@ -288,6 +289,34 @@ def _spr_entries(rom, o):
             o += 4
         else:
             return out
+
+
+def bad_end(rom, L):
+    """Last Utopia's bad ending (boss.py END_*): plane 2's changed cells as blocks of their own, with the tiles and the
+    palette they are drawn with -> {(block x, y): number}"""
+    m = boss.END_M2
+    w, h = rom.b[m], rom.b[m + 1]
+    base = len(L.tiles)
+    L.tiles = list(L.tiles) + rom.tile_data(boss.END_T2)
+    assert len(L.tiles) <= 0x200
+    used = {e >> 9 & 15 for row in L.b2 for v in row for r in L.block(v) for e in r}
+    pals = {d - 32: pid for d, pid in rom.pal_list(boss.END_PALS) if d >= 32}
+    L.p2 = list(L.p2) + [[0, 0, 0]] * (16 - len(L.p2))
+    for ln, pid in pals.items():
+        assert ln not in used, 'the bad ending\'s palette line'
+        L.p2[ln] = rom.palette(pid)
+    out = {}
+    for y in range(h):
+        for x in range(w):
+            cx, cy = boss.END_CX + x, boss.END_CY + y
+            e = rom.u16(m + 4 + 2 * (y * w + x))
+            assert e >> 9 & 15 in pals
+            at = (cx >> 2, cy >> 2)
+            if at not in out:
+                out[at] = 0x30000 + len(out)
+                L._blk[out[at]] = [list(r) for r in L.block(L.b2[at[1]][at[0]])]
+            L._blk[out[at]][cy & 3][cx & 3] = (e & 0xFE00) | (e & 0x1FF) - boss.END_V2 + base
+    return out
 
 
 def capsules(rom, L, index):
@@ -431,8 +460,10 @@ def level_banks(rom, index, bank0, hb):
         pickle.dump((rel, info, n, start, loc), open(cf, 'wb'))
     banks = {}
     nb = sum(1 for k in rel if k >= 1000)
-    h0 = rel[0]
-    if h0[0xF00] == 1 and h0[0xFC3] == 1:            # an arena of several colours: D_GC's table of the 'ae P_z'
+    hk = [0] + ([rel[0][0x58]] if rel[0][0x58] != 0xFF else [])     # (the header; Last Utopia: the bad ending's too)
+    for h0 in (rel[k] for k in hk):
+        if h0[0xF00] != 1 or h0[0xFC3] != 1:         # an arena of several colours: D_GC's table of the 'ae P_z'
+            continue
         gk = 1000 + h0[0xFC0]                        #   places (NP x 8, bank and address; in the grid's blob: not
         o = h0[0xFC1] + (h0[0xFC2] << 8) - 0x4000    #   among the directory's records) to the banks from hb on
         g = bytearray(rel[gk])
@@ -442,8 +473,8 @@ def level_banks(rom, index, bank0, hb):
         rel[gk] = g
     for k, v in rel.items():
         v = bytearray(v)
-        if k == 0:                                   # (the header's bank numbers)
-            for o in (8, 9, 10, 11, 0x52):
+        if k in hk:                                  # (the header's bank numbers)
+            for o in (8, 9, 10, 11, 0x52) + ((0x58,) if len(hk) > 1 and k == 0 else ()):
                 v[o] += bank0
             if v[0xF00] == 1:                        # (the boss directory's banks: the low byte)
                 for o in range(0xF90, 0xFDB, 3):
@@ -537,10 +568,23 @@ def _level_banks(rom, index, bank0):
     L.keep_areas = KEEP_AREAS.get(index, [])
     cap = capsules(rom, L, index)
     tcard = card.Card(rom, L, index, LVLOBJLIST, screens.PAL_BLEND)
-    L.merge(wall_cells(rom, index) | cap, extra=tcard.variants())
+    endb2 = bad_end(rom, L) if index == boss.END_LEVEL else None      # (Last Utopia's bad ending: plane 2 changed)
+    L.merge(wall_cells(rom, index) | cap, extra=list(tcard.variants()) + [
+        (e1, e2) for (bx, by), v in sorted((endb2 or {}).items())
+        for r1, r2 in zip(L.block(L.b1[by][bx]), L.block(v)) for e1, e2 in zip(r1, r2)])
+    LE = None
+    if endb2:
+        import copy
+        LE = copy.copy(L)
+        LE.b2 = [list(r) for r in L.b2]
+        for (bx, by), v in endb2.items():
+            LE.b2[by][bx] = v
     if index in boss.LEVEL_BOSS:                     # (a boss's arena: its first palettes only, boss.py)
         L.arena = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index]).values())
         L.arena_k = boss.ARENA_K.get(index, 4)
+        if LE:
+            x0, y0, x1, y1 = boss.END_AREA
+            L.arena |= {LE.entry(cx, cy) for cy in range(y0, y1) for cx in range(x0, x1)}
         L.ARENA_W = 2
     if index == boss.PLANE_LEVEL:                    # (Tails's plane: the sky on palettes 0-2, the plane 3-7;
         L.arena = {L.entry(cx, cy) for cx in range(L.lv['size_x'] * 4)  # the title card's own cells free)
@@ -564,6 +608,13 @@ def _level_banks(rom, index, bank0):
                 pairs[p] = len(pairs)
             row.append(pairs[p])
         grid.append(row)
+    erows = {}                                       # (the bad ending's rows of blocks)
+    for bx, by in sorted(endb2 or {}):
+        row = erows.setdefault(by, list(grid[by]))
+        p = (L.b1[by][bx], LE.b2[by][bx])
+        if p not in pairs:
+            pairs[p] = len(pairs)
+        row[bx] = pairs[p]
     assert len(cell_keys) <= 2048, 'cells'
     banks = {}
     hdr = bytearray(b'\xff' * 0x4000)
@@ -625,21 +676,7 @@ def _level_banks(rom, index, bank0):
     rw = set(L.rings) | set(L.walls)                 # (bit 4: a ring's or a wall's cell, view.s line_put)
     for i, k in enumerate(cell_keys):
         hdr[0x100 + i] = L.cell_pal[k] | (0x80 if L.prio[k] else 0) | (0x10 if k in rw else 0)
-    b = bank0 + 1                                    # grid banks
-    data, off = bytearray(), 0
-    gbanks = {}
-    for y, row in enumerate(grid):
-        rb = b''.join(bytes([v & 255, v >> 8]) for v in row)
-        if off + len(rb) > 0x4000:
-            gbanks[b] = data
-            b, data, off = b + 1, bytearray(), 0
-        a = 0x4000 + off
-        hdr[0xE00 + 3 * y:0xE03 + 3 * y] = bytes([b, a & 255, a >> 8])
-        data += rb
-        off += len(rb)
-    gbanks[b] = data
-    banks.update(gbanks)
-    mb_bank = b + 1                                  # merged blocks, 512 a bank
+    mb_bank = bank0 + 1                              # merged blocks, 512 a bank
     pl = sorted(pairs, key=pairs.get)
     for m0 in range(0, len(pl), 512):
         d = bytearray()
@@ -703,6 +740,23 @@ def _level_banks(rom, index, bank0):
             rb[o:o + 16] = gb_idx(ix)
     banks[ring_bank] = rb
     banks[ring_bank + 1] = obj_index(rom, index)
+    # the grid: a row of words a level row of blocks, each at the first place left in the level's banks (a bank more
+    # for those left over); its bank and address at $4E00 + 3 y
+    tail = {k: len(banks[k]) for k in range(mb_bank, ring_bank)}
+    tail[ring_bank + 1] = len(banks[ring_bank + 1])
+
+    def put_row(row):
+        rb = b''.join(bytes([v & 255, v >> 8]) for v in row)
+        k = next((k for k in sorted(tail) if tail[k] + len(rb) <= 0x4000), None)
+        if k is None:
+            k = max(tail) + 1
+            tail[k], banks[k] = 0, bytearray()
+        a = 0x4000 + tail[k]
+        banks[k] = bytearray(banks[k]).ljust(tail[k], b'\xff') + rb
+        tail[k] += len(rb)
+        return bytes([k, a & 255, a >> 8])
+    for y, row in enumerate(grid):
+        hdr[0xE00 + 3 * y:0xE03 + 3 * y] = put_row(row)
     hdr[0x52] = ring_bank + 1
     hdr[0x53] = len(L.rings)                     # (the ring cells: ring.s ring_anim)
     hdr[8] = mb_bank
@@ -721,11 +775,12 @@ def _level_banks(rom, index, bank0):
     assert lv['water'] == 0 or lv['water'] & 255      # (plr.s in_wtr looks at the low byte alone)
     hdr[0x56:0x58] = bytes([lv['water'] & 255, lv['water'] >> 8])
     banks[bank0] = hdr
-    bd = boss.boss_data(L, index, cell_id)
     low = max(banks)
-    if bd:                                           # the boss's data: directory at $4F00 (boss.py, bow.s);
-        free = {}                                    # its blobs in banks of their own (keys 1000 + j: they
-                                                     # go to ROM banks 256 and up, level_banks)
+    # a boss's data: directory at $4F00 (boss.py, bow.s); its blobs in banks of their own (keys 1000 + j: they go to
+    # ROM banks 256 and up, level_banks)
+    free = {}
+
+    def boss_dir(hdr, bd):
         def put(name, align=1, rel=()):
             blob = bd[name]
             fit = [k for k in sorted(free) if 0x4000 - (-(-free[k] // align) * align) >= len(blob)]
@@ -798,7 +853,23 @@ def _level_banks(rom, index, bank0):
         hdr[0xFDB:0xFDB + d['NP']] = d['own']         # (D_OWN: each boss palette's NGPC slot)
         hdr[0xFE8:0xFEF] = bytes([d['gx0'] & 255, d['gx0'] >> 8, d['gy0'] & 255, d['gy0'] >> 8, d['GW'] & 255,
                                   d['GH'], d['GW'] >> 8])
-        banks[bank0] = hdr
+
+    bd = boss.boss_data(L, index, cell_id)
+    if bd:
+        boss_dir(hdr, bd)
+    if LE:                                           # (the bad ending's header: its rows of blocks, its map's directory)
+        hd2 = bytearray(hdr)
+        for by, row in erows.items():
+            hd2[0xE00 + 3 * by:0xE03 + 3 * by] = put_row(row)
+        b2 = LE.b2
+        LE = copy.copy(L)                            # (as packed)
+        LE.b2 = b2
+        boss_dir(hd2, boss.boss_data(LE, index, cell_id, end=True))
+        hd2[0x3000:0x4000] = bytes(0x1000)           # (no crush places)
+        low = max(k for k in banks if k < 1000) + 1
+        hdr[0x58] = low
+        banks[low] = hd2
+    banks[bank0] = hdr
     nk = 1000 + sum(1 for k in banks if k >= 1000)   # the title card's banks (card.py), after the boss's
     for j, v in card.pack(tcard, cell_id, sonic.obj_palettes(rom)).items():
         banks[nk + j] = v
@@ -808,6 +879,8 @@ def _level_banks(rom, index, bank0):
     for j, v in rb.items():
         banks[rk + j] = v
     hdr[0x55] = rk - 1000 if rb else 0xFF
+    if hdr[0x58] != 0xFF:
+        banks[hdr[0x58]][0x54:0x56] = hdr[0x54:0x56]
     banks[bank0] = hdr
     last = low
     info = '%s: %dx%d blocks, %d cells, %d merged blocks, %s, banks %d-%d' % (
@@ -1444,7 +1517,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1502,7 +1575,7 @@ def main():
     syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= SAVEB, 'the low banks: %d' % nxt
+    assert nxt <= OBJ5B, 'the low banks: %d' % nxt
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
@@ -1519,6 +1592,7 @@ def main():
     syms['OBJ2B'] = OBJ2B
     syms['OBJ3B'] = OBJ3B
     syms['OBJ4B'] = OBJ4B
+    syms['OBJ5B'] = OBJ5B
     syms['VOICEB'] = VOICEB
     syms['SAVEB'] = SAVEB
     syms['FONT8'] = bytes(font)

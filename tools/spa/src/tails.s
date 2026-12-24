@@ -391,7 +391,9 @@ sc_scrx:    call o_scr
             ld d, a
             ld a, $3E
             jp os16
-; Obj_ChkOffScrn with the margins A (x), C (y) (ChkPosOffScrn: the step before's camera): carry when off
+; Obj_ChkOffScrn with the margins A (x), C (y) (ChkPosOffScrn: the step before's camera): carry when off; sc_off32: 32 px both
+sc_off32:   ld a, $20
+            ld c, a
 sc_off:     ld b, a
             push bc
             ld a, $12                       ; X - camera + margin >= 2 margin + 160 (unsigned): off

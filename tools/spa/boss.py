@@ -185,6 +185,37 @@ class Plane:
         return map_image(ents, self.w, self.h, self.tiles, TP_TILE0, flip)
 
 
+# Last Utopia's bad ending (boss_last_utopia.c Boss6_AfterRslt, Boss6_BadEndMap .. BadDrift): the platform's end with
+# Sonic on it is a map of its own on scroll plane 1 (locked to the screen), and scroll plane 2, the earth without
+# the platform (12 x 5 cells drawn anew), moves behind. Drawn as a boss's map: a second header bank for the level
+# (build.py) has the changed rows of blocks and this map's directory. Only what the GBC's screen shows of the map:
+# its columns 2-11 (the camera is 16 px into it) and its first three rows.
+END_LEVEL = 12
+END_PALS, END_T1, END_T2 = 0x3A4952 - 0x200000, 0x271BD4 - 0x200000, 0x271A32 - 0x200000
+END_M1, END_M2 = 0x272592 - 0x200000, 0x272516 - 0x200000
+END_V1, END_V2 = 0x19A, 0x17C                   # (CopyTileBlk's places)
+END_CX, END_CY = 108, 23                        # (the maps' cells in the level: GetPlnTileAddr $360, $100)
+END_AREA = (108, 8, 136, 42)                    # (the cells the camera's way shows, the map's behind it)
+END_BLUES = ((0xC00, .25), (0xF50, .1), (0xFB0, .05))      # (the earth's colours beside the cells' colour 0)
+
+
+class Platform:
+    npic = frames = 1
+    oneway = True                               # (no mirror image)
+
+    def __init__(self, rom):
+        self.w, self.h = 10, 3
+        self.tiles = rom.tile_data(END_T1)
+        mw = rom.b[END_M1]
+        self.ents = [rom.u16(END_M1 + 4 + 2 * (y * mw + x)) for y in range(3) for x in range(2, 12)]
+        self.ax = self.cy = 0
+        self.lines = {d - 16: rom.palette(p) for d, p in rom.pal_list(END_PALS) if 16 <= d < 32}
+        self.dead = dict(self.lines)
+
+    def image(self, flip=False, frame=0):
+        return map_image(self.ents, self.w, self.h, self.tiles, END_V1, flip)
+
+
 def plane_sky(tri):
     """a cell's pixel beside the plane: the row's colour 0 is the sky's blue or the clouds' white; when it is the blue,
     white needs a place among the palette's three (tri), else the cloud shows as a grey or yellow box"""
@@ -298,10 +329,14 @@ def band_colour(L, li, b):
     return cnt.most_common(1)[0][0]
 
 
-def boss_data(L, li, cell_id):
-    """{name: bytes} for the level's boss (none: {}); the directory fields in 'dir'"""
+def boss_data(L, li, cell_id, end=False):
+    """{name: bytes} for the level's boss (none: {}); the directory fields in 'dir'. end: Last Utopia's bad ending
+    (L: the level with its changed blocks)"""
     rom = L.rom
-    if li == PLANE_LEVEL:
+    if end:
+        bid = 8
+        b = Platform(rom)
+    elif li == PLANE_LEVEL:
         bid = 7                                 # (the plane: after the 7 bosses)
         b = Plane(rom)
     elif li in LEVEL_BOSS:
@@ -325,13 +360,19 @@ def boss_data(L, li, cell_id):
     used = Counter(p[0] for f in allp for row in b.image(frame=f) for p in row if p)
     lines = [l for l, _ in used.most_common()]
     lidx = {l: i for i, l in enumerate(lines)}
-    acol = band_colour(L, li, b)
+    acol = 0xDDC if end else band_colour(L, li, b)
     pals = [[acol] + list(b.lines[l]) for l in lines[:NP]]
     deads = [[acol] + list(b.dead.get(l, b.lines[l])) for l in lines[:NP]]
     plines = list(lines[:NP])
     if li == PLANE_LEVEL:                       # (palettes for its cells over the clouds: plane_pals)
         pals = [[acol] + list(p) for p in plane_pals(b, NP)]
         deads = [list(p) for p in pals]
+    if end:
+        sky_cost = lambda t: sum(w * min(dist(c, q) for q in t) for c, w in END_BLUES)
+        cell_cost = sky_cost
+        pals = [[acol] + list(p) for p in pal_search(b, NP, sky_cost, tuple(c for c, _ in END_BLUES))]
+        deads = [list(p) for p in pals]
+        plines = [-1] * NP
     if bid in FREE:
         alt = FREE[bid][0][0]
         free_cost = lambda t: 0 if t == ALT[bid] else sum(w * min(dist(c, q) for q in t) for c, w in FREE[bid])
@@ -361,7 +402,8 @@ def boss_data(L, li, cell_id):
     out = {}
     nmax = 0
     # the arena: each area cell in each boss palette (nearest colour of 4), and the area's grid of them
-    area = area_keys(L, li, bid)
+    area = {(cx, cy): L.entry(cx, cy) for cy in range(END_AREA[1], END_AREA[3]) for cx in range(END_AREA[0], END_AREA[2])
+            } if end else area_keys(L, li, bid)
     keys = sorted(set(area.values()))
     altn = altf = 0xFF
     if bid in FREE:                             # (the cells nearer palette 1's colour 0 last, all of it the very last)
@@ -377,7 +419,7 @@ def boss_data(L, li, cell_id):
         assert ks.count(2) <= 1
     num = {}
     ent = [bytearray() for _ in range(NP)]
-    dyn = bid in DYN_ARENA or li == PLANE_LEVEL
+    dyn = end or bid in DYN_ARENA or li == PLANE_LEVEL
     major, gcnt = {}, Counter()
     area_n = Counter(area.values())
     cells = {}
@@ -472,7 +514,7 @@ def boss_data(L, li, cell_id):
     # from the other side), its own lists after the others in the same block, the arena's cells mirrored to match
     # (after the others in each 'ae'). Not over an arena of several colours (pictures of its own there).
     # A map with frames (the plane): the lists for all its frames, the tiles for each.
-    flips = (0, 1) if NF == 1 else (0,)
+    flips = (0, 1) if NF == 1 and not end else (0,)
     share = NF == 1 and not dyn
     seqs = {}
     rmps = [{l: remap(l, P) for l in lines} for P in range(NP)]

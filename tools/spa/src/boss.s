@@ -1079,8 +1079,8 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
             bit 1, a
             ret z
             ld a, [bw_pal]                  ; (the level's palettes back only with the flip that
-            cp 3                            ;   takes the boss away)
-            jr nz, .pg
+            cp 3                            ;   takes the boss away; 4: the boss's with its first picture's flip)
+            jr c, .pg
             ld a, c
             and a
             ret z
@@ -1300,7 +1300,9 @@ rw_tri:     push hl
             ld a, [hl+]
             ld e, a
             ld d, [hl]
-            ldh a, [fd_lv]                  ; each component 2 n less (at least 0)
+            ldh a, [fd_lv]                  ; each component 2 n less (at least 0); $10 + n: red 2 n more, $20 + n: all
+            cp $10                          ;   2 n more (bend.s)
+            jp nc, rw_add
             add a, a
             ld b, a
             ld a, e                         ; red
@@ -1342,6 +1344,72 @@ rw_tri:     push hl
             or l
             ld d, a
             ld a, b
+            and $E0
+            or c
+            pop hl
+            ld [hl+], a
+            ld [hl], d
+            inc hl
+            ld d, h
+            ld e, l
+            pop bc
+            pop hl
+            ret
+
+; (rw_tri, its registers) DE the colour at fd_lv $10 + n or $20 + n -> the event, back to rw_tri's caller
+rw_add:     ld c, a
+            and $0F
+            add a, a
+            ld b, a                         ; B = 2 n
+            bit 5, c
+            push af
+            ld a, e
+            and $1F
+            add a, b
+            cp 32
+            jr c, .r
+            ld a, 31
+.r:         ld c, a
+            pop af
+            jr z, .w                        ; (red alone)
+            ld a, d                         ; green
+            and 3
+            ld h, a
+            ld a, e
+            and $E0
+            or h
+            rlca
+            rlca
+            rlca
+            and $1F
+            add a, b
+            cp 32
+            jr c, .g
+            ld a, 31
+.g:         ld h, a
+            ld a, d                         ; blue
+            rrca
+            rrca
+            and $1F
+            add a, b
+            cp 32
+            jr c, .b
+            ld a, 31
+.b:         add a, a
+            add a, a
+            ld l, a
+            ld a, h
+            rrca
+            rrca
+            rrca
+            ld b, a
+            and 3
+            or l
+            ld d, a
+            ld a, b
+            and $E0
+            ld e, a
+.w:         ld a, e
             and $E0
             or c
             pop hl

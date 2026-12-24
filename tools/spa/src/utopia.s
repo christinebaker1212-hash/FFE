@@ -1233,9 +1233,9 @@ k6_arslt:   ld a, $0C
             and a
             ret z
             call k6_stand
-            ld a, 4
-            ld [lvl_state], a
-            jp obj_kill
+            ld hl, be_load                  ; (every Emerald: PreSuper, to come)
+            ld a, OBJ5B
+            jp obj_setprg
 
 ; ---- Eggman's face (Boss_Eggface), what the map covers of it left out
 k6v_init:   ld hl, eggface
@@ -1455,8 +1455,9 @@ k6_off:     call kset
             db $0D, $FF, $1A, 0, $1B, 0, $1C, 0, $1D, 0, $FF
             ld hl, k6_pfall
             call s4_prg
-k6_pfall:   ld hl, is_on_screen0
-            call kbb
+k6_pfall:   ld hl, sc_off32
+            ld a, OBJ2B
+            call far_call
             jp c, obj_kill
             call obj_addspd
             ld de, -$40
@@ -2266,8 +2267,9 @@ k6e_shk:    ld a, $3A                       ; (his place back for the move, then
             call s4_put
 .n:         call kset
             db $3D, 4, $3C, 4, $FF
-.o:         ld hl, is_on_screen0
-            call kbb
+.o:         ld hl, sc_off32
+            ld a, OBJ2B
+            call far_call
             ret nc
 k6e_done:   ld a, $0C
             call kcr
