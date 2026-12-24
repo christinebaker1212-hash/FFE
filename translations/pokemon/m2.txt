@@ -305,8 +305,8 @@
 わざマシン32　1500=Machine 32   1500
 わざマシン29　3500=Machine 29   3500
 わざマシン15　7500=Machine 15   7500
-バリヤード　　　3333=@Barrierd     3333
-イーブイ　　　　6666=@Eievui       6666
+バリヤード　　　3333=@Barriyard    3333
+イーブイ　　　　6666=@Eevee        6666
 ポリゴン　　　　9999=@Porygon      9999
 かくちょうカード=Expansion Card
 マップカード=Map Card
@@ -514,9 +514,9 @@
 ……メス=...Female
 ばんめ　　=_No.
 けってい　　やめる=Done       Quit
-　　　　100=@Casey         100
+ケーシィ　　　　　100=@Casey         100
 カラカラ　　　　　800=@Karakara      800
-ソーナンス　　　1500=@Sonans       1500
+ソーナンス　　　1500=@Sonansu      1500
 ポケモン　つうしん　クラブ=Pokémon Link Club
 モバイルセンター=Mobile Center
 でんわを　つかうとき=When Using the Phone
@@ -605,7 +605,7 @@
 おとなのおねえさん=Grown-up Lady
 ロケットだんいん=Rocket Gang Member
 せんせい=Teacher
-=Bikini Lady
+ビキニのおねえさん=Bikini Lady
 まいこはん=Maiko
 スキーヤー=Skier
 イタコ=Itako
@@ -752,3 +752,4 @@
 メガちょうせんする=Mega Challenge
 まえのへやに　ちょうせんする=Challenge Last Room
 ログインパスワードを　ほぞん/しました=The login password~has been kept
+だいすきクラブ=Lovers' Club

@@ -212,17 +212,16 @@ class Build:
     def strings(s): return []
     def layout(s):
         """write the texts and the engine into the new banks"""
-        first=s.first; eng=first; idx=first+1; tb=first+2
         nshort=len(s.texts); alltexts=s.texts+s.short
-        need=(idx+1+sum(map(len,alltexts))//0x3f00+2)*0x4000; size=0x8000
+        first=s.first; eng=first; idx=first+1; tb=first+2+(len(alltexts)>0x1400); assert len(alltexts)<=0x2800
+        need=(tb+sum(map(len,alltexts))//0x3f00+2)*0x4000; size=0x8000
         while size<need: size*=2
         if size>len(s.d): s.d+=bytes(size-len(s.d))
         s.size=len(s.d); index=bytearray(); bank=tb; pos=0
         for t in alltexts:
             if pos+len(t)>0x4000: bank+=1; pos=0
             o=bank*0x4000+pos; s.put(o,t,'text'); index+=bytes([(0x4000+pos)&255,(0x4000+pos)>>8,bank]); pos+=len(t)
-        s.put(idx*0x4000,index,'index'); s.last=bank
-        assert len(index)<=0x4000
+        s.put(idx*0x4000,index[:0x3c00],'index'); s.put((idx+1)*0x4000,index[0x3c00:],'index'); s.last=bank
         src=open(os.path.join(H,'engine.asm')).read()+s.engine_extra()
         D=dict(s.defs,ENGINEBANK=eng,INDEXBANK=idx,INDEX=0x4000,SHORTBASE=nshort,cT=cT,cU=cU,cV=cV,cW=cW,cSNL=0x24,cHYPHEN=enc.CODE['-'],
                cA=0x80,cE=0x84,cI=0x88,cO=0x8e,cUU=0x94)

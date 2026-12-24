@@ -147,7 +147,7 @@
 ミニリュウの　びんせん/かいたメールを　ポケモンに　もたせる=@Miniryu paper. Written mail is given to a Pokémon to hold.
 もたせた　ポケモンが　プリントされる/かいたメールを　ポケモンに　もたせる=The Pokémon that holds this mail is printed on it.
 ハートマークが　かわいい　びんせん/かいたメールを　ポケモンに　もたせる=Cute heart paper. Written mail is given to a Pokémon to hold.
-イーブイのシルエットの　びんせん/かいたメールを　ポケモンに　もたせる=@Eievui outlines. Written mail is given to a Pokémon to hold.
+イーブイのシルエットの　びんせん/かいたメールを　ポケモンに　もたせる=@Eevee outlines. Written mail is given to a Pokémon to hold.
 メタモンのシルエットの　びんせん/かいたメールを　ポケモンに　もたせる=@Metamon outlines. Written mail is given to a Pokémon to hold.
 きれいな　あおぞらの　びんせん/かいたメールを　ポケモンに　もたせる=Pretty blue sky. Written mail is given to a Pokémon to hold.
 ネイティの　びんせん/かいたメールを　ポケモンに　もたせる=@Naty paper. Written mail is given to a Pokémon to hold.
@@ -396,3 +396,4 @@
 コガネシティの　トレードコーナーで/つかえる　らしい=It seems it can be used at the Trade Corner in Kogane City.
 リズミカルな　パンチで　こうげき/てきを　こんらんさせることがある=Strikes with rhythmic punches. May confuse the enemy.
 てきが　さいごに　つかった　わざを/2ー6ターン　れんぞくで　ださせる=Makes the enemy use its last move 2-6 turns in a row.
+ながいシッポや　つるなどを/てきに　たたきつけて　こうげき=Strikes by slamming the enemy with a long tail, vines and so on.

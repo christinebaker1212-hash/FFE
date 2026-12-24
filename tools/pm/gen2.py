@@ -1,6 +1,6 @@
 """Gold, Silver, Crystal: addresses, tables, menus.  Addresses are those of Gold (Rev 1); the same
 code is looked up in the other versions."""
-import os,re,json
+import os,re,json,textwrap
 import build,sig,enc,textlib as T,asm,gen1,apply as A
 from build import *
 DAYS=('Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday')
@@ -165,14 +165,13 @@ FindDay:                ; the day of the week
         e=s.jstr(o)[1]; s.menuat(o,room or e-o,en)
     def rowsof(s,en):
         """wrapped rows of a text box: one or two rows keep the places of the original, three or four use every row from the one above"""
-        L=A.wrap(A.names(en,s.loc)); assert len(L)<=4 and max(map(len,L))<=18,(en,L)
-        L=[x.replace('/','÷') for x in L]
+        L=textwrap.wrap(A.names(en,s.loc).replace('/','÷'),18); assert len(L)<=4 and max(map(len,L))<=18,(en,L)
         return '~'+'/'.join(L) if len(L)<3 else '~'.join(L)
     def desc(s):
         """what items and moves do: two tables of pointers in bank 0B"""
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/desc.txt')) if l.strip() and l[0]!='#')
-        d=s.src; i=d.index(bytes.fromhex('3dff'),0x2c000) if 0 else None; n=0; seen=set()
-        for t,cnt in((0x2c02d,256),(0x2c000+s.w16(d.index(b'\xe5\x21',0x2dc00)+2 if 0 else s.movedesc())-0x4000,251)):
+        n=0; seen=set()
+        for t,cnt in((0x2c02d,255 if s.c else 256),(0x2c000+s.w16(s.movedesc())-0x4000,251)):
             for i in range(cnt):
                 o=0x2c000+s.w16(t+2*i)-0x4000
                 if o in seen: continue
@@ -189,7 +188,7 @@ FindDay:                ; the day of the week
         T2={int(h,16):r for r in json.load(open(PM('dex.json'))) for h in r['where'].get(s.game,[]) if r['kind']=='dex'}
         for p,c in rows:
             ja,e=s.jstr(p); num=s.src[e:e+3]; q=e+3; t=T2[q]; end=s.src[q:].index(b'\x5f' if b'\x5f' in s.src[q:q+80] else b'\x50')+q+1
-            new=s.token('words',c['en']+(' Pokémon' if 0 else ''))+b'\x50'+num
+            new=s.ref2(s.menu(c['en']),cU)+b'\x50'+num
             L=A.wrap(A.names(t['en'],s.loc)); assert len(L)<=7 and max(map(len,L))<=18,t
             new+=s.ref2(s.menu('~'.join(x.replace('/','÷') for x in L)),cU)+b'\x50'
             assert len(new)<=end-p; s.put(p,new+bytes(end-p-len(new)),'dex'); s.free(p+len(new),end-p-len(new)); n+=1
@@ -209,17 +208,42 @@ FindDay:                ; the day of the week
                 r=T.chars(d,q,s.C)
                 if not r or r[0]!=w: break
                 L.append((q,r[2])); q=r[2]
-            if len(L)==7: s.weekdays(o,L,T.chars(d,q,s.C)[0]=='ようび')
+            if len(L)==7: s.weekdays(o,L,(T.chars(d,q,s.C) or ' ')[0]=='ようび')
         rows=[r for r in json.load(open(PM('menus.json'))) if any(g in r['where'] for g in('gold','silver','crystal'))]
         for r in sorted(rows,key=lambda r:(-len(r['ja']),'bank' not in r)):       # long ones first: a string may end like a shorter one
             for h in r['where'].get(s.game,[]):
                 o=int(h,16); ja,e=s.jstr(o); en=r['en']
                 if any(i in s.owner for i in range(o,e)): continue
+                if e-o==2:
+                    if s.src[o] in s.oldwords or s.src[o]==0x36: continue     # the engine writes these; 36 is code
+                    if en!='_': s.moved(o,en); n+=1; continue
+                m=re.match(r'(@[A-Za-z-]+|Machine \d+) +(\d+)$',en)
+                if m: en=A.names(m[1],s.loc).ljust(11,'_')+m[2].rjust(4,'_')       # prizes: names and prices
                 s.menuat(o,e-o,en if en!='_' else ' '); n+=1
         s.log.append('%d words of menus'%n)
+    def moved(s,o,en):
+        """a string of one letter: the code that draws it gets another one"""
+        bank=o&~0x3fff; a=o&0x3fff|(0x4000 if bank else 0); q=[bank+m.start() for m in re.finditer(re.escape(bytes([0x11,a&255,a>>8])),s.src[bank:bank+0x4000])]; assert len(q)==1,(hex(o),en,q)
+        t=s.shortref(s.menu(en))+b'\x50'; z=s.alloc(o>>14,3); s.put(z,t,'word'); a=z&0x3fff|(0x4000 if bank else 0); s.put(q[0]+1,bytes([a&255,a>>8]),'word')
     def weekdays(s,o,L,suffix):
-        """seven words with か and ど of one letter: the list gets short forms of three letters where the room allows it"""
-        s.dayat=getattr(s,'dayat',[])+[(o,suffix)]
+        """the seven days: a list with the word for day behind it (drawn by code), or strings that are copied into a text"""
+        d=s.src; en=DAYS; bank=o&~0x3fff; adr=lambda x: x&0x3fff|(0x4000 if bank else 0); w=lambda v: bytes([v&255,v>>8])
+        if suffix:
+            t=b''.join(s.shortref(s.menu(x))+b'\x50' for x in en); assert len(t)==21; end=L[-1][1]; e=s.jstr(end)[1]
+            s.put(o,t+b'\x50'+bytes(e-o-22),'days')
+            q=[bank+m.start() for m in re.finditer(re.escape(b'\x11'+w(adr(end))),d[bank:bank+0x4000])]; assert len(q)==1; s.put(q[0]+1,w(adr(o+21)),'days')
+            q=[bank+m.start() for m in re.finditer(re.escape(b''.join(w(adr(a)) for a,_ in L)),d[bank:bank+0x4000])]
+            for x in q: s.put(x,b''.join(w(adr(o+3*i)) for i in range(7)),'days')
+            s.log.append('days of the week at %x: %s'%(o,'list of pointers' if q else 'strings in a row'))
+        else:
+            room=L[-1][1]-o; t=b''; at=[]
+            for i,x in enumerate(en):
+                k=s.token('words',x)+b'\x50'
+                if len(t)+3<=room: at.append(o+len(t)); t+=k
+                else: z=s.alloc(o>>14,3); s.put(z,k,'day'); at.append(z)
+            s.put(o,t+bytes(room-len(t)),'days')
+            for (a,_),z in zip(L,at):
+                q=[bank+m.start() for m in re.finditer(re.escape(b'\x44'+w(adr(a))+b'\0\x90'),d[bank:bank+0x4000])]; assert len(q)==1,(hex(a),q); s.put(q[0]+1,w(adr(z)),'days')
     def easychat(s):
         if not s.c: return
         D=dict(l.rstrip('\n').split('=',1) for l in open(PM('../../translations/pokemon/easychat.txt')) if l.strip() and l[0]!='#' or l[:2] in('==',))
@@ -240,11 +264,15 @@ FindDay:                ; the day of the week
                     for i,x in enumerate(rows): x=x[:w].ljust(w); s.put(q+i*w,enc.plain(x),'keyboard')
             s.log.append('keyboards at '+' '.join(hex(x) for x in r))
     def credits(s):
-        d=s.src; n=0
-        for r in(0x87da7,):
-            for ja,en in s.D['staff'].items():
-                for o in s.lookfor(ja,0,None):
-                    if not any(i in s.owner for i in range(o,o+2)) and (0x84000<=o<0x88000 or 0x108000<=o<0x10c000): s.strat(o,en); n+=1
+        """the staff roll: the game draws names in column 7 and headings in column 3; here every line starts in column 0 and is centred"""
+        d=s.src; m=re.search(rb'(?s)\x21(..)\x19\x19\x2a\x56\x5f\xf1\xfe(.)\x28.\xfe.\x38.\x21(..)\x18.\x21..\x18.\x21(..)',d); n=m[2][0]; bank=m.start()&~0x3fff
+        for i in(3,4): assert m[i][0] in(0x1b,0x1f); s.put(m.start(i),b'\x18','column of the staff roll')
+        t=bank+(s.w16(m.start(1))&0x3fff)
+        for i in range(n):
+            o=bank+(s.w16(t+2*i)&0x3fff); ja,e=s.jstr(o); en=s.D['staff'][ja]; L=re.split('([~/])',en)
+            if 'Staff' in en and len(L)>1: w=(20-max(map(len,L)))//2; L=[x if x in '/~' else '_'*w+x for x in L]
+            else: L=[x if x in '/~' else '_'*((20-len(x))//2)+x for x in L]
+            assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
         s.home(); s.names(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.menus()

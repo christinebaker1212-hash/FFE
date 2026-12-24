@@ -168,14 +168,22 @@ LookUp:                 ; bc = text number -> hl = address, c = bank; keeps de a
   push de
   ldh a,[hTB]
   push af
+  ld a,INDEXBANK
+  ldh [hTB],a
+  ld a,b                ; the index has 5120 entries to a bank
+  sub $14
+  jr c,.f
+  ld b,a
+  ldh a,[hTB]
+  inc a
+  ldh [hTB],a
+.f:
   ld h,b
   ld l,c
   add hl,hl
   add hl,bc
   ld bc,INDEX
   add hl,bc
-  ld a,INDEXBANK
-  ldh [hTB],a
   ld d,h
   ld e,l
   call Fetch

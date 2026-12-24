@@ -443,7 +443,7 @@
 おおはら　たかお=Takao Ohara
 いとう　ゆういちろう=Yuichiro Ito
 しみず　たかお=Takao Shimizu
-きかくかいはつぶ=Planning & Development
+きかくかいはつぶ=Planning and~Development Dept.
 なかむら　けいた=Keita Nakamura
 うえむら　ひろたか=Hirotaka Uemura
 たむら　ひろあき=Hiroaki Tamura
@@ -469,10 +469,10 @@
 エグゼクティブ　ディレクター=Executive Director
 ポケモン　アニメーション=Pokémon Animation
 ずかん　テキスト=Encyclopedia Text
-モバイルプロジェクト　リーダー=Mobile Project Leader
-モバイル　システムアドバイザー=Mobile System Advisor
-モバイルスタジアム　ディレクター=Mobile Stadium Director
+モバイルプロジェクト　リーダー=Mobile Project~Leader
+モバイル　システムアドバイザー=Mobile System~Advisor
+モバイルスタジアム　ディレクター=Mobile Stadium~Director
 コーディネーター=Coordinator
-ポケットモンスター/　　　　　　きんバージョン/　　　　スタッフ=Pocket Monsters~____Gold Version~________Staff
-ポケットモンスター/　　　　　　ぎんバージョン/　　　　スタッフ=Pocket Monsters~___Silver Version~________Staff
-ポケットモンスター/　　クリスタル　バージョン/　　　　スタッフ=Pocket Monsters~__Crystal Version~________Staff
+ポケットモンスター/　　　　　　きんバージョン/　　　　スタッフ=Pocket Monsters/____Gold Version/________Staff
+ポケットモンスター/　　　　　　ぎんバージョン/　　　　スタッフ=Pocket Monsters/___Silver Version/________Staff
+ポケットモンスター/　　クリスタル　バージョン/　　　　スタッフ=Pocket Monsters/__Crystal Version/________Staff
