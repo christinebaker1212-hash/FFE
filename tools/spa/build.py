@@ -115,7 +115,7 @@ def cached(name, rom, fn):
     import hashlib
     import pickle
     h = hashlib.sha1()
-    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_') + ('movie.py', 'ending.py') * name.startswith('mov'):
+    for f in ('sonic.py', 'rom.py', 'screens.py', 'convert.py') + ('puzzle.py',) * name.startswith('puz') + ('trial.py',) * name.startswith('tr_') + ('movie.py', 'ending.py') * name.startswith('mov') + ('chaos.py', 'results.py', 'boss.py') * (name == 'chaos'):
         h.update(open(os.path.join(HERE, f), 'rb').read())
     h.update(rom.b[:0x1000] + name.encode())
     cdir = os.path.join(ROOT, 'build', 'spa_cache')
@@ -1499,7 +1499,7 @@ def main():
             print('  crush places: %d blocks (bank %d)' % (n, hbk))
     csyms = {}
     if not only or first == chaos.LEVEL:            # Chaotic Space: its header bank; its title card's and the mech's
-        h, cards, tb, csyms = cached('chaos', rom, lambda: chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom)))
+        h, cards, tb, low, csyms = cached('chaos', rom, lambda: chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom)))
         h = bytearray(h)                            #   tiles' banks
         h[0x52], h[0x54], h[0x58] = CARDB, hb - 256, 0xFF
         assert list(cards) == [0]
@@ -1510,8 +1510,19 @@ def main():
         csyms['CS_TB'] = hb + 1 - 256
         hdr_banks.append(nxt)
         nxt, hb = nxt + 1, hb + 1 + len(tb)
+        csyms['CS_LB'] = nxt                        # (its end's tiles)
+        for k, d in enumerate(low):
+            lb[nxt + k] = bytes(d)
+        nxt += len(low)
+        if only:                                    # (the act results' numbers: the full game has other levels')
+            lb[hb] = results.bare(rom, chaos.LEVEL)
+            h[0x55] = hb - 256
+            hb += 1
+        else:
+            h[0x55] = lb[hdr_banks[0]][0x55]
+            assert h[0x55] != 0xFF
     else:
-        csyms = chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom))[3] | {'CS_TB': 0}
+        csyms = chaos.build(rom, screens.PAL_BLEND, sonic.obj_palettes(rom))[-1] | {'CS_TB': 0, 'CS_LB': 0}
     bgc = bytearray(2 * 14)                         # bank 2 BGC_TAB: the levels' palette cycles (bgc.s): a word
     for n, hbk in enumerate(hdr_banks):             #   a level (0: none) -> the count, the cycles' addresses, the
         h = lb[hbk]                                 #   cycles as in the level's header
@@ -1537,7 +1548,7 @@ def main():
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(cond(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1701,7 +1712,8 @@ def main():
     assert 0xCC00 + L['ssram_end'] - L['ssram'] <= L['SSV'], 'the special stage\'s interrupt routines (ss.s ssram, ' \
         'copied to $CC00) reach its variables at $%04X' % L['SSV']
     assert L['hc_stub_end'] - L['hc_stub'] <= 0x7E, 'scr.s hc_stub reaches sv_code / tc_on at SCRW + $FE'
-    assert L['cs_rnx0'] - L['cs_ram'] == 20 and L['cs_ram_end'] - L['cs_ram'] <= 64, 'chaos.s cs_ram, CS_RNX'
+    assert L['cs_rnx0'] - L['cs_ram'] == 28 and L['cs_ram_end'] - L['cs_ram'] <= 64, 'chaos.s cs_ram, CS_RNX %d %d' % (L['cs_rnx0'] - L['cs_ram'], L['cs_ram_end'] - L['cs_ram'])
+    assert 0xD3A0 + L['ce_ram_end'] - L['ce_ram'] <= 0xD460, 'csend.s ce_ram'
     assert L['sr_v1'] <= 0xCC80 and 0xCD00 + L['sr_isr_end'] - L['sr_isr'] <= L['SSV'], 'ssr.s RAM'   # (SRP, SR_ISR)
     code = sorted((int(n[4:], 16), a, r.label_bank[n]) for n, a in r.labels.items()
                   if re.match(r'^ngp_[0-9A-F]{6}$', n))

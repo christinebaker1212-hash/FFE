@@ -1451,7 +1451,33 @@ rs_sbp:     ld a, [RS_SB + 1]
 ; interrupt) -> A = 1, else 0
 rs_setup:   ld a, 2
             ldh [rSVBK], a
+            ld a, [P_3C]                    ; (Chaotic Space's: the words chaos.s's, the numbers csend.s's; no pictures, no
+            cp K6P_CS                       ;   interrupts)
+            jr c, .nc
             xor a
+            ld [RS_PV], a
+            ld [RS_DGA], a
+            ld [RS_DGB], a
+            ld [RS_DRW], a
+            ld a, low(RS_DGA)
+            ld [RS_DGL], a
+            ld [RS_DGW], a
+            ld hl, RS_DT                    ; (the tiles 128-147 of VRAM bank 1)
+            ld a, 128
+.cd:        ld [hl+], a
+            add a, 2
+            cp 148
+            jr nz, .cd
+            ld b, 10
+            ld a, 8
+.ce:        ld [hl+], a
+            dec b
+            jr nz, .ce
+            ld a, 4
+            ldh [rSVBK], a
+            xor a
+            ret
+.nc:        xor a
             ld [RS_ON], a
             ld [RS_CNT], a
             ld [RS_PIC], a

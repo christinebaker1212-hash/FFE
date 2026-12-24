@@ -238,4 +238,21 @@ K6P_LU     = 20                     ;   the opening: LUWaitStart, LURunIn, LUSlo
 ; Chaotic Space (chaos.s), WRAM 7: its code (at the compositor's place), the line interrupts' records
 CS_RAM     = $D360
 CS_EV      = $DD00
-CS_RNX     = CS_RAM + 20              ; (cs_rnx0 in it: checked by build.py)
+CS_RNX     = CS_RAM + 28              ; (cs_rnx0 in it: checked by build.py)
+; Chaotic Space's end (csend.s, chaos.s ce_build)
+RED_ID     = $15D                   ; (the explosions' second palette)
+CE_LF      = $D600                  ; (WRAM 2) the entries before the objects' sprites: a count, then y, y between, x
+CE_LB      = $D680                  ;   between, x, tile, attributes; those after them
+CE_TUP     = $D3A0                  ; (WRAM 7: chaos.s's own code before it)
+CE_SP      = $D760
+CE_LT      = $D768
+ce_bk      = $D770
+ce_nf      = $D771
+ce_ne      = $D772
+ce_ea      = $D773
+ce_ti      = $D775
+CE_SEG     = $D780                  ; (up to 7 of 8 bytes)
+CE_BUF     = $D460
+CE_LST     = $D6E0
+CE_SET0    = 160
+CE_SET1    = 208

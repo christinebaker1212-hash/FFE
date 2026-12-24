@@ -476,6 +476,8 @@ fd_vbl0:    ldh a, [rSVBK]
 .ws:        ldh a, [fd_lv]                  ; (bend.s's flicker, late: with the next picture instead)
             cp $10
             jr c, .ws1
+            cp $2F                          ; (all white: at once)
+            jr z, .ws1
             ldh a, [fd_f]
             set 1, a
             ldh [fd_f], a
@@ -787,7 +789,22 @@ dth_rq:     ld a, 4
 ; ---- the palette id at pa_id (oapi.s pal_son): one of Sonic's colours -> carry, A his GBC OBJ palette; else pa_id
 ; made the lowest id with the same colours, no carry (PAL_CANON, $7800: a word per id, build.py pal_canon)
 PAL_CANON  = $7800
-pal_canon:  ld a, [pa_id + 1]
+pal_canon:  ld a, [P_3C]                    ; (Chaotic Space's end: the explosions' red ones in OBJ palette 0, the lives',
+            cp K6P_CS                       ;   not shown there; csend.s ce_red)
+            jr c, .n
+            ld a, [pb_list + 7]             ; (cs_act)
+            and a
+            jr z, .n
+            ld a, [pa_id]
+            cp low(RED_ID)
+            jr nz, .n
+            ld a, [pa_id + 1]
+            cp high(RED_ID)
+            jr nz, .n
+            xor a
+            scf
+            ret
+.n:         ld a, [pa_id + 1]
             and 3
             ld h, a
             ld a, [pa_id]
@@ -808,13 +825,19 @@ pal_canon:  ld a, [pa_id + 1]
 .son:       ld a, e
             cp 2
             jr nz, .s
-            ld a, [wtr_lvl]                 ; (red, white and black: not Sonic's where the water turns his colours: their
-            ld l, a                         ;   lowest id's)
+            ld a, [P_3C]                    ; (red, white and black: not Sonic's where the water turns his colours or he
+            cp K6P_CS                       ;   is Super Sonic: their lowest id's)
+            jr nc, .own
+            ld a, [SUP_ON]
+            ld l, a
+            ld a, [wtr_lvl]
+            or l
+            ld l, a
             ld a, [wtr_lvl + 1]
             or l
             ld a, e
             jr z, .s
-            ld a, $20
+.own:       ld a, $20
             ld [pa_id], a
             xor a
             ld [pa_id + 1], a

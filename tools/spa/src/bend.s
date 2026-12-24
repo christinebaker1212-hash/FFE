@@ -427,6 +427,7 @@ kg_de:      call og16
 ; ---- SetGlobalFade at A: $10 + n red n of 15 more, $20 + n all components: the palettes kept (bgc.s FD_ORG; the
 ; object palettes as they are now: cf_tgt) -> FD_BUF, written in the next V-Blank; the compositor's row colours the
 ; same (boss.s rw_add)
+be_fadt:    ld a, b                         ; (from another bank)
 be_fade:    push af
             ld hl, cf_tgt
             ld a, 2

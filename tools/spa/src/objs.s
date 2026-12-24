@@ -1953,7 +1953,46 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             ldh a, [rLY]
             cp 130
             jr nc, .x
-            ld de, SPL_U                    ; the units: the objects' runs (Sonic's entries stay first, after
+            ld a, [P_3C]                    ; (Chaotic Space: Sonic is an object there, the first: his entries, in the
+            cp K6P_CS                       ;   palettes 1 and 2, stay first too)
+            jr c, .ns
+            ld h, high(OAMBUF)
+            ld a, [sp_se]
+            or 3
+            ld l, a
+            ld a, [pb_list + 61]            ; (chaos.s ce_md: the results' numbers, or the emeralds in front, before
+            and a                           ;   him: they stay; in the results he takes turns with himself)
+            jr z, .s1
+            ld c, a
+.s0:        bit 4, [hl]
+            jr nz, .s2
+            ld a, l
+            add a, 4
+            ld l, a
+            cp b
+            jr c, .s0
+            jr .se
+.s2:        dec c
+            jr z, .se
+.s1:        ld c, [hl]
+.so:        ld a, [hl]
+            and 7
+            dec a
+            cp 2
+            jr nc, .se
+            ld a, [hl]
+            xor c
+            and $10
+            jr nz, .se
+            ld a, l
+            add a, 4
+            ld l, a
+            cp b
+            jr c, .so
+.se:        ld a, l
+            and $FC
+            ld [sp_se], a
+.ns:        ld de, SPL_U                    ; the units: the objects' runs (Sonic's entries stay first, after
             ld a, [sp_se]                   ;   the HUD's: the NGPC has no line limit, so he is never the one cut)
             ld l, a
             ld h, high(OAMBUF)

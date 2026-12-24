@@ -643,7 +643,15 @@ def pack(rom, L, index, lvlobjlist):
     Q), P's BCPS and 4 colours, Q's; 1 the attributes' copy, 2 the HUD's bottom, $FF the end)); $4200 the
     states (10 bytes: tiles' bank, address, uploads, their pool numbers' address, cells' address, the level's
     cells back); then the lists (cells: P's new ones, Q's, the level's back: see below)"""
-    cam = end_camera(rom, L, lvlobjlist, index)
+    return make(rom, L, index, end_camera(rom, L, lvlobjlist, index), lvlobjlist)
+
+
+def bare(rom, index):
+    """an act without pictures: bank 0 alone"""
+    return make(rom, None, index, None, None)[0]
+
+
+def make(rom, L, index, cam, lvlobjlist):
     o = TCARD_PTS - ROM_BASE
     pl = p24(rom, o)
     digit_pid = dict(rom.pal_list(pl))[16 + NUM_PAL]

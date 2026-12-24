@@ -1129,8 +1129,11 @@ bw_tup:     ldh a, [bo_v]
             ld a, [bw_nt]
             and a
             jr z, .done
+            ld b, a
             ld a, 1
             ldh [rVBK], a
+            inc b                           ; ($FF: Chaotic Space's end, csend.s)
+            jp z, CE_TUP
             ld hl, D_VRAM
             ld a, [bw_set]
             and a

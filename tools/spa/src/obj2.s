@@ -1572,6 +1572,10 @@ pal_vbl:    ld a, [pal_dirty]
             and a
             ret z
             ld c, a
+            ldh a, [rLY]                    ; (a late step's: with the next one, not lost in the lines drawn)
+            sub 144
+            cp 8
+            ret nc
             xor a
             ld [pal_dirty], a
             ld hl, pal_buf

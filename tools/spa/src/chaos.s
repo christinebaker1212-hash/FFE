@@ -39,13 +39,15 @@ cs_goal    = CSV + 37               ; (2) the boss's +3C: the limit's goal
 cs_tgt     = CSV + 39               ; (2) its +3A
 cs_t       = CSV + 41               ; scratch (16)
 cs_ls      = CSV + 57               ; the level object's state's timer (2)
-cs_bob     = CSV + 59               ; the boss object
+cs_bob     = CSV + 59               ; the boss object; at the end the results' (csend.s)
+ce_md      = CSV + 61               ; what cs_build draws: 0 the mech, 1 the results' words, 3 Tails's plane
+ce_em      = CSV + 62               ; the emeralds called (cp_e10)
 ; WRAM 7: BOW + $20 the routines called with it mapped (cs_ram), the line interrupts' records (a page's first half: 8
 ; of 16 bytes: n, n x (BCPS, the colour), .., +15 the lines to the next), the colours they are made of (CS_EVD), the
 ; object palettes 1-3 to load
 CS_EVT     = $DD80
-CS_OBP     = $DDD0
-CS_OBD     = $DDE8                  ; (CS_OBP to be loaded)
+CS_OBP     = $DDD8
+CS_OBD     = $DDF0                  ; (CS_OBP to be loaded)
 ; WRAM 1 (the cells' tile cache elsewhere: this level has no cells): the mech's runs in the mirror (address, count), the
 ; map without it (with the fight's two background palettes)
 CS_SV      = $D000
@@ -196,7 +198,28 @@ cs_draw:    call cam_cells
             ldh [rSVBK], a
             ld hl, CS_ROWS                  ; 32 rows of (tile, attribute): 64 at a time
             ld de, MAPT
-.r:         push de
+            ld b, 128
+            call cs_rows
+            jr cs_drt
+; the end's rows 32-41 over the first ones (LvlCS_CopyMap)
+cs_rw2:     ldh a, [rSVBK]
+            push af
+            call bw_wait
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, CS_ROWS + 64 * 32
+            ld de, MAPT
+            ld b, 40
+            call cs_rows
+            ld a, 1
+            ld [map_dirty], a
+            pop af
+            ldh [rSVBK], a
+            ret
+; B x 8 cells from the level's bank at HL to the mirror at DE and the maps kept
+cs_rows:
+.r:         push bc
+            push de
             ld a, [lvl_bank]
             ld de, cs_t
             ld bc, 16
@@ -244,10 +267,11 @@ cs_draw:    call cam_cells
             dec b
             jr nz, .c
             pop hl
-            ld a, d
-            cp high(MAPT) + 4
+            pop bc
+            dec b
             jr nz, .r
-            ld hl, CS_TILES                 ; the tiles 0-: VRAM bank 0, $9000 (from 128 on $8800)
+            ret
+cs_drt:     ld hl, CS_TILES                 ; the tiles 0-: VRAM bank 0, $9000 (from 128 on $8800)
             ld b, 0
 .t:         push bc
             push hl
@@ -376,7 +400,9 @@ cs_view:    ld a, [cs_ovx]
             ret
 ; the level's own object from the play's start on
 cs_lobj:    call cs_view
-            ret
+            ld hl, ce_lobj                  ; (csend.s)
+            ld a, MOVB
+            jp far_call
 
 ; ---- CSRingCntdown: from the HUD on, a ring every 45 steps; none left: death 4 (Death_SuperOut)
 cs_rcnt:    ld a, [b6714]
@@ -438,7 +464,7 @@ cs_plr:     ld a, [death]
             call c_w
             jp hl
 cp_tab:     dw cp_wait, cp_in, cp_fly0, cp_fly, cp_dash0, cp_dash, cp_hurt0, cp_hurt, cp_knk0, cp_knk
-            dw cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop, cp_nop
+            dw cp_e0, cp_e1, cp_e2, cp_e3, cp_e4, cp_e5, cp_e6, cp_e7, cp_e8, cp_e9, cp_e10, cp_e11, cp_e12
             dw cp_out, cp_drop, cp_fall, cp_nop
 cp_nop:     ret
 ; LvlCS_Scroll: the left limit on to the right one, up to 12 a step, the player pushed along; then as far as the player
@@ -820,6 +846,175 @@ cp_draw:    ld a, [cs_act]
             xor a
             ld [cam_y + 1], a
             ret
+; ---- his end (Plr_CSEnd*): to his place beside the boss (FlyTo), the mech's fall waited for, a second, through the pod
+; (Dash), back to the middle (Drift), the results, down to the clouds (Sink), the plane, on it as Sonic (Land), the
+; emeralds
+cp_e0:      ld a, 1
+            ld [cs_an], a
+            call cp_nx
+cp_e1:      call .d
+            call o_atan
+            ld de, $200
+            call cp_spd
+            call cp_add
+            call cp_frame
+            call .d
+            call .a
+            ret nz
+            ld h, d
+            ld l, e
+            call .a
+            ret nz
+            ld a, 2
+            ld [cs_act], a
+            jr cp_nx
+; HL, DE = the way to (the boss's X - $40, its Y + 4)
+.d:         ld hl, P_Y
+            call c_w
+            ld a, $D0
+            sub l
+            ld e, a
+            ld a, 0
+            sbc h
+            ld d, a
+            ld a, [cs_tgt]
+            ld hl, P_X
+            sub [hl]
+            ld c, a
+            inc hl
+            ld a, [cs_tgt + 1]
+            sbc [hl]
+            ld h, a
+            ld l, c
+            ld bc, -$40
+            add hl, bc
+            ret
+.a:         inc hl                          ; -2 <= HL <= 2 -> Z
+            inc hl
+            ld a, h
+            and a
+            ret nz
+            ld a, l
+            cp 5
+            jr nc, .a1
+            xor a
+            ret
+.a1:        or 1
+            ret
+cp_e2:      call cp_frame
+            ld a, 3
+            call cp_act
+            ret nz
+            ld a, $3C
+            ld [P_FRM], a
+            jr cp_nx
+cp_e3:      call cp_frame
+            ld hl, P_FRM
+            dec [hl]
+            ret nz
+            xor a
+            ld [cs_fol], a
+            ld [P_XSP], a
+            ld a, $0A
+            ld [P_XSP + 1], a
+cp_nx:      ld hl, cs_st
+            inc [hl]
+            ret
+cp_act:     ld hl, cs_act
+            cp [hl]
+            ret
+cp_e4:      call cp_addx
+            call cp_frame
+            ld hl, cs_tgt
+            call c_w
+            ld de, $20
+            add hl, de
+            ld d, h
+            ld e, l
+            ld hl, P_X
+            call c_w
+            call cps
+            ret c
+            ld a, $10
+            ld [cs_pf], a
+            ld a, 4
+            ld [cs_act], a
+            ld a, $80
+            ld [P_XSP], a
+            ld a, $FF
+            ld [P_XSP + 1], a
+            jr cp_nx
+cp_e5:      call cp_addx
+            call cp_frame
+            ld a, [P_X]
+            ld hl, cs_vx
+            sub [hl]
+            cp $51
+            ret nc
+            jr cp_nx
+cp_e6:      call cp_frame
+            ld a, 6
+            call cp_act
+            ret nz
+            xor a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld a, -$50
+            ld [P_YSP], a
+            ld a, $FF
+            ld [P_YSP + 1], a
+            jr cp_nx
+cp_e7:      call cp_add
+            call cp_frame
+            ld a, [P_Y + 1]
+            and a
+            ret nz
+            ld a, [P_Y]
+            cp $4D
+            ret nc
+            jr cp_nx
+cp_e8:      call cp_frame
+            ld a, 7
+            call cp_act
+            ret nz
+            jr cp_nx
+cp_e9:      ld a, 1                         ; Plr_NormalPal
+            call cs_opal
+            ld hl, $B4
+            call snd_play
+            ld a, 8
+            ld [cs_act], a
+            xor a
+            ld [cs_hid], a
+            ld [P_XSP], a
+            ld [P_XSP + 1], a
+            ld [P_YSP], a
+            ld [P_YSP + 1], a
+            ld a, 5
+            ld [cs_an], a
+            ld a, $14
+            ld [P_FRM], a
+            call cp_nx
+cp_e10:     call cp_draw
+            call cp_add
+            ld hl, P_FRM
+            dec [hl]
+            ret nz
+            ld hl, $2B3
+            call snd_play
+            ld hl, $26
+            call snd_play
+            ld a, 1
+            ld [ce_em], a
+            jr cp_nx
+cp_e11:     call cp_draw
+            ld a, 9
+            call cp_act
+            ret nz
+            ld a, 7
+            ld [cs_an], a
+            jp cp_nx
+cp_e12:     jp cp_draw
 ; Death_SuperOut, SuperDrop, SuperFall: Sonic's colours, falling faster and faster; past the screen a life is lost, he
 ; is thrown up and falls again (game.s: death_chk leaves him alone once dth_lost is set; dth_step's wait and fade)
 cp_out:     xor a
@@ -887,8 +1082,8 @@ cs_opal:    ld c, a
             inc e
             dec b
             jr nz, .c
-            ld a, 1
-            ld [CS_OBD], a
+            ld hl, CS_OBD
+            set 0, [hl]
             pop af
             ldh [rSVBK], a
             ret
@@ -1101,6 +1296,14 @@ cb_main:    ld a, [cs_hits]
             jr z, .f
 .dead:      ld a, 1
             ld [hud_gone], a
+            xor a
+            ld [cs_h42], a
+            inc a
+            ld [cs_pch], a
+            ld [cs_clr], a                  ; (no more rings counted down)
+            ld hl, cf_snap                  ; (the palettes read for the flash)
+            ld a, 2
+            call far_call
             ld hl, cb_beat
             jp c_prg
 .f:         call cb_drag
@@ -1169,7 +1372,377 @@ cb_p160:    ld a, [hl]
             ret nc
             inc [hl]
             ret
-cb_beat:    call cb_place
+; b7_Beaten: to its height, up to 4 px a step
+cb_beat:    ldh a, [fd_f]
+            and a
+            jr z, .k
+            xor a
+            ldh [fd_f], a
+            ld hl, cf_keep
+            ld a, 2
+            call far_call
+.k:         ld a, $16
+            call og16
+            ld a, $CC
+            sub l
+            ld e, a
+            ld a, 0
+            sbc h
+            ld d, a
+            bit 7, a
+            jr nz, .n
+            and a
+            jr nz, .p4
+            ld a, e
+            cp 5
+            jr c, .m
+.p4:        ld de, 4
+            jr .m
+.n:         ld a, e
+            cp low(-4)
+            jr nc, .m
+            ld e, low(-4)
+.m:         add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            call os16
+            call cb_place
+            ld a, [cs_by]
+            cp $CC
+            ret nz
+            ld hl, .st
+            jp c_prg
+; b7_EndStart: a white step; its children gone; the player on his way
+.st:        ld a, $2F
+            ld [cs_t], a
+            ld hl, ce_flash
+            ld a, MOVB
+            call far_call
+            call cb_place
+            ld hl, cs_bx
+            call c_w
+            ld a, l
+            ld [cs_tgt], a
+            ld a, h
+            ld [cs_tgt + 1], a
+            call ce_kidsf
+            ld a, CP_END0
+            ld [cs_st], a
+            ld a, 1
+            ld [cs_act], a
+            ld hl, .in
+            jp c_prg
+; b7_EndInit: the mech's plane alone (cb_body), Eggman's pod (this object), its part
+.in:        xor a                           ; (its flames' fixed palettes)
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            ld bc, $0000                    ; (the palettes back)
+            ld d, 4
+            ld hl, cf_lvl
+            ld a, 2
+            call far_call
+            xor a
+            call cs_opal
+            ld hl, ce_red
+            ld a, MOVB
+            call far_call
+            ld a, 1
+            ld [cs_pch], a
+            ld hl, cb_part
+            call c_new
+            ld hl, cb_body
+            call c_new
+            ld hl, cb_cyc
+            call c_new
+            call c_set
+            db $14, 0, $38, 0, $39, 0, $FF
+            ld hl, $1D3
+            xor a
+            call c_pal
+            ld hl, $1D2
+            ld a, 1
+            call c_pal
+            ld hl, $25B2
+            call c_scr
+            ld hl, .wt
+            call c_prg
+.wt:        call cb_drag                    ; b7_EndWait
+            call ce_vis
+            call o_anim
+            ld a, [cs_act]
+            cp 4
+            ret nz
+            ld hl, $25CA
+            call c_scr
+            ld de, $180
+            ld a, $A0
+            call c_spd
+            ld hl, ce_exp
+            call c_new
+            ld hl, .fl
+            jp c_prg
+.fl:        call obj_addspd                 ; b7_EndFall: shaken by a pixel
+            ld a, $12
+            call og16
+            push hl
+            ld a, $16
+            call og16
+            push hl
+            ld bc, $3812
+            call .sh
+            ld bc, $3916
+            call .sh
+            call o_anim
+            pop de
+            push de
+            ld a, $16
+            call os16
+            pop hl
+            pop de
+            push hl
+            ld a, $12
+            call os16
+            pop hl
+            ld a, h
+            and a
+            ret nz
+            ld a, l
+            cp $50
+            ret nc
+            ld a, 5
+            ld [cs_act], a
+            call ce_kidsf
+            jp obj_kill
+; the field B = -1 .. 1, the word C + it
+.sh:        push bc
+            ld hl, 3
+            call c_rnd
+            dec a
+            ld e, a
+            pop bc
+            push bc
+            ld a, b
+            call os8
+            pop bc
+            ld a, e
+            rla
+            sbc a, a
+            ld d, a
+            ld a, c
+            jp c_addw
+; b7_EndPart: with the pod, one behind it
+cb_part:    ld hl, $1ED
+            xor a
+            call c_pal
+            ld hl, $1E7
+            ld a, 1
+            call c_pal
+            call c_set
+            db $14, 0, $0E, 1, $FF
+            ld hl, $25A8
+            call c_scr
+            ld hl, .run
+            call c_prg
+.run:       call c_at
+            call c_cre
+            ld a, l
+            or $38
+            ld l, a
+            ld a, [hl+]
+            ld c, [hl]
+            push bc
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, $12
+            call c_addw
+            pop bc
+            ld a, c
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            ld a, $16
+            call c_addw
+            call ce_vis
+            jp o_anim
+; the pod behind the mech: not drawn before it has fallen a way (then ce_prio, csend.s)
+ce_vis:     ld a, [cs_by]
+            cp 188
+            ret nc
+            ld e, $10
+            ld a, $14
+            jp os8
+; b7_Body*: the mech's place; from the second action on it falls, exploding
+cb_body:    call c_at
+            ld hl, .wt
+            call c_prg
+.wt:        call cb_place
+            ld a, [cs_act]
+            cp 2
+            ret nz
+            ld hl, .f
+            jp c_prg
+.f:         ld hl, ce_exp
+            call c_new
+            ld de, $200
+            ld a, $A0
+            call c_spd
+            ld hl, .fl
+            call c_prg
+.fl:        call obj_addspd
+            ld a, $16
+            call og16
+            ld de, $4D
+            call cps
+            jp nc, cb_place
+            xor a
+            ld [cs_req], a
+            ld a, 3
+            ld [cs_act], a
+            call ce_kidsf
+            jp obj_kill
+; b7_Expl: every 8 steps an explosion at its maker's place (boss.s bo_expl's, in the flames' palette)
+ce_exp:     call c_set
+            db $0D, 1, $10, 1, $FF
+            ld hl, .run
+            call c_prg
+.run:       ld a, $10
+            call ozf
+            dec [hl]
+            ret nz
+            ld [hl], 8
+            call c_at
+            ld hl, ce_ex1
+            call c_new
+            ret c
+            ld a, $12
+            call ozf
+            ld a, e
+            or $12
+            ld e, a
+            ld b, 6
+.c:         ld a, [hl+]
+            ld [de], a
+            inc de
+            dec b
+            jr nz, .c
+            ld a, $0D
+            call ozf
+            ld a, e
+            and $80
+            or $0D
+            ld e, a
+            ld a, [hl]
+            ld [de], a
+            ld [hl], 4
+            ret
+ce_ex1:     ld a, $12
+            call .r
+            ld a, $16
+            call .r
+            call c_set
+            db $14, $18, $0E, $64, $0F, $10, $FF
+            call c_fix1
+            ld hl, $0BCE                    ; (AniScr_3A0BCE)
+            ld b, $3A
+            call o_script
+            ld a, $0D
+            call og8
+            cp 1
+            jr z, .snd
+            call rng_next
+            ld a, l
+            and $22
+            jr nz, .s
+.snd:       ld hl, $8A
+            call snd_play
+.s:         ld hl, .run
+            call c_prg
+.run:       call o_anim
+            ret nc
+            jp obj_kill
+.r:         push af                         ; the word A + -16 .. 15
+            ld hl, 32
+            call c_rnd
+            sub $10
+            ld e, a
+            rla
+            sbc a, a
+            ld d, a
+            pop af
+            jp c_addw
+; KillChildObjs: the objects this one made and theirs
+ce_kidsf:   ldh a, [oz]
+            ld e, a
+            ldh a, [oz + 1]
+            ld d, a
+ce_kids:    ld hl, OBJS
+            ld b, NOBJ
+.l:         ld a, [hl+]
+            or [hl]
+            dec hl
+            jr z, .n
+            push hl
+            ld a, l
+            or $08
+            ld l, a
+            ld a, [hl+]
+            and $80
+            cp e
+            ld a, [hl]
+            pop hl
+            jr nz, .n
+            cp d
+            jr nz, .n
+            ld a, l                         ; (not itself)
+            cp e
+            jr nz, .k
+            ld a, h
+            cp d
+            jr z, .n
+.k:         push bc
+            push de
+            push hl
+            ld d, h
+            ld e, l
+            call ce_kids
+            pop hl
+            push hl
+            ldh a, [oz]
+            ld e, a
+            ldh a, [oz + 1]
+            ld d, a
+            push de
+            ld a, l
+            ldh [oz], a
+            ld a, h
+            ldh [oz + 1], a
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            pop de
+            ld a, e
+            ldh [oz], a
+            ld a, d
+            ldh [oz + 1], a
+            pop hl
+            xor a
+            ld [hl+], a
+            ld [hl-], a
+            pop de
+            pop bc
+.n:         ld a, l
+            add a, $80
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         dec b
+            jr nz, .l
             ret
 ; its X speed DE (0: cb_stop)
 cb_stop:    ld de, 0
@@ -2022,10 +2595,15 @@ cs_evd:     incbin_bytes CS_EVD
 ; the code in WRAM 7 (copied there: only relative jumps inside)
 cs_ram:     ldh a, [cur_rb]                 ; (main.s bo_step's BOW_BUILD)
             push af
+            ldh a, [hbank]
+            push af
             ld a, CHAOSB
+            ldh [hbank], a
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
             call cs_build
+            pop af
+            ldh [hbank], a
             pop af
             ldh [cur_rb], a
             ld [MBC5_BANKL], a
@@ -2053,12 +2631,17 @@ cs_ram_end:
 
 ; the step's picture (WRAM 7 mapped): the mech's cells for its place into the map mirror, over the space's; its tiles go
 ; up in the next V-Blank (boss.s bw_tup)
-cs_build:   call cs_fade
+cs_build:   ld a, [ce_md]
+            and a
+            call z, cs_fade
             ldh a, [bo_v]                   ; (the last step's tiles not up yet; the copy in flight shown only at the
             bit 3, a                        ;   step's V-Blank: this step's made the next)
             ret nz
             call cs_skip
             ret c
+            ld a, [ce_md]
+            and a
+            jp nz, ce_build
             ld a, [cs_req]
             and a
             jr nz, .on
@@ -2106,7 +2689,7 @@ cs_build:   call cs_fade
             ld a, l
             and 7
             ld c, a                         ; C: the X offset
-            call .d8
+            call cs_d8
             ld [cs_t + 0], a                ; +0 the screen column (signed)
             ld a, [cam_y]
             and 7
@@ -2123,20 +2706,9 @@ cs_build:   call cs_fade
             add a, a
             or c
             ld c, a                         ; C: the offsets' number
-            call .d8
+            call cs_d8
             ld [cs_t + 1], a                ; +1 the screen row
-            ld a, [cam_x]
-            rrca
-            rrca
-            rrca
-            and 31
-            ld [cs_t + 2], a                ; +2 the map's column at the screen's left, +3 the row at its top
-            ld a, [cam_y]
-            rrca
-            rrca
-            rrca
-            and 31
-            ld [cs_t + 3], a
+            call cs_cell
             ld l, c                         ; CS_TAB + 5 n: the list, the tiles
             ld h, 0
             ld d, h
@@ -2198,10 +2770,49 @@ cs_build:   call cs_fade
             ldh [rSVBK], a
             xor a
             ld [cs_t + 6], a                ; (CS_SV's end)
-; the runs: row, column, count, attributes
+            call cs_runs
+            ld a, [cs_act]
+            cp 2
+            ld hl, ce_prio
+            ld a, MOVB
+            call z, far_call
+cs_bend:    ld a, [cs_t + 6]
+            ld [cs_np], a
+            ld a, 7
+            ldh [rSVBK], a
+            ld hl, bo_v                     ; (the tiles due: before the copy is shown)
+            set 3, [hl]
+            ld a, 1
+            ld [map_dirty], a
+            ret
+; the screen's cell of the camera: cs_t + 2, + 3
+cs_cell:    ld a, [cam_x]
+            rrca
+            rrca
+            rrca
+            and 31
+            ld [cs_t + 2], a                ; +2 the map's column at the screen's left, +3 the row at its top
+            ld a, [cam_y]
+            rrca
+            rrca
+            rrca
+            and 31
+            ld [cs_t + 3], a
+            ret
+; HL >> 3 -> A
+cs_d8:      sra h
+            rr l
+            sra h
+            rr l
+            sra h
+            rr l
+            ld a, l
+            ret
+; the runs at HL: row, column, count, attributes; $FF. C the first tile
+cs_runs:
 .l:         ld a, [hl+]
             cp $FF
-            jp z, .end
+            ret z
             ld b, a
             ld a, [cs_t + 1]
             add a, b
@@ -2323,24 +2934,220 @@ cs_build:   call cs_fade
             dec b
             jr nz, .c
             ret
-.end:       ld a, [cs_t + 6]
-            ld [cs_np], a
+; ---- the end's pictures (ce_md): the results' words, a list a band; Tails's plane (csend.s ce_plane). Their tiles go up
+; by CE_TUP's list (WRAM 7: count, bank (2), source (2), place (2), 0; count 0 the end)
+ce_build:   dec a
+            jr nz, .pl
+            call bw_wait
+            call cs_rest
+            ld hl, CE_SEG
+            ld a, [cs_on]
+            and a
+            jr nz, .r
+            inc a                           ; the first picture: the palettes, the lines' colours, the numbers' tiles
+            ld [cs_on], a
+            call cs_attf
+            ld hl, cs_xpal
+            ld de, BW_PC
+            ld bc, 32
+            ld a, MOVB
+            call bo_bcopy
+            ld hl, cs_xev
+            ld de, CS_EV
+            ld bc, 96
+            ld a, MOVB
+            call bo_bcopy
+            ld a, 4
+            ld [bw_pal], a
+            ld hl, bo_v
+            set 1, [hl]
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_RB]
+            ld b, a
             ld a, 7
             ldh [rSVBK], a
-            ld hl, bo_v                     ; (the tiles due: before the copy is shown)
-            set 3, [hl]
+            ld hl, CE_SEG
+            ld a, 20
+            ld [hl+], a
+            ld a, b
+            ld [hl+], a
             ld a, 1
-            ld [map_dirty], a
-            ret
-; HL >> 3 -> A
-.d8:        sra h
-            rr l
-            sra h
-            rr l
-            sra h
-            rr l
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld a, $44
+            ld [hl+], a
+            xor a
+            ld [hl+], a
+            ld a, $88
+            ld [hl+], a
+            inc l
+.r:         ld a, l
+            ld [cs_t + 7], a                ; +7 the list's end
+            call cs_cell
+            ld a, [bw_set]
+            xor 1
+            ld [bw_set], a
+            ld c, CS_X0
+            jr z, .s0
+            ld c, (CS_X0 + CS_XMAX) & 255
+.s0:        xor a
+            ld [cs_t + 6], a
+            ld [cs_t + 1], a
+            ld b, 0                         ; B: the band
+.b:         push bc
+            ld a, b                         ; its X: -X, from 116 on 256 - X
+            add a, a
+            add a, a
+            add a, low(RS_BAND + 3)
+            ld l, a
+            ld h, high(RS_BAND)
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [hl]
+            ld h, 0
+            cp 116
+            jr nc, .o
+            and a
+            jr z, .o
+            dec h
+.o:         cpl
+            inc a
+            ld l, a
+            ld a, [cam_x]
+            and 7
+            ld e, a
+            ld d, 0
+            add hl, de
             ld a, l
+            and 7
+            ld c, a
+            call cs_d8
+            ld [cs_t], a
+            ld a, c                         ; CS_XTAB + 5 (5 o + band)
+            add a, a
+            add a, a
+            add a, c
+            add a, b
+            ld c, a
+            add a, a
+            add a, a
+            add a, c
+            add a, low(cs_xtab)
+            ld l, a
+            ld a, high(cs_xtab)
+            adc a, 0
+            ld h, a
+            ld a, [hl+]
+            add a, low(cs_xlst)
+            ld e, a
+            ld a, [hl+]
+            adc a, high(cs_xlst)
+            ld d, a
+            pop bc
+            push bc
+            push de
+            ld a, 7
+            ldh [rSVBK], a
+            ld a, [cs_t + 7]                ; its tiles
+            ld e, a
+            ld d, high(CE_SEG)
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, CS_LB
+            ld [de], a
+            inc e
+            xor a
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl]
+            ld [de], a
+            inc e
+            call ce_adr
+            ld a, l
+            ld [de], a
+            inc e
+            ld a, h
+            ld [de], a
+            inc e
+            inc e
+            ld a, e
+            ld [cs_t + 7], a
+            ld a, 1
+            ldh [rSVBK], a
+            pop hl
+            call cs_runs
+            ld a, c
+            pop bc
+            ld c, a
+            inc b
+            ld a, b
+            cp 5
+            jr nz, .b
+.e:         ld a, 7
+            ldh [rSVBK], a
+            ld a, [cs_t + 7]
+            ld l, a
+            ld h, high(CE_SEG)
+            ld [hl], 0
+            ld a, low(CE_SEG)
+            ld [CE_SP], a
+            ld a, $FF
+            ld [bw_nt], a
+            jp cs_bend
+.pl:        call bw_wait
+            call cs_rest
+            ld a, [cs_on]
+            cp 2
+            jr z, .p1
+            ld a, 2                         ; the plane's first picture (here only clouds are left on the screen: two
+            ld [cs_on], a                   ;   palettes for all of them)
+            call cs_attf
+            ld hl, cs_btop
+            ld de, CS_EVT
+            ld bc, 12
+            ld a, MOVB
+            call bo_bcopy
+            ld hl, cs_ppal
+            ld de, BW_PC
+            ld bc, 48
+            ld a, MOVB
+            call bo_bcopy
+            ld a, 4
+            ld [bw_pal], a
+            ld hl, bo_v
+            set 1, [hl]
+.p1:        call cs_cell
+            ld a, [bw_set]
+            xor 1
+            ld [bw_set], a
+            ld hl, ce_plane
+            ld a, MOVB
+            call far_call
+            jr .e
+; tile C of VRAM bank 1 -> HL its address
+ce_adr:     ld a, c
+            swap a
+            ld l, a
+            and $0F
+            ld h, a
+            ld a, l
+            and $F0
+            ld l, a
+            ld a, h
+            bit 3, a
+            jr nz, .h
+            or $10
+.h:         or $80
+            ld h, a
             ret
+cs_xtab:    incbin_bytes CS_XTAB
+cs_xlst:    incbin_bytes CS_XLST
 ; the mech's runs out of the mirror (the map without it: with bit 4 of the address' high byte on)
 cs_rest:    ld a, 1
             ldh [rSVBK], a
@@ -2477,9 +3284,18 @@ cs_fade:    ldh a, [fd_f]
             jp cs_evb
 ; C colours HL -> DE, level B (each component - 2 B, at least 0)
 .n:         push bc
-            ld a, b
+            ld a, b                         ; ($20 + n: brighter)
+            bit 5, a
+            jr z, .dk
+            and 15
             add a, a
+            cpl
+            inc a
+            ld b, a
+            jr .d
+.dk:        add a, a
             ld b, a                         ; B: off each component
+.d:
             ld a, [hl+]
             ld c, a
             and 31
@@ -2535,13 +3351,21 @@ cs_fade:    ldh a, [fd_f]
             dec c
             jr nz, .n
             ret
-.s:         sub b
+.s:         bit 7, b
+            jr nz, .w
+            sub b
             ret nc
             xor a
+            ret
+.w:         sub b
+            cp 32
+            ret c
+            ld a, 31
             ret
 
 cs_tab:     incbin_bytes CS_TAB            ; per place in a cell (8 y + x): its list, its tiles' bank, address
 cs_lists:   incbin_bytes CS_LISTS
+chaos_end:
 
 section bank BOSSB, boss_end
 ; (boss.s bw_arm, WRAM 7 mapped; D_GCF 2) a picture's start: the bands' first colours, the first line interrupt. Not while
@@ -2557,7 +3381,14 @@ cs_arm:     ldh a, [bo_v]
             cp 3
             jr nz, .g
             ld b, 1                         ; (the mech's last picture still shown)
-.g:         ld hl, CS_EVT
+.g:         ld a, b                         ; (2, the plane: no lines; its fade has all the palettes)
+            cp 2
+            jr nz, .g1
+            ld b, 0
+            ldh a, [fd_f]
+            rla
+            jr c, .p
+.g1:        ld hl, CS_EVT
             ld c, low(rBCPS)
             ld a, $82
             call .c3
@@ -2598,12 +3429,19 @@ cs_arm:     ldh a, [bo_v]
             ldh a, [fd_f]
             rla
             jr c, .o
+            ld a, [CS_OBD]
+            ld c, a
             xor a
             ld [CS_OBD], a
             ld hl, CS_OBP
             ld a, $88
-            ldh [rOCPS], a
             ld b, 24
+            bit 1, c
+            jr z, .q0
+            ld l, low(CS_OBP - 8)           ; (bit 1: the palettes 0-3)
+            ld a, $80
+            ld b, 32
+.q0:        ldh [rOCPS], a
 .q:         ld a, [hl+]
             ldh [rOCPD], a
             dec b

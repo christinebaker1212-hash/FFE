@@ -341,9 +341,13 @@ spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's fr
 .hide:      ld a, e                         ; (Sonic's entries end: objs.s sp_ovf)
             ld [sp_se], a
             call mid_seg
+            ld b, low(CE_LF)
+            call cs_oamf
             ld a, 1
             ld [so_mid], a
             call spr_objs                   ; the objects' sprites
+            ld b, low(CE_LB)
+            call cs_oamf
             xor a
             ld [so_mid], a
             ld a, e                         ; (a line with more than 10 sprites: the units rotated in the
@@ -376,6 +380,13 @@ spr_build:  ld a, [SUP_PS]                  ; Super's palettes shown: Super's fr
             ldh [rSVBK], a
             ret
 
+; Chaotic Space's end: its entries at HL = B in the lists' page (csend.s)
+cs_oamf:    ld a, [P_3C]
+            cp K6P_CS
+            ret c
+            ld hl, ce_oam
+            ld a, MOVB
+            jp far_call
 ; the OAM shadow's entries from m_st up to E into the picture between (OAMMID, WRAM 2), moved back by
 ; (m_hx, m_hy); DE kept, WRAM 1 left
 mid_seg:    ldh a, [m_st]
