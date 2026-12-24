@@ -152,12 +152,12 @@
  {
   "id": "TOWN00:1C64",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}おめでとーナラ～\n　　　　この特製ぷよまんは\n　　　　アルルちゃんのものナラ～{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}Congratulations, nara~ This\n　　　　special Puyo Manju goes to Arle-\n　　　　chan, nara~\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}Congratulations, nara~ This\n　　　　deluxe Puyo Manju goes to Arle-\n　　　　chan, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:1CEC",
   "ja": "{17:0200}{spd:0}　　アルルはさいごの　１　個の\n　　特製ぷよまん　を手に入れた！{key}{clr}　　きじ　も　アンコ　も特製で\n　　食べたら　ほっぺが落ちちゃいそうだ{key}{clr}",
-  "en": "{17:0200}{spd:0}　　Arle got the very last special Puyo\n　　Manju!{key}{clr}　　The dough and the bean paste are both\n　　special. It looks so good, your cheeks\n　　might fall off when you eat it.{key}{clr}"
+  "en": "{17:0200}{spd:0}　　Arle got the very last deluxe Puyo\n　　Manju!{key}{clr}　　The dough and the bean paste are both\n　　special. It looks so good, your cheeks\n　　might fall off when you eat it.{key}{clr}"
  },
  {
   "id": "TOWN00:1DA0",
@@ -207,12 +207,12 @@
  {
   "id": "TOWN00:22E0",
   "ja": "{17:0200}{spd:0}　　ドラコはさいごの　１　個の\n　　特製ぷよまん　を手に入れた！{key}{clr}　　よほどおなかが　すいていたのか\n　　ヨダレで　ふくがベトベトだ{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}　　Draco got the very last special Puyo\n　　Manju!{key}{clr}　　She must have been really hungry: her\n　　clothes are soaked with drool.{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}　　Draco got the very last deluxe Puyo\n　　Manju!{key}{clr}　　She must have been really hungry: her\n　　clothes are soaked with drool.{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:23B4",
   "ja": "{17:0200}{spd:0}アルル「{spd:16}・・・{spd:4}あ～あ\n{wait:30}　　　　特製ぷよまん　食べたかったよ～{key}{clr}{spd:0}ぬぬぬ？「{spd:4}ザンネンだったナラ～！{key}\n　　　　なかないでほしいナラ～{key}\n　　　　どんな　ひとにも\n　　　　にがてなものはあるナラ～{key}{clr}{spd:0}ぬぬぬ？「{spd:4}たとえ　ぷよぷよが\n{18:0200}　　　　ものすご～く下手{18:0000}でも、\n　　　　いきていれば\n　　　　きっと、いいことがあるナラ～{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Arle: \"{spd:16}...{spd:4}Awww...{wait:30}\n　　　　I wanted to eat that special Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Nununu?: \"{spd:4}What a shame, nara~!{key}\n　　　　Don't cry, nara~{key}\n　　　　Everybody has something they're bad\n　　　　at, nara~\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Even if you're {18:0200}reeeally, really\n　　　　terrible {18:0000}at Puyo Puyo, as long as you\n　　　　live, something good is sure to\n　　　　happen, nara~\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Arle: \"{spd:16}...{spd:4}Awww...{wait:30}\n　　　　I wanted to eat that deluxe Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Nununu?: \"{spd:4}What a shame, nara~!{key}\n　　　　Don't cry, nara~{key}\n　　　　Everybody has something they're bad\n　　　　at, nara~\"{key}{clr}{spd:0}Nununu?: \"{spd:4}Even if you're {18:0200}reeeally, really\n　　　　terrible {18:0000}at Puyo Puyo, as long as you\n　　　　live, something good is sure to\n　　　　happen, nara~\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN00:2540",
@@ -242,7 +242,7 @@
  {
   "id": "TOWN00:2B54",
   "ja": "{17:0200}{spd:0}ぬぬぬ？「{spd:4}キャーキャー\n　　　　言われちゃったりして・・・{key}{clr}{spd:0}ぬぬぬ？「{spd:4}もう眠れないヨルが\n　　　　つづいたりなんか・・・\n　　　　ウハハハハ・・・{key}{clr}{17:f100}{1B:00030800d8ff}",
-  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}\"Eeek! Eeek!\" they'd all go...\"{key}{clr}{spd:0}Nununu?: \"{spd:4}And then night after sleepless\n　　　　night would follow, and...\n　　　　Uwahahaha...\"{key}{clr}{17:f100}{1B:00030800d8ff}"
+  "en": "{17:0200}{spd:0}Nununu?: \"{spd:4}'Eeek! Eeek!' they'd all go...\"{key}{clr}{spd:0}Nununu?: \"{spd:4}And then night after sleepless\n　　　　night would follow, and...\n　　　　Uwahahaha...\"{key}{clr}{17:f100}{1B:00030800d8ff}"
  },
  {
   "id": "TOWN00:2C20",
@@ -312,7 +312,7 @@
  {
   "id": "TOWN00:3630",
   "ja": "{17:0200}{spd:0}ドラコ「{spd:4}それじゃ、\n{wait:30}　　　　この特製ぷよまんは\n　　　　もらっていくわよ！{key}{clr}{spd:0}アルル「{spd:4}{18:0200}ボクが　買おうと\n　　　　おもってたのにぃ～！{key}{clr}{18:0000}{17:f100}",
-  "en": "{17:0200}{spd:0}Draco: \"{spd:4}Well then,{wait:30}\n　　　　I'll be taking this special Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Arle: \"{spd:4}{18:0200}But I wanted to buy thaaat!\"{key}{clr}{18:0000}{17:f100}"
+  "en": "{17:0200}{spd:0}Draco: \"{spd:4}Well then,{wait:30}\n　　　　I'll be taking this deluxe Puyo\n　　　　Manju!\"{key}{clr}{spd:0}Arle: \"{spd:4}{18:0200}But I wanted to buy thaaat!\"{key}{clr}{18:0000}{17:f100}"
  },
  {
   "id": "TOWN00:36F4",

@@ -47,7 +47,7 @@
  {
   "id": "TOWN10:0ADC",
   "ja": "{17:0200}{spd:0}　＊「{spd:4}ねぇねぇ　　おねぇちゃん\n　　　　その　きいろいの\n　　　　ちょうだい\n{key}{clr}{spd:0}アルル「{spd:4}え？　きいろいのって\n　　　　もしかしてカーくんのこと？\n{key}{clr}{spd:0}　＊「{spd:4}うんとねぇ\n　　　　その　きいろくて\n　　　　みみのながいのが　ほしいの\n　　　　ちょうだ～い\n{key}{clr}{spd:0}アルル「{spd:4}だめだよ！\n　　　　カーくんはボクの\n　　　　ともだちなんだから\n{key}{clr}{17:f100}",
-  "en": "{17:0200}　{spd:0}*: \"{spd:4}Hey, hey, big sister! Can I have that\n　　　　yellow thing?\"{key}{clr}{spd:0}Arle: \"{spd:4}Huh? By \"yellow thing\", you don't\n　　　　mean Kaa-kun, do you?\"{key}{clr}　{spd:0}*: \"{spd:4}Um, well, I want that yellow thing\n　　　　with the long ears! Pleeease?\"{key}{clr}{spd:0}Arle: \"{spd:4}No way! Kaa-kun is my friend!\"{key}{clr}{17:f100}"
+  "en": "{17:0200}　{spd:0}*: \"{spd:4}Hey, hey, big sister! Can I have that\n　　　　yellow thing?\"{key}{clr}{spd:0}Arle: \"{spd:4}Huh? By 'yellow thing', you don't\n　　　　mean Kaa-kun, do you?\"{key}{clr}　{spd:0}*: \"{spd:4}Um, well, I want that yellow thing\n　　　　with the long ears! Pleeease?\"{key}{clr}{spd:0}Arle: \"{spd:4}No way! Kaa-kun is my friend!\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:0CA4",
@@ -162,7 +162,7 @@
  {
   "id": "TOWN10:1C90",
   "ja": "{17:0200}{spd:0}ルルー「{spd:16}・・・・・・{key}\n{spd:4}　　　　あいかわらず\n　　　　くだらないことしてんのね{key}{clr}{spd:0}アルル「{spd:4}でも、\n　　　　シアワセになれるって\n　　　　はなしだよ{key}{clr}{spd:0}ルルー「{spd:4}なにいってんのよ\n　　　　だいたい、そんな　いいつたえ\n　　　　きいたことないわよ{key}{clr}{spd:0}アルル「{spd:4}でも、でもっ\n　　　　商人の　ぬぬぬ　さんが・・・{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}ルルー「{spd:4}だれよ\n　　　　その　ぬぬぬ　って・・・{key}{clr}{spd:0}ルルー「{spd:4}あんた、そいつに\n　　　　だまされてるんじゃないの？{key}{clr}{spd:0}アルル「{spd:4}そんなことないよ～\n　　　　ちゃんとメダルだって\n　　　　見つかってるんだから{key}{clr}{spd:0}ルルー「{spd:4}まあいいわ\n　　　　じゃあ、ちょっと　そのメダルを\n　　　　みせてみなさいよ{key}{clr}{17:f100}",
-  "en": "{17:0200}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}Up to the same silly nonsense as\n　　　　ever, I see.\"{key}{clr}{spd:0}Arle: \"{spd:4}But the story goes that they'll make\n　　　　you happy!\"{key}{clr}{spd:0}Rulue: \"{spd:4}What are you talking about? I've\n　　　　never even heard of any such\n　　　　legend.\"{key}{clr}{spd:0}Arle: \"{spd:4}But, but! The merchant Nununu told\n　　　　me...\"{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Who in the world is this\n　　　　\"Nununu\"...?\"{key}{clr}{spd:0}Rulue: \"{spd:4}Aren't you being taken for a ride\n　　　　by that person?\"{key}{clr}{spd:0}Arle: \"{spd:4}Am nooot! And I've really found\n　　　　medals, too, see!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. Then let me have a\n　　　　look at this medal of yours.\"{key}{clr}{17:f100}"
+  "en": "{17:0200}{spd:0}Rulue: \"{spd:16}......{key}\n　　　　{spd:4}Up to the same silly nonsense as\n　　　　ever, I see.\"{key}{clr}{spd:0}Arle: \"{spd:4}But the story goes that they'll make\n　　　　you happy!\"{key}{clr}{spd:0}Rulue: \"{spd:4}What are you talking about? I've\n　　　　never even heard of any such\n　　　　legend.\"{key}{clr}{spd:0}Arle: \"{spd:4}But, but! The merchant Nununu told\n　　　　me...\"{key}{clr}{17:f100}{1B:0103f8ffd8ff}{wait:30}{17:0200}{spd:0}Rulue: \"{spd:4}Who in the world is this\n　　　　'Nununu'...?\"{key}{clr}{spd:0}Rulue: \"{spd:4}Aren't you being taken for a ride\n　　　　by that person?\"{key}{clr}{spd:0}Arle: \"{spd:4}Am nooot! And I've really found\n　　　　medals, too, see!\"{key}{clr}{spd:0}Rulue: \"{spd:4}Oh, very well. Then let me have a\n　　　　look at this medal of yours.\"{key}{clr}{17:f100}"
  },
  {
   "id": "TOWN10:1F84",

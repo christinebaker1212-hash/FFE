@@ -106,7 +106,8 @@ def put_items(d, rows, base=qt.ITEM_BASE, limit=0x6000):
         o = struct.unpack_from('<I', d, 4 * i)[0] - base + (12 if k == 'name' else 16)
         if q not in old:
             old[q] = 0; n = len(s.encode('cp932')) + 1 if k == 'name' else len(qt.encode_ja(s)); F.d[q:q + n] = bytes(n); F.gap(q, n)
-        en = R['ITEM:%03d:%s' % (i, k)]; todo.append((o, enc(en) + b'\0' if k == 'name' else encode(en)))
+        en = R['ITEM:%03d:%s' % (i, k)]; assert k != 'name' or width(en) <= 98, en                 # item list: frame
+        todo.append((o, enc(en) + b'\0' if k == 'name' else encode(en)))
     seen = {}; F.join()
     stat = encode('\nATK')                                # the numbers line: one copy for all items that share it
     for t in sorted({e[e.index(stat):] for _, e in todo if stat in e}, key=len): seen[t] = F.add(t)
