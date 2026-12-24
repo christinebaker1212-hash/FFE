@@ -358,6 +358,12 @@ the owner's ROM byte for byte.
     SP 99 -> 82, Sky Chase 48 -> 42. The scattered rings share the first one's animation step (`objcc.s lr_main`), and
     every object's scan stops at once where no block near has collision (`coll.s c_mark`: a bit a block at $5000 of the
     level's header bank). To do: the rest, 5-60 lines over in a step with 8 rings, the platforms and three shots.
+  - The plane in pieces for four frames now and then (seen in a sweep of every level's first seconds; the boss fights
+    share the code): the V-Blank in a step's middle started the tiles' general DMA while the map's H-Blank copy still
+    ran, which only stops that copy: neither was whole, and the flip followed. `boss.s bw_tup` now waits for the next
+    V-Blank then (checked by comparing the tiles in VRAM with the ROM's at each flip, 1600 flips).
+  - "GA 1: death a step early" in the comparison is not one: the original clears LevelTime in the step Sonic dies, so
+    the same state stands under time 0 there and the step's own time here.
   - Scattered rings in the boss fights were red and green (Sonic's shoe palette was the nearest): the HUD's ring palette.
   - Play began a step after the NGPC's: Sonic has the keys from the card's last step on now.
   - The state at each step's end is the NGPC's on levels 0-9 (`osnap.py`). GA 1 differs from step 0 (the original a step

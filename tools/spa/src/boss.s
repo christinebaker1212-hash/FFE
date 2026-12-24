@@ -985,6 +985,9 @@ bw_vbl:     ldh a, [in_step]                ; the step's tiles: in the V-Blank i
 bw_tup:     ldh a, [bo_v]
             bit 3, a
             ret z
+            ldh a, [rHDMA5]                 ; (the map's H-Blank copy still running: starting a general DMA would
+            bit 7, a                        ;   only stop it, and neither would be whole: the next V-Blank)
+            ret z
             ld a, [bw_nt]
             and a
             jr z, .done
