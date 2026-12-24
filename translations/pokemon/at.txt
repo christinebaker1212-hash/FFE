@@ -257,3 +257,7 @@
 タマゴ=Egg
 [crystal 4e230-4e244]
 タマゴ=Egg
+[gold,silver,crystal 24e90-24fc4]
+サファリボール×　　=Safari~Balls×
+エサをなげる=Throw~Bait
+パークボール×　　=Park~Balls×

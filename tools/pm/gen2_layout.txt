@@ -592,3 +592,49 @@ end
 {crystal} 13:6095 ld hl,c4ee => ld hl,c4ed
 {gold,silver} 14:50ce ld hl,c449 ; ld bc,0006 => ld hl,c435 ; ld bc,001b
 {crystal} 13:604d ld hl,c549 ; ld bc,0006 => ld hl,c535 ; ld bc,001b
+
+# battle: names in a row of their own, level and gender below
+f:5e1f ld hl,c44a ; call 5f9f ; call 0f46 ; push bc => ld hl,c435 ; call OwnName ; nop ; nop ; nop ; push bc
+f:5ec6 ld hl,c3b6 ; call 5f9f ; call 0f46 ; ld h,b => ld hl,c3a1 ; call EnemyName ; nop ; nop ; nop ; ld h,b
+help f OwnName
+ call 0f46
+ ld hl,c44f
+ jp LevelAt
+end
+help f EnemyName
+ call 0f46
+ ld hl,c3bb
+ jp LevelAt
+end
+help f LevelAt
+ dec bc
+ ld a,[bc]
+ inc bc
+ cp a,ef
+ ret z
+ cp a,f5
+ ret z
+ ld b,h
+ ld c,l
+ ret
+end
+# battle: moves in a box over the whole width, type and power points above it
+f:6329 ld hl,c440 ; ld b,08 ; ld c,08 ; ld a,[d111] ; cp a,02 ; jr nz,633e ; ld hl,c44a ; ld b,08 ; ld c,08 ; call 0ec1 ; ld hl,c46a ; ld a,[d111] ; cp a,02 ; jr nz,634e ; ld hl,c474 ; ld a,28 => ld hl,c490 ; ld b,04 ; ld c,12 ; ld a,[d111] ; cp a,00 ; jr z,633e ; ld hl,c418 ; ld b,04 ; ld c,12 ; call 0ec1 ; ld hl,c4a6 ; ld a,[d111] ; cp a,00 ; jr z,634e ; ld hl,c42e ; ld a,14
+f:6358 ld b,01 ; ld a,[d111] ; cp a,02 ; jr nz,6363 ; ld b,0b ; ld a,0a ; ld [cf0c],a ; ld a,b ; ld [cf0d],a => ld b,0d ; ld a,[d111] ; cp a,00 ; jr z,6363 ; ld b,07 ; ld a,b ; ld [cf0c],a ; ld a,01 ; ld [cf0d],a
+f:63af ld a,20 ; ld [cf12],a => ld a,10 ; ld [cf12],a
+f:63bd ld hl,c4c3 => ld hl,c4b9
+f:63d1 ld hl,c469 ; dec a ; ld bc,0028 => ld hl,c4a5 ; dec a ; ld bc,0014
+f:654d ld hl,c499 ; ld b,04 ; ld c,09 => ld hl,c440 ; ld b,03 ; ld c,08
+f:6568 ld hl,c4d6 ; ld de,65e8 ; call 0f46 => ld hl,c455 ; ld de,65e8 ; call 0f46
+{gold,silver} f:65aa ld hl,c4d6 ; ld de,65f2 ; call 0f46 ; ld hl,c4b4 ; ld [hl],f3 ; ld hl,c4ee ; ld [hl],f3 ; ld hl,c4b2 => ld hl,c455 ; ld de,65f2 ; call 0f46 ; ld hl,c482 ; ld [hl],f3 ; ld hl,c459 ; ld [hl],f3 ; ld hl,c480
+{gold,silver} f:65c9 ld hl,c4b5 => ld hl,c483
+{gold,silver} f:65df ld hl,c4ef => ld hl,c469
+{crystal} f:673d ld hl,c5d6 => ld hl,c555
+{crystal} f:6746 ld hl,c5ee => ld hl,c559
+{crystal} f:6755 ld hl,c5ef => ld hl,c569
+{crystal} f:676e ld hl,c5b2 => ld hl,c580
+{crystal} f:6778 ld hl,c5ae => ld hl,c580
+{gold,silver} 9:4ee6 ld hl,c4b5 => ld hl,c4d4
+{gold,silver} 9:4f19 ld hl,c4c9 => ld hl,c4dd
+{crystal} 9:4f8b ld hl,c5b5 => ld hl,c5d4
+{crystal} 9:4fbe ld hl,c5c9 => ld hl,c5dd

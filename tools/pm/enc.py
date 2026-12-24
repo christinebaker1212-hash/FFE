@@ -37,7 +37,7 @@ def font(old):
 def plain(s):
     return bytes(CODE[c] for c in s)
 # ---- dictionary: codes 23-7e and c2-e5 stand for groups of letters ----
-FREE=[c for c in list(range(0x23,0x7f))+list(range(0xc1,0xe6)) if c!=0x50]
+FREE=[c for c in list(range(0x24,0x7f))+list(range(0xc1,0xe6)) if c!=0x50]       # (23 = nothing, also in a string that the engine prints)
 DICT=os.path.join(R,'translations/pokemon/dictionary.txt')
 def runs(texts):
     for t in texts:
@@ -87,4 +87,5 @@ class Coder:
         for g in s.groups:
             c=s.code[g]; a=o+len(data); lo[c]=a&255; hi[c]=a>>8; data+=plain(g)+b'\x50'
             ln[c]=0x80|(len(g)-1) if g[-1]==' ' else 0x80|len(g) if g[-1]=='-' else len(g)
+        a=o+len(data); lo[0x23]=a&255; hi[0x23]=a>>8; data+=b'\x50'; ln[0x23]=0
         return bytes(ln+lo+hi+data)

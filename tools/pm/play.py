@@ -40,6 +40,11 @@ def run(rom,script,si=None,so=None,hold=6,gap=14,cgb=None,hook=None):
             p.memory[0xd2eb]=B&255; p.memory[0xd2ec]=B>>8; p.memory[0xff8c]=n; p.memory[0xd460]=0
             for i,v in enumerate(bytes([0,0xfb,0xf5,0xc5,0xd5,0xe5,0xcd,a&255,a>>8,0xf3,0xe1,0xd1,0xc1,0xf1,0xc9])): p.memory[STUB+i]=v
             sp=R.SP-2; p.memory[sp]=R.PC&255; p.memory[sp+1]=R.PC>>8; R.SP=sp; R.PC=STUB
+        elif w.startswith('scr:'):       # Generation 2, in the field: run a script of these bytes
+            c=0xd42a if 'crystal' in rom else 0xd152; m=p.memory
+            for i,v in enumerate(bytes.fromhex(w[4:])): m[0xde90+i]=v
+            for i,v in enumerate((1,0x90,0xde,0)): m[c+i]=v
+            m[c-1]=255; m[c-2]=1; m[c-5]=m[c-5]|1
         elif w.startswith('mash'):
             m=re.match(r'mash(s?)(b?):(\d+)(?::(\d+))?',w)
             for _ in range(int(m[3])):

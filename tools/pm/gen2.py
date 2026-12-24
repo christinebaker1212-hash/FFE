@@ -680,6 +680,20 @@ Num:
         o=0xe453a if s.c else 0xe4f10; assert s.src[o+8*0x63:][:8]==bytes(x^255 for x in old[8*0x63:][:8])
         s.put(o,b''.join(s.src[o+8*i:o+8*i+8] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(x^255 for x in new[8*i:8*i+8]) for i in range(128)),'font')
         if s.c: o=0x106613; s.put(o,b''.join(s.src[o+16*i:o+16*i+16] if new[8*i:8*i+8]==old[8*i:8*i+8] else bytes(v for x in new[8*i:8*i+8] for v in(255,x)) for i in range(128)),'font')
+    def bits(s):
+        """texts of a name and one letter, parts of a sentence that code puts together"""
+        R=lambda x: bytes([1])[:0]+bytes([4])+x          # the text at an address
+        for pat,after,end in((rb'\x01(..)\x00\xca\x50\x08',b'',b'\x50\0\x50'),(rb'\x01(..)\x00\xe7\x57',s.words('!'),b'\x57'),(rb'\x01(..)\x00\x7f\x50\x08',b'',b'\x50\0\x50')):
+            i=[m for m in re.finditer(b'(?s)'+pat,s.src[0x3c000:0x40000])]; assert len(i)==1,(pat,len(i)); m=i[0]
+            s.put(0x3c000+m.start(),b'\0'+s.shortref(R(m[1])+after+b'\x50',cW)+end,'name in a battle text')
+        o=0xb8000; i=[m for m in re.finditer(rb'(?s)\x00\x4f\x50\x01(..)\x00\xc6\x57',s.src[o:o+0x4000])]; assert len(i)==1
+        s.put(o+i[0].start(),(b'\0'+s.ref2(b'\1'+R(i[0][1])+s.words('...')+b'\x50',cT)+b'\x57').ljust(9,b'\0'),'radio: place')
+    def battle(s):
+        """the menus of a battle: over the whole width"""
+        W={8:9,0:0xb,2:9}; n=0
+        for m in re.finditer(rb'(?s)\x40\x0c(.)\x11\x13..\x01\x81\x22.\x09',s.src[0x24000:0x28000]):
+            o=0x24000+m.start(); x=m[1][0]; s.put(o+2,b'\0','battle menu'); s.put(o+10,bytes([W[x]]),'battle menu'); n+=1
+        assert n==3
     def windows(s):
         """make the windows wide enough for the English words"""
         n=0; left=[]
@@ -745,7 +759,7 @@ Num:
             assert max(map(len,L))<=20,L; s.menuat(o,e-o,''.join(L))
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
-        s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
+        s.home(); s.names(); s.movetext(); s.bits(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.battle(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
         s.narrow(); s.movewords()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn

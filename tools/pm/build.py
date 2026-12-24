@@ -185,10 +185,11 @@ class Build:
             if k+1<len(ivs) and o<ivs[k+1][0]<e and ivs[k+1][1]==e: e=ivs[k+1][0]     # the game also enters this text in the middle
             if o<E: s.log.append('overlap: row %d at %x'%(i,o)); continue
             E=e
-            z,toks=s.edge(o); lead=''.join(toks)
+            z,toks=s.edge(o) if i not in s.LEADS else (o,[]); lead=''.join(toks)
             if s.src[z]!=0 or not en.startswith(lead):
                 # the first text command is not directly behind them, or the English moves them
                 z=o; lead=''
+            en,z=s.leading(i,en,z,st['args'],lead) if s.gen==2 else (en,z)
             body=en[len(lead):]; m=A.ENDS.search(body); end=m[1] if m else ''; body=body[:m.start()] if m else body
             blob=s.stream_blob(body,st['args'])
             ref=b'\0'+s.ref2(blob,cT); room=e-z
@@ -204,6 +205,20 @@ class Build:
             else: b=ref+b'\x50\x50'
             if len(b)>room: s.log.append('SHORT: row %d at %x: %d bytes: %s'%(i,o,room,en[:40])); continue
             s.put(z,b+bytes(room-len(b)),'row %d'%i); s.free(z+len(b),room-len(b))
+    # texts whose first words stand in a command before them: what stands there, and the English with them
+    LEADS={3020:('003fca4f50','<ENEMY> is about to send out {RAM}.|<PLAYER>, will you change Pokémon, too?<DONE>'),7042:('003fca4f5001....','<ENEMY> sent out {RAM9}!<DONE>'),
+           3068:('005aca4f5001....','<USER> learned {RAM9}!<PROMPT>'),6386:('0052ca5005','<PLAYER> got on the {RAM}!<PROMPT>')}
+    def leading(s,i,en,z,args,lead):
+        if i in s.LEADS:
+            p,t=s.LEADS[i]; n=len(p)//2; q=s.src[z-n:z]
+            if re.fullmatch(p,q.hex()):
+                if n==8: args['RAM9']=q[6:].hex()
+                return t,z-n
+        elif en[:1]==' ' and not lead and s.src[z]==0:
+            q=s.src[z-5:z]
+            if q[2]==1 and q[1] in(0x57,0x58) and 0xc0<=q[4]<0xe0: args['RAM9']=q[3:].hex(); return '{RAM9}'+en,z-3
+            if q[1]==9 and q[0] in(0x57,0x58) and 0xc0<=q[3]<0xe0: args['NUM9']=q[2:].hex(); return '{NUM9}'+en,z-4
+        return en,z
     # ---- the engine ----
     def name_tables(s,org):
         """lists of names: a table of tables, the tables and the names"""

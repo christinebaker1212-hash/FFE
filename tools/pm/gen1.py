@@ -282,8 +282,9 @@ class Gen1(build.Build):
         s.put(st,out+bytes(o-st-len(out)),'field moves'); s.free(st+len(out),o-st-len(out))
     def movetext(s):
         """"X used Y!": put together by code in five pieces, now one sentence for each kind of move"""
-        d=s.src; o=d.index(bytes.fromhex('005a5008f0f3a7')); c=o+28; end=(o&~0x3fff)+(s.w16(c-2)&0x3fff); assert d[c-3]==0xcd
-        i=d.index(bytes.fromhex('87c506004f09c12a666fc9'),c); tab=i+11; T5=[]
+        d=s.src; o=d.index(bytes.fromhex('005a5008f0')); c=o+28 if s.gen==1 else re.compile(rb'(?s)\xfa..\xa7\x21..\xc0').search(d,o).start(); end=(o&~0x3fff)+(s.w16(c-2)&0x3fff); assert d[c-3]==0xcd
+        num=d[c-5:c-3] if s.gen==1 else re.compile(rb'(?s)\xfa(..)\xfe\x03\x21').search(d,c)[1]
+        i=d.index(bytes.fromhex('87c506004f09c12a666fc9'),c-1); tab=i+11; T5=[]
         for k in range(5):
             r=T.stream(d,(o&~0x3fff)+(s.w16(tab+2*k)&0x3fff),s.game)['ja'].replace('<DONE>','').strip('　'); T5.append(r)
         ram='<USER> %s {RAM}%s'; arg={'RAM':d[c:end][d[c:end].index(b'\x50\x01')+2:][:2].hex()}
@@ -309,7 +310,7 @@ class Gen1(build.Build):
  pop bc
  ret
 .t:
-'''%(flag[2],flag[1],d[c-4],d[c-5])
+'''%(flag[2],flag[1],num[1],num[0])
         src+=''.join(' db '+','.join('$%02x'%x for x in b'\0'+s.ref2(b,cT)+b'\x57')+'\n' for b in blobs)
         s.put(o,bytes([0,cNOP,0x50]),'move text'); a,_=asm.assemble(src,sig.adr(c),{}); assert len(a)<=end-c
         s.put(c,a+bytes(end-c-len(a)),'move text'); s.free(c+len(a),end-c-len(a))

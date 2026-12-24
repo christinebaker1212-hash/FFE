@@ -205,7 +205,7 @@
 のうリょく=abilities
 てき@f=Foe
 どのわざを/ものまねする?=Which move will~you mimic?
-わざタイプ=Move Type
+わざタイプ=Type
 あなたの　まけ=You lose
 　　ひきわけ=__Draw
 の　たいせん　せいせき=: Match Record
