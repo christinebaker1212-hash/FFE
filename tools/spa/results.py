@@ -19,6 +19,8 @@ import os
 from collections import Counter
 from itertools import combinations
 
+import sonic
+
 ROM_BASE = 0x200000
 TCARD_PTS = 0x3CE98D                    # TCard_SonicPTS: palette list, then (tiles, first tile, maps)
 BANDS_IN = 0x3CE9DD                     # TCard_BandsIn: the first line, then (delay, speed, X, lines)
@@ -148,12 +150,42 @@ def digits(rom, pal):
     return out
 
 
+SKIP = 2        # the slide's first pictures left out: over before the original's screen shows its plane (res.s RS_SKIP)
+
+
 class Results:
-    def __init__(self, rom, L, cam):
+    def __init__(self, rom, L, cam, sign=None):
         self.rom, self.L = rom, L
         self.cx, self.cy = cam
+        # the signpost at rest (sign: its object's place on the screen), drawn into the pictures: with Sonic beside it
+        # its sprites are up to 13 on a line, and the Color shows 10 (objs.s takes them off once a picture is up)
+        fx, fy = self.cx & 7, self.cy & 7
+        self.sign = {}
+        for (x, y), c in (sign_px(rom).items() if sign else ()):
+            x, y = x + sign[0], y + sign[1]
+            if x < sign[0] + 16:            # (without its black edge on the right, a cell of its own)
+                self.sign[(x, y)] = c
+        self.scells = {}                    # its cells: the hand's half in P, the face's in Q, the pole in P
+        for (x, y) in self.sign:
+            cl = (y + fy) // 8, (x + fx) // 8
+            self.scells[cl] = 'P' if y > sign[1] - 8 or x < sign[0] else 'Q'
+        for (x, y) in self.sign:
+            if y <= sign[1] - 8:
+                self.scells[((y + fy) // 8, (x + fx) // 8)] = 'P' if x < sign[0] else 'Q'
+        self.slines = (sign[1] - 23, sign[1] - 16, sign[1] - 9) if sign else ()     # (colour lines of its own)
         self.px, self.nums, self.pal = text_layer(rom)
-        self.states = slide(rom)
+        self.states = slide(rom)[SKIP:]
+
+    def bgcell(self, r, c):
+        """the level's cell in 12-bit colours, the signpost on it"""
+        g = [[v & 0xFFF for v in row] for row in self.L.gbc_cell(self.key(r, c))]
+        if (r, c) in self.scells:
+            for yy in range(8):
+                for xx in range(8):
+                    v = self.sign.get((c * 8 - (self.cx & 7) + xx, r * 8 - (self.cy & 7) + yy))
+                    if v is not None:
+                        g[yy][xx] = v
+        return g
 
     def key(self, r, c):
         L = self.L
@@ -209,7 +241,8 @@ class Results:
         self.scr = scr
         # the letter lines (any state) -> the rows they cross
         lines = {y for s, _ in scr for (_, y) in s}         # (the numbers: sprites, src/res.s)
-        rows = sorted({(y + fy) // 8 for y in lines})
+        rows = {(y + fy) // 8 for y in lines}               # (and those between: the colour lines cross them too)
+        rows = list(range(min(rows), max(rows) + 1))
         self.rows = rows
         self.P, self.Q = P, Q
         stat = {(r, c) for r in rows for c in range(21) if self.key(r, c) is not None and
@@ -224,6 +257,7 @@ class Results:
             cells = {}
             for cl in stat:
                 cells[cl] = 'P' if L.cell_pal[self.key(*cl)] == P else 'Q'
+            cells.update(self.scells)
             for cl, n in cnt.items():
                 if cl[1] < 21 and self.key(*cl) is not None:
                     cells[cl] = n.most_common(1)[0][0]
@@ -250,7 +284,7 @@ class Results:
             for y in range(self.top, self.bot):
                 t = tuple(sorted(tcol[X].get(y, ())))
                 assert len(t) <= 2, 'results: palette %s line %d: colours %s' % (X, y, t)
-                if out and out[-1][3] == t:
+                if out and out[-1][3] == t and (y not in self.slines or t):
                     out[-1][1] = y + 1
                 else:
                     out.append([y, y + 1, None, t])
@@ -298,10 +332,11 @@ class Results:
         if not hasattr(self, 'gcache'):
             self.gcache = {}
         hist = {X: [Counter() for _ in segs[X]] for X in segs}
+        lvl = {X: [Counter() for _ in segs[X]] for X in segs}   # (without the sign's)
         for k, (cells, (s, nx)) in enumerate(zip(self.pics, self.scr)):
             for (r, c), X in cells.items():
                 if (r, c) not in self.gcache:
-                    self.gcache[(r, c)] = L.gbc_cell(self.key(r, c))
+                    self.gcache[(r, c)] = self.bgcell(r, c)
                 g = self.gcache[(r, c)]
                 for yy in range(8):
                     y = r * 8 - fy + yy
@@ -310,10 +345,13 @@ class Results:
                     si = next(i for i, sg in enumerate(segs[X]) if sg[0] <= y < sg[1])
                     for xx in range(8):
                         if (c * 8 - fx + xx, y) not in s:
-                            hist[X][si][g[yy][xx] & 0xFFF] += 1
+                            sg = (c * 8 - fx + xx, y) in self.sign
+                            hist[X][si][g[yy][xx]] += 6 if sg else 1
+                            if not sg:
+                                lvl[X][si][g[yy][xx]] += 1
         err = 0
         for X in segs:
-            for sg, h in zip(segs[X], hist[X]):
+            for sg, h, hl in zip(segs[X], hist[X], lvl[X]):
                 if len(sg) > 4:                 # (the palette's own colours)
                     err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
                     continue
@@ -325,7 +363,7 @@ class Results:
                 best = min(combinations(cand, n), key=lambda s: sum(w * min(dist0(c, x) for x in s + tuple(t))
                                                                      for c, w in h.items()))
                 use = Counter()                 # (the most used first: colour 0, which a sprite behind covers,
-                for c, w in h.items():          #   res.s rs_sbx: Sonic between the letters)
+                for c, w in (hl or h).items():  #   res.s rs_sbx: Sonic between the letters)
                     use[min(best, key=lambda x: dist0(c, x))] += w
                 sg[2] = sorted(best, key=lambda x: -use[x]) + t
                 err += sum(w * min(dist0(c, x) for x in sg[2]) for c, w in h.items())
@@ -340,7 +378,7 @@ class Results:
         for cells, (s, nx) in zip(self.pics, self.scr):
             d = {}
             for (r, c), X in cells.items():
-                g = L.gbc_cell(self.key(r, c))
+                g = self.bgcell(r, c)
                 rows = []
                 for yy in range(8):
                     y = r * 8 - fy + yy
@@ -357,7 +395,7 @@ class Results:
                             row.append(cols.index(v, 2) if sg[3] and v in cols[2:] else
                                        min(range(4), key=lambda i: (dist0(v, cols[i]), i)))
                         else:
-                            row.append(min(range(4), key=lambda i: (dist0(g[yy][xx] & 0xFFF, cols[i]), i)))
+                            row.append(min(range(4), key=lambda i: (dist0(g[yy][xx], cols[i]), i)))
                     rows.append(row)
                 b = bytearray()
                 for row in rows:
@@ -441,6 +479,24 @@ class Results:
 
 
 SIGN_OBJ = 0x0F
+SIGN_END = 0x1CE5ED                     # AniScr_3CE5ED: the sign at rest (two sprites, the first in front)
+
+
+def sign_px(rom):
+    """the signpost at rest: {(x, y from its object's place, down): 12-bit colour}"""
+    out, o = {}, SIGN_END
+    ents = []
+    while rom.b[o] in (0x07, 0x0E):
+        if rom.b[o] == 0x0E:
+            ents.append((rom.u16(o + 2), rom.b[o + 1] & 1))
+            o += 4
+        else:
+            o += 6
+    for spr, slot in reversed(ents):
+        pal = rom.palette(4 + slot)         # (objs.s: palettes 4 and 5)
+        for k, v in sonic.sprite_px(rom, spr).items():
+            out[k] = pal[v - 1] & 0xFFF
+    return out
 RES_LEVELS = (0, 2, 4, 6, 10)           # (the signpost acts checked so far; Sky Chase's camera is its own)
 EV_LEN = 24
 ACT_PID = 0x4D                          # (the ACT sprite's palette: TCard_SetAni, res.s rs_load)
@@ -527,7 +583,7 @@ def line_events(recs):
                 r = bytearray(EV_LEN)
                 r[0], r[1], r[2], r[3] = a, 3, b - a - 2, ph
                 recs.append(r)
-    recs.sort(key=lambda r: (r[0], r[1]))
+    recs.sort(key=lambda r: (r[0], r[1] == 3, r[1]))         # (colours first: an OAM job takes its lines)
     end = bytearray(EV_LEN)
     end[0], end[1] = 0xFF, 0xFF
     recs.append(end)
@@ -584,7 +640,8 @@ def pack(rom, L, index, lvlobjlist):
         b0[0x3A0:0x3A0 + len(lims)] = lims
         b0[0x3C0:0x3C0 + len(tbon)] = tbon
         return {0: bytes(b0[:0x400]) + dg}
-    res = Results(rom, L, cam)
+    s = signpost(rom, lvlobjlist, index) if index in RES_LEVELS else None
+    res = Results(rom, L, cam, s and (s[0] - cam[0], L.lv['size_y'] * 32 - 1 - cam[1] - s[1]))
     res.build()
     res.tiles()
     sts = res.alloc()
@@ -671,8 +728,12 @@ def pack(rom, L, index, lvlobjlist):
             v = f(c & 15) | f((c >> 4) & 15) << 5 | f((c >> 8) & 15) << 10
             b0[0x390 + 8 * X + 2 * i:0x392 + 8 * X + 2 * i] = bytes([v & 255, v >> 8])
     assert len(sts) <= 40
-    dgs = next(k for k in list(range(1, len(sts))) + [0] if sts[k]['ups'])   # (the digits' tiles go up after
-    b0[15] = dgs                                                              #   this one's: res.s rs_ups)
+    # the digits' tiles go up after one picture's (res.s rs_ups): the one with the fewest runs of those well before the
+    # first number shows
+    first_num = next((k for k, (_, nx) in enumerate(res.scr) if any(x is not None for x in nx)), len(sts))
+    dgs = min((k for k in range(1, max(2, min(first_num - 2, len(sts)))) if k < len(sts) and sts[k]['ups']),
+              key=lambda k: len(sts[k]['ups']), default=0)
+    b0[15] = dgs
     for k, st in enumerate(sts):
         tiles = b''.join(b for _, b in st['ups']) + (dg if k == dgs else b'')
         tb, ta = put(tiles, 16) if tiles else (0, 0x4000)

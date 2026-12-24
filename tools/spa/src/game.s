@@ -215,6 +215,9 @@ game_loop:  call wait_vbl
             and a
             call nz, ref_chk
             call prof_mk
+            ldh a, [rs_mc]                  ; (the act's results: the next picture's tiles, in the wait)
+            and a
+            call nz, rs_pw
 .pw:        ldh a, [in_step]                ; (the V-Blank in the middle of the step shows the step
             and a                           ;   before from the OAM shadow: built after it)
             jr nz, .pw

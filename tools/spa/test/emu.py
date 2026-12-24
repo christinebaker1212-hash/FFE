@@ -17,7 +17,7 @@ class Emu:
         self.rom = rom or os.path.join(ROOT, 'build', 'spa.gbc')
         a = [os.path.join(ROOT, 'build', exe), self.rom]
         a += ['--model', model] if model else []
-        self.p = subprocess.Popen(a, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+        self.p = subprocess.Popen(a, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=open(os.environ['EMU_ERR'], 'a') if 'EMU_ERR' in os.environ else subprocess.DEVNULL,
                                   cwd=ROOT, env=env, text=True)
 
     def cmd(self, s):

@@ -359,7 +359,10 @@ vbl_isr:    push af
             pop de
             pop bc
             jr .y
-.x:         call rw_arm                     ; (the boss's rows' colours for this picture's scroll)
+.x:         ldh a, [rs_mc]
+            and a
+            call nz, rs_late
+            call rw_arm                     ; (the boss's rows' colours for this picture's scroll)
 .y:         ld a, [co_st]                   ; (a coroutine running in the spare time, game.s: stopped at the
             dec a                           ;   step's V-Blank, co_susp; in the one in the middle of the step
             jr nz, vbl_tail                 ;   it runs on)

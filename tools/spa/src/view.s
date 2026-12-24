@@ -1655,6 +1655,10 @@ map_copy:   ld a, [map_dirty]
             ld a, [tq_n]                    ; (tiles still to come: the map waits for them)
             and a
             ret nz
+            ldh a, [rs_mc]                  ; (the act's results: res.s's own)
+            and a
+            ld hl, rs_mcp
+            jr nz, rs_far
             xor a
             ld [map_dirty], a
             ldh [map_fl], a                  ; (into the hidden map: shown once whole, vbl_isr)
@@ -1688,6 +1692,9 @@ hd_pause:   xor a
             xor a
             ldh [rHDMA5], a                 ; (stops it)
             ret
+rs_far:     ld b, c                         ; (C kept in B: far_call takes C)
+            ld a, CARDB
+            jp far_call
 hd_resume:  ld a, [hd_rem]
             and a
             ret z
@@ -1697,6 +1704,10 @@ hd_resume:  ld a, [hd_rem]
             ld a, [map_dirty]               ; (a new copy is due: it covers this one)
             and a
             ret nz
+            ldh a, [rs_mc]                  ; (the act's results: res.s's own)
+            and a
+            ld hl, rs_rsm
+            jr nz, rs_far
             ld a, 64                        ; done = 64 - left: source and destination on by 16 done
             sub c
             ld l, a

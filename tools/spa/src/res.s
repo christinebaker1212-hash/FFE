@@ -24,7 +24,7 @@ RS_CEL     = $DC00                 ; a picture's cells that change (row | $80 fo
                                    ;   48 at a time)
 RS_PQ      = $DCA0                 ; the new cells' loop (rspq, up to 96 bytes; after RS_CEL; rs_cp)
 RS_UPS     = $DC00                 ; its new tiles' pool numbers (rs_ups: before or after the cells, never with them)
-RS_RUN     = $DD00                 ; the tile runs to upload (2 bytes: tile, VRAM bank 1 ($80) | tiles - 1; up to 88:
+RS_RUN     = $DD00                 ; the tile runs to upload (2 bytes: rs_cnv; up to 88:
                                    ;   kept while the next picture's cells are written)
 RS_ON      = $DDB0                 ; the colour lines on (the map copy with the first picture shown)
 RS_CNT     = $DDB1                 ; the map flips to that one (0: not armed)
@@ -33,7 +33,6 @@ RS_EVP     = $DDB3                 ; the next event (2)
 RS_CX8     = $DDB5                 ; the camera's cell column, row (& 31)
 RS_CY8     = $DDB6
 RS_RB      = $DDB7                 ; the first bank (low byte; 256 +)
-RS_PIC     = $DDB8                 ; a picture on the map
 RS_K1      = $DDB9                 ; the pool's first slot in VRAM bank 1 (its number; the pool in slot order)
 RS_UQ      = $DDBA                 ; the pictures whose tiles are queued
 RS_QN      = $DDBB                 ; the tile runs still to upload (rsvbl), their ROM bank (256 +), the next's place
@@ -44,6 +43,13 @@ RS_SB      = $DDD0                 ; Sonic's cells (rs_sbox: first column, colum
 RS_DRW     = $DDD4                 ; 1: a picture drawn at this step's start (rs_gl): its next one's tiles not queued
                                    ;   in the step too (rs_pic)
 RS_SVD     = $DDD5                 ; 1: the rows under the pictures kept (rs_rsave; no picture drawn before)
+RS_SG      = $DDD8                 ; the map copy's H-Blank DMAs (5 bytes: VRAM bank, source high, low, map offset high,
+                                   ;   HDMA5; up to 4: rs_mcp), the next one's low byte, whole copies still to make
+RS_SGP     = $DDEC
+RS_MF      = $DDED
+RS_SKIP    = 2                     ; the slide's first pictures left out (results.py SKIP)
+RS_WT      = $DDEE                 ; 1: the step over, waiting for its V-Blank (0: from its start on)
+RS_SEGC    = $DBC0                 ; (after RS_SLL's pool: 64 bytes) rssegc
 RS_NP      = $DDBE                 ; the pool's slots taken (rs_setup; rs_gone frees them)
 RS_PRP     = $DDCF                 ; the level | $80 when rs_prep made rs_load's copies
 RS_LW      = $DDCE                 ; (rsrec) the event's line when it was waited for, else $FF; (rsoam) its last line
@@ -75,7 +81,6 @@ rs_isr     = RS_RAM + rsisr - rsram
 rs_top     = RS_RAM + rstop - rsram
 rs_rec     = RS_RAM + rsrec - rsram
 rs_bot     = RS_RAM + rsbot - rsram
-rs_att     = RS_RAM + rsatt - rsram
 rs_vbl     = RS_RAM + rsvbl - rsram
 rs_oam     = RS_RAM + rsoam - rsram
 rs_plan    = RS_RAM + rsplan - rsram
@@ -140,6 +145,8 @@ rs_prep:    ld a, 2
             ld a, [cur_level]
             or $80
             ld [RS_PRP], a
+            xor a                           ; (objs.s: the sign's sprites until the pictures have it)
+            ld [RS_PIC], a
             ld a, 4
             ldh [rSVBK], a
             ret
@@ -153,6 +160,10 @@ rs_cp:      ld a, 2
             ld hl, rspq                     ; the new cells' loop (RS_PQ)
             ld de, RS_PQ
             ld bc, rspq_end - rspq
+            call memcpy
+            ld hl, rssegc                   ; the map copy's next DMA (RS_SEGC)
+            ld de, RS_SEGC
+            ld bc, rssegc_end - rssegc
             call memcpy
             ld a, [lvl_bank]                ; the first bank (the level header's $4055)
             ld hl, $4055
@@ -1218,6 +1229,8 @@ rs_setup:   ld a, 2
             ld [RS_DGW], a
             ld a, $FF
             ld [RS_K1], a                   ; ($FF: none in bank 1)
+            ld a, 2                         ; (the map copies: two whole ones first, then the rows only)
+            ld [RS_MF], a
             ld a, [RS_HDR + H_N]            ; the pictures: when the camera is the record's
             and a
             jr z, .np
@@ -1287,6 +1300,10 @@ rs_setup:   ld a, 2
             ld de, stat_vec
             ld bc, stat_ent_end - stat_ent
             call memcpy
+            ld de, RS_SG                    ; (a map copy under way: its attributes' DMA)
+            call rs_sgw
+            ld a, low(RS_SG) + 5
+            ld [RS_SGP], a
             ld hl, RS_EV
             ld de, 24
 .ev:        ldh a, [rLY]
@@ -1499,7 +1516,42 @@ rs_dq:       ld a, [RS_RB]
             ld a, $44
             ld [RS_QS + 1], a
             ld a, 10
+            call rs_cnv
             ld [RS_QN], a
+            ret
+; the A runs (tile, VRAM bank 1 ($80) | tiles - 1) made into what the V-Blank writes: HDMA4 | tiles - 1, HDMA3 with
+; the VRAM bank in bit 7 (A kept)
+rs_cnv:     ld b, a
+            push af
+            ld hl, RS_RUN
+.l:         ld a, [hl+]                     ; tile -> its address ($9000 + 16 t below 128, $8800 + 16 (t - 128))
+            swap a
+            ld c, a
+            and $0F
+            bit 3, a
+            jr nz, .h
+            or $10
+.h:         ld d, a
+            ld a, [hl]
+            and $80
+            or d
+            ld d, a
+            ld a, c
+            xor [hl]
+            and $F0
+            xor [hl]
+            and $7F
+            bit 7, c
+            jr z, .p
+            or $80
+.p:         ld [hl], d
+            dec hl
+            ld [hl], a
+            inc hl
+            inc hl
+            dec b
+            jr nz, .l
+            pop af
             ret
 ; row rs_t1 (+ rs_t4, & 31): HL = its mirror row (H), B = its offset's low byte without the column, C = 0
 rs_rowp:    ld a, [rs_t4]
@@ -1544,6 +1596,14 @@ rs_pic:     ld a, 2
             ld a, 4
             ldh [rSVBK], a
             ret
+rs_pwq:     ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            call rs_pre
+            pop af
+            ldh [rSVBK], a
+            ret
 ; (WRAM 2) picture RS_PIC's tiles queued if not yet and the queue is free (none without the pictures: no pool then)
 rs_pre:     ld a, [RS_PV]
             and a
@@ -1567,11 +1627,9 @@ rs_picd:    ld a, F_BG
             call og8
             and a
             ret z
-            ld a, F_J
+            ld a, F_J                       ; (J + 1: drawn before the object's own step, or in the step before)
             call og8
-            ld c, a
-            ld a, [rs_t0]
-            add a, c
+            add a, 1 + RS_SKIP
             ld c, a
             ld a, 2
             ldh [rSVBK], a
@@ -1725,7 +1783,7 @@ rs_picd:    ld a, F_BG
             ld a, [RS_QN]
             and a
             jr nz, .pd
-            inc a
+            ld a, 2
             ld [map_dirty], a
             jr .pe
 .pd:        ld a, 1
@@ -1863,6 +1921,7 @@ rs_ups:     push af
             add a, 10
             ld [rs_t6], a
 .nd:        ld a, [rs_t6]                   ; (counted last: rsvbl takes them from here)
+            call rs_cnv
             ld [RS_QN], a
             ret
 ; main.s vbl_isr's call (copied to rs_vbk, WRAM 0): rsvbl with WRAM 2 mapped
@@ -1885,13 +1944,20 @@ rsglk:      scf                             ; (copied to rs_glk: main.s wait_vbl
 ; the picture due drawn in the spare time after a step, once the step's map copy shows (main.s wait_vbl), or at
 ; the step's start before its map copy (game.s game_loop): its map copy is then the next step's first thing (the
 ; object's own calls only queue the next one's tiles: rs_pic)
-rs_gl:      jr nc, .st                      ; (carry: the spare time's call: only with time left before the
-            ldh a, [rLY]                    ;   step's V-Blank: from line 110 on, the step's start does it)
-            cp 144
-            jr nc, .sp
-            cp 110
-            ret nc
-.sp:        scf
+rs_gl:      jr nc, .st                      ; (carry: the spare time's call)
+            ldh a, [rSVBK]
+            ld b, a
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, 1                         ; (the step over: rs_late)
+            ld [RS_WT], a
+            ld a, b
+            ldh [rSVBK], a
+            ld hl, vbl_last                 ; (only with time left before the step's V-Blank: a picture takes up to
+            ldh a, [vbl_cnt]                ;   100 lines, its next one's tile runs 60: in the step's first frame,
+            sub [hl]                        ;   else the step's start does it)
+            ret nz
+            scf
 .st:        sbc a, a
             push af
             and 1                           ; (the spare time's: the next step's picture, J + 1: J goes up a
@@ -1909,6 +1975,7 @@ rs_gl:      jr nc, .st                      ; (carry: the spare time's call: onl
             and a
             jr nz, .s1
             ld [RS_DRW], a
+            ld [RS_WT], a
 .s1:        ld a, [RS_OZ]
             ldh [oz], a
             ld a, [RS_OZ + 1]
@@ -1925,13 +1992,8 @@ rs_gl:      jr nc, .st                      ; (carry: the spare time's call: onl
             ld c, a
             pop af
             and a                           ; in the spare time: the next one's tiles queued now (two V-Blanks
-            jr z, .nw                       ;   for them before its cells; from line 120 on, the object's call
-            ldh a, [rLY]                    ;   next step does it)
-            cp 144
-            jr nc, .pr
-            cp 120
-            jr nc, .nw
-.pr:        ld a, 2
+            jr z, .nw                       ;   for them before its cells)
+            ld a, 2
             ldh [rSVBK], a
             push bc
             call rs_pre
@@ -1980,8 +2042,8 @@ rsrec:      push hl                         ; (the next record's place first)
             ld e, a
             cp 2
             jp z, rs_bot
-            cp 1
-            jp z, rs_att
+            cp 1                            ; (nothing: the map copy, rsnx)
+            jr z, .cx
             cp 3
             jp z, rs_oam
             ld a, [RS_ON]
@@ -2058,9 +2120,11 @@ rsrec:      push hl                         ; (the next record's place first)
             ldh [c], a
             ld a, [hl+]
             ldh [c], a
-.cx:        bit 4, e                        ; (the attributes' copy after the colours)
-            jr nz, rsatt
-rsnx:       ld hl, RS_EVP                   ; the next: now when its line has come, else by LYC
+.cx:
+rsnx:       ld a, [hd_attr]                 ; (the map copy's next DMA, if the one before is over)
+            and a
+            call nz, RS_SEGC
+            ld hl, RS_EVP                   ; the next: now when its line has come, else by LYC
             ld a, [hl+]
             ld h, [hl]
             ld l, a
@@ -2079,29 +2143,6 @@ rsnx:       ld hl, RS_EVP                   ; the next: now when its line has co
 rsbot:      ldh a, [rLCDC]
             res 0, a
             ldh [rLCDC], a
-            jr rsnx
-rsatt:      ld a, [hd_attr]                 ; (view.s stat_isr .at)
-            and a
-            jr z, rsnx
-.aw:        ldh a, [rHDMA5]
-            bit 7, a
-            jr z, .aw
-            xor a
-            ld [hd_attr], a
-            ld a, 1
-            ldh [rVBK], a
-            ld a, high(MAPA)
-            ldh [rHDMA1], a
-            xor a
-            ldh [rHDMA2], a
-            ldh a, [map_bk]
-            ldh [rHDMA3], a
-            xor a
-            ldh [rHDMA4], a
-            ld a, $80 | 63
-            ldh [rHDMA5], a
-            ld a, 1
-            ldh [map_fl], a
             jr rsnx
 rstop:      ldh a, [rLCDC]
             set 0, a
@@ -2166,61 +2207,52 @@ rsvbl:      ld a, [RS_DGP]
             ld l, a
             ld a, [RS_QP + 1]
             ld h, a
-.r:         ldh a, [rLY]                    ; (a run: up to 16 tiles, 1.2 lines)
+            ld a, [RS_QS]                   ; (DE the source, C the runs left)
+            ld e, a
+            ld a, [RS_QS + 1]
+            ld d, a
+            ld a, [RS_QN]
+            ld c, a
+.r:         ldh a, [rLY]                    ; (a run: up to 16 tiles, 1.2 lines, and a quarter)
             cp 144
             jr c, .x
             cp 152
             jr nc, .x
-            ld a, [hl+]                     ; tile -> its address ($9000 + 16 t below 128, $8800 + 16 (t - 128))
-            ld e, a
-            ld a, [hl+]
-            ld d, a
-            rlca
-            and 1
-            ldh [rVBK], a
-            ld a, e
-            swap a
-            and $F0
+            ld a, [hl+]                     ; (rs_cnv's: the registers ignore the other bits)
             ldh [rHDMA4], a
-            ld a, e
-            swap a
             and $0F
-            bit 7, e
-            jr nz, .h
-            or $10
-.h:         or $80
-            ldh [rHDMA3], a
-            push hl
-            ld hl, RS_QS                    ; the source, on by the run's tiles
-            ld a, [hl+]
-            ldh [rHDMA2], a
-            ld c, a
-            ld a, [hl]
-            ldh [rHDMA1], a
             ld b, a
+            ld a, [hl+]
+            ldh [rHDMA3], a
+            rlca
+            ldh [rVBK], a
             ld a, d
-            and $7F
-            inc a
-            ld l, a
-            ld h, 0
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, bc
-            ld a, l
-            ld [RS_QS], a
-            ld a, h
-            ld [RS_QS + 1], a
-            pop hl
-            ld a, d
-            and $7F
+            ldh [rHDMA1], a
+            ld a, e
+            ldh [rHDMA2], a
+            ld a, b
             ldh [rHDMA5], a                 ; (general DMA: the CPU waits for it)
-            ld a, [RS_QN]
-            dec a
-            ld [RS_QN], a
+            inc a                           ; the source, on by the run's tiles
+            swap a
+            ld b, a
+            and $F0
+            add a, e
+            ld e, a
+            ld a, b
+            jr nc, .nc
+            inc d
+.nc:        and $0F
+            add a, d
+            ld d, a
+            dec c
             jr nz, .r
-.x:         ld a, l
+.x:         ld a, c
+            ld [RS_QN], a
+            ld a, e
+            ld [RS_QS], a
+            ld a, d
+            ld [RS_QS + 1], a
+            ld a, l
             ld [RS_QP], a
             ld a, h
             ld [RS_QP + 1], a
@@ -2239,8 +2271,10 @@ rsvbl:      ld a, [RS_DGP]
             jr z, .mc
             xor a
             ld [RS_PEND], a
-            inc a
-            ld [map_dirty], a               ; (game.s game_loop's map_copy starts it: never from the interrupt)
+            ld a, 2                         ; (2: rs_mcp; game.s game_loop's map_copy starts it: never from the
+            ld hl, map_dirty                ;   interrupt)
+            or [hl]
+            ld [hl], a
 .mc:        ret
 ; the digits into OAM entries the screen no longer needs below the line (the HUD's top rows, hidden ones; from line 64
 ; also those above it: the ACT sprite's): the record (line, 3, entries at most (one a line), phase: 0 the HUD rows'
@@ -2572,6 +2606,203 @@ rs_gone:    ldh a, [rs_mc]
             jr nz, .ob
             ret
 
+; ---- the map copies while the results show (view.s map_copy, hd_resume; the game's own takes two whole passes of 64
+; lines, and waited for in the line interrupt it made the colour lines late): only the pictures' rows once both maps
+; hold the same outside them, as H-Blank DMAs one after another (RS_SG), each begun at the first colour line after the
+; one before is over (rssegc; no waiting); the last one begun: the map shows from the next V-Blank after it (map_fl)
+rs_mcp:     ldh a, [rSVBK]                  ; (map_dirty bit 0: cells changed anywhere)
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld hl, map_dirty
+            ld b, [hl]
+            xor a
+            ld [hl], a
+            ldh [map_fl], a
+            ld a, low(RS_SG)
+            ld [RS_SGP], a
+            ld de, RS_SG
+            ld hl, RS_MF
+            bit 0, b
+            jr z, .r
+            ld [hl], 2
+.r:         ld a, [hl]
+            and a
+            jr z, .rw
+            dec [hl]
+            call rs_sgw
+            jr .go
+.rw:        ld a, [RS_CY8]                  ; the rows: B the first, C how many (past the map's end: a second part)
+            ld hl, RS_HDR + H_ROW
+            add a, [hl]
+            and 31
+            ld b, a
+            inc hl
+            ld c, [hl]
+            xor a
+            call .part
+            ld a, 1
+            call .part
+.go:        ld a, e                         ; (the DMAs: hd_attr counts those still to begin)
+            sub low(RS_SG)
+            ld b, 0
+.n:         inc b
+            sub 5
+            jr nz, .n
+            ld a, b
+            ld [hd_attr], a
+            di
+            call RS_SEGC
+            ei
+            pop af
+            ldh [rSVBK], a
+            ret
+.part:      push bc
+            ld h, a                         ; (H the VRAM bank)
+            ld a, b
+            add a, c
+            sub 32
+            jr c, .one
+            jr z, .one
+            ld l, a
+            push hl
+            ld a, 32
+            sub b
+            ld c, a
+            ld a, h
+            call .seg
+            pop hl
+            ld b, 0
+            ld c, l
+            ld a, h
+            call .seg
+            pop bc
+            ret
+.one:       ld a, h
+            call .seg
+            pop bc
+            ret
+.seg:       ld [de], a                      ; rows B, C of them, VRAM bank A -> DE's record
+            inc e
+            add a, a
+            add a, a
+            add a, high(MAPT)
+            ld l, a
+            ld a, b
+            rrca
+            rrca
+            rrca
+            ld h, a
+            and 3
+            add a, l
+            ld [de], a
+            inc e
+            ld a, h
+            and $E0
+            ld [de], a
+            inc e
+            ld a, h
+            and 3
+            ld [de], a
+            inc e
+            ld a, c
+            add a, a
+            dec a
+            or $80
+            ld [de], a
+            inc e
+            ret
+; the whole maps: two records
+rs_sgw:     xor a
+            ld bc, $0020
+            call rs_mcp.seg
+            ld a, 1
+            jp rs_mcp.seg
+; a DMA stopped for the V-Blank's general ones goes on (view.s hd_resume): B its blocks left
+rs_rsm:     ld c, b
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_SGP]
+            sub 5
+            ld l, a
+            ld h, high(RS_SG)
+            di
+            ld a, [hl+]
+            ldh [rVBK], a
+            ld a, [hl+]
+            ld d, a
+            ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl]
+            and $7F
+            inc a
+            sub c                           ; the blocks done: on by 16 each
+            ld l, a
+            ld h, 0
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            add hl, hl
+            ld a, c
+            dec a
+            or $80
+            ld c, a
+            push bc
+            ld c, e
+            push hl
+            add hl, bc
+            ldh a, [map_bk]
+            add a, h
+            ldh [rHDMA3], a
+            ld a, l
+            ldh [rHDMA4], a
+            pop hl
+            add hl, de
+            ld a, h
+            ldh [rHDMA1], a
+            ld a, l
+            ldh [rHDMA2], a
+            pop bc
+            ld a, c
+            ldh [rHDMA5], a
+            ei
+            pop af
+            ldh [rSVBK], a
+            ret
+; (copied to RS_SEGC; WRAM 2 mapped, interrupts off) the next DMA, if none runs
+rssegc:     ldh a, [rHDMA5]
+            bit 7, a
+            ret z
+            ld a, [RS_SGP]
+            ld l, a
+            ld h, high(RS_SG)
+            ld a, [hl+]
+            ldh [rVBK], a
+            ld a, [hl+]
+            ldh [rHDMA1], a
+            ld a, [hl+]
+            ldh [rHDMA2], a
+            ldh [rHDMA4], a
+            ldh a, [map_bk]
+            add a, [hl]
+            inc hl
+            ldh [rHDMA3], a
+            ld a, [hl+]
+            ldh [rHDMA5], a
+            ld a, l
+            ld [RS_SGP], a
+            ld hl, hd_attr
+            dec [hl]
+            ret nz
+            ld a, 1
+            ldh [map_fl], a
+            ret
+rssegc_end:
+
 ; the results over (the next level's load): the game's line interrupt again (the card's own later)
 rs_off:     di
             xor a
@@ -2585,6 +2816,47 @@ rs_off:     di
             ei
             ret
 res_end:
+
+section bank 0, bo_end0
+rs_pw:      ld hl, rs_pwq                   ; (game.s: the step's wait for the V-Blank in its middle)
+            ld a, CARDB
+            jp far_call
+; the act's results, a late step's V-Blank (main.s vbl_isr; the step's OAM copy only comes when it is over): the OAM
+; entries the digits took below the HUD (res.s rsoam) their own again, or the HUD would miss them for a picture
+rs_late:    push bc
+            push de
+            push hl
+            ldh a, [rSVBK]
+            push af
+            ld a, 2
+            ldh [rSVBK], a
+            ld a, [RS_WT]
+            ld hl, RS_OJ
+            dec a
+            and [hl]
+            jr z, .x                        ; (the step over: its copy comes; or no digits yet)
+            ld de, RS_OW
+.l:         ld a, [RS_OP]
+            cp e
+            jr z, .x
+            ld a, [de]
+            inc e
+            ld l, a
+            ld b, 4
+.b:         ld h, high(OAMBUF)
+            ld a, [hl]
+            ld h, $FE
+            ld [hl+], a
+            dec b
+            jr nz, .b
+            jr .l
+.x:         pop af
+            ldh [rSVBK], a
+            pop hl
+            pop de
+            pop bc
+            ret
+
 
 section wram, $C372                 ; (after obj.s's po_t; CK8 from $C380)
 rs_t0:      ds 2

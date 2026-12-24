@@ -1041,9 +1041,20 @@ ngp_3CE40E: ld e, $10
             ld hl, results                  ; StartActClear (sub_3CE4FD): the results (the limits it clears are the front
                                             ;   plane's, not the level camera's)
             call o_new
-            ld hl, .draw
+            ld hl, .rest
             ld a, OBJB
             call obj_setprg
+.rest:      call obj_offkill                ; (once the results' first picture shows, the sign is in the pictures:
+            ld a, 2                         ;   results.py; RS_PIC cleared by rs_prep)
+            ldh [rSVBK], a
+            ld a, [RS_PIC]
+            ld b, a
+            ld a, 4
+            ldh [rSVBK], a
+            ld a, b
+            cp 2
+            ret nc
+            jp o_anim
 .draw:      call obj_offkill
             jp o_anim
 ; sub_39E9BF: the end of an act: the camera's left limit set to its right one (the level's end:
@@ -1935,7 +1946,16 @@ sp_ovf:     ld a, [cd_on]                   ; (not under the title card: card.s 
             jr .un
 .ue:        ld a, e                         ; the count (SPL_U is page-aligned)
             cp 2
-            jr c, .x
+            jr nc, .u2
+            dec a                           ; (one object alone, with Sonic beside it: its second half a unit too, so
+            jr nz, .x                       ;   its own entries take turns: the signpost)
+            ld a, [SPL_U]
+            add a, b
+            rra
+            and $FC
+            ld [de], a
+            ld a, 2
+.u2:
             ld c, a
             ld a, [sp_rc]
 .m:         cp c

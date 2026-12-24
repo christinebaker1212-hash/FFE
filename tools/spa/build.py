@@ -1213,6 +1213,15 @@ def xbank_check(src, r):
         raise SystemExit('calls into another ROM bank:\n  ' + '\n  '.join(bad))
 
 
+def _warm(a):
+    """one level into the cache (level_banks), in a process of its own"""
+    b, i, pos = a
+    rom = Rom.__new__(Rom)
+    rom.b = b
+    card.TEST_POS = pos
+    level_banks(rom, i, 0, 256)
+
+
 def main():
     a = sys.argv[1:]
     romp = a[a.index('--rom') + 1] if '--rom' in a else DEFAULT_ROM
@@ -1235,6 +1244,11 @@ def main():
     if '--pos' in a:                                # (tests: the title card's camera at the start too)
         card.TEST_POS = (first,) + tuple(int(v) for v in a[a.index('--pos') + 1].split(','))
     lb, hdr_banks, nxt, hb = {}, [], LVL_BANK0, BOSS_BANK0
+    if not only:                                    # (levels not in the cache converted at once, a process each)
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(min(4, os.cpu_count() or 1), max_tasks_per_child=1,
+                                 mp_context=__import__('multiprocessing').get_context('spawn')) as ex:
+            list(ex.map(_warm, [(rom.b, i, card.TEST_POS) for i in (7, 6, 4, 5, 10, 11, 1, 3, 12, 9, 0, 2, 8)]))
     for i in (range(first, first + 1) if only else range(13)):
         b, info, nxt2, _, hb = level_banks(rom, i, nxt, hb)
         print('level ' + info)
