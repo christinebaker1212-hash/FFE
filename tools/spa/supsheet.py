@@ -107,48 +107,92 @@ def match(rom, path=SHEET, report=None):
         out[fid] = sp
     for fid, bl in BY_HAND.items():
         out[fid] = _by_hand(rom, s, lab, fid, bl)
-    for fid, (b, k) in TURNED.items():
-        out[fid] = _turned(rom, s, lab, fid, b, k)
+    for fid, a in TURNED.items():
+        out[fid] = _turned(rom, s, lab, fid, *a)
     _derive(rom, out)
     return out
 
 
-# frames the colours do not find (redrawn on the sheet), by the sheet's figures (blob numbers, sheet_codes' order):
-# the figure-8 "loop" legs of the top-speed run become Super's flying dash (owner, 2026-12-13); lying / flying.
-# Their 45 and 90 degree versions follow in _derive.
-BY_HAND = {0x0E: (96,), 0x0F: (86,), 0x10: (100,), 0x11: (87,), 0x6F: (-148,), 0x70: (-143,)}   # < 0: mirrored
-# the run's 45 / 135 degree frames (the ROM draws them anew; 33-36 are shown flipped, as 135 degrees): the sheet's
-# tilted dash (head 30 degrees down) turned a quarter (head 60 degrees up, feet toward the slope) or mirrored, so
-# every pixel is the sheet's: {frame: (figure, _tf turn)}
-TURNED = {0x2F: (122, 1), 0x30: (123, 1), 0x31: (122, 1), 0x32: (123, 1),
-          0x33: (122, 4), 0x34: (123, 4), 0x35: (122, 4), 0x36: (123, 4)}
+# frames the colours do not find (redrawn on the sheet), by the sheet's figures (blob numbers, sheet_codes' order;
+# < 0: mirrored), by the sheet's own panels: the figure-8 "loop" legs of the top-speed run are Super's flying dash (the
+# panel of four: two level, two tilted; owner, 2026-12-13); push (four steps, the ROM's feet), crouch, balance (two
+# poses, both edges), the act clear's finger; lying / flying. The dash's 90 degree versions follow in _derive.
+BY_HAND = {0x0E: 122, 0x0F: 123, 0x10: 122, 0x11: 123,
+           0x3B: 161, 0x3C: 159, 0x3D: 162, 0x3E: 160, 0x43: 69,
+           0x3F: 152, 0x40: 154, 0x41: 152, 0x56: 152, 0x57: 154, 0x58: 154,
+           0x53: 155, 0x54: 156, 0x6F: -148, 0x70: -143}
+FEET = {0x40: 0x3F, 0x41: 0x3F, 0x57: 0x56, 0x58: 0x56, 0x54: 0x53}     # (feet still: over that frame's)
+FRONT = {0x0E, 0x0F, 0x10, 0x11, 0x6F, 0x70}    # (placed by the front edge; the others by their feet)
+# the dash's tilted figures (45 degrees down): the ROM's downhill frames 33-36 (they face left: mirrored), and turned a
+# quarter its uphill ones 2F-32: only flips and quarter turns, every pixel the sheet's. {frame: (figure, _tf turn, the
+# level frame it is the tilted version of, degrees turned (up +))}
+TURNED = {0x2F: (126, 1, 0x0E, 45), 0x30: (131, 1, 0x0F, 45), 0x31: (126, 1, 0x10, 45), 0x32: (131, 1, 0x11, 45),
+          0x33: (126, 4, 0x0E, -45), 0x34: (131, 4, 0x0F, -45), 0x35: (126, 4, 0x10, -45), 0x36: (131, 4, 0x11, -45)}
 
 
-def _by_hand(rom, s, lab, fid, bl):
-    """the figures bl in frame fid's place: bottoms level, fronts (right edges) level"""
-    px = sonic.frame_pixels(rom, fid)
-    xs = [p[0] for p in px]
-    ys = [p[1] for p in px]
-    m = np.isin(lab, [abs(b) for b in bl])
-    yy, xx = np.nonzero(m)
-    if bl[0] < 0:                                      # mirrored: right edge level after the flip
-        x1 = xx.min() + xx.max()
-        dx, dy = max(xs) - xx.max(), max(ys) - yy.max()
-        return {(int(x1 - x) + dx, int(y) + dy): int(s[y, x]) for y, x in zip(yy, xx)}
-    dx, dy = max(xs) - xx.max(), max(ys) - yy.max()
-    return {(int(x) + dx, int(y) + dy): int(s[y, x]) for y, x in zip(yy, xx)}
+def _by_hand(rom, s, lab, fid, b):
+    """figure b in frame fid's place: bottoms level; fronts (right edges) level, or the shoes over the ROM's (the
+    bottom rows' middle: its red and white)"""
+    px = sonic.frame_pixels(rom, FEET.get(fid, fid))
+    yy, xx = np.nonzero(lab == abs(b))
+    fig = {(int(x), int(y)): int(s[y, x]) for y, x in zip(yy, xx)}
+    if b < 0:
+        fig = {(-x, y): c for (x, y), c in fig.items()}
+    dy = max(p[1] for p in px) - max(p[1] for p in fig)
+    if fid in FRONT:
+        dx = max(p[0] for p in px) - max(p[0] for p in fig)
+    else:
+        def shoes(q):
+            y1 = max(p[1] for p in q)
+            xs = [x for x, y in q if y >= y1 - 1]
+            return min(xs) + max(xs)
+        dx = (shoes(px) - shoes(fig)) // 2
+    return {(x + dx, y + dy): c for (x, y), c in fig.items()}
 
 
-def _turned(rom, s, lab, fid, b, k):
-    """figure b turned by _tf's k, its box centred on frame fid's"""
-    px = sonic.frame_pixels(rom, fid)
+def _centre(rom):
+    """what the ROM's frames turn around (its 90 degree run $37 is the level one $0E turned): (x, y) x 2"""
+    a, b = sonic.frame_pixels(rom, 0x0E), sonic.frame_pixels(rom, 0x37)
+    fa, vx, vy = _frame_array(a)
+    fb, ux, uy = _frame_array(b)
+    assert np.rot90(fa).shape == fb.shape
+    p, q = ux - vy, uy + fa.shape[1] - 1 + vx         # (x, y) -> (y + p, q - x)
+    return p + q, q - p
+
+
+def _eye(px):
+    """the eye's green (the uppermost of the frame's greens' groups: the first 4 rows from its top)"""
+    g = [p for p, c in px.items() if c == 6]
+    y0 = min(y for _, y in g)
+    g = [p for p in g if p[1] < y0 + 4]
+    return sum(p[0] for p in g) / len(g), sum(p[1] for p in g) / len(g)
+
+
+def _turned(rom, s, lab, fid, b, k, level, deg):
+    """figure b turned by _tf's k, its eye where the level dash's is once turned by deg around the ROM's centre"""
     yy, xx = np.nonzero(lab == b)
-    w, h = xx.max() - xx.min() + 1, yy.max() - yy.min() + 1
-    pts = _tf_pts([(int(x - xx.min()), int(y - yy.min())) for y, x in zip(yy, xx)], k, w, h)
-    tw, th = (h, w) if k % 2 else (w, h)
-    x0 = (min(p[0] for p in px) + max(p[0] for p in px) + 1 - tw) // 2
-    y0 = (min(p[1] for p in px) + max(p[1] for p in px) + 1 - th) // 2
-    return {(x + x0, y + y0): int(s[yy0, xx0]) for (x, y), yy0, xx0 in zip(pts, yy, xx)}
+    fig = {(int(x), int(y)): int(s[y, x]) for y, x in zip(yy, xx)}
+    x0, y0 = int(xx.min()), int(yy.min())
+    w, h = int(xx.max()) - x0 + 1, int(yy.max()) - y0 + 1
+    pts = _tf_pts([(x - x0, y - y0) for x, y in fig], k, w, h)
+    out = dict(zip(pts, fig.values()))
+    cx, cy = (v / 2 for v in _centre(rom))
+    ex, ey = _eye(_by_hand(rom, s, lab, level, BY_HAND[level]))
+    a = np.radians(deg)
+    tx = cx + (ex - cx) * np.cos(a) + (ey - cy) * np.sin(a)
+    ty = cy - (ex - cx) * np.sin(a) + (ey - cy) * np.cos(a)
+    if k >= 4:                                        # (shown flipped: sonic's cells mirror x to -1 - x)
+        tx = -1 - tx
+    gx, gy = _eye_of(fig, out)
+    dx, dy = int(round(tx - gx)), int(round(ty - gy))
+    return {(x + dx, y + dy): c for (x, y), c in out.items()}
+
+
+def _eye_of(fig, out):
+    """the eye (by the figure upright: _eye) in the turned figure's own places"""
+    g = [i for i, c in enumerate(fig.values()) if c == 6]
+    pts = list(out)
+    return sum(pts[i][0] for i in g) / len(g), sum(pts[i][1] for i in g) / len(g)
 
 
 def _tf_pts(pts, k, w, h):

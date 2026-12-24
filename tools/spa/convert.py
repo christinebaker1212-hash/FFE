@@ -470,11 +470,24 @@ class Level:
             if len(pal) < 4 and frnt[i][pal[0]]:
                 pal.append(pal[0])
                 self.dup[i] = len(pal) - 1
-        for k, pr in self.prio.items():         # half the foreground's pixels or more left on colour 0: no priority
-            if pr and self.cell_pal[k] not in self.dup:    # (fewer: the sprites behind show through those alone)
-                pal = self.pals[self.cell_pal[k]]
-                fr = [self._near(self.cells[k][y][x], pal) for y in range(8) for x in range(8) if self.front[k][y][x]]
-                if 2 * fr.count(0) >= len(fr):
+        # a priority cell's pixels off colour 0 cover the sprites whole, also those of the background behind the
+        # foreground (a flower before the hills cut an 8 x 8 hole into Sonic); the foreground's on colour 0 let them
+        # through. No priority where that would show worse than the sprites passing in front of the cell, and none for
+        # the rings (taken as Sonic gets to them)
+        rings = set(getattr(self, 'rings', ()))
+        for k, pr in self.prio.items():
+            if pr:
+                p, pal = self.cell_pal[k], self.pals[self.cell_pal[k]]
+                fr = bk = f0 = 0
+                for y in range(8):
+                    for x in range(8):
+                        i = self._near(self.cells[k][y][x], pal)
+                        if self.front[k][y][x]:
+                            fr += 1
+                            f0 += i == 0 and p not in self.dup
+                        else:
+                            bk += i != 0
+                if k in rings or 2 * f0 >= fr or 2 * bk + f0 >= fr:
                     self.prio[k] = False
         return self
 
