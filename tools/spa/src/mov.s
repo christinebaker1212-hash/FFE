@@ -42,6 +42,8 @@ mv_over:
             call far_call
             jp title_far
 
+; the docking scene (game.s .clear, every Emerald won): the screen black before and after it
+mv_dock:    ld a, 2
 ; a movie: A its number. The screen all white or black already, as it begins (its palettes stay so)
 mv_play:    ld [mv_kd], a
             push af

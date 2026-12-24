@@ -724,6 +724,7 @@ class Movie:
             if s.get('back') and s['p1']:           # (behind the words: their pixels cut out)
                 L, x, y = s['p1']
                 bk = L.px[np.ix_((np.arange(152) + y) % L.px.shape[0], (np.arange(160) + x) % L.px.shape[1])] > 0
+            only = s['back'] if bk is not None and isinstance(s['back'], set) else None  # (these palettes' sprites alone)
             if p['bspr']:                           # (behind the sprites in the background)
                 bk = np.zeros((152, 160), bool) if bk is None else bk
                 for o, x, y, pid, fl in p['bspr']:
@@ -738,6 +739,7 @@ class Movie:
             for n, (q, _) in enumerate(kk):
                 F = shp[q]
                 x, y = place[q]
+                cut = bk if only is None or q[0][3] in only else None
                 for k in range(F.w):
                     o, ps = fits[kk][3][n, k]
                     for (yy, h), cb in zip(F.H[k][o], ps):
@@ -748,8 +750,8 @@ class Movie:
                         for r in range(16):
                             for c in range(8):
                                 v = F.px.get((F.x0 + 8 * k + c, F.y0 + yy + r))
-                                if v is not None and not (bk is not None and 0 <= X + c < 160 and 0 <= Y + r < 152
-                                                          and bk[Y + r, X + c]):
+                                if v is not None and not (cut is not None and 0 <= X + c < 160 and 0 <= Y + r < 152
+                                                          and cut[Y + r, X + c]):
                                     c2[c, r] = v
                         t = (frozenset(c2.items()), cb)
                         if t not in tcache:
@@ -781,8 +783,10 @@ WMAP = 0x9C00
 class Store:
     """the data in the high ROM banks: blobs by bank, the same bytes once"""
 
-    def __init__(self, banks):
-        self.banks = [(b, bytearray()) for b in banks]
+    def __init__(self, banks, part=()):
+        """part: [(bank, bytes taken)] whose ends are free too"""
+        self.part = dict(part)
+        self.banks = [(b, bytearray(n)) for b, n in part] + [(b, bytearray()) for b in banks]
         self.gaps = []                              # (bank index, offset, room)
         self.at = {}
 
@@ -816,7 +820,7 @@ class Store:
         return r
 
     def size(self):
-        return sum(len(b) for _, b in self.banks)
+        return sum(len(b) for _, b in self.banks) - sum(self.part.values())
 
 
 class Pool:
@@ -1236,7 +1240,11 @@ def endings(rom):
         i.add(Scene(rom, p))
         if n:
             i.dark(n, False)
-    return m, g, i
+    d = Movie(rom)                                  # (the docking scene, before Chaotic Space)
+    d.dark(10, False)
+    d.add(Scene(rom, ending.docking(rom)), bands=True)
+    d.dark(1, False)
+    return m, g, i, d
 
 
 # ---- the records the player reads (src/mov.s)
@@ -1418,11 +1426,11 @@ def names_data(names, store):
     return r
 
 
-def build(rom, banks):
-    """the movies -> {bank: data}, the names for the assembler. The good ending: its three pictures, then the bad one's
+def build(rom, banks, part=()):
+    """the movies (part: banks with room at their end, Store) -> {bank: data}, the names for the assembler. The good ending: its three pictures, then the bad one's
     records from the credits on (the same but the pose), its own again from shortly before the pose"""
-    store = Store(banks)
-    m, g, gi = endings(rom)
+    store = Store(banks, part)
+    m, g, gi, dk = endings(rom)
     c = ending.credits(rom, 0)
     names = Names(c['strip'], names_pal(c)[0], max(s['roll'] for s in c['steps'] if 'roll' in s))
     rb, tb = names_data(names, store)
@@ -1432,6 +1440,8 @@ def build(rom, banks):
     bad = Reel(m, store, names, (join, cong, get + 238))
     good = Reel(g, store, names, (cong,))
     intro = Reel(gi, store)
+    dock = Reel(dk, store)
+    dock.main[-1]['end'] = 1
     fork = next(j for j in range(len(m.pics)) if bad.r[j] != good.r[j] or bad.main[j] != good.main[j])
     assert roll + 400 < fork <= at['pose'], 'movie: the good ending leaves the bad one at %d' % fork
     br = {}
@@ -1450,12 +1460,12 @@ def build(rom, banks):
     print('  bridges:', {k: len(v) for k, v in br.items()})
     order = [(('b', j), q, h) for j, (q, h) in enumerate(zip(bad.r, bad.main))]
     order += [(('g', j), q, h) for j, (q, h) in enumerate(zip(good.r, good.main)) if j >= fork]
-    order += [(('i', j), q, h) for j, (q, h) in enumerate(zip(intro.r, intro.main))]
+    order += [((k, j), q, h) for k, l in (('i', intro), ('d', dock)) for j, (q, h) in enumerate(zip(l.r, l.main))]
     for k in ('r', 'g') + (('cb', 'cg') if own == 'cg' else ('cb',)):
         for i, q in enumerate(br[k]):
             order.append(((k, i), q, dict(jump=(to[k], 0)) if i == len(br[k]) - 1 else {}))
     addr = stream(order, store, names)
     print('movies: %d KB in %d banks, the last %d; the good ending leaves the bad one %d pictures before the pose' % (
         store.size() // 1024, sum(1 for b_, q in store.banks if q), max(b_ for b_, q in store.banks if q), at['pose'] - fork))
-    t = b''.join(bytes((b, a & 255, a >> 8)) for b, a in (addr['b', 0], addr['i', 0]))
-    return {b_: bytes(q) for b_, q in store.banks if q}, dict(MV_LISTB=t, MV_ROWB=rb, MV_TILB=tb)
+    t = b''.join(bytes((b, a & 255, a >> 8)) for b, a in (addr['b', 0], addr['i', 0], addr['d', 0]))
+    return {b_: (store.part.get(b_, 0), bytes(q[store.part.get(b_, 0):])) for b_, q in store.banks if len(q) > store.part.get(b_, 0)}, dict(MV_LISTB=t, MV_ROWB=rb, MV_TILB=tb)

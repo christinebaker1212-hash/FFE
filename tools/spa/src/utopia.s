@@ -1161,8 +1161,23 @@ k6_aft:     ld a, $0C
             call k5_scrx
             ld a, 1
             ld [ow_x], a
+            ld a, $4B                       ; (every Emerald: a wall, on foot to it)
+            call og8
+            rlca
             ld hl, k6_wtold
-            jp s4_prg
+            jp nc, s4_prg
+            ld hl, su_wall
+            ld a, OBJ5B
+            call obj_newa
+            ld hl, k6_wpx
+            call s4_prg
+; Boss6_WaitPlrX: the player at $3A0
+k6_wpx:     ld a, [P_X]
+            sub low($3A0)
+            ld a, [P_X + 1]
+            sbc high($3A0)
+            ret c
+            jr k6_wl
 ; Boss6_WaitTold: until the player's touch of Eggman ($0A); Boss6_WaitLand: on the ground: the act cleared
 k6_wtold:   ld a, $0C
             call ozf
@@ -1170,7 +1185,7 @@ k6_wtold:   ld a, $0C
             cp $0A
             ret nz
             ld [hl], 0
-            ld hl, k6_wland
+k6_wl:      ld hl, k6_wland
             call s4_prg
 k6_wland:   ld a, [P_FL]
             bit 1, a
@@ -1233,8 +1248,13 @@ k6_arslt:   ld a, $0C
             and a
             ret z
             call k6_stand
-            ld hl, be_load                  ; (every Emerald: PreSuper, to come)
-            ld a, OBJ5B
+            ld a, $4B                       ; (every Emerald: PreSuper)
+            call og8
+            rlca
+            ld hl, be_load
+            jr nc, .b
+            ld hl, su_pre
+.b:         ld a, OBJ5B
             jp obj_setprg
 
 ; ---- Eggman's face (Boss_Eggface), what the map covers of it left out

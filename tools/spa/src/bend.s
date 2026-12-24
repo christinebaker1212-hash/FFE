@@ -627,4 +627,342 @@ bd_throw:   ld e, $10
             jp obj_kill
 bd_shape:   incbin_bytes S4_DBT
 
+; ---- with every Emerald (byte_68E2 bit 7) the way to Chaotic Space. Boss6_WallLoad, Wall: at the platform's end
+su_wall:    ld de, $3A8
+            ld a, $12
+            call os16
+            call be_cre                     ; (the boss's height, +40)
+            ld a, l
+            add a, $40
+            ld l, a
+            ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, $16
+            call os16
+            ld de, $494C                    ; (HbBdy_3A494C)
+            ld a, $2E
+            call os16
+            ld e, $3A
+            ld a, $30
+            call os8
+            ld hl, .w
+            call be_prg
+.w:         ld a, 4
+            jp pb_add
+be_cre:     ld a, $08                       ; the creator -> HL
+            call og16
+            ld a, l
+            and $80
+            ld l, a
+            ret
+; Boss6_PreSuper, SuperLoad, WaitSuper: 45 steps, the player gone, he turns Super; then the act's end, faded to
+; black (SetSpcStageWarp), on to the docking (hud_gone bit 1: game.s .clear)
+su_pre:     ld e, $2D
+            call be_tim
+            ld hl, .w
+            call be_prg
+.w:         call be_tdn
+            jr z, .g
+            ld a, [hl]
+            cp 8                            ; (his first picture's tiles in time)
+            ret nc
+            ld hl, su_tl1
+            jr su_tile
+.g:         call be_duck
+            ld hl, .l
+            jp be_prg
+.l:         ld e, 0
+            ld a, $0C
+            call os8
+            ld hl, su_init
+            call o_new
+            ld hl, .s
+            jp be_prg
+.s:         ld a, $0C
+            call og8
+            and a
+            ret z
+            ld a, 3
+            ld [hud_gone], a
+            ld a, 4
+            ld [lvl_state], a
+            ld hl, .i
+            call be_prg
+.i:         ret
+; SonicTurnSuper (3E7E52)
+su_q        = k6_sq                 ; (nothing else of the boss's then)
+su_o        = k6_frm
+SU_ANI      = $7FDA                 ; AniScr_3E7FDA
+SU_ANI2     = $AD42                 ; AniScr_39AD42
+su_init:    ld hl, P_SF                     ; (the player not drawn from now on)
+            set 1, [hl]
+            ld a, [P_X]
+            ld e, a
+            ld a, [P_X + 1]
+            ld d, a
+            ld a, $12
+            call os16
+            ld a, [P_Y]
+            ld e, a
+            ld a, [P_Y + 1]
+            ld d, a
+            ld a, $16
+            call os16
+            ld de, $2000
+            ld a, $0E
+            call os16
+            ld e, $18
+            ld a, $14
+            call os8
+            ld de, $800
+            ld a, $1C
+            call os16
+            ld de, 0
+            ld a, $1A
+            call os16
+            ld e, 0
+            ld a, $3A
+            call os8
+            ld hl, SU_ANI
+            ld b, $3E
+            call o_script
+            ld a, [sprq_n]
+            ld [su_q], a
+            ld a, 1
+            call su_pal
+            ld hl, $AC
+            call snd_play
+            ld hl, su_rise
+            call be_prg
+; Boss6_SupRise: up, slower; his palettes by the pattern (2 bits a step), 3: he hovers
+su_rise:    call obj_addspd
+            ld a, $1C
+            call og16
+            ld de, -$180
+            add hl, de
+            ld de, $C0
+            push hl
+            call cps
+            pop hl
+            jr c, .m
+            ld d, h
+            ld e, l
+.m:         ld a, $1C
+            call os16
+            call su_anim
+            ld a, $3A
+            call og8
+            ld b, a
+            srl a
+            srl a
+            ld hl, su_bits
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld c, [hl]
+            ld a, b
+            and 3
+            jr z, .g
+            ld b, a
+.f:         srl c
+            srl c
+            dec b
+            jr nz, .f
+.g:         ld a, c
+            and 3
+            cp 3
+            jr z, .hov
+            call su_pal
+            ld a, $3A
+            call ozf
+            inc [hl]
+            ret
+.hov:       ld e, 0
+            ld a, $18
+            call os8
+            ld a, $16
+            call kg_de
+            ld a, $38
+            call os16
+            ld e, $2D
+            ld a, $3A
+            call os8
+            ld hl, SU_ANI
+            ld b, $3E
+            call o_script
+            ld hl, su_hov
+            jp be_prg
+; Boss6_SupHover: 45 steps; SupReady: 5 more, flashing; SupDash: off to the right
+su_hov:     call su_bob
+            call su_anim
+            ld a, $3A
+            call og8
+            cp 8
+            ld hl, su_tl2
+            call c, su_tile
+            ld a, $3A
+            call ozf
+            dec [hl]
+            ret nz
+            ld [hl], 5
+            ld hl, SU_ANI2
+            ld b, $39
+            call o_script
+            ld hl, su_rdy
+            jp be_prg
+su_rdy:     call su_bob
+            call su_anim
+            call su_fl
+            ld a, $3A
+            call ozf
+            dec [hl]
+            ret nz
+            ld de, $1000
+            ld a, $1A
+            call os16
+            ld de, 0
+            ld a, $1C
+            call os16
+            ld hl, $A2
+            call snd_play
+            ld hl, su_dash
+            jp be_prg
+su_dash:    call obj_addspd
+            call su_anim
+            ld a, $3A
+            call ozf
+            dec [hl]
+            call su_fl
+            call o_scr
+            ld a, [o_sx + 1]
+            and a
+            ret nz
+            ld a, [o_sx]
+            cp 160 + $20
+            ret c
+            call be_cre
+            ld a, l
+            or $0C
+            ld l, a
+            ld [hl], 1
+            jp obj_kill
+; Boss6_SupBob
+su_bob:     ld a, $18
+            call ozf
+            ld a, [hl]
+            inc a
+            and $1F
+            ld [hl], a
+            add a, a
+            add a, a
+            ld de, 8
+            call o_sine
+            ld a, $38
+            call og16
+            add hl, de
+            ld d, h
+            ld e, l
+            ld a, $16
+            jp os16
+; Boss6_SupFlash, SupSetPal: a pair of palettes A (SupRisePals: 0 Sonic's own, 1, 2 Super's: SupFlashPals)
+su_fl:      ld a, $3A
+            call og8
+            and 1
+            inc a
+            jr su_pal
+su_anim:    ld a, [sprq_n]                  ; DoSpriteAnimat; its sprites are shown in the palettes set after it
+            ld [su_q], a                    ;   (su_pal)
+            jp o_anim
+su_pal:     push af                         ; (each step: the scripts change slot 0 too)
+            ld a, $27                       ; (the palettes the step's sprites were asked for with)
+            call og8
+            and 7
+            ld [su_o], a
+            xor a
+            call pal_rem
+            ld a, 1
+            call pal_rem
+            pop af
+            ld hl, su_pals
+            add a, a
+            add a, a
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld a, [hl+]
+            ld e, a
+            ld a, [hl+]
+            push hl
+            ld h, a
+            ld l, e
+            xor a
+            call o_pal
+            pop hl
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld a, 1
+            call o_pal
+            ld a, $27                       ; the step's sprites: the new ones
+            call og16
+            ld a, l
+            and 7
+            ld e, a
+            ld a, h
+            and 7
+            ld d, a
+            ld a, [su_o]
+            ld c, a
+            ld a, [sprq_n]
+            ld b, a
+            ld a, [su_q]
+.l:         cp b
+            ret nc
+            push af
+            add a, a
+            add a, a
+            add a, a
+            add a, 7
+            ld l, a
+            ld h, high(SPRQ)
+            ld a, [hl]
+            and 7
+            cp c
+            ld a, e
+            jr z, .s
+            ld a, d
+.s:         xor [hl]
+            and 7
+            xor [hl]
+            ld [hl], a
+            pop af
+            inc a
+            jr .l
+; two sprites at HL asked for off the screen: their tiles loaded (A the step)
+su_tile:    rrca
+            jr nc, .a
+            inc hl
+            inc hl
+.a:         ld a, [hl+]
+            ld d, [hl]
+            ld e, a
+            ld a, $D0
+            ld [o_sx], a
+            ld a, $FF
+            ld [o_sx + 1], a
+            ld a, 80
+            ld [o_sy], a
+            xor a
+            ld [o_sy + 1], a
+            ld c, a
+            ld a, $18
+            jp o_putspr
+su_tl1:     dw $6F00, $6ED0
+su_tl2:     dw $6E9C, $6E7A
+su_bits:    incbin_bytes SU_BITS
+su_pals:    incbin_bytes SU_PALS
+
 bend_end:

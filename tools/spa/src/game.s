@@ -228,14 +228,23 @@ game_loop:  call wait_vbl
 .clear:     ld hl, act_done                 ; (save.s: the save, the special stage; cur_level the next)
             ld a, [cur_level]               ; (after Last Utopia an ending: mov.s; not back)
             cp 12 - LVL_BASE
-            push af
+            jr nz, .cl2
+            ld a, [hud_gone]                ; (bend.s su_pre: 3, on to Chaotic Space)
+            and 2
+.cl2:       push af
             ld a, SAVEB
             call far_call
             pop af
-            jp nz, level_new
             ld hl, mv_end
             ld a, MOVB
-            jp far_call
+            jp z, far_call
+            ld a, [hud_gone]                ; (the docking scene)
+            cp 3
+            jp nz, level_new
+            ld hl, mv_dock
+            ld a, MOVB
+            call far_call
+            jp level_new
 .next:      ld a, [lives]                   ; after a death (the life lost as the player left the screen): again,
             bit 7, a                        ;   or from the start
             jp z, level_load

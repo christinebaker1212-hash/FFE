@@ -29,6 +29,7 @@ import os
 import re
 import struct
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -1578,7 +1579,10 @@ def main():
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
     assert nxt <= MOVB, 'the low banks: %d' % nxt
-    mbanks, msyms = cached('mov%d' % hb, rom, lambda: movie.build(rom, [298, 299, 335] + list(range(hb, 512))))    # the endings (mov.s)
+    part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
+    mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
+                          lambda: movie.build(rom, [298, 299, 335] + list(range(hb, 512)), part))    # the endings (mov.s)
+    mbanks = {k: (bytes(lb[k]) if n else b'') + d for k, (n, d) in mtail.items()}
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
@@ -1616,6 +1620,7 @@ def main():
     syms['GA_CORK'] = b''.join(rom.b[0x1D0E3A + 4 * i:][:2] for i in range(8))      # Corkscr_FrmLst: its sprites
     syms['S4_MVT'] = rom.b[0x1A2841:0x1A2841 + 12]                   # Boss4_Moves1, PanelBreakSpd, DebrisShapes (silver.s)
     syms['S4_BRT'] = rom.b[0x1E3676:0x1E3676 + 10]
+    syms['SU_BITS'], syms['SU_PALS'] = rom.b[0x1E7FFA:0x1E8002], rom.b[0x1E8002:0x1E800E]   # (Boss6_SupBits, SupRisePals)
     syms['S4_DBT'] = rom.b[0x1E3680:0x1E3680 + 8]
     syms['AB_79F'] = rom.b[0x1E40EC:0x1E40EC + 24]                  # Obj79_Frames
     syms['SS_QSQ'] = bytes((n * n // 4) & 255 for n in range(512)) + bytes((n * n // 4) >> 8 for n in range(512))

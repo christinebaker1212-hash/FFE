@@ -490,3 +490,83 @@ def get_more(rom):
         f = max(0, 14 - i) if i < 105 else min(15, i - 104)
         steps.append(step((p, 0, 0), None, egg.sprites(), 0, (0, f)))
     return dict(states=[pal], steps=steps, name='getmore')
+
+
+def docking(rom):
+    """the scene before Chaotic Space (CSIntro_*): Eggman's craft comes to the big machine over the sea, sinks into it, its
+    hatch shuts (five pictures of the map, 8 steps each); from black, back to black"""
+    tl = tile_set(rom, (0x242B54, 0x10))
+    pal = lines_of(rom, 0x3E800E)
+    pal[48] = lines_of(rom, 0x39EC00)[48]          # (the level's: the horizon)
+    ids = [rom.palette(rom.u16(0x1E8026 + 2 * i)) for i in range(3)]
+    states = [pal]
+    for c in ids:
+        states.append(dict(pal))
+        states[-1][0x14] = c
+    sea = Plane(32, 32, 32)
+    sea.map(rom, 0x250E5A, tl, 0, -7, 0, 0, 32, 32)   # (its camera 56 down)
+    mech = Plane()
+    mech.map(rom, 0x2518DE, tl, 7, 4)
+    craft = Anim(rom, 0x3E55C5, -0x14, 0x24, [0x1ED, 0x1E7])
+    egg = Anim(rom, 0x3E555F, -0x14, 0x24, [0x1D3, 0x1D2])
+    jet = Anim(rom, 0x3E8354, 0x64, 0x50, [0x114] * 2)
+    steps, i, n, cyc, st = [], 0, 0, 0, 0
+    X, Y, vx, vy, turned, wait = -0x14 * 256, 0x24 * 256, 0x200, 0, 0, 0
+    k = out = None
+    while True:
+        snd = [(0, 4), 0xAD] if i == 0 else []
+        spr = []
+        if k is None:                               # CSIntro_Craft, Egg
+            if turned == 1:
+                egg.script(0x3E834A)
+                turned = 2
+            craft.step()
+            egg.step()
+            for o in (craft, egg):
+                o.x, o.y, o.flip = X >> 8, Y >> 8, bool(turned)
+                spr += o.sprites()
+            if not turned and X >> 8 == 0x64:
+                vx, vy, turned, wait = 0, 0x80, 1, 8
+                snd.append(0xAE)
+            if wait:
+                wait -= 1
+            else:
+                X, Y = X + vx, Y + vy
+                if Y >> 8 == 0x3D:
+                    k, wait = -2, 0
+        else:                                       # CraftDn; CSIntro_Anim, Frame, End (Eggman stays, behind the hatch)
+            egg.step()
+            egg.y = Y >> 8
+            spr = egg.sprites()
+            if k == -2:
+                snd.append(0xAF)
+                k = -1
+            elif k == -1:
+                snd.append(0xB0)
+                k, wait = 0, 8
+            if k >= 0 and k < 5:
+                wait -= 1
+                if wait == 0:
+                    mech = mech.copy()
+                    mech.map(rom, rom.u32(0x1E802C + 4 * k), tl, 9, 4, 0, 0, 6, 3)
+                    k, wait = k + 1, 8
+                    if k == 5:
+                        wait = 46
+            elif k == 5:
+                wait -= 1
+                if wait == 0:
+                    out = 0
+                    k = 6
+        jet.step()
+        spr += jet.sprites()
+        if i & 1:
+            cyc = (cyc + 1) % 3
+            st = 1 + cyc
+        if out is not None:
+            out += 1
+        f = max(0, 14 - i) if out is None else min(15, out)
+        steps.append(step((mech, 0, 0), (sea, 0, 0), spr, st, (0, f), snd, back={0x1ED, 0x1D3}))
+        if f == 15 and i:
+            break
+        i += 1
+    return dict(states=states, steps=steps, name='docking')
