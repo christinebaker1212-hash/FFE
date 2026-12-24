@@ -6622,7 +6622,7 @@
 {
 "id": 386,
 "ja": "なかから　おとが/きこえてくる/もうすぐ　うまれそう!",
-"en": "Sounds come from~inside.~It's about to~hatch!",
+"en": "You can hear~sounds from~inside.~It's about~to hatch!",
 "where": {
 "gold": [
 "511e9"
@@ -6638,7 +6638,7 @@
 {
 "id": 387,
 "ja": "ときどき　なかで/うごいて　いるようだ/うまれるまで/もうちょっと　かな?",
-"en": "It moves inside~at times.~Just a little~longer?",
+"en": "It seems to~move inside~at times.~A little~longer till~it hatches?",
 "where": {
 "gold": [
 "51205"
@@ -6654,7 +6654,7 @@
 {
 "id": 388,
 "ja": "なにが　うまれて/くるのかな?/うまれるまで/まだまだ　かかリそう",
-"en": "What will hatch~from it?~It looks like a~long time yet.",
+"en": "What will~hatch from~it?~It looks to~be a long~time yet.",
 "where": {
 "gold": [
 "5122b"
@@ -6670,7 +6670,7 @@
 {
 "id": 389,
 "ja": "この　タマゴは/うまれるまで　かなリ/かかリそう",
-"en": "It looks like~this Egg will~take a very long~time to hatch.",
+"en": "It looks~like this~Egg will~take a very~long time~to hatch.",
 "where": {
 "gold": [
 "5124d"
@@ -6686,7 +6686,7 @@
 {
 "id": 390,
 "ja": "こうげき/ぼうぎょ/とくこう/とくぼう/すばやさ/",
-"en": "Attack/Defense/Sp.Attack/Sp.Def/Speed/",
+"en": "Attack/Defense/Sp.Attack/Sp.Defense/Speed/",
 "where": {
 "gold": [
 "512eb"

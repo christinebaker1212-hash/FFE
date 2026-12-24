@@ -243,3 +243,17 @@
 [crystal 25368-25380]
 ひき=_
 バッジがめん▶=Badge Screen▶
+[gold,silver,crystal 91e00-92000]
+の　すみか=Habitat of
+[gold,silver 50fc0-51160]
+じょうたい／/タイプ／=Status÷/Type÷
+　けいけんち　=Experience
+おや／/=Parent÷
+[crystal 4dfa0-4e0b0]
+じょうたい／/タイプ／=Status÷/Type÷
+　けいけんち　=Experience
+おや／/=Parent÷
+[gold,silver 511d0-511e8]
+タマゴ=Egg
+[crystal 4e230-4e244]
+タマゴ=Egg

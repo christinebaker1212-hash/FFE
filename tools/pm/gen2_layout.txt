@@ -418,3 +418,177 @@ help 10 TypeTwo
 end
 10:46cb db d0 ; db c2 ; db b9 ; db c0 ; db b6 ; db 50 ; db ff => db 92 9e 9e a7 ff ff ff
 10:46d2 db c2 ; db b6 ; db cf ; db b4 ; db c0 ; db b6 ; db 50 ; db ff => db 82 9a ae a0 a1 ad ff ff
+
+# habitat map: title in two rows
+{gold,silver} 24:5eb0 ld hl,c3ba => ld hl,c3a1
+{crystal} 24:5f36 ld hl,c4ba => ld hl,c4a1
+
+# status screen: names in narrow letters
+{gold,silver} 14:4e49 ld e,l ; ld hl,c469 ; call 0f46 => ld e,l ; ld hl,c469 ; call NickName
+{gold,silver} 14:4e73 call 35e0 ; call 0f46 => call 35e0 ; call SpecName
+{crystal} 13:5dbd ld hl,c569 ; call 1057 => ld hl,c569 ; call NickName
+{crystal} 13:5dd5 call 3407 ; call 1057 => call 3407 ; call SpecName
+{gold,silver} help 14 NickName
+ call 0f46
+ ld de,c469
+ ld bc,c107
+ ld hl,Narrow
+ ld a,7b
+ db cf
+ ret
+end
+{gold,silver} help 14 SpecName
+ call 0f46
+ ld de,c491
+ ld bc,c807
+ ld hl,Narrow
+ ld a,7b
+ db cf
+ ret
+end
+{crystal} help 13 NickName
+ call 1057
+ ld de,c569
+ ld bc,c107
+ ld hl,Narrow
+ ld a,7b
+ db cf
+ ret
+end
+{crystal} help 13 SpecName
+ call 1057
+ ld de,c591
+ ld bc,c807
+ ld hl,Narrow
+ ld a,7b
+ db cf
+ ret
+end
+# page 1: condition and types under their labels
+{gold,silver} 14:4ef4 ld hl,c3ff ; push hl => ld hl,c40f ; push hl
+{gold,silver} 14:4f04 ld hl,c3ff => ld hl,c40f
+{gold,silver} 14:4f12 ld hl,c426 ; call 4a30 => ld hl,c437 ; call StatTypes
+{gold,silver} help 14 StatTypes
+ call 4a30
+ ld a,31
+ ld [c45b],a
+ ld hl,c45f
+ ld a,[hl]
+ cp a,7f
+ ret z
+ ld de,c44b
+ ld b,09
+.a:
+ ld a,[hl]
+ ld [hl],7f
+ inc hl
+ ld [de],a
+ inc de
+ dec b
+ jr nz,.a
+ ret
+end
+{gold,silver} 14:4f22 ld hl,c472 => ld hl,c471
+{gold,silver} 14:4f53 ld hl,c4ae ; ld bc,0307 ; call 31f9 ; ld hl,c4ad => ld hl,c4ad ; ld bc,0307 ; call 31f9 ; ld hl,c4b4
+{crystal} 13:5eda ld hl,c4ff ; push hl => ld hl,c50f ; push hl
+{crystal} 13:5eee ld hl,c4ff => ld hl,c50f
+{crystal} 13:5efc ld hl,c526 ; ld a,2c ; call 2d55 => ld hl,c537 ; call StatTypes ; nop ; nop
+{crystal} help 13 StatTypes
+ ld a,2c
+ call 2d55
+ ld a,31
+ ld [c55b],a
+ ld hl,c55f
+ ld a,[hl]
+ cp a,7f
+ ret z
+ ld de,c54b
+ ld b,09
+.a:
+ ld a,[hl]
+ ld [hl],7f
+ inc hl
+ ld [de],a
+ inc de
+ dec b
+ jr nz,.a
+ ret
+end
+{crystal} 13:5f11 ld hl,c572 => ld hl,c571
+{crystal} 13:5f2c ld hl,c5ae ; ld bc,0307 ; ld de,d21b ; call 3164 ; ld de,5fc2 ; ld hl,c5ad => ld hl,c5ad ; ld bc,0307 ; ld de,d21b ; call 3164 ; ld de,5fc2 ; ld hl,c5b4
+# page 2: item and moves in two rows
+14:5493 push bc ; call 0f46 => push bc ; call StatMove
+help 14 StatMove
+ ld a,[d0c5]
+ cp a,3c
+ jp nz,0f46
+ ld d,h
+ ld e,l
+ ld hl,StatMove2
+ ld a,7b
+ db cf
+ ret
+end
+help 7b StatMove2
+ ld h,d
+ ld l,e
+ push hl
+ ld bc,ffec
+ add hl,bc
+ ld a,[ce54]
+ ld c,a
+ ld de,MOVEWORDS
+.next:
+ ld a,[de]
+ inc de
+ or a,a
+ jr z,.plain
+ cp a,c
+ inc de
+ inc de
+ jr nz,.next
+ dec de
+ dec de
+ ld b,h
+ ld c,l
+ ld hl,cf87
+ ld [hl],21
+ inc hl
+ ld a,[de]
+ inc de
+ ld [hl+],a
+ ld a,[de]
+ ld [hl+],a
+ ld [hl],50
+ ld h,b
+ ld l,c
+.plain:
+ ld de,cf87
+ call 0f46
+ pop hl
+ ld a,[hl]
+ cp a,7f
+ ret nz
+ ld d,h
+ ld e,l
+ ld bc,ffec
+ add hl,bc
+ ld b,0a
+.up:
+ ld a,[hl]
+ ld [hl],7f
+ inc hl
+ ld [de],a
+ inc de
+ dec b
+ jr nz,.up
+ ret
+end
+# page 3: the parent's name under its label, values under their names
+{gold,silver} 14:512a ld hl,c3e8 => ld hl,c3fc
+{gold,silver} 14:5195 ld hl,c3e8 => ld hl,c3fc
+{crystal} 13:607d ld hl,c4e8 => ld hl,c4fc
+{crystal} 13:61ee ld hl,c4e8 => ld hl,c4fc
+{crystal} 13:6095 ld hl,c4ee => ld hl,c4ed
+{gold,silver} 14:50ce ld hl,c449 ; ld bc,0006 => ld hl,c435 ; ld bc,001b
+{crystal} 13:604d ld hl,c549 ; ld bc,0006 => ld hl,c535 ; ld bc,001b

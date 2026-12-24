@@ -212,6 +212,172 @@ FindDay:                ; the day of the week
             new+=s.ref2(s.menu('~'.join(L)),cU)+b'\x50'
             assert len(new)<=end-p; s.put(p,new+bytes(end-p-len(new)),'dex'); s.free(p+len(new),end-p-len(new)); n+=1
         s.log.append('%d encyclopedia entries'%n)
+    XBANK=0x7b            # helpers and tables that need more room than their own bank has
+    def extrabank(s):
+        if len(s.d)<0x200000: s.d+=bytes(0x200000-len(s.d))
+        o=s.XBANK*0x4000; s.put(o,bytes(0x4000),'extra bank'); s.free(o,0x4000)
+    def narrow(s):
+        """names in narrow letters: Narrow draws what stands on the screen at de (up to 12 letters) into c tiles from number b"""
+        import lettering as L
+        new=enc.font(s.fontsrc()); wide=L.trimmed(new,enc.CODE); inv={v:k for k,v in enc.CODE.items()}; t=b''
+        for i in range(0x80,0x100):
+            g=L.NARROW.get(inv.get(i)) or wide.get(inv.get(i)) or [[False]*3]*8
+            t+=bytes([len(g[0])+1])+bytes(sum(v<<7-x for x,v in enumerate(r)) for r in g)
+        s.extrabank(); F,_=s.helper(s.XBANK,' db '+','.join(map(str,t)))
+        s.defs['Narrow'],_=s.helper(s.XBANK,"""
+ push bc
+ push de
+ ld hl,BUF
+ ld b,68
+ xor a
+.clear:
+ ld [hl+],a
+ dec b
+ jr nz,.clear
+ ld a,c
+ add a
+ add a
+ add a
+ ld c,a                 ; pixels that are there
+ ld b,0                 ; pixels that are used
+ ld a,12
+.letter:
+ push af
+ ld a,[de]
+ inc de
+ push de
+ sub $80
+ jr nc,.known
+ ld a,b
+ add 3
+ ld b,a
+ jr .next
+.known:
+ ld l,a
+ ld h,0
+ ld d,h
+ ld e,l
+ add hl,hl
+ add hl,hl
+ add hl,hl
+ add hl,de
+ ld de,NFONT
+ add hl,de
+ ld a,[hl+]             ; width
+ push af
+ add b
+ dec a
+ dec a
+ cp c
+ jr nc,.full
+ push bc
+ ld a,b
+ and $f8
+ ld e,a
+ ld d,0
+ ld a,b
+ and 7
+ ld c,a
+ push hl
+ ld hl,BUF
+ add hl,de
+ ld d,h
+ ld e,l
+ pop hl
+ ld b,8
+.row:
+ push bc
+ ld a,[hl+]
+ push hl
+ ld h,a
+ ld l,0
+ inc c
+.shift:
+ dec c
+ jr z,.put
+ srl h
+ rr l
+ jr .shift
+.put:
+ ld a,[de]
+ or h
+ ld [de],a
+ push de
+ ld a,e
+ add 8
+ ld e,a
+ jr nc,.nc
+ inc d
+.nc:
+ ld a,[de]
+ or l
+ ld [de],a
+ pop de
+ inc de
+ pop hl
+ pop bc
+ dec b
+ jr nz,.row
+ pop bc
+ pop af
+ add b
+ ld b,a
+ jr .next
+.full:
+ pop af
+ ld b,c
+.next:
+ pop de
+ pop af
+ dec a
+ jr nz,.letter
+ pop hl                 ; the tiles in the place of the letters
+ pop bc
+ push bc
+ push hl
+ ld a,$7f
+ ld d,12
+.blank:
+ ld [hl+],a
+ dec d
+ jr nz,.blank
+ pop hl
+ ld a,b
+.tiles:
+ ld [hl+],a
+ inc a
+ dec c
+ jr nz,.tiles
+ pop bc
+ ld a,b
+ swap a
+ ld h,a
+ and $f0
+ ld l,a
+ ld a,h
+ and $0f
+ add $80
+ ld h,a
+ ld de,BUF
+ ld b,XB
+ call COPY1
+ ld hl,BUF
+ ld b,68
+ ld a,$7f
+.back:
+ ld [hl+],a
+ dec b
+ jr nz,.back
+ ret""",NFONT=F,BUF=s.defs['SCREEN']+280,XB=s.XBANK,COPY1=0xf87 if s.c else 0xe76)
+    def movewords(s):
+        """status screen: names of moves in ten columns; long words get a hyphen"""
+        mv=json.load(open(PM('names.json')))['moves_localized' if s.loc else 'moves']; t=b''
+        H={'Autosuggestion':'Autosug-~gestion','Destruction Ray':'Destruc-~tion Ray','Flamethrower':'Flame-~thrower','Photosynthesis':'Photo-~synthesis','Precognition':'Precog-~nition','Psychedelic Ray':'Psychede-~lic Ray','Psychokinesis':'Psycho-~kinesis','Smokescreen':'Smoke-~screen','Telekinesis':'Tele-~kinesis','Frustration':'Frus-~tration','Thunderbolt':'Thunder-~bolt'}
+        for i,(ja,en) in enumerate(mv):
+            L=textwrap.wrap(en,10)
+            if max(map(len,re.split('[ -]',en)))<=10: assert len(L)<=2,en; continue
+            assert all(len(x)<=10 for x in H[en].split('~')); n=s.text(s.menu(H[en])); t+=bytes([i+1,n&255,n>>8])
+        s.defs['MOVEWORDS'],_=s.helper(s.XBANK,' db '+','.join(map(str,t+b'\0')))
     def alphabet(s):
         """the order of the alphabetical mode"""
         t=s.ref[0x40b31:0x40b31+251]; o=s.src.index(t[:40]); assert sorted(s.src[o:o+251])==list(range(1,252)); p=0x5341a if s.c else 0x53a09
@@ -580,6 +746,7 @@ Num:
         s.log.append('%d names in the staff roll'%n)
     def patches(s):
         s.home(); s.names(); s.clock(); s.easychat(); s.desc(); s.dex(); s.keyboards(); s.credits(); s.at(); s.menus(); s.windows(); s.bags(); s.machines(); s.graphics(); s.alphabet()
+        s.narrow(); s.movewords()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen2_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

@@ -25,7 +25,7 @@ class Layout:
             if m: l=l[m.end():]
             t=l.split()
             if m and build.game not in m[1].split(','): cur=[]; continue
-            if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur)
+            if t[0]=='help': cur=[]; s.helps[t[2]]=(int(t[1],16),cur); s.own=getattr(s,'own',set())|({t[2]} if m and m[1]=='crystal' else set())      # {crystal} help: its own addresses
             elif t[0]=='asm': cur=[]; s.items.append((n,'asm',t[1],t[2],cur))
             elif t[0]=='tmpl': s.b.window(*[int(v,16) for v in t[1:]])
             elif t[0]=='raw' and len(t)>5 and s.b.game not in t[5].split(','): pass
@@ -129,7 +129,7 @@ class Layout:
         used=' '.join(str(t[2]) for t in s.todo)+' '.join(src.values())
         for k in src:
             if not re.search(r'\b%s\b'%k,used): continue
-            b=s.helps[k][0]; t=s.fix(src[k]); c,_=asm.assemble(t,0x4000,dict(defs,**{j:0x4000 for j in src}))
+            b=s.helps[k][0]; t=src[k] if k in s.own else s.fix(src[k]); c,_=asm.assemble(t,0x4000,dict(defs,**{j:0x4000 for j in src}))
             o=B.alloc(b,len(c)); a=o if b==0 else 0x4000+o%0x4000; defs[k]=a; src[k]=(t,a,o,len(c))
         for k,v in src.items():
             if isinstance(v,tuple): c,_=asm.assemble(v[0],v[1],defs); assert len(c)==v[3]; B.put(v[2],c,'helper '+k)
