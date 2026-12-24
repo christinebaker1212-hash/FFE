@@ -190,6 +190,28 @@ class Gen1(build.Build):
         o=[x for x in s.lookfor('グリーン',0,None) if s.jstr(s.jstr(x)[1])[0]=='クリムゾン']; assert len(o)==1; o=o[0]
         for i in range(7): o=s.replace(o,'words','badge',B[s.jstr(o)[0]])
         s.log.append('%d words for abilities'%n)
+    def art(s,name):
+        """a picture of translations/pokemon/gfx (. white, 1 2 greys, 3 or # black) as rows of tiles"""
+        v={'.':0,'1':1,'2':2,'3':3,'#':3}; g=[[v[c] for c in l.rstrip('\n')] for l in open(os.path.join(R,'translations/pokemon/gfx',name+'.txt'))]
+        W=len(g[0]); assert W%8==0 and len(g)%8==0 and all(len(r)==W for r in g),name
+        return [[b''.join(bytes([sum((g[y+j][x+k]&1)<<7-k for k in range(8)),sum((g[y+j][x+k]>>1)<<7-k for k in range(8))]) for j in range(8)) for x in range(0,W,8)] for y in range(0,len(g),8)]
+    def pictures(s):
+        """pictures with lettering: the title, the badges on the trainer card, Yellow's certificate"""
+        ref=s.ref
+        if s.game!='yellow':
+            o=s.src.index(ref[0x10419:0x10a19]); s.put(o,b''.join(b''.join(r) for r in s.art('title1')),'title')
+        else:
+            for y,r in enumerate(s.art('title_yellow')):
+                for x,t in enumerate(r): s.put(0xa4197+16*(16*y+x),t,'title')
+            for t in(0x10,0x20,0x30): s.put(0xa4187+16*t,bytes(16),'title')
+            b=s.art('bubble_yellow'); M=[[0x40+i for i in range(7)],[0x50+i for i in range(7)],[0x57+i for i in range(6)]]
+            for r,m in zip(b,M):
+                for t,i in zip(r,m): s.put(0xa4187+16*i,t,'title')
+            r=s.art('certificate_yellow')[0]
+            for x,t in enumerate(r): s.put(0xe93c3+16*(0x12+x),t,'certificate')
+            s.put(0xe924b,bytes(range(0x12,0x1a))+b'\x11'*8,'certificate')
+        o=s.src.index(bytes.fromhex('5076707172737475765 0'.replace(' ','')))+1
+        s.put(o,(b'\x76\x7f'+s.shortref(s.menu('Pokémon Badges'))+b'\x7f\x76\x50').ljust(9,b'\x50'),'badges')
     def halltime(s):
         """The page of the Hall of Fame has no `ret` behind its last call: the original runs on into the
         letters of プレイじかん, which end with a C9 by chance.  A real `ret` goes in front of the words."""
@@ -306,7 +328,7 @@ class Gen1(build.Build):
             i=[m.start() for m in re.finditer(rb'(?s)\x01..\x00'+bytes([c])+rb'\x50\x08',s.src[:end])]; assert len(i)==1; i=i[0]
             s.put(i,b'\0'+s.shortref(bytes([CMD['RAM']])+s.src[i+1:i+3]+after+b'\x50',cW)+b'\x50\0\x50',why)
     def patches(s):
-        s.home(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
+        s.home(); s.bits(); s.names(); s.credits(); s.diploma(); s.halltime(); s.pictures(); s.abilities(); s.menus(); s.dex(); s.keyboards(); s.fieldmoves(); s.movetext()
         import layout
         L=layout.Layout(s,os.path.join(H,'gen1_layout.txt')); L.run(); L.finish(); s.log+=L.warn
         b=enc.font(s.fontsrc()); s.put(s.fonto,b,'font')

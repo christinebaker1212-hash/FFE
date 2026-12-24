@@ -199,7 +199,7 @@ help 4 HPDigits
  ret
 end
 # trainer card
-4:6041 ld hl,c45a ; ld de,609a => ld hl,c456 ; ld de,609a
+4:6041 ld hl,c45a ; ld de,609a => ld hl,c455 ; ld de,609a
 4:6053 ld hl,c3ce => ld hl,c3cf
 4:6069 ld hl,c421 => ld hl,c41f
 # battle: names in the row above the level
