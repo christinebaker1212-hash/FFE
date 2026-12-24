@@ -1,0 +1,97 @@
+[
+ {
+  "id": "string:00",
+  "ja": "ファイルの読み込み失敗!\n",
+  "en": "Failed to load the file!\n"
+ },
+ {
+  "id": "string:01",
+  "ja": "ぷよぷよＢＯＸ　システム",
+  "en": "ＰＵＹＯ　ＰＵＹＯ　ＢＯＸ　Ｓｙｓｔｅｍ"
+ },
+ {
+  "id": "string:02",
+  "ja": "メモリカードの初期化\n",
+  "en": "Memory card initialization\n"
+ },
+ {
+  "id": "string:03",
+  "ja": "画面表示\n",
+  "en": "Screen display\n"
+ },
+ {
+  "id": "string:04",
+  "ja": "ワーク初期化\n",
+  "en": "Work area initialization\n"
+ },
+ {
+  "id": "string:05",
+  "ja": "GTE初期化\n",
+  "en": "GTE initialization\n"
+ },
+ {
+  "id": "string:06",
+  "ja": "グラフィックシステム初期化\n",
+  "en": "Graphics system initialization\n"
+ },
+ {
+  "id": "string:07",
+  "ja": "背景色のセット\n",
+  "en": "Setting the background color\n"
+ },
+ {
+  "id": "string:08",
+  "ja": "ot初期化\n",
+  "en": "ot initialization\n"
+ },
+ {
+  "id": "string:09",
+  "ja": "表示バッファ初期化\n",
+  "en": "Display buffer initialization\n"
+ },
+ {
+  "id": "string:10",
+  "ja": "デバッグモード設定\n",
+  "en": "Debug mode settings\n"
+ },
+ {
+  "id": "string:11",
+  "ja": "表示初期化\n",
+  "en": "Display initialization\n"
+ },
+ {
+  "id": "string:12",
+  "ja": "ディスプレイの表示開始\n",
+  "en": "Turning on the display\n"
+ },
+ {
+  "id": "string:13",
+  "ja": "名前がいやな感じです\n",
+  "en": "The name feels nasty\n"
+ },
+ {
+  "id": "string:14",
+  "ja": "初めての人だった。\n",
+  "en": "It was someone new.\n"
+ },
+ {
+  "id": "string:15",
+  "ja": "同じ名前があった\n",
+  "en": "Found the same name\n"
+ },
+ {
+  "id": "string:16",
+  "ja": "キャンセルの予定",
+  "en": "Cancel goes here"
+ },
+ {
+  "id": "string:17",
+  "ja": "ゲームに突入＝＞終了\n",
+  "en": "Into the game => quit\n"
+ },
+ {
+  "id": "string:18",
+  "ja": "ものほん中\n",
+  "en": "For real!\n"
+ }
+]

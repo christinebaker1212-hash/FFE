@@ -371,132 +371,132 @@
  },
  {
   "id": "attack:14",
-  "ja": "５秒間　おじゃまぷよ\nの落下をふせぐ",
+  "ja": "バリア",
   "en": "Barrier"
  },
  {
   "id": "attack:14 text",
-  "ja": "ハイパーバリア",
+  "ja": "５秒間　おじゃまぷよ\nの落下をふせぐ",
   "en": "Keeps Nuisance Puyos\nfrom falling for 5 seconds"
  },
  {
   "id": "attack:15",
-  "ja": "２０秒間　おじゃまぷよ\nの落下をふせぐ",
+  "ja": "ハイパーバリア",
   "en": "Hyper Barrier"
  },
  {
   "id": "attack:15 text",
-  "ja": "レジスト",
+  "ja": "２０秒間　おじゃまぷよ\nの落下をふせぐ",
   "en": "Keeps Nuisance Puyos\nfrom falling for 20 seconds"
  },
  {
   "id": "attack:16",
-  "ja": "１０ターンの間\nおじゃまぷよが１個ずつ\nしかふらなくなる",
+  "ja": "レジスト",
   "en": "Resist"
  },
  {
   "id": "attack:16 text",
-  "ja": "スプリット",
+  "ja": "１０ターンの間\nおじゃまぷよが１個ずつ\nしかふらなくなる",
   "en": "For 10 turns,\nNuisance Puyos only fall\n1 at a time"
  },
  {
   "id": "attack:17",
-  "ja": "自分のフィールドの\n真ん中２列を消す",
+  "ja": "スプリット",
   "en": "Split"
  },
  {
   "id": "attack:17 text",
-  "ja": "スライス",
+  "ja": "自分のフィールドの\n真ん中２列を消す",
   "en": "Clears the middle 2 columns\nof your field"
  },
  {
   "id": "attack:18",
-  "ja": "自分のフィールドのぷよを\n１段おきに消す",
+  "ja": "スライス",
   "en": "Slice"
  },
  {
   "id": "attack:18 text",
-  "ja": "ヒーリング",
+  "ja": "自分のフィールドのぷよを\n１段おきに消す",
   "en": "Clears every other row\nof Puyos on your field"
  },
  {
   "id": "attack:19",
-  "ja": "自分のフィールドの\nおじゃまぷよを\n各列上から５個まで消す",
+  "ja": "ヒーリング",
   "en": "Healing"
  },
  {
   "id": "attack:19 text",
-  "ja": "スイープ",
+  "ja": "自分のフィールドの\nおじゃまぷよを\n各列上から５個まで消す",
   "en": "Clears up to 5 Nuisance Puyos\nfrom the top of each column\non your field"
  },
  {
   "id": "attack:20",
-  "ja": "自分のフィールドの\nおじゃまぷよをすべて消す",
+  "ja": "スイープ",
   "en": "Sweep"
  },
  {
   "id": "attack:20 text",
-  "ja": "自分のフィールドの\n５段目以上のぷよを\nすべて消す",
+  "ja": "自分のフィールドの\nおじゃまぷよをすべて消す",
   "en": "Clears all the Nuisance Puyos\non your field"
  },
  {
   "id": "attack:21",
-  "ja": "ワイルドカード",
+  "ja": "カット",
   "en": "Cut"
  },
  {
   "id": "attack:21 text",
-  "ja": "自分のフィールドの\nおじゃまぷよをすべて\n色ぷよに変える",
+  "ja": "自分のフィールドの\n５段目以上のぷよを\nすべて消す",
   "en": "Clears all the Puyos\nin the 5th row and above\non your field"
  },
  {
   "id": "attack:22",
-  "ja": "シンパシー",
+  "ja": "ワイルドカード",
   "en": "Wild Card"
  },
  {
   "id": "attack:22 text",
-  "ja": "自分のフィールドの\nくっついていない色ぷよを\nすべて同じ色に変える",
+  "ja": "自分のフィールドの\nおじゃまぷよをすべて\n色ぷよに変える",
   "en": "Turns all the Nuisance Puyos\non your field\ninto color Puyos"
  },
  {
   "id": "attack:23",
-  "ja": "サンダー",
+  "ja": "シンパシー",
   "en": "Sympathy"
  },
  {
   "id": "attack:23 text",
-  "ja": "組ぷよのある列のぷよを\nすべて同じ色ぷよに変える",
+  "ja": "自分のフィールドの\nくっついていない色ぷよを\nすべて同じ色に変える",
   "en": "Turns all unattached color\nPuyos on your field\ninto the same color"
  },
  {
   "id": "attack:24",
-  "ja": "パラレルウェーブ",
+  "ja": "サンダー",
   "en": "Thunder"
  },
  {
   "id": "attack:24 text",
-  "ja": "自分のフィールドのどこか\n２段のぷよをすべて同じ\n色ぷよに変える",
+  "ja": "組ぷよのある列のぷよを\nすべて同じ色ぷよに変える",
   "en": "Turns the Puyos in the column\nwhere your Puyo pair is\ninto Puyos of one color"
  },
  {
   "id": "attack:25",
-  "ja": "トリプルウェーブ",
+  "ja": "パラレルウェーブ",
   "en": "Parallel Wave"
  },
  {
   "id": "attack:25 text",
-  "ja": "自分のフィールドのどこか\n３段のぷよをすべて同じ\n色ぷよに変える",
+  "ja": "自分のフィールドのどこか\n２段のぷよをすべて同じ\n色ぷよに変える",
   "en": "Turns all the Puyos in 2 rows\nsomewhere on your field\ninto Puyos of one color"
  },
  {
   "id": "attack:26",
-  "ja": "",
+  "ja": "トリプルウェーブ",
   "en": "Triple Wave"
  },
  {
   "id": "attack:26 text",
-  "ja": "`+\u0005x-\u0005H.\u0005H.\u0005x-\u0005",
+  "ja": "自分のフィールドのどこか\n３段のぷよをすべて同じ\n色ぷよに変える",
   "en": "Turns all the Puyos in 3 rows\nsomewhere on your field\ninto Puyos of one color"
  },
  {

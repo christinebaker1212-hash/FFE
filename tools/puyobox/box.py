@@ -28,9 +28,10 @@ small = lambda s: sum(SMALL[c][0] for c in s)
 def extract(D):
     b = D.get('GOCHA1/GOCHA1.EXE'); R = []; o = 0x83ea0
     for i in range(46): s = b[o + i * 60:o + i * 60 + 60]; R.append({'id': 'help:%d' % i, 'ja': s[:s.index(b'ee')].decode('cp932').replace('rr', '\n'), 'en': ''})
-    o = b.find('スラッシュ\0'.encode('cp932')); n = 0          # name, description, name, ...
-    while n < 54:
-        e = b.index(b'\0', o); R.append({'id': 'attack:%d%s' % (n // 2, ' text' if n & 1 else ''), 'ja': b[o:e].decode('cp932').replace('nn', '\n'), 'en': ''}); n += 1; o = e + 4 & ~3
+    o = b.find('スラッシュ\0'.encode('cp932'))          # name, description, name, ...; two short names lie among the small data
+    for n in range(54):
+        w = {28: 'バリア', 42: 'カット'}.get(n); q = b.index(b'\0' + w.encode('cp932') + b'\0', 0x80000) + 1 if w else o; e = b.index(b'\0', q)
+        R.append({'id': 'attack:%d%s' % (n // 2, ' text' if n & 1 else ''), 'ja': b[q:e].decode('cp932').replace('nn', '\n'), 'en': ''}); o = o if w else e + 4 & ~3
     p = os.path.join(ROOT, 'script', 'puyobox', 'box.json'); old = {r['id']: r for r in rows('box')} if os.path.exists(p) else {}
     for r in R:
         if r['id'] in old and old[r['id']]['ja'] == r['ja']: r['en'] = old[r['id']]['en']
@@ -82,6 +83,18 @@ def spfont(d):
     return d, P
 
 
+def old_texts(x, R):
+    """The attack names stay as the programs' measure of the frame round the name (6 pixels a byte), so each becomes
+    its English name at that length; the old descriptions and help lines are no longer read and are cleared."""
+    for r in R:
+        if not r['id'].startswith('attack') or not r['ja']: continue
+        j = r['ja'].replace('\n', 'nn').encode('cp932'); o = [i for i in range(0x800, len(x.d), 4) if x.d.startswith(j + b'\0', i)]
+        if len(o) > 1: o = [i for i in o if x.d[i - 1] in (0, 0x80)]           # a name can also end a longer one
+        assert len(o) == 1, (x.file, r['id'], len(o)); n = 0 if 'text' in r['id'] else -(-small(r['en']) // 6); assert n <= len(j), r
+        x.d[o[0]:o[0] + len(j)] = (r['en'].encode() + bytes(b' ' * 32))[:n].ljust(len(j), b'\0')
+    o = x.d.find('ゲームをはじめます。'.encode('cp932')); assert o > 0; x.d[o:o + 46 * 60] = bytes(46 * 60)
+
+
 def build(C):
     R = rows('box'); bad = check(R); assert not bad, bad; T = {r['id']: r['en'] for r in R}; P = labels(R); X1 = sigs.Prog(C.D.get('GOCHA1/GOCHA1.EXE')); sp = None
     for ex in EXES:
@@ -100,6 +113,7 @@ def build(C):
         g, adv = fftext.ramfont(x, fftext.outlined)
         x.release(hold, big); s = x.compile(patch_src('box.c'), dict({k: m[v] for k, v in A1.items()}, LoadImage=x.symbol('LoadImage'), glyph=g, adv=adv, help=hl, attack=at, su=tb[0], sv=tb[1], sw=tb[2]))
         x.divert(m[HELP_TASK], s['help_task']); x.divert(m[ATTACK], s['attack_text'])
+        old_texts(x, R)
         l = x.d.find(LIST); assert l > 0 and x.d.find(LIST, l + 1) < 0
         for r in R:
             if not r['id'].startswith('label'): continue
