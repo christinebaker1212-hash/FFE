@@ -1,12 +1,12 @@
 """Check a built English ROM against the script.
-usage: check.py [--ex] JP.gbc EN.gbc PATCH.bps
+usage: check.py [--ex=AGES.gbc,SEASONS.gbc] JP.gbc EN.gbc PATCH.bps
 
 Works from the finished ROM, not from the builder's data: walks the text table, decodes every entry and
 compares it with script/ladx/dialogue.json; checks limits, characters, page counts, header and patch."""
 import sys, os, json, hashlib, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 import bps, build, textenc as X, font, extract
-jp, en, patch = (open(a, 'rb').read() for a in [x for x in sys.argv[1:] if x != '--ex'][:3]); bad = []; EX = '--ex' in sys.argv
+jp, en, patch = (open(a, 'rb').read() for a in [x for x in sys.argv[1:] if not x.startswith('--ex')][:3]); bad = []; EX = next((build.oracle(x[5:].split(',')) for x in sys.argv if x.startswith('--ex=')), False)
 def check(name, ok, note=''):
     print('%-62s %s' % (name, 'ok' if ok else 'FAILED'), note)
     if not ok: bad.append(name)

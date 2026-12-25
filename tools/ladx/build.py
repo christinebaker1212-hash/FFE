@@ -1,5 +1,6 @@
 """Build the English ROM of Yume o Miru Shima DX.
-usage: build.py [--ex] JP.gbc OUT.gbc [OUT.bps]     --ex: the Game Boy Color only version (ex.py)"""
+usage: build.py [--ex] JP.gbc OUT.gbc [OUT.bps]
+       --ex=AGES.gbc,SEASONS.gbc: the Game Boy Color only version (ex.py); the two Oracle ROMs are read for their pictures"""
 import sys, os, json, hashlib, re
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '..')]
 from asm_sm83 import asm
@@ -16,10 +17,12 @@ def version(src, ex):
         if m: assert (m[1] != 'END') or on; on = None if m[1] == 'END' else m[1]
         elif on in (None, 'EX' if ex else 'DX'): out.append(l)
     assert on is None; return '\n'.join(out)
+def oracle(paths):
+    import ex_oracle; return ex_oracle.load(paths)
 def build(jp, partial=False, over={}, ex=False):
     if not ex: return _build(jp, partial, over, False)
     import ex as E
-    with E.style(): return _build(jp, partial, over, True)
+    with E.style(): return _build(jp, partial, over, ex)
 def _build(jp, partial, over, ex):
     assert hashlib.sha1(jp).hexdigest() == SHA1, 'not the Japanese Rev 2 ROM'
     rom = bytearray(jp) + bytearray(len(jp)); touched = []
@@ -51,7 +54,7 @@ def _build(jp, partial, over, ex):
     from table import T
     rev = {v: k for k, v in T.items()}
     for c in list(range(0xD6, 0xF0)) + [rev[x] for x in ('{UP}', '{DOWN}', '{LEFT}', '{RIGHT}')]:
-        o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += b'\xFF\xFF' * ex + jp[o:o + 16] + b'\xFF\xFF' * ex
+        o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += b'\xFF\xFF' * bool(ex) + jp[o:o + 16] + b'\xFF\xFF' * bool(ex)
     src = version(open(H + '/engine.s').read(), ex)
     if ex: import ex as E; notice = E.notice()
     for n, d in (('TextTable', tab), ('SkipTable', jp[off(0x1C, 0x4841):][:len(rows)]), ('Font', g), ('Widths', w), ('Icons', icons)) + ((('NoticeTiles', notice[0]), ('NoticeMap', notice[1])) if ex else ()):
@@ -68,7 +71,10 @@ def _build(jp, partial, over, ex):
     put(0, 0x04AE, lo8('VScrollA'), b'\x16\x27'); put(0, 0x04C4, lo8('VScrollB'), b'\x6A\x27')
     put(0, 0x01A8, b'\xCD' + lo8('BootHook') + b'\0\0\0', bytes.fromhex('cd1041cdcb2b'))
     put(0x20, 0x6673, b'\xCD' + lo8('LcdOff') + b'\0' * 4, bytes.fromhex('fafdd6e67fe040'))
-    if ex: E.patches(jp, put, L)
+    if ex:
+        E.patches(jp, put, L)
+        import ex_oracle as O
+        for b, a, d in O.art(ex) + O.colours(jp): put(b, a, d)
     # ---- menus and pictures
     import menus
     assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
@@ -92,7 +98,7 @@ def _build(jp, partial, over, ex):
     return bytes(rom), r
 if __name__ == '__main__':
     a = [x for x in sys.argv[1:] if not x.startswith('-')]
-    jp = open(a[0], 'rb').read(); rom, r = build(jp, '--partial' in sys.argv, ex='--ex' in sys.argv)
+    jp = open(a[0], 'rb').read(); rom, r = build(jp, '--partial' in sys.argv, ex=next((oracle(x[5:].split(',')) for x in sys.argv if x.startswith('--ex=')), False))
     open(a[1], 'wb').write(rom); print('built', hashlib.sha1(rom).hexdigest())
     if len(a) > 2:
         import bps
