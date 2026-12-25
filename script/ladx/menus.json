@@ -2,6 +2,7 @@
  {"id": "file.names", "ja": "なまえを", "en": "Names:", "max_px": 32, "note": "heading of the two choices"},
  {"id": "file.erase", "ja": "けす", "en": "Erase", "max_px": 22},
  {"id": "file.copy", "ja": "うつす", "en": "Copy", "max_px": 24},
+ {"id": "file.secret", "ja": "", "en": "Secret", "max_px": 28, "note": "EX only: new command (tools/ladx/ex_secret.py)"},
  {"id": "erase.who", "ja": "だれを　けす？", "en": "Erase who", "max_px": 43, "note": "the ? is the coloured tile of the game"},
  {"id": "cancel", "ja": "やっぱりやめる", "en": "Never mind", "max_px": 56},
  {"id": "copy.who", "ja": "だれを　どこに　うつす？", "en": "Copy who to where", "max_px": 83, "note": "the ? is the coloured tile of the game"},

@@ -43,7 +43,7 @@ class Pool:
         return out
 def rows(): return {r['id']: r for r in json.load(open(H + '/../../script/ladx/menus.json'))}
 def hstripe(row, col, t): a = 0x9800 + row * 32 + col; return bytes([a >> 8, a & 255, len(t) - 1]) + bytes(t)
-def patches(jp, put, bank):
+def patches(jp, put, bank, ex=False):
     R = rows(); en = lambda i: R[i]['en']
     def label(i): 
         assert textw(en(i)) <= R[i]['max_px'], '%s: %d px of %d' % (i, textw(en(i)), R[i]['max_px']); return en(i)
@@ -63,9 +63,12 @@ def patches(jp, put, bank):
     s = b''.join(hstripe(6 + 2 * n, 2, [0x7E if c == ' ' else TILE[c] for c in r]) for n, r in enumerate(GRID))
     assert len(s) <= 185; put(8, 0x6540, s + b'\0', b'\x98\xC2\x88')
     # ---- labels of the file screens
-    t = pool.get(strip([(0, label('file.names')), (50, label('file.erase')), (90, label('file.copy'))], 15))
-    put(8, 0x6328, hstripe(15, 4, t), bytes.fromhex('99e403141e033099eb01080c99ef0202110c'))
-    put(1, 0x4958, b'\x50', b'\x54'); put(1, 0x495C, b'\x78', b'\x74')          # arrow x
+    old = bytes.fromhex('99e403141e033099eb01080c99ef0202110c')
+    if ex:                                         # three commands; the arrow is moved by ex_secret.s
+        t = pool.get(strip([(10, label('file.erase')), (48, label('file.copy')), (86, label('file.secret'))], 15)); put(8, 0x6328, hstripe(15, 4, t), old)
+    else:
+        t = pool.get(strip([(0, label('file.names')), (50, label('file.erase')), (90, label('file.copy'))], 15)); put(8, 0x6328, hstripe(15, 4, t), old)
+        put(1, 0x4958, b'\x50', b'\x54'); put(1, 0x495C, b'\x78', b'\x74')      # arrow x
     q = J(0x2F, 0x53C0, 16); both(0x53C0, bytes(b << 2 & 0xFF | 3 for b in q))     # the ? moves up to the word
     def sub(old, new, count=1):
         """replace the data of a stripe (address, length, data) of the erase and copy screens"""

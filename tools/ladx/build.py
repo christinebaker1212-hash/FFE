@@ -56,7 +56,9 @@ def _build(jp, partial, over, ex):
     for c in list(range(0xD6, 0xF0)) + [rev[x] for x in ('{UP}', '{DOWN}', '{LEFT}', '{RIGHT}')]:
         o = off(0x0F, 0x5000) + 16 * jp[off(0x1C, 0x4641) + c]; icons += b'\xFF\xFF' * bool(ex) + jp[o:o + 16] + b'\xFF\xFF' * bool(ex)
     src = version(open(H + '/engine.s').read(), ex)
-    if ex: import ex as E; notice = E.notice()
+    if ex:
+        import ex as E, ex_secret; notice = E.notice()
+        src = open(H + '/ex_secret.s').read() + ex_secret.source(jp, ex, db) + src
     for n, d in (('TextTable', tab), ('SkipTable', jp[off(0x1C, 0x4841):][:len(rows)]), ('Font', g), ('Widths', w), ('Icons', icons)) + ((('NoticeTiles', notice[0]), ('NoticeMap', notice[1])) if ex else ()):
         src += '\n%s:\n%s\n' % (n, db(d))
     r = asm(src); L = r.labels
@@ -72,12 +74,12 @@ def _build(jp, partial, over, ex):
     put(0, 0x01A8, b'\xCD' + lo8('BootHook') + b'\0\0\0', bytes.fromhex('cd1041cdcb2b'))
     put(0x20, 0x6673, b'\xCD' + lo8('LcdOff') + b'\0' * 4, bytes.fromhex('fafdd6e67fe040'))
     if ex:
-        E.patches(jp, put, L)
+        E.patches(jp, put, L); ex_secret.patches(put, L); put(72, 0x4000, r.banks[72])
         import ex_oracle as O
         for b, a, d in O.art(ex) + O.colours(jp): put(b, a, d)
     # ---- menus and pictures
     import menus
-    assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1)
+    assert bank + 1 < 0x80; menus.patches(jp, put, bank + 1, bool(ex))
     # ---- the old Japanese text, no longer read by anything: blank
     import extract
     used = set()

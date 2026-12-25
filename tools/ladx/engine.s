@@ -47,6 +47,9 @@ vFlags  = $D57F          ; bit0 resume line (GB), bit1 a glyph was typed since t
 vGRow   = $C171          ; GB: view row being typed (0 upper, 1 lower)
 vGSet   = $C108          ; GB: tile set of that row (0 $D0-$DF, 1 $E0-$EF)
 vGTyped = $C3C3          ; GB: rows typed since the last wait
+vRush   = $C171          ; EX: 1 = A or B was pressed while the page was typed, the rest comes at once
+vTick   = $C108          ; EX: eighths of a step left over
+vSpeed  = $DB59          ; EX: bits 0-2 message speed 1-5 (0 = 3), saved with the file (ex_secret.s)
 vSteps  = $C3C3          ; GBC: 8 px steps of the page turn
 gRing   = $DC40          ; GB: two tiles being composed (GBC palette buffer, unused on GB)
 gOut    = $DC60          ; GB: the same, ready for VBlank
@@ -489,6 +492,9 @@ StLine:
  jr ToType
 StPage:
  xor a
+;#EX
+ ld [vRush], a
+;#END
  ld [vLine], a
  ld [vAcc], a
  ld [vFrame], a
@@ -580,6 +586,75 @@ StType:
  ret nz                    ; last upload still pending
  xor a
  ld [vRows], a
+;#EX
+; steps in this frame: 4 once A or B has been pressed, else by the message speed (both as in the Oracle games)
+ ldh a, [hBtn]
+ and $30
+ jr z, .nr
+ ld a, 1
+ ld [vRush], a
+.nr:
+ ld b, 4
+ ld a, [vRush]
+ and a
+ jr nz, .steps
+ ld a, [vSpeed]
+ and 7
+ ld c, a
+ ld b, 0
+ ld hl, .speeds
+ add hl, bc
+ ld a, [vTick]
+ add a, [hl]
+ ld b, a
+ and 7
+ ld [vTick], a
+ ld a, b
+ srl a
+ srl a
+ srl a
+ ret z
+ ld b, a
+.steps:
+ push bc
+ call .step
+ pop bc
+ ld a, [vEnd]
+ cp $0A
+ jr z, .drawn              ; the new line begins next frame
+ dec b
+ jr nz, .steps
+ jr .drawn
+.speeds: db 8, 5, 6, 8, 11, 16, 8, 8
+.step:
+ ld a, [vFrame]
+ cp $FF
+ jr z, .nf
+ inc a
+ ld [vFrame], a
+.nf:
+ call Beat
+ ld a, [vAcc]
+ ld hl, vG
+ add a, [hl]
+ ld [vAcc], a
+.draw:
+ ld a, [vEnd]
+ and a
+ ret nz
+ ld a, [vAcc]
+ ld hl, vF
+ cp [hl]
+ ret c
+ sub [hl]
+ ld [vAcc], a
+ call DrawNext
+ ld a, [vEnd]
+ cp $0A                    ; a new line begins next frame
+ jr nz, .draw
+ ret
+;#END
+;#DX
  ld a, [vFrame]
  cp $FF
  jr z, .nf
@@ -608,6 +683,7 @@ StType:
  ld a, [vEnd]
  cp $0A                    ; a new line begins next frame
  jr nz, .draw
+;#END
 .drawn:
  ldh a, [hCGB]
  and a
@@ -631,10 +707,18 @@ StType:
  cp $0A
  jr z, NewLine
  ld b, a
+;#EX
+ ld a, [vRush]
+ and a
+ jr nz, .due
+;#END
  ld a, [vFrame]
  ld hl, vF
  cp [hl]
  ret c                     ; the page is typed early: keep the Japanese duration
+;#EX
+.due:
+;#END
  ld a, b
  cp $0C
  jr z, .page
