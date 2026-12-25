@@ -45,7 +45,7 @@ def guide(c, x0=20, y0=None, x1=54, y1=None, bg=4):
         ys = [y for y in range(100, c.h) for x in range(x0, x1) if c.get(x, y) == 12]
         y1 = max(ys) + 3
         y0 = y1 - 14
-    c.replace(x0, y0, x1, y1, {12, 1, 15}, bg)
+    c.replace(x0, y0, x1, y1, {12, 1, 2, 15}, bg)
     c.text_in((x0 + 1, y0, x1, y1 - 1), 'Guide', LABEL, SH)
 
 
@@ -154,10 +154,10 @@ def f004_00(c):
     guide(c)
     # △:削除  スタート:リセット
     c.fill(82, 151, 159, 165, 6)
-    x = 82 + c.text(82, 152, ':Delete', WHITE) + 6
-    c.fill(x, 154, x + 23, 163, 2)
-    c.text(x + 2, 156, 'START', WHITE, which='s')
-    c.text(x + 24, 152, ':Reset', WHITE)
+    c.text(81, 152, ':Delete', WHITE)
+    c.fill(110, 154, 131, 163, 2)
+    c.text(111, 156, 'START', WHITE, which='s')
+    c.text(132, 152, ':Reset', WHITE)
 
 
 @edit(4, 4)
@@ -198,7 +198,7 @@ def sp_badge(c, cx, cy):
 def f004_07(c):
     guide(c)
     tabstrip(c, 2)
-    vplate(c, 22, 40, 39, 136, 'Special Actions', sh=2)
+    vplate(c, 22, 40, 39, 119, 'Special Actions', sh=2)      # not for the last row
     for k, word in enumerate(['Dodge', 'Parry', 'Forward Roll', 'Low Jump', 'Dive', 'Battle Type']):
         y0 = 40 + 16 * k
         c.fill(40, y0 + 1, 103, y0 + 15, 5)
@@ -477,10 +477,10 @@ def f004_17(c):
     """Story editor, demo entry."""
     guide(c)
     tabstrip(c, 0)
-    widen_labels(c, 52, 140)
-    for box, word in (((25, 57, 59, 71), 'Far BG'), ((25, 73, 59, 87), 'Near BG'),
-                      ((25, 89, 55, 103), 'Color'), ((65, 89, 95, 103), 'Adjust'),
-                      ((25, 105, 59, 119), 'Fighters'), ((25, 121, 59, 135), 'Message'),
+    widen_labels(c, 52, 140, n=6)
+    for box, word in (((25, 57, 61, 71), 'Far BG'), ((25, 73, 61, 87), 'Near BG'),
+                      ((25, 89, 61, 103), 'Color'), ((65, 89, 95, 103), 'Adjust'),
+                      ((25, 105, 61, 119), 'Fighters'), ((25, 121, 61, 135), 'Message'),
                       ((129, 105, 159, 119), 'Type')):
         relabel(c, box, word)
 
@@ -496,10 +496,10 @@ def f004_18(c):
                       ((89, 57, 159, 71), 'Far BG Motion'), ((89, 73, 159, 87), 'Infinite Scroll')):
         relabel(c, box, word)
     # no room to widen these two: a narrower space instead
-    for y0, word, x in ((57, 'Far', 28), (73, 'Near', 25)):
+    for y0, word, x in ((57, 'Far', 28), (73, 'Near', 26)):
         c.replace(25, y0, 55, y0 + 14, {12, 1, 15}, 5)
-        w = c.text(x, y0 + 2, word, LABEL, SH)
-        c.text(x + w + 3, y0 + 2, 'BG', LABEL, SH)
+        w = c.text(x, y0 + 1, word, LABEL, SH)
+        c.text(x + w + 2 + (word == 'Far'), y0 + 1, 'BG', LABEL, SH)
     for box, word in (((25, 105, 55, 119), 'CPU'), ((129, 105, 159, 119), 'BGM')):
         relabel(c, box, word)
 
@@ -508,7 +508,7 @@ def f004_18(c):
 def f004_19(c):
     """Colour panel (own palette: 5 white, 7 grey panel, 8 dark grey, 9 clear)."""
     for y0, bg, sh in ((2, 7, 8), (103, 9, None)):
-        c.replace(12, y0, 76, y0 + 13, {5, 7, 8} - {bg}, bg)
+        c.replace(12, y0, 75, y0 + 13, {5, 7, 8} - {bg}, bg)
         for (x0, x1), word in (((14, 42), 'Far'), ((46, 74), 'Near')):
             c.text_in((x0, y0, x1, y0 + 13), word, 5, sh)
     for y0, word in ((148, 'Revert'), (164, 'Cancel'), (180, 'OK')):
@@ -648,8 +648,16 @@ def erase_outlined(c, box, ink, outline, bg):
 def graphic_editor(c):
     # グラフィック / エディター over the pen icon
     erase_outlined(c, (22, 16, 92, 47), 12, 2, 5)
-    c.text(43, 18, 'Graphic', 12, outline=2)
-    c.text(49, 33, 'Editor', 12, outline=2)
+    # the pen's upper end was hidden by the letters: go on with its pattern
+    # (half a pixel to the right per line) up to the rounded cap
+    for y in range(19, 31):
+        odd = y % 2
+        s, row = ((31 - y) // 2, '425666644244') if odd else ((32 - y) // 2, '25666654414')
+        row = {19: '425664424', 20: '2566665414'}.get(y, row)
+        for i, v in enumerate(row):
+            c.set(29 + s + i, y, int(v))
+    c.text(50, 18, 'Graphic', 12, outline=2)
+    c.text(55, 33, 'Editor', 12, outline=2)
     # ノーマル / ダメージ side tabs (green, dark ink)
     for y0, y1, word in ((56, 86, 'NORMAL'), (105, 135, 'DAMAGE')):
         c.replace(25, y0, 34, y1, {1}, 10)
@@ -720,20 +728,30 @@ W, G, B, L, Y = 14, 9, 4, 2, 10        # white, green, light blue, lavender, yel
 WG, WB, WL = [W] * 4 + [G] * 5, [W] * 5 + [B] * 4, [W] * 5 + [L] * 4
 
 
+TAG7 = {'S': ['.##.', '#..#', '#...', '.##.', '...#', '#..#', '.##.'],
+        'T': ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '.#.'],
+        'K': ['#..#', '#..#', '#.#.', '##..', '#.#.', '#..#', '#..#'],
+        'C': ['.##.', '#..#', '#...', '#...', '#...', '#..#', '.##.'],
+        'H': ['#..#', '#..#', '#..#', '####', '#..#', '#..#', '#..#'],
+        'G': ['.##.', '#..#', '#...', '#.##', '#..#', '#..#', '.##.']}
+
+
 def tag16(c, x0, y0, word, fg=3, bg=14):
-    """Command tags ﾚﾊﾞ/ﾀﾒ (16x16): purple letters on a white tag with a
-    black edge, the tag hugging the text."""
+    """Command tags ﾚﾊﾞ/ﾀﾒ (16x16): purple letters in a white, black-edged
+    shape that follows them, as the original lettering."""
     c.fill(x0, y0, x0 + 16, y0 + 16, 15)
-    w = gfx.badge_width(word, 'c')
-    tx = x0 + (16 - w) // 2
-    mask = c.badge((tx - 1, y0 + 2, tx + w + 1, y0 + 14), [word], [fg], which='c', slab=False)
-    plate = {(a + dx, b + dy) for (a, b) in mask for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-    xs = [a for a, _ in plate]
-    ys = [b for _, b in plate]
-    body = {(a, b) for a in range(min(xs), max(xs) + 1) for b in range(min(ys), max(ys) + 1)}
-    for (a, b) in body:
-        edge = a in (min(xs), max(xs)) or b in (min(ys), max(ys))
-        c.set(a, b, 12 if edge else (fg if (a, b) in mask else bg))
+    w = sum(len(TAG7[ch][0]) + 1 for ch in word) - 1
+    x, mask = x0 + (16 - w) // 2, set()
+    for ch in word:
+        mask |= {(x + i, y0 + 4 + r) for r, row in enumerate(TAG7[ch]) for i, v in enumerate(row) if v == '#'}
+        x += len(TAG7[ch][0]) + 1
+    around = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+    white = {(a + i, b + j) for a, b in mask for i, j in around}
+    edge = {(a + i, b + j) for a, b in white for i, j in around}
+    for q, col in ((edge, 12), (white, bg), (mask, fg)):
+        for a, b in q:
+            if x0 <= a < x0 + 16:
+                c.set(a, b, col)
 
 
 # 7-row capitals for the stacked "NONE" (the 9-row font is too tall to stack four)
@@ -776,9 +794,13 @@ def small_symbols(c):
 @edit(3, 11)
 def f003_11(c):
     T = {13, 14}
-    icon(c, 0, T | {G}, [('MULTI', (0, 1, 31, 13), WG), ('HIT', (12, 11, 32, 22), WG)],
+    icon(c, 0, T | {G}, [('MULTI', (0, 0, 31, 12), WG), ('HIT', (12, 12, 32, 23), WG)],
          clear=[(0, 0, 32, 13), (0, 13, 13, 16), (12, 11, 32, 22)])
+    pixels(c, 15, 2, ['cccccc'] * 8)               # no hole beside the L
+    c.badge((0, 0, 31, 12), ['MULTI'], WG)
     icon(c, 1, T | {B}, [('DOWN', (1, 4, 28, 16), WB)], clear=[(0, 4, 29, 19)])
+    pixels(c, 32 + 25, 10, ['c....', 'c....', 'c....', 'c....', 'c....', 'c.ccc'])
+    pixels(c, 32 + 14, 16, ['cccccccccccccc'])      # upper edge of the swoosh
     icon(c, 2, T | {B}, [('LAUNCH', (1, 4, 31, 16), WB)], clear=[(0, 4, 32, 19)])
     icon(c, 3, T | {B}, [('BLOW', (0, 1, 20, 12), WB), ('AWAY', (5, 10, 31, 21), WB)],
          clear=[(0, 1, 20, 12), (4, 10, 31, 21)])
@@ -793,11 +815,25 @@ def f003_11(c):
     # grey ends (the band keeps its yellow and orange streaks)
     c.replace(32 * 2 + 11, 24 + 11, 32 * 2 + 24, 24 + 22, {13, 14, 9, 11}, 12)
     icon(c, 10, {13, 14, 9}, [('THROW', (6, 1, 30, 14), WG)], clear=[(9, 1, 27, 11)])
+    # what the letters hid between the hands: a flash as in the MULTI HIT icon
+    pixels(c, 64 + 11, 24 + 13, ['ccccccccccccc', 'cccccccbccccc', 'cbbcccbbccbbc', 'ccbbbbabbbbcc', 'cccbbaaabbccc',
+                                 'ccbbaaeaabbcc', 'cbbbbaaabbbbc', 'ccccbbabbcccc', 'cccccccbccccc', 'ccccccccccccc'])
     for n, word in ((11, 'BAR'), (12, 'BARS'), (13, 'BARS')):
         yarou_bars(c, n, word)
     small_symbols(c)
     icon(c, 15, {13, 14, 4}, [('RECOVER', (2, 5, 32, 18), [B, B, W, W, W, W, W, B, B])],
          clear=[(3, 5, 32, 18)])
+    # the heart behind the word, closed again above and below
+    pixels(c, 225, 28, ['c11111111111cc11111111111c....', ' 1111111111111111111111111c...'])
+    pixels(c, 227, 41, ['...c11111111111111c..........', '....cc1111111111cc...........', '......ccc1111ccc.............'])
+
+
+def pixels(c, x, y, rows):
+    """Hex digits as colours, '.' transparent, blank = keep."""
+    for j, row in enumerate(rows):
+        for i, v in enumerate(row):
+            if v != ' ':
+                c.set(x + i, y + j, 15 if v == '.' else int(v, 16))
 
 
 def no_guard(c, n, word):
