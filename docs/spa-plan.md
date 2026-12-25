@@ -344,6 +344,24 @@ followed). Found and fixed:
   plane and moving platforms; the pause after a breathed bubble; Gigantic Angel 2's opening a step late.
 - Rings in front of machines: `convert.py BACK_WS` (per level, from a sweep) weighs the cells under rings less for their
   background; cycling colours are not mixed with still ones they never equal (`NEVER`: Aerobase's flames).
+- Last Utopia's Eggman never threw Sonic once he had grabbed him (held for ever): fixed. Keys pressed while the V-Blank stopped
+  the pad read were lost: fixed. Cosmic Casino's flippers threw Sonic off to the side at a wild speed on every flip: fixed.
+- `test/drop.py`: every kind of object, Sonic dropped on it in both games with the same keys (a sweep over all levels).
+
+### The background's colours, cell by cell (2026-12-25)
+**Correction:** the earlier claims of "no wrong cell" came from `pictour.py`, which averages a cell, passes over what is near
+Sonic and only counts big differences. Whole places were wrong all the same: NSI 2's waterfall at 3600,400 flat blue, coloured
+squares behind rings, Gigantic Angel's conveyors without their wheels. `test/cellchk.py LEVEL` now compares every cell of a
+level with the NGPC's two planes, offline, for each state of the cycling colours, in seconds; `--squares` finds borders of
+cells where the NGPC's colour goes on and ours jumps; `--count` for totals.
+- The title card locked the squares round every star post to the level's base colours. Each post's place has its own palettes
+  now, and the card fades to them (`card.py fade_pals`, record byte +7; `card.s`; `regpal.s` writes all eight after the card).
+- `regions.py`: a cell far off counts more than its size (`BAD`), a colour that goes on over a cell's border counts more
+  (`SEAM`: no visible squares), and the search also clears palettes and fills them again (`ruin`), 8 rounds: it was stuck with
+  palettes nobody used beside brown totems.
+- `convert.py ANIM` 4 -> 2: a conveyor's thin moving lines had won over its whole wheels.
+- Left (a Color cell has 4 colours, a place 8 palettes): NSI 2's totem poles brown or white for red, the grass seen through its
+  waterfalls in steps, grey bars white in places. A list per level: `cellchk.py LEVEL --min 40 --out PNG`.
 
 ### Menu screens, openings, rings, the HUD's colours (2026-12-24)
 - Game Option, Zone Select, ALL CLEAR and the name entry have the NGPC's colours line by line (`screens.py build_hc` through

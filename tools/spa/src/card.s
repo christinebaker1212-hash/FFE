@@ -535,30 +535,28 @@ cd_subrow:  ld a, 2                         ; (the card's variables: WRAM 2)
 ; the staged palettes and band colours of fade state CD_T (WRAM 2 mapped)
 cd_stage:   xor a
             ld [CD_PV], a
-            ld a, [CD_T]                    ; background: $4100 + 64 t
+            ld a, [CD_T]                    ; background: $4300 + $400 x the place's set + 64 t
+            swap a                          ; (t < 16)
             ld l, a
             ld h, 0
             add hl, hl
             add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, $4100
-            add hl, de
+            ld a, [CD_REC + 7]
+            add a, a
+            add a, a
+            add a, $43
+            add a, h
+            ld h, a
             ld de, CD_PALS
             ld bc, 64
             ld a, [CD_BASE]
             call cd_rcopy
-            ld a, [CD_T]                    ; Sonic's: $4500 + 32 t
+            ld a, [CD_T]                    ; Sonic's: $4100 + 32 t
+            swap a
             ld l, a
             ld h, 0
             add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            add hl, hl
-            ld de, $4500
+            ld de, $4100
             add hl, de
             ld de, CD_PALS + 64
             ld bc, 32

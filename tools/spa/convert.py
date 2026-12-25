@@ -14,7 +14,7 @@ from rom import Rom, rgb
 
 
 TRAJ = {}                   # a level's cycle tags (set by Level._use): tag -> (cycle, colours by palette, shares)
-ANIM = 4                    # (a cycling colour drawn still: its mean distance over the states, ANIM times)
+ANIM = 2                    # (a cycling colour drawn still: its mean distance over the states, ANIM times)
 NEVER = 1.6                 # (and that much more when the colour is right in none of them, FAR from each)
 FAR = 12000
 BLINK = 2                   # (a still colour drawn with a cycling one weighs double: it would blink)

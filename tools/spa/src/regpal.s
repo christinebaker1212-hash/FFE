@@ -19,11 +19,11 @@ rgn_tick:   ldh a, [rSVBK]
             ld a, 8
             ld [bgc_lim], a
             push hl
-            ld hl, RG_CUR                   ; the header's palettes 0-7 show
-            xor a
+            ld hl, RG_CUR                   ; the palettes shown: not known (all of the place's written once: the colours
+            ld b, 8                         ;   the title card has faded in, card.py pals_at, or a load's)
+            ld a, $FF
 .i:         ld [hl+], a
-            inc a
-            cp 8
+            dec b
             jr nz, .i
             xor a
             ld [hl+], a                     ; RG_DUE

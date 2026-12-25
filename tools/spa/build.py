@@ -162,13 +162,15 @@ def ngp_chunks(rom):
                 for j in range(rom.b[p + 1]):
                     e = p + 2 + 10 * j
                     v = rom.b[e + 6] | rom.b[e + 7] << 8 | rom.b[e + 8] << 16
-                    if 0x200000 <= v < 0x400000:
+                    if 0x200000 <= v < 0x400000 and rom.b[e] != 0x3D:   # (Obj3D's: its circle, no address)
                         cs.add((v - 0x200000) >> 14)
-                        cs.add(((v - 0x200000) >> 14) + 1)
+                        if v & 0x3FFF >= 0x3400:   # (what may run on into the next: a path is far shorter)
+                            cs.add(((v - 0x200000) >> 14) + 1)
     cs.add(SYN_AT >> 14)                           # (a chunk of our own data where the original ROM is empty: syn_chunk)
     return sorted(cs)
 
 
+CIDX_BANK = 236                                  # the sprites' numbers by offset (ospr.s coll_find): 4 banks
 SYN_AT = 0x1F4000                                  # (the original's $3F4000: unused, all $FF)
 
 
@@ -713,9 +715,10 @@ def _level_banks(rom, index, bank0):
         under = {(c, r) for x, y in cams for r in range(max(0, y >> 3), min(H, (y >> 3) + 20))
                  for c in range(max(0, x >> 3), min(W, (x >> 3) + 22))}
         keep = {k for q in slots for k in q}
+        ends = [ec] if ec else []                    # (the title cards' places have palettes of their own: card.py)
         dc = set(boss.area_keys(L, index, boss.LEVEL_BOSS[index])) if index in boss.LEVEL_BOSS else set()
         dc |= {(cx, cy) for cy in range(H) for cx in range(W) if L.entry(cx, cy) in keep}
-        rg = regions.Regions(L, cams, dc, under, keep).fit(*REG_FIT.get(index, (1980, 3000))).apply()
+        rg = regions.Regions(L, ends, dc, under, keep, tcard.cams[:1]).fit(*REG_FIT.get(index, (1980, 3000))).apply()
     L.priority()
     if rg:
         rg.finish()
@@ -1876,17 +1879,17 @@ def main():
     ani_dir, ani_banks = anitab.pack(atab, ani_bank)
     assert ani_bank >= 256 and ani_bank + 1 + len(ani_banks) <= BOSS_BANK0, 'no room for the scripts\' table: %d' % ani_bank
     syms['ANI_BANK'] = ani_bank & 255
-    syms['CIDX_BANK'] = (ani_bank + 1 + len(ani_banks) + len(supbanks)) & 255
+    syms['CIDX_BANK'] = CIDX_BANK
     print('low banks to %d; screens to %d, the scripts\' table %d-%d (%d places), bosses %d-%d' % (
         nxt - 1, syms['SCR_LBANK'], ani_bank, ani_bank + len(ani_banks), len(atab), BOSS_BANK0, hb - 1))
-    assert nxt <= TROOMB, 'the low banks: %d' % nxt
+    assert nxt <= CIDX_BANK, 'the low banks: %d' % nxt
     part = [(k, len(lb[k])) for k in range(BOSS_BANK0, hb) if len(lb[k]) < 0x3F00]     # (the ends of the bosses' banks too)
     mtail, msyms = cached('mov%d_%08x' % (hb, zlib.crc32(repr(part).encode())), rom,
                           lambda: movie.build(rom, MOV_BANKS + list(range(hb, TROOM_BANK0)), part))    # the endings (mov.s)
     mbanks = {k: (bytes(lb[k]) if n else b'') + d for k, (n, d) in mtail.items()}
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
-    pzb = syms['CIDX_BANK'] + 256 + 4                # the Puzzle Room's (puzzle.py), after the scripts' and the index
+    pzb = ani_bank + 1 + len(ani_banks) + len(supbanks)     # the Puzzle Room's (puzzle.py), after the scripts' and Super Sonic's
     rdata, rtabs, rfit = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
     sfit = Fit(SSR_B, SSR_B, 'the special stage\'s results\' bank')
     sfit.used = [SSR_LEN]
@@ -2099,10 +2102,8 @@ def main():
     assert sup0 >= 256 and sup0 + len(supbanks) <= SS_BANK0, 'Super Sonic\'s frames: banks %d-' % sup0
     for k, d in enumerate(supbanks):
         banks[sup0 + k] = d
-    cidx_bank = sup0 + len(supbanks)                 # (ospr.s coll_find: banks 256 and up)
-    assert cidx_bank + 4 <= SS_BANK0, 'the sprites\' offset table: banks %d-' % cidx_bank
-    for k in range(4):
-        banks[cidx_bank + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
+    for k in range(4):                               # (ospr.s coll_find)
+        banks[CIDX_BANK + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
     for fid in range(supsheet.NEXTRA):               # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
         d = banks[SPR_BANK]
         d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255

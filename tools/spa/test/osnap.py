@@ -78,7 +78,7 @@ if AT:
         p.e.P(0, p.R['rings'], '%02X00' % RG)
     q, r = o.mem(PLAYER, 0x50), p.e.r(0xC400, 0x50)
     print('at', val(q, 0x12, 2), val(q, 0x16, 2), 'port', val(r, 0x12, 2), val(r, 0x16, 2), 'time', o.time(), p.time())
-gt = int.from_bytes(o.mem(GTIMER, 2), 'little')
+gt = int.from_bytes(o.mem(GTIMER, 2), 'little') + 1      # (the port counts it after its objects)
 p.e.P(0, p.R['g_timer'], '%02X%02X' % (gt & 255, gt >> 8))
 p.e.P(0, p.R['rng_s1'], o.mem(0x4D36, 4).hex())     # (the random numbers' state)
 

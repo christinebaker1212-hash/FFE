@@ -20,7 +20,8 @@ into the background's tiles here, for each place the name is shown at:
   steps): 16 states of the 8 palettes per level and of the bands per start place.
 
 Data (card banks, numbered from the level header's $4054): bank 0 $4000 the places (count, then per place its
-star post number ($FF the start), bank, address), $4100 the palettes' 16 fade states (64 bytes each); a place:
+star post number ($FF the start), bank, address), $4100 Sonic's palettes' fade states, $4300 the background's
+(16 x 64 bytes for each different set of 8 palettes: the places' own, regions.py); a place:
 see place_rec."""
 from collections import Counter
 from itertools import combinations
@@ -330,7 +331,7 @@ class Card:
         assert pool <= 128, 'title card pool %d' % pool
         # the band colour states: per fade state, per band, 4 colours (the letters' not faded); the last
         # event puts P back
-        pals = L.pals + [L.pals[0]] * (8 - len(L.pals))
+        pals = self.pals_at(cx, cy)
         pP = [(list(pals[P]) + [pals[P][0]] * 4)[:4]]
         bc = bytearray()
         for t in range(16):
@@ -358,10 +359,15 @@ class Card:
                     out += bytes([v & 255, v >> 8])
         return bytes(out)
 
-    def fade_pals(self):
-        """the 8 palettes' 16 fade states (64 bytes each)"""
+    def pals_at(self, cx, cy):
+        """the 8 palettes the level shows at a camera (regions.py; the level's own without regions)"""
         L = self.L
-        pals = L.pals + [L.pals[0]] * (8 - len(L.pals))
+        if getattr(L, 'pals_at', None):
+            return L.pals_at(cx, cy)
+        return L.pals + [L.pals[0]] * (8 - len(L.pals))
+
+    def fade_pals(self, pals):
+        """8 palettes' 16 fade states (64 bytes each)"""
         out = bytearray()
         for t in range(16):
             for pal in pals:
@@ -375,16 +381,22 @@ class Card:
 def pack(card, cell_id, obj_pals):
     """the card's banks {relative bank: bytes}: bank 0 the directory and the fade states, then the places'
     records and their tiles (a picture's tiles never cross a bank: one DMA). Bank 0: $4000 the places'
-    count, $4001 the act sprite's kind (TCardAct_Kind), $4002 the places (number, bank, address), $4100 the
-    background palettes' fade states (16 x 64), $4500 Sonic's sprite palettes' (16 x 32)"""
+    count, $4001 the act sprite's kind (TCardAct_Kind), $4002 the places (number, bank, address), $4100
+    Sonic's sprite palettes' fade states (16 x 32), $4300 the background palettes' (16 x 64 for each set of them)"""
     recs = card.build(cell_id)
-    banks = {0: bytearray(0x700)}
+    fades = []                                  # (each different set of palettes once)
+    for rec in recs:
+        f = card.fade_pals(card.pals_at(rec['cx'], rec['cy']))
+        if f not in fades:
+            fades.append(f)
+        rec['fade'] = fades.index(f)
+    banks = {0: bytearray(0x300 + 0x400 * len(fades))}
     d = banks[0]
     d[0] = len(recs)
     d[1] = card.rom.b[TCARD_KIND - ROM_BASE + card.index]
-    d[0x100:0x500] = card.fade_pals()
-    d[0x500:0x700] = card.fade_obj(obj_pals)
-    used = {0: 0x700}
+    d[0x100:0x300] = card.fade_obj(obj_pals)
+    d[0x300:] = b''.join(fades)
+    used = {0: len(d)}
 
     def put(blob, align=1):
         for k in sorted(used):
@@ -401,14 +413,14 @@ def pack(card, cell_id, obj_pals):
         return k, 0x4000 + o
     for i, rec in enumerate(recs):
         tref = [put(t, 16) for t in rec['tiles']]
-        # the record: +0 camera x (2), y (2), +4 P, +5 events, +6 pool, +7 pictures, +8 the events' lines (8),
+        # the record: +0 camera x (2), y (2), +4 P, +5 events, +6 pool, +7 its palettes' fade states' number, +8 the events' lines (8),
         # +16 per picture: tiles bank, address (2), count, cells address (2); +82 the variant grid (19 x 21
         # words), +880 the band colours (16 states x events x 8), then the cells (row | $80 when the background is in front of the sprites, column bytes)
         nev = len(rec['ev'])
         assert nev <= 8 and len(rec['states']) == 11
         r = bytearray(880)
         r[0:4] = bytes([rec['cx'] & 255, (rec['cx'] >> 8) & 255, rec['cy'] & 255, (rec['cy'] >> 8) & 255])
-        r[4:8] = bytes([rec['P'], nev, rec['pool'], len(rec['states'])])
+        r[4:8] = bytes([rec['P'], nev, rec['pool'], rec['fade']])
         for j, y in enumerate(rec['ev']):
             r[8 + j] = y
         for j, v in enumerate(rec['grid']):

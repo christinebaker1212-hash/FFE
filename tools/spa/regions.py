@@ -7,8 +7,9 @@ split(L, ...) after pack_palettes, before priority: the islands' palettes become
 L.vslot: the hardware palette of each), the cells take theirs (L.allow: what priority and ring_pals may choose), a cell in
 several islands becomes a cell in each (a variant: its plane-2 entry with a number in the bits 40 up; L.under: the cell a
 ring or a wall leaves). finish(L), after priority: L.pals the 8 again, each cell's own colours in L.pal_over.
-The places where the title card, the act's results or a boss show use the level's palettes: every island there is one
-(the default), whose colours are the header's.
+The places where the act's results or a boss show use the level's palettes: every island there is one (the default),
+whose colours are the header's. The title cards (the start, the star posts) fade in the colours of their place
+(L.pals_at, card.py).
 The camera's places are looked at in squares of SQ px; an island's colours are there MARGIN px before its first cell shows."""
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -18,13 +19,20 @@ import convert
 SQ, MARGIN = 64, 24
 VAR = 40                                            # (the variant's number in the plane-2 entry)
 W, H = 160, 144
+BAD = 1e7                                           # (bad(): twice as bad from here)
+SEAM = 3                                            # (seams())
 START_W, START_X = 4, 720                           # (how much more, how far right of the first camera)
 
 
+def bad(e):
+    """a cell's error as it looks: a few cells in wrong colours are worse than many a shade off"""
+    return e * (1 + e / BAD)
+
+
 class Regions:
-    def __init__(self, L, dcams, dcells=(), under=(), keep=(), verbose=0):
+    def __init__(self, L, dcams, dcells=(), under=(), keep=(), at0=(), verbose=0):
         """dcams: cameras (X, Y top-down) and dcells: cells whose places keep the level's palettes; under: cells whose
-        plane 1 can be cleared (the title cards'), keep: cells (keys) that stay one, their places among dcells"""
+        plane 1 can be cleared (the title cards'), keep: cells (keys) that stay one, their places among dcells; at0: the level's first camera"""
         self.L, self.verbose = L, verbose
         lv = L.lv
         self.w, self.h = lv['size_x'] * 4, lv['size_y'] * 4
@@ -40,7 +48,7 @@ class Regions:
                 self.pos[k].append((cx, cy))
                 self.key_at[cx, cy] = k
         self.rw = set(L.rings) | set(L.walls)
-        self.at0 = [c for c in dcams][:1]           # (the level's opening: the first of them)
+        self.at0 = list(at0)                        # (the level's opening)
         self.deflt = set()                          # the squares of the default islands
         for x, y in dcams:
             for gx in range(max(0, int(x - 40) // SQ), min(self.nx - 1, int(x + 40) // SQ) + 1):
@@ -91,12 +99,42 @@ class Regions:
             for q, n in c.items():
                 M[self.kix[k], cols[q]] = n
         self.M = M
+        if SEAM:
+            self.seams(M)
         self.D = np.array([[convert.dist(a, b) for b in self.clist] for a in self.clist], np.float32)
+
+    def seams(self, M):
+        """a colour that goes on over a cell's border counts more: drawn in another it shows the cell as a square. For each
+        key the border's pixels with the next cell's pixel of the same colour, the mean of its places, SEAM times"""
+        ids = {k: np.array([[self.cols.setdefault(c, len(self.cols)) for c in r] for r in p]) for k, p in self.px.items()}
+        g = np.zeros((self.h * 8, self.w * 8), np.int32)
+        for (cx, cy), k in self.key_at.items():
+            g[8 * cy:8 * cy + 8, 8 * cx:8 * cx + 8] = ids[k]
+        n = M.shape[1]
+        assert len(self.cols) == n
+        acc = np.zeros_like(M)
+        for k, ps in self.pos.items():
+            i = self.kix[k]
+            for cx, cy in ps:
+                x, y = 8 * cx, 8 * cy
+                b = g[y:y + 8, x:x + 8]
+                for own, oy, ox in ((b[0], y - 1, None), (b[7], y + 8, None), (b[:, 0], None, x - 1), (b[:, 7], None, x + 8)):
+                    if oy is not None:
+                        if not 0 <= oy < g.shape[0]:
+                            continue
+                        o = g[oy, x:x + 8]
+                    else:
+                        if not 0 <= ox < g.shape[1]:
+                            continue
+                        o = g[y:y + 8, ox]
+                    np.add.at(acc[i], own[own == o], 1)
+            acc[i] /= len(ps)
+        M += SEAM * acc
 
     def err_pal(self, pal):
         """every key's error with a palette"""
         d = np.array([[convert.dist(a, b) for b in pal] for a in self.clist], np.float32).min(axis=1)
-        return self.M @ d
+        return bad(self.M @ d)
 
     def best4(self, ks, n, e0, seed=None):
         """the four colours that take most off sum n x min(e0, error) over the keys ks"""
@@ -108,7 +146,7 @@ class Regions:
         D = self.D
 
         def cost(p):
-            return float((n * np.minimum(e0, M @ D[:, p].min(axis=1))).sum())
+            return float((n * np.minimum(e0, bad(M @ D[:, p].min(axis=1)))).sum())
         best = None
         for start in ([], [self.cols[c] for c in (seed or []) if c in self.cols]):
             p = list(start)
@@ -340,7 +378,9 @@ class Regions:
         self.tot = (self.tot[0], float((self.err * self.pw).sum()))
         return self
 
-    def search(self, passes=3):
+    seed, TRIES = 1, 8
+
+    def search(self, passes=3, tries=0):
         """the islands' borders, a local search on the squares: a square on a neighbour's palette, a whole island on a
         neighbour's, two hardware palettes changed over within an area; each kept if the level's error drops"""
         nx, ny, ng = self.nx, self.ny, self.nglob
@@ -555,6 +595,90 @@ class Regions:
                 print('    searched: new %.1f, islands %.1f, changed over %.1f, borders %.1f M' % tuple(v / 1e6 for v in [sg] + g))
             if sg + sum(g) < max(2e6, .004 * float(A0.min(axis=0) @ uw)):
                 break
+        def ruin(n):
+            """n tries: round a badly drawn cell the area's squares, one to three hardware palettes cleared there and filled
+            again one after the other (four colours for what the others draw badly there, a neighbour's palette, or what it
+            had); kept if the error drops"""
+            nonlocal E
+            rng = np.random.RandomState(self.seed)
+            place, tot = {}, 0
+            cells = [(i, rid[tuple(x + nx * y for x, y in self.squares(*c))]) for i, c in enumerate(self.pc) if not self.pu[i]]
+            ci = np.array([i for i, _ in cells])
+            cr = np.array([r for _, r in cells])
+            for i, q in enumerate(zip(uk.tolist(), ur.tolist())):
+                place.setdefault(q, i)
+            cp = np.array([place[int(self.pk[i]), int(r)] for i, r in cells])
+            won, last = 0, 0
+            pr = None
+            for it in range(n):
+                if pr is None:
+                    e = np.minimum(A0.min(axis=0)[cp], 1e8)
+                    e = np.where(e > 64 * 1000, e, 0)
+                    if not e.any():
+                        break
+                    pr = np.cumsum(e)
+                j = int(np.searchsorted(pr, rng.rand() * pr[-1]))
+                x0, y0 = self.squares(*self.pc[ci[j]])[0]
+                x1, y1 = self.squares(*self.pc[ci[j]])[-1]
+                g = rng.randint(0, 3, 4)
+                sq = [x + nx * y for y in range(max(0, y0 - g[0] // 2), min(ny, y1 + 1 + g[1] // 2))
+                      for x in range(max(0, x0 - g[2]), min(nx, x1 + 1 + g[3]))]
+                if fixed[sq].any():
+                    sq = [q for q in sq if not fixed[q]]
+                    if not sq:
+                        continue
+                m = [1, 1, 2, 2, 3][rng.randint(5)]
+                sl = rng.permutation(ng)[:m]
+                rs, pl, at_ = affected(sq)
+                w = uw[pl]
+                insq = np.zeros(nx * ny, bool)
+                insq[sq] = True
+                whole = insq[RS[rs]].all(axis=1)[at_]
+                C = A0[:, pl].copy()
+                c0 = float(C.min(axis=0) @ w)
+                old = G[np.ix_(sl, sq)].copy()
+                np0 = len(self.pals)
+                C[sl] = 1e12
+                for s in sl:
+                    o = np.minimum(C.min(axis=0), 1e8)
+                    av = whole & ~(ui[pl] if ak and s >= ak else False)
+                    ks, inv = np.unique(uk[pl][av], return_inverse=True)
+                    ls = {int(v) for v in old[list(sl).index(s)]} | {int(G[s, d]) for q in sq for d in nb[q] if not insq[d]}
+                    if len(ks):
+                        ww, ee = np.zeros(len(ks)), np.zeros(len(ks))
+                        np.add.at(ww, inv, w[av])
+                        np.add.at(ee, inv, (w * o)[av])
+                        top = np.argsort(-ee)[:40]
+                        top = top[ee[top] > 0]
+                        if len(top):
+                            _, p = self.best4(ks[top], ww[top], (ee / ww)[top])
+                            self.pals.append(list(p))
+                            self.E.append(self.err_pal(p))
+                            E = np.concatenate([E, self.E[-1][None]])
+                            ls.add(len(E) - 1)
+                    best = None
+                    for v in sorted(ls):
+                        G[s, sq] = v
+                        r = rows([s], rs, pl, at_)[0]
+                        c = float(np.minimum(o, r) @ w)
+                        if best is None or c < best[0]:
+                            best = c, v, r
+                    G[s, sq] = best[1]
+                    C[s] = best[2]
+                c1 = float(C.min(axis=0) @ w)
+                if c1 < c0 - 1e5:
+                    won += c0 - c1
+                    A0[:, pl] = C
+                    pr = None
+                else:
+                    G[np.ix_(sl, sq)] = old
+                    del self.pals[np0:], self.E[np0:]
+                    E = E[:np0]
+            if self.verbose > 1:
+                print('    cleared and filled again (%d): %.1f M' % (n, won / 1e6), flush=True)
+            return won
+        if tries:
+            ruin(tries)
         # each palette in one slot again
         pals, slot, E, num = [list(self.pals[s]) for s in range(ng)], list(range(ng)), [self.E[s] for s in range(ng)], {}
         self.isl = {}
@@ -623,6 +747,9 @@ class Regions:
             self.search().refine()
             if self.tot[1] > t * .99:
                 break
+        for i in range(self.TRIES):
+            self.seed = i + 1
+            self.search(1, 200).refine()
         self.pics = {}
         self.thin_set()
         lams = [0] + [1e5 * 1.5 ** k for k in range(32)]
@@ -832,6 +959,11 @@ class Regions:
         rows = [bytes(at[x, y] for x in range(self.nx)) for y in range(self.ny)]
         assert len(zones) <= 256, 'regions: %d zones' % len(zones)
         self.zones, self.rows = zones, rows
+
+        def pals_at(x, y):
+            q = min(max(0, x) // SQ, self.nx - 1), min(max(0, y) // SQ, self.ny - 1)
+            return [self.fpals[v] for v in zones[at[q]]]
+        L.pals_at = pals_at
         return self
 
     def table(self):

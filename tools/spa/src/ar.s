@@ -4410,7 +4410,13 @@ pq_tune:    ld bc, $0304                    ; (each 4th step; with a boss each 8
 .g:         ld a, [fc_tick]
             and b
             ret nz
-            ld a, 4
+            ldh a, [in_step]                ; (a heavy step, its second frame well begun: not in this one)
+            dec a
+            jr z, .g1
+            ldh a, [rLY]
+            cp 48
+            ret nc
+.g1:        ld a, 4
             ldh [rSVBK], a
             ld a, [fc_tick]
             and c

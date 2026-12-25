@@ -361,7 +361,7 @@ work remaining, scope and plan. Commit and push it with the work.
   Then (2026-12-24, the audit): Gigantic Angel 2's opening scene, the skid's dust and Cosmic Casino's slot machines were
   missing: added, checked with the NGPC's. Background colours: palettes by region (`regions.py`, `src/regpal.s`): each hardware
   palette has its own colours in different parts of a level; the levels' pictures compared with the NGPC's all over the
-  maps (`test/pictour.py`): most places now show no wrong cell.
+  maps (`test/pictour.py`; its rule was too lax: see 2026-12-25, `test/cellchk.py`).
   Then (2026-12-24, the audit, later): every level's state compared with the NGPC's: identical on all 13; the sounds compared place by
   place (`test/sndcmp.py`): the item box's icons and the pipes' entry sound added; Sky Chase's lag halved.
   Then (2026-12-24): a step over by less than a frame keeps the game's pace, only its in-between picture left out (tails.s
@@ -377,6 +377,9 @@ work remaining, scope and plan. Commit and push it with the work.
   Cosmic Casino's boss whole (its spike and springs as sprites) and in its colours (docs/spa-plan.md "Object colours, Cosmic ...").
   Then (2026-12-24): places left in another region's colours after a heavy step (regpal.s), the menu screens' colours line by line,
   the openings' and rings' colours, the HUD's own colours under water (docs/spa-plan.md "Menu screens, openings ...").
+  Then (2026-12-25): random play and every kind of object compared with the NGPC's (`osnap.py`, `drop.py`): objects run in the
+  original's order, tubes, Last Utopia's grab, the flippers, lost keys fixed; the backgrounds compared cell by cell (`cellchk.py`): star
+  posts' places with their own palettes, a better palette search (docs/spa-plan.md "The background's colours, cell by cell").
   Next: the rest of docs/spa-plan.md "Work list" (title / card loads, intro), lag (Sky Chase, Last Utopia, GA 2), item 8. The Duel Room needs the link cable: last.
 
 # GB port status (last updated 2026-11-28: FF3's cuts in menus, world-map water)
