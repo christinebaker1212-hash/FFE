@@ -107,6 +107,7 @@ static u32 last_anim[2], last_count[2], timer0;
 static s32 life0[2], startup, active, recover, freed[2];
 static u8 first, stunned;
 static u32 move[2];
+static u8 had[2];
 static s32 combo, damage, combo_max;
 static u8 hv[ROWS], hn[ROWS];
 static u8 buf[RECMAX];
@@ -327,16 +328,20 @@ void hook_pads(void)
 }
 
 /* ------------------------------------------------------- frame by frame */
-static int threat(void)
+static int shot(int p)          /* a projectile of player p that can hit */
 {
     int i;
-    Obj *o = P(0);
-    if ((o->flags & F_BUSY) && !(o->flags & F_STUN) && *HITBOX(o)) return 1;
-    for (i = 12; i < 30; i++) {                 /* projectiles */
-        o = (Obj *)(OBJS + i * 0x80);
-        if (o->type >= 2 && o->f1c >= 10 && o->p == 0 && *HITBOX(o)) return 1;
+    for (i = 12; i < 30; i++) {
+        Obj *o = (Obj *)(OBJS + i * 0x80);
+        if (o->type >= 2 && o->f1c >= 10 && o->p == p && *HITBOX(o)) return 1;
     }
     return 0;
+}
+
+static int threat(void)
+{
+    Obj *o = P(0);
+    return ((o->flags & F_BUSY) && !(o->flags & F_STUN) && *HITBOX(o)) || shot(0);
 }
 
 static void guard(void)
@@ -357,13 +362,15 @@ static int state(int p)
 {
     Obj *o = P(p);
     u32 f = o->flags;
+    int fired = shot(p), new = fired && !had[p];
+    had[p] = fired;
     if (f & F_STUN) return f & F_GUARD ? 5 : 4;
     if (f & F_BUSY && o->action != 9 && o->action != 10) {   /* 9, 10: dashes */
-        if (o->action != move[p]) {             /* a new attack, also a cancel; 0x4d on */
+        if (o->action != move[p]) {             /* a new attack, also a cancel; 0x15 = missed throw */
             move[p] = o->action;
-            if (o->action >= 0x4d) seen[p] = 0;
+            if (o->action >= 0x20) seen[p] = 0;
         }
-        if (*HITBOX(o)) { seen[p] = 1; return 2; }
+        if (*HITBOX(o) || new) { seen[p] = 1; return 2; }
         return seen[p] ? 3 : 1;
     }
     seen[p] = 0; move[p] = 0;
@@ -395,7 +402,7 @@ static void track(void)
     }
     k = c[first];
     if (k == 1) {
-        if (active) startup = active = recover = 0;
+        if (active) startup = active = recover = stunned = 0;
         startup++;
     }
     if (k == 2) { active++; active += recover; recover = 0; }
@@ -580,10 +587,10 @@ void hook_draw(void)
     if (!set[M_HIST]) draw_history();
     if (set[M_BOXES]) draw_boxes();
     if (!set[M_INFO]) {
-        box(226, 71, 79, 40, 0, SHADE, 5);
-        text(231, 71, "Damage", WHITE, 4); number(280, 71, damage, 0, YELLOW, 4);
-        text(231, 84, "Combo", WHITE, 4); number(280, 84, combo, 0, YELLOW, 4);
-        text(231, 97, "Max", WHITE, 4); number(280, 97, combo_max, 0, YELLOW, 4);
+        box(226, 104, 79, 40, 0, SHADE, 5);
+        text(231, 104, "Damage", WHITE, 4); number(280, 104, damage, 0, YELLOW, 4);
+        text(231, 117, "Combo", WHITE, 4); number(280, 117, combo, 0, YELLOW, 4);
+        text(231, 130, "Max", WHITE, 4); number(280, 130, combo_max, 0, YELLOW, 4);
     }
     if (rec) {
         box(76, 184, 168, 15, 0, SHADE, 5);
