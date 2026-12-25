@@ -152,6 +152,9 @@ game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the
             ld hl, fc_tick
             inc [hl]
             call ctr_tick
+#if T_SNAP
+            call snap_ji2
+#endif
             call obj_tick
             ld hl, pq_tune                  ; (the objects' palettes: ar.s)
             ld a, OBJ3B
@@ -277,7 +280,13 @@ PRE_END    = 140
 PRE_RS     = 52
 CO_BUF     = $D180                          ; (WRAM 6, between the ring bitmap and ospr.s's FC_OWN0)
 CO_MAX     = 128
-pre_run:    ldh a, [bo_v]
+pre_run:
+#if T_SNAP
+            ldh a, [$FF75]                  ; (test/drop.py: bit 4: no step made ahead)
+            bit 4, a
+            ret nz
+#endif
+            ldh a, [bo_v]
             rla
             ret c
             ldh a, [vbl_last]               ; (the step's V-Blank there or over: its V-Blank work now)

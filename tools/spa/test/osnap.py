@@ -24,6 +24,11 @@ if '--dump' in sys.argv:                # (--dump A-B: the objects near the play
     i = sys.argv.index('--dump')
     DM = [int(c) for c in sys.argv[i + 1].split('-')]
     del sys.argv[i:i + 2]
+SV = None
+if '--save' in sys.argv:                # (--save T FILE: the port's state as its step T is seen first, for jit.py --state)
+    i = sys.argv.index('--save')
+    SV = [int(sys.argv[i + 1]), sys.argv[i + 2]]
+    del sys.argv[i:i + 3]
 rom, lv, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 ks = script(sys.argv[4] if len(sys.argv) > 4 else '%d:r' % n)
 n = len(ks)
@@ -129,6 +134,10 @@ for i in range(2 * n + 40):
     p.e.f(1, ks[min(rd, n - 1)] or '-')
     r = p.e.r(0xC780, 1)[0]
     rd, rl = rd + ((r - rl) & 255), r
+    if SV and p.time() >= SV[0]:
+        p.e.save(SV[1])
+        print('saved: time', p.time(), 'keys', ks[min(rd, n - 1)] or '-')
+        SV = None
     if DM and DM[0] <= p.time() <= DM[1]:
         pdump(p.time())
     c = int(p.e.cmd('c 100 1'), 16)

@@ -1886,10 +1886,10 @@ ngp_3D017C: ld hl, O4CBOX & $FFFF
             ld a, l
             ld de, $F00
             call o_sine
+            ld a, $10
+            call og8                        ; (HL: the object's)
             ld h, d
             ld l, e
-            ld a, $10
-            call og8
             cp $EC
             jr z, .e
             xor a

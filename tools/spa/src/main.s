@@ -64,6 +64,17 @@ snap_jit:   ldh a, [$FF72]
 .l:         dec a
             jr nz, .l
             ret
+snap_ji2:   ldh a, [$FF74]                  ; (the same before the objects: $FF74 x 256 + $FF73 times 4 cycles)
+            ld b, a
+            ldh a, [$FF73]
+            ld c, a
+            inc b
+            inc c
+.d:         dec c
+            jr nz, .d
+            dec b
+            jr nz, .d
+            ret
 #endif
 #if T_TRAP
 section bank 0, $0038                       ; (test builds: rst $38 = a jump into empty ROM: SP kept, stopped)
