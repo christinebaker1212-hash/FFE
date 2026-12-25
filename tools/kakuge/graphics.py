@@ -432,16 +432,23 @@ def f004_15(c):
 
 @edit(4, 16)
 def f004_16(c):
-    # オプション title
+    # オプション title; the menu gets one more row (Turbo), so the light bar of
+    # the last one ends 4 px early to stay apart from Exit Options
+    c.fill(66, 30, 80, 31, 4)           # stray dash of the original
     c.replace(22, 14, 92, 31, {12, 1}, 4)
     c.text(26, 17, 'Options', 1, outline=12)
-    items = ['Sound', 'BGM Volume', 'SE Volume', 'Vibration', 'Time Limit',
-             'Rounds to Win', 'Controller', 'Default Settings', None, 'Exit Options']
-    for k, word in enumerate(items):
-        if word is None:
-            continue
+    items = ['Sound', 'BGM Volume', 'SE Volume', 'Vibration', 'Time Limit', 'Rounds to Win', 'Turbo',
+             'Controller', 'Default Settings', 'Exit Options']
+    for k in range(6, 10):
         y = 48 + 16 * k
         c.replace(50, y, 200, y + 16, {12, 1}, c.common(50, y, 200, y + 16))
+    for y in range(176, 194):
+        for x in range(320):
+            c.set(x, y, c.get(x, 48 if y < 190 else 208))
+    for k, word in enumerate(items):
+        y = 48 + 16 * k
+        if k < 6:
+            c.replace(50, y, 200, y + 16, {12, 1}, c.common(50, y, 200, y + 16))
         c.text_in((57, y, 200, y + 16), word, LABEL, SH, align='l')
 
 
@@ -842,6 +849,57 @@ def f005_00(c):
     """Title logo: KAKUGE YAROU (see logo.py)."""
     import logo
     logo.redraw(c, gfx.find_ttf(logo.INTER))
+
+
+@edit(5, 2)
+def f005_02(c):
+    """Main menu words (already English): TRAINING added after VS BATTLE and
+    the rows set 14 px apart instead of 16, once bright and once dim. The new
+    word is put together from the letters of the others."""
+    old = [[c.get(x, y) for x in range(256)] for y in range(0xC0)]
+
+    def seam(row, x):
+        """Column per line of the emptiest path between two letters near x."""
+        cost, back = {}, []
+        for j in range(16):
+            new, b = {}, {}
+            for i in range(x - 6, x + 5):
+                q = [(cost.get(i + d, 1e9 if j else 0) + 0.1 * abs(d), i + d) for d in (0, 1, -1)]
+                m, b[i] = min(q)
+                v = old[row * 16 + j][i]
+                new[i] = m + (0 if v == 15 else 1 + sum(c.pal[v]) / 200) + 0.01 * abs(i - (x - (j - 3) * 0.3))
+            cost = new
+            back.append(b)
+        i = min(cost, key=cost.get)
+        out = []
+        for b in reversed(back):
+            out.append(i)
+            i = b[i]
+        return out[::-1]
+
+    def letter(row, x0, x1):
+        a, b = seam(row, x0), seam(row, x1)
+        return [{i - x0: old[row * 16 + j][i] for i in range(a[j], b[j]) if old[row * 16 + j][i] != 15}
+                for j in range(16)]
+    order = [0, 1, 2, None, 3, 4, 5]
+    c.fill(0, 0, 256, 0xC8, 15)
+    for dim in (0, 1):
+        for k, row in enumerate(order):
+            y = dim * 100 + k * 14 - 1
+            if row is not None:
+                for j in range(3, 14):
+                    for i in range(256):
+                        c.set(i, y + j, old[(row + dim * 6) * 16 + j][i])
+                continue
+            r = dim * 6
+            word = [(r + 2, 74, 88), (r, 17, 32), (r, 88, 103), (r, 59, 72), (r, 72, 87),
+                    (r, 59, 72), (r, 72, 87), (r, 45, 59)]
+            x = 3
+            for row, a, b in word:
+                for j, line in enumerate(letter(row, a, b)):
+                    for i, v in line.items():
+                        c.set(x + i, y + j, v)
+                x += b - a
 
 
 @edit(3, 12)

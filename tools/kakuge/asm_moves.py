@@ -35,6 +35,7 @@ SETUP = (0x8002C170, 0x8002C7E8)      # character -> fight command table
 HANDLER = (0x8003E95C, 0x8003F09C)    # input on the Moves 1/2/3 and Y pages
 DISPLAY = (0x80041C4C, 0x80042208)    # their text
 SPRITES = (0x80021DF4, 0x80022564)    # their sprites
+TAIL = 840                            # left free at the end of each for training.py
 CURSOR = 0x800411E8                   # cursor cell -> cursor box
 
 RENDER = asm_render.ORIG
@@ -1045,6 +1046,8 @@ def build(strings):
     size.update({k: len(v) for k, v in tabs.items()})
     # fixed entries first, the rest wherever it fits
     room = {'setup': list(SETUP), 'handler': list(HANDLER), 'display': list(DISPLAY), 'sprites': list(SPRITES)}
+    for r in room.values():
+        r[1] -= TAIL            # training.py uses the ends
     at = {}
     for k, r in room.items():
         at[k] = r[0]

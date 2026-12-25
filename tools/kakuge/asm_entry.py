@@ -544,6 +544,7 @@ def build():
     patch(0x80021D70, 'sra $s1, $s1, 5')
     patch(0x80021D7C, 'addiu $s2, $s0, 8')
     patch(0x80044248, 'jal %d' % at['title'])
+    build.free = [(a, b) for a, b in room if a != DATA[0]]     # DATA: variables of training.py
     print('text entry: free', [(hex(a), b - a) for a, b in room])
     build.at, build.room = at, room
     return out

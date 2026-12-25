@@ -27,6 +27,7 @@ import asm_render  # noqa: E402
 import disc  # noqa: E402
 import font  # noqa: E402
 import mips  # noqa: E402
+import training  # noqa: E402
 
 SHA1 = '412a7d7058a8685d21fd76871d7ce93a1c71e539'
 B = 0x80010000
@@ -481,6 +482,11 @@ def build(src, dst, report=False):
 
     # text entry: letters typed directly, one byte per character
     for a, bs in asm_entry.build():
+        exe.put(a, bs)
+
+    # turbo option and training mode
+    free = [(a, b) for a, b in leftover_pool(S, fonts).spans if b - a >= 64]
+    for a, bs in training.build(fonts, asm_entry.build.free + free):
         exe.put(a, bs)
 
     try:
