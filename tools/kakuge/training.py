@@ -174,7 +174,7 @@ def compile_c():
     code = open(t + '/t.bin', 'rb').read()
     open(HERE + '/training.bin', 'wb').write(code)
     keep = [k for k in sym if k.startswith('hook_') or k in
-            ('sel14', '_etext', 'menu_table', 'option_table', 'option_list', '_bss_end', 'training', 'set',
+            ('sel14', 'gauge_y', '_etext', 'menu_table', 'option_table', 'option_list', '_bss_end', 'training', 'set',
              'rec', 'rec_n', 'meter', 'n', 'combo', 'damage')]
     json.dump(dict(symbols={k: sym[k] for k in sorted(keep)}, font=font,
                    small=small),
@@ -285,6 +285,15 @@ copied:
     for a in (0x8003675C, 0x80036780, 0x800367A4):
         patch(a, 'addiu $a3, $zero, 0x77')      # menu one line up, copyright one down
     patch(0x800367C8, 'addiu $a3, $zero, 0xd7')
+    # super gauges at gauge_y instead of 0xDA (bars, their frames, stock digits)
+    y = 'lh %%s, %d($gp)' % (sym['gauge_y'] - GP)
+    patch(0x8001A100, y % '$v1' + '\nmflo $v0')
+    patch(0x8001A110, 'addiu $v1, $v1, 4')
+    patch(0x8001A320, y % '$v0' + '\nmflo $v1')
+    patch(0x8001A330, 'addiu $v0, $v0, 4')
+    patch(0x8001A5B4, y % '$s0')
+    patch(0x8001A640, y % '$v1' + '\naddiu $v0, $zero, 0x18\naddiu $v1, $v1, -10\n'
+          'sb $v0, 0x67($sp)\nsh $v1, 0x5e($sp)')
     # Options page: Turbo between Rounds to Win and Controller
     patch(0x8003F744, 'slti $v0, $v0, 7')
     patch(0x8003F880, 'sltiu $v0, $v1, 7')

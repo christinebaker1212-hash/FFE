@@ -172,13 +172,17 @@ and `training.json`; a normal build only needs those two files.
 
 - **Frame meter**: two rows of 72 frames (green start-up, red active, blue
   recovery, yellow hit, grey-green guard) with Startup, Active, Recovery and
-  Advantage. Startup counts the first active frame, as Street Fighter 6 does.
+  Advantage, along the bottom of the screen. While it is on, the super gauges
+  move up under the life bars: the game's drawing code reads their height from
+  `gauge_y` (patches at `0x8001A100`, `0x8001A320`, `0x8001A5B4`, `0x8001A640`), and
+  the picture of their frames is the object of type 0xD with v 0x48. In every
+  other mode, and with the meter off, they are where the original has them.
+  Startup counts the first active frame, as Street Fighter 6 does.
 - **Fight state used**: action ids 9/0xA dashes, 0x15 missed throw, ≥ 0x20
   attacks, 0x1C–0x1F hit; flags 0x1000 busy, 0x10000000 stun, 0x2000 guard,
   0x400 air, 0x200 crouch.
 - **Limits**: one recording slot, no counter-hit setting, no stage choice (the
-  game picks the stage in VS too). The game's own "Hit" counter is partly
-  behind the overlays; hide them in the menu.
+  game picks the stage in VS too).
 - **CPU and supers**: the CPU uses the new normal and Yarou slots. It was never
   seen to use a Super, with the disc's own characters either.
 

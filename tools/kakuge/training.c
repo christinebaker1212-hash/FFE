@@ -89,13 +89,14 @@ typedef struct { u32 attr; s16 x, y; u16 w, h; u8 r, g, b; } Box;
 #define TY 160
 #define TPAGE 0x0F
 #define CELLS 72
-#define ROWS 11
+#define ROWS 9
 #define RECMAX 600
 
 enum { D_STAND, D_CROUCH, D_JUMP, D_CPU, D_PAD2, D_PLAY };
 enum { M_ACTION, M_GUARD, M_LIFE, M_GAUGE, M_SPEED, M_HIST, M_METER, M_INFO, M_BOXES,
        M_RECORD, M_RESET, M_QUIT, M_N };
 
+s16 gauge_y;                     /* top of the super gauges' bars, read by the game's own code */
 u32 sel14;                      /* highlighted main-menu row in the title picture */
 static u8 training, ready, turbo_acc, slow, cursor;
 static u8 set[M_RECORD];
@@ -489,15 +490,15 @@ static const u32 cell_rgb[8] = {
 static void draw_meter(void)
 {
     int p, i, y, x;
-    box(14, 41, CELLS * 4 + 3, 13, 0x100808, 0, 5);
+    box(14, 217, CELLS * 4 + 3, 13, 0x100808, 0, 5);
     for (p = 0; p < 2; p++) {
-        y = 42 + p * 6;
+        y = 218 + p * 6;
         for (i = 0; i < CELLS; i++)
             box(16 + i * 4, y, 3, 5, cell_rgb[meter[p][i]], 0, 4);
     }
     if (!n) return;
-    x = 18; y = 54;
-    box(14, 54, CELLS * 4 + 3, 15, 0, SHADE, 5);
+    x = 18; y = 202;
+    box(14, 203, CELLS * 4 + 3, 14, 0, SHADE, 5);
     if (first) x = text(x, y, "2P ", YELLOW, 4);
     x = text(x, y, "Startup ", WHITE, 4);
     x = number(x, y, startup + (active != 0), 0, YELLOW, 4);
@@ -515,7 +516,7 @@ static void draw_meter(void)
 static void draw_history(void)
 {
     static const u8 dir[16] = { 8, 6, 2, 8, 0, 7, 1, 0, 4, 5, 3, 4, 8, 6, 2, 8 };
-    int i, k, x, y = 73;
+    int i, k, x, y = 105;
     for (i = 0; i < ROWS; i++, y += 11) {
         if (!hn[i]) break;
         box(12, y - 1, 60, 11, 0, SHADE, 5);
@@ -575,7 +576,14 @@ static void draw_menu(void)
 void hook_draw(void)
 {
     u32 paused = PAUSED;
-    int x;
+    int x, i;
+    /* the frame meter has the bottom of the screen, so the super gauges go up */
+    gauge_y = training && !set[M_METER] ? 52 : 0xda;
+    if (training && KIND == 1)
+        for (i = 20; i < 100; i++) {            /* the picture of their frames */
+            u32 *o = (u32 *)(OBJS + i * 0x80);
+            if (o[0] == 0xd && o[5] == 0x48 && o[2] == 40) ((s16 *)o)[19] = gauge_y - 2;
+        }
     if (training) PAUSED = 0;                   /* no original pause window */
     else if (paused == 3) PAUSED = 0;
     g_drawall();
