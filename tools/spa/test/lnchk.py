@@ -3,12 +3,13 @@ of its id, the loan is given back, no object is left on a palette no longer lent
     python3 tools/spa/test/lnchk.py ROM LEVEL FRAMES"""
 import sys
 from emu import Emu, ram
-rom=sys.argv[1]; lv=int(sys.argv[2]); N=int(sys.argv[3])
+rom=sys.argv[1]; lv=int(sys.argv[2]); N=int(sys.argv[3])    # (rings given again and again: hits scatter some)
 R=ram(rom); e=Emu(rom); e.start(R,lv)
 known={}; bad=0; loans=0; back=0; prev=0; badrefs=0; cntbad=0
 import random; rnd=random.Random(lv)
 f=0
 while f<N:
+    if e.r(R['rings'],1)[0]<5: e.P(0,R['rings'],'0A00')
     k=rnd.choice(['r','r','r','ra','ra','l','la','-'])
     for i in range(rnd.randint(3,14)):
         e.f(3,k); f+=3

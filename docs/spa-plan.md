@@ -328,6 +328,23 @@ fades, cards, results, deaths, behind a level's black start, nor with Start down
 frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
 rough play, eight bots: 431 -> 66.
 
+### The Duel Room and the link cable (2026-12-25, in progress)
+What the original does (link.c, duel.c, rooms.c, hud.c, time_trial.c, system.c DoDuelLink): Room Select DUEL ROOM -> the
+connection screen (r13: "just a moment", Sonic waiting; 900 steps at most; then LINK READY and Sonic hopping for 48
+steps, or the disconnected text) -> each console sends its GlobalTimer and last open act: the lower timer plays Tails,
+the lower act counts -> the duel menu (r03: SONIC RUSH / GET THE RINGS, left / right; a choice is the lower of the two
+consoles') -> the act select (r23 / r24: acts to DuelLastAct; the rings' six zones) -> the level (GameMode 3 / 4; both
+wait for each other) -> the results (r19) -> the duel's act menu (r18: retry, act select, duel room, quit). In a level
+each step sends 4 bytes: x (bit 15 the facing) and y, or the rings; a top nibble 9 (act clear + time), A (dead), B (not
+enough rings left), C (time over) ends it. No pause. Mode 3's HUD: the time in hundredths, the rival's walking shadow or
+an arrow at the edge; mode 4's: rings / goal, the rival's rings; the goal: 30-90, Sonic's console's; Obj13's wall.
+Ours: the same, but the consoles do not wait for each other's bytes each step (the GBs' frames are not in step): the
+clock's console sends a byte from the timer interrupt every ~2.5 ms, the other answers from the serial interrupt; packets
+of 7 bytes (sync, tag, 4 of data, sum), the latest whole one counts. A tag counts the meeting points (menus, level
+starts): a meeting is done when the other's tag and value are ours, or its tag is already the next one's. The result is
+worked out from both consoles' last packets, so both see the same. No packet for a second: the disconnected screen.
+Test: `tools/gb/sameboy/sblink.c` (two SameBoy consoles joined, `tools/spa/test/link.py`).
+
 ### Random play compared with the NGPC (2026-12-25)
 `test/osnap.py` with random keys: 12 seeds on each of the 13 levels, 900-1500 steps, the player's state, his animation (script
 place, timer, frame) and the camera compared after every step (the random numbers' state copied, the original's late steps
