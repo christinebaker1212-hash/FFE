@@ -19,6 +19,11 @@ if '--rings' in sys.argv:
     i = sys.argv.index('--rings')
     RG = int(sys.argv[i + 1])
     del sys.argv[i:i + 2]
+DM = None
+if '--dump' in sys.argv:                # (--dump A-B: the objects near the player at those steps of both)
+    i = sys.argv.index('--dump')
+    DM = [int(c) for c in sys.argv[i + 1].split('-')]
+    del sys.argv[i:i + 2]
 rom, lv, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 ks = script(sys.argv[4] if len(sys.argv) > 4 else '%d:r' % n)
 n = len(ks)
@@ -71,6 +76,31 @@ if AT:
 gt = int.from_bytes(o.mem(GTIMER, 2), 'little')
 p.e.P(0, p.R['g_timer'], '%02X%02X' % (gt & 255, gt >> 8))
 p.e.P(0, p.R['rng_s1'], o.mem(0x4D36, 4).hex())     # (the random numbers' state)
+
+
+def odump(t):
+    q = o.mem(PLAYER, 0x50)
+    X, Y = val(q, 0x12, 2), val(q, 0x16, 2)
+    print('O', t, X, Y, 'spd', val(q, 0x18, 2), val(q, 0x1A, 2), val(q, 0x1C, 2), 'state', q[:3][::-1].hex())
+    ad, k = val(o.mem(0x4020, 2), 0, 2), 0
+    while 0x4026 <= ad < 0x7000 and k < 60:
+        b = o.mem(ad, 0x50)
+        if abs(val(b, 0x12, 2) - X) < 90 and abs(val(b, 0x16, 2) - Y) < 90 and ad != PLAYER:
+            print('   %X' % ad, val(b, 0x12, 2), val(b, 0x16, 2), b[:3][::-1].hex(), b[0x0B:].hex())
+        ad, k = val(b, 6, 2), k + 1
+
+
+def pdump(t):
+    q = p.e.r(0xC400, 0x50)
+    X, Y = val(q, 0x12, 2), val(q, 0x16, 2)
+    print('P', t, X, Y, 'spd', val(q, 0x18, 2), val(q, 0x1A, 2), val(q, 0x1C, 2), 'state', q[:2][::-1].hex())
+    b = p.e.R(4, 0xD100, 28 * 0x80)
+    for k in range(28):
+        c = b[k * 128:k * 128 + 0x50]
+        if (c[0] | c[1]) and abs(val(c, 0x12, 2) - X) < 90 and abs(val(c, 0x16, 2) - Y) < 90:
+            print('   %2d' % k, val(c, 0x12, 2), val(c, 0x16, 2), c[:3][::-1].hex(), c[0x0B:].hex())
+
+
 O, last, half = {}, o.time(), 0
 tr = lambda i: ''.join({'a': 'b', 'b': 'a'}.get(c, c) for c in ks[min(i, n - 1)]) or '-'
 stop = 0
@@ -89,6 +119,8 @@ for i in range(n):                      # (by its own clock: the original has la
     if o.time() < last:                 # (the level anew, after a death: the first time through is compared)
         break
     last = o.time()
+    if DM and DM[0] <= last <= DM[1]:
+        odump(last)
     O.setdefault(last, (po, o.mem(CAMERA, 4)))   # (the time stands still from a death on: its first step only)
 P, last = {}, 0
 cnt = int(p.e.cmd('c 100 1'), 16)
@@ -97,6 +129,8 @@ for i in range(2 * n + 40):
     p.e.f(1, ks[min(rd, n - 1)] or '-')
     r = p.e.r(0xC780, 1)[0]
     rd, rl = rd + ((r - rl) & 255), r
+    if DM and DM[0] <= p.time() <= DM[1]:
+        pdump(p.time())
     c = int(p.e.cmd('c 100 1'), 16)
     while (c - cnt) & 255 >= 2:         # (the newest entry may be half written at the frame's end)
         b = bytes.fromhex(p.e.cmd('c %X 32' % ((cnt & 7) * 32)))

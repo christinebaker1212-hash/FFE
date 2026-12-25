@@ -61,14 +61,16 @@ pz_chk:     call pz_pad
             ret
 
 ; B: Start pressed since the last look (8), else 0
-pz_pad:     ld a, $10                       ; (the buttons' row: Start is bit 3)
+pz_pad:     ldh a, [rP1]                    ; (the row chosen kept: the player's step made ahead may have been stopped
+            and $30                         ;   in the middle of read_pad: it read no keys for a step)
+            ld c, a
+            ld a, $10                       ; (the buttons' row: Start is bit 3)
             ldh [rP1], a
             ldh a, [rP1]
             ldh a, [rP1]
             ldh a, [rP1]
-            ldh a, [rP1]
             ld b, a
-            ld a, $30
+            ld a, c
             ldh [rP1], a
             ld a, b
             and $0F                         ; (A + B + Select + Start: the soft reset, here too)
@@ -79,11 +81,10 @@ pz_pad:     ld a, $10                       ; (the buttons' row: Start is bit 3)
             cpl
             and 8
             ld hl, pz_prv
-            ld b, [hl]
-            ld [hl], a
-            ld a, b
-            cpl
-            and [hl]
+            ld b, a
+            xor [hl]
+            ld [hl], b
+            and b
             ld b, a
             ret
 

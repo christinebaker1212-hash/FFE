@@ -1526,6 +1526,9 @@ late_chk:   ld a, T_PROF + T_SAMP
             and $80
             or c
             jr nz, .no
+            ldh a, [rP1]                    ; (kept: pause.s pz_pad)
+            and $30
+            ld e, a
             ld a, $10
             ldh [rP1], a
             ldh a, [rP1]
@@ -1533,7 +1536,7 @@ late_chk:   ld a, T_PROF + T_SAMP
             ldh a, [rP1]
             ldh a, [rP1]
             ld c, a
-            ld a, $30
+            ld a, e
             ldh [rP1], a
             bit 3, c
             jr z, .no

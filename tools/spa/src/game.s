@@ -299,6 +299,9 @@ pre_run:    ldh a, [bo_v]
 .e:         cp PRE_END
             ret nc
 .go:        call pres_snap
+#if T_SNAP
+            call snap_jit
+#endif
             ld a, 1
             ld [pre_f], a
             ld hl, plr_step

@@ -50,6 +50,21 @@ samp_vec:   push af                         ; (test builds: the sampler, bgc.s s
             pop af
             reti
 #endif
+#if T_SNAP
+section bank 0, $0000
+; (--snap builds) the player's step made ahead begun only at line $FF72, $FF73 x 4 cycles on (0: at once):
+; test/jit.py stops it by the V-Blank at every place
+snap_jit:   ldh a, [$FF72]
+            ld b, a
+.w:         ldh a, [rLY]
+            cp b
+            jr c, .w
+            ldh a, [$FF73]
+            inc a
+.l:         dec a
+            jr nz, .l
+            ret
+#endif
 #if T_TRAP
 section bank 0, $0038                       ; (test builds: rst $38 = a jump into empty ROM: SP kept, stopped)
             di
