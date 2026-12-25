@@ -9,6 +9,7 @@ text file, one command per line:
 
     wait N            run N frames
     press BTN [N]     hold BTN for N frames (default 6), then release for 6
+    hold BTN|none N   hold BTN for N frames without releasing afterwards
     shot NAME         save OUTDIR/NAME.png
     save NAME / load NAME   savestate to / from OUTDIR/NAME.state
     dump ADDR LEN NAME      main RAM (hex address and length) to OUTDIR/NAME.bin
@@ -170,6 +171,10 @@ def main(core, game, sysdir, script, outdir):
             c.run(int(w[2]) if len(w) > 2 else 6)
             c.pressed = set()
             c.run(6)
+        elif op == 'hold':            # hold BTN[+BTN]|none N: no release afterwards
+            c.pressed = set() if w[1] == 'none' else {
+                (1, BTN[b[2:]]) if b.startswith('2/') else (0, BTN[b]) for b in w[1].split('+')}
+            c.run(int(w[2]))
         elif op == 'shot':
             if c.frame is None:         # straight after load: no frame drawn yet
                 c.run(1)

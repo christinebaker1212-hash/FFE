@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import asm_entry  # noqa: E402
 import asm_moves  # noqa: E402
 import asm_render  # noqa: E402
 import disc  # noqa: E402
@@ -90,8 +91,9 @@ OVERRIDES = {
     0x800139A8: b'Unregistered',
     0x80013A50: _cancel_ok(True),
     0x80013A74: _cancel_ok(False),
-    # memory card save title, drawn by the BIOS: full-width only, 64 bytes max
-    0x80014470: fw('Kakuge Yarou Creator:') + b'%16s',
+    # memory card save title, drawn by the BIOS: full-width only, 64 bytes max;
+    # asm_entry appends the creator's name (up to 15 characters)
+    0x80014470: fw('Kakuge Yarou:'),
 }
 OVERRIDES.update({a: MONO + f for a, (f, cap) in FORMATS.items()})
 
@@ -123,7 +125,7 @@ class Exe:
 # --------------------------------------------------------------------------
 def measure(bs):
     """Pixel width of one line of stored bytes, as the renderer draws it.
-    Printf fields count as: %16s 128 (8 full-width chars), %10s/%s 80, %d 18."""
+    Printf fields count as: %s 92 (a 15-letter name), %d 18."""
     x = 0
     mono = False
     i = 0
@@ -133,7 +135,7 @@ def measure(bs):
             m = re.match(rb'%(\d*)([sdxc])', bs[i:])
             if m:
                 n = int(m.group(1) or 0)
-                x += {b's': 128 if n == 16 else 80, b'd': 18, b'x': 18, b'c': 8}[m.group(2)]
+                x += {b's': 92, b'd': 18, b'x': 18, b'c': 8}[m.group(2)]
                 i += len(m.group(0))
                 continue
         if c == 3:
@@ -448,42 +450,6 @@ def write_text(exe, S, problems):
 
 # --------------------------------------------------------------------------
 # Name entry: the kana page becomes a lower-case page.
-KANA_GRID = 0x8001592C      # 4 rows x 15, two bytes per cell
-VARIANTS = 0x800637BC       # 60 pointers: alternatives offered for a cell
-KANJI = 0x800638AC          # 60 x [kana, first, last] kanji candidate ranges
-
-
-def name_entry(exe, main_alloc, problems):
-    rows = ['abcdefghijklmno',
-            'pqrstuvwxyz.,!?',
-            "0123456789-':;&",
-            '               ']
-    cells = ''.join(rows)
-    assert len(cells) == 60
-    exe.put(KANA_GRID, fw(cells))
-    empty = None
-    # an existing empty variant entry keeps pointing where it did
-    for k in range(60):
-        p = exe.w32(VARIANTS + 4 * k)
-        if exe.get(p, 1) == b'\0':
-            empty = p
-            break
-    assert empty is not None
-    for k, ch in enumerate(cells):
-        if ch.isalpha():
-            data = fw(ch + ch.upper()) + b'\0'
-            a = main_alloc(len(data))
-            if a is None:
-                problems.append('no room for name-entry variants')
-                return
-            exe.put(a, data)
-            exe.set32(VARIANTS + 4 * k, a)
-        else:
-            exe.set32(VARIANTS + 4 * k, empty)
-        # no kanji candidates: first > last
-        struct.pack_into('<HH', exe.d, exe.o(KANJI + 6 * k + 2), 0xFFFF, 0)
-
-
 # --------------------------------------------------------------------------
 def build(src, dst, report=False):
     img = open(src, 'rb').read()
@@ -513,12 +479,9 @@ def build(src, dst, report=False):
             yarou=at[0x80013A24], super=at[0x80013A38], help=0x80062D5C)):
         exe.put(a, bs)
 
-    # name entry variants are allocated from what is left of the text pool
-    def alloc_small(n, _cache={}):
-        if 'pool' not in _cache:
-            _cache['pool'] = leftover_pool(S, fonts)
-        return _cache['pool'].alloc(n)
-    name_entry(exe, alloc_small, problems)
+    # text entry: letters typed directly, one byte per character
+    for a, bs in asm_entry.build():
+        exe.put(a, bs)
 
     try:
         import graphics

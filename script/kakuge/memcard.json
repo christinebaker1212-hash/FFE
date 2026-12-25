@@ -151,7 +151,7 @@
   "addr": "80012DE0",
   "cap": 20,
   "ja": "作成者【%16s】の",
-  "en": "Creator \"%16s\":"
+  "en": "Creator \"%s\":"
  },
  {
   "id": 22,
@@ -228,7 +228,7 @@
   "addr": "80013FD8",
   "cap": 56,
   "ja": "編集中の【%16s】が消えてしまいますが、よろしいですか？",
-  "en": "\"%16s\", which is being edited, will be lost. Is that all right?"
+  "en": "\"%s\", which is being edited, will be lost. Is that all right?"
  },
  {
   "id": 33,
@@ -312,7 +312,7 @@
   "addr": "800141B4",
   "cap": 44,
   "ja": "作成者【%16s】のデータを読み込みますか？",
-  "en": "Load the data by creator \"%16s\"?"
+  "en": "Load the data by creator \"%s\"?"
  },
  {
   "id": 45,
@@ -389,7 +389,7 @@
   "addr": "800143F0",
   "cap": 56,
   "ja": "作成者【%16s】のデータに上書きしてもよろしいですか？",
-  "en": "Is it all right to overwrite the data by creator \"%16s\"?"
+  "en": "Is it all right to overwrite the data by creator \"%s\"?"
  },
  {
   "id": 56,
@@ -403,7 +403,7 @@
   "addr": "80014470",
   "cap": 28,
   "ja": "格ゲー野郎　　作者【%16s】",
-  "en": "Kakuge Yarou  Creator \"%16s\""
+  "en": "Kakuge Yarou  Creator \"%s\""
  },
  {
   "id": 58,

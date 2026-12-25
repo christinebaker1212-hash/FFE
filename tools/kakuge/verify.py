@@ -16,6 +16,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import asm_render  # noqa: E402
+import asm_entry  # noqa: E402
+import asm_moves  # noqa: E402
 import build  # noqa: E402
 import disc  # noqa: E402
 import mips  # noqa: E402
@@ -108,6 +110,9 @@ def to_img(buf, w=256):
     return im
 
 
+REWRITTEN = [asm_moves.SETUP, asm_moves.HANDLER, asm_moves.DISPLAY, asm_moves.SPRITES] + asm_entry.REPLACED
+
+
 def main(built, bios, out):
     img = open(built, 'rb').read()
     D = disc.Disc(img)
@@ -130,6 +135,8 @@ def main(built, bios, out):
     build.prepare(eo, S, probs)
     for s in S:
         for pc in s.code:
+            if any(a <= pc < b for a, b in REWRITTEN):
+                continue        # code replaced by asm_moves / asm_entry
             if pc in build.EXTRA_CODE_REFS.get(s.addr, []):
                 t = (0x80010000 + struct.unpack_from('<h', exe, pc - B + 0x800)[0]) & 0xffffffff
             else:
@@ -153,15 +160,13 @@ def main(built, bios, out):
     for s in S:
         if s.mode[0] == 'box':
             # through the real 3-line routine
-            emu.put(STR, s.bytes.replace(b'%16s', 'ＮＡＭＥ＿＿＿＿'.encode('cp932')) + b'\0')
+            emu.put(STR, s.bytes.replace(b'%s', b'Creator Name 15') + b'\0')
             emu.call(build.MSG, STR)
             ims = [to_img(buf) for _, buf in emu.loads]
         else:
             t = s.bytes
-            if s.mode[0] == 'cond':
-                t = build.COND + t + build.TAB(80) + t
-            t = t.replace(b'%16s', 'ＮＡＭＥ＿＿＿＿'.encode('cp932')).replace(b'%10s', b'%s')
-            t = t.replace(b'%s', b'\x01Jab').replace(b'%d', b'99')
+            t = t.replace(b'%10s', b'%s')
+            t = t.replace(b'%s', b'Jab').replace(b'%d', b'99')
             emu.put(STR, t + b'\0')
             emu.call(asm_render.ORIG, STR, 0x380, 0, 0x20)
             ims = [to_img(buf) for _, buf in emu.loads]

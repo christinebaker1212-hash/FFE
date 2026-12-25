@@ -386,18 +386,48 @@ def f004_13(c):
 
 @edit(4, 15)
 def f004_15(c):
-    """Text entry: L1/R1 カーソル移動  L2/R2 かな／英数. The kana page is a
-    lower-case page in this translation."""
-    guide(c)
-    icon = [[c.get(128 + x, 155 + y) for x in range(13)] for y in range(15)]
-    c.fill(83, 155, 199, 170, 4)
-    c.replace(72, 170, 200, 171, {15}, 2)
-    w = c.text(84, 156, 'Move Cursor', LABEL, 15)
-    ix = 84 + w + 5
-    for y in range(15):
-        for x in range(13):
-            c.set(ix + x, 155 + y, icon[y][x])
-    c.text(ix + 15, 156, 'abc/ABC', LABEL, 15)
+    """Text entry (asm_entry.py): the key panel gets a fifth row, so its lower
+    edge continues to the left at the height it already has on the right; the
+    button legend that was there moves to the free line of the help box."""
+    icons = [[[c.get(x0 + x, 155 + y) for x in range(14)] for y in range(16)] for x0 in (72, 128)]
+    rows = {y: [c.get(x, y) for x in range(38)] for y in (146, 153, 154, 155, 156)}
+    for y in range(153, 171):
+        src = {167: 153, 168: 154, 169: 155, 170: 156}.get(y, 146)
+        for x in range(262):
+            c.set(x, y, rows[src][min(x, 37)])
+    c.fill(24, 171, 262, 172, 4)
+    y0 = 193
+
+    def label(x, word):
+        return x + c.text(x, y0, word, LABEL, 1)
+
+    def shoulder(x, k):
+        for y in range(16):
+            for i in range(11 + k):
+                v = icons[k][y][i]
+                if v in (12, 15):
+                    c.set(x + i, y0 - 2 + y, 1 if v == 15 else v)
+        return x + 16
+
+    def button(x, square):
+        tri = original_canvas(4, 0)
+        for j in range(12):
+            for i in range(13):
+                v = tri.get(70 + i, 152 + j)
+                if v in (2, 10):
+                    c.set(x + i, y0 + 1 + j, 2)
+                if v == 10 and not square:
+                    c.set(x + i, y0 + 1 + j, 10)
+        if square:
+            for i in range(7):
+                for j in range(7):
+                    if i in (0, 6) or j in (0, 6):
+                        c.set(x + 3 + i, y0 + 3 + j, 8)
+        return x + 15
+    x = label(shoulder(32, 0), 'Move Cursor') + 11
+    x = label(shoulder(x, 1), 'Symbols') + 11
+    x = label(button(x, False), 'Space') + 11
+    label(button(x, True), 'Erase')
 
 
 @edit(4, 16)
