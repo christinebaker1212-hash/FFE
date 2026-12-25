@@ -41,16 +41,11 @@ ring_init:  ld a, [lvl_bank]
             ld [ring_fr], a
             xor a
             ld [rp_n], a
-            ld a, 5
-.b:         ldh [rSVBK], a
-            push af
+            ld a, 6                         ; (5 is the link cable's: link.s)
+            ldh [rSVBK], a
             ld hl, $D000
             ld bc, $1000
             call memclr
-            pop af
-            inc a
-            cp 7
-            jr nz, .b
             ld a, 3
             ldh [rSVBK], a
             ld hl, RSLOT

@@ -33,6 +33,10 @@ pz_isr     = PZ_RAM + pzisr - pzram
 
 ; game.s game_loop, after the step's wait for its V-Blank: Option pressed -> the pause, until pressed again
 pz_chk:     call pz_pad
+            ld a, [gmode]                   ; (no pause in a duel: 3)
+            cpl
+            and 3
+            ret z
             ld a, [pz_req]                  ; (or a press the step before that had to wait)
             or b
             ret z
@@ -54,8 +58,8 @@ pz_chk:     call pz_pad
             or [hl]
             jr nz, .wt
             ldh a, [rHDMA5]
-            bit 7, a
-            jr nz, pz_go
+            rlca
+            jr c, pz_go
 .wt:        ld a, 1
             ld [pz_req], a
             ret

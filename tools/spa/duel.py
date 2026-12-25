@@ -256,4 +256,7 @@ def code_data(rom, sd):
     syms['DUM_TAB'] = bytes(b for code, dirs in ROOM_ITEMS for b in [code] + [0xFF if v is None else v for v in dirs])
     ac = [rom.b[A(0x3CCD7B) + i] for i in range(6)]      # (ActSel_RngActs; ActSel_RingsY by act)
     syms['TRM_DA'], syms['TRM_DY'] = bytes(ac), bytes(rom.b[A(0x3CCD6B) + 2 * i] for i in ac)
+    syms['DU_RNGT'] = b''.join(struct.pack('<H', rom.level(i)['rings']) for i in range(13))       # (dplay.s: the levels' rings)
+    syms['DU_GOLT'] = bytes(rom.b[A(0x39E196):A(0x39E196) + 7])                                 # (Duel_RingList)
+    out += ['DU_RINGS: incbin_bytes DU_RNGT', 'DU_GOALS: incbin_bytes DU_GOLT']
     return '\n'.join(out) + '\n', syms

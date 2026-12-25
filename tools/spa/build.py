@@ -1832,7 +1832,7 @@ def main():
     flags['T_LINK'] = not any(flags[k] for k in ('T_PROF', 'T_PROFO', 'T_SAMP', 'T_SAMP6', 'T_SNAP', 'T_TRAP'))   # (the link's
                                                      #   interrupt stands where those builds' own code does)
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(condp(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s', 'link.s', 'duel.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s', 'link.s', 'duel.s', 'dplay.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1922,7 +1922,7 @@ def main():
     syms['TROOMB'] = TROOMB
     src += rdata + 'section bank TROOMB, ne_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
-    src += 'section bank LINKB, du_end\n' + ducode
+    src += 'section bank LINKB, dp_end\n' + ducode
     syms['LINKB'] = CIDX_BANK + 3
     syms['LINK_AT'] = 0x4000 + (len(bytes(cidx[0xC000:]).rstrip(b'\0')) + 16 & ~15)
     syms['SCR_BANK'] = scr_bank

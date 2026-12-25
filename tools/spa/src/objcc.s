@@ -2503,7 +2503,12 @@ ngp_3D30C0: call o_ent
             ld hl, .run
             ld a, OBJ2B
             call obj_setprg
-.run:       jp obj_offkill
+.run:       call obj_offkill
+            ld a, [gmode]
+            cp 7
+            ret nz
+            ld a, $0C                       ; (both sides)
+            jp pb_add
 
 ; ---- helpers
 ; the object's 3 bytes at A <- B:HL (an original address)
@@ -2567,13 +2572,31 @@ cc_vis:     ld a, $12
 
 ; ---- ScatterRings (Plr_TakeHit with rings): half the rings, rounded up, at most 8, as objects from the player's
 ; position, flying out at LostRingAngles (+k-1) x $300 (X less $40, mirrored when he faces left), each flickering
-; on its own phase (k odd / even); the sound $88. The caller clears the rings. (A far call from plr.s: hbank OBJ2B.)
+; on its own phase (k odd / even); the sound $88. It takes the rings. (A far call from plr.s: hbank OBJ2B.)
 LRANG      = $3CDF07                   ; LostRingAngles
 LRANI      = $3CDF0F                   ; AniScr_3CDF0F
-ls_scatter: ld a, [rings]
+ls_scatter: ld hl, rings
+            ld a, [hl+]
+            ld h, [hl]
             ld l, a
-            ld a, [rings + 1]
-            ld h, a
+            ld de, 0                        ; DE: the rings kept: none; in the ring duel all but 10
+            ld a, [gmode]
+            cp 7
+            jr nz, .a
+            ld a, l
+            sub 10
+            ld c, a
+            ld a, h
+            sbc a, e
+            jr c, .a
+            ld d, a
+            ld e, c
+            ld hl, 10
+.a:         ld a, e
+            ld [rings], a
+            ld a, d
+            ld [rings + 1], a
+            ld a, h
             or l
             ret z
             inc hl

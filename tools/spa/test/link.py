@@ -2,7 +2,7 @@
 """Two linked consoles (tools/gb/sameboy/sblink.c) for the Duel Room: a driver, and a script run from the shell.
 usage: link.py ROM [--off N] CMD ...   CMD: fN[:keys0[:keys1]] frames, sPATH the two pictures side by side (PNG),
 rSYM[:n] a variable of both, x0 / x1 the cable, duel: to the linked Duel Room's menu"""
-import os, struct, subprocess, sys, zlib
+import os, re, struct, subprocess, sys, zlib
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 BOOT = 'build/ext/SameBoy/build/bin/BootROMs/cgb_boot.bin'
@@ -31,12 +31,25 @@ class Pair:
             if ':' in l:
                 a, n = l.split()
                 self.syms[n] = tuple(int(v, 16) for v in a.split(':'))
+        eq = {'LKV': 0xDF00}                            # (link.s, duel.s, dplay.s: the link's variables, WRAM 5)
+        for f in ('link.s', 'duel.s', 'dplay.s'):
+            for l in open(os.path.join(ROOT, 'tools', 'spa', 'src', f)):
+                m = re.match(r'(\w+)\s*= (LKV|DUV) \+ (\d+)', l)
+                if m:
+                    eq[m[1]] = eq[m[2]] + int(m[3])
+        self.syms.update((n, (5, a)) for n, a in eq.items())
+        for l in open(rom[:-4] + '.ram'):
+            a, n = l.split()
+            self.syms.setdefault(n, (4 if n[:2] == 'o_' else 5, int(a, 16)))
 
     def cmd(self, s):
         self.p.stdin.write(s + '\n')
-        r = self.p.stdout.readline()
-        assert r, s
-        return r.strip()
+        while True:
+            r = self.p.stdout.readline()
+            assert r, s
+            if 'HW Register' not in r:              # (the core's own notes)
+                return r.strip()
+            self.notes = getattr(self, 'notes', []) + [(self.fr, r.strip())]
 
     def f(self, n, k0='-', k1='-'):
         self.fr = int(self.cmd('f %d %s %s' % (n, k0 or '-', k1 or '-')).split()[1])

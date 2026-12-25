@@ -36,13 +36,20 @@ section bank 0, $0050                       ; the timer (the clock's side), the 
 section bank 0, $0058
             jp lk_int
 section bank 0, $0000
-lk_int:     push af                         ; (the other interrupts may come in: the lines' colours keep their time)
-            ldh a, [rSVBK]
+lk_int:     push af                         ; (the line interrupt may come in: the lines' colours keep their time; the
+            ldh a, [rSVBK]                  ;   V-Blank waits: it may put this stack away, game.s co_susp)
             push af
             ld a, LKW
             ldh [rSVBK], a
+            ldh a, [rIE]
+            push af
+            and 2
+            ldh [rIE], a
             ei
             call LKR
+            di
+            pop af
+            ldh [rIE], a
             jp cd_xs
 #endif
 section bank LINKB, LINK_AT

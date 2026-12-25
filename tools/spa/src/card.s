@@ -1121,7 +1121,7 @@ tc_show:    ld e, 0
             ld a, $16
             call os16
             ld hl, tc_draw
-            ld a, CARDB
+cd_setp:    ld a, CARDB
             jp obj_setprg
 tc_draw:    ld hl, ta_load                  ; TitleCard_Draw: its act sprite
             ld a, CARDB
@@ -1136,8 +1136,7 @@ tc_wait:    call tc_anim
             ld [hl], a
             ret nz
             ld hl, tc_slide
-            ld a, CARDB
-            jp obj_setprg
+            jr cd_setp
 tc_slide:   ld a, $38
             call og8
             add a, $14
@@ -1150,8 +1149,7 @@ tc_slide:   ld a, $38
             call os16
             call tc_anim
             ld hl, tc_pose
-            ld a, CARDB
-            jp obj_setprg
+            jr cd_setp
 .s:         cp $C0
             jr c, tc_anim
             cpl                             ; PosX = (-x & 255) + $14

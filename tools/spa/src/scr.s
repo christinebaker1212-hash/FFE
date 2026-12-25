@@ -1959,12 +1959,13 @@ tra_go:     ld hl, sav_opt
             ld a, SAVEB
             call far_call
 .n:         ld [gm_top], a
-            ld a, 15                        ; (the rooms' music's delay)
-            ld [sv_ct2], a
-            ld hl, room_tick                ; (the act has had the variables: the pointer is stale)
-            call set_tick
+            call scr_rtk
             ld hl, tra_main
             jr room_sel.t1
+scr_rtk:    ld a, 15                        ; (the rooms' music's delay)
+            ld [sv_ct2], a
+            ld hl, room_tick                ; (the act has had the variables: the pointer is stale)
+            jp set_tick
 ; (troom.s tm_play) the act cur_level of gmode: Normal, with Time Over
 trm_play:   ld sp, $C800
             ld a, SCR_BANK

@@ -981,7 +981,13 @@ sign_end:   ld a, [lim_en]
             ret
 
 ; ---- the act's results (LoadTitleCard: res.s)
-results:    ld hl, rs_load                  ; (card.s / res.s)
+results:    ld a, [gmode]                   ; (a duel: none, dplay.s)
+            and 3
+            cp 3
+            ld hl, dp_clr
+            ld a, LINKB
+            jp z, obj_setprg
+            ld hl, rs_load                  ; (card.s / res.s)
             ld a, CARDB
             call obj_setprg
             ld hl, rs_load
@@ -1294,6 +1300,12 @@ hud_load:   ld hl, 8                        ; slot 0: the HUD's; slot 1: the zer
             ld [hl+], a
             ld [hl], a
             call hud_reset
+            ld a, [gmode]                   ; (a duel's: its own object, dplay.s)
+            and 3
+            cp 3
+            ld hl, dp_init
+            ld a, LINKB
+            call z, obj_new
             ld hl, hud_run
             ld a, OBJB
             jp obj_setprg
@@ -1339,7 +1351,14 @@ hud_run:    ld a, [hud_gone]                ; (DoHUD_Frame: RemoveHUD asked: its
             ld [hl], a
             ld hl, hud_chg
             inc [hl]
-.k2:        xor a                           ; none: the counter flashes red (HUDNumbers, palette +0D)
+.k2:        ld a, [gmode]                   ; (GET THE RINGS: its own, dplay.s)
+            cp 7
+            ld hl, dp_hudr
+            ld a, LINKB
+            jr nz, .k4
+            call far_call
+            jp hud_go
+.k4:        xor a                           ; none: the counter flashes red (HUDNumbers, palette +0D)
             ld [hud_red], a
             ld a, [rings]
             ld l, a

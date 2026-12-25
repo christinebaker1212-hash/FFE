@@ -4099,6 +4099,9 @@ plr_hit_b:  ld a, [death]
             ld a, [rings + 1]
             or b
             jr nz, .lose
+            ld a, [gmode]                   ; (the ring duel: hurt all the same)
+            cp 7
+            jr z, .hurt
             ld hl, $87                      ; (Plr_Death)
             call snd_play
             ld a, 1                         ; (DoDeath 1)
@@ -4117,9 +4120,6 @@ plr_hit_b:  ld a, [death]
             ldh [rSVBK], a
             pop de
             pop bc
-            xor a
-            ld [rings], a
-            ld [rings + 1], a
 .hurt:      ld hl, p_hurt
             ld a, l
             ld [P_STATE], a

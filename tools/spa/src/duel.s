@@ -76,12 +76,47 @@ du_play:    xor a
             add a, a
             or 3
             ld [gmode], a
+            call dp_new
+            call du_gol
             call lk_begin
             ld a, 1
             ldh [rSVBK], a
             ld hl, trm_play
             ld a, SCR_BANK
             jp far_call
+; the rings to reach (InitDuel_Rings: each side draws one of Duel_RingList; Sonic's counts)
+du_gol:     ld a, [du_mode]
+            and a
+            ret z
+            call lk_begin
+            ldh a, [rDIV]
+            ld b, a
+            ld a, [du_t]
+            add a, b
+.m:         sub 7
+            jr nc, .m
+            add a, 7
+            ld hl, DU_GOALS
+            add a, l
+            ld l, a
+            jr nc, .h
+            inc h
+.h:         ld b, [hl]
+            ld a, b
+            ld [du_goal], a
+            ld c, 0
+            call lk_give
+.w:         call du_fr
+            call lk_poll
+            jp c, du_lost
+            bit 1, a
+            jr z, .w
+            ld a, [du_chr]
+            and a
+            ret z
+            ld a, [lk_his]
+            ld [du_goal], a
+            ret
 
 ; ---- "JUST A MOMENT..", Sonic waiting; found in 900 steps: "LINK READY!", Sonic hopping, 48 steps; else
 ; "LINK WAS DISCONNECTED", for good
@@ -168,6 +203,8 @@ du_lost:    ld sp, $C800
             ld [du_st], a
             ld a, 3
             ld [gmode], a
+            ld a, 1
+            ldh [rSVBK], a
             jp title_far
 ; from an act or du_lost (scr.s scr_title)
 du_back:    ld a, LKW
@@ -177,16 +214,26 @@ du_back:    ld a, LKW
             ld a, 0
             ld [gmode], a
             jr nz, .lost
+            ld hl, scr_rtk
+            call du_scr
+            call dp_fin
+            ld hl, sav_opt                  ; (the options as set)
+            ld a, SAVEB
+            call far_call
+            ld a, LKW
+            ldh [rSVBK], a
             ld a, [du_mode]
             ld b, a
             jp du_room
-.lost:      ld a, 2
+.lost:      ld hl, scr_rtk
+            call du_scr
+            ld a, 2
             ldh [sv_v0], a
             call du_lnk
             ld a, $FF
             ld [du_po], a
             xor a
-            ld [du_sl + 1], a
+            ld [du_sp + 1], a
             ld hl, scr_show
             call du_scr
             jr du_conn.x
