@@ -89,14 +89,13 @@ typedef struct { u32 attr; s16 x, y; u16 w, h; u8 r, g, b; } Box;
 #define TY 160
 #define TPAGE 0x0F
 #define CELLS 72
-#define ROWS 9
+#define ROWS 7
 #define RECMAX 600
 
 enum { D_STAND, D_CROUCH, D_JUMP, D_CPU, D_PAD2, D_PLAY };
 enum { M_ACTION, M_GUARD, M_LIFE, M_GAUGE, M_SPEED, M_HIST, M_METER, M_INFO, M_BOXES,
        M_RECORD, M_RESET, M_QUIT, M_N };
 
-s16 gauge_y;                     /* top of the super gauges' bars, read by the game's own code */
 u32 sel14;                      /* highlighted main-menu row in the title picture */
 static u8 training, ready, turbo_acc, slow, cursor;
 static u8 set[M_RECORD];
@@ -490,15 +489,15 @@ static const u32 cell_rgb[8] = {
 static void draw_meter(void)
 {
     int p, i, y, x;
-    box(14, 217, CELLS * 4 + 3, 13, 0x100808, 0, 5);
+    box(14, 193, CELLS * 4 + 3, 13, 0x100808, 0, 5);
     for (p = 0; p < 2; p++) {
-        y = 218 + p * 6;
+        y = 194 + p * 6;
         for (i = 0; i < CELLS; i++)
             box(16 + i * 4, y, 3, 5, cell_rgb[meter[p][i]], 0, 4);
     }
     if (!n) return;
-    x = 18; y = 202;
-    box(14, 203, CELLS * 4 + 3, 14, 0, SHADE, 5);
+    x = 18; y = 178;
+    box(14, 179, CELLS * 4 + 3, 14, 0, SHADE, 5);
     if (first) x = text(x, y, "2P ", YELLOW, 4);
     x = text(x, y, "Startup ", WHITE, 4);
     x = number(x, y, startup + (active != 0), 0, YELLOW, 4);
@@ -516,7 +515,7 @@ static void draw_meter(void)
 static void draw_history(void)
 {
     static const u8 dir[16] = { 8, 6, 2, 8, 0, 7, 1, 0, 4, 5, 3, 4, 8, 6, 2, 8 };
-    int i, k, x, y = 105;
+    int i, k, x, y = 103;
     for (i = 0; i < ROWS; i++, y += 11) {
         if (!hn[i]) break;
         box(12, y - 1, 60, 11, 0, SHADE, 5);
@@ -576,14 +575,7 @@ static void draw_menu(void)
 void hook_draw(void)
 {
     u32 paused = PAUSED;
-    int x, i;
-    /* the frame meter has the bottom of the screen, so the super gauges go up */
-    gauge_y = training && !set[M_METER] ? 52 : 0xda;
-    if (training && KIND == 1)
-        for (i = 20; i < 100; i++) {            /* the picture of their frames */
-            u32 *o = (u32 *)(OBJS + i * 0x80);
-            if (o[0] == 0xd && o[5] == 0x48 && o[2] == 40) ((s16 *)o)[19] = gauge_y - 2;
-        }
+    int x;
     if (training) PAUSED = 0;                   /* no original pause window */
     else if (paused == 3) PAUSED = 0;
     g_drawall();
@@ -595,16 +587,53 @@ void hook_draw(void)
     if (!set[M_HIST]) draw_history();
     if (set[M_BOXES]) draw_boxes();
     if (!set[M_INFO]) {
-        box(226, 104, 79, 40, 0, SHADE, 5);
-        text(231, 104, "Damage", WHITE, 4); number(280, 104, damage, 0, YELLOW, 4);
-        text(231, 117, "Combo", WHITE, 4); number(280, 117, combo, 0, YELLOW, 4);
-        text(231, 130, "Max", WHITE, 4); number(280, 130, combo_max, 0, YELLOW, 4);
+        box(121, 43, 79, 40, 0, SHADE, 5);
+        text(129, 43, "Damage", WHITE, 4); number(181, 43, damage, 0, YELLOW, 4);
+        text(129, 56, "Combo", WHITE, 4); number(181, 56, combo, 0, YELLOW, 4);
+        text(129, 69, "Max", WHITE, 4); number(181, 69, combo_max, 0, YELLOW, 4);
     }
     if (rec) {
-        box(76, 184, 168, 15, 0, SHADE, 5);
-        x = text(82, 184, "Recording 2P ", 0x4040ff, 4);
-        text(number(x, 184, rec_n / 60, 0, WHITE, 4), 184, " / 10  (SELECT: stop)", WHITE, 4);
+        box(76, 161, 168, 15, 0, SHADE, 5);
+        x = text(82, 161, "Recording 2P ", 0x4040ff, 4);
+        text(number(x, 161, rec_n / 60, 0, WHITE, 4), 161, " / 10  (SELECT: stop)", WHITE, 4);
     }
+}
+
+/* ------------------------------------ a created character's introduction */
+/* in place of g_text(s, x, y, cells): two rows of 128 px, wrapped between words.
+   The character list has a picture row for each; the select screens show the
+   two halves of one 256-px line, so there row 2 starts with a tab to 128. */
+void hook_intro(const u8 *s, int x, int y)
+{
+    char t[40];
+    int i, w = 0, cut = 0, c, j;
+    for (i = 0; (c = s[i]) != 0; i++) {
+        if (c < 0x80) {
+            w += g_font[c - 32];
+            if (w > 127) break;
+            if (c == ' ') cut = i;
+        } else {
+            w += 16;
+            if (w > 128) break;
+            i++;
+        }
+    }
+    if (!c) cut = i;
+    else {
+        for (w = 0, j = cut + 1; s[j] && s[j] < 0x80; j++) w += g_font[s[j] - 32];
+        if (!cut || w > 127) cut = i;           /* no space, or row 2 would be too long */
+    }
+    for (i = 0; i < cut; i++) t[i] = s[i];
+    if (s[cut] == ' ') cut++;
+    if (x == 0x380) {
+        t[i] = 0;
+        g_text(t, x, y, 16);
+        g_text((const char *)s + cut, x, y + 16, 16);
+        return;
+    }
+    t[i++] = 0x18;
+    while ((t[i++] = s[cut++]));
+    g_text(t, x, y, 32);
 }
 
 /* -------------------------------------------- main menu and options page */
