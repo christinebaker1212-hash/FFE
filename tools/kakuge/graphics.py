@@ -996,28 +996,15 @@ def f003_12(c):
 # Story title cards (320x160) and their 96x48 thumbnails: 開幕 Opening,
 # 終劇 Finale, 警告 Warning, 完 The End. Brush lettering on each image's own
 # ramp (transparent, dark ... light).
-CARDS = {143: ('Opening', 0.95), 144: ('Finale', 0.95), 145: ('WARNING', 0.72), 146: ('The End', 0.95)}
+CARDS = [143, 144, 145, 146]
 CARD_RAMPS = {143: [15, 3, 4, 5, 1], 144: [15, 2, 3, 0], 145: [15, 2, 3, 1], 146: [15, 3, 2, 1],
               274: [15, 3, 4, 5, 1], 275: [15, 2, 3, 0], 276: [15, 2, 3, 1], 277: [15, 3, 2, 1]}
-_card_cache = {}
-
-
-def card_mask(n, streaks):
-    """The white cards have dry-brush streaks like their originals; the red
-    ones, and every thumbnail, are solid."""
-    import brush
-    key = (n, streaks)
-    if key not in _card_cache:
-        word, sx = CARDS[n]
-        _card_cache[key] = brush.fitted(word, gfx.find_ttf('FreeSerifBoldItalic.ttf'), 300, 124,
-                                        seed=n, sx=sx, streak=0.5 if streaks else 0.0)
-    return _card_cache[key]
 
 
 def _card_edit(n, thumb=None):
     def fn(c):
         import brush
-        brush.put(c, card_mask(n, thumb is None and n in (143, 144)), CARD_RAMPS[thumb or n], c.w, c.h)
+        brush.put(c, n, CARD_RAMPS[thumb or n], c.w, c.h)
     return fn
 
 
