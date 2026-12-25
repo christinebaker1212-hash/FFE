@@ -138,3 +138,14 @@ Dog Food, Bananas, Stick, Beehive, Pineapple, Hibiscus, letter, Broom, Fishhook,
 | 149 | カギ: the key to the riddle / the Key Cellar | the pun works with "key" |
 | 24C | しまいていけいとし | "sister cities of the island" |
 | 0B6, 122, 1F0, 24C | ××× | the game's own censor marks; the four / three signs are kept |
+
+## EX: strings that are not in the Japanese
+| Where | English | Note |
+|---|---|---|
+| title | THE LEGEND OF ZELDA / Dreaming Island EX | |
+| file screen | Secret; Secret words | heading and command |
+| secret pages | Tell a secret / Hear a secret / Message speed | |
+| rings | Octo Ring, Moblin Ring, Like Ring, Original Ring | names of this project's English Oracle games |
+| lands | Labrenne, Holodrum | as there |
+| Oracle games | Koholint Island, Pegasus Boots, Magic Rod | as in this script |
+| Oracle games | Zip-Zip Fruit, Hot-Hot Fruit, Pea Shooter, Slingshot, "nyoro" | as in their English script |

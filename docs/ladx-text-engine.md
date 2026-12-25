@@ -58,7 +58,7 @@ the Japanese, and refuses overlapping writes. Tested in PyBoy 2.9.1 and Gambatte
 `audit.py ROM.gbc cgb|gb TOUR` runs the ROM in a strict bus model (`strict.c`) with random RAM at power-on and lists what the
 hardware forbids: video memory while drawing, OAM, echo RAM, FEA0-FEFF, locked save RAM, reads of RAM never written, LCD off
 outside VBlank, stray jumps, bad banks, stack. Tours: boot, dialogue, menus, album, names (random bytes as the name), badsave
-(noise in save RAM), ending, fuzz (random buttons). Faults planted on purpose are found.
+(noise in save RAM), ending, fuzz (random buttons); for EX also rush, secret. Faults planted on purpose are found.
 
 Result on GBC: none, apart from the ending's reads below. On GB: only the writes to FF70 that the Japanese does in every frame (no effect there).
 - Changed for it: GB letters by fast copy; third lines end a pixel earlier (tip of the arrow); no FF70 access of our own on GB.
@@ -67,3 +67,37 @@ Result on GBC: none, apart from the ending's reads below. On GB: only the writes
 - Left as in the Japanese: a few stray *reads* in the ending (03:64FD, 650D, 6517, 17:59F5); nothing visible depends on them.
 - Header: 2 MB, region letter E, destination 01 (not Japan), version 0.
 - Buttons are named the official way: +Control Pad, A Button, B Button, START Button, SELECT Button.
+
+## The EX version (`build.py --ex=AGES.gbc,SEASONS.gbc JP.gbc EX.gbc EX.bps`)
+Game Boy Color only; on other machines it shows a notice. Script, page structure, rooms, items, enemies and rules are those of DX.
+- **Pictures**: `ex.py` and its tables name tiles in the Oracle ROMs; the build copies them over the tiles they stand for (no picture
+  data in the repo). Tiles without a counterpart keep their drawing and get the colours the Oracle games use for the same
+  material. Palettes 21:5518-74E7 only: a pointer table starts at 21:74E8.
+- **Lettering**: `font_ex.py`, 10 rows (tips 2 rows above the DX letters). Placed lines are centred anew, a line that is slightly too
+  wide gets some spaces one pixel narrower (code 7).
+- **Text speed**: "Message speed" 1-5 on the secret page of a file; 3 (also the value 0 of a DX save) has the timing of the Japanese.
+  A or B while a page is typed brings the rest at once. Paging itself is unchanged.
+- **Save byte +$359** (DB59, unused by the game): bits 0-2 message speed, 4 secret of Labrenne told, 5 secret of Holodrum told. DX saves
+  work in EX and the other way round.
+
+### Secrets (`ex_secret.s`, `ex_secret.py`, bank $48; file screen, "Secret")
+Code, symbols and checksum are those of the Oracle games (03:4836 in both).
+- *Told here*: the secret of a finished Ages or Seasons file, once each: a Secret Seashell while they are of use, else 200 Rupees.
+- *Heard here*: a ring secret with file number 0, which the Oracle games never give themselves. Two / four / six / eight Instruments of
+  the Sirens: Octo, Moblin, Like, Original Ring (changes of shape, no advantage in a fight). Two spare bits say that the file
+  owns the Pegasus Boots and the Magic Rod.
+
+### The Oracle side (`oracle.py JP.gbc AGES.gbc SEASONS.gbc OUTDIR`, `oracle.s`)
+Any Oracle game takes the rings at the Red Snake in Kano's shop (its own conditions: Ring Box, linked or finished game). The patch reads the
+spare bits too, only when the file number is 0:
+- **Pegasus Boots** (item $08 Ages, $0A Seasons: the slots the sister game leaves empty): the dash of Zip-Zip Fruit without using one up. Work
+  only when the file knows Zip-Zip Fruit.
+- **Magic Rod** ($07 Ages, $04 Seasons): Link swings it and it sends off the flame of Hot-Hot Fruit. Works only with Hot-Hot Fruit and the Pea
+  Shooter (Ages) or Slingshot (Seasons), one shot at a time. So neither opens a way the file could not already take.
+- New code sits in the unused ends of banks 1, 3, 6, 7 and 0B/0C, texts and pictures in bank $60, text tables behind the others in bank $40.
+
+### Checks of EX
+`check.py --ex=...`; all 665 dialogues on screen against the script, every pixel, indoors and outside; letters equal at every
+speed and when hurried; every room of the overworld and 429 indoor rooms tile by tile against DX; `audit.py` tours of DX plus `rush` and
+`secret`: no fault, apart from the same reads in the ending as in the Japanese. The secrets were typed into patched and unpatched Ages and
+Seasons in Gambatte. Not tested: real hardware, a playthrough from start to end.

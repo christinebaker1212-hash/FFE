@@ -574,8 +574,9 @@ StMenu:
  ldh a, [sBtn]
  and $93
  ret z
- ld b, a
+ push af
  call GetSpeed             ; hl = its byte
+ pop bc                    ; b = the buttons
  bit 1, b
  jr nz, .slower
  inc a

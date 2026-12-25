@@ -14,6 +14,9 @@ ROM images are **not** included and must never be committed. The patches target:
 
 The Game Boy Color game *Zelda no Densetsu: Yume o Miru Shima DX* is translated by the same rules.
 
+*Dreaming Island EX* is a second build of it for the Game Boy Color only: scenery, colours and lettering of the Oracle games,
+their secrets on the file screen, a message speed. Same script, same rules of play. See `docs/ladx-text-engine.md`.
+
 ## Translation rules (set by the project owner — binding)
 
 1. **Absolute authenticity.** Translate what the Japanese says, in its tone and
