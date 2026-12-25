@@ -40,7 +40,8 @@ English image is built by `tools/kakuge/build.py` (patch: `patches/kakuge_en.bps
   - `ff3/` — FF III character table and script extractor
   - `kakuge/` — Kakuge Yarou (PS1): disc reader/writer (`disc.py`), script
     extractor, build (`build.py`: text placement, proportional renderer
-    `asm_render.py` + `font.py`, name entry), checker (`verify.py`), headless
+    `asm_render.py` + `font.py`), text entry (`asm_entry.py`), extra move slots
+    (`asm_moves.py`), training mode and Turbo (`training.c`, `training.py`), checker (`verify.py`), headless
     libretro runner for in-game screenshots (`play.py`), GAME.DAT
     codec (`gamedat.py`) and the graphics redraws (`graphics.py`, with `gfx.py`,
     `logo.py`, `brush.py`, `credits.py`, `signs.py`)

@@ -42,7 +42,7 @@ Total: 668 on-screen strings. Not translated, by design:
   `★キャラ削除`, `展開 op:…` (×2), `圧縮前 %d → 圧縮後 %d`;
 - the kana cycling tables at 80015738–8001589C and 8006A054–8006A0D4
   (hiragana/katakana/small/dakuten variants of one key in name entry);
-- the name-entry grids (see below).
+- the name-entry grids (replaced, see below).
 
 Move order by character (the profile order): L-BISS, Battery Kudo, Okuda Kei,
 Shigihara Ai, Shia Chen, Kai Mitnick, Yatsuzuki Tetsu.
@@ -112,17 +112,75 @@ patched routines in a CPU emulator (unicorn, with the BIOS font).
   by `lui`/`addiu` pairs, so they are placed in their own pool near the original
   area. Fixed slots (`%10s` move-name pairs, Cancel/OK on the name entry) are
   written as overrides with column tab codes. The memory-card save title is drawn
-  by the BIOS, so it is stored full-width (`Kakuge Yarou Creator:%16s`).
+  by the BIOS, so it is built full-width (`Ｋａｋｕｇｅ　Ｙａｒｏｕ：` + creator).
   The zero padding after a string is not always free: the `$gp` variables at
   `0x80069EA8`–`0x80069EB7` and the empty string at `0x80069EF4` (the blank row
   of the name-entry candidate view) sit in the padding of extracted strings, so
   any referenced address inside a padding ends that string's room and is kept.
-- **Name entry**: the hiragana grid becomes `a`–`z`, punctuation and digits; each
-  letter cell offers its capital as the variant, and the kanji-candidate ranges
-  are emptied (first > last).
+- **Text entry** (`asm_entry.py`): the name, introduction, shout and story
+  prompts share one new keyboard screen: A–Z, a–z, digits and punctuation, all
+  visible at once, typed directly. The upper/lower-case variant window and the
+  kanji candidate list are gone. L1/R1 move the cursor, L2/R2 show more symbols,
+  △ is space, □ erases. Text is stored in single-byte letters, so twice as many
+  fit in the same save space (names 15, one-line texts 31). Full-width letters of
+  an old save are converted when the text is opened; other Japanese characters
+  are dropped then. OK is hidden while a name is blank.
+- **Move slots** (`asm_moves.py`; its header has the layout): created characters
+  get 16 more commands: back + attack and down-back + attack for each button,
+  forward and back in the air, two more Yarou moves (↓← SP, ↓↓ SP) and two more
+  Super Yarou moves (↓→↓→ + button 1 / 2). They are packed into bits the original
+  leaves at zero, so the save format and size are unchanged and old saves load.
+- **Training mode and Turbo**: see the section below.
 - **Graphics**: `graphics.py` redraws the Japanese pictures in GAME.DAT, then
   `gamedat.rebuild` lays the files out again and the file table in the EXE is
   rewritten (see below).
+
+## Training mode and Turbo (`training.c`, `training.py`)
+
+`training.c` is compiled by `python3 tools/kakuge/training.py compile`
+(`mipsel-linux-gnu-gcc`, `-march=r3000 -G8 -Os`) to the committed `training.bin`
+and `training.json`; a normal build only needs those two files.
+
+- **Where it lives.** About 8 KB of code runs at `0x800BCD40`, in RAM the game
+  never uses (`0x800BCD30`–`0x800BF000`). The EXE has no room for it in one
+  piece, so it is stored in six pieces in space the other patches freed, and a
+  loader hooked at the entry point `0x80056A60` puts it together. Its variables
+  are at `0x800635DC`; icons and strings stay in the last 840 bytes of the
+  regions freed by `asm_moves.py`.
+- **Hooks.** `0x800170D4` pads, `0x800171E4` input, `0x800172B0` game tick,
+  `0x80017344` drawing, `0x800425BC` options line, `0x80046CD8` default options.
+- **Overlay graphics** use VRAM x 960–1023, y 160–220 (tpage 0x0F, CLUT at y 220),
+  which no stage touches.
+- **Turbo** is a row on the Options screen: OFF, 1, 2, 3. It runs 12, 20 or 33 %
+  more game ticks and applies to every fight except training, which has its own
+  Game Speed. The value is byte `0x8008FA26`, unused in the original
+  settings, so it is saved with the game data; old saves read as OFF.
+- **Training** is a main-menu entry. Pad 1 picks both fighters; there is no
+  time limit and no K.O. SELECT resets positions (with ← or → held: that
+  corner); START opens the menu:
+
+| Row | Values |
+|---|---|
+| Dummy Action | Stand, Crouch, Jump, CPU, Controller 2, Playback |
+| Dummy Guard | None, All, After First Hit, Random |
+| Life | Refill, Always Full |
+| Super Gauge | Normal, Always Full |
+| Game Speed | 100, 75, 50, 25 % |
+| Input History, Frame Meter, Damage Info, Hitboxes | ON, OFF |
+| Record Dummy | drive the dummy with pad 1 for up to 10 s; it then plays back in a loop |
+| Reset Positions, Quit Training | |
+
+- **Frame meter**: two rows of 72 frames (green start-up, red active, blue
+  recovery, yellow hit, grey-green guard) with Startup, Active, Recovery and
+  Advantage. Startup counts the first active frame, as Street Fighter 6 does.
+- **Fight state used**: action ids 9/0xA dashes, 0x15 missed throw, ≥ 0x20
+  attacks, 0x1C–0x1F hit; flags 0x1000 busy, 0x10000000 stun, 0x2000 guard,
+  0x400 air, 0x200 crouch.
+- **Limits**: one recording slot, no counter-hit setting, no stage choice (the
+  game picks the stage in VS too). The game's own "Hit" counter is partly
+  behind the overlays; hide them in the menu.
+- **CPU and supers**: the CPU uses the new normal and Yarou slots. It was never
+  seen to use a Super, with the disc's own characters either.
 
 ## GAME.DAT
 
@@ -144,18 +202,25 @@ patched routines in a CPU emulator (unicorn, with the BIOS font).
 | 3 image 12 | title-screen wallpaper tile | rebuilt from the new logo |
 | 4 (archive) | editor and menu frames | every label, tab and title |
 | 5 image 0 | title logo | KAKUGE YAROU, same gold/silver/copper lighting |
+| 5 image 2 | main menu words | closer rows, with TRAINING added in the same letters |
 | 15, 32, 43 | stage backgrounds | 大福飯店 → DAIFUKU RESTAURANT; 清酒 → SA·KE, 愛のしじみ汁 → CLAM SOUP OF LOVE; 全クラス合同 学芸会 → ALL-CLASS JOINT · SCHOOL ARTS SHOW |
-| 165, 199, 213 | their stage-select thumbnails | follow the redrawn stages |
+| 33 | whiteboard in the office stage | ディバッグの鉄拳! → DEBUG IRON FIST! |
+| 53 | board in the quarry stage | 立入禁止 関係者以外 → KEEP OUT / STAFF ONLY |
+| 165, 199, 208, 213 | thumbnails of 32, 15, 33, 43 | follow the redrawn stages (that of 53 leaves the sign out) |
 | 143–146 | story title cards 開幕 / 終劇 / 警告 / 完 | Opening / Finale / WARNING / The End |
 | 274–277 | the same cards as thumbnails | |
 | 151 | continue screen | I'll give you one more chance / Try Again / Give Up |
 | 282 | staff roll (8 pages of 256×256) | every Japanese line, in two columns as drawn |
 
 The other neon signs in stage 32 are a few pixels of scribble and are left as
-drawn; so are lines of the staff roll already in Latin letters.
+drawn; so are the two small posters in the office stage (33), whose characters
+cannot be read with certainty, the board on the ground and the vertical sign in
+stage 15, and lines of the staff roll already in Latin letters.
 
 Tools: `gfx.py` (TIM canvas, small fonts, lettering helpers), `logo.py` (the
-logo), `brush.py` (brush lettering for the title cards), `credits.py` (staff
+logo), `brush.py` (brush
+and handwritten lettering, drawn once from the OFL fonts Knewave and Caveat
+Brush into `cards/*.png`; the build needs only the PNGs), `credits.py` (staff
 roll), `signs.py` (repainting and lettering in 8-bpp stage art).
 
 ## Testing in an emulator
