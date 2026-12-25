@@ -2,6 +2,7 @@
 import os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screens, sonic, trial, trialroom
+from collections import Counter
 from screens import Composer
 
 A = lambda a: a - 0x200000
@@ -109,6 +110,99 @@ def res_canvas(rom, out, idx):
     c.plane(1, A(rom.u32(RES_OUT + 4 * out)), *at(0x9084), h=5, w=17)
     c.plane(1, A(rom.u32(RES_TXT + 4 * idx)), *at(0x91C0), h=3, w=20)
     return c
+
+
+RES_CUT = 0                                 # (the results' tile row left out)
+RES_INK = {0: 0, 0x8FF: 2, 0xFFF: 3}        # (the words' colours; 1: the squares' red)
+RES_GROUPS = [(3 * k, 3 * k + 3) for k in range(8)] + [(0, 3)] * 2     # (the palettes' reds: 8 steps of their diagonal)
+
+
+def res_index(rom):
+    """r19_GetMapIdx: the text for a result (won, lost, draw) and how it ended (0: the rings reached; 1-4): 1-12, or 0"""
+    return [[rom.b[A(rom.u32(RES_IDX + 4 * o)) + k] for k in range(5)] for o in range(3)]
+
+
+def res_group(rom, ck, out, texts):
+    """an outcome's screens (a word, its texts) over the moving squares, in all their colours: the palettes the red's
+    steps (black, red, the words' two). A cell with squares: which kind of square, then a row at a time where they show and
+    the words' two planes (25 bytes: trial.s tr_cmp draws them); the word's come first, for all its texts"""
+    scr, uses = [], Counter()
+    for idx in texts:
+        c = res_canvas(rom, out, idx)
+        cl = []
+        for gy in range(18):
+            cy = gy + (gy >= RES_CUT)
+            for cx in range(20):
+                px = [c.p1[8 * cy + y][8 * cx:8 * cx + 8] for y in range(8)]
+                pl = [[sum((v is not None and RES_INK[v] >> k & 1) << 7 - x for x, v in enumerate(r)) for k in (0, 1)] for r in px]
+                m = [sum((v is None) << 7 - x for x, v in enumerate(r)) for r in px]
+                if any(m):
+                    q = (cx + gy) & 1
+                    f = bytes([8 * q]) + b''.join(bytes([a, *b]) for a, b in zip(m, pl))
+                    for s in range(0, 96, 5):               # (as tr_cmp has them)
+                        P = 0xFF << (s & 7) & 0xFF
+                        for y in range(8):
+                            v = (P if (y + (s & 7) >> 3) + q & 1 == RES_ODD else P ^ 0xFF) & m[y]
+                            assert v == sum((px[y][x] is None and ck(s, 8 * cx + x, 8 * gy + y) != 0) << 7 - x for x in range(8))
+                    cl.append((1, f))
+                else:
+                    cl.append((0, bytes(v for b in pl for v in b)))
+        uses.update({f for k, f in cl if k})
+        scr.append(cl)
+    word = sorted(f for f, n in uses.items() if n == len(texts))
+    r = []
+    for cl in scr:
+        own = sorted({f for k, f in cl if k} - set(word))
+        an, st = word + own, sorted({f for k, f in cl if not k})
+        assert len(st) <= RES_PLAIN and len(an) <= 92, (len(st), len(an))
+        n = [RES_PLAIN + an.index(f) if k else st.index(f) for k, f in cl]
+        r.append(dict(tiles=b''.join(st).ljust(16 * RES_PLAIN, b'\0'), own=b''.join(own), nown=len(own), na=len(an),
+                      maps=bytes(v ^ 0x80 for v in n) + bytes((i % 20 + i // 20) % 24 // 3 | 8 for i in range(360))))
+    return dict(scr=r, word=b''.join(word), nword=len(word))
+
+
+def res_sonic(rom, out):
+    """his poses (r19_ResSonic) at ($50, $90): (the steps' place, the records', then both), as they lie at RES_RAM; tiles"""
+    recs, tiles, tid, seen, seq = [], [], {}, {}, []
+    defs = [(A(rom.u32(RES_SCR + 4 * (2 * out + j))), p) for j, p in enumerate(LAYERS)]
+    last = 0
+    for n, (fr, _) in zip(range(400), trial.steps(rom, *(d[0] for d in defs))):
+        if fr not in seen:
+            c = Composer(rom)
+            for f, xx, yy, pid in sorted(((f, xx, yy, d[1][q]) for o, d in zip(fr, defs) for f, xx, yy, q in o),
+                                         key=lambda v: -v[3]):
+                c.sprite(f, 0x50 + xx, 0x90 + yy, pid)
+            seen[fr] = len(recs)
+            trial.cells_of(rom, c, recs, tiles, tid)
+        if seq and seq[-1][0] == seen[fr]:
+            seq[-1][1] += 1
+        else:
+            seq.append([seen[fr], 1])
+    assert seq[-1][1] > 200 and len(tiles) <= 128                   # (the last pose stays)
+    seq[-1][1] = 255
+    b = runs(seq)
+    at = RES_RAM + 2 + 2 * len(recs)
+    x = struct.pack('<H', at) + b''.join(struct.pack('<H', at + len(b) + sum(map(len, recs[:i]))) for i in range(len(recs)))
+    blob = x + b + b''.join(recs)
+    assert len(blob) <= 768
+    return blob.ljust(768, b'\0'), b''.join(sonic.gb_rows(t) for t in tiles)
+
+
+RES_RAM = 0xCA00
+RES_PLAIN = 16                              # (the cells without squares: tiles 0-15)
+RES_ODD = 1
+
+
+def results(rom):
+    """r19_Res_*: the twelve outcomes' screens (by text), Sonic's three plays, the squares' reds"""
+    ck = trial.checker(rom)
+    ix = res_index(rom)
+    out = {t: o for o in range(3) for t in ix[o] if t}
+    assert sorted(out) == list(range(1, 13))
+    return dict(scr=[res_group(rom, ck, o, [t for t in range(1, 13) if out[t] == o]) for o in range(3)],
+                son=[res_sonic(rom, o) for o in range(3)], ix=ix, reds=trial.reds_tab(ck, RES_GROUPS),
+                pals=b''.join(struct.pack('<H', screens.rgb555(v)) for _ in range(8) for v in (0, 0, 0x8FF, 0xFFF)),
+                opal=b''.join(screens.obj_pal(rom, p) for p in (trial.MEN_CPAL,) + trial.SON_PALS).ljust(64, b'\0'))
 
 
 def rng_canvas(rom):
@@ -239,6 +333,7 @@ def all_screens(rom):
     out = {}
     out['lnk'], out['lnk_obj'] = link_screen(rom)
     out['dum'] = room_screen(rom)
+    out['res'] = results(rom)
     return out
 
 

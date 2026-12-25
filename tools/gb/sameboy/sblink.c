@@ -86,6 +86,11 @@ int main(int argc, char **argv) {
 			size_t o = ad < 0xD000 ? ad - 0xC000 : b * 0x1000 + ad - 0xD000;
 			if (k == 'R') { int cnt = atoi(a[4]); for (int i = 0; i < cnt; i++) printf("%02X", w[o + i]); printf("\n"); }
 			else { for (int i = 0; a[4][2 * i] && a[4][2 * i + 1]; i++) { char h[3] = {a[4][2 * i], a[4][2 * i + 1], 0}; w[o + i] = strtoul(h, 0, 16); } printf("ok\n"); }
+		} else if (k == 'V') {				/* V console bank address(8000-9FFF) n */
+			size_t sz; uint16_t bk; uint8_t *w = GB_get_direct_access(&g[c], GB_DIRECT_ACCESS_VRAM, &sz, &bk);
+			unsigned o = strtoul(a[2], 0, 16) * 0x2000 + strtoul(a[3], 0, 16) - 0x8000; int cnt = atoi(a[4]);
+			for (int i = 0; i < cnt; i++) printf("%02X", w[o + i]);
+			printf("\n");
 		} else if (k == 's') {
 			FILE *f = fopen(a[2], "wb"); if (f) { fprintf(f, "P6\n160 144\n255\n");
 				for (int i = 0; i < 160 * 144; i++) { uint32_t p = px[c][i]; fputc(p >> 16, f); fputc(p >> 8, f); fputc(p, f); } fclose(f); }

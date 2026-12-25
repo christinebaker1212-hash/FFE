@@ -68,11 +68,39 @@ TITLED = dict(pals=[(0xFFF, 0x09F, 0x03B, 0x06E), (0x0CF, 0x09F, 0x03B, 0xFFF), 
               edge=(0x09F, 0x0CF, 0x06E), title=(0x5FF, 0x0BF, 0xF00))    # (a title over the checkerboard: palette 2)
 
 
+PHASES = 8                                  # (the squares' picture is the same again after 8 steps)
+
+
+def reds_tab(ck, groups):
+    """the squares' mean shade over the diagonals a-b (x + y in cells, from the first drawn row on), 10 groups: at each
+    of the 96 steps"""
+    lev = [0] * 192                                 # (by x + y, the plane at step 0)
+    n = [0] * 192
+    for y in range(144):
+        for x in range(160):
+            v = ck(0, x, y)
+            if v:
+                lev[(x + y) % 192] += v & 15
+                n[(x + y) % 192] += 1
+    have = [i for i in range(192) if n[i]]
+    lv = [lev[i] / n[i] if n[i] else lev[j] / n[j] for i in range(192)
+          for j in [min(have, key=lambda j: min((i - j) % 192, (j - i) % 192))]]
+    grp = lambda a, b, p: sum(lv[(8 * k + o + 2 * p) % 192] for k in range(a, b) for o in range(0, 16, 2)) / (8 * (b - a))
+    q5 = lambda v: min(31, int(v * 31 / 15 + .5))
+    assert len(groups) == 10
+    return b''.join(struct.pack('<10H', *[q5(grp(a, b, p)) for a, b in groups]) for p in range(96))
+
+
+def tile_bytes(ts):
+    return b''.join(bytes([sum((v & 1) << (7 - x) for x, v in enumerate(r)),
+                           sum((v >> 1 & 1) << (7 - x) for x, v in enumerate(r))]) for t in ts for r in t)
+
+
 def panel(rom, canvases, look=BLUE, CUT=CUT):
     """panels (Composers: plane 1 over the checkerboard) as one tile set: palettes 0-2 the panel's, 3 / 4 its edge's
     light outline, 5 its dark one, 6 / 7 the plain checkerboard's; the edges' and the checkerboard's tiles drawn for
-    each of the 16 steps of a square, the shade along its diagonal in the palettes' reds (96 steps).
-    -> dict: tiles (the moving ones first), nanim, maps (360 + 360 bytes each), pals, anim (16 sets), reds (96 x 9
+    each of the 8 steps of a square, the shade along its diagonal in the palettes' reds (96 steps).
+    -> dict: tiles (the moving ones first), nanim, maps (360 + 360 bytes each), pals, anim (8 sets), reds (96 x 9
     colours: palettes 3-5's last, 6 / 7's last three)"""
     ck = checker(rom)
     fill, light, dark = look['edge']
@@ -107,7 +135,7 @@ def panel(rom, canvases, look=BLUE, CUT=CUT):
                     p, r = 5 if cols[dark] > cols[light] else 3 + k // 12, 3
                 fr = tuple(tuple(tuple((r if ck(s, 8 * cx + x, 8 * gy + y) else 0) if px[y][x] is None else
                                        min((1, 2), key=lambda i: d0(px[y][x], pals[p][i])) for x in range(8))
-                                 for y in range(8)) for s in range(16))
+                                 for y in range(8)) for s in range(PHASES))
                 cl.append((0, aid.setdefault(fr, len(aid)), p))
         cells.append(cl)
     na = len(aid)
@@ -116,25 +144,9 @@ def panel(rom, canvases, look=BLUE, CUT=CUT):
         n = [i + na * k for k, i, _ in cl]
         assert max(n) < 256
         maps.append(bytes(v ^ 0x80 for v in n) + bytes(a | 8 for *_, a in cl))      # (VRAM bank 1: the sprites' take $8800)
-    tb = lambda ts: b''.join(bytes([sum((v & 1) << (7 - x) for x, v in enumerate(r)),
-                                    sum((v >> 1 & 1) << (7 - x) for x, v in enumerate(r))]) for t in ts for r in t)
-    anim = [tb(f[s] for f in aid) for s in range(16)]
-    # the reds: the squares' mean shade over a group's cells, from the first drawn row on
-    lev = [0] * 192                                 # (by x + y, the plane at step 0)
-    n = [0] * 192
-    for y in range(144):
-        for x in range(160):
-            v = ck(0, x, y)
-            if v:
-                lev[(x + y) % 192] += v & 15
-                n[(x + y) % 192] += 1
-    have = [i for i in range(192) if n[i]]
-    lv = [lev[i] / n[i] if n[i] else lev[j] / n[j] for i in range(192)
-          for j in [min(have, key=lambda j: min((i - j) % 192, (j - i) % 192))]]
-    grp = lambda a, b, p: sum(lv[(8 * k + o + 2 * p) % 192] for k in range(a, b) for o in range(0, 16, 2)) / (8 * (b - a))
-    q5 = lambda v: min(31, int(v * 31 / 15 + .5))
-    reds = b''.join(struct.pack('<10H', *[q5(grp(a, b, p)) for a, b in (
-        (0, 12), (12, 24), (12, 30), (0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24), (5, 20))]) for p in range(96))
+    tb = tile_bytes
+    anim = [tb(f[s] for f in aid) for s in range(PHASES)]
+    reds = reds_tab(ck, ((0, 12), (12, 24), (12, 30), (0, 4), (4, 8), (8, 12), (12, 16), (16, 20), (20, 24), (5, 20)))
     pb = b''.join(struct.pack('<H', rgb555(v)) for p in pals for v in p)
     return dict(tiles=anim[0] + tb(tid), nanim=na, ntiles=na + len(tid), maps=maps, pals=pb, anim=anim, reds=reds, lost=lost)
 
@@ -195,7 +207,7 @@ def steps(rom, *scripts):
 
 
 # the act menu's Sonic: waiting at ($4C, $8E), then running off at ($4C, $8C) (ActMenuSonic1 / 2, ActMenuSpr*)
-MEN_CUT, MEN_CUR, MEN_CPAL = 9, 0x2F5E, 0x78
+MEN_CUT, MEN_CUR, MEN_CPAL = 10, 0x2F5E, 0x78
 MEN_WAIT, MEN_RUN = ((0x1E00EE, (0x360, 0x361)), (0x1E0146, (0x362, 0x363))), ((0x1DB64E, (0x360, 0x362)), (0x1DB6CC, (0x361, 0x363)))
 
 
@@ -249,9 +261,9 @@ def menu_sonic(rom):
 
 
 def act_menu(rom):
-    """the menu after an act (r12_ActMenu_*)"""
+    """the menu after an act (r12_ActMenu_*); its second picture: a duel's (r18_Menu_*)"""
     import trialroom
-    d = panel(rom, [trialroom.menu_canvas(rom)], ORANGE, MEN_CUT)
+    d = panel(rom, [trialroom.menu_canvas(rom), trialroom.menu_canvas(rom, True)], ORANGE, MEN_CUT)
     d['recs'], ot, d['ask'], d['done'], rt = menu_sonic(rom)
     d['run'] = [b''.join(sonic.gb_rows(t) for t in ts) for ts in rt]
     d['obj'] = b''.join(sonic.gb_rows(t) for t in ot)

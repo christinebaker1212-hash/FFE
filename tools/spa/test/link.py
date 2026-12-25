@@ -47,7 +47,7 @@ class Pair:
         while True:
             r = self.p.stdout.readline()
             assert r, s
-            if 'HW Register' not in r:              # (the core's own notes)
+            if re.fullmatch(r'ok.*|[0-9A-F ]+', r.strip()):      # (else a note of the emulator's own)
                 return r.strip()
             self.notes = getattr(self, 'notes', []) + [(self.fr, r.strip())]
 
@@ -62,6 +62,10 @@ class Pair:
 
     def R(self, c, bank, a, n=1):
         return bytes.fromhex(self.cmd('R %d %d %X %d' % (c, bank, self.addr(a), n)))
+
+    def V(self, c, bank, a, n=1):
+        """VRAM"""
+        return bytes.fromhex(self.cmd('V %d %d %X %d' % (c, bank, a, n)))
 
     def P(self, c, bank, a, b):
         return self.cmd('P %d %d %X %s' % (c, bank, self.addr(a), b.hex()))

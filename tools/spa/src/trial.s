@@ -27,7 +27,8 @@ tk_dn      = tr_k + 12
 tk_dt      = tr_k + 13
 tk_rec     = tr_k + 15             ;   the sprites' records
 tk_hp      = tr_k + 17             ;   the hand's places (x, y)
-TK_LEN     = 19
+tk_ox      = tr_k + 19             ;   Sonic's place (his records' x = 0)
+TK_LEN     = 20
 tr_rp      = tr_k + 20             ; Sonic running off: his steps' next (2; high byte 0: not), x
 tr_rx      = tr_k + 22
 tr_rc      = tr_k + 23             ;   the pose shown, the one in the other tiles, the one to load there ($FF none)
@@ -218,9 +219,9 @@ tr_men:     ld hl, trk_men
             ld a, c
             cp 2
             jr z, .q
-            call tr_rnst                    ; Sonic runs off, the cursor blinks
+.go:        call tr_rnst                    ; Sonic runs off, the cursor blinks
 .r:         push bc
-            call .bl
+            call tr_bl
             call tr_step
             pop bc
             ld a, [tr_rp + 1]
@@ -234,7 +235,7 @@ tr_men:     ld hl, trk_men
 .ql:        push bc
             ld hl, sv_lvl
             dec [hl]
-            call .bl
+            call tr_bl
             call tr_lit
             call tr_step
             pop bc
@@ -242,7 +243,7 @@ tr_men:     ld hl, trk_men
             jr nz, .ql
             ret
 ; the cursor of the choice C every other step
-.bl:        ld hl, tr_hx
+tr_bl:        ld hl, tr_hx
             ld a, [hl]
             inc a
             ld [hl], c
@@ -250,9 +251,212 @@ tr_men:     ld hl, trk_men
             ld [hl], $FF
             ret
 
+; ---- a duel's menu (r18_Menu_*): TRY AGAIN, CHANGE ACT, CHANGE GAME, QUIT, the choice shared (link.s) -> C: 0-3
+tr_dme:     ld hl, trk_dme
+            xor a
+            call tr_load
+            ld hl, men_wait
+            call tr_seq
+            ld hl, lkm_new
+            ld a, LINKB
+            call far_call
+            call tr_in
+            ld c, $FF                       ; ours chosen, $FF: not yet
+.l:         push bc
+            call tr_step
+            pop bc
+            ld b, a
+            ld hl, tr_hx
+            ld a, c
+            inc a
+            jr nz, .s
+            bit 4, b
+            jr z, .d
+            ld c, [hl]
+            jr .s
+.d:         ld a, [hl]
+            bit 2, b
+            jr z, .dn
+            and a
+            jr z, .s
+            dec [hl]
+            jr .t
+.dn:        bit 3, b
+            jr z, .s
+            cp 3
+            jr z, .s
+            inc [hl]
+.t:         push bc
+            ld hl, $82
+            call snd_play
+            pop bc
+.s:         ld b, c
+            push bc
+            ld hl, lkm_step
+            ld a, LINKB
+            call far_call
+            pop bc
+            cp $FF
+            jr z, .l
+            ld [tr_hx], a
+            ld c, a
+            push bc
+            ld hl, $80
+            call snd_play
+            pop bc
+            ld a, c
+            cp 3
+            jp z, tr_men.q
+            jp tr_men.go
+
+; ---- a duel's outcome (r19_Res_*; duel.s: its screen's table and record at DU_RT): the squares moving, Sonic; A, then
+; the other's A too
+DU_RT      = SCRQ + $300
+DU_RSL     = 29 + TK_LEN + 13      ; (scr_load's table, this screen's, the pieces')
+TRC_SRC    = $D000                 ; (WRAM 6) the cells with squares, 25 bytes each (duel.py res_group); drawn: their tiles
+TRC_DST    = $D900                 ;   from 16 on; the two kinds' eight rows
+TRC_PAT    = $DFF0
+tr_res:     ld hl, DU_RT + 29 + TK_LEN      ; (the pieces': bank, place, bytes: loading takes this place)
+            ld b, 13
+.k:         ld a, [hl+]
+            push af
+            dec b
+            jr nz, .k
+            ld hl, DU_RT + 29
+            ld a, $FF
+            call tr_load
+            ld hl, tr_rb + 13
+            ld b, 13
+.k2:        pop af
+            dec hl
+            ld [hl], a
+            dec b
+            jr nz, .k2
+            ld a, [hl+]                     ; Sonic's records
+            ld [sv_bk], a
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            ld de, SCRQ
+            ld bc, 768
+            call dcopy
+            ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, tr_rb + 3                ; the word's cells, the text's
+            ld de, TRC_SRC
+            call .cp
+            ld hl, tr_rb + 8
+            call .cp
+            pop af
+            ldh [rSVBK], a
+            call tr_cmp
+            ld hl, SCRQ
+            ld a, [hl+]
+            ld h, [hl]
+            ld l, a
+            call tr_seq
+            xor a                           ; (the last pose stays)
+            ld [tr_lp + 1], a
+            ld hl, lkm_new
+            ld a, LINKB
+            call far_call
+            call tr_in
+.w:         call tr_step
+            bit 4, a
+            jr z, .w
+            ld hl, $80
+            call snd_play
+.m:         call tr_step
+            ld hl, lkm_meet
+            ld a, LINKB
+            call far_call
+            and a
+            jr z, .m
+            jp tr_outf
+.cp:        ld a, [hl+]
+            ld [sv_bk], a
+            ld a, [hl+]
+            ld c, a
+            ld a, [hl+]
+            ld b, a
+            ld a, [hl+]
+            push af
+            ld a, [hl]
+            ld h, b
+            ld l, c
+            ld b, a
+            pop af
+            ld c, a
+            jp dcopy
+; the cells with squares drawn for the step tr_p; to be sent up
+tr_cmp:     ldh a, [rSVBK]
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld a, [tr_p]                    ; a square's row: $FF moved left; the second kind has it in the rows before
+            and 7                           ;   the step's wrap, the first in the others
+            ld c, a
+            ld b, a
+            ld a, $FF
+            jr z, .p
+.sh:        add a, a
+            dec b
+            jr nz, .sh
+.p:         ld b, a
+            ld a, 8
+            sub c
+            ld c, a                         ; (rows before it)
+            ld hl, TRC_PAT
+.r:         ld a, c
+            and a
+            ld a, b
+            jr z, .w
+            dec c
+            cpl
+.w:         ld [hl], a
+            cpl
+            set 3, l
+            ld [hl], a
+            res 3, l
+            inc l
+            bit 3, l
+            jr z, .r
+            ld hl, TRC_SRC
+            ld de, TRC_DST
+            ld a, [tk_na]
+.t:         push af
+            ld a, [hl+]
+            add a, low(TRC_PAT)
+            ld c, a
+            ld b, high(TRC_PAT)
+.l:         ld a, [bc]                      ; (a row: the squares where they show, or the word's planes)
+            inc c
+            and [hl]
+            inc hl
+            or [hl]
+            inc hl
+            ld [de], a
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc de
+            ld a, c
+            and 7
+            jr nz, .l
+            pop af
+            dec a
+            jr nz, .t
+            inc a
+            ld [tr_up], a
+            pop af
+            ldh [rSVBK], a
+            ret
+
 ; ---- frames
 ; the screen HL (trk_*) behind black, the checkerboard at its start, the hand at A
-tr_load:    ld [tr_hx], a
+tr_load:    ld [tr_hx], a                   ; (its record: TK_LEN bytes)
             ld de, tr_k
             ld b, TK_LEN
 .k:         ld a, [hl+]
@@ -358,16 +562,24 @@ tr_fr:      ldh a, [vbl_cnt]
 .u:         ld a, [tr_up]                   ; the moving tiles, if the V-Blank has the time
             and a
             jr z, .x
+            di                              ; (no interrupt between the look and the copy)
             ldh a, [rLY]
             cp 144
             jr c, .x
-            cp 151
+            ld b, a                         ; (14 tiles a line, and the set-up: most of a line)
+            ld a, [tk_na]
+            add a, 10
+.ul:        inc b
+            sub 14
+            jr nc, .ul
+            ld a, b
+            cp 154
             jr nc, .x
             xor a
             ld [tr_up], a
             inc a
             ldh [rVBK], a
-            ld a, [tk_na]                   ; (its step in the square: 16 NA bytes each)
+            ld a, [tk_na]                   ; (its step in the square, 8: 16 NA bytes each)
             ld l, a
             ld h, 0
             add hl, hl
@@ -377,13 +589,15 @@ tr_fr:      ldh a, [vbl_cnt]
             ld d, h
             ld e, l
             ld a, [tk_ab]
+            and a
+            jr z, .cmp
             ld [sv_bk], a
             ld hl, tk_a
             ld a, [hl+]
             ld h, [hl]
             ld l, a
             ld a, [tr_p]
-            and 15
+            and 7
             jr z, .g
 .a:         add hl, de
             dec a
@@ -397,7 +611,25 @@ tr_fr:      ldh a, [vbl_cnt]
             call dcopy
             xor a
             ldh [rVBK], a
-.x:         jp read_pad
+.x:         ei
+            jp read_pad
+.cmp:       ldh a, [rSVBK]                  ; (tr_cmp's: its tiles from 16 on)
+            push af
+            ld a, 6
+            ldh [rSVBK], a
+            ld hl, TRC_DST
+            ld de, $8900
+            call pzl_up.set
+            ld a, [tk_na]
+            dec a
+            ld e, a
+            ld bc, 0
+            call dcopy
+            pop af
+            ldh [rSVBK], a
+            xor a
+            ldh [rVBK], a
+            jr .x
 ; the checkerboard a step on ($A0 / $100 pixels; back after 96): its tiles, its reds
 tr_move:    ld hl, tr_f
             ld a, [hl]
@@ -413,8 +645,11 @@ tr_move:    ld hl, tr_f
 .k:         ld [hl], a
             ld a, 1
             ld [tr_up], a
+            ld a, [tk_ab]
+            and a
+            call z, tr_cmp
             call tr_reds
-            jr tr_lit
+            jp tr_lit
 ; the reds of the step into the target palettes
 tr_reds:    ld a, [tk_db]
             ld [sv_bk], a
@@ -457,6 +692,8 @@ tr_reds:    ld a, [tk_db]
             dec b
             jr nz, .l
             ret
+tr_rt8:     db low(pal_tgt) + 2, low(pal_tgt) + 10, low(pal_tgt) + 18, low(pal_tgt) + 26, low(pal_tgt) + 34
+            db low(pal_tgt) + 42, low(pal_tgt) + 50, low(pal_tgt) + 58
 tr_rat:     db low(pal_tgt) + 30, low(pal_tgt) + 38, low(pal_tgt) + 46
             db low(pal_tgt) + 50, low(pal_tgt) + 52, low(pal_tgt) + 54
             db low(pal_tgt) + 58, low(pal_tgt) + 60, low(pal_tgt) + 62, low(pal_tgt) + 22
@@ -698,15 +935,9 @@ tr_oam:     ld de, OAMBUF
             ld [tr_atr], a
             ret
 .s0:        ld a, [tr_so]
-            ld bc, 0
-            ld hl, tk_scr                   ; (the menu's poses are at x = 0)
-            ld h, [hl]
-            push af
-            ld a, h
-            cp low(SCRT_TRM)
-            jr nz, .s2
-            ld b, $4C
-.s2:        pop af
+            ld hl, tk_ox
+            ld b, [hl]
+            ld c, 0
 .p:         push bc                         ; record A at (B, C)
             ld hl, tk_rec
             ld c, [hl]
@@ -756,5 +987,5 @@ cut_recs:   incbin_bytes TRT_CRECS
 tr_none:    db $FF
 tr_hrst:    db $5E, $6C, $82, $6C           ; (DataRst_CurX; TrlShct_YesNo; ActMenu_CurY)
 tr_hcut:    db $3F, $5D, $6B, $5D
-tr_hmen:    db $1C, $1F, $1C, $2D, $1C, $3B
+tr_hmen:    db $1C, $1F, $1C, $2D, $1C, $3B, $1C, $49
 tr_end:

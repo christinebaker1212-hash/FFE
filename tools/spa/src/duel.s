@@ -220,15 +220,33 @@ du_back:    ld a, LKW
             ld hl, sav_opt                  ; (the options as set)
             ld a, SAVEB
             call far_call
+            ld a, 1                         ; (the rooms' music at once)
+            ld [sv_ct2], a
+            call du_result
+            ld a, 1
+            ldh [rSVBK], a
+            ld hl, tr_dme
+            ld a, SAVEB
+            call far_call
             ld a, LKW
             ldh [rSVBK], a
+            ld a, c
+            dec a
+            jp z, du_sel
+            inc a
+            jp z, du_play
             ld a, [du_mode]
             ld b, a
-            jp du_room
+            ld a, c
+            cp 2
+            jp z, du_room
+            call lk_stop                    ; QUIT (r2C_Disc_*): "QUIT GAME.", for good
+            ld a, 3
+            jr .quit
 .lost:      ld hl, scr_rtk
             call du_scr
             ld a, 2
-            ldh [sv_v0], a
+.quit:      ldh [sv_v0], a
             call du_lnk
             ld a, $FF
             ld [du_po], a
@@ -237,6 +255,54 @@ du_back:    ld a, LKW
             ld hl, scr_show
             call du_scr
             jr du_conn.x
+
+; the outcome (r19_Res_*, r19_GetMapIdx): its screen's table and record to RAM, trial.s
+du_result:  ld a, [du_res]
+            ld b, a
+            add a, a
+            add a, a
+            add a, b                        ; x 5
+            ld c, a
+            ld a, [du_how]
+            dec a
+            jr nz, .h
+            ld a, b                         ; (all rings: a text of its own but for a draw)
+            cp 2
+            jr z, .f
+            ld a, [du_mode]
+            and a
+            jr z, .f
+            xor a
+            jr .g
+.f:         ld a, 1
+            jr .g
+.h:         inc a
+.g:         add a, c
+            add a, low(du_rix)
+            ld l, a
+            ld a, high(du_rix)
+            adc a, 0
+            ld h, a
+            ld a, [hl]
+            and a
+            jr nz, .t
+            ld a, b                         ; (time up on one side only: the other is out)
+            and a
+            ld a, 1
+            jr z, .t
+            ld a, 5
+.t:         ld hl, du_rst - DU_RSL
+            ld bc, DU_RSL
+.a:         add hl, bc
+            dec a
+            jr nz, .a
+            ld a, 1
+            ldh [rSVBK], a
+            ld de, DU_RT
+            call memcpy
+            ld hl, tr_res
+            ld a, SAVEB
+            jp far_call
 
 ; the text D, Sonic's steps HL
 du_say:     push hl

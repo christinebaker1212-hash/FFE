@@ -461,6 +461,18 @@ lkm_r:      ld b, a
             ldh [rSVBK], a
             ld a, b
             ret
+; both to say so (a screen left with A): -> A: 0 not yet
+lkm_meet:   ldh a, [rSVBK]
+            push af
+            ld a, LKW
+            ldh [rSVBK], a
+            ld a, [lk_mine]
+            inc a
+            call z, lkm_g                   ; (A: 0)
+            call lk_poll
+            jp c, du_lost
+            and 2
+            jr lkm_r
 lkm_x:      pop af
             ldh [rSVBK], a
             ret

@@ -1962,7 +1962,12 @@ tra_go:     ld hl, sav_opt
             call scr_rtk
             ld hl, tra_main
             jr room_sel.t1
-scr_rtk:    ld a, 15                        ; (the rooms' music's delay)
+scr_rtk:    ld hl, SCRW                     ; (the level's map was there)
+            ld bc, 256
+            call memclr
+            xor a
+            ld [sv_hm], a
+            ld a, 15                        ; (the rooms' music's delay)
             ld [sv_ct2], a
             ld hl, room_tick                ; (the act has had the variables: the pointer is stale)
             jp set_tick

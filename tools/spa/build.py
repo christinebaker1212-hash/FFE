@@ -1133,7 +1133,7 @@ class Fit:
         return self.first + len(self.used) - 1
 
 
-def puzzle_data(pd, vs, tr, syms, bank, last, more):
+def puzzle_data(pd, vs, tr, syms, bank, last, more, du):
     """the Puzzle Room's (puzzle.py) as source: its data in whole banks from `bank`; the tables for its code's bank,
     the viewer's screens' for scr.s's"""
     out, code, tabs = [], [], []
@@ -1174,7 +1174,7 @@ def puzzle_data(pd, vs, tr, syms, bank, last, more):
             i, i, t0, len(d['tiles']) - t0, i, i, len(d['tiles'])))
         tabs.append('            db %d, 1' % tb)
         tabs.append('            dw pzv_h%d, %d' % (i, len(d['hc'])))
-        tabs.append('            db %d, %d' % (hb, mb))
+        tabs.append('            db %d, %d, 0, 0, 0, 0, 0' % (hb, mb))
         sit.append('            db %d, %d' % (sb, len(d['sites']) // 2))
         sit.append('            dw pzv_s%d' % i)
     code.append('pzv_tab: dw ' + ', '.join('SCRT_PZV%d' % i for i in range(len(vs))))
@@ -1183,37 +1183,59 @@ def puzzle_data(pd, vs, tr, syms, bank, last, more):
         syms['PZT_' + k.upper()] = pd[k]
     syms['PZT_CUR0'], syms['PZT_CUR1'] = pd['cur']
     # the data's initializing (trial.py): its screen in one bank, the moving tiles, the sprites' cells in the code's
-    def panel(d, n, dn, rec, hand):
-        """a panel screen (trial.py): its table in the screens' code, its record trk_* (trial.s) in this code"""
+    def panel(d, n, dn, rec, shown, ox=0):
+        """a panel screen (trial.py), its pictures `shown` (trk_ name, hand's places): their tables in the screens' code,
+        their records (trial.s) in this code"""
         assert len(d['maps'][0]) == 720 and len(d['reds']) == 96 * 20
-        b = alloc(d['tiles'] + d['maps'][0] + d['pals'] + d['obj'] + d['opal'], '%s_t' % n)
-        nt, np, no = [len(d[k]) for k in ('tiles', 'pals', 'obj')]
-        tabs.append('SCRT_%s: dw %s_t, 0, %d, %s_t + %d, %s_t + %d, %s_t + %d, %d, %s_t + %d' % (
-            n.upper(), n, nt, n, nt, n, nt + 720, n, nt + 720 + np, no, n, nt + 720 + np + no))
-        tabs.append('            db %d, 1' % b)
-        tabs.append('            dw 0, 0')
-        tabs.append('            db 0, %d' % b)
+        nt, np, no, ns = [len(d[k]) for k in ('tiles', 'pals', 'obj', 'opal')]
+        b = alloc(d['tiles'] + d['pals'] + d['obj'] + d['opal'] + b''.join(d['maps'][:len(shown)]), '%s_t' % n)
         ab, db_ = alloc(b''.join(d['anim']), '%s_a' % n), alloc(d['reds'], '%s_d' % n)
         rb = alloc(d['rows'], '%s_r' % n) if 'rows' in d else 0
-        code.append('            dw SCRT_%s' % n.upper())
-        code.append('            db %d, %d' % (ab, d['nanim']))
-        code.append('            dw %s_a' % n)
-        code.append('            db %d' % rb)
-        code.append('            dw %s' % ('%s_r' % n if rb else 0))
-        code.append('            db %d' % db_)
-        code.append('            dw %s_d' % n)
-        code.append('            db %d' % dn)
-        code.append('            dw tr_rat, %s_x, %s' % (n, hand))
+        for i, (trk, hand) in enumerate(shown):
+            tabs.append('SCRT_%s: dw %s_t, 0, %d, %s_t + %d, %s_t + %d, %s_t + %d, %d, %s_t + %d' % (
+                trk.upper(), n, nt, n, nt + np + no + ns + 720 * i, n, nt, n, nt + np, no, n, nt + np + no))
+            tabs.append('            db %d, 1' % b)
+            tabs.append('            dw 0, 0')
+            tabs.append('            db 0, %d, 0, 0, 0, 0, 0' % b)   # (no per-line colours to fade)
+            code.append('%s:' % trk)
+            code.append('            dw SCRT_%s' % trk.upper())
+            code.append('            db %d, %d' % (ab, d['nanim']))
+            code.append('            dw %s_a' % n)
+            code.append('            db %d' % rb)
+            code.append('            dw %s' % ('%s_r' % n if rb else 0))
+            code.append('            db %d' % db_)
+            code.append('            dw %s_d' % n)
+            code.append('            db %d' % dn)
+            code.append('            dw tr_rat, %s_x, %s' % (n, hand))
+            code.append('            db %d' % ox)
         code.append('%s_x: dw ' % n + ', '.join('%s + %d' % (rec, sum(map(len, d['recs'][:i]))) for i in range(len(d['recs']))))
-    code.append('trk_rst:')
-    panel(tr[0], 'trr', 9, 'tr_recs', 'tr_hrst')
-    code.append('trk_men:')
-    panel(tr[1], 'trm', 9, 'men_recs', 'tr_hmen')
-    code.append('trk_cut:')
-    panel(tr[2], 'trc', 10, 'cut_recs', 'tr_hcut')
+    panel(tr[0], 'trr', 9, 'tr_recs', [('trk_rst', 'tr_hrst')])
+    panel(tr[1], 'trm', 9, 'men_recs', [('trk_men', 'tr_hmen'), ('trk_dme', 'tr_hmen')], 0x4C)     # (a trial's, a duel's)
+    panel(tr[2], 'trc', 10, 'cut_recs', [('trk_cut', 'tr_hcut')])
     syms.update(TRT_ASK=tr[0]['ask'], TRT_DONE=tr[0]['done'], TRT_MWAIT=tr[1]['ask'], TRT_MRUN=tr[1]['done'],
                 TRT_RECS=b''.join(tr[0]['recs']), TRT_MRECS=b''.join(tr[1]['recs']), TRT_CRECS=b''.join(tr[2]['recs']),
                 TRC_ROW=trial.CUT_ROW, MEN_R0=min(tr[1]['done'][:-1:2]))
+    # a duel's results (duel.py results): the screens' tables and records (duel.s, copied to RAM), Sonic's
+    dcode = ['du_rst:']
+    dr, i = alloc(du['reds'], 'dur_d'), 0
+    for o, (g, (rec, obj)) in enumerate(zip(du['scr'], du['son'])):
+        sb, wb = alloc(rec, 'dur_s%d' % o), alloc(g['word'], 'dur_w%d' % o)
+        n, no, np = 'dur_t%d' % o, len(obj), len(du['pals'])
+        b = alloc(obj + du['opal'] + du['pals'] + b''.join(d['tiles'] + d['maps'] for d in g['scr']), n)
+        for d in g['scr']:
+            assert len(d['maps']) == 720 and len(du['opal']) == np == 64
+            nt, at = len(d['tiles']), no + 128 + (len(d['tiles']) + 720) * (i & 3)
+            ob = alloc(d['own'], 'dur_o%d' % i)
+            dcode.append('            dw %s + %d, 0, %d, %s + %d, %s + %d, %s, %d, %s + %d' % (n, at, nt, n, at + nt, n, no + 64, n, no, n, no))
+            dcode += ['            db %d, 1' % b, '            dw 0, 0', '            db 0, %d' % b, '            db 0, 0, 0, 0, 0']
+            dcode += ['            dw DU_RT', '            db 0, %d' % d['na'], '            dw 0',
+                      '            db 0', '            dw 0', '            db %d' % dr, '            dw dur_d', '            db 8',
+                      '            dw tr_rt8, %d, 0' % (duel.RES_RAM + 2), '            db 0',
+                      '            db %d' % sb, '            dw dur_s%d' % o, '            db %d' % wb, '            dw dur_w%d, %d' % (o, len(g['word'])),
+                      '            db %d' % ob, '            dw dur_o%d, %d' % (i, len(d['own']))]
+            i += 1
+    syms['DU_RIX'] = bytes(v for r in du['ix'] for v in r)
+    dcode.append('du_rix: incbin_bytes DU_RIX')
     run = tr[1]['run']
     assert max(map(len, run)) <= 33 * 32 and all(len(x) <= 1024 for i, x in enumerate(run) if i & 1)
     syms['MEN_TB'] = alloc(b''.join(run), 'men_t')
@@ -1223,7 +1245,7 @@ def puzzle_data(pd, vs, tr, syms, bank, last, more):
         code.append('            db %d' % (len(x) // 32))
     syms.update(PZD_INFO=puzzle.INFO, PZD_SITES=puzzle.SITES, PZD_PROG=puzzle.PROG, PZD_HELDT=puzzle.HELD_T,
                 PZ_LBANK=fit.end)
-    return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
+    return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n', '\n'.join(dcode) + '\n'
 
 
 def troom_data(td, syms, bank, last, more):
@@ -1268,7 +1290,23 @@ def troom_data(td, syms, bank, last, more):
         tabs += ['            db %d' % b1, '            dw trm_pb%d' % i, '            db %d' % b2, '            dw trm_pc%d' % i,
                  '            db %d' % (len(tb) // 16)]
     print('the Trial Room\'s banks %d-%d' % (bank, fit.end))
-    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n', fit
+    mv = Fit(bank + nb - 1, bank + nb - 1, 'the last phases\' bank')
+    mv.used = [len(td['mov']) - 0x4000 * (nb - 1)]
+    return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n', fit, mv
+
+
+def bank_end(k, used):
+    """(a bank's free end, for Fit's `more`)"""
+    f = Fit(k, k, 'the end of bank %d' % k)
+    f.used = [used]
+    return f
+
+
+def under(banks, k, d):
+    """d at the start of bank k, over what the source put at its end"""
+    old = bytes(banks.get(k, b''))
+    assert not set(old[:len(d)]) - {0, 0xFF}, 'bank %d: data over its start' % k
+    banks[k] = bytearray(bytes(d) + old[len(d):])
 
 
 def screen_data(sd, syms, bank, last):
@@ -1914,15 +1952,19 @@ def main():
     adir = len(ani_dir.rstrip(b'\0')) + 15 & ~15     # (the scripts' directory: its bank's free end)
     afit = Fit(ani_bank, ani_bank, 'the scripts\' directory\'s bank')
     afit.used = [adir]
-    rdata, rtabs, rfit = troom_data(cached('troom_%08x' % zlib.crc32(open(os.path.join(HERE, 'duel.py'), 'rb').read()), rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511,
+    ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
+    ssb[max(ssb)] = bytes(ssb[max(ssb)]).rstrip(b'\0') + bytes(16)
+    ends = [bank_end(max(ssb), len(ssb[max(ssb)])), bank_end(SS_BDB + 6, 208 * 512 & 0x3FFF or 0x4000)]
+    ends += [bank_end(k, 0) for k in MOV_BANKS if k not in mbanks]
+    rdata, rtabs, rfit, mvfit = troom_data(cached('troom_%08x' % zlib.crc32(open(os.path.join(HERE, 'duel.py'), 'rb').read()), rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511,
                                    [afit, sfit, mfit])
-    pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
+    pdata, pcode, ptabs, drcode = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
-                                      cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, afit, sfit, mfit])
+                                      cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, afit, sfit, mfit, mvfit] + ends, dsc['res'])
     syms['TROOMB'] = TROOMB
     src += rdata + 'section bank TROOMB, ne_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
-    src += 'section bank LINKB, dp_end\n' + ducode
+    src += 'section bank LINKB, dp_end\n' + ducode + drcode
     syms['LINKB'] = CIDX_BANK + 3
     syms['LINK_AT'] = 0x4000 + (len(bytes(cidx[0xC000:]).rstrip(b'\0')) + 16 & ~15)
     syms['SCR_BANK'] = scr_bank
@@ -2135,9 +2177,9 @@ def main():
     banks[ani_bank] = bytearray(ani_dir[:adir]) + banks.get(ani_bank, b'')[adir:]
     for k, d in enumerate(ani_banks):
         banks[ani_bank + 1 + k] = bytearray(d)
-    ssb = sstage.pack(sstage.cached_pictures(rom, ROOT), SS_BANK0, rom)   # the special stage (ss.s)
     assert ani_bank + 1 + len(ani_banks) <= SS_BANK0 and max(ssb) < BOSS_BANK0, 'the special stage\'s banks'
-    banks.update(ssb)
+    for k, d in ssb.items():
+        under(banks, k, d)
     for k, d in mbanks.items():
         n = mtail[k][0]
         assert not n or bytes(banks[k][:n]) == d[:n], 'bank %d: not what movie.build saw' % k
@@ -2151,7 +2193,7 @@ def main():
     assert SS_BDB + 7 <= SSR_B < SS_PJB and len(srt) + len(srp) <= SSR_LEN
     banks[SSR_B] = bytearray((srt + srp).ljust(SSR_LEN, b'\0')) + banks.get(SSR_B, b'')[SSR_LEN:]
     for j in range(7):
-        banks[SS_BDB + j] = bytearray(bend_tabs[0x4000 * j:0x4000 * (j + 1)])
+        under(banks, SS_BDB + j, bend_tabs[0x4000 * j:0x4000 * (j + 1)])
     print('the special stage: banks %d-%d, the turns\' tables %d-%d, the projection table %d-%d' % (
         SS_BANK0, max(ssb), SS_BDB, SS_BDB + 6, SS_PJB, SS_PJB + 3))
     print('Sonic: %d sprite frame banks, at most %d sprites a frame; scripts %d bytes' %

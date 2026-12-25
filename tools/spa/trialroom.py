@@ -16,7 +16,7 @@ LST_TILES, LST_PALS, TOP_PALS = 0x06DF3E, 0x1D82A6, 0x1D9445
 LST_HEAD = ((0x06F4F4, 0x06F5C0), (0x06F878, 0x06F944))      # [mode][page]
 TOP_HEAD = ((0x06F68C, 0x06F730), (0x06FA10, 0x06FAB4))      # [mode][final]
 TOP_DIG = 0x06FBFC                                           # (the zone's / act's digit: 8 bytes each)
-MENU_TILES, MENU_PALS, MENU_MAP = 0x04E7A2, 0x1D621A, 0x05545A
+MENU_TILES, MENU_PALS, MENU_MAP, MENU_DUEL = 0x04E7A2, 0x1D621A, 0x05545A, 0x05592A
 MARKS, SPR_NONE, SPR_CUR, RANKS = 0x1CCC5C, 0x2F58, 0x2F5E, 0x03B6D4
 ACTS = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2', '5-1', '5-2', '6-1', '6-2', 'FIN']
 
@@ -95,11 +95,11 @@ def top_canvas(rom, mode, act):
     return c
 
 
-def menu_canvas(rom):
+def menu_canvas(rom, duel=False):
     c = Composer(rom)
     c.load_tiles(MENU_TILES)
     c.load_pals(MENU_PALS)
-    c.plane(1, MENU_MAP, 1, 1)
+    c.plane(1, MENU_DUEL if duel else MENU_MAP, 1, 1)
     return c
 
 
