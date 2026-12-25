@@ -61,6 +61,8 @@ def plate(c, x0, y0, x1, y1, text, fg=LABEL, redraw=True):
 # the active tab, then six more whose left parts are covered by their
 # neighbours. Order: ストーリー プロフィール 設定 ビジュアル 技登録1 2 3 野.
 TABS = ['Story', 'Profile', 'Settings', 'Visual', 'Moves', 'Moves', 'Moves', 'Moves']
+# whole short forms for the narrow tabs (the Japanese labels were cut off there)
+SHORT = {'Story': ['Sto'], 'Profile': ['Prof', 'Pro'], 'Settings': ['Set'], 'Visual': ['Vis'], 'Moves': ['Move', '']}
 SLOTS = [(17, 57), (59, 123), (127, 175), (176, 207), (208, 231), (232, 255), (256, 279), (280, 303)]
 TAB_Y0, TAB_Y1 = 17, 30
 
@@ -91,16 +93,16 @@ def _badge_cols(c, x0, x1, colors, face=2):
 
 def tabstrip(c, active):
     """Inactive tabs: green lettering outlined in dark green on the teal
-    face (colour 2), as drawn; the active tab: white with a shadow."""
+    face (colour 2); the active tab: white on lighter teal with a shadow, as drawn."""
     for slot, (x0, x1) in enumerate(SLOTS):
         tab = (active - 1 + slot) % 8
         label = TABS[tab]
         if slot == 0:
             bg, fg, sh, ol, inner = 2, 10, None, 1, (x0 + 2, x1 - 1)
         elif slot == 1:
-            bg, fg, sh, ol, inner = 2, 14, 5, None, (x0 + 3, x1 - 3)
+            bg, fg, sh, ol, inner = 5, 14, 2, None, (x0 + 3, x1 - 3)
         else:
-            bg, fg, sh, ol, inner = 2, 10, None, 1, (x0 + 1, x1 - 5)
+            bg, fg, sh, ol, inner = 2, 10, None, 1, (x0 + (slot == 2), x1 - 7)
         badge = None
         if tab >= 4 and slot >= 1:
             badge = _badge_cols(c, inner[0], inner[1], {12} if slot == 1 else {6},
@@ -110,15 +112,23 @@ def tabstrip(c, active):
             # the 野 (Yarou) badge becomes a Y in the same style
             bx0, bx1 = badge
             if slot == 1:
-                c.fill(bx0 + 1, TAB_Y0 + 1, bx1 - 1, TAB_Y1 - 1, 12)
-                c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', 11, 2)
+                c.fill(bx0 + 1, TAB_Y0, bx1 - 1, TAB_Y1, 12)
+                c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', 11, outline=2)
             else:
-                c.replace(bx0, TAB_Y0, bx1 - 2, TAB_Y1, {1, 10}, 6)
-                c.text_in((bx0, TAB_Y0, bx1 - 2, TAB_Y1), 'Y', 10, outline=1)
+                c.replace(bx0, TAB_Y0, bx1 - 1, TAB_Y1, {1, 10}, 6)
+                c.text_in((bx0, TAB_Y0, bx1, TAB_Y1), 'Y', 10, outline=1)
         if tx1 - inner[0] < 3:
             continue
-        c.fill(inner[0], TAB_Y0, tx1, TAB_Y1, bg)
+        if slot > 1 and not badge:                      # keep the rounded corners
+            c.fill(inner[0], TAB_Y0, tx1 - 1, TAB_Y1, bg)
+            c.fill(tx1 - 1, TAB_Y0 + 1, tx1, TAB_Y1 - 1, bg)
+        else:
+            c.fill(inner[0], TAB_Y0, tx1, TAB_Y1, bg)
         room = tx1 - inner[0] - (2 if ol is not None else 0)
+        if slot > 1:
+            label = next(t for t in [label] + SHORT[label] if not t or gfx.text_width(t, 'p') <= room)
+            if not label:
+                continue
         w = gfx.text_width(label, 'p')
         pad = 1 if ol is not None else 0
         if slot == 0:
@@ -127,7 +137,7 @@ def tabstrip(c, active):
             x = inner[0] + pad + (room - w) // 2
         else:
             x = tx1 - pad - w                                         # right part shows
-        c.text(x, TAB_Y0 + 2, label, fg, sh, outline=ol,
+        c.text(x, TAB_Y0 + 1, label, fg, sh, outline=ol,
                clip=(inner[0], TAB_Y0, tx1, TAB_Y1))
 
 
