@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "つり子供\n「うちの師匠どっかにいっちゃった～うがー\n　いつになったら釣り場に行けるんだああ」",
-  "en": "Fishing Kid\n\"My master went off somewhere~ rawr\n When do I get to go to the fishin' spot?\""
+  "en": "Fishing Kid\n\"My master went off somewhere~. Rawr.\n When do I get to go to the fishin' spot?\""
  },
  {
   "id": 9,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "つり子供\n「釣りしてる場合じゃな～い」",
-  "en": "Fishing Kid\n\"This is no time to be fishi~ng.\""
+  "en": "Fishing Kid\n\"This is nooo time to be fishing.\""
  },
  {
   "id": 13,
@@ -72,7 +72,7 @@
  {
   "id": 14,
   "ja": "店のじいさん\n「あ～～ててて敵が攻めてくる～\n　わしの{06:2F}自慢の店{06:27}がボロボロにされる～」",
-  "en": "Shop Old Man\n\"Ahh~~ th-th-the enemy's attackin'~\n My {06:2F}pride-and-joy shop{06:27}'s gonna get trashed~\""
+  "en": "Shop Old Man\n\"Ahhhh, th-th-the enemy's attackin'~\n My {06:2F}pride-and-joy shop{06:27}'s gonna get trashed~\""
  },
  {
   "id": 15,
@@ -82,12 +82,12 @@
  {
   "id": 16,
   "ja": "つり子供\n「いや！\n　師匠はバラム・ガーデンに負けなかった！！\n　へーたいの１人や２人い！！！！！！」",
-  "en": "Fishing Kid\n\"No!\n Master didn't lose to Balamb Garden!!\n A soldier or two is nothin'!!!!!!\""
+  "en": "Fishing Kid\n\"No!\n Master didn't lose to Balamb Garden!!\n A soldier or two is nothin'!!\""
  },
  {
   "id": 17,
   "ja": "つり子供\n「{06:21}でも、こわ～い{06:27}」",
-  "en": "Fishing Kid\n\"{06:21}But I'm sca~red{06:27}.\""
+  "en": "Fishing Kid\n\"{06:21}But I'm scaaared{06:27}.\""
  },
  {
   "id": 18,
@@ -127,7 +127,7 @@
  {
   "id": 25,
   "ja": "つり子供\n「そっか～分かる人には分かるんだあ。\n　うんうん。\n　そっか～そっか～がんばるぞ～」",
-  "en": "Fishing Kid\n\"I see~ those who get it, get it.\n Uh-huh.\n I see~ I see~ I'll do my best~\""
+  "en": "Fishing Kid\n\"I seee, those who get it, get it.\n Uh-huh.\n I seee, I seee, I'll do my best~\""
  },
  {
   "id": 26,
@@ -187,12 +187,12 @@
  {
   "id": 37,
   "ja": "つり子供\n「おっちゃん～そんな危ないことは\n　おいらにはできないよ」",
-  "en": "Fishing Kid\n\"Mister~ I can't do\n somethin' that dangerous.\""
+  "en": "Fishing Kid\n\"Misterrr, I can't do\n somethin' that dangerous.\""
  },
  {
   "id": 38,
   "ja": "つり子供\n「おっちゃん～\n　おいらは大器晩飯らしいから\n　もちっと待ってよ～」",
-  "en": "Fishing Kid\n\"Mister~\n they say I'm a late luncher,\n so wait a bit longer~\""
+  "en": "Fishing Kid\n\"Misterrr,\n they say I'm a late luncher,\n so wait a bit longer~\""
  },
  {
   "id": 39,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "店のじいさん\n「ま～ったく\n　あやつは生意気で……\n　んで何にする？」",
-  "en": "Shop Old Man\n\"Ho~nestly,\n that kid's so cheeky...\n So, what'll it be?\""
+  "en": "Shop Old Man\n\"Hooonestly,\n that kid's so cheeky...\n So, what'll it be?\""
  },
  {
   "id": 42,
@@ -227,12 +227,12 @@
  {
   "id": 45,
   "ja": "つり子供\n「やばいよお\n　糸がからまって、はずれな～い」",
-  "en": "Fishing Kid\n\"This is bad...\n The line's tangled, it won't come o~ff.\""
+  "en": "Fishing Kid\n\"This is bad...\n The line's tangled, it wooon't come off.\""
  },
  {
   "id": 46,
   "ja": "つり子供\n「やばいよ～」",
-  "en": "Fishing Kid\n\"This is ba~d.\""
+  "en": "Fishing Kid\n\"This is baaad.\""
  },
  {
   "id": 47,
@@ -262,7 +262,7 @@
  {
   "id": 52,
   "ja": "つり子供\n「いつまで居るの～。\n　ゆっくりしていってよお」",
-  "en": "Fishing Kid\n\"How long're you stayin'~?\n Take your ti~me.\""
+  "en": "Fishing Kid\n\"How long're you stayin'~?\n Take your tiiime.\""
  },
  {
   "id": 53,
@@ -332,7 +332,7 @@
  {
   "id": 66,
   "ja": "店のじいさん\n「おろせ～{06:21}おろじでくで～{06:27}」",
-  "en": "Shop Old Man\n\"Lemme down~{06:21}lemme dowwn~{06:27}\""
+  "en": "Shop Old Man\n\"Lemme dooown,{06:21} lemme dowwwn~{06:27}\""
  },
  {
   "id": 67,
@@ -507,7 +507,7 @@
  {
   "id": 101,
   "ja": "釣りじいさん\n「いや……だ～れも突っ込まなかったなぁ～と」",
-  "en": "Old Fisherman\n\"Nah... just, no~body ever called me on it~\""
+  "en": "Old Fisherman\n\"Nah... just, nooobody ever called me on it~\""
  },
  {
   "id": 102,

@@ -91,7 +91,7 @@ inserted name reads naturally ("{0E:22} Garden").
 | 像を造る者 / 像を造るはずの者 | Statue Maker / Would-Be Statue Maker | |
 | ツクリテ | Crafter | name = "maker"; F.H.'s 『創り手』 = 'crafters' |
 | 釣りじいさん | Old Fisherman | uses "ye", "ain't" |
-| ラグナくん (Kiros) | Laguna-kun | Kiros's teasing narration ends "..., it seems" |
+| ラグナくん (Kiros) | Laguna / our Laguna | no suffix (see "Tildes, stretches and honorifics"); Kiros's teasing narration is "our Laguna ..., it seems" |
 
 ## Shumi stones (wordplay)
 The five stones 青石・風石・命石・影石・水石 spell あかいかみ (Moomba's "red hair") from their
@@ -109,7 +109,7 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
 
 ## Items and quotes
 - 「『X』を手にいれた！」 → Received 'X'! ; bare 『X』を手にいれた！ → Received "X"!
-- Stretched vowels (ー) are spelled out ("Whaaat"); "~" only where the Japanese has ～.
+- Stretched vowels (ー) are spelled out ("Whaaat"); "~" only where the Japanese has ～, and only at the end of a sentence (see below).
 - フェニックスの尾 → Phoenix Down (the project owner's choice).
 - 決定ボタン (PocketStation) → OK button.
 
@@ -150,3 +150,30 @@ Fount Stone (水), Life Stone (命), Azure Stone (青), Mistral Stone (風), Ecl
   hyphen) to at most 134 px and 8 lines (`tools/ff8/libra.py` checks both). Paragraphs that
   open with a full-width space in the Japanese open with one space.
 - The Japanese line breaks are only box wraps (often mid-word), so the English rewraps.
+
+## Tildes, stretches and honorifics
+Not a localization: nothing is added, cut or swapped for an English cultural equivalent. Only the
+notation follows conventional English, so the line reads with the same sound and timing as the Japanese.
+- **～ at the end of a sentence or utterance stays** ("I know, I know~", "Do tell~", "right~?",
+  "Too baaad~.", before `{01}`, a pause code, a closing quote or ♪).
+- **～ inside a word or a sentence becomes a stretched vowel** on the English word's stressed vowel,
+  2-3 extra letters ("The~re" -> "Theeere", "wai~t" -> "waaait", 待て待て待て～ -> "Wait, wait,
+  waaait!"). A drawn-out interjection before a comma is spelled out the same way ("Ahhh,", "Heeey,",
+  "Mooornin',").
+- **A lilting ～ mid-sentence** (list rhythm, sing-song clause ends) is dropped; if the Japanese ～
+  closes the whole line, move it to the English sentence end ("I have a confession~.", "This is an
+  order~.").
+- ～ used as a katakana long vowel (ベルガ～ル, ハイパ～, でんじゃら～す, か～どり～だ～) is not a
+  stretch: plain English word. Range ～ (1～A) is "to".
+- Long screams that the Japanese writes long (あーーーーーーー) stay long in English; the length is
+  part of the timing.
+- Never more than "!!": ！！！ is written "!!".
+- **Honorifics:** no Japanese suffixes in the English.
+  - 様 -> Lord / Lady / Sir / Master; 殿 -> Sir / "the honorable" (by speaker).
+  - さん for polite distance -> Mr. / Ms. (ちばさん -> "Mr. Chiba", マスターさん -> "Mister Owner");
+    otherwise the bare name.
+  - くん / ちゃん -> the bare name (Caraway's {03:30}君 -> "{03:30}", シャダンちゃん -> "Shadan").
+  - Where the suffix itself carries tone, put the tone in English words: Laguna's mock-formal
+    キロスくん、ウォードくん -> "my dear Kiros, my dear Ward"; Ward's teasing ラグナくん -> "Mister Laguna";
+    Kiros's narrating ラグナくん -> "our Laguna"; Rinoa's キニアスくん -> "Mr. Kinneas"; mascot and
+    debug names (いちげきくん, ビッグスくん) -> "Mr. One-Hit", "Mr. Biggs".

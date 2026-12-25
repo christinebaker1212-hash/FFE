@@ -22,7 +22,7 @@
  {
   "id": 4,
   "ja": "（うわぁ～、いきなり誰かおるやん！\n　どないしょ　どないしょ……）\n　（いつもどおりでエエやん）\n　（しずかに歩いた方がエエかな…）\n　（バレへんようにコソコソ行こかな…）",
-  "en": "(Whoa~, somebody's right there!\n What do I do, what do I do...)\n  (Just act normal, it's fine.)\n  (Maybe I better walk quiet...)\n  (Maybe sneak by so they don't notice...)"
+  "en": "(Whoaaa, somebody's right there!\n What do I do, what do I do...)\n  (Just act normal, it's fine.)\n  (Maybe I better walk quiet...)\n  (Maybe sneak by so they don't notice...)"
  },
  {
   "id": 5,
@@ -62,7 +62,7 @@
  {
   "id": 12,
   "ja": "セルフィ\n「すみませんでしたぁ～。\n　気をつけま～す」",
-  "en": "Selphie\n\"Sorry~.\n We'll be carefu~l.\""
+  "en": "Selphie\n\"Sorry~.\n We'll be careful~.\""
  },
  {
   "id": 13,
@@ -77,7 +77,7 @@
  {
   "id": 15,
   "ja": "セルフィ\n「はぁ～い」",
-  "en": "Selphie\n\"Oka~y.\""
+  "en": "Selphie\n\"Okaaay.\""
  },
  {
   "id": 16,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "（……あっちゃ～。\n　いらんとこで出て来たなぁ……）\n　（あ～も～めんどくさい！　バトルや～！）\n　（……とりあえず言い訳してみよかな）",
-  "en": "(...Oh, shoot~.\n He showed up at a bad time...)\n  (Ugh~ what a pain!  Battle time~!)\n  (...Guess I'll try makin' an excuse.)"
+  "en": "(...Oh, shoot~.\n He showed up at a bad time...)\n  (Ughhh, what a pain!  Battle time~!)\n  (...Guess I'll try makin' an excuse.)"
  },
  {
   "id": 23,
@@ -142,7 +142,7 @@
  {
   "id": 28,
   "ja": "セルフィ\n「それはぁ、気のせいです～」{01}「さあ、ここは私たちにまかせて～、\n　もどってもどって！」",
-  "en": "Selphie\n\"That's just your imagination~\"{01}\"Now, leave this to us~,\n go on back, go on back!\""
+  "en": "Selphie\n\"That's just your imagination~\"{01}\"Now, leave this to us,\n go on back, go on back!\""
  },
  {
   "id": 29,
@@ -177,12 +177,12 @@
  {
   "id": 35,
   "ja": "アーヴァイン\n「セルフィ～、\n　ムチャしすぎなんじゃな～い？」",
-  "en": "Irvine\n\"Selphie~,\n isn't that a little too reckless~?\""
+  "en": "Irvine\n\"Selphieee,\n isn't that a little too reckless~?\""
  },
  {
   "id": 36,
   "ja": "セルフィ\n「そんなことはい～の！\n　とにかく急がなくちゃ～！」",
-  "en": "Selphie\n\"Never mi~nd that!\n Anyway, we gotta hurry~!\""
+  "en": "Selphie\n\"Never miiind that!\n Anyway, we gotta hurry~!\""
  },
  {
   "id": 37,

@@ -27,7 +27,7 @@
  {
   "id": 5,
   "ja": "アーヴァイン\n「え～本日あつまってもらったのは\n　セルフィバンドに協力して\n　もらうためであります」",
-  "en": "Irvine\n\"Ahem~ the reason we've gathered you today\n is to have you help out\n the Selphie Band.\""
+  "en": "Irvine\n\"Ahem, the reason we've gathered you today\n is to have you help out\n the Selphie Band.\""
  },
  {
   "id": 6,
@@ -87,7 +87,7 @@
  {
   "id": 17,
   "ja": "{03:34}\n「おっもしろそ～」",
-  "en": "{03:34}\n\"Sounds like fu~n.\""
+  "en": "{03:34}\n\"Sounds like fuuun.\""
  },
  {
   "id": 18,
@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "セルフィ\n「ん～～実はそこでみんなに相談なのよ\n　あたし、転校してきてこのイベントを\n　ひきついだでしょ」{01}「前の人がすすめてきた楽曲の譜面が\n　あるんだけど、ガーデン激突時の混乱で\n　バラバラになっちゃったの」{01}「４つのパートでなりたってる楽曲なんだけど\n　今ここに８つのパートの譜面があるの」",
-  "en": "Selphie\n\"Hmm~~ that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"The last person left sheet music for a song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
+  "en": "Selphie\n\"Hmmmm, that's what I wanna ask you all.\n I transferred in and took over\n this event, right?\"{01}\"The last person left sheet music for a song,\n but in the chaos of\n the Garden crash it got all scattered.\"{01}\"The song is made up of 4 parts,\n but right now there's sheet music for 8 parts.\""
  },
  {
   "id": 23,
@@ -192,7 +192,7 @@
  {
   "id": 38,
   "ja": "アーヴァイン\n「お～し\n　あとは夜まで特訓して\n　本番を迎えるのみ！」",
-  "en": "Irvine\n\"All ri~ght,\n now we just practice till night\n and then it's showtime!\""
+  "en": "Irvine\n\"All riiight,\n now we just practice till night\n and then it's showtime!\""
  },
  {
   "id": 39,
@@ -207,6 +207,6 @@
  {
   "id": 41,
   "ja": "セルフィ\n「たっのしみ～～」",
-  "en": "Selphie\n\"Can't wai~~t.\""
+  "en": "Selphie\n\"Can't waaaait.\""
  }
 ]

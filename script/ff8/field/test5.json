@@ -112,7 +112,7 @@
  {
   "id": 22,
   "ja": "「ごろにゃ？\n　　　１　いりぐちさんだにゃ？\n　　　２　のじめんさんなのだに？\n　　　３　みねかわさんなのにー？\n　　　４　みねかわさん２なのにー？\n　・・・」",
-  "en": "\"Purr-meow?\n      1  It's Iriguchi-san, meow?\n      2  It's Nojimen-san, nya?\n      3  It's Minekawa-san, mew?\n      4  It's Minekawa-san 2, mew?\n ...\""
+  "en": "\"Purr-meow?\n      1  It's Mr. Entrance, meow?\n      2  It's Mr. Nojimen, nya?\n      3  It's Mr. Minekawa, mew?\n      4  It's Mr. Minekawa 2, mew?\n ...\""
  },
  {
   "id": 23,
@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "「ｖｅｓ、ヴィア・バス・ストップ！\n　　　１　少年が飛び出していく\n　　　２　静かちゃんをなぐさめる\n　　　３　少年のゲームイベント\n　　　４　坂で少年、エルオーネの聞き込み\n　・・・」",
-  "en": "\"ves, Via Bus Stop!\n      1  Boy runs out\n      2  Comfort Shizuka-chan\n      3  Boy's game event\n      4  Boy on the slope, asking about Ellone\n ...\""
+  "en": "\"ves, Via Bus Stop!\n      1  Boy runs out\n      2  Comfort Shizuka\n      3  Boy's game event\n      4  Boy on the slope, asking about Ellone\n ...\""
  },
  {
   "id": 25,
@@ -217,7 +217,7 @@
  {
   "id": 43,
   "ja": "「　　１　静かちゃんがいる\n　　　２　出来杉くんが遊びに来ている\n　　　３　２人とも遊びに出てる\n　……」",
-  "en": "\"    1  Shizuka-chan is here\n      2  Dekisugi-kun came over to play\n      3  Both went out to play\n ......\""
+  "en": "\"    1  Shizuka is here\n      2  Dekisugi came over to play\n      3  Both went out to play\n ......\""
  },
  {
   "id": 44,
@@ -302,7 +302,7 @@
  {
   "id": 60,
   "ja": "「　　１　静ちゃんはいない\n　　　２　静ちゃんがいる\n　……」",
-  "en": "\"    1  Shizu-chan isn't here\n      2  Shizu-chan is here\n ......\""
+  "en": "\"    1  Shizu isn't here\n      2  Shizu is here\n ......\""
  },
  {
   "id": 61,

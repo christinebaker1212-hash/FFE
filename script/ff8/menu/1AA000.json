@@ -38,7 +38,7 @@
  {
   "id": 6,
   "ja": "１・イラスト\n２・数値\n　上下左右の数字はそれぞれ\n　４辺の数値を表しています。\n　（１弱い～Ａ強いの１０種類）\n３・エレメンタル（属性）\n　ルールによってはカードの\n　エレメンタルを利用できる\n　場合があります。\n",
-  "en": "1. Illustration\n2. Values\n  The numbers on each side\n  are its value: 10 grades\n  (1 weak~A strong)\n3. Elemental (attribute)\n  Some rules let you make\n  use of a card's\n  Elemental.\n",
+  "en": "1. Illustration\n2. Values\n  The numbers on each side\n  are its value: 10 grades\n  (1 weak to A strong)\n3. Elemental (attribute)\n  Some rules let you make\n  use of a card's\n  Elemental.\n",
   "max": 164
  },
  {

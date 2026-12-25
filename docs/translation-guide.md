@@ -54,6 +54,11 @@ inserted word reads naturally ("{18:2F} Castle", "Give {02} to me").
 - `「text` with no name: `"text"`. FF3 also uses `『` for the party's own lines: also `"text"`.
 - `‥‥` → `...`; `!!` / `!?` / `??` keep as written; `ー` stretching a word ("すごーい")
   → stretch the English ("Amaaazing!").
+- `～`: keep "~" only at the end of a sentence; inside a word or sentence write the stretched
+  English vowel instead ("The~re" → "Theeere"). Never more than `!!`.
+- Honorifics (くん, さん, ちゃん, 様): no Japanese suffixes; use the bare name or an English title
+  (Mr., Ms., Sir, Lady), and carry any teasing or formality in English words. Details and
+  examples: docs/glossary-ff8.md, "Tildes, stretches and honorifics".
 - Use straight ASCII quotes and apostrophes only (`"` `'`). Allowed characters:
   A–Z a–z 0–9 space and `. , ! ? ' " - : ; ( ) / % & + …` (no other symbols). FF2 also uses `[ ]`
   around learnable key words (`[{16:0C}{18:F1}]`); keep them.

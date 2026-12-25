@@ -2,7 +2,7 @@
  {
   "id": 0,
   "ja": "セクレト\n「て、てめぇら、また来やがったのか！」{01}「さっきは手加減してやったけどなぁ～、\n　今度はそうはいかねえぞオラァ！」{01}「今度はなぁ、オレ様のアニキもいるんだぞ！\n　逃げ出すなら今のウチだっつってんだよ！」",
-  "en": "Sacred\n\"Y-you punks came back, huh!\"{01}\"I went easy on ya before~,\n but this time it ain't gonna be like that, ORA!\"{01}\"This time, see, my big bro's here too!\n Wanna run? It's now or never, I'm sayin'!\""
+  "en": "Sacred\n\"Y-you punks came back, huh!\"{01}\"I went easy on ya before,\n but this time it ain't gonna be like that, ORA!\"{01}\"This time, see, my big bro's here too!\n Wanna run? It's now or never, I'm sayin'!\""
  },
  {
   "id": 1,
@@ -37,12 +37,12 @@
  {
   "id": 7,
   "ja": "{03:34}\n「へ～っ、\n　アニキなのにちっちゃいんだ」",
-  "en": "{03:34}\n\"Huh~,\n he's the big brother, but he's tiny.\""
+  "en": "{03:34}\n\"Huuuh,\n he's the big brother, but he's tiny.\""
  },
  {
   "id": 8,
   "ja": "セルフィ\n「へ～っ、\n　かわいいお兄ちゃんだね～」",
-  "en": "Selphie\n\"Ooh~,\n what a cute big brother~\""
+  "en": "Selphie\n\"Ooooh,\n what a cute big brother~\""
  },
  {
   "id": 9,

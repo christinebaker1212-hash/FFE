@@ -267,12 +267,12 @@
  {
   "id": 53,
   "ja": "{06:21}いぬーじっけんく～ん{06:27}\nしょきゅう～\nちゅうきゅう～\nじょうきゅう～",
-  "en": "{06:21}Dooog-experiment-kuuun{06:27}\nbeginner~\nintermediate~\nadvanced~"
+  "en": "{06:21}Mr. Dooog Experiment~{06:27}\nbeginner~\nintermediate~\nadvanced~"
  },
  {
   "id": 54,
   "ja": "{06:21}ビッグスくん{06:27}\n全てリセット\nバトルしない\nシナリオフラグ\n個人フラグ\nブラックＢＧへ\n音楽かえようぜ\n音楽やめ！\nＰＨＳオンオフ",
-  "en": "{06:21}Biggs-kun{06:27}\nReset all\nNo battles\nScenario flags\nPersonal flags\nTo black BG\nLet's change the music\nStop music!\nPHS on-off"
+  "en": "{06:21}Mr. Biggs{06:27}\nReset all\nNo battles\nScenario flags\nPersonal flags\nTo black BG\nLet's change the music\nStop music!\nPHS on-off"
  },
  {
   "id": 55,
@@ -382,17 +382,17 @@
  {
   "id": 76,
   "ja": "「しっぱい～！\n　またのおこしをおまちしております～」",
-  "en": "\"Fai~led!\n We await your next visit~\""
+  "en": "\"Faaailed!\n We await your next visit~\""
  },
  {
   "id": 77,
   "ja": "「せいこう～！\n　おめでとうございます～～」",
-  "en": "\"Succe~ss!\n Congratulations~~\""
+  "en": "\"Succeeess!\n Congratulations~~\""
  },
  {
   "id": 78,
   "ja": "「しぇいくサービス実施中ですぅ～\n　しぇいくシェイクぅ～」",
-  "en": "\"Shake service now in progress~\n shake shakey~\""
+  "en": "\"Shake service now in progress~\n Shake, shakey~\""
  },
  {
   "id": 79,
@@ -457,17 +457,17 @@
  {
   "id": 91,
   "ja": "にせスコール２くん\n「ふはははは……！\n　にげろーにげろー！\n　おいつかれてもしらないぞー！」",
-  "en": "Fake Squall 2-kun\n\"Fwahahaha...!\n Run, run!\n Don't blame me if you get caught!\""
+  "en": "Mr. Fake Squall 2\n\"Fwahahaha...!\n Run, run!\n Don't blame me if you get caught!\""
  },
  {
   "id": 92,
   "ja": "にせスコール２くん\n「つーかーまーえーたー！\n　むしゃむしゃむしゃむしゃ……\n　うー……げぷ」",
-  "en": "Fake Squall 2-kun\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp.\""
+  "en": "Mr. Fake Squall 2\n\"Got-cha-now!\n munch munch munch munch...\n ugh... burp.\""
  },
  {
   "id": 93,
   "ja": "にせスコールくん\n「でたー！」",
-  "en": "Fake Squall-kun\n\"It's out!\""
+  "en": "Mr. Fake Squall\n\"It's out!\""
  },
  {
   "id": 94,

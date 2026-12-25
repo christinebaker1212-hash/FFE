@@ -122,7 +122,7 @@
  {
   "id": 24,
   "ja": "セルフィ\n「どっか～ん！\n　……ってなっちゃう？」",
-  "en": "Selphie\n\"Ka-boo~m!\n ...is that what happens?\""
+  "en": "Selphie\n\"Ka-booom!\n ...is that what happens?\""
  },
  {
   "id": 25,
@@ -267,7 +267,7 @@
  {
   "id": 53,
   "ja": "セルフィ\n「しつも～ん！」{01}「列車は走ってるのに～\n　どうやって切り放すんですか～？」",
-  "en": "Selphie\n\"Questio~n!\"{01}\"The train's movin'~,\n so how do we decouple it~?\""
+  "en": "Selphie\n\"Questiooon!\"{01}\"The train's movin',\n so how do we decouple it~?\""
  },
  {
   "id": 54,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "{03:34}\n「現地では、わたしがパスコードの指示を出します」{01}「ワイヤーで列車側面へ下りて、入力するのは……{09:50}\n　リーダーの{03:30}に、やってもらおっか」{01}「じゃぁ、{03:30}……\n　これからする説明は、よ～く聞いてね」",
-  "en": "{03:34}\n\"On site, I'll give the passcode instructions.\"{01}\"Going down the side on a wire to enter them...{09:50}\n let's have our leader, {03:30}, do that.\"{01}\"So, {03:30}...\n listen re~al carefully to what I explain next.\""
+  "en": "{03:34}\n\"On site, I'll give the passcode instructions.\"{01}\"Going down the side on a wire to enter them...{09:50}\n let's have our leader, {03:30}, do that.\"{01}\"So, {03:30}...\n listen reeeal carefully to what I explain next.\""
  },
  {
   "id": 58,
@@ -357,7 +357,7 @@
  {
   "id": 71,
   "ja": "ゼル\n「へぇ～憎しみ……ねぇ」",
-  "en": "Zell\n\"Hmm~ hatred... huh.\""
+  "en": "Zell\n\"Hmmm, hatred... huh.\""
  },
  {
   "id": 72,
@@ -377,7 +377,7 @@
  {
   "id": 75,
   "ja": "セルフィ\n「え～なんか面倒くさ～い！」",
-  "en": "Selphie\n\"Eh~ what a pa~in!\""
+  "en": "Selphie\n\"Ehhh, what a paaain!\""
  },
  {
   "id": 76,
@@ -387,7 +387,7 @@
  {
   "id": 77,
   "ja": "セルフィ\n「大統領の車両の前と後ろを切り放して～\n　横から……どか～んと丸太かなんかぶつけて～」{01}「ごろごろごろごろ～……ってやれば\n　簡単だし早いよ～きっと！」",
-  "en": "Selphie\n\"Decouple the front 'n' back of his car~,\n then ka-boom, ram its side with a log~\"{01}\"and roll it, roll roll roll roll~...\n that'd be easy and quick~ for sure!\""
+  "en": "Selphie\n\"Decouple the front 'n' back of his car,\n then ka-boom, ram its side with a log,\"{01}\"and roll it, roll roll roll roll~...\n that'd be easy and quiiick for sure!\""
  },
  {
   "id": 78,

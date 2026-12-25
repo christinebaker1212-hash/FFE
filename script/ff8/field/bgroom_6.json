@@ -82,7 +82,7 @@
  {
   "id": 16,
   "ja": "{06:22}【ＳｅｅＤに合格した日】{06:27}\nな、なんと、ＳｅｅＤ試験に合格しました～！\nパチパチぱちぱち！\nというわけで試験の報告で～す。\n実地試験はドールでした。\n私は情報処理中心のＡ班のメンバーとして\n受験しました。{01}これなら楽だな～と思っていたら\n途中から伝令を命令されちゃって\nこれがもう大変！\n（あ、伝令も情報処理のひとつだよね～）\nしか～し！\n街の広場にいるはずのＢ班が\nどこにもいないではないか～！{01}私は走ったよ～！\nちゃんと命令を伝えないと\n私の成績にひびくんだから、もう必死。\nそれで、そのＢ班なんだけど\n全然担当じゃないところで\n班長が大暴れしてるの。\nなにやってんだ、もう～～！{01}でも、私はあわてずさわがず\nきっちり命令を伝達。\nきっとこれが高ポイントだったに\nちがいないと思ってるんだけど……\n\nまあ、ＳｅｅＤになれたんだから\n全然ＯＫで～す。{01}あ、そうそう。\nＢ班の班長、認定式のあと拍手してくれた。\nなかなかいい奴だと思ったよ。\n彼はここの有名人なんでしょ？\n彼みたいな人が実行委員になってくれたら\nメンバー集まるかな～？{01}というわけでサイファーさん。\n次の試験がんばってね！",
-  "en": "{06:22}[The Day I Passed the SeeD Exam]{06:27}\nW-wow, I passed the SeeD exam~!\nClap clap clappity clap!\nSo here's my exam report~.\nThe field exam was in Dollet.\nI took it as a member of A Squad,\nwhich handled information processing.{01}Just as I was thinking this'd be easy~,\npartway through I got ordered to be a runner,\nand that was sooo tough!\n(Oh, a runner is info processing too~)\nBuuut!\nB Squad, who should've been in the town\nsquare, was nowhere to be seen~!{01}I ran and ran~!\nIf I didn't deliver the order properly,\nit'd hurt my grade, so I was desperate.\nAnd then, that B Squad,\nsomewhere that wasn't their post at all,\ntheir leader was running wild.\nWhat is he doing, jeez~~!{01}But I stayed calm and collected\nand delivered the order precisely.\nI'm sure that must've earned\nme high points, but...\n\nWell, I made SeeD, so\nit's totally OK~.{01}Oh yeah, right.\nB Squad's leader clapped after the ceremony.\nI thought he was a pretty good guy.\nHe's famous around here, right?\nIf someone like him joined the committee,\nmaybe we'd get more members~?{01}So, Seifer.\nGood luck on the next exam!"
+  "en": "{06:22}[The Day I Passed the SeeD Exam]{06:27}\nW-wow, I passed the SeeD exam~!\nClap clap clappity clap!\nSo here's my exam report~.\nThe field exam was in Dollet.\nI took it as a member of A Squad,\nwhich handled information processing.{01}Just as I was thinking this'd be easy,\npartway through I got ordered to be a runner,\nand that was sooo tough!\n(Oh, a runner is info processing too~)\nBuuut!\nB Squad, who should've been in the town\nsquare, was nowhere to be seen~!{01}I ran and ran~!\nIf I didn't deliver the order properly,\nit'd hurt my grade, so I was desperate.\nAnd then, that B Squad,\nsomewhere that wasn't their post at all,\ntheir leader was running wild.\nWhat is he doing, jeez~~!{01}But I stayed calm and collected\nand delivered the order precisely.\nI'm sure that must've earned\nme high points, but...\n\nWell, I made SeeD, so\nit's totally OK~.{01}Oh yeah, right.\nB Squad's leader clapped after the ceremony.\nI thought he was a pretty good guy.\nHe's famous around here, right?\nIf someone like him joined the committee,\nmaybe we'd get more members~?{01}So, Seifer.\nGood luck on the next exam!"
  },
  {
   "id": 17,
@@ -137,7 +137,7 @@
  {
   "id": 27,
   "ja": "{06:22}【コンサート楽しかった～の日】{06:27}\nコンサートができた！！\nやった～～！\nあ、でも、私たちはやる方だったから\nすっかり盛り上がってしまったんだけど\n聞いてた人たちはどうだったのかなあ。\n気になるなあ～！{01}ま、いいかあ。\nねえ、みんなもやる方になろうよ！\n見てるより楽しいよ！\n学園祭、あきらめたわけじゃないからね！",
-  "en": "{06:22}[The Concert Was Fun~ Day]{06:27}\nWe did the concert!!\nYaaay~~!\nOh, but since we were the ones performing,\nwe got totally into it, but\nI wonder how it was for the listeners.\nI'm dying to know~!{01}Oh well.\nHey, everyone, be the performers too!\nIt's more fun than watching!\nI haven't given up on the festival, y'know!"
+  "en": "{06:22}[The Day the Concert Was Fun~]{06:27}\nWe did the concert!!\nYaaay~~!\nOh, but since we were the ones performing,\nwe got totally into it, but\nI wonder how it was for the listeners.\nI'm dying to know~!{01}Oh well.\nHey, everyone, be the performers too!\nIt's more fun than watching!\nI haven't given up on the festival, y'know!"
  },
  {
   "id": 28,
@@ -157,7 +157,7 @@
  {
   "id": 31,
   "ja": "{06:22}【みんながんばったの日】{06:27}\nやめるって言ったけどちょっとだけ復活。\nこれだけは書いておきたい。\n\nみんなごくろうさま！！！\nみんな大好きだーーー！！",
-  "en": "{06:22}[Everyone Did Great Day]{06:27}\nI said I'd quit, but I'm back for just a bit.\nI just have to write this.\n\nGreat work, everyone!!!\nI love you aaaall!!"
+  "en": "{06:22}[Everyone Did Great Day]{06:27}\nI said I'd quit, but I'm back for just a bit.\nI just have to write this.\n\nGreat work, everyone!!\nI love you aaaall!!"
  },
  {
   "id": 32,

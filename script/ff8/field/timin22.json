@@ -42,7 +42,7 @@
  {
   "id": 8,
   "ja": "「うちのネコじゃないのに\n　いつもボクらのベットでねてるんだ～」{01}「しっつれ～しちゃうよね～{09:50}\n　ごはんもいっぱい食べるんだよ～」{01}「だから、兄ちゃんが、けんがくりょ～\n　ほしいの……ちかたないよ～」",
-  "en": "\"It's not even our cat,\n but it always sweeps in our bed~\"{01}\"How wude~{09:50}\n it eats a whole wot, too~\"{01}\"So big bwudda wants a viewing fee~...\n can't be hewped~\""
+  "en": "\"It's not even our cat,\n but it always sweeps in our bed~\"{01}\"How wude~.{09:50}\n It eats a whole wot, too~\"{01}\"So big bwudda wants a viewing fee...\n can't be hewped~\""
  },
  {
   "id": 9,
@@ -207,7 +207,7 @@
  {
   "id": 41,
   "ja": "「もう少ししたら常駐部隊の\n　ねちっこ～いレジスタンス狩りが\n　始まるかもしんないからね！」",
-  "en": "\"In a little while the garrison\n might start a re~al nasty\n resistance hunt!\""
+  "en": "\"In a little while the garrison\n might start a reeeal nasty\n resistance hunt!\""
  },
  {
   "id": 42,

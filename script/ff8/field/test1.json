@@ -92,7 +92,7 @@
  {
   "id": 18,
   "ja": "こたつ～でみかん、このまま死んで～\n０　\n１　\n２　\n３　\n４　\n５　\n６　\n７　\n８　\n９　\n開始",
-  "en": "In the kotatsu~ with mandarins, let me die~\n0 \n1 \n2 \n3 \n4 \n5 \n6 \n7 \n8 \n9 \nStart"
+  "en": "In the kotatsu with mandarins, let me die~\n0 \n1 \n2 \n3 \n4 \n5 \n6 \n7 \n8 \n9 \nStart"
  },
  {
   "id": 19,
@@ -102,7 +102,7 @@
  {
   "id": 20,
   "ja": "みかんむくわ～、みかんむくわ～\n０　\n１　",
-  "en": "I'll peel a mandarin~, I'll peel a mandarin~\n0 \n1 "
+  "en": "I'll peel a mandarin, I'll peel a mandarin~\n0 \n1 "
  },
  {
   "id": 21,
@@ -177,7 +177,7 @@
  {
   "id": 35,
   "ja": "人間を～、レッツゴーハンティング\nオフ\nオン\nカット",
-  "en": "Humans~, let's go hunting\nOff\nOn\nCut"
+  "en": "Humans, let's go hunting\nOff\nOn\nCut"
  },
  {
   "id": 36,
@@ -287,7 +287,7 @@
  {
   "id": 57,
   "ja": "ダ～メ、ダメダメ、ダメ人間、ダメ人間、人間\nリノアと一緒\n独り",
-  "en": "No~ good, no good, no-good human, human\nWith Rinoa\nAlone"
+  "en": "Nooo good, no good, no-good human, human\nWith Rinoa\nAlone"
  },
  {
   "id": 58,
@@ -337,7 +337,7 @@
  {
   "id": 67,
   "ja": "猫のおなかはバラでいっぱい\nげーと１　せいもん\nげーと２　なみきみち\nげーと４　とけいつ～\nげーと５　いりぐち\nげーと６　か～どり～だ～\nろうか１\nろうか２\nろうか３\nろうか４\nろうか２２\n次のページ",
-  "en": "The cat's belly is full of roses\ngate 1  main gate\ngate 2  tree-lined path\ngate 4  clock tow~\ngate 5  entrance\ngate 6  ca~rd rea~der\nhallway 1\nhallway 2\nhallway 3\nhallway 4\nhallway 22\nNext page"
+  "en": "The cat's belly is full of roses\ngate 1  main gate\ngate 2  tree-lined path\ngate 4  clock tow~\ngate 5  entrance\ngate 6  card reader\nhallway 1\nhallway 2\nhallway 3\nhallway 4\nhallway 22\nNext page"
  },
  {
   "id": 68,
@@ -352,7 +352,7 @@
  {
   "id": 70,
   "ja": "コックリさんに聞かねぇと俺は何もわからない\nもんすた１　いりぐち\nもんすた２　ひだり\nもんすた４　みぎ\nもんすた５　？\nもんすた６　イベント\nえんちょう１　いりぐち\nえんちょう２　へや\nえんちょう５　へや変形後\nえんちょう７　コクピット\nえんちょう８　変形途中\n次のページ",
-  "en": "If I don't ask Kokkuri-san, I don't know a thing\nmonsta 1  entrance\nmonsta 2  left\nmonsta 4  right\nmonsta 5  ?\nmonsta 6  event\nheadmaster 1  entrance\nheadmaster 2  room\nheadmaster 5  room after transform\nheadmaster 7  cockpit\nheadmaster 8  mid-transform\nNext page"
+  "en": "If I don't ask Kokkuri, I don't know a thing\nmonsta 1  entrance\nmonsta 2  left\nmonsta 4  right\nmonsta 5  ?\nmonsta 6  event\nheadmaster 1  entrance\nheadmaster 2  room\nheadmaster 5  room after transform\nheadmaster 7  cockpit\nheadmaster 8  mid-transform\nNext page"
  },
  {
   "id": 71,
@@ -477,7 +477,7 @@
  {
   "id": 95,
   "ja": "お～ら、ふざけんじゃねぇよタチムカウ\nＬｏｓｅ\nＷｉｎ\nＯｐｅｎ（ボツ）\nＣｏｍｂａｔ\nＲｕｎ\nＢａｔｔｌｅ\nＦｕｎｓｕｉ\nＥｎｄ\nＡｎｔｅｎａ\nＷａｉｔｉｎｇ　どっかで使える\n屍　累累タチムカウ",
-  "en": "Oi~, quit screwin' round, WE STAND AND FIGHT\nLose\nWin\nOpen (scrapped)\nCombat\nRun\nBattle\nFunsui\nEnd\nAntena\nWaiting  can use it somewhere\nCorpses  piled high, WE STAND AND FIGHT"
+  "en": "Oiii, quit screwin' round, WE STAND AND FIGHT\nLose\nWin\nOpen (scrapped)\nCombat\nRun\nBattle\nFunsui\nEnd\nAntena\nWaiting  can use it somewhere\nCorpses  piled high, WE STAND AND FIGHT"
  },
  {
   "id": 96,
