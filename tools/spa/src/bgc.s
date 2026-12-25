@@ -1391,6 +1391,21 @@ snap:       ld a, $0A
             inc e
             ld a, [lvl_time + 1]
             ld [de], a
+            inc e                           ; (+27: the animation: the script's high byte, its timer, the angled
+            ld a, [P_ANI + 1]               ;   frames' number and count, the hit box)
+            ld [de], a
+            inc e
+            ld a, [P_ANT + 1]
+            ld [de], a
+            inc e
+            ld a, [P_FRM]
+            ld [de], a
+            inc e
+            ld a, [P_FRT]
+            ld [de], a
+            inc e
+            ld a, [P_BOX]
+            ld [de], a
             xor a
             ld [$0000], a
             ret

@@ -151,6 +151,7 @@ game_loop:  ld hl, late_chk                 ; (a step just over its V-Blank: the
             call prof_mk
             ld hl, fc_tick
             inc [hl]
+            call ctr_tick
             call obj_tick
             ld hl, pq_tune                  ; (the objects' palettes: ar.s)
             ld a, OBJ3B
@@ -494,10 +495,16 @@ shoe_snd:   ld hl, shoe_b
 ; $F8 and word_6932 mod $C0; LvlInit_CC: loc_3E3106, word_6930 mod 160)
 lvl_tick:   ld hl, g_timer
             inc [hl]
-            jr nz, .c
+            ret nz
             inc hl
             inc [hl]
-.c:         ld a, [cur_level]
+            ret
+; the counters' part, before the objects (its object, made as the play starts, comes first in the list; card.s
+; gc_end: 1 in that step)
+ctr_tick:   ld a, [cd_on]
+            and a
+            ret nz
+              ld a, [cur_level]
             add a, LVL_BASE                 ; (a one-level test build: its number)
             cp 2
             jr c, .x

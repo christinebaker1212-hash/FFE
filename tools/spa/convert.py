@@ -15,6 +15,8 @@ from rom import Rom, rgb
 
 TRAJ = {}                   # a level's cycle tags (set by Level._use): tag -> (cycle, colours by palette, shares)
 ANIM = 4                    # (a cycling colour drawn still: its mean distance over the states, ANIM times)
+NEVER = 1.6                 # (and that much more when the colour is right in none of them, FAR from each)
+FAR = 12000
 BLINK = 2                   # (a still colour drawn with a cycling one weighs double: it would blink)
 
 
@@ -41,7 +43,8 @@ def dist(a, b):
             return ANIM * sum(w * dist0(x, y) for x, y, w in zip(A[1], B[1], A[2]))
         return sum(u * w * dist0(x, y) for x, u in zip(A[1], A[2]) for y, w in zip(B[1], B[2]))
     if A:
-        return ANIM * sum(w * dist0(x, b) for x, w in zip(A[1], A[2]))
+        d = [dist0(x, b) for x in A[1]]     # (a colour right in none of the states: NEVER times)
+        return ANIM * (NEVER if min(d) > FAR else 1) * sum(w * x for x, w in zip(d, A[2]))
     return BLINK * max(dist0(a, y) for y in B[1])
 
 
@@ -235,8 +238,11 @@ class Level:
     CAP_W = 300
     REFINE = 30                                 # refinement rounds (_refine)
     RING_W = 5                                  # (a ring pixel's error counts this much more)
-    RING_WS = {0: 8, 1: 8, 2: 16, 3: 16, 6: 16, 7: 16, 9: 16, 10: 8, 11: 16}   # (measured: every ring golden, the
-                                                #   background as good as with the others)
+    RING_WS = {0: 16, 1: 16, 2: 8, 3: 16, 4: 8, 5: 16, 6: 16, 7: 16, 9: 8, 10: 8, 11: 8}   # (measured: every
+                                                #   ring golden, the background as good as with the others)
+    BACK_W = 1                                  # (what is behind a ring in its cell: regions.py)
+    BACK_WS = {0: 4, 2: 4, 3: 4, 4: 4, 5: 4, 7: 8, 9: 4, 10: 4, 11: 4}         # (measured with them: fewer rings
+                                                #   in squares of another colour)
     STARTS = (1, 4, 18, 60)                     # (the search begun from the palettes of these ring weights: the best kept)
     RING_C = 3                                  # (and, in a cell with cycling colours, the ring itself this much
                                                 #   more than what is behind it: a ring keeps its colours there,
@@ -355,6 +361,7 @@ class Level:
                     n * min(dist(c, k) for k in self.pals[i]) for c, n in cnt.items()))
         if getattr(self, 'REFINE', Level.REFINE):
             w = Level.RING_WS.get(getattr(self, 'index', None), Level.RING_W)
+            self.BACK_W = Level.BACK_WS.get(getattr(self, 'index', None), Level.BACK_W)
             pals, best = self.pals, None
             for w0 in Level.STARTS:
                 self.pals, self.RING_W = [list(p) for p in pals], w0

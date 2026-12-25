@@ -509,9 +509,8 @@ ngp_get4:   call ngp_map
             jp rbank
 
 ; AddObjToGblList from an object: program HL (this bank) -> DE the new one (carry: none)
-o_new:      ldh a, [hbank]
-            jp obj_new
-o_newa:     ldh a, [hbank]                  ; (a slot after this object's first)
+o_new:                                      ; (as the original's, always after its maker: it runs in this step
+o_newa:     ldh a, [hbank]                  ;   already; an earlier slot only when no later one is free)
             jp obj_newa
 
 

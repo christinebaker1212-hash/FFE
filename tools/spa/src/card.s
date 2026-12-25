@@ -830,10 +830,7 @@ gc_wait1:   call gc_bgm
             call og8
             cp 1
             ret nz
-            xor a                           ; (ClrLvlTimer: word_6930)
-            ld [ctr_a], a
-            ld [ctr_a + 1], a
-            ld a, 2
+            ld a, 2                         ; (ClrLvlTimer: word_6930 still 0, bgc.s lv_clr)
             ldh [rSVBK], a
             ld a, [CD_OIDX]                 ; the objects' loader
             ld [lv_oidx], a
@@ -993,6 +990,8 @@ gc_play:    call cs_vw
             ld [cd_on], a
             ld [lvl_state], a               ; (the HUD shown from the next step: DoHUD_Main, byte_6714 = 1; objs.s hud_go)
             inc a
+            ld [ctr_a], a                   ; (game.s ctr_tick)
+            ld [ctr_b], a
             ld [cd_hud], a
             ld hl, SUP_PS                   ; (a start under water: Sonic's palettes for it once more over the
             ld a, [hl]                      ;   card's fade, which ends in the dry ones: plr.s death_chk)

@@ -517,9 +517,10 @@ w_bub:      ld e, 9
             ld a, [air_on]                  ; Obj3C_Breathe: the air back ($390)
             and a
             call nz, air_fill
-            ld hl, plr_bub                  ; (GetAirBubble)
-            ld a, 1
-            call far_call
+            ld a, low(plr_bub)              ; (GetAirBubble: the player's next step)
+            ld [P_STATE], a
+            ld a, high(plr_bub)
+            ld [P_STATE + 1], a
             ld a, [P_SF]                    ; at the player's mouth
             rla
             ld de, 7
@@ -4808,3 +4809,41 @@ so_objs:    ld a, 6
             ldh [rSVBK], a
             ret
 ar_end:
+
+; ---- PathMove_Delay's sprite (Spr_03BA_60BE, priority $1000: behind him): while Sonic waits in one of Gigantic
+; Angel's tubes, a column of light on him in every other step (from the tube's object, objs.s ngp_39FB34)
+tub_sp:     ld a, [PL]
+            cp low(p_pathr)
+            ret nz
+            ld a, [PL + 1]
+            cp high(p_pathr)
+            ret nz
+            ld a, [P_INV2]
+            rra
+            ret nc
+            ld hl, scam_x
+            ld a, [P_X]
+            sub [hl]
+            ld [o_sx], a
+            inc hl
+            ld a, [P_X + 1]
+            sbc [hl]
+            ld [o_sx + 1], a
+            ld hl, P_Y                      ; (Y up: the camera's + 151 - his)
+            ld a, [scam_y]
+            sub [hl]
+            ld c, a
+            inc hl
+            ld a, [scam_y + 1]
+            sbc [hl]
+            ld b, a
+            ld hl, 151
+            add hl, bc
+            ld a, l
+            ld [o_sy], a
+            ld a, h
+            ld [o_sy + 1], a
+            ld de, $60BE
+            ld c, 0                         ; (Sonic's first palette)
+            ld a, $10
+            jp o_putspr

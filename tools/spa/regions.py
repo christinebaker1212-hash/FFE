@@ -78,7 +78,7 @@ class Regions:
             c = Counter()
             for y in range(8):
                 for x in range(8):
-                    c[px[y][x]] += L.RING_W if ring and fm[y][x] else 1
+                    c[px[y][x]] += 1 if not ring else L.RING_W if fm[y][x] else L.BACK_W
             self.hist[k] = c
             for q in c:
                 cols.setdefault(q, len(cols))

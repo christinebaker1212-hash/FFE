@@ -2555,7 +2555,7 @@ k6g_plr:    sub K6P_GA
             xor a
             ld [hl], a
             ld [lvl_time], a                ; (the time from the fall on)
-            ld a, 10
+            ld a, 9                         ; (10 from the step the card ended in)
             call .next
 .pause:     call .cnt
             ret nz

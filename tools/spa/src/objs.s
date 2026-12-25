@@ -1780,6 +1780,14 @@ ngp_39FB34: call o_ent
             ld e, l
             ld a, $42
             call os16
+            ld a, $44
+            call og8
+            and 3
+            cp 3
+            jr nz, .draw
+            ld hl, tub_sp                   ; (Gigantic Angel's tubes: the light on Sonic while he waits)
+            ld a, OBJ3B
+            call far_call
             jr .draw
 .t:         ld a, $2E
             call ozf

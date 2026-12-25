@@ -328,6 +328,23 @@ fades, cards, results, deaths, behind a level's black start, nor with Start down
 frames each: lag about 70 -> 15 frames, 314 late pictures (256 of them in Last Utopia's fight); Secret Plant's fight in
 rough play, eight bots: 431 -> 66.
 
+### Random play compared with the NGPC (2026-12-25)
+`test/osnap.py` with random keys: 12 seeds on each of the 13 levels, 900-1500 steps, the player's state, his animation (script
+place, timer, frame) and the camera compared after every step (the random numbers' state copied, the original's late steps
+followed). Found and fixed:
+- **Objects run in the original's order** (`obj.s ob_run`, `OLIST`): linked lists as the NGPC's, a new object right after its
+  maker, what the loader loads first in the loader's list (newest first). By slot number, a tube's mouth could see Sonic after
+  the spring that carried him had moved him, a step early.
+- The zone counters (arrows, blinking platforms) started 20 steps ahead: they stand still under the title card (`ctr_tick`).
+- Steered tubes (path type 1): the first direction came from a stale point (Sonic could be thrown out of the tube's mouth the
+  wrong way); the direction is worked out anew each step; with no direction held the speed-up is what the original's registers
+  held. The rolling animation in the tubes and up the ramps at the original's speed (`pt_asp`: up to 8 times ours). The Speed
+  Booster sound at a launching pipe's end. Gigantic Angel's tubes: the column of light on Sonic while he waits (`ar.s tub_sp`).
+- A bounce off a badnik or monitor not used in its step is gone (it threw him up at his next jump); jumping off Sky Chase's
+  plane and moving platforms; the pause after a breathed bubble; Gigantic Angel 2's opening a step late.
+- Rings in front of machines: `convert.py BACK_WS` (per level, from a sweep) weighs the cells under rings less for their
+  background; cycling colours are not mixed with still ones they never equal (`NEVER`: Aerobase's flames).
+
 ### Menu screens, openings, rings, the HUD's colours (2026-12-24)
 - Game Option, Zone Select, ALL CLEAR and the name entry have the NGPC's colours line by line (`screens.py build_hc` through
   `line_colours`; fades by the rooms' menus' routine: `scr.s sv_hm / sv_hma`, `menu.s hm_*`). A screen with too many tiles has

@@ -978,12 +978,7 @@ an_cp:      ld a, b
             ld a, [an_o]
             add a, c
             sub 2
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            call ozf
             pop af
             ld [hl], a
             inc c
@@ -999,12 +994,7 @@ an_cp:      ld a, b
 ; 08 oo nn + nn commands: [obj + oo] < nn: draw command number [obj + oo] (0E: 4 bytes, else 04:
 ; 6 bytes), then past them all
 an_frame:   ld a, [AN_CMD + 1]
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            call ozf
             ld e, [hl]
             ld a, [AN_CMD + 2]
             ld [an_n], a
@@ -1084,12 +1074,7 @@ an_call:    call an_store
             jp an_next
 ; 0A oo op vv aaaaaa: [obj + oo] op vv: continue at aaaaaa
 an_cond:    ld a, [AN_CMD + 1]
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            call ozf
             ld e, [hl]
             ld a, [AN_CMD + 3]
             ld d, a
@@ -1389,12 +1374,7 @@ pal_add:    ld [pa_s], a
             ld [pa_id + 1], a
             ld a, [pa_s]
             add a, $27
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            call ozf
             ld a, [hl]
             cp $FF
             ret nz
@@ -1455,12 +1435,7 @@ pal_ncol:   ld a, [pa_id]
 pal_rem:    ld c, a
             ld a, $27
             add a, c
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            call ozf
             ld a, [hl]
             ld [hl], $FF
             cp $FF

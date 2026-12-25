@@ -554,7 +554,7 @@ p_path:     ld a, [PL + $0D]                ; PathMove_Init
             or $18
             ld [P_SF], a
             jr .loop
-.i1:        call pt_ang                     ; type 1: towards the first point, the larger speed
+.i1:        call pt_get                     ; type 1: towards the first point (pt_x1), the larger speed
             ld a, [P_XSP]
             ld l, a
             ld a, [P_XSP + 1]
@@ -589,6 +589,7 @@ p_pathr:    ld a, [P_INV + 1]               ; SetInvulTimeMin 2
 .iv:        call pt_exec                    ; carry: the end (C: 0 standing, 1 rolling)
             push af
             push bc
+            call nc, pt_asp
             call setup_ani
             pop bc
             pop af
@@ -617,12 +618,10 @@ pt_exec:    ld a, [PL + $0D]
             jp z, pt_x2
             dec a
             ld [P_INV2], a
-            and 1
-            ret z                           ; (carry clear)
-            ld hl, $60BE                    ; Spr_03BA_60BE, at the player
-            jp plr_spark
+            and a                           ; (the light on him every other step: ar.s tub_sp)
+            ret
 ; type 0: on to the next point when within the speed; faster by $10 (at most $E00)
-pt_x0:      call pt_near
+pt_x0:      call pt_nr
             jr nc, .mv
             call pt_next
             call pt_get
@@ -646,14 +645,20 @@ pt_x0:      call pt_near
             ret
 ; type 1: steered: down faster, up slower (backward: the other way round); below 0: back the
 ; other way; at most $F00
-pt_x1:      call pt_near
-            jr nc, .st
+; (no direction held: as the original, what the check before left: the reach^2, or at a point the
+; difference in Y to the next)
+pt_x1:      call pt_nr
+            jr nc, .rc
             call pt_next
 .ag:        call pt_get
             jr z, .end
             call pt_ang
+            call pt_d
+            jr .st
+.rc:        call pt_rc
+            ld d, h
+            ld e, l
 .st:        ld a, [jhold]
-            ld de, 0
             ld b, a
             ld a, [PL + $0D]
             bit 7, a
@@ -728,6 +733,8 @@ pt_x2:      call pt_near
             ld a, $0A
             ld [P_GSP + 1], a
             ld [P_YSP + 1], a
+            ld hl, $97                      ; (Speed Booster)
+            call snd_play
             ld c, 1
             scf
             ret
@@ -838,6 +845,44 @@ pt_d:       ld a, [P_X]
             sbc c
             ld d, a
             ret
+; the animation's speed on the path (AniSpeed; ani_run adds $100 of it): type 0 min(speed + $10, $800) / 4,
+; type 1 min(speed + 1, $800), types 2, 3 $800
+pt_asp:     ld a, [P_GSP]
+            ld l, a
+            ld a, [P_GSP + 1]
+            ld h, a
+            ld de, $10
+            ld a, [PL + $0D]
+            and 3
+            ld c, a
+            jr z, .a
+            ld de, 1
+            dec a
+            jr z, .a
+            ld h, 8
+.a:         add hl, de
+            ld a, h
+            cp 8
+            jr c, .b
+            ld hl, $800
+.b:         ld a, c
+            and a
+            jr nz, .c
+            srl h
+            rr l
+            srl h
+            rr l
+.c:         dec h
+            ld a, [P_ANT]
+            add a, l
+            ld [P_ANT], a
+            ld a, [P_ANT + 1]
+            adc a, h
+            ld [P_ANT + 1], a
+            ret
+; types 0, 1: the direction to the point anew at every step; then pt_near
+pt_nr:      call pt_get
+            call pt_ang
 ; carry: within reach of the point (dx^2 + dy^2 <= speed^2 >> 16); then at it
 pt_near:    call pt_get
             call pt_d
@@ -869,7 +914,20 @@ pt_near:    call pt_get
             pop de
             add hl, de
             push hl
-            ld a, [P_GSP + 1]               ; speed^2 >> 16 = h^2 + (512 h l + l^2) >> 16
+            call pt_rc
+            pop de                          ; DE = the distance^2
+            ld a, l                         ; DE <= HL: reached
+            sub e
+            ld a, h
+            sbc d
+            ccf
+            ret nc
+            call pt_pos
+            scf
+            ret
+.no:        and a
+            ret
+pt_rc:      ld a, [P_GSP + 1]               ; speed^2 >> 16 = h^2 + (512 h l + l^2) >> 16
             ld e, a
             call mul8                       ; HL = h^2
             push hl
@@ -890,17 +948,6 @@ pt_near:    call pt_get
             ld h, 0
             pop de
             add hl, de                      ; HL = the reach^2
-            pop de                          ; DE = the distance^2
-            ld a, l                         ; DE <= HL: reached
-            sub e
-            ld a, h
-            sbc d
-            ccf
-            ret nc
-            call pt_pos
-            scf
-            ret
-.no:        and a
             ret
 ; speed += HL, at most DE
 pt_acc:     ld a, [P_GSP]
@@ -947,8 +994,6 @@ mul8:       ld hl, 0
 .n:         dec b
             jr nz, .m
             ret
-; a spark at the player (type 3's)
-plr_spark:  ret
 
 ; ---- corkscrews (Plr_CScrewStart, Plr_CScrewRight / Left, Plr_CScrewYPos, Plr_CScrewSetX,
 ; Plr_CScrewFall): from a corkscrew trigger (Obj22) at 7 px a step or more on the ground; X goes on
@@ -1783,6 +1828,8 @@ setup_ani:  ld a, [P_ANI + 1]
 ; the step's end (DoPlrMainAction's tail): CheckInvinc (+3E down; at 0 invincibility ends), the
 ; hurt timer +48 down
 plr_tail:   call sup_step                   ; (Super Sonic: palettes, rings, the attack box)
+            ld hl, P_FL                     ; (a rebound not taken up in this step: gone)
+            res 3, [hl]
             ld hl, bgm_cnt                  ; CheckBGMRestart
             ld a, [hl]
             and a
@@ -1891,19 +1938,18 @@ plr_pal:    push bc
 .s:         call sup_pal
 .x:         pop bc
             ret
-; GetAirBubble (ar.s, a bubble breathed), Plr_BubbleWait: until the script's end, then off the ground, still
+; GetAirBubble (the state ar.s sets as a bubble is breathed), Plr_BubbleWait: until the script's end, then off the ground, still
 plr_bub:    call hb_unroll
             ld hl, $9F
             call snd_play
             ld hl, ANI_BUBBLE
             call set_ani
             ld hl, .run
-            jp set_state
-.run:       call setup_ani
-            ret nc
-            ld a, $FF
-            ld [P_ANI], a
-            ld [P_ANI + 1], a
+            call set_state
+.run:       call setup_ani                  ; (its carry is not the script's: the script gone, ani_off)
+            ld a, [P_ANI + 1]
+            inc a
+            ret nz
             ld hl, P_XSP
             xor a
             ld [hl+], a
@@ -3414,7 +3460,8 @@ balance:    ld a, [P_ANG]
             jp set_ani
 
 ; ---- in the air
-p_jump:     ld hl, $85                      ; (Jump)
+p_jump:     call ride_move                  ; (Plr_MoveWithObj: a moving platform's last step too)
+            ld hl, $85                      ; (Jump)
             call snd_play
             ld a, $00                       ; jump: + $900 along the grounds normal
             ld [sn_f], a
@@ -3499,7 +3546,6 @@ p_float:    call sup_chk                    ; (Super Sonic: the jump pressed aga
             ld hl, P_FL                     ; Plr_Rebound (bit 3, from a badnik): up at $6C0
             bit 3, [hl]
             jr z, .nr
-            res 3, [hl]
             ld hl, p_float
             call set_state
             xor a

@@ -14,6 +14,8 @@ section bank 0, ring_end
 ; they run with WRAM 4 mapped.
 
 LVLOBJF    = $D000
+OLIST      = $D0FC                          ; (WRAM 4) the lists' first objects: the level's own, the loader's (no level has
+                                            ;   more than 235 objects for LvlObjFlags)
 
 ; ---- original addresses: B = bits 16-23 ($20-$3F), HL = bits 0-15 -> HL in its GBC bank (mapped)
 ngp_map:    ld a, b
@@ -136,44 +138,18 @@ ngp_cam:    ld hl, scam_x
 obj_tick:   call ngp_cam
             ld a, 4
             ldh [rSVBK], a
+            ld a, NOBJ + 1                  ; (obj_new: the loader's list)
+            ldh [oi], a
             call obj_load
             call prof_mk
             xor a
             ld [sprq_n], a
+            ld hl, OLIST                    ; what the level itself and the player made, then what the loader did
+            call ob_run
+            ld hl, OLIST + 2
+            call ob_run
+            ld a, NOBJ
             ldh [oi], a
-            ld hl, OBJS
-.o:         ld a, [hl+]                     ; (a free slot: program 0)
-            or [hl]
-            jr z, .nx
-            ld a, l
-            and $80
-            ldh [oz], a
-            ld a, h
-            ldh [oz + 1], a
-#if T_PROFO
-            call prof_o0                    ; (test builds: the object's lines)
-#endif
-            call obj_go
-.ret:       ld a, 4                         ; (KillObject comes back here)
-            ldh [rSVBK], a
-#if T_PROFO
-            call prof_o1
-#endif
-.nx:        ldh a, [oi]                     ; (the next slot: base + $80)
-            inc a
-            ldh [oi], a
-            cp NOBJ
-            jr nc, .done
-            rrca                            ; (OBJS + $80 oi: OBJS is page-aligned)
-            ld l, a
-            and $7F
-            add a, high(OBJS)
-            ld h, a
-            ld a, l
-            and $80
-            ld l, a
-            jr .o
-.done:
             ld a, 1
             ldh [rSVBK], a
             xor a
@@ -188,17 +164,55 @@ prof_o1:    ld hl, prof_o1b
 prof_o0:
 prof_o1:    ret
 #endif
-; slot oi -> HL = its base
-oi_base:    ldh a, [oi]                     ; (OBJS + $80 oi: OBJS is page-aligned)
-            rrca
-            ld l, a
-            and $7F
-            add a, high(OBJS)
-            ld h, a
+; the objects of the list at HL, one after the other as the original's list (AddToGlobalList: a new object goes in
+; right after its maker, what the loader loads right after the loader: the newest first). A record's +04: the next
+; one's address (0 the end), +03 not 0: in a list. A gone one (program 0) is taken out here, its slot free from then on
+ob_run:     ld a, [hl+]
+            ld e, a
+            ld a, [hl-]
+            ld d, a                         ; DE = the next record, HL at the link to it
+            and a
+            ret z
+            ld a, [de]
+            inc e
+            ld c, a
+            ld a, [de]
+            or c
+            jr nz, .go
+            inc e
+            inc e
+            ld [de], a                      ; (+03)
+            inc e
+            ld a, [de]
+            ld [hl+], a
+            inc e
+            ld a, [de]
+            ld [hl-], a
+            jr ob_run
+.go:        dec e
+            ld h, d
+            ld l, e
             ld a, l
-            and $80
-            ld l, a
-            ret
+            ldh [oz], a
+            add a, a
+            ld a, h
+            ldh [oz + 1], a
+            adc a, a                        ; its number: (HL - OBJS) / $80
+            sub low(high(OBJS) * 2)
+            ldh [oi], a
+#if T_PROFO
+            inc l
+            call prof_o0                    ; (test builds: the object's lines)
+#endif
+            call obj_go
+.ret:       ld a, 4                         ; (KillObject comes back here)
+            ldh [rSVBK], a
+#if T_PROFO
+            call prof_o1
+#endif
+            ld a, 4
+            call ozf
+            jr ob_run
 ; the object's program: [+0] address, [+2] bank
 obj_go:     ld [obj_sp], sp                 ; (SP at the return into the loop, for KillObject)
             ldh a, [oz]
@@ -219,13 +233,8 @@ obj_go:     ld [obj_sp], sp                 ; (SP at the return into the loop, f
 ; the current object's program from now: HL, bank A
 obj_setprg: push hl
             push af
-            ld a, 0
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            xor a
+            call ozf
             pop af
             pop de
             ld [hl], e
@@ -239,13 +248,8 @@ obj_kill:   xor a
             call pal_rem
             ld a, 1
             call pal_rem
-            ld a, 0
-            ld l, a
-            ldh a, [oz]
-            or l
-            ld l, a
-            ldh a, [oz + 1]
-            ld h, a
+            xor a
+            call ozf
             xor a
             ld [hl+], a
             ld [hl], a
@@ -255,46 +259,17 @@ obj_kill:   xor a
             ld h, a
             ld sp, hl
             ret
-; a new object (AddObjToGblList): the first free slot with program HL in bank A, base -> DE;
-; carry: none free
-; obj_newa: the same, a slot after the running object's first (AddObjToGblList puts the new object after
-; its maker in the list: it runs after it in every step), else the first free one
-obj_newa:   ld c, a
-            push hl
-            ld a, 4
-            ldh [rSVBK], a
-            ldh a, [oz]
-            ld e, a
-            ldh a, [oz + 1]
-            ld d, a
-.a:         ld a, e
-            add a, $80
-            ld e, a
-            jr nc, .b
-            inc d
-.b:         ld a, d
-            cp high(OBJS + NOBJ * $80)
-            jr nc, obj_new.all
-            ld a, [de]
-            inc de
-            ld l, a
-            ld a, [de]
-            dec de
-            or l
-            jr nz, .a
-            jr obj_new.got
+; a new object (AddObjToGblList): the first free slot with program HL in bank A, base -> DE; it runs right after
+; the running object (in the same step still); from outside the objects' run first in the list; carry: none free
+obj_newa:
 obj_new:    ld c, a
             push hl
             ld a, 4
             ldh [rSVBK], a
-.all:       ld de, OBJS
+            ld de, OBJS + 3
             ld b, NOBJ
 .f:         ld a, [de]
-            inc de
-            ld l, a
-            ld a, [de]
-            dec de
-            or l
+            and a
             jr z, .got
             ld a, e
             add a, $80
@@ -306,7 +281,10 @@ obj_new:    ld c, a
             pop hl
             scf
             ret
-.got:       push de                         ; cleared (but +50..+79: obj2.s an_ent's table), then the program
+.got:       dec e
+            dec e
+            dec e
+            push de                         ; cleared (but +50..+79: obj2.s an_ent's table), then the program
             ld h, d
             ld l, e
             ld b, $50
@@ -323,6 +301,30 @@ obj_new:    ld c, a
             dec b
             jr nz, .c2
             pop de
+            ld hl, OLIST                    ; in its list
+            ldh a, [oi]
+            cp NOBJ
+            jr z, .lnk
+            ld l, low(OLIST + 2)
+            jr nc, .lnk
+            ld a, 4
+            call ozf
+.lnk:       push de                         ; (HL the link)
+            inc e
+            inc e
+            inc e
+            ld a, e
+            ld [de], a                      ; (+03: 3 or $83)
+            inc e
+            ld a, [hl+]
+            ld [de], a
+            inc e
+            ld a, [hl-]
+            ld [de], a
+            pop de
+            ld a, e
+            ld [hl+], a
+            ld [hl], d
             pop hl
             ld a, l
             ld [de], a
