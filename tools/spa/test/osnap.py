@@ -9,10 +9,65 @@ import os
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from orig import Orig, Port, GTIMER, CAMERA, PLAYER, FIELDS, MASK, val, script
+RINGS = 0x67D0                           # (word_67D0)
+AT = RG = None
+if '--at' in sys.argv:                  # (--at X,Y [--rings N]: both taken there first)
+    i = sys.argv.index('--at')
+    AT = [int(c) for c in sys.argv[i + 1].split(',')]
+    del sys.argv[i:i + 2]
+if '--rings' in sys.argv:
+    i = sys.argv.index('--rings')
+    RG = int(sys.argv[i + 1])
+    del sys.argv[i:i + 2]
 rom, lv, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 ks = script(sys.argv[4] if len(sys.argv) > 4 else '%d:r' % n)
 n = len(ks)
 o, p = Orig(lv, 120), Port(rom, lv, 120)
+
+
+def om(ad, hx):
+    o.e.P((ad - 0x4000) >> 12, 0xD000 + (ad & 0xFFF), hx)
+
+
+def both():                             # (a step of the original, the port to the same time)
+    t = o.time()
+    for _ in range(8):
+        o.e.f(1)
+        if o.time() != t:
+            break
+    else:                               # (the time stands: a scene)
+        p.e.f(8)
+        return 0
+    for _ in range(40):
+        if p.time() >= o.time():
+            break
+        p.e.f(1)
+    return 1
+
+
+if AT:
+    q = o.mem(PLAYER, 0x50)
+    x, y = val(q, 0x12, 2), val(q, 0x16, 2)
+    for i in range(40 + max(abs(AT[0] - x), abs(AT[1] - y)) // 12):
+        x += max(-12, min(12, AT[0] - x))
+        y += max(-12, min(12, AT[1] - y))
+        hx, hy = '%02X%02X' % (x & 255, x >> 8), '%02X%02X' % (y & 255, y >> 8)
+        for f, v in ((0x11, '00'), (0x12, hx), (0x15, '00'), (0x16, hy), (0x18, '000000000000'), (0x3A, hy), (0x3E, '7800')):
+            om(PLAYER + f, v)
+            p.e.P(0, 0xC400 + f, v)
+        both()
+    for i in range(80):                 # (on the ground, the camera still)
+        both()
+    i = 0
+    for _ in range(1500):               # (a scene at the place: until the time runs)
+        i = i + 1 if both() else 0
+        if i > 20:
+            break
+    if RG is not None:
+        om(RINGS, '%02X00' % RG)
+        p.e.P(0, p.R['rings'], '%02X00' % RG)
+    q, r = o.mem(PLAYER, 0x50), p.e.r(0xC400, 0x50)
+    print('at', val(q, 0x12, 2), val(q, 0x16, 2), 'port', val(r, 0x12, 2), val(r, 0x16, 2), 'time', o.time(), p.time())
 gt = int.from_bytes(o.mem(GTIMER, 2), 'little')
 p.e.P(0, p.R['g_timer'], '%02X%02X' % (gt & 255, gt >> 8))
 p.e.P(0, p.R['rng_s1'], o.mem(0x4D36, 4).hex())     # (the random numbers' state)
@@ -54,6 +109,7 @@ for i in range(2 * n + 40):
             P.setdefault(t, (pl, b[21:25]))
         cnt = (cnt + 1) & 255
 bad = abad = 0
+ROMB = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'roms', 'spa.ngc'), 'rb').read()
 amap = {}                               # (the port's script addresses -> the original's, as first seen)
 
 
@@ -66,6 +122,8 @@ def ani(po, pp):                        # Sonic's animation: the script's place,
     m = amap.setdefault(q, a)
     if m != a:
         return 'place %X/%X (%X)' % (a, q, m)
+    if ROMB[a - 0x200000] == 0x0C and ROMB[a - 0x200000 + 3:a - 0x200000 + 5] == b'\3\0':
+        return ''                       # (a picture shown for ever: the timer is not looked at)
     return '' if po[0x23] in (pp[0x23], 255) else 'timer %d/%d' % (po[0x23], pp[0x23])
 
 

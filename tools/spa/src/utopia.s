@@ -957,7 +957,16 @@ k6_poses:   ld a, $48
             ld e, $F6
             ld a, $0C
             jr .one
-.n2:        cp $FE                          ; ($FD, $FC: the fist harmless, harmful)
+.n2:        cp $F4                          ; (a sound)
+            jr nz, .n3
+            ld a, [pt_buf + 1]
+            ld l, a
+            ld a, [pt_buf + 2]
+            ld h, a
+            call snd_play
+            ld de, 3
+            jr .on
+.n3:        cp $FE                          ; ($FD, $FC: the fist harmless, harmful)
             ret nc
             cp $FC
             ret c
