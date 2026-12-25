@@ -1,10 +1,12 @@
 """Brush lettering for the story title cards (開幕 終劇 警告 完) and the red
-words on the school stage's discs (学芸会).
+words on the school stage's discs (学芸会), and the handwriting on two signs.
 
 The words are kept in cards/*.png as 1-bit drawings at four times their size. They were set in Knewave, a bold brush typeface by Tyler Finck (SIL
 Open Font License 1.1), stretched to the height of the original kanji:
 
-    python3 tools/kakuge/brush.py Knewave.ttf      (redraws the files)
+    python3 tools/kakuge/brush.py Knewave.ttf CaveatBrush.ttf   (redraws them)
+
+The handwriting is Caveat Brush by Impallari Type (same licence).
 """
 import os
 import sys
@@ -16,14 +18,15 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards')
 WORDS = {143: ('Opening', 292, 122), 144: ('Finale', 280, 118), 145: ('WARNING', 304, 104),
          146: ('The End', 292, 106)}
 DISCS = ['SCHOOL', 'ARTS', 'SHOW']         # 40 px high at their natural width
+HAND = ['DEBUG', 'IRON FIST!', 'KEEP', 'OUT', 'STAFF', 'ONLY']
 
 
-def draw(font):
+def draw(font, hand):
     os.makedirs(HERE, exist_ok=True)
-    f = ImageFont.truetype(font, 600)
-    for n, (word, w, h) in [*WORDS.items(), *((d, (d, 0, 40)) for d in DISCS)]:
+    f, g = ImageFont.truetype(font, 600), ImageFont.truetype(hand, 600)
+    for n, (word, w, h) in [*WORDS.items(), *((d, (d, 0, 40)) for d in DISCS + HAND)]:
         im = Image.new('L', (6000, 1600), 0)
-        ImageDraw.Draw(im).text((200, 200), word, font=f, fill=255)
+        ImageDraw.Draw(im).text((200, 200), word, font=g if n in HAND else f, fill=255)
         im = im.crop(im.getbbox())
         w = w or im.size[0] * h // im.size[1]
         im = im.resize((w * S, h * S), Image.LANCZOS)
@@ -48,4 +51,4 @@ def put(c, n, ramp, w, h):
 
 
 if __name__ == '__main__':
-    draw(sys.argv[1])
+    draw(*sys.argv[1:3])

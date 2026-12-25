@@ -1204,6 +1204,63 @@ def f199_00(c):
 
 
 
+# Handwriting on two signs: ディバッグの鉄拳! ("Debugging's iron fist!") on the
+# whiteboard of the messy office (file 033), and 立入禁止 関係者以外 ("no entry
+# except for authorized persons") on the board in the quarry (file 053).
+def hand_sign(c, clear, lines, ink_below, sample):
+    """clear: polygons whose dark strokes go; lines: (word, height, centre,
+    ink, sx, angle, rise)."""
+    import brush
+    import signs
+    from PIL import Image, ImageDraw
+    p = signs.Painter(c)
+
+    def inside(polys):
+        im = Image.new('1', (c.w, c.h))
+        for q in polys:
+            ImageDraw.Draw(im).polygon(q, fill=1)
+        px = im.load()
+        xs, ys = [x for q in polys for x, _ in q], [y for q in polys for _, y in q]
+        return {(x, y) for y in range(min(ys), max(ys) + 1) for x in range(min(xs), max(xs) + 1)
+                if px[x, y] and p.opaque(x, y)}
+    area = inside(clear)
+    around = inside([sample])
+    p.inpaint(area, [q for q in around if q not in area or _lum(p.rgb(*q)) >= ink_below], deg=2, seed=5, grain=0.7)
+    for word, size, centre, ink, sx, angle, rise in lines:
+        p.text(word, brush.HERE + '/%s.png' % word, size, centre, ink, sx=sx, angle=angle, rise=rise)
+
+
+def debug_board(c):
+    hand_sign(c, [[(268, 146), (301, 134), (304, 146), (294, 153), (284, 160), (276, 160), (276, 154), (269, 154)],
+                  [(285, 158), (312, 149), (315, 161), (290, 171)]],
+              [('DEBUG', 10, (287, 144), (30, 22, 24), 0.95, 15, 0),
+               ('IRON FIST!', 10, (297, 159), (30, 22, 24), 0.74, 15, 0)],
+              95, [(268, 146), (314, 130), (318, 160), (288, 173)])
+
+
+def keep_out(c):
+    dark, pale = (20, 40, 56), (60, 104, 120)
+    hand_sign(c, [[(34, 163), (54, 159), (54, 190), (34, 194)]],
+              [('KEEP', 8, (44, 166), dark, 0.9, 0, 0.18), ('OUT', 8, (44, 175), dark, 0.9, 0, 0.18),
+               ('STAFF', 6, (44, 183), pale, 0.95, 0, 0.18), ('ONLY', 6, (44, 190), pale, 0.95, 0, 0.18)],
+              190, [(34, 163), (54, 159), (54, 190), (34, 194)])
+
+
+@edit(33, 0)
+def f033_00(c):
+    debug_board(c)
+
+
+@edit(208, 0)          # stage-select thumbnail of 033 (that of 053 leaves the sign out)
+def f208_00(c):
+    follow_stage(c, 33, debug_board, (0.3, 0.3), (252.5, 3.5))
+
+
+@edit(53, 0)
+def f053_00(c):
+    keep_out(c)
+
+
 # The night-town stage (file 032) is crowded with neon signs; most are a few
 # pixels of scribble. The two that read clearly are redrawn:
 #   清酒 ("sake") on the two faces of the blue corner sign at the bottom,
