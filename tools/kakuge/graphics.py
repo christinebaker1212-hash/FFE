@@ -691,6 +691,10 @@ def f004_23(c):
     # the backdrop's オプション title shows left of the window
     c.replace(24, 15, 48, 34, {6}, 1)
     c.text(26, 17, 'Options', 1, outline=6, clip=(24, 15, 48, 34))
+    # and its rows end as on the options screen (f004_16)
+    for y in range(176, 194):
+        for x in [*range(24, 48), *range(272, 297)]:
+            c.set(x, y, c.get(x, 48 if y < 190 else 208))
     # コントローラ
     erase_outlined(c, (56, 13, 142, 31), 1, 12, 4)
     c.text(61, 16, 'Controller', 1, outline=12)
