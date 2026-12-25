@@ -2,6 +2,7 @@
 rP1   = $FF00
 rSB   = $FF01
 rDIV  = $FF04
+rSC   = $FF02
 rTIMA = $FF05
 rTMA  = $FF06
 rTAC  = $FF07

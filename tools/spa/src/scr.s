@@ -542,7 +542,8 @@ scr_ld:     ld de, sv_tab
             ldh [rLYC], a
             ld a, $40
             ldh [rSTAT], a
-            ld a, 3
+            ld a, [lk_on]                   ; (the link's too)
+            or 3
             ldh [rIE], a
             ld a, %10000111                 ; LCD on, BG + 8x16 sprites, tiles $8800 mode, map $9800
             ldh [rLCDC], a
@@ -586,7 +587,8 @@ scr_lon:    xor a
             ldh [rSTAT], a
             ld a, HUD_TOP
             ldh [rLYC], a
-            ld a, 3
+            ld a, [lk_on]                   ; (the link's too)
+            or 3
             ldh [rIE], a
             ld a, %10000111                 ; (BG map $9800)
             ldh [rLCDC], a
@@ -1101,9 +1103,16 @@ scr_title:  ld sp, $C800
             call vec_init
             xor a                           ; (a boss level left: no uploads, no row colours of its map, main.s bo_vblk)
             ldh [bo_v], a
-            ld a, [gmode]                   ; (a trial's act over: back into its room)
+            ld a, [gmode]                   ; (a trial's act over: back into its room; a duel's: duel.s)
             and a
+            jr z, .st
+            and 3
+            cp 3
             jp nz, tra_go
+            ld hl, du_back
+            ld a, LINKB
+            call far_call
+.st:
             ld a, $A5
             ld [tc_on], a                   ; (the title code from here: scr_step1, t_code)
             xor a
@@ -1915,7 +1924,13 @@ room_sel:   ld hl, room_tick
             call far_call
             xor a
             jr room_sel
-.du:        ld a, [sv_cur]                  ; (Duel Room: not yet)
+.du:
+#if T_LINK
+            ld hl, du_main                  ; (the Duel Room: duel.s)
+            ld a, LINKB
+            call far_call
+#endif
+            ld a, [sv_cur]
             jr room_sel
 ; from a trial's act (gmode: scr_title): the options as set, the time kept, the Trial Room
 tra_go:     ld hl, sav_opt
@@ -1980,6 +1995,16 @@ puz_room:   ld hl, room_tick
             ld a, SAVEB
             call far_call
             jr puz_room
+; (duel.s) the variant D whole; B x 256 bytes of sprites' tiles at DE (sv_bk) -> VRAM bank 1 $8000
+scr_qd:     ld a, d
+            ld bc, 18
+            jp scr_q
+scr_xob:    ld h, d
+            ld l, e
+            ld c, 0
+            ld de, $8000
+            ld a, 1
+            jp scr_lon.job
 ; (puz.s: a screen by its table at DE)
 scr_ldde:   ld h, d
             ld l, e

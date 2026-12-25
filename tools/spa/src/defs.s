@@ -274,3 +274,7 @@ RG_SX      = $DDB1                 ; the camera's square last looked at
 RG_SY      = $DDB2
 RG_PN      = $DDB3                 ; each cycle's palette number now (4)
 RG_H       = $DDB7
+
+; the link cable (link.s, duel.s)
+lk_on      = $C0CB                 ; its interrupt (rIE's bit: 4 the clock's side, 8 the other's; 0 off); bit 7: a duel's
+                                   ;   player on this console is Tails

@@ -1226,7 +1226,7 @@ def puzzle_data(pd, vs, tr, syms, bank, last, more):
     return '\n'.join(out) + '\n', '\n'.join(code) + '\n', '\n'.join(tabs) + '\n'
 
 
-def troom_data(td, syms, bank, last):
+def troom_data(td, syms, bank, last, more):
     """the Trial Room's (trialroom.py) as source: the blocks' phases in whole banks from `bank`, the rest after them;
     the tables for its code's bank (troom.s)"""
     out, tabs = [], []
@@ -1234,7 +1234,7 @@ def troom_data(td, syms, bank, last):
     for i in range(nb):
         syms['TRM_MOV%d' % i] = td['mov'][0x4000 * i:0x4000 * (i + 1)]
         out += ['section bank %d, $4000' % (bank + i), 'trm_mov%d: incbin_bytes TRM_MOV%d' % (i, i)]
-    fit = Fit(bank + nb, last, 'the Trial Room\'s banks')
+    fit = Fit(bank + nb, last, 'the Trial Room\'s banks', more)
     def alloc(parts):
         b, at = fit.place(sum(len(d) for _, d in parts))
         out.append('section bank %d, $%04X' % (b, at))
@@ -1283,7 +1283,7 @@ def screen_data(sd, syms, bank, last):
         syms[sym] = data
         out.append('%s: incbin_bytes %s' % (label, sym))
         return b
-    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'trl', 'rnk', 'cont', 'snt', 'clr', 'nam') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
+    for name in ('sega', 'title', 'tanim', 'room', 'opt', 'puz', 'trl', 'rnk', 'cont', 'snt', 'clr', 'nam', 'lnk', 'dum') + tuple('zs%d' % i for i in range(len(screens.ZS_PAGES))):
         d = sd[name]
         ob = sd.get(name + '_obj')
         rv = d.get('rowvars', [])
@@ -1332,6 +1332,9 @@ def screen_data(sd, syms, bank, last):
             tabs += ['            db %d' % (ab - 256), '            dw scr_%s_ha, %d' % (name, len(d['hma']))]
         else:
             tabs += ['            db 0', '            dw 0, 0']
+        if ob and ob.get('more'):                    # (sprites' tiles for VRAM bank 1: duel.s)
+            syms['SCRB_%s_OX' % name.upper()] = alloc(ob['more'], 'SCR_%s_OX' % name.upper(), 'scr_%s_ox' % name) - 256
+            syms['SCRN_%s_OX' % name.upper()] = len(ob['more']) // 256
         if d.get('hm'):                              # (a menu's colours: menu.s)
             syms['SCRB_%s_HM' % name.upper()] = alloc(d['hm'], 'SCR_%s_HM' % name.upper(), 'scr_%s_hm' % name) - 256
             syms['SCRN_%s_HM' % name.upper()] = len(d['hm'])
@@ -1442,6 +1445,15 @@ def screen_data(sd, syms, bank, last):
     f = lambda n: n * 2 + (n >> 3)                    # (additive: the NGPC's GlobalFadeLine)
     syms['S_FADETAB'] = bytes(f(max(0, (v >> 1) + lv - 15)) for lv in range(16) for v in range(32))
     return '\n'.join(out) + '\n', '\n'.join(tabs) + '\n'
+
+
+import duel                                 # noqa: E402  (here: the levels' cache looks at what is above)
+
+
+def duel_screens(rom):
+    """duel.py's screens, made again when its part of the tools changes"""
+    k = zlib.crc32(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in ('duel.py', 'trial.py', 'trialroom.py')))
+    return cached('duel_%08x' % k, rom, lambda: duel.all_screens(rom))
 
 
 def demo_tab(rom):
@@ -1817,8 +1829,10 @@ def main():
     flags = {'T_PROF': '--prof' in a or '--profobj' in a, 'T_PROFO': '--profobj' in a, 'T_SAMP': '--samp' in a or '--samp6' in a, 'T_SAMP6': '--samp6' in a,
              'T_SNDPROF': '--sndprof' in a, 'T_REFCHK': '--refchk' in a, 'T_SNAP': '--snap' in a, 'T_BOSS1': '--boss1' in a, 'T_TRAP': '--trap' in a, 'T_SSPROF': '--ssprof' in a,
              'T_PJCHK': '--pjchk' in a}
+    flags['T_LINK'] = not any(flags[k] for k in ('T_PROF', 'T_PROFO', 'T_SAMP', 'T_SAMP6', 'T_SNAP', 'T_TRAP'))   # (the link's
+                                                     #   interrupt stands where those builds' own code does)
     src = ''.join('RC_Y%d = %d\n' % (l, {**results.CAP_CAMS, **results.BOSS_CAMS}[l][1]) for l in (1, 3, 5, 7, 9, 11, 12)) + ''.join(inline_fields(condp(open(os.path.join(HERE, 'src', f)).read(), flags)) + '\n'
-                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s'))
+                  for f in ('hw.s', 'defs.s', 'main.s', 'game.s', 'view.s', 'coll.s', 'plr.s', 'spr.s', 'ring.s', 'bgc.s', 'obj.s', 'obj2.s', 'ospr.s', 'oapi.s', 'objs.s', 'snd.s', 'scr.s', 'boss.s', 'card.s', 'res.s', 'ss.s', 'ss2.s', 'ssr.s', 'pause.s', 'objcc.s', 'knux.s', 'tails.s', 'ar.s', 'ga.s', 'voice.s', 'save.s', 'cont.s', 'puz.s', 'trial.s', 'troom.s', 'nent.s', 'opt.s', 'fcb.s', 'silver.s', 'angel.s', 'utopia.s', 'bend.s', 'mov.s', 'chaos.s', 'csend.s', 'tend.s', 'menu.s', 'slot.s', 'regpal.s', 'link.s', 'duel.s'))
     font = bytearray()                               # the game's own 8x8 font (ASCII), as GB tiles
     for i in range(0x20, 0x80):
         px = rom.tile_px(rom.b[0x03F5CA + 16 * i:0x03F5CA + 16 * i + 16])
@@ -1870,7 +1884,10 @@ def main():
     syms['SND_BANK'] = SND_BANK
     scr_bank = max(sbanks_snd) + 1                   # the screens: code, then their data
     assert scr_bank + 1 < LVL_BANK0
-    sdata, stabs = screen_data(cached('screens', rom, lambda: screens.all_screens(rom)), syms,
+    dsc = duel_screens(rom)                          # (the Duel Room's, duel.py)
+    ducode, dusyms = duel.code_data(rom, dsc)
+    syms.update(dusyms)
+    sdata, stabs = screen_data(dict(cached('screens', rom, lambda: screens.all_screens(rom)), **dsc), syms,
                                256, 511)                 # (the screens' data: banks 256+, scr.s)
     assert syms['SCR_LBANK'] < BOSS_BANK0 and hb <= 512, 'the high banks: screens to %d, bosses to %d' % (syms['SCR_LBANK'], hb)
     cok = {cbanks[0][2 * n] | cbanks[0][2 * n + 1] << 8 for n in range(ncoll)}
@@ -1890,7 +1907,6 @@ def main():
     syms.update(msyms)
     nxt = max(nxt, syms['SCR_LBANK'] + 1, hb)
     pzb = ani_bank + 1 + len(ani_banks) + len(supbanks)     # the Puzzle Room's (puzzle.py), after the scripts' and Super Sonic's
-    rdata, rtabs, rfit = troom_data(cached('troom', rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511)
     sfit = Fit(SSR_B, SSR_B, 'the special stage\'s results\' bank')
     sfit.used = [SSR_LEN]
     mfit = Fit(max(mbanks), TROOM_BANK0 - 1, 'the endings\' last banks')    # (and the empty ones up to the Trial Room's)
@@ -1898,12 +1914,17 @@ def main():
     adir = len(ani_dir.rstrip(b'\0')) + 15 & ~15     # (the scripts' directory: its bank's free end)
     afit = Fit(ani_bank, ani_bank, 'the scripts\' directory\'s bank')
     afit.used = [adir]
+    rdata, rtabs, rfit = troom_data(cached('troom_%08x' % zlib.crc32(open(os.path.join(HERE, 'duel.py'), 'rb').read()), rom, lambda: trialroom.board_data(rom)), syms, TROOM_BANK0, 511,
+                                   [afit, sfit, mfit])
     pdata, pcode, ptabs = puzzle_data(cached('puz', rom, lambda: puzzle.build(rom)),
                                       cached('puzview', rom, lambda: puzzle.view_screens(rom)),
                                       cached('tr_all', rom, lambda: [trial.reset_screens(rom), trial.act_menu(rom), trial.shortcut(rom)]), syms, pzb, MOV_BANKS[0] - 1, [rfit, afit, sfit, mfit])
     syms['TROOMB'] = TROOMB
     src += rdata + 'section bank TROOMB, ne_end\n' + rtabs
     src += sdata + pdata + 'section bank SAVEB, opt_end\n' + pcode + 'section bank SCR_BANK, cont_end\n' + stabs + ptabs
+    src += 'section bank LINKB, du_end\n' + ducode
+    syms['LINKB'] = CIDX_BANK + 3
+    syms['LINK_AT'] = 0x4000 + (len(bytes(cidx[0xC000:]).rstrip(b'\0')) + 16 & ~15)
     syms['SCR_BANK'] = scr_bank
     syms['BOSSB'] = BOSSB
     syms['CARDB'] = CARDB
@@ -2103,7 +2124,10 @@ def main():
     for k, d in enumerate(supbanks):
         banks[sup0 + k] = d
     for k in range(4):                               # (ospr.s coll_find)
-        banks[CIDX_BANK + k] = cidx[0x4000 * k:0x4000 * (k + 1)]
+        d = bytes(cidx[0x4000 * k:0x4000 * (k + 1)]).rstrip(b'\0')
+        old = bytes(banks.get(CIDX_BANK + k, b''))   # (the last one's free end: link.s, duel.s)
+        assert set(old[:len(d)]) <= {0, 255}, 'bank %d: code over the sprites\' numbers' % (CIDX_BANK + k)
+        banks[CIDX_BANK + k] = bytearray(bytes(d) + old[len(d):])
     for fid in range(supsheet.NEXTRA):               # (the directory's bank numbers: + SPR_BANK + 1 in spr.s)
         d = banks[SPR_BANK]
         d[0x400 + 4 * fid] = (sup0 + d[0x400 + 4 * fid] - SPR_BANK - 1) & 255

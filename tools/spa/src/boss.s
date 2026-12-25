@@ -884,6 +884,8 @@ oli_clr:    ld hl, slm_init                 ; (Cosmic Casino's slot machines: sl
             ld hl, $D000
             ld bc, $1000
             call memclr
+            ld a, NOBJ                      ; (obj_new: the level's own list; the menus use this byte for their own)
+            ldh [oi], a
             ld a, 1
             ldh [rSVBK], a
             xor a

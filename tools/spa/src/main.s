@@ -82,20 +82,7 @@ section bank 0, $0038                       ; (test builds: rst $38 = a jump int
             ld [$CFF0], sp
 .h:         jr .h
 #endif
-section bank 0, $0040
-            jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
-; the title card's line interrupt's way out (card.s cdisr runs in WRAM 2: the WRAM bank it found is
-; mapped back from here, ROM)
-cd_xs:      pop af
-            ldh [rSVBK], a
-            pop af
-            reti
-section bank 0, $0048                       ;   palette program: scr.s vec_init, hc_sw)
-            jp stat_vec
-section bank 0, $0050
-#if T_SAMP
-            jp samp_vec
-#endif
+section bank 0, $3FE0
 ; ---- the boss (boss.s, bow.s; bo_v bit 0: its map composited into the background): the step's
 ; overlay (BOW_BUILD, WRAM 7) and a map copy every step. The copy shows a V-Blank later (the flip, vbl_isr),
 ; with the step's own picture; the sprites that are parts of the boss (record +7F) stay where they were
@@ -110,6 +97,21 @@ bo_step:    ldh a, [bo_v]
             ldh [rSVBK], a
             ld [map_dirty], a
             ret
+section bank 0, $0040
+            jp vbl_vec                      ; (RAM: jp vbl_isr / jp stat_isr, or a screen's per-line
+; the title card's line interrupt's way out (card.s cdisr runs in WRAM 2: the WRAM bank it found is
+; mapped back from here, ROM)
+cd_xs:      pop af
+            ldh [rSVBK], a
+            pop af
+            reti
+section bank 0, $0048                       ;   palette program: scr.s vec_init, hc_sw)
+            jp stat_vec
+section bank 0, $0050
+#if T_SAMP
+            jp samp_vec
+#endif
+section bank 0, $0063
 ; the boss's tiles made by the last step (bo_v bit 3) up, with room in this V-Blank (else with the flip)
 bo_vblk:    push bc
             push de

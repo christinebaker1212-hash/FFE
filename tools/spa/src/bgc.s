@@ -938,7 +938,8 @@ pal_canon:  ld a, [P_3C]                    ; (Chaotic Space's end: the explosio
             ret
 ; (game.s level_load) the level's RAM cleared: counters, hit box cache, work RAM, map mirror, tile queue
 lv_clr:     call samp_init                  ; V-Blank interrupt only while loading (test builds, --samp: the
-            ld a, 1 + T_SAMP * 4            ;   sampler too)
+            ld a, [lk_on]                   ;   sampler too; the link's)
+            or 1 + T_SAMP * 4
             ldh [rIE], a
             xor a
             ldh [rSTAT], a
@@ -1070,7 +1071,8 @@ lv_on:      ld a, $9C                       ; (the BG map shown: $9800; copies i
             call samp_init
             xor a
             ldh [rIF], a
-            ld a, 3 + T_SAMP * 4
+            ld a, [lk_on]
+            or 3 + T_SAMP * 4
             ldh [rIE], a
             ld a, %10000101                 ; LCD on, BG, 8x16 sprites (off until lv_show), tiles $8800 mode,
             ldh [rLCDC], a                  ;   map $9800

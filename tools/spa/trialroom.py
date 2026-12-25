@@ -411,15 +411,20 @@ def board_data(rom):
             b.block([[BLUE if v == BLACK else v for v in r] for r in b.glyph(k)], q, True)
     nb = len(b.mov)
     assert nb <= 1024, nb
+    import duel                                 # (the duel's act selects, on the same board: 12, 13, 14)
+    d['dsel'] = [b.cells(duel.sel_canvas(rom, SEL_HEAD, r, a), range(18), lambda y: y < 3) for r, a in ((1, 12), (1, 11), (0, 12))]
+    nb = len(b.mov)
+    assert nb <= 1024, nb
     w = lambda c: b''.join(struct.pack('<H', v) for v in c)
     plain = lambda r0: [FLG_P << 8 | (x - y) & 3 for y in range(r0, 19) for x in range(20)]
     o = dict(nblk=nb, font=b.font, fontb=fb)
     d['sel'] = [c + plain(18) for c in d['sel']]
+    d['dsel'] = [c + plain(18) for c in d['dsel']]
     o['mov'] = b''.join(b.mov)
     o['still'] = b''.join(b.still)
     d['lst'] = [c + plain(5) for c in d['lst']]
     d['top'] = [c + plain(4) for c in d['top']]
-    o['cells'] = b''.join(w(c) for k in ('sel', 'lst', 'top', 'dtl') for c in d[k])         # (760 bytes each: 2, 4, 4, 2)
+    o['cells'] = b''.join(w(c) for k in ('sel', 'lst', 'top', 'dtl', 'dsel') for c in d[k])         # (760 bytes each: 2, 4, 4, 2, 3)
     o['topd'], o['dtld'], o['dtlt'] = w(d['topd']), w(zd), w(td)
     o['ink'] = {}
     for k, v in ink.items():

@@ -7,6 +7,7 @@
  *   R C BANK ADDR N  read work RAM ($D000-$DFFF: BANK)     P C BANK ADDR HEX  write it
  *   s C PATH         screenshot (PPM)
  *   x 0|1            the cable out / in
+ *   p C              pc sp af bc de hl
  *   n                bytes each console finished (as the clock's master)
  *   S PATH / L PATH  both consoles' states (PATH.0, PATH.1)
  *   q
@@ -90,6 +91,7 @@ int main(int argc, char **argv) {
 				for (int i = 0; i < 160 * 144; i++) { uint32_t p = px[c][i]; fputc(p >> 16, f); fputc(p >> 8, f); fputc(p, f); } fclose(f); }
 			printf("ok\n");
 		} else if (k == 'x') { plugged = c; printf("ok\n"); }
+		else if (k == 'p') { GB_registers_t *r = GB_get_registers(&g[c]); printf("%04X %04X %04X %04X %04X %04X\n", r->pc, r->sp, r->af, r->bc, r->de, r->hl); }
 		else if (k == 'n') printf("%u %u\n", bits[0] / 8, bits[1] / 8);
 		else if (k == 'S' || k == 'L') {
 			int bad = 0; char p[2200];

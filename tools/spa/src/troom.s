@@ -56,6 +56,8 @@ tm_pg      = TMV + 48              ; the best times' page (0 the player's, 1 all
 tm_new     = TMV + 49              ; a top five: the new time's place; $FF: looked through
 tm_bl      = TMV + 50              ; its blink: steps left, on
 tm_bo      = TMV + 51
+tm_dm      = TMV + 52              ; the duel's act select: 1 SONIC RUSH, 2 GET THE RINGS; 0 a trial's
+tm_dp      = TMV + 53              ; the rings': the line (0-5)
 
 WB_CMP     = 3                     ; WRAM banks: the phase put together; the tiles by block, place and shade; the cells, the
 WB_HSH     = 4                     ;   maps; the save's copy
@@ -1723,32 +1725,8 @@ tm_sel:     call tm_rnks
             ld [tm_yo], a
             pop af
             call bd_tpl
-            ld a, [tm_last]                 ; the closed ones' words
-.d:         inc a
-            cp 8
-            jr z, .d
-            cp 12
-            jr nc, .dn
-            push af
-            ld c, 1
-            cp 9
-            jr nz, .c1
-            ld c, 6
-            jr .c3
-.c1:        rra
-            jr nc, .c3
-            ld c, 11
-.c3:        pop af
-            push af
-            and $FE
-            add a, 5
-            ld b, a
-            ld e, 7
-            ld a, FLG_B
-            call bd_grp
-            pop af
-            jr .d
-.dn:        call bd_build
+            call tm_shut
+            call bd_build
             ld a, low(tm_selo)
             ld [bd_tk], a
             ld a, high(tm_selo)
@@ -1797,6 +1775,231 @@ tm_sel:     call tm_rnks
             call snd_play
             call bd_out
             jp bd_close
+; the closed acts' words in their colour
+tm_shut: ld a, [tm_last]                 
+.d:         inc a
+            cp 8
+            jr z, .d
+            cp 12
+            ret nc
+            push af
+            ld c, 1
+            cp 9
+            jr nz, .c1
+            ld c, 6
+            jr .c3
+.c1:        rra
+            jr nc, .c3
+            ld c, 11
+.c3:        pop af
+            push af
+            and $FE
+            add a, 5
+            ld b, a
+            ld e, 7
+            ld a, FLG_B
+            call bd_grp
+            pop af
+            jr .d
+
+; ---- the duel's (duel.s; ActSel_Duel*, ActSel_Rngs*): D 0 SONIC RUSH, 1 GET THE RINGS, E the last act open for both
+; -> A the act both agreed on (the first chosen), $FE: back (either's B)
+tm_dsel:    ld a, e
+            ld [tm_last], a
+            inc d
+            ld a, d
+            ld [tm_dm], a
+            xor a
+            ld [tm_mode], a
+            ld [tm_act], a
+            ld [tm_dp], a
+            ld [tm_ch], a
+            inc a
+            ld [tm_cb], a
+            xor a
+            call bd_open
+            ld a, [tm_dm]
+            dec a
+            jr nz, .r
+            call tm_fin
+            ld a, 12
+            ld c, 0
+            jr c, .f
+            inc a
+            ld c, 8
+.f:         ld b, a
+            ld a, c
+            ld [tm_yo], a
+            ld a, b
+            call bd_tpl
+            call tm_shut
+            jr .b
+.r:         ld a, 14
+            call bd_tpl
+            ld a, 5                         ; (the closed ones)
+.d:         push af
+            ld e, a
+            ld d, 0
+            ld hl, trm_da
+            add hl, de
+            ld a, [tm_last]
+            cp [hl]
+            jr nc, .o
+            ld a, e
+            add a, a
+            add a, 5
+            ld b, a
+            ld c, 5
+            ld e, 10
+            ld a, FLG_B
+            call bd_grp
+.o:         pop af
+            dec a
+            jr nz, .d
+.b:         call bd_build
+            ld a, low(tm_dselo)
+            ld [bd_tk], a
+            ld a, high(tm_dselo)
+            ld [bd_tk + 1], a
+            ld hl, lkm_new
+            ld a, LINKB
+            call far_call
+            call bd_in
+.l:         call bd_step
+            ld hl, tm_ch
+            ld a, [hl]
+            and a
+            jr nz, .ch
+            ld a, [sv_sp]
+            ld b, a
+            and $0F
+            call nz, .mv
+            bit 5, b
+            ld b, $FE
+            jr nz, .g
+            ld b, $FF
+            ld a, [sv_sp]
+            bit 4, a
+            jr z, .g
+            ld a, [tm_last]
+            ld hl, tm_act
+            cp [hl]
+            jr c, .g
+            ld b, [hl]
+.g:         ld hl, lkm_step
+            ld a, LINKB
+            call far_call
+            cp $FF
+            jr z, .l
+            cp $FE
+            jr z, .bk
+            ld [tm_act], a
+            ld b, a                         ; (the rings' line: the other's cursor's)
+            ld hl, trm_da
+            ld c, 0
+.p:         ld a, [hl+]
+            cp b
+            jr z, .p1
+            inc c
+            ld a, c
+            cp 6
+            jr nz, .p
+            ld c, 0
+.p1:        ld a, c
+            ld [tm_dp], a
+            ld a, 20
+            ld [tm_ch], a
+            ld a, 2
+            ld [tm_cs], a
+            ld hl, $80
+            call snd_play
+            jr .l
+.ch:        dec [hl]
+            jr z, .go
+            ld hl, tm_cs
+            dec [hl]
+            jr nz, .l
+            ld [hl], 2
+            ld hl, tm_cb
+            ld a, [hl]
+            xor 1
+            ld [hl], a
+            jr .l
+.go:        call bd_out
+            ld a, [tm_act]
+            jr .x
+.bk:        ld hl, $81
+            call snd_play
+            call bd_out
+            ld a, $FE
+.x:         push af
+            xor a
+            ld [tm_dm], a
+            call bd_close
+            pop af
+            ret
+; the cursor (A: the ways; B kept)
+.mv:        ld c, a
+            ld a, [tm_dm]
+            dec a
+            ld a, c
+            jp z, tm_mv
+            and $0C
+            ret z
+            ld hl, tm_dp
+            ld a, [hl]
+            bit 2, c
+            jr z, .mu
+            sub 1
+            jr nc, .ms
+            ld a, 5
+            jr .ms
+.mu:        inc a
+            cp 6
+            jr c, .ms
+            xor a
+.ms:        ld [hl], a
+            ld e, a
+            ld d, 0
+            ld hl, trm_da
+            add hl, de
+            ld a, [hl]
+            ld [tm_act], a
+            ld hl, $82
+            call snd_play
+            ret
+tm_dselo:   call tm_ob
+            ld a, [tm_cb]
+            and a
+            jr z, .e
+            ld a, [tm_dm]
+            dec a
+            jr nz, .r
+            ld a, [tm_act]
+            ld c, 48
+            cp 9
+            jr z, .c
+            cp 12
+            jr z, .c
+            ld c, 8
+            rra
+            jr nc, .c
+            ld c, 84
+.c:         ld a, [tm_act]
+            call tm_selo.y
+            jr .p
+.r:         ld a, [tm_dp]
+            ld e, a
+            ld d, 0
+            ld hl, trm_dy
+            add hl, de
+            ld b, [hl]
+            ld c, $20
+.p:         ld de, TRM_TCUR << 8
+            call tm_o
+.e:         jp tm_oe
+trm_da:     incbin_bytes TRM_DA
+trm_dy:     incbin_bytes TRM_DY
 ; FINAL in the list? carry (TIME TRIAL, act 13 open)
 tm_fin:     ld a, [tm_mode]
             and a

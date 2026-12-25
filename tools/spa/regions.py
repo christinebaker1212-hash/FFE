@@ -21,9 +21,8 @@ VAR = 40                                            # (the variant's number in t
 W, H = 160, 144
 BAD = 1e7                                           # (bad(): twice as bad from here)
 SEAM = 3                                            # (seams())
-CAP = 8                                             # (the capsule's cells)
-SEEDS = {}                                          # level: the search's random start (the best of a few tried)
-FEAT = {1: ((0x00E,), 8)}                           # level: the colours of its features, how much their cells count (NSI 2's red totem poles)
+SEEDS = {1: 2}                                       # level: the search's random start (the best of a few tried)
+FEAT = {1: ((0x00E,), 4)}                           # level: the colours of its features, how much their cells count (NSI 2's red totem poles)
 START_W, START_X = 4, 720                           # (how much more, how far right of the first camera)
 
 
@@ -104,12 +103,9 @@ class Regions:
         self.M = M
         if SEAM:
             self.seams(M)
-        cb = getattr(L, 'cap_base', None)           # what a player looks at, in few cells: more (the act-end capsule; FEAT)
-        ft, w = FEAT.get(L.index, ((), 1))
+        ft, w = FEAT.get(L.index, ((), 1))          # what a player looks at, in few cells: more (FEAT)
         for i, k in enumerate(self.keys):
-            if cb is not None and (k[1] & 0x1FF) >= cb:
-                M[i] *= CAP
-            elif any(q & 0xFFF in ft for q in self.hist[k]):
+            if any(q & 0xFFF in ft for q in self.hist[k]):
                 M[i] *= w
         self.D = np.array([[convert.dist(a, b) for b in self.clist] for a in self.clist], np.float32)
 

@@ -18,6 +18,7 @@ hm_da      = HMV + 6
 hm_dn      = HMV + 8
 hm_it      = HMV + 10              ;   its items: 5 bytes: the code, the item up, right, down, left ($FF: none)
 hm_bc      = HMV + 12              ;   B's code
+hm_pk      = HMV + 13              ; (hm_duel: ours chosen, $FF not)
 
 hm_scr:     ld a, SCR_BANK
             jp far_call
@@ -445,6 +446,92 @@ hm_out:     ld a, -1
             ld hl, hc_kill
             jr hm_sc1
 
+; the Duel Room's menu (duel.s; r03_Duel_*), first item B -> A the item both consoles agreed on: left / right, the lit
+; one blinking 5 steps on, 5 off; A: shared (link.s), then 40 steps of 2 on, 2 off. No way back
+hm_duel:    ld a, b
+            ld [sv_cur], a
+            ld de, SCRT_DUM
+            ld hl, scr_ldde
+            call hm_scr
+            ld hl, pm_dum
+            ld de, hm_rec
+            ld bc, 10
+            call memcpy
+            call hm_ini
+            ld hl, lkm_new
+            ld a, LINKB
+            call far_call
+            xor a
+            ld [sv_ct], a
+            ld a, $FF
+            ld [hm_pk], a
+            ld a, 1
+            call hm_fade
+.m:         call hm_step
+            call hm_tick
+            ld a, [hm_pk]
+            inc a
+            jr nz, .k
+            ld a, [sv_sp]
+            push af
+            and 3
+            call nz, hm_dir
+            pop af
+            bit 4, a
+            jr z, .k
+            ld a, [sv_cur]
+            ld [hm_pk], a
+.k:         ld a, [hm_pk]
+            ld b, a
+            ld hl, lkm_step
+            ld a, LINKB
+            call far_call
+            cp $FF
+            jr nz, .a
+            ld hl, sv_ct                    ; the blink
+            inc [hl]
+            ld a, [hl]
+            cp 10
+            jr c, .b5
+            ld [hl], 0
+            xor a
+            call hm_set
+            jr .m
+.b5:        cp 5
+            jr nz, .m
+            ld a, [sv_cur]
+            inc a
+            call hm_set
+            jr .m
+.a:         ld [sv_cur], a
+            ld hl, $80                      ; (Menu Select)
+            call snd_play
+            ld a, 40
+            ld [sv_ct], a
+.f:         call hm_step
+            call hm_tick
+            ld hl, sv_ct
+            dec [hl]
+            ld a, [hl]
+            bit 0, a
+            jr nz, .fc
+            and 2
+            jr z, .f0
+            ld a, [sv_cur]
+            inc a
+.f0:        call hm_set
+.fc:        ld a, [sv_ct]
+            and a
+            jr nz, .f
+            call hm_out
+            ld a, [sv_cur]
+            ret
+
+pm_dum:     dw SCRT_DUM
+            db SCRB_DUM_HM
+            dw scr_dum_hm, SCRN_DUM_HM, dum_tab
+            db $FF
+dum_tab:    incbin_bytes DUM_TAB
 pm_room:    dw SCRT_ROOM
             db SCRB_ROOM_HM
             dw scr_room_hm, SCRN_ROOM_HM, room_tab
