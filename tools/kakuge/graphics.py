@@ -16,6 +16,7 @@ sys.path.insert(0, HERE)
 import gamedat  # noqa: E402
 import gfx  # noqa: E402
 import tim  # noqa: E402
+from asm_moves import DESC_DY, FIELD_L, FIELD_R, FIELD_Y, ROW_M, ROW_Y, TOP, cell_box  # noqa: E402
 
 EDITS = {}        # (file, image) -> function(canvas)
 
@@ -119,10 +120,6 @@ def tabstrip(c, active):
         c.fill(inner[0], TAB_Y0, tx1, TAB_Y1, bg)
         room = tx1 - inner[0] - (2 if ol is not None else 0)
         w = gfx.text_width(label, 'p')
-        which = 'p'
-        if w > room:
-            which = 'c'
-            w = gfx.text_width(label, 'c')
         pad = 1 if ol is not None else 0
         if slot == 0:
             x = inner[0] + pad if w <= room else tx1 - pad - w       # left part shows
@@ -130,7 +127,7 @@ def tabstrip(c, active):
             x = inner[0] + pad + (room - w) // 2
         else:
             x = tx1 - pad - w                                         # right part shows
-        c.text(x, TAB_Y0 + 2, label, fg, sh, which, outline=ol,
+        c.text(x, TAB_Y0 + 2, label, fg, sh, outline=ol,
                clip=(inner[0], TAB_Y0, tx1, TAB_Y1))
 
 
@@ -147,10 +144,10 @@ def f004_00(c):
     guide(c)
     # △:削除  スタート:リセット
     c.fill(82, 151, 159, 165, 6)
-    x = 82 + c.text(82, 152, ':Delete', WHITE, which='c') + 6
+    x = 82 + c.text(82, 152, ':Delete', WHITE) + 6
     c.fill(x, 154, x + 23, 163, 2)
     c.text(x + 2, 156, 'START', WHITE, which='s')
-    c.text(x + 24, 152, ':Reset', WHITE, which='c')
+    c.text(x + 24, 152, ':Reset', WHITE)
 
 
 @edit(4, 4)
@@ -224,44 +221,161 @@ def f004_08(c):
     relabel(c, (265, 90, 295, 104), 'Create', LABEL, None)
 
 
+# The four move pages hold more commands than the original (asm_moves.py), so
+# their value panels are redrawn in the same style: raised teal label plates
+# (light top/left edge 6, face 5, dark edge 2) and sunken dark-green fields
+# (dark top 1, face 3, light bottom/right edge 6) between dark lines.
 def move_desc(c):
-    """技説明・属性効果 tab above the help box of the move screens."""
+    """技説明・属性効果 tab above the help box, moved down with the box's top."""
     c.replace(18, 142, 113, 156, {12, 1}, 4)
-    c.text_in((19, 142, 99, 156), 'Description / Effects', LABEL, SH)
+    top = [[c.get(x, y) for x in range(c.w)] for y in range(139, 160)]
+    plain = [c.get(x, 137) for x in range(c.w)]
+    for y in range(139, 139 + DESC_DY):
+        for x in range(c.w):
+            c.set(x, y, plain[x])
+    for k, row in enumerate(top):
+        for x, v in enumerate(row):
+            c.set(x, 139 + DESC_DY + k, v)
+    c.text_in((20, 142 + DESC_DY, 110, 156 + DESC_DY), 'Description / Effects', LABEL, SH)
 
 
-def stance_plates(c):
-    for y0, word in ((40, 'Standing'), (64, 'Crouching'), (88, 'Air')):
-        c.fill(33, y0 + 1, 72, y0 + 23, 5)
-        c.text_in((34, y0 + 2, 71, y0 + 22), word, WHITE, 2)
+def raised(c, x, y, w, h):
+    """Label plate, w x h with its dark right and bottom edge."""
+    c.fill(x, y, x + w, y + h, 2)
+    c.fill(x, y, x + w - 1, y + h - 1, 6)
+    c.fill(x + 1, y + 1, x + w - 1, y + h - 1, 5)
+
+
+def sunken(c, x, y, w, h):
+    """Value field."""
+    c.fill(x, y, x + w, y + h, 6)
+    c.fill(x, y, x + w - 1, y + h - 1, 3)
+    c.fill(x, y, x + w, y + 1, 1)
+
+
+def clear_panel(c, x0, x1):
+    """Remove the original value panel, leaving the frame's inner face."""
+    move_desc(c)
+    c.fill(20, 38, 301, 139 + DESC_DY, 4)
+    c.fill(x0 - 1, TOP - 1, x1 + 1, TOP + 104, 2)
+
+
+def dpad(c, x, y, lit=None):
+    """A 13x13 direction pad; lit = (dx, dy) of the pressed direction."""
+    for j in range(13):
+        for i in range(13):
+            if 4 <= i <= 8 or 4 <= j <= 8:
+                edge = (i in (0, 12) or j in (0, 12) or
+                        ((i in (4, 8)) and not 4 <= j <= 8) or ((j in (4, 8)) and not 4 <= i <= 8))
+                c.set(x + i, y + j, 15 if edge else 2)
+    if lit is None:
+        c.fill(x + 5, y + 5, x + 8, y + 8, 4)
+        return
+    dx, dy = lit
+    if dx and dy:       # a corner arrow between two arms
+        for i in range(4):
+            for j in range(4 - i):
+                c.set(x + 6 + dx * (6 - i), y + 6 + dy * (6 - j), 11)
+        for i in range(5):
+            c.set(x + 6 + dx * (2 + i), y + 6 + dy * (6 - i), 15)
+    else:
+        for k in range(4):
+            for m in range(-k, k + 1):
+                if k == 3 and abs(m) == 3:
+                    continue
+                px, py = (6 - k) * dx + m * dy, (6 - k) * dy + m * dx
+                c.set(x + 6 + px, y + 6 + py, 11)
+
+
+def disc_badge(c, x, y, word):
+    """A 12-px high button badge (round for a digit, longer for SP)."""
+    w = 11 if len(word) == 1 else 15
+    for j in range(11):
+        for i in range(w):
+            k = min(i, w - 1 - i)
+            if j in (0, 10) and k < 3 or j in (1, 9) and k < 2 or j in (2, 8) and k < 1:
+                continue
+            rim = (j in (0, 10) or k == 0 or j in (1, 9) and k < 3 or j in (2, 8) and k < 2)
+            c.set(x + i, y + j, 15 if rim else 2)
+    c.text(x + (w - gfx.text_width(word) + 1) // 2, y, word, WHITE)
+    return w
+
+
+def small_arrow(c, x, y, d):
+    """9x9 yellow direction arrow with a dark outline."""
+    pts = {(4, 1), (3, 2), (4, 2), (5, 2), (2, 3), (3, 3), (4, 3), (5, 3), (6, 3)}
+    pts |= {(i, j) for i in (3, 4, 5) for j in (4, 5, 6)}
+    rot = {'up': lambda i, j: (i, j), 'down': lambda i, j: (i, 8 - j),
+           'left': lambda i, j: (j, i), 'right': lambda i, j: (8 - j, i)}[d]
+    pts = {rot(i, j) for i, j in pts}
+    for i, j in pts:
+        for a in (-1, 0, 1):
+            for b in (-1, 0, 1):
+                if (i + a, j + b) not in pts:
+                    c.set(x + i + a, y + j + b, 15)
+    for i, j in pts:
+        c.set(x + i, y + j, 11)
+
+
+NONE, RIGHT, LEFT, DOWN, DR, DL = None, (1, 0), (-1, 0), (0, 1), (1, 1), (-1, 1)
+
+
+def moves_page(c, active):
+    tabstrip(c, active)
+    clear_panel(c, 25, FIELD_R[0] + FIELD_R[1])
+    dirs = [NONE, RIGHT, LEFT, DOWN, DR, DL, NONE, RIGHT, LEFT, DOWN]
+    for i, d in enumerate(dirs):
+        x, y, w, h = cell_box('M', i)
+        raised(c, x - 15, y, 15, h + 1)
+        dpad(c, x - 15 + 1, y + 2, d)
+        sunken(c, x, y, w, h)
+    for x, y, w, n, word in ((25, TOP, 31, 3, 'Stand'), (25, TOP + 3 * ROW_M, 31, 3, 'Crouch'),
+                             (FIELD_R[0] - 31, TOP, 16, 4, 'Air')):
+        h = n * ROW_M
+        raised(c, x, y, w, h)
+        c.text_in((x + 1, y + 1, x + w - 1, y + h - 1), word, WHITE, 2)
+    # below the four air rows and between the halves: plain frame
+    x0, x1 = FIELD_L[0] + FIELD_L[1], FIELD_R[0] + FIELD_R[1]
+    c.fill(x0 + 1, TOP - 1, FIELD_R[0] - 32, TOP + 104, 4)
+    c.fill(x0 + 1, TOP + 4 * ROW_M, x1 + 1, TOP + 104, 4)
+    c.fill(24, TOP + 6 * ROW_M, x0 + 1, TOP + 104, 4)
 
 
 @edit(4, 9)
 def f004_09(c):
-    tabstrip(c, 4)
-    stance_plates(c)
-    move_desc(c)
+    moves_page(c, 4)
 
 
 @edit(4, 10)
 def f004_10(c):
-    tabstrip(c, 5)
-    stance_plates(c)
-    move_desc(c)
+    moves_page(c, 5)
 
 
 @edit(4, 11)
 def f004_11(c):
-    tabstrip(c, 6)
-    stance_plates(c)
-    move_desc(c)
+    moves_page(c, 6)
 
 
 @edit(4, 12)
 def f004_12(c):
     tabstrip(c, 7)
-    relabel(c, (34, 114, 54, 134), 'SP', WHITE, 2, ink=(14,))
-    move_desc(c)
+    clear_panel(c, 25, FIELD_Y[0] + FIELD_Y[1])
+    keys = [('1',), ('2',), ('3',), ('down', 'left', 'SP'), ('down', 'down', 'SP'), ('SP',), ('1',), ('2',)]
+    for i, seq in enumerate(keys):
+        x, y, w, h = cell_box('Y', i)
+        raised(c, x - 38, y, 38, h + 1)
+        wide = sum({'down': 9, 'left': 9, 'SP': 15}.get(k, 11) for k in seq) + len(seq) - 1
+        px = x - 38 + (37 - wide + 1) // 2
+        for k in seq:
+            if k in ('down', 'left'):
+                small_arrow(c, px, y + 2, k)
+                px += 10
+            else:
+                px += disc_badge(c, px, y + 1, k) + 1
+        sunken(c, x, y, w, h)
+    for y, n, word in ((TOP, 5, 'Yarou'), (TOP + 5 * ROW_Y, 3, 'Super')):
+        raised(c, 25, y, 31, n * ROW_Y)
+        c.text_in((26, y + 1, 55, y + n * ROW_Y - 1), word, WHITE, 2)
 
 
 @edit(4, 13)
@@ -278,12 +392,12 @@ def f004_15(c):
     icon = [[c.get(128 + x, 155 + y) for x in range(13)] for y in range(15)]
     c.fill(83, 155, 199, 170, 4)
     c.replace(72, 170, 200, 171, {15}, 2)
-    w = c.text(84, 156, 'Move Cursor', LABEL, 15, which='c')
+    w = c.text(84, 156, 'Move Cursor', LABEL, 15)
     ix = 84 + w + 5
     for y in range(15):
         for x in range(13):
             c.set(ix + x, 155 + y, icon[y][x])
-    c.text(ix + 15, 156, 'abc/ABC', LABEL, 15, which='c')
+    c.text(ix + 15, 156, 'abc/ABC', LABEL, 15)
 
 
 @edit(4, 16)
@@ -301,14 +415,25 @@ def f004_16(c):
         c.text_in((57, y, 200, y + 16), word, LABEL, SH, align='l')
 
 
+def widen_labels(c, y0, y1, x=55, n=4):
+    """Move the right edge of the left-hand label plates n px into the empty
+    gap before the value fields, where that gap is plain frame."""
+    for y in range(y0, y1):
+        if c.get(x, y) == 2 and all(c.get(x + k, y) == 4 for k in range(1, n + 2)):
+            for k in range(n):
+                c.set(x + k, y, c.get(x - 1, y))
+            c.set(x + n, y, 2)
+
+
 @edit(4, 17)
 def f004_17(c):
     """Story editor, demo entry."""
     guide(c)
     tabstrip(c, 0)
-    for box, word in (((25, 57, 55, 71), 'Far BG'), ((25, 73, 55, 87), 'Near BG'),
+    widen_labels(c, 52, 140)
+    for box, word in (((25, 57, 59, 71), 'Far BG'), ((25, 73, 59, 87), 'Near BG'),
                       ((25, 89, 55, 103), 'Color'), ((65, 89, 95, 103), 'Adjust'),
-                      ((25, 105, 55, 119), 'Fighters'), ((25, 121, 55, 135), 'Message'),
+                      ((25, 105, 59, 119), 'Fighters'), ((25, 121, 59, 135), 'Message'),
                       ((129, 105, 159, 119), 'Type')):
         relabel(c, box, word)
 
@@ -318,15 +443,18 @@ def f004_18(c):
     """Story editor, match entry."""
     guide(c)
     tabstrip(c, 0)
-    for box, word in (((137, 40, 168, 55), 'Foe'), ((25, 57, 55, 71), 'Far BG'),
-                      ((25, 73, 55, 87), 'Near BG'), ((25, 89, 55, 103), 'Color'),
+    for box, word in (((137, 40, 168, 55), 'Foe'), ((25, 89, 55, 103), 'Color'),
                       ((57, 89, 87, 103), 'Adjust'), ((129, 89, 159, 103), 'Mob'),
-                      ((73, 121, 159, 135), 'Recovery after KO')):
+                      ((73, 121, 159, 135), 'Recovery after KO'),
+                      ((89, 57, 159, 71), 'Far BG Motion'), ((89, 73, 159, 87), 'Infinite Scroll')):
         relabel(c, box, word)
-    # these two fill the whole label panel in the proportional font and run
-    # into the value beside it: condensed leaves a gap, as the Japanese has
-    for box, word in (((89, 57, 159, 71), 'Far BG Motion'), ((89, 73, 159, 87), 'Infinite Scroll')):
-        relabel(c, box, word, which='c')
+    # no room to widen these two: a narrower space instead
+    for y0, word, x in ((57, 'Far', 28), (73, 'Near', 25)):
+        c.replace(25, y0, 55, y0 + 14, {12, 1, 15}, 5)
+        w = c.text(x, y0 + 2, word, LABEL, SH)
+        c.text(x + w + 3, y0 + 2, 'BG', LABEL, SH)
+    for box, word in (((25, 105, 55, 119), 'CPU'), ((129, 105, 159, 119), 'BGM')):
+        relabel(c, box, word)
 
 
 @edit(4, 19)
@@ -382,6 +510,27 @@ def original_canvas(f, k):
     raise KeyError((f, k))
 
 
+def cached(comp, data):
+    """comp(data), remembered on disk when KAKUGE_CACHE names a folder. The key
+    covers the data and the compressor's source, so a hit is always the same
+    bytes the compressor would produce."""
+    folder = os.environ.get('KAKUGE_CACHE')
+    if not folder:
+        return comp(data)
+    import hashlib
+    src = open(gamedat.__file__, 'rb').read()
+    key = hashlib.sha1(comp.__name__.encode() + hashlib.sha1(src).digest() + data).hexdigest()
+    path = os.path.join(folder, key)
+    if os.path.exists(path):
+        return open(path, 'rb').read()
+    out = comp(data)
+    os.makedirs(folder, exist_ok=True)
+    with open(path + '.tmp', 'wb') as f:
+        f.write(out)
+    os.replace(path + '.tmp', path)
+    return out
+
+
 def run(gd, table, previews=None):
     """Apply every edit. Returns {file: new stored bytes}."""
     result = {}
@@ -412,10 +561,10 @@ def run(gd, table, previews=None):
             if obj[0] == 'archive':
                 blocks = list(obj[3])
                 for k in changed:
-                    blocks[k] = comp(bytes(obj[2][k]))
+                    blocks[k] = cached(comp, bytes(obj[2][k]))
                 result[f] = gfx.archive_join(obj[1], blocks)
             else:
-                result[f] = comp(bytes(obj[1]))
+                result[f] = cached(comp, bytes(obj[1]))
             if (len(result[f]) + 2047) // 2048 <= sectors:
                 break
     return result

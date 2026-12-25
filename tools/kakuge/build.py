@@ -21,6 +21,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+import asm_moves  # noqa: E402
 import asm_render  # noqa: E402
 import disc  # noqa: E402
 import font  # noqa: E402
@@ -44,8 +45,6 @@ OLD_FONT = (0x80063298, 0x80063598)   # 8x12 caps font, only read by the old ren
 # Strings that are not text for our font, or need control codes.
 # Values are the exact bytes to store (without the terminating NUL).
 TAB = lambda x: bytes([0x10 + x // 16])   # noqa: E731  pen to x (multiple of 16)
-COND = b'\x01'
-NORM = b'\x02'
 MONO = b'\x03'     # monospaced: 8-px cells, as the original font
 
 # printf formats that are not in the script: their fields sit in fixed 8-px cells
@@ -85,18 +84,15 @@ def _cancel_ok(ok):
 
 
 OVERRIDES = {
-    # "%10s%10s": two short move names in two 80-pixel fields, condensed
-    0x800139B4: COND + b'%s' + TAB(80) + b'%s',
-    # "　　%10s": one short move name after a 32-pixel indent
-    0x800139C0: TAB(32) + COND + b'%s',
-    # "未登録　　": empty move slot (also used in the pairs above)
+    # "　　%10s": one move name after a 32-pixel indent
+    0x800139C0: TAB(32) + b'%s',
+    # "未登録　　": empty move slot
     0x800139A8: b'Unregistered',
     0x80013A50: _cancel_ok(True),
     0x80013A74: _cancel_ok(False),
     # memory card save title, drawn by the BIOS: full-width only, 64 bytes max
     0x80014470: fw('Kakuge Yarou Creator:') + b'%16s',
 }
-NOT_IN_SCRIPT = {0x800139B4: 12}   # address -> cap, for overrides of non-script strings
 OVERRIDES.update({a: MONO + f for a, (f, cap) in FORMATS.items()})
 
 
@@ -129,7 +125,6 @@ def measure(bs):
     """Pixel width of one line of stored bytes, as the renderer draws it.
     Printf fields count as: %16s 128 (8 full-width chars), %10s/%s 80, %d 18."""
     x = 0
-    cond = False
     mono = False
     i = 0
     while i < len(bs):
@@ -143,10 +138,6 @@ def measure(bs):
                 continue
         if c == 3:
             mono = True
-        elif c == 1:
-            cond = True
-        elif c == 2:
-            cond = False
         elif 0x10 <= c < 0x20:
             x = (c & 15) * 16
         elif c < 0x20:
@@ -156,7 +147,7 @@ def measure(bs):
             i += 1
         else:
             ch = chr(c)
-            x += 8 if mono else (font.cwidth(ch) + 1) if cond else font.advance(ch)
+            x += 8 if mono else font.advance(ch)
         i += 1
     return x
 
@@ -249,21 +240,19 @@ def load_strings():
 
 
 def split_rows(text, row):
-    """Two rows of `row` pixels in one line: row 2 starts with a tab to x = row.
-    Falls back to the condensed set when the normal one needs three rows."""
-    for pre in (b'', COND):
-        lines = []
-        cur = ''
-        for word in text.split(' '):
-            t = word if not cur else cur + ' ' + word
-            if cur and measure(pre + t.encode()) > row - 2:
-                lines.append(cur)
-                cur = word
-            else:
-                cur = t
-        lines.append(cur)
-        if len(lines) <= 2 and all(measure(pre + x.encode()) <= row - 2 for x in lines):
-            return pre + TAB(row).join(x.encode() for x in lines)
+    """Two rows of `row` pixels in one line: row 2 starts with a tab to x = row."""
+    lines = []
+    cur = ''
+    for word in text.split(' '):
+        t = word if not cur else cur + ' ' + word
+        if cur and measure(t.encode()) > row - 2:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = t
+    lines.append(cur)
+    if len(lines) <= 2 and all(measure(x.encode()) <= row - 2 for x in lines):
+        return TAB(row).join(x.encode() for x in lines)
     return None
 
 
@@ -308,7 +297,7 @@ def prepare(exe, S, problems):
             # screen shows as two 128-px rows, so the second row starts at x 128
             s.mode = ('split', 128)
         elif s.group == 'moves' and s.rec.get('slot') == 10:
-            s.mode = ('cond', 78)
+            s.mode = ('line', asm_moves.FIELD_R[1] - 5)
         else:
             # the Japanese text proves how much room the field really has
             lims = [m[1] for m in modes if m[0] == 'line' and m[1] >= jw]
@@ -328,11 +317,7 @@ def prepare(exe, S, problems):
                 s.bytes = b''
         else:
             s.bytes = s.en.encode('ascii')
-        if s.mode[0] == 'cond':
-            w = measure(COND + s.bytes)
-            if w > s.mode[1]:
-                problems.append('too wide (%d > %d): %s %d %r' % (w, s.mode[1], s.group, s.id, s.en))
-        elif s.mode[0] == 'line' and s.addr not in OVERRIDES:
+        if s.mode[0] == 'line' and s.addr not in OVERRIDES:
             w = measure(s.bytes)
             if w > s.mode[1]:
                 problems.append('too wide (%d > %d): %s %d %r' % (w, s.mode[1], s.group, s.id, s.en))
@@ -388,8 +373,6 @@ def place_text(exe, S, problems):
     sysp = Pool()
     for s in S:
         (sysp if s.addr >= 0x80060000 else main).add(s.addr, s.addr + s.cap)
-    for a, cap in NOT_IN_SCRIPT.items():
-        pass   # stays in place (override is shorter than its cap)
     main.add(*OLD_FONT)
     main.merge()
     sysp.merge()
@@ -416,14 +399,11 @@ def place_text(exe, S, problems):
                 pool.add(cur, x)
                 cur = y
             pool.add(cur, b)
-    # 2. font sets (contiguous 1248 bytes each, 4-aligned)
-    fonts = {}
-    for name in ('n', 'c'):
-        a = main.alloc(1248, align=4)
-        if a is None:
-            problems.append('no room for font set ' + name)
-            return None
-        fonts[name] = a
+    # 2. the font (contiguous 1248 bytes, 4-aligned)
+    fonts = main.alloc(1248, align=4)
+    if fonts is None:
+        problems.append('no room for the font')
+        return None
     # 3. everything else, largest first
     rest = sorted((s for s in S if s.new is None), key=lambda s: -len(s.bytes))
     for s in rest:
@@ -464,10 +444,6 @@ def write_text(exe, S, problems):
         for wa in s.data:
             assert exe.w32(wa) == s.addr
             exe.set32(wa, s.new)
-    for a, bs in OVERRIDES.items():
-        if a in NOT_IN_SCRIPT:
-            assert len(bs) + 1 <= NOT_IN_SCRIPT[a]
-            exe.put(a, bs + bytes(NOT_IN_SCRIPT[a] - len(bs)))
 
 
 # --------------------------------------------------------------------------
@@ -523,13 +499,19 @@ def build(src, dst, report=False):
         sys.exit('\n'.join(problems))
     write_text(exe, S, problems)
     # font + renderer + text boxes
-    exe.put(fonts['n'], font.blob())
-    exe.put(fonts['c'], font.blob(True))
-    code = asm_render.build(fonts['n'], fonts['c'])
+    exe.put(fonts, font.blob())
+    code = asm_render.build(fonts)
     exe.put(asm_render.ORIG, code + bytes(asm_render.ORIG_END - asm_render.ORIG - len(code)))
     m, st = asm_render.build_boxes()
     exe.put(asm_render.MSG, m + bytes(asm_render.MSG_END - asm_render.MSG - len(m)))
     exe.put(asm_render.STORY, st + bytes(asm_render.STORY_END - asm_render.STORY - len(st)))
+
+    # more command slots: editor pages, their sprites and the fight set-up
+    at = {s.addr: s.new for s in S}
+    for a, bs in asm_moves.build(dict(
+            unregistered=at[0x800139A8], command=at[0x80013A18],
+            yarou=at[0x80013A24], super=at[0x80013A38], help=0x80062D5C)):
+        exe.put(a, bs)
 
     # name entry variants are allocated from what is left of the text pool
     def alloc_small(n, _cache={}):
@@ -563,7 +545,7 @@ def leftover_pool(S, fonts):
     p.add(*OLD_FONT)
     p.merge()
     used = sorted([(s.new, s.new + len(s.bytes) + 1) for s in S if s.new and s.new < 0x80060000]
-                  + [(fonts['n'], fonts['n'] + 1248), (fonts['c'], fonts['c'] + 1248)])
+                  + [(fonts, fonts + 1248)])
     q = Pool()
     for a, b in p.spans:
         cur = a

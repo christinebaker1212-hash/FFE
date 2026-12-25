@@ -7,6 +7,7 @@ import os
 import struct
 
 import font
+import icon_font
 import tim
 
 FONTS_DIR = '/usr/share/fonts'
@@ -48,11 +49,11 @@ SMALL = {
 
 def glyph_rows(ch, which):
     """Rows of '#'/'.' for a character in a font: 'p' proportional (12 rows),
-    'c' condensed (12 rows), 's' 3x5 small."""
+    'c' narrow icon lettering (12 rows, badges only), 's' 3x5 small."""
     if which == 's':
         return SMALL[ch]
     if which == 'c':
-        return font.C.get(ch) or font.G[ch]
+        return icon_font.C.get(ch) or font.G[ch]
     return font.G[ch]
 
 
@@ -76,9 +77,7 @@ def badge_width(s, which):
 def text_width(s, which='p'):
     if which == 's':
         return sum(len(SMALL[c][0]) + 1 for c in s) - 1
-    if which == 'c':
-        return sum(font.cwidth(c) + 1 for c in s) - 1
-    return font.text_width(s) - 1
+    return sum(len(glyph_rows(c, which)[0]) + 1 for c in s) - 1
 
 
 class Canvas:
@@ -212,12 +211,9 @@ class Canvas:
 
     def text_in(self, box, s, fg, sh=None, which='p', outline=None, align='c', top=1, clip=None):
         """Centre (or left/right align) s in box=(x0,y0,x1,y1), vertically by
-        its cap height. Falls back to the condensed font when too wide."""
+        its cap height."""
         x0, y0, x1, y1 = box
         w = text_width(s, which)
-        if which == 'p' and w > x1 - x0:
-            which = 'c'
-            w = text_width(s, which)
         if w > x1 - x0:
             raise ValueError('label %r (%d px) does not fit in %r' % (s, w, box))
         caph = 5 if which == 's' else 9

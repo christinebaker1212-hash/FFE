@@ -4,11 +4,10 @@
 
 Draws one line into the 256x16 4bpp buffer at 0x800B6C58 and uploads it with
 LoadImage (RECT x=a1, y=a2, w=64, h=16), exactly like the original.
-- bytes 0x20-0x7F: proportional Latin font; a font set is widths[96] followed by
-  bitmaps[96*12] (see font.blob); FONT_N is the normal set, FONT_C the condensed one.
+- bytes 0x20-0x7F: proportional Latin font: widths[96] followed by bitmaps[96*12]
+  (see font.blob).
   The 12 rows go to buffer rows 2-13, centred in the 16-row line as the kanji were
 - bytes 0x80-0xFF: Shift-JIS pair through the BIOS font (Krom2RawAdd), 16 px advance
-- 0x01 / 0x02: condensed Latin set on / off
 - 0x03: monospaced from here on: each Latin glyph centred in an 8-px cell, as
   the original 8x12 font drew (for printf lines whose fields sit in fixed cells)
 - 0x10-0x1F: move the pen to x = (byte & 15) * 16 (tab stops for columns)
@@ -36,7 +35,7 @@ def lo(a):
     return v - 0x10000 if v & 0x8000 else v
 
 
-def source(font_n, font_c):
+def source(font_n):
     return f"""
 .set noreorder
     addiu $sp, $sp, -0x40
@@ -166,10 +165,6 @@ skip:
     addu $s0, $s0, $s5
 ctrl:
     addiu $s1, $s1, 1
-    addiu $v0, $zero, 1
-    beq $v1, $v0, cond_on
-    addiu $v0, $zero, 2
-    beq $v1, $v0, cond_off
     addiu $v0, $zero, 3
     beq $v1, $v0, mono_on
     sltiu $v0, $v1, 0x10
@@ -177,14 +172,6 @@ ctrl:
     andi $v0, $v1, 15
     b next
     sll $s0, $v0, 4
-cond_on:
-    lui $s7, {hi(font_c)}
-    b next
-    addiu $s7, $s7, {lo(font_c)}
-cond_off:
-    lui $s7, {hi(font_n)}
-    b next
-    addiu $s7, $s7, {lo(font_n)}
 mono_on:
     addiu $v0, $zero, 1
     b next
@@ -218,8 +205,8 @@ def assemble(src, addr):
     return bytes(enc)
 
 
-def build(font_n, font_c):
-    code = assemble(source(font_n, font_c), ORIG)
+def build(font_n):
+    code = assemble(source(font_n), ORIG)
     assert ORIG + len(code) <= ORIG_END, hex(len(code))
     assert not load_hazards(code, ORIG), load_hazards(code, ORIG)
     return code
