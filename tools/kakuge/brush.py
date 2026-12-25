@@ -1,10 +1,10 @@
-"""Brush lettering for the story title cards (開幕 終劇 警告 完).
+"""Brush lettering for the story title cards (開幕 終劇 警告 完) and the red
+words on the school stage's discs (学芸会).
 
-The words are kept in cards/*.png as 1-bit drawings at four times the size of
-the card. They were set in Knewave, a bold brush typeface by Tyler Finck (SIL
+The words are kept in cards/*.png as 1-bit drawings at four times their size. They were set in Knewave, a bold brush typeface by Tyler Finck (SIL
 Open Font License 1.1), stretched to the height of the original kanji:
 
-    python3 tools/kakuge/brush.py Knewave.ttf      (redraws the four files)
+    python3 tools/kakuge/brush.py Knewave.ttf      (redraws the files)
 """
 import os
 import sys
@@ -15,16 +15,19 @@ S = 4
 HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards')
 WORDS = {143: ('Opening', 292, 122), 144: ('Finale', 280, 118), 145: ('WARNING', 304, 104),
          146: ('The End', 292, 106)}
+DISCS = ['SCHOOL', 'ARTS', 'SHOW']         # 40 px high at their natural width
 
 
 def draw(font):
     os.makedirs(HERE, exist_ok=True)
-    for n, (word, w, h) in WORDS.items():
-        f = ImageFont.truetype(font, 600)
+    f = ImageFont.truetype(font, 600)
+    for n, (word, w, h) in [*WORDS.items(), *((d, (d, 0, 40)) for d in DISCS)]:
         im = Image.new('L', (6000, 1600), 0)
         ImageDraw.Draw(im).text((200, 200), word, font=f, fill=255)
-        im = im.crop(im.getbbox()).resize((w * S, h * S), Image.LANCZOS)
-        im.point(lambda v: 255 * (v > 127)).convert('1').save('%s/%d.png' % (HERE, n), optimize=True)
+        im = im.crop(im.getbbox())
+        w = w or im.size[0] * h // im.size[1]
+        im = im.resize((w * S, h * S), Image.LANCZOS)
+        im.point(lambda v: 255 * (v > 127)).convert('1').save('%s/%s.png' % (HERE, n), optimize=True)
 
 
 def put(c, n, ramp, w, h):

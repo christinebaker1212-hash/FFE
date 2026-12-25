@@ -1086,7 +1086,7 @@ def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
     import signs
     p = signs.Painter(c)
     bold = gfx.find_ttf('Inter-ExtraBold.otf')
-    black = gfx.find_ttf('Inter-Black.otf')
+    import brush
     # the grey strip: dark lettering out, black lettering in
     for (x0, y0, x1, y1), word in strip:
         box = [(x, y) for y in range(y0, y1) for x in range(x0, x1) if p.opaque(x, y)]
@@ -1097,10 +1097,10 @@ def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
         p.text(word, bold, round(13 * scale), ((x0 + x1) / 2, (y0 + y1) / 2 + 0.5),
                (20, 16, 28), sx=0.86, max_w=x1 - x0 - 3, max_h=y1 - y0 - 3)
     # the discs: red kanji out, red English in (in front of the strip, behind
-    # the trees). One letter height for all three, the largest at which
-    # SCHOOL fits condensed; the shorter words are condensed less.
+    # the trees). SCHOOL is as tall as fits condensed; the shorter
+    # words are a little taller.
     def width(w, size, sx):
-        return signs.Painter.render(w, black, size, sx, rim=1, rim_w=0.7)[0].shape[1]
+        return signs.Painter.render(w, brush.HERE + '/%s.png' % w, size, sx, rim=1, rim_w=0.7)[0].shape[1]
     # the part of each disc the trees leave visible, across the letter band
     vis = []
     for (cx, cy, r), _ in discs:
@@ -1110,13 +1110,15 @@ def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
         vis.append(((min(xs) + max(xs) + 1) / 2, max(xs) - min(xs) + 1))
     room = [w - 4 for _, w in vis]
     size = 40
-    while any(width(w, size, 0.62) > m for (_, w), m in zip(discs, room)):
+    while any(width(w, size, 0.56) > m for (_, w), m in zip(discs, room)):
         size -= 1
     for k, ((cx, cy, r), word) in enumerate(discs):
         cx, cy, r = cx * scale, cy * scale, r * scale
-        sx = 0.62
-        while sx < 0.9 and width(word, size, sx + 0.04) <= room[k] - 6:
-            sx += 0.04
+        big, sx = size, 0.56
+        while big < 1.4 * size and width(word, big + 1, 0.7) <= room[k] - 4:
+            big += 1
+        while sx < 0.86 and width(word, big, sx + 0.02) <= room[k] - 4:
+            sx += 0.02
         area = [q for q in signs.disc_pixels(cx, cy, r - 1) if p.opaque(*q)]
         red = {q for q in signs.disc_pixels(cx, cy, r + 2) if p.opaque(*q) and _is_reddish(p.rgb(*q))}
         inner = set(signs.disc_pixels(cx, cy, r - 3))
@@ -1126,7 +1128,7 @@ def school_banner(c, discs=GAKUGEIKAI, strip=STRIP_043, scale=1.0):
                    and _lum(p.rgb(*q)) >= 140]
         p.inpaint(holes, samples, deg=2, seed=k + 7, grain=0.5)
         ok = set(signs.disc_pixels(cx, cy, r - 2.5))
-        p.text(word, black, size, (vis[k][0], cy + 0.5), ((214, 28, 4), (168, 0, 0)),
+        p.text(word, brush.HERE + '/%s.png' % word, big, (vis[k][0], cy + 0.5), ((214, 28, 4), (168, 0, 0)),
                rim=(118, 10, 4), rim_w=0.7, sx=sx, rough=0.18, seed=k,
                allowed=lambda x, y: (x, y) in ok and not _is_green(p.rgb(x, y)),
                max_w=room[k], max_h=2 * r - 8)

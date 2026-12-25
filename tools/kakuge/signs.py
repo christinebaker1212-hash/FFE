@@ -151,6 +151,10 @@ class Painter:
     @staticmethod
     def render(s, font, size, sx=1.0, angle=0.0, shear=0.0, rim=None, rim_w=1.0,
                rough=0.0, seed=1, spacing=0, rise=0.0):
+        if font.endswith('.png'):               # a ready drawing: size = its height
+            im = Image.open(font).convert('L')
+            im = im.resize((round(im.size[0] * size * S / im.size[1]), size * S), Image.LANCZOS)
+            return Painter._finish(im, sx, angle, shear, rim, rim_w, rough, seed, rise)
         f = ImageFont.truetype(font, size * S)
         lines = s.split('\n')
         lh = int(size * S * 1.15)
@@ -163,6 +167,10 @@ class Painter:
             for ch in t:
                 d.text((x, 8 * S + k * lh), ch, font=f, fill=255)
                 x += f.getlength(ch) + spacing * S
+        return Painter._finish(im, sx, angle, shear, rim, rim_w, rough, seed, rise)
+
+    @staticmethod
+    def _finish(im, sx, angle, shear, rim, rim_w, rough, seed, rise):
         im = im.crop(im.getbbox())
         if sx != 1.0:
             im = im.resize((max(1, int(im.size[0] * sx)), im.size[1]), Image.LANCZOS)
