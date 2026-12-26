@@ -10,7 +10,7 @@ from font_en import N, C
 from font_small import S
 TABLE = 0xfb40c; COUNT = 383
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../script/rta/gfx/')
-TILES = [0, 2, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 71, 127, 130, 137, 143, 150, 163, 169, 181, 188, 204, 206, 219, 227, 235, 237, 257, 258, 288, 291, 296, 306, 311, 339, 340, 341, 350, 354, 357, 360, 364, 379]
+TILES = [0, 2, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 70, 71, 127, 130, 137, 143, 150, 163, 169, 181, 188, 204, 206, 219, 227, 235, 237, 257, 258, 288, 291, 296, 306, 311, 339, 340, 341, 350, 354, 357, 360, 364, 379]
 PALS = [1, 3, 72, 128, 131, 138, 151, 164, 182, 207, 220, 228, 236, 238, 241, 259, 325, 342, 351, 358, 361, 365, 380]
 class Res:
     def __init__(s, R): s.R = R; s.t = {}
@@ -24,7 +24,7 @@ class Res:
 def sets(m):
     """tile sets and palettes a layout is shown with"""
     r = lambda *a: any(x <= m <= y for x, y in a)
-    if r((73, 96)): return [0, 71], [1, 72]
+    if r((73, 96)): return [0, 71 if m == 96 else 70], [1, 72]
     if m == 129: return [0, 127], [1, 128]
     if m in (381, 382): return [0, 379], [1, 380]
     if m in (366, 367): return [0, 364], [1, 365]
@@ -101,6 +101,7 @@ def apply(R, JP, at, end, lzcomp, err):
             if sets(mm)[0][-1] == sets(m)[0][-1] or m in (132, 133, 134, 135): common.update(clean(mm))
         blank += [e for e, n in common.most_common(120) if e not in blank and n >= 8]
         blank = [e for e in blank if where(m, e & 0x3ff)[0] is not None and (len(set(tile(e, m))) <= 5 or e & 0x3ff == 0)]; assert blank, m
+        if m == 77: blank = [e for e in blank if e not in Q.map(80)[2]]     # crowns
         pix = lambda e: [col(e, v) for v in tile(e, m)]
         bpix = {e: pix(e) for e in blank}
         for _, x0, y0, lw, lh, st, text, ln in ls:
@@ -130,7 +131,7 @@ def apply(R, JP, at, end, lzcomp, err):
         W, H = lw * 8, lh * 8; img = [[near(bg[x0 + x // 8, y0 + y // 8][y % 8 * 8 + x % 8]) if (x0 + x // 8, y0 + y // 8) in bg else 0 for x in range(W)] for y in range(H)]
         k = st[0]; dx = int((re.findall(r'\+(\d+)', st) or [0])[0]); o = k in 'TS'
         pts = None
-        for f in {'s': (S,), 'S': (S,), 't': (N, C), 'T': (N, C), 'B': (bold(N), bold(C)), 'M': (bold(N), bold(C), N), 'D': (LOGO(),)}[k]:
+        for f in {'s': (S,), 'S': (S,), 't': (N, C), 'T': (N, C), 'B': (bold(N), bold(C)), 'M': (bold(N), bold(C), N), 'D': (LOGO(),)}[k][-('n' in st):]:
             q, n = lay(text, f) if k != 'D' else ([(x, y, 0) for x, y in f[text]], max(x for x, y in f[text]) + 1)
             if n + 2 * (k not in 'st') <= W - dx or pts is None: pts, n0 = q, n
             if n + 2 * (k not in 'st') <= W - dx: break
@@ -209,12 +210,12 @@ def apply(R, JP, at, end, lzcomp, err):
                     hit = (t, n); used.add((t, n))
                 made[t, d] = hit
             u, n = made[t, d]; c[y * w + x] = bank << 12 | Q.tiles(u)[1] + n
-    keyboard(R, Q, tile, free, used)
-    if short: err.append(('no room for label tiles', dict(short)))
-    print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
     def store(b):
         nonlocal at
         a = at; at = at + len(b) + 3 & ~3; assert at <= end and set(R[a:at]) <= {255}; R[a:a + len(b)] = b; return a + 0x08000000
+    keyboard(R, Q, tile, free, used); wordtables(R, Q, free, used, err, store)
+    if short: err.append(('no room for label tiles', dict(short)))
+    print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
     for t in {t for t, n in used} | ({306} if any(t == 311 for t, n in used) else set()):
         d, b, z = Q.tiles(t); struct.pack_into('<I', R, TABLE + 8 * t, store(lzcomp(bytes(d)) if z else struct.pack('<I', len(d)) + d))
     for m, (w, h, c) in newmap.items(): struct.pack_into('<I', R, TABLE + 8 * m, store(struct.pack('<BBH%dH' % len(c), w, h, 0, *c)))
@@ -237,11 +238,38 @@ def keyboard(R, Q, tile, free, used):
             elif q in made: t = made[q]
             else: t = made[q] = pool.pop(0); d[(t - b) * 32:(t - b) * 32 + 32] = q; used.add((339, t - b))
             struct.pack_into('<H', R, 0x12d004 + 8 * i + 2 * c, t)
+# words the code places tile by tile: (tile set, ink, background tile or colour, own tiles, blank cell, [(tables, cells, text)]); cells 0: pointer, new list ended by 0
+WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Normal'), ((0x12a634,), 5, 'Dead'), ((0x12a640,), 5, 'Paralyzed'), ((0x12a64c,), 5, 'Poison'), ((0x12a658,), 5, 'Critical')]),
+         (71, 1, 0x201, (*range(0x380, 0x399),), 0x201, [((0x12c1b4,), 7, 'Game'), ((0x12c1c4,), 7, 'Sample'), ((0x12c1d4,), 7, 'Maker'), ((0x12c1e4,), 7, 'Tutorial'), ((0x12c1f4,), 7, 'Can save')]),
+         (379, 2, -1, (*range(0x30a, 0x313), *range(0x316, 0x31b)), 0x201, [((0x110b44, 0x110cbc, 0x110910), 7, 'Save Point'), ((0x110b5a, 0x110cd2, 0x110926), 4, 'User'), ((0x110b64, 0x110cdc, 0x110930), 4, 'Sample'), ((0x110b6e, 0x110ce6, 0x11093a), 4, 'Maker')]),
+         (311, 2, -1, (*range(0x3e9, 0x3f5),), 0x201, [((0x124870 + 4 * i,), -4, t) for i, t in enumerate(('None', 'Yes', '', 'Normal', 'Fast', 'Slow'))]),
+         (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Movement', 'Event', 'Other Events', 'Screen', 'Screen Change', 'Sound'))])]
+def wordtables(R, Q, free, used, err, store):
+    for s, ink, back, pool, blank, rows in WORDS:
+        d, b, z = Q.tiles(s); pool = list(pool); made = {}
+        bg = [d[(back - b) * 32 + j // 2] >> 4 * (j & 1) & 15 for j in range(64)] if back > 0 else [-back] * 64
+        for at, cells, text in rows:
+            A, n = lay(text, S) if text else ([], 0); A = {(x + (s != 258), y) for x, y, _ in A}; n += s != 258; cs = []
+            for c in range(abs(cells) or (n + 7) // 8):
+                if not any(c * 8 <= x < c * 8 + 8 for x, y in A): cs.append(blank); continue
+                px = [ink if (c * 8 + x, y) in A else bg[y * 8 + x] for y in range(8) for x in range(8)]; q = bytes(px[k] | px[k + 1] << 4 for k in range(0, 64, 2))
+                if q not in made:
+                    if pool: made[q] = pool.pop(0)
+                    elif free.get(s): made[q] = b + free[s].pop()
+                    else: err.append(('no tile for', text, s, 0)); made[q] = blank
+                    t = made[q] - b; d[t * 32:t * 32 + 32] = q; used.add((s, t))
+                cs.append(made[q])
+            if n > 8 * len(cs): err.append(('word tiles', text, n, 8 * len(cs)))
+            for a in at:
+                if cells > 0:
+                    struct.pack_into('<%dH' % cells, R, a, *(cs if a != 0x110910 and a != 0x110926 and a != 0x110930 and a != 0x11093a else (0 if t == blank else t - 0x20a for t in cs)))
+                else: struct.pack_into('<I', R, a, store(struct.pack('<%dH' % (len(cs) + 1), *cs, 0)))
+    if struct.unpack_from('<H', R, 0x98472)[0] == 0x2303: struct.pack_into('<H', R, 0x98472, 0x2304)
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
-SPARE = {71: [(0x2a0, 0x2aa), (0x2ed, 0x2f2), (0x380, 0x398), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
-         311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3e9, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
+SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
+         311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3f5, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
          150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
-LIMIT = {71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
+LIMIT = {70: 0x400, 71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
 line = lambda q, m: q is not None and (sum(q) < 45 or q[0] > 24 if m <= 96 else q[2] < 16 or sum(q) < 58)
 def bold(f):
     q = {c: (t, tuple(''.join('#' if a == '#' or b == '#' else '.' for a, b in zip(r + '.', '.' + r)) for r in rows)) for c, (t, rows) in f.items()}
