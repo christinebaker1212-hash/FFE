@@ -1,0 +1,1085 @@
+# English for the sample game "Jewel Keeper" (script/rta/jewel.json), names and messages 00-09
+title00b6 Jewel Keeper
+author00bf Enterbrain
+hero00f4 Hero
+hero0121 Marlene
+hero014b Ellips
+hero0178 McFarn
+hero01b3 Bitemaru
+hero01c6 Gato
+hero01d8 Godo
+hero01eb King
+class01f9 Warrior
+class0206 Martial Artist
+class0214 Sorcerer
+class0222 Hard Stuff
+class0230 Super Tough
+class0240 Stamina King
+class0251 Strongarm
+class025f All-rounder
+class026f Knight
+class027d Princess
+class028b Priest
+class0299 Magician
+class02aa Ninja Dog
+class02b8 Thief
+class02c6 Small Fry
+monster02d5 Soldier Ant
+monster02ef K-1 Frog
+monster0308 Power Snake
+monster0321 Sleepshroom
+monster033b Venom Scorpion
+monster0354 Hunter Bird
+monster036d Dino Fighter
+monster0387 Green Slime
+monster03a3 Ghost
+monster03bf Bomb Ball
+monster03db Panic Bat
+monster03f7 Killer Bee
+monster0410 Treant
+monster0428 Sonic Wolf
+monster0441 Power Bear
+monster0458 Gold Face
+monster0474 Petit Slime
+monster048c Heavy Cancer
+monster04a8 Succubus
+monster04c6 Confuse Clam
+monster04e0 Platinum Face
+monster04fc Killer Mantis
+monster0518 Orphan Bee
+monster0534 Mandragora
+monster0550 Mageshroom
+monster0570 Blind Butterfly
+monster058b Unicorn
+monster05aa Puppet Villager
+monster05c6 Pegasus
+monster05e6 Harpy
+monster0602 Wyvern
+monster061b Sylph
+monster0634 Manticore
+monster064d Zombie
+monster0664 Skeleton
+monster067d Dragon Zombie
+monster0698 Great Ghost
+monster06b6 Vampire Bat
+monster06d4 Werewolf
+monster06e7 Laughing Pot
+monster0702 Angry Box
+monster071f Vampire
+monster0740 Vampire
+monster0761 Reaper
+monster077b Mummy
+monster0796 Hydra
+monster07b1 Grave Golem
+monster07d2 Minotaur
+monster07ea Killer Fish
+monster0804 Flutter Jelly
+monster081f Octopus
+monster083c Dead Shark
+monster0855 Serpent
+monster086c Double Mantis
+monster0888 Karate Bear
+monster08a1 Shaman
+monster08c0 Troll
+monster08d7 Shadow Man
+monster08f7 Cerberus
+monster0910 Salamander
+monster092c Gargoyle
+monster0947 Gorgon
+monster0965 Demon
+monster097f Love Goddess
+monster09a2 Magic Beast
+monster09c4 Niphitopheles
+monster09ee Satakichi
+monster0a0a Satakichi
+monster0a28 Niphito
+skill0a48 Sanctus
+skill0a58 Stigma
+skill0a67 Stigmata
+skill0a78 Apocalypse
+skill0a88 Splash
+skill0a98 Ice Rain
+skill0aa8 Ice Storm
+skill0ab9 Whirlwind
+skill0ac8 Wind Sickle
+skill0ad7 Great Tornado
+skill0ae7 Maelstrom
+skill0af9 Ghost Fire
+skill0b06 Heat Haze
+skill0b14 Phantom Fire
+skill0b24 Flame Frenzy
+skill0b36 Darkness
+skill0b45 Nightmare
+skill0b54 Possession
+skill0b64 Sabbat
+skill0b71 Drain Magic
+skill0b83 Bloodsuck
+skill0b91 Bloodsuck
+skill0b9f Big Off-tone
+skill0bb1 Mass Hysteria
+skill0bc2 Hushaby
+skill0bd2 Screen
+skill0be1 Death Sentence
+skill0bf3 Healing
+skill0c02 Great Heal
+skill0c13 Miracle Heal
+skill0c24 Heal Storm
+skill0c35 Refresh
+skill0c43 Resurrection
+skill0c52 Power Boost
+skill0c63 Shield Storm
+skill0c75 Talisman
+skill0c84 Dispower
+skill0c94 Dishield
+skill0ca4 Antitalisman
+skill0cb6 Defaultize
+skill0cc5 Double Damage
+skill0cd4 Double Cast
+skill0ce3 Body Barrier
+skill0cf1 Soul Barrier
+skill0cff Return
+skill0d0a Paralyze Touch
+skill0d19 Black Mist
+skill0d28 Brain Hammer
+skill0d3a Brainstorm
+skill0d4c Stone Glare
+skill0d5e Call of Sleep
+skill0d70 Eerie Lullaby
+skill0d84 Vacuum Slash
+skill0d95 Sandstorm
+skill0da4 Fireball
+skill0db2 Hot Breath
+skill0dc2 Mirage Flame
+skill0dd3 Fireball Attack
+skill0de6 Flame of Rage
+skill0df5 Fire Breath
+skill0e05 Scorching Fire
+skill0e17 Sea of Flames
+skill0e28 Freezing Breath
+skill0e39 Ice Blade
+skill0e48 Ice Shower
+skill0e57 Swift Attack
+skill0e63 Escape
+skill0e6f Nullify All
+skill0e7d Finishing Blow
+skill0e8f Poison Sting
+skill0ea1 Tingle Shock
+skill0eb3 Self-destruct
+skill0ebf Power Charge
+skill0ecb Berserk
+skill0ed9 Steel Guard
+skill0eea Revive
+item0ef4 Travel Staff
+item0f04 Mace
+item0f12 Mystic Staff
+item0f25 Bronze Sword
+item0f37 Sorcerer's Staff
+item0f49 Ice Staff
+item0f59 Morning Star
+item0f6c Magic Mace
+item0f7f Iron Sword
+item0f8f Dark Staff
+item0f9f Judgment Staff
+item0fb0 Steel Sword
+item0fc0 Iron Claw
+item0fce Knight Sword
+item0fdf Vampire Sword
+item0ff1 Holy Lance Holibad
+item1002 Lovey-dovey Sword
+item1013 Cleric's Hat
+item1026 Leather Hat
+item1037 Travel Hat
+item1048 Bronze Helmet
+item105a Fur Hood
+item106e Magic Hood
+item1081 Iron Helmet
+item1091 Dark Hood
+item10a3 Steel Helmet
+item10b3 Chicken Comb
+item10c6 Holy Helmet
+item10d8 Blond Wig
+item10eb Knight Helm
+item10fc Penguin Helm
+item110d Silk Robe
+item111e Cleric's Clothes
+item1130 Leather Armor
+item1141 Travel Clothes
+item1151 Bronze Armor
+item1163 Winter Clothes
+item1175 Sorcerer's Robe
+item1188 Iron Armor
+item1198 Dark Robe
+item11aa Leotard
+item11ba Steel Armor
+item11ca Penguin Coat
+item11dc Holy Armor
+item11ee Flashy Dress
+item1201 Knight Armor
+item1213 Chicken Armor
+item1224 Leather Shield
+item1234 Bronze Shield
+item1246 Iron Shield
+item1256 Wing Shield
+item1269 Steel Shield
+item1279 Holy Shield
+item128b Knight Shield
+item129d Golem Shield
+item12af Knight Ring
+item12c0 Speed Ring
+item12d1 Pegasus Ring
+item12e1 Headband
+item12f2 Travel Charm
+item1303 Dosamui Ring
+item1314 Holy Cross
+item1329 Magic Ring
+item133a Magic Ribbon
+item134c Medicinal Herb
+item135a Antidote Herb
+item1369 Dosamui Nut
+item137e Cure-all
+item138d Fine Herb
+item13a0 Full-heal Herb
+item13b0 Soul Medicine
+item13bd Power Meat
+item13ca Stamina Meat
+item13d9 Guard Meat
+item13e7 Speed Meat
+item13f6 Wisdom Meat
+item1405 Magic Meat
+item1414 Life Meat
+item1421 Mystery Meat
+item142f Pegasus Wings
+item143d Night Wings
+item1449 Penguin Wings
+item1457 Chicken Wings
+item1465 Wood Fragment
+item1471 Ship Letter
+item147e Spirit's Jewel
+item148d Madonna's Jewel
+item149c Holy Child's Jewel
+item14ab Beak Shovel
+item14b9 Chicken King
+item14c5 Key
+item14cd Key Ring
+item14d7 World Map
+keyword180b King
+keyword1812 Boss
+keyword1819 Brick
+keyword1820 Penpen
+keyword1827 penguin
+keyword182e Village Chief
+keyword1835 Aaah.........
+keyword183d Uuuh.........
+keyword1845 chicken
+keyword184c vampire
+keyword1855 villager
+keyword185c Patrick
+keyword1864 Etwas
+keyword186c Jewel
+keyword1873 Margarita
+keyword187c Flying Tavern
+keyword1885 airship
+keyword188e Niphito
+keyword1895 Keh keh keh!
+keyword189b demon god
+keyword18a2 gem
+keyword18a9 devil
+keyword18b0 princess
+map18cc Fuyukuru
+map191c Great Pit of Inga
+map19f7 Sugofuka
+map1ad5 Spirit's Hollow
+map1b0c Sturm
+map1bd3 Tomb of St. Yonk
+map1cb6 Demon Mountain
+map1d5b Altgrinne
+map1d7e Grinbaum
+map1e18 Halbroi
+map1e93 Dosamui
+map1eef Puhohho
+map1f1e Salningen
+map1f4f Seeleden
+map1fdc Tipp
+map2029 Roroborough
+map2086 Haydn
+map20f1 Nabanana
+map215c Yarobakka
+map21c9 Penguin Village
+map21eb Tosacan Kingdom
+map220e Altgrinne
+# messages
+00.01 "I'm just a humble priest\who happened to be passing by."
+00.02 "Oh! What's this?!\A dead body, in a place like this!!"
+00.03 "...I mean, come on! I taught you\how, didn't I? Resurrection!"|"Gimme a break already.\Go on, resurrect 'em. Thanks!"
+00.04 "You who never touch the hot tide\of blood beneath soft skin..."|"Oh, my brother,\you must not die."
+00.05 "...Or rather, you people\die way too much!"
+00.06 {B03} learned the special\skill <Resurrection>!
+00.07 "Oh, my brother, you must not\die. Thanks in advance!"
+00.08 "... ..."
+00.0b {B01}: It's no use!\It won't even budge!
+00.0c The pendant {B01} is carrying\began to shine!|Hold up the pendant?
+00.0d {B01} got the\{D97}!
+00.0e {B01} handed over the\{D97}.|"Oh! This is without a doubt the\{D97}!"|"Keeeh, keh, keh!!"
+00.0f {F68}: Aw, don't be like\that! I said I was sorry, didn't I?
+00.10 "Cluck-a-cluck!"
+00.11 "Cluckaaa!\Buck-buck, cluckaaa!"
+00.12 "Neiiigh..."
+00.13 "Cluck-buck-buuuck!\Buh-gawk!"
+00.14 Everyone has a beautiful {B31}\inside their heart...|This is the story of a young man\who made his {B31} shine...
+00.15 The door is locked...
+00.16 The {B31} glows dully...\|Take the {B31}?
+00.17 The door opened!
+00.18 Several hours later...
+00.19 The key doesn't fit!!
+00.1a It's just an ordinary corpse.
+01.01 {B04}: Can you see it?\|{B04}: That is the volcanic\island they call Demon Mountain.
+01.02 {B01}: So that's where\{B02} is...?!
+01.03 {B04}: But that island is\ringed by sheer cliffs...|{B04}: It is impossible to\get near it by ship...
+01.04 {B01}: No...\No waaay!
+01.12 {B03}: But there's some way\to do it, isn't there?
+01.13 {B03}: {B04}...\|{B03}: I think I'm finally\starting to figure you out.|{B03}: If you keep putting\on airs like that...|{B03}: ...you'll be called to\the next world before you're any use!
+01.14 {B04}: Ho ho ho!\Well, you got me there!|{B04}: It is like trying to\grasp a cloud, but...|{B04}: ...with a ship that\flies, we could get to {1032}.
+01.15 {B03}: Oh, that's right!\In the town of {1014}...|{B03}: ...that wing-crazy old\guy at that {B25} place!
+01.16 {B01}: A flying ship, huh!\All riiight!|{B01}: Hang in there,\{B02}!|{B01}: I'll save you,\no matter what!
+03.01 {B02}: Ah...! Over there!
+03.02 {B02}: Papa!
+03.03 {B09}: Oh! Ohhhhh...!
+03.04 {B09}: {B02}!\Can it really be you, {B02}?!
+03.05 {B09}: Oh, oh!\It has been far too long!
+03.06 {B02}: Papaaa!
+03.07 {B09}: In the short while I was\away, you've grown lovelier still!|{B09}: Your late mother was a\beauty, too, but you surpass her!|{B09}: Truly, it pays to live\a long life!
+03.08 {B02}: Oh, Papa, really!\|{B02}: You always were a\smooth talker.
+03.09 {B02}: There's no doubt about it,\this is the real Papa!
+03.0a {B02}: ...Wait, this is no time\to be talking about that!
+03.0b {B09}: Mmm... I know.|{B09}: Those {B33}s are after\the {B23} of the royal palace.
+03.0c {B02}: I'm sorry, Papa...\They already took it...
+03.0d {B09}: ... ...\Wh-Whaaaaat?!!
+03.0e {B09}: According to legend...\|{B09}: ...long ago, when Sonne,\angel of light, fought {B22}...
+03.0f {B09}: ...she sealed the powers\of the {B30} in three {B31}s.|{B09}: And that {B23} is\one of them.|{B09}: Those {B33}s mean to\gather the three {B23}s...|{B09}: ...and bring the\{B30} {B22} back to life.
+03.10 {B02}: What happens if the\{B30} is revived?
+03.11 {B09}: Mmm...
+03.12 {B09}: To tell the truth, I don't\really know, either.|{B09}: I don't know, but I am\sure it would be something awful!
+03.13 {B01}: Your Majesty! It's all\my fault!|{B01}: That's why... I'm going\to stop them, no matter what!
+03.14 {B09}: ...\Hmm? And who are you, again?
+03.15 {B02}: It's {B01}! The only\son of {B21}, Captain of the Knights!
+03.16 {B09}: Oh... Ohhh! It's been\ages! Are you keeping well?
+03.17 {B02}: ...
+03.18 {B02}: Anyway, we have to protect\the other two {B23}s!|{B02}: We have to protect this\world with our own hands!
+03.19 {B01}: Yeah!
+03.1a {B03}: That's right!\Let's do it!
+03.1b {B09}: Splendid!\|{B09}: Well said!\That's my daughter!|{B09}: Someday you shall make\a fine queen to rule our land!
+03.1c {B09}: And if you intend to\fight...|{B09}: ...then I, the king,\shall fight at your side!
+03.1d {B09}: We set out! I'll teach\those {B33}s a thing or two!
+03.1e {B24}: Your Majesty!\What shall I do...?
+03.1f {B09}: Oh! Of course!\Of course!
+03.20 {B09}: {B24}!\I shall set you free at once!
+03.21 {B09}: You there! Hurry and\smash down this door!
+03.22 {B02}: Papa! Just what is your\relationship with this woman?
+03.23 {B09}: Mmm...\|{B09}: Well, how shall I put it...\I was shut in here a long time...|{B09}: ...and my only comfort was\talking with {B24} here.
+03.24 {B24}: Your Majesty!\How can you say that?|{B24}: It was you who gave\me courage, Your Majesty!
+03.25 {B09}: No, no, {B24},\that is not so!|{B09}: If you had not been here,\why, I would have...
+03.26 {B24}: Oh, Your Majesty!\I don't deserve such kind words!
+03.27 {B02}: And after you said you'd\never forget poor Mama...
+03.28 {B02}: Unbelievable!\Men! They're all the same!
+03.29 {B09}: Well, that is how it is.\I'm afraid I must stay here.|{B09}: I cannot leave\{B24} here all alone.|{B09}: Forgive me, but I leave\the world in your hands!
+03.2a {B02}: Do whatever you want!
+03.2b {B02}: I was worried for nothing!\I'm going home!!
+03.2c {B01}: Whoa, whoa!\Hold on a minute!|{B01}: What about the {B23}s?\What about the world?
+03.2d {B02}: Shut up!
+03.2e {B02}: What are you all\dawdling for? We're leaving!
+03.2f The {B09} joined the party!
+05.01 "This is the sea of trees they\call {1019}."|"But as you can see, a landslide's\blocked the way in."
+05.02 "Whoa! {D91}!\You've got some rare stuff!"|"Come to think of it, the {B10} of\the {B25} in {1014}..."|"...was looking for those!"
+05.03 "Well, the landslide's cleared up,\so I'll go home and sleep..."
+05.04 There's a button on the\pedestal...\|Press it?
+06.01 {B01}: Looks like nobody's\here...
+06.02 {B02}: It looks like no one's\here...
+06.03 {B03}: Looks like there's not\a soul here...
+06.04 {B04}: We should be safe here\for now.
+06.06 {B04}: My name is {B04},\the Heat Haze.
+06.07 {B04}: To prevent the revival of\the evil {B30}...|{B04}: ...I wander the land.
+06.08 {B01}: So... about what we were\talking about before...
+06.09 {B04}: You there. Where did you\come from?
+06.0a "Well, I come from the town of\{1020}, just ahead."|"From what I can see,\you good travelers..."|"...must be quite skilled in battle,\I would say..."
+06.0b {B01}: Aw, shucks,\we're not that good...
+06.0c "That is why I have a favor to ask\of you..."|"Could you please save our town?"
+06.0d {B03}: You mean that town just\now? But how?
+06.0e "Yes. At the edge of town, there is\a strange tower."|"The toxic waves that come\from it..."|"...are controlling all the\townspeople..."
+06.0f {B04}: ...And have you proof to\back up this story?|{B04}: For that matter, why are\you alone unharmed?
+06.10 "W-Well, that's..."
+06.11 {B02}: Don't be so hard on him,\the poor man.
+06.12 {B03}: Do you have any grounds\for doubting him?
+06.13 {B04}: ...A hunch.
+06.14 {B01}: That's all...?
+06.15 {B04}: ...Ahem.\Well, no matter.|{B04}: You are free to decide\which of us you believe.|{B04}: If you say you will go,\I shall not force you to stay.|{B04}: I, too, am only human...
+06.16 {B04}: ...and am not all-knowing\and all-powerful...
+06.17 {B04}: I simply follow my own\hunches...|{B04}: I shall wait here for\you to return.
+06.18 {B01}: B-Big trouble!\M-M-{B02} is...!!
+06.19 {B03}: What is it?\You're so noisy!
+06.1a {B01}: {B02}'s been\kidnapped by {F68}!!
+06.1b {B03}: Whaaaaat?!
+06.1c {B04}: And?\What did he say?
+06.1d {B01}: That if we want her back,\we should come and get her...
+06.1e {B03}: Come and get her...?\...Where?
+06.1f {B01}: Um, I dunno...
+06.20 {B04}: Hmm...\|{B04}: {F68} most likely\means...|{B04}: ...the place where the\third {B23} is.|{B04}: Their goal is to revive\the {B30} {B22}...
+06.21 {B04}: ...and for that, they must\have all three {B23}s.|{B04}: {+B33}s cannot get a\{B23} guarded by the seal...|{B04}: ...of Sonne by their own\power, so he took a hostage...|{B04}: ...to exchange for the\{B23}, no doubt.
+06.22 {B03}: You...\You sure know a lot about it.|{B03}: Don't tell me...\You know where the third...|{B03}: ...{B23} is, too,\don't you?
+06.23 {B04}: From what I have heard, it's\an old castle northeast of here...
+06.24 {B01}: Then if we go there...|{B01}: ...we can save {B02}!
+06.25 {B04}: No, wait!\|{B04}: They say that castle is\now a {B19} den...|{B04}: ...or so I have heard.\It is dangerous to go near it.
+06.27 {B01}: Who cares about that?!\I'm going!!
+06.28 {B04}: Fool! That is just what\{F68} wants!
+06.29 {B01}: But there's no other way\to save the {B34}!
+06.2a {B04}: Hmmm...\|{B04}: ...It cannot be helped.\|{B04}: In return, you must\take me with you.
+06.2b {B04}: Heeey!\{B05}, you're on!
+06.2c {B05}: Woof, woof!
+06.2d {B04}: This is {B05}.\He's a clever dog...|{B04}: ...trained as a ninja\dog. Let us take him along, too.
+06.2e {B05}: Awoooo!
+06.2f {B04}: By the way...\Where is your ship?
+06.30 {B03}: Huh?\We don't have one of those.
+06.31 {B04}: What?!\Now that is a problem...|{B04}: Without a ship, we cannot\even get close to the castle.
+06.32 {B01}: Whaaat?! Why didn't you\say so sooner?!
+06.38 {B03}: Now, now, {B01},\don't blow your top.|{B03}: In love and adventure,\haste is forbidden.|{B03}: Don't worry. The seal of\Sonne will protect the {B23}...|{B03}: ...for us, so relax.
+06.39 {B01}: No, it's {B02} that\I'm worried about...
+06.3a {B03}: Come on, quit muttering\and let's go!
+06.3b {B01}: ...Go?\Go where?
+06.3c {B03}: Let me see...\|{B03}: For now, all we can do is\look around here...|{B03}: ...for some way to get\ourselves a ship.
+06.3d {B04}: It's best to go around\patiently asking people.
+06.3e {B03}: Well then, shall we?\Come on, {B01}, let's go!
+06.3f {B05}: Whiiine...
+06.42 {B04}: The {B30} {B22} wraps\all things in darkness.|{B04}: Should {B22} be\revived...|{B04}: ...terror, hatred, and war\will cover this world.|{B04}: ...And the three {B23}s...
+06.43 {B04}: ...are the sacred {B31}s\that sealed away the powers...|{B04}: ...of the {B30} {B22}.
+06.44 {B03}: So if {F68} is\{F74}'s familiar...|{B03}: ...then {F74},\the arch{B33}...|{B03}: ...is plotting to revive\the {B30}, and they're in the cave...|{B03}: ...at {1032}. Is the\{B34} there, too...?
+06.45 {B04}: Mm-hmm.\There can be no doubt.
+06.46 {B04}: If this {B23} falls into\the hands of the {B33}s...|{B04}: ...this world will be\destroyed...|{B04}: Even so, do you say you\will go? To {1032}?!
+06.47 {B03}: Well, it's not like I\actually want to go...|{B03}: And what about you?\You're going, aren't you?
+06.4c {B05}: Woof!
+06.4d {B01}: ...So\|{B01}: Where is it?\This Demon Mountain place.
+06.4e {B21}: ...Hey, wait a second!\What about my story?!|{B21}: What happened to the great\adventure of the knight {B21}...|{B21}: ...who set out all alone\to slay the dragon?!
+06.4f That is...\...another story.
+06.50 {B04} and {B05}\joined the party!
+07.02 {F68}: You're late!\Finally made it, huh? Keh keh keh!
+07.03 {F68}: ...\...Ahem.
+07.04 {F68}: Thank you sooo much for\taking out that pesky {B19}!|{F68}: Sonne's barrier's gone,\too! Aw, good work, everybody!
+07.05 {B01}: Where's {B02}?!!
+07.06 {F68}: Worried? {B29}\|{F68}: Here ya go!
+07.07 {B01}: {B02}!\Are you all right?!!
+07.08 {F68}: And here's another one!\There!
+07.09 "Graaaaaaah!!!"
+07.0a {B02}: Eeeeeek!!
+07.0b {F68}: Now then! Get me that\{B23} over there!|{F68}: Hurry up, or I'll feed\the {B34} to this guy!
+07.0c {B01}: Ngh...!\Damn you! You {B33}!
+07.0d {B04}: You fool!\Stop!!
+07.0e {B04}: You cannot say you do not\know what will happen...|{B04}: ...if you give a {B23}\to the {B33}s!|{B04}: Think it over carefully!!
+07.0f {B04}: Halt!\{B01}!!|{B04}: You must not go\any further!
+07.10 {B01}: Urgh...!
+07.11 {B04}: Fool! Don't make me use\any more spells!
+07.12 {B02}: Stop it!\{B01}!|{B02}: You'll die!!
+07.13 {B01}: I won't stop...\...even if it kills me!
+07.14 {B01}: Either I'm gonna die...\...or the world's gonna end...|{B01}: ...and if I don't have\long to live either way...|{B01}: ...I'll say it while\I can... Heh heh heh...
+07.15 {B01}: Hey, {B02}...\You asked me a while ago...|{B01}: ...why I was trying to save\the world, right...?|{B01}: The answer...\...is simple...|{B01}: You're a {B34}, and\I'm just your servant's son...
+07.16 {B02}: ... ...!!
+07.17 {B01}: Things being like this, we\can forget about getting married...|{B01}: ...but you, at least, I\want you to live...|{B01}: Even if I die, and the\world is destroyed...|{B01}: ...you, at least...\...you've got to live...
+07.18 {B03}: Sniff... Hic...\Sob! Snort!|{B03}: Ohhh, for heaven's sake!\What a touching story!|{B03}: {B04}! You heard him!\What do you have to say?!
+07.19 {B04}: Unfortunately, this old\man is hard of hearing.|{B04}: But I cannot fire off\any more magic...|{B04}: It seems I have caught\your foolishness...|{B04}: Folly... That, too, is the\truth of being human.
+07.1a {B04}: So even an old fogy like\me is human after all...|{B04}: Whatever happens after\this, let it happen!!
+07.1b {B01} got the\{D99}!
+07.1d {F68}: Now, then!\I'll take that {B23}!
+07.1e {B01}: Let go of\{B02}!
+07.1f {F68}: Sure thing!
+07.20 {F68}: Hee hee hee! At last,\I've got all three!
+07.21 {B05} got the\{D99}!
+07.22 {B05}: Woof!
+07.23 {B04}: Ohhh!!\Well done, {B05}!
+07.24 {F68}: Grrrrrr...!\|{F68}: Why... you...\...stupid muuuutt!!|{F68}: Behemoth, beast of magic!\Eat these guys aliiive!!
+07.26 {F68}: Damn it, damn it, damn it,\damn iiiiiit!
+07.27 {B02}: Gasp...!\Where am I?! What is this place?
+07.28 {B01}: {B02}!!\You're awake!
+07.29 {B01}: Are you all right? You'd\better stay lying down...
+07.2a {B02}: {B01}!\Thank goodness! You're safe!
+07.2b {B01}: Ha ha ha.\Hey, that's my line!
+07.2c {B01}: I'm so glad...\...that you're safe!
+07.2d {B02}: {B01}...
+07.2e {B01}: ... ...
+07.2f {B02}: ... ...
+07.30 {B04}: Ohhh, for...!\This is so frustrating!|{B04}: Now's when you grab her\and hold her tight! Sheesh!
+07.31 {B03}: She's a {B34}, you know.\A prin-cess!
+07.32 {B04}: {B03}, you don't\understand a thing!|{B04}: Love is invincible!
+07.34 {B01}: Is that it?
+07.35 {B03}: It sure...\...looks suspicious.
+07.36 {B01}: Let's check it out.
+07.37 "Aaaaaaaah!!"
+07.38 {F68}: Hey!\"Aaah" yourself!|{F68}: Keh keh keh! So it's\you guys agaaain.|{F68}: You're good in a fight,\but man, are you stupid!|{F68}: Well, thanks to you,\I got the second {B23}! ♪
+07.39 {F68}: See yaaa!
+07.3a {B01}: Grrr...\That jerk! He'll pay for this!
+07.3b {B02}: What are we going to do,\{B01}...?
+07.3c {B03}: ...I know! Let's go back\to that cave from before!|{B03}: I'm sure that old man will\give us some good advice!|{B03}: Come on!\{B01}, let's go!
+07.3d {B02}: {B01}, wait!
+07.3e {B01}: What is it?
+07.41 {B02}: Um, {B01}...\What made you want to...|{B02}: ...save this country?
+07.42 {B01}: Huh?
+07.43 {B02}: ...Is it because I'm...\...you know... its {B34}?
+07.44 {B01}: I-It's not for the likes\of you!|{B01}: I just can't stand being\fooled by {F68}...|{B01}: ...all the time, that's all!
+07.45 {B02}: Heh... Hee hee...\That's just like you, {B01}.
+07.46 {F68}: Keh keh keh! You two sure\look cozy!
+07.47 {B01}: {F68}!!
+07.48 {F68}: Keh keh keh! Alone in a\place like this... Oooh, naughty!
+07.49 {B01}: You!\What are you doing here?!
+07.4a {F68}: Just came to get something\preeecious that I forgot!
+07.4b {B01}: Wh-What?!
+07.4c {F68}: Keh keh keh! Your weak spot\is reeeal easy to see!|{F68}: If you want to save your\precious {B34}, come and get her!
+07.4d {B02}: Eeeeeek!!\{B01}!!
+07.4e {B01}: {B02}!!
+07.4f {B01}: B-Big trouble!
+07.51 {B01}: You're right.\Let's hurry!
+07.52 {+B19}: You barge into my\castle with muddy feet...
+07.53 {+B19}: You foolish humans, who\disturb my sleep!
+07.54 {+B19}: You shall not leave here\alive!
+07.55 {+B19}: You shall pay for that\sin with your own lifeblood!
+07.56 The pendant {B01} is carrying\began to shine!|{B01} held up the pendant\toward the seal!
+07.57 {F68}: They're fighting each\other! {B29} Go! Go!
+07.58 {B01}: Unless I save the world\and become a hero or something...|{B01}: ...I don't think I'll ever\get to marry you.
+07.59 {B01}: I want you to become\a great queen!!
+07.5a {B01}: That's why...\...That's why I...
+07.5c {F68}: Tricking a devil?!\What outrageous people!!|{F68}: Just for that, I'll do\this to you one more time!!
+07.5d {B02}: Ah...!!
+07.5e {F68}: Listen up, you guys!\Don't mess with a {B33}!!|{F68}: This little lady gets\traded for the {B23}!
+07.5f {B01}: {B02}!!!
+07.60 {B01}: Mar...\...le... ne...
+07.61 {+B19}: Bwa ha ha ha ha!!\|{+B19}: You thought to defeat me\with equipment like that?|{+B19}: What a joke!\Bwa ha ha ha ha!!
+08.01 Saint Yonk\lies here...|...together with the legendary\lance Holibad.
+08.02 Please enter a name.
+09.01 {B02}: Eeeeeek!!
+09.02 {B02}: Heeelp!!
+09.03 {B04}: Mm!
+09.04 {B03}: Look, over there!
+09.05 {B01}: {B02}!\You're safe!
+09.06 {B04}: ...What is it,\{B05}?
+09.07 {B05}: Grrrr...\Woof! Woof!
+09.08 {B01}: Wh...\What are you doing, {B04}?!
+09.09 {B03}: Wait!
+09.0a {B02}: Gyaaah!
+09.0b {F68}: Damn! You guys always\have to get in my way!|{F68}: I can't stand that dog!|{F68}: You ruined all my fun!
+09.0c {F68}: But hey, not bad!\You made it all the way here!|{F68}: Take your time and enjoy\your stay! Keh keh keh keh keh!
+09.0d {B03}: Is he inviting us in...?
+09.0e {B01}: Whatever happens, I'm\not turning back!
+09.0f {B04}: Quite right. Now we can\only go forward!
+09.10 {B01}: {B02}!
+09.11 {B02}: ... ...
+09.12 {B04}: The soul-stealing art!
+09.13 {F68}: Took you guys looong\enough!|{F68}: I got so tired of waiting,\my wings grew longer!
+09.14 {F68}: Your precious {B34} is\right here!|{F68}: This time she's the real\thing, don't worry! Keh keh keh!|{F68}: ...So, did you bring\the you-know-what?
+09.15 {B01}: Yeah.\It's right here!|{B01}: Now give {B02}\back!
+09.16 {F68}: Hey, hey, in this kind of\deal, you hand it over first, right?
+09.17 {B01}: No way!\{B02} comes first!
+09.18 {F68}: C'mon, man... What do you\think a devil is, anyway?
+09.19 {B01}: I don't care if you're a\{B33} or God himself!|{B01}: Just give {B02} back\right nooow!!
+09.1a {F68}: ...
+09.1b {F68}: Awawawawa...!
+09.1c {F68}: L-Lord... {B28}!
+09.1d {B28}: What is taking you so long,\{F68}, my boy?!
+09.1e {F68}: Y-Y-Yes, sir!
+09.1f {B28}: Give that little girl back\to them this instant...|{B28}: ...and have them trade you\the third {B23}!
+09.20 {F68}: Y-Y-Yes, sir!\B-But...|{F68}: She's our precious\hostage...
+09.21 {B28}: Hostage??\Ha ha ha!|{B28}: Don't need one,\don't need one!|{B28}: It's because you fuss over\such petty little things...|{B28}: ...that you'll never become\an arch{B33}!
+09.22 {B28}: The world will be destroyed\soon anyway.|{B28}: If they meet their doom\never knowing happiness...|{B28}: ...they'll never understand\the true terror of doom, will they?
+09.23 {B28}: Take her, she's a steal!\|{B28}: But with this, our promise\has been kept!|{B28}: Now, humans!\Hand over the {B23}!
+09.24 {B01}: You bastards!\What did you do to {B02}?!
+09.25 {F68}: Keh keh keh! You know what!\I pulled out her soul!
+09.26 {B01}: Then give her soul back,\too!
+09.27 {B28}: Don't ask for too much!\You mere human!
+09.28 {F68}: Yeah, that's right!\|{F68}: Give her soul back?\Noooo way!
+09.29 {B01}: Damn it! You {B33}s!\I'll never forgive you!!
+09.2a {B04}: Let us go!\{B03}! {B05}!
+09.2b {B03}: When it comes to slaying\{B33}s, you need a priest!
+09.2c {B05}: Awoooooo!
+09.2d {F68}: That does it! I'll shove\my hand up your asses...|{F68}: ...every one of you, and\rip out your hearts, souls and all!
+09.2e {B28}: Bwa ha ha ha!
+09.2f {F68}: N-No way... A {B33},\losing to humans...
+09.30 {B28}: Gn... Gnnn...\Nwooooooh!!
+09.31 {B28}: Old {B33}s never die,\they just fade away...|{B28}: Someday, we shall appear\once more...
+09.32 {B04}: Mm...! The cave is\collapsing!
+09.33 {B03}: {B01}! Take care of\{B02}!|{B03}: I'll gather the {B23}s!
+09.34 {B04}: Everyone, get out!
+09.35 {B05}: Woof! Woof! Woof! Woof!
+# English for the sample game "Jewel Keeper" (script/rta/jewel.json), messages 12-15
+12.01 {B07}: We've got nothin' to do\with the {B34}.|{B07}: We don't wanna die yet, so\we're stayin' here in jail.|{B07}: You take care out there!
+12.02 {B03}: Mind if I\tag along with you?
+12.03 {B01}: Of course not!
+12.04 {B03}: I've lived a pretty\rotten life up to now...|{B03}: ...but for the first time\ever, I feel like God told me...|{B03}: ...to do something:\to go with you.
+12.05 {B07}: So long, you bastards!\Take care, {+B34}!
+12.06 {B06}: What's wrong?\|{B06}: Are you cryin', big bro...?
+12.07 {B07}: Sniffle...\What a beautiful story! Damn it!
+12.08 {B03}: So now we're vile\criminals...|{B03}: ...who've abducted\the {B34}.
+12.09 {B02}: You're exaggerating.
+12.0a {B01}: No,\she's not!
+12.0b {B03}: Ho ho ho!
+12.0c {B02}: Ah ha ha!
+12.0d {B01}: Ah ha ha ha!
+12.0e {B01}: ...So? What did you want\to talk to me about?
+12.0f {B02}: ...\Actually, it's about Papa...
+12.10 {+B34} {B02} told them that\her father, the king...|...seemed like a completely\different person.|She had wanted to make sure of it.\She had noticed the change...|...that had come over her\father, the king...
+13.01 "You saw him, right?\That was {B01}..."|"He's the only son of the royal\knight, Sir Patrick."
+13.02 "I heard. The poor thing...\|They've sentenced him to death."
+13.03 "They say they nabbed him sneaking\into the {B34}'s bedroom."
+13.04 "What a dope."
+13.05 "Still, though...\|Surely they needn't go so far as\to execute him..."
+13.06 "You said it. I hear the {B34}\and {B01}..."|"...have been friends since they\were little."
+13.07 "Is it the {B09}'s age? He's been\awfully strict lately."|"He used to be so cheerful and fun\and happy-go-lucky..."
+13.08 "Next thing you know, they might be\executing us, too..."
+13.09 "This is {1006},\the town below the royal palace."
+13.0a "They say somebody's kidnapped\{+B34} {B02}!"
+13.0d "This is the gate of the royal\palaaace!\|The {B09} is seeing no one!\Begooone!"
+13.0e "Why did the {B09} order Sir\{B21} to slay a dragon...?"|"I mean, are there even such things\as dragons?"|"It's a funny story, if you ask me."
+13.0f "Shhh!\Don't talk to me!"|"This is the home of the family of\the knight {B21}..."|"I'm keeping watch in case that\idiot son of his shows up."
+13.10 "Care for some fine drinks and\a meal?"|"We have soft beds ready for you,\too!"
+13.11 "They say the seal of Sonne\protects us from {B33}s."
+13.12 "Have you ever heard of the\legendary weapons?"
+13.13 "I see. Then I've nothing more to\tell you."
+13.14 "The most famous one of all must be\the holy lance, Holibad."|"The legendary Saint Yonk is said\to have used it to slay a fiend."|"There's also Tempest, the wind\god's demon blade..."|"...and Gefrieren, the cursed blade\of cruelty. Those are famous, too."
+13.15 "This is the manor of House\Lasagna.\|A noble family that has produced\royal knights for generations..."
+13.16 "Oh my! Young master!\If it isn't the young master!"|"You're safe!\Welcome home!"
+13.18 "I'm afraid the head of the house,\Master {B21}, is away..."|"...on a long journey."
+13.19 "No matter what anyone says...\|...we believe the young master's\innocent!"
+13.1a Basil: Cough, cough...\Who is it...?|Basil: Oh! {B01}!\Is it really you, {B01}?!|Basil: Thank goodness you came\back! I'm so happy!
+13.1b Basil: Cough, cough...\It's rare for us to have guests.|Basil: My son and grandson have\been as good as banished.|Basil: There's no one left in this\House Lasagna but this old man.
+13.1c Basil: {B21} must have fallen\out of the king's favor.|Basil: He was too strong and far\too popular...|Basil: Telling him to slay a dragon\was as good as telling him to die.|Basil: And now they've even come\for you, his son...
+13.1d "How the old master must be\suffering..."|"It breaks my heart to think\of it."
+13.1e "I can't say this too loudly...\|...but there's something wrong with\the {B09} lately!"|"I believe in House Lasagna,\and I respect them, too."
+13.1f "Is it true {+B34} {B02}\was kidnapped?"
+13.20 "What?! The one who kidnapped the\{B34} is that Sir {B21}'s son?"
+13.21 "The {B34} gets kidnapped, and\the {B09} doesn't even..."|"...do anything about it?\Isn't that a little strange?"
+13.22 "The noble House Lasagna's had one\disaster after another lately."|"I guess that's what they mean by\\"what goes up must come down.\""
+13.23 "The {B09}'s been shut up in the\castle, and I haven't seen him..."|"...for ages. It feels like something\bad is going to happen. I'm scared."
+13.24 "I heard a rumor...\|...that somewhere in this world,\there's a flightless bird..."|"...they call a {B14}!"
+13.25 "Look, it's Sir {B21}'s\idiot son..."|"They were going to execute him, so\he got desperate..."|"...and of all people, he kidnapped\the {B34} and ran, they say."|"They should have just hurried up\and executed him."
+13.26 "There were rumors he wasn't really\Sir {B21}'s own child...\|They say he was left on the\doorstep of the manor."
+13.27 "I came to see the royal palace,\but the mood in town's not good."|"It seems a bit dangerous...\Maybe I should hurry home..."
+13.28 "It's the real {B09}!"
+13.29 "It's the new queen!"
+13.2a "It's the {B34}!"
+13.2b And so the young man who was\nearly executed, {B01}...|...saved the one he loved, and\saved the world while he was at it.|After that, {B01} and {+B34}\{B02} lived happily...|...ever after. And that's the end\of the tale!
+14.02 "I hear the ship anchored at the\pier is up for sale."
+14.03 "Where'd you come from?\Got any interesting stories?"
+14.04 "If you're going to travel, nothing\beats a ship!\|The land is crawling with\monsters!"
+14.05 "Hey there, young sir!\Tired from your voyage?"|"How about loosening up with some\fine liquor?"
+14.06 "Welcome to {1007},\the city of water!"
+14.07 "Oh, I haven't seen you before.\Are you a traveler?"
+14.08 "I see. You must be tired.\Stay the night!"
+14.09 "They say the ship to {1006}\won't be leaving for a while."
+14.0a "The sea?"
+14.0b "Someday, I want to get my hands on\a ship of my own, too!"
+14.0c "I wanna go to other countries!"
+14.0d "I've got my hands full loading and\unloading cargo..."|"The ship will leave once that's\all taken care of."
+14.0e Paulo: Won't somebody buy my\ship from me...?
+14.0f "Let's see... If you want to know\who's the wisest in this town..."|"...that'd be the old twins, Keen\and Gean!"
+14.10 "They say that fellow over there,\Don Paulo, wants to sell a ship."|"If only I had the money, I'd\buy it myself."
+14.11 "The north wind goes whoosh, whoosh!\♪ Winter's coming, coming! ♪"|"It comes blowing through\{1011} Cave! ♪"
+14.12 "My, what a lovely couple. Do have\your wedding at our church!"
+14.13 "The god of good fortune has no\hair on the back of his head."|"Once he's passed by, it's too late\to turn around and grab him."
+14.14 "According to legend, a lance called\{D19}..."|"...is the strongest weapon\in the world."
+14.15 "Clang, clang, clang!\Strike while the iron is hot!"
+14.16 From {1006}\To {1006}
+14.17 It's vast\It's huge
+14.18 "Do you want to see my grandpas?\They're at home."
+14.19 Keen: There are three {B23}s\in this world.|Keen: The {D97}\is in the hands of the king.|Keen: The {D98}\is in the hands of the people.|Keen: The {D99}\is in the hands of a wanderer...
+14.1a Keen: My, my, I haven't the\foggiest what it means.
+14.1b Gean: The three {B23}s are a\sign of peace in this world.|Gean: If they were ever to fall\into the hands of {B33}s...|Gean: ...the {B30} {B22}\would revive, and this world...|Gean: ...would become hell.\My, if that's true, it's scary!
+14.1c Hana: The strongest, coolest man was\a knight named {B21}.|Hana: But he went off on a journey\on the {B09}'s orders.|Hana: Something about slaying a\dragon... I feel like I'll...|Hana: ...never see him again.
+14.1d "Rumor has it that if you head\north until the land ends..."|"...you'll come to a cave called\{1011} Cave."
+14.1e "Drink your drink, but don't let it\drink you! Right?! Hic!"|"Drink's the broom that sweeps your\tears away! Right?! Hic!"
+14.1f "This tavern's so cheerful, it's\easy for girls to come in, too."
+14.21 "Are you going to the tavern across\the way? You are, aren't you?!"
+14.22 "That young punk staying at the\inn!"|"He goes on about how he's some\famous magician's pupil..."|"...but he's just making things up to\pick up girls!"
+14.23 "I'm in love with a dancer named\Hana, but..."|"...she's crazy about some knight\called {B21}..."|"...who came here ages ago.\Aaagh! I can't take it anymore!"
+14.24 "They say that somewhere in this\world, there's a flying ship!"
+14.28 "I'm a pupil of that famous\magician, {B04} the Heat Haze."|"My master was terribly worried\that something dreadful..."|"...is about to happen in this\world."|"I was told to go to {1038} and\make sure the {B23}..."
+14.29 "...is safe, but..."|"Man, I must be amazing to be\given such an important mission!"
+14.2a "{B04} the Heat Haze?\The great master of fire magic?"|"The super-duper famous {B04}?\That {B04}?"
+14.2b "They say those who wish to make a\name as a knight all head north."|"{1011} Cave leads through to the\other side..."|"...and beyond it lies a den of\monsters called the {1015}..."
+14.2c "Here we go! Party coming in!"
+14.30 Paulo: Hm...? What's this?|{B01} handed over the\{D96}.|Paulo: Oh! This letter...!
+14.31 Paulo: Mm-hmm...\I see, I see...
+14.32 Paulo: So then, you must be\{B01}!|Paulo: In that case, I'll gladly\give you my ship.
+14.33 Paulo: She's a fine ship!\Use her to your heart's content!
+14.34 "They say somebody stole the\legendary {B23} from the palace."|"This is bad...\|What am I going to tell Master\{B04}?"|"Anyway, I have to get back to\the master!"
+14.35 "They say there's an old castle up\north called {1023}stein..."|"...and that a {B19} boss has\moved in there."
+15.05 "This is {1014}.\The far, far north..."
+15.06 "They say the item shop's daughter\has gone missing! How awful!"|"It's too scary for a woman to walk\around alone now!"
+15.07 "Welcome! ♪ Whatever else you lack,\get your carriages here!"|"Would you like a carriage,\too, perhaps?"|"That will be\<2000G>! ♪"
+15.08 "How is it?\Is your carriage a smooth ride?"
+15.09 "Traveler, did you know?\|They say far to the south lies a\forest as vast as the sea..."|"...called the sea of trees."
+15.0a "It's a horsie!\It's so cool!!"
+15.0b "Wow, wow!\I want a carriage, too!"
+15.0c "Grrrrr! Woof, woof!"
+15.0d "There are so many monsters lately.\It's scary, isn't it?"
+15.0e "I came all this way to see my\brother in {1017}..."|"...but the bridge is out, so I'm\stuck here. Just my luck."
+15.0f "What?! The bridge is fixed?!\|Then I'll be off to {1017}\right away!"
+15.10 "I hear the pupil of some famous\magician came here."|"Rumor has it the magician lives\past the sea of trees."
+15.11 "Bah! As if a ship could fly in the\sky! Load of rubbish!"
+15.12 "Hey, mister! Don't you say bad\things about the {B25}'s {B10}!"
+15.13 "Before you drop dead on the road,\have a drink and warm up!"
+15.17 "I ended up picking up this\awfully high-and-mighty chicken."|"Just what is that chicken,\anyway...?"
+15.18 {B10}: Wings, wings, wings! ♪\If only I had all the wings! ♪|{B10}: Hm?\|{B10}: Who the heck are you?\You got some business with me?
+15.19 {B10}: Sorry, but the only thing\I've got business with is wings!
+15.1a {B10}: I see...\Ahh, if I only had the wings...
+15.33 "Hey, welcome!\This is the {B25}!"|"Our {B10}'s been down in the\dumps lately, and we're worried."
+15.34 "Yaaawn, I'm bored.\And the {B10}'s like that..."
+15.35 "He may not look it, but our {B10}'s\a born-and-bred {B27} builder!"|"...Not that he's ever actually\built one, even once."|"It's just a rich man's hobby. Cut\him some slack, will ya?"
+15.36 "Hey, hey, {B10}!\Tell me the story of the wings!"
+15.37 "M-My daughter!\Sh-She hasn't come home!"|"M-{B24}!\Wh-Where are you?!!"
+15.39 "My grandchild went to pick herbs\near the great pit to the west..."|"...and hasn't come back since.\The whole family's worried sick."
+15.3b "Waaaah! Big sis!\Come baaack!"
+15.3c "Heeey!\Anyone home?"|"That's funny. I can hear something\inside."
+15.3d "The weapons of a cold country are\in a class of their own!"
+15.3e "Say, did you hear?\The item shop's daughter!"|"Would you believe it?! They say\she's hooked up with the {B09}!"
+15.3f "Hey, listen to this!\|Over by the item shop just now, I\saw a man who looked just like..."|"...the {B09}... What?!\That was the real {B09}?!"|"Then I've got to go and see him!"
+15.40 "Wow! I ended up having a chat\with the {B09}!"|"He's such a playful man,\I was amazed!"
+15.43 {B10}: Hm? Th...\Those are {D91}!?|{B10}: Y-You...\Where did you get those?!|{B10}: Hmmm... All right!\I'll let you in on a big secret.
+15.44 {B10}: There are five sets of\wings in this world!|{B10}: With those wings, we can\build a ship that flies!|{B10}: I'll be holding on to\these!
+15.45 "Hey, welcome!\This is the {B25}!"|"I dunno what happened, but the\{B10}'s got his spirit back!"
+15.46 "The {B10}'s gone and got all\peppy on us, damn it all!"
+15.49 "A-A-A man?!\|Th-Th-The {B09}?!"
+15.4a "Thank you for saving my\grandchild."|"To think she'd go pick herbs and\come back with a husband..."|"That girl's really something!"
+15.4b "Big sis came back!\Yay! Yay!"
+15.4c "This man called the {B09}'s been\minding the shop."|"It's kinda hard to buy anything!"
+15.4d Margarita: The {B09} is dashing\even when he's minding the shop...
+15.55 {B09}: Oh, it's you! You were a\great help the other day.|{B09}: My, running a shop\is quite fun!|{B09}: I shall stay here a while\and do a roaring trade! Wa ha ha!
+15.59 {B10}: If you find any other\wings, bring 'em here!|{B10}: There are five sets of\wings in all. I'm counting on you!|{B10}: All right!\Things are gettin' busy now!
+15.5c "What? You wanna know about the\five sets of wings?"|"That's a famous story about\building {B27}s!"|"Pegasus, chicken, penguin..."|"And there was some weird one\called \"night\" or something."
+15.5d "A long, long time ago,\{B10} said it."|"What an {B27} needs is love,\he said. Love!"
+15.5e "That {B09} fellow hasn't got a\clue about business."
+15.5f "Big sis always plays with the\{B09}..."|"...and never ever plays with me!\That's so boring!"
+15.60 {B09}: At ease!\This is the item shop!|{B09}: ...Oh, what's this?\It's only you.|{B09}: Business is booming!\Buy as you please!
+15.62 "Tch! What's so great about horses?!\Dogs are way smarter!"
+15.63 "I am a king!\The king of the {1031}!"|"Hm? What's this?\You understand my words?"
+15.64 "Oh! What a thing to happen!\How wonderful!"
+15.65 "You say no,\but you do understand me!"
+15.66 "Mmm... Ahem. I am the king\of the {1031}!"|"Tosaca Kokeko the 28th!\|Far to the south lies my land,\the {1031}."|"Would you help me return there?"
+15.67 "My guards have all been eaten,\you see..."|"Of course, you shall be suitably\rewarded!"
+15.68 "Oh! Really?\Then I am counting on you!"
+15.69 "Don't say that!\Come now, how about it?"
+15.6a "Ow, ow, ow...\That chicken went wild on me."|"I guess he can tell that he's\gonna get eaten."|"Plus, he's noisy in the morning\with all that clucking..."|"Maybe I should just give him\to somebody."
+15.6c "Phew. Thanks to you, it's finally\quiet around here."
+15.6d {B10}: Oh! You brought 'em!\{D94}, huh?|{B10}: Good, good!\Keep collectin' 'em like that!
+15.6e {B10}: Oh! You brought 'em!\{D93}, huh?|{B10}: Good, good!\Keep collectin' 'em like that!
+15.6f {B10}: Oh! You brought 'em!\{D92}, huh?|{B10}: Good, good!\Keep collectin' 'em like that!
+15.70 "Huh? The {D101}?\|Ga ha ha ha!\That chicken's a king?"|"Wa ha ha ha!\What are you talkin' about?"
+15.71 {B10}: Whoa! You brought 'em!\Now we've got 'em all!|{B10}: Huh? There's only four?\|{B10}: You numbskull!\We've already got 'em all!
+15.72 {B10}: The last ones are the\wings of love!|{B10}: I dunno who it is you're\smitten with, but behind you...|{B10}: ...I can see a splendid\pair of wings of love...|{B10}: ...that yearn for your\sweetheart! Gah! Look what you made me say!
+15.73 {B10}: All right, you lot!\First big job in ages!|{B10}: Follow me, all of ya!
+15.74 "Yes, Boss!"
+15.75 {B10}: Phew... It's finished!\The {B27}'s out front.|{B10}: Since you showed me such\splendid wings of love...|{B10}: ...that {B27}'s a present\for you and your girl!
+15.77 {B10}: How's the {B27}?\Is she a smooth ride?|{B10}: She's my masterpiece!\Take good care of her!
+15.78 "Hey, welcome!\This is the {B25}..."|"Oh! You're the one we've heard of,\with the wings of love!"
+15.79 "Take good care of our\{B27}, you hear?"
+15.7a "I get it! The last wings were the\wings of love!"
+15.7b "Hey, hey, big boy!\Who do you like?"
+15.7c "Well, I never! That man really\was the {B09}!"|"My grandchild, a queen...\Oh, Lord have mercy, Lord have mercy!"
+15.7d "Um, ummm, you know what?\Big sis..."|"...got to be the queen!"
+15.80 "Hm? What was that other one\again?"|"The opposite of night is...\...morning? Just kidding! Wa ha ha!"
+15.82 "How about it?\Won't you help me?"
+15.83 Got the <{D101}>!
+15.84 Buy\Don't Buy
+15.85 "Thank you, come again!\|I'll leave the carriage outside\town. Take good care of it!"
+15.86 "You don't have enough money!"
+15.87 "What?!\But it's such a good deal!"
+# English for the sample game "Jewel Keeper" (script/rta/jewel.json), messages 16-26
+16.01 "This here is the village of\{1017}."
+16.04 "Traveler, how about a nice,\delicious drink?"
+16.05 "Are you a traveler? Then I'll tell\you something good."|"In a place called {1021} lives\an amazing magician!"
+16.08 "Man, this tavern is just full of\cute girls!"
+16.0a "The wings of a flightless bird...\|...are filled with its longing for\the sky!"
+16.0b "A monkey built a bridge? Who'd\believe a cock-and-bull story\like that?"|"Still, thanks to that, I got to\see my brother."|"Here's a little something to say\thanks. Go on, take it."|Got the <{D76}>!
+16.0c "Thanks!\You were a big help."
+16.0d "I couldn't believe my eyes!\A monkey, building a bridge!"
+16.0e "Go south through the sea of trees\and you'll reach {1020}."|"There's said to be a tower-like\ruin at the edge of town."
+16.0f "They say {1020} once had an altar\where the Madonna was worshipped."|"But now it seems everything has\been forgotten."
+16.11 "Whiiine... Whiiine..."
+16.12 "Isn't there something out there\that lets you talk to animals?"|"Then I'd understand what this\little guy is saying, too..."
+16.13 "They say there's a village full of\{B14}s somewhere, woof!"|"If there were a village full of\dogs, I'd love to go there, woof!"
+16.39 "Ahh, there's nothing like\a young man!"
+16.3a "Have you ever met that magician\they say lives in the south?"
+16.3b "Huh? He's an old man?!\Awww, how boring."
+16.3c {B04}: What was that?!\Honestly, girls these days!
+16.3d "I'd love to meet him! They say\he's an amazingly handsome man!"
+16.3e {B04}: Heh heh heh...\Oh, I'm not all that...
+16.3f "What gives me energy for work is\men! M-E-N! ♥"
+16.40 "I'm gonna be an amaaazing woman\when I grow up!"|"Hee hee! Hey, mister, do you wanna\go out with me?"
+16.41 "The second floor's an inn. If you\want a rest, go up there."
+16.42 "Nonsense! I may be old, but I'm\young at heart!"|"I won't lose to you youngsters\yet!"
+16.43 "He's so laaate!\What's big bro doing?"
+17.01 {B11}: Oh, customers?\That's unusual.|{B11}: That monkey over there is\the Bridge-Building Monkey.|{B11}: Give him a {D95},\and he'll go build a bridge.
+17.02 Taro: Ook-ook-eee!\Bridge, bridge!
+17.0b Taro: Ook-ook-eee!\{D95}! Eee-eee!|Hand over the\{D95}?
+17.14 {B11}: What do you think of the\Bridge-Building Monkey?!|{B11}: Oh! It looks like he's\finished the bridge already!|{B11}: I wonder where he built it\this time...
+17.19 "O lost lamb, I shall bestow my\blessing upon thee."
+17.1d "He's a wonder, this priest.\|They say he can cure any and every\ailment there is!"
+17.1e "There was finally a bridge to the\next island!"|"Looks like the monkey made himself\useful for once and built it."
+17.20 "Where is the king of Tosaca?!\{+B09}! {*B09}!!"
+17.21 "Thank you\for saving our king!"
+17.24 "Our {B09} has gone missing,\sir!"|"Several of us birds are searching,\but we cannot find him, sir!"
+17.25 "We are grateful, sir! Grateful!\|Now the {1031}\will be at peace, sir!"
+17.28 "To think the {B09} is missing...\Where in the world could he be...?"
+17.29 "Ahh, what a relief! I'm so glad\the {B09} is safe!"
+17.30 Please do not\feed the {B18}s.\^- The Priest
+17.35 {B11}: If you're lucky, he'll\build a bridge...|{B11}: ...to the place you want to\go, so why not give it a try?
+18.01 "Cluck...\Cluck-a-buuuck!"
+18.02 Man: {+B17} {+B16}
+18.03 {B02}: What is this...?
+18.04 {B03}: Something about them\seems strange...
+18.05 {B01}: What? What's going on?
+18.06 Man: {+B17} Aaah!
+18.07 {B02}: What is with\these people?!
+18.08 {B03}: They seem to have lost\their minds.
+18.09 {B01}: Here they come again!!
+18.0a {B02}: There's no end to them!!
+18.0b {B03}: What on earth\happened here?
+18.0c {B04}: Hmmm...\This is...|{B04}: ...the soul-stealing art!
+18.0d {B01}: The sole-stealing\art...?!
+18.0e {B02}: The stole-stealing\art...?!
+18.0f {B03}: The soul-stealing\art...?!
+18.10 {B04}: It seems everyone in town\has had their souls stolen.|{B04}: I shall explain in detail\later. You had best follow me.
+18.11 {B01}: ...Hold on.\Who are you?
+18.12 {B02}: He doesn't look like a\bad guy, but who on earth is he?
+18.13 {B03}: I don't know who he is,\but let's humor the old man.
+18.14 "Welcome to {1020},\the green oasis!"
+18.15 "I wanna ride on a ship..."
+18.16 "If it's ships you want, ask\old Ten."
+18.18 "You're going to slay a vampire?!\|Don't do it! He'll suck your blood\and you'll drop dead!"
+18.1b "Hmm...\|Why was I lying unconscious\in a place like this...?"
+18.1d Thief: Huh? What the...?\|Thief: What am I doing in somebody\else's house?
+18.20 "They say you need a holy weapon to\defeat the {B19}."
+18.21 "Grandpaaa!\Oh, Grandpaaa!"|"That's funny... Maybe he's in the\stable again?"
+18.22 Ten: ...Hm? Are you folks\looking for a ship?
+18.23 Ten: I've got a little brother who\lives in the town of {1007}...|Ten: ...and he's been saying for\years he wants to sell his ship.|Ten: I've put in a good word for\you in this letter.|Ten: Take it with you and show it\to a man named Paulo. Yes, show it\to him.
+18.27 Ten: When you get to {1007},\say hello to my brother for me.
+18.28 "My head hurts for some reason.\I don't feel like working."
+18.2c "Oh, looks like you found a ship\all right."
+18.30 "If you have a ship...\|...the first thing to do is to\travel all around the world."|"I'm sure you'll make some\unexpected discoveries!"
+18.31 Ten: Oh, travelers.\Did you get your ship?|Ten: I see, I see.\Good for you.
+18.32 "You defeated the\vampire?!"|"Now, look here...\|You mustn't make fun of an\old man!"
+18.34 "Huh? The vampire's gone?\You beat him?"|"Wow, that's incredible!"
+18.35 Ten: Here you go, a carrot!\Eat up, now!
+18.36 "Honestly! I tried so hard to tell\everyone this town was strange..."|"...but nobody would notice!"
+18.37 "Huh? Why didn't the spell work\on chickens?"|"Because we're birdbrains! Take\three steps, and all about spells..."|"...is clean forgotten!"
+18.38 "The J-J-J-{B23}\is gooone!!"|"Why don't any of these humans\notice?!"
+18.39 "My old man is always fussing over\me. He's a good guy, but..."|"...I don't really like carrots all\that much."
+18.40 "What was it I came home\to do again...??"|"Oh, well.\|My head kinda hurts...\Maybe I'll take a little res..."
+18.41 Ten: Then wait for me\here.
+18.42 Got the <{D96}>!
+19.01 "This here is {1022}."
+19.02 "Somebody!\Marry meee!"|"We've even got this magnificent\church right here!"
+19.03 "Welcome to the great cathedral of\{1022}!"
+19.04 "If you are now...\|...separated from someone who is\precious to you..."|"...then that, too, is one of the\trials that God has given you."
+19.05 "At this church, we do more than\raise the dead."|"We also take reservations\for weddings."|"Be sure to reserve early!"
+19.06 "They say that two people who\exchange vows..."|"...in this great cathedral will be\joined forever!"|"How romantic!"
+19.07 "I bet the wings of flightless\birds..."|"...are filled with their longing\for the sky!"
+19.0b "They say that across the sea,\there's a village of flightless\birds."
+20.01 "They say there's a ghost in this\village!"|"But it just won't show itself\to me."
+21.01 "Eeeeek!!\I'm scaaared!"|"This is the town of {1025}!"
+21.03 "That old castle towering to the\north is the monster's lair!"
+21.04 "You mustn't go north!\|You'll get your blood sucked!"
+21.05 "A flying ship?\|{+B19}s are a whole lot scarier\than that!"
+21.06 "{1024} village nearby was wiped\out by the {B19}..."|"...and everyone here is terrified\the same will happen to us."
+21.07 "Don't tell me you're going to\fight the {B19}?"
+21.0a "Eeek! Stay away from me!\|A bird's lifeblood tastes\absolutely ghastly, I tell you!"
+21.0b "The {B19}'s gone?!\That's cluckin' great!"
+21.0c "I wonder how Mother is doing back\home..."
+21.0e "The people of this house were\scared of the {B19} and ran away."
+21.0f "This is the town of {1025}."
+21.10 "I heard the {B19} was destroyed\by the brave hero!"|"Oh, thank goodness!\Thank goodness!"
+21.11 "You beat the {B19}?!\|Really?! Really, truly?!"
+21.12 "Then first, you've got to get your\hands on a holy weapon!"
+21.13 "Yeah, thought so."
+21.14 "Don't tell me you beat the\{B19}?"
+21.15 "Ohhh! Thank you!!\I'm so glad I'm alive!"
+22.01 "Welcome to the village of {1028}!"
+22.02 "My papa said there's amazing\treasure in the northern cave."
+22.04 "Meooow!"
+22.05 "I hear a terrible growling from\the cave to the north..."|"Just what kind of monster could be\living there?"
+22.06 "Cluck, cluck, cluck, cluck...\Come on, everyone! Dinnertime!"
+22.09 "They say the legendary holy lance,\Holibad, lies on this continent..."
+22.0a "I feel like there have been more\{B18}s around lately."
+22.10 "Mooo!"
+22.11 "Mooo..."
+22.12 "Grrr... How dare you make fun of\my comb!"
+22.13 "What's with that hairdo?\It's sooo uncool."
+22.14 "Our little lady...\|...has gotten really good at\imitating a chicken's cry."
+22.16 "Someday, I'll fly!\Up in that sky!"
+22.1d "The sea breeze feels so nice..."
+22.1f "According to the migrating birds...\|...there's a cave in the north\where monsters live!"
+23.0e "This is the village of {1029}."
+23.0f "Grrr... Woof, woof!"
+23.10 "What makes for a fun life is\drink, women, and dancing!"
+23.11 "Welcome!\|Eeek! It's our first customer in\ages!"
+23.12 "There's an inn upstairs, so it's\fine to drink too much."
+23.13 "Eeeek!\A peeping tom?!"
+23.14 "Hey, hey, you know what?\In {1029}..."|"...there's an old lady who can\understand {B18}s!"
+23.17 "My, hello there, boys."
+23.18 {B05}: Woof, woof!
+23.19 "I see, I see.\You came all this way by ship?"
+23.1a {B05}: Rrruh?
+23.1b "Oh, yes. You see, when I'm holding\this shovel..."|"...I can understand what animals\like you are saying."
+23.1c {B05}: Awoooooo!
+23.1d Got the <{D100}>!
+23.20 "Is it really that unusual?\If you want it, you can have it."|"If I'm carrying it and I talk to\them by accident..."|"...they never give me a moment's\peace."
+23.21 "Who knows? It might come in handy\on your journey."
+23.22 "Phew. Working the fields is no\picnic..."|"This shovel's hard to use, too.\Maybe I should buy a new one."
+23.23 "All the menfolk died in the\great storm."
+23.24 "A man's just got to have a good\tool! Hee hee!"
+23.25 "I'm the watchdog of {1029}!"|"I bite anyone who looks\suspicious!"
+23.26 "To understand what a {B18}\says..."|"I wonder what that feels like?"
+23.27 "I hear the king of Tosaca is\missing..."|"Do you know anything about it?"
+23.28 "Make fun of me because I can't\fly, and I'll peck you!"
+23.2d "Have you tried talking to the\animals?"
+23.2e "I see, I see."
+23.2f "If you're not going to use it,\maybe I'll have it back."
+24.01 "{B13}, pe-peeen!"
+24.02 "{B13}, pen."
+24.03 "{B13}, {B13},\pe-{B13}."
+24.04 "Pepe-{B13}, pe-peeen!"
+24.05 "{B13}, peeen."
+24.06 "Pepen, {B13}."
+24.07 "Pepen, {B13},\pe-{B13}."
+24.08 "This here's {1030},\chock-full o' penguins!"
+24.09 "{D93}?\|Well, shucks, only the {B15}\would know about that."
+24.0a "Huh? How come you understand us\when you're a human?"
+24.0b "Be nicer to {B14}s!"
+24.0c "If you want the {B15}, he's\probably at the town hall."
+24.0d "We {B14}s fly in the sea,\I tell ya!"|"But I sure would like to fly in\the sky just once, by golly!"
+24.0e "Oh! Are those the\{D93}?"|"I'd heard tell of 'em, but I never\did see the real thing before!"
+24.10 {B15}: You're the human who's\fit to have our village treasure!|{B15}: Now, off you go!\Glory to the penguins!
+24.11 "Peeeeeen!!"
+24.15 "Gweeeeeen!!"
+24.16 "Hyah!!"
+24.17 {B15}: That's right, I'm\the {B15} of {1030}.|{B15}: What?! You want the\{D93}?|{B15}: Well, that just ain't\possible. They're our treasure.
+24.18 {B01}: Aw, no! Please, {B15}!
+24.19 {B04}: Now, now. This is how it\is, {B15}!|{B04}: I beg you, too! Please,\{B15}!
+24.1a {B15}: ...\All right, then...|{B15}: But I'm gonna test you\to see if you're fit for 'em...|{B15}: ...and just how well you\know us penguins!|{B15}: Pass the test, and\I'll hand 'em over, as promised.
+24.1b {B15}: Talk to me, out of all\of these!
+24.1c Guard: I'm the guard here!\Go on, git! Off home with ya!
+24.1d {B15}: Well done!\You could tell!|{B15}: Looks like you really\do understand penguins.|{B15}: Well, that's that, then.\A promise is a promise!|{B15}: I'll give you the\{D93}!
+24.1e Got the <{D93}>!
+24.1f {B15}: ...Oh, it's you.\Still ain't given up?
+24.20 {B15}: Then come back and\try again!
+24.22 Guard: I'm the guard here!
+25.06 "H-Help me!\|A chicken attacked me out of the\blue..."|"...and when I came to, I was a\prisoner here."|"I wanna go back to {1014}!"
+25.08 "This is the capital of chickens,\the {1031}!"
+25.0a "He's our hostage until our {B09}\comes back!"|"Lay a finger on him and I'll peck\you, human!"
+25.0b "Ahh...\Where is His Majesty now...?"
+25.0c "Chickens the world over...\|...should be hot on the trail of\His Majesty's drumsticks!"|"I'm sure he'll be found!"
+25.0d "You mean there are humans you can\trust, too?"
+25.0e "Long live the king!\Long live the {1031}!"
+25.10 "The {B09} has returned!"|"Yippeeeee!!"
+25.11 "Now at last I can settle down\and warm my eggs."
+25.12 "I hear it was you who saved\His Majesty!"|"Cock-a-doodle-dooo!!\Good mooorning!"|"Every morning, chickens will crow\in the dawn for you!"
+25.13 "Can we really trust a human?!"
+25.14 {D101}: Oh, it's you!\You were a great help to me.|{D101}: Fine and dandy, sugar\candy! Clucking marvelous! Wa ha ha!
+25.1b "Oh! The {B09}!\It's the {B09}..."|"The {B09} has come back!\Heeey! Everyone!"
+25.1c "The {B09} has come home!"
+25.1d "Hooray!\Hooray for the {1031}!"
+25.1e {D101}: Now, now,\don't make such a fuss.
+25.1f {D101}: Ah, you saved me.\A thousand, thousand thanks!|{D101}: Thanks to you, I'm\back in my own land at last!|{D101}: It isn't much of a\thank-you, but...|{D101}: ...I shall give you a\treasure of the {1031}.
+25.20 {D101}: Here, take them!\The {D94}!
+25.21 {D101}: If you ever come\nearby, do drop in!|{D101}: Take care!
+25.22 Got the <{D94}>!
+25.23 "Now that I'm free, I see it's nice\and warm here."|"No need to rush back to such a\cold place, right?"
+26.01 Believe\Don't Believe
+26.02 "Then this young man is\Sir {B21}'s...?"
+26.03 "That's right...\Coming through."
+26.04 "The day of your execution has not\yet been set."|"Until that day, sit quietly in\this jail and repent."
+26.05 "I'm the lookout.\Keep quiet!"
+26.06 "Hey, new guy!\What the heck did you do?"|"Swipe the undies of the girl next\door? Wa ha ha!"
+26.07 "Once you get used to it, life in\jail's not so bad."|"You get fed, and there's a roof\over your head."
+26.08 {B07}: We're the famous master\thieves, the {B07} brothers!|{B07}: Heard of us, right?
+26.09 {B07}: Well, that's how it is.\Welcome aboard, new guy!
+26.0a {B07}: ...\|{B07}: Wa ha ha ha ha!\This kid's got guts!
+26.0b {B06}: My bro {B07}, he only\steals from the rich.|{B06}: He's a thief for justice.\Get it?
+26.0c "The food's lousy, the cell stinks,\and there are bugs everywhere!"|"Damn it all!\I'm not dying in a place like this!"
+26.0d {B03}: What?
+26.0e {B03}: Okay, sure, the church\excommunicated me.|{B03}: And I cursed God and the\{B09}, and I made fun of them...|{B03}: ...and I screamed and\yelled a bit...|{B03}: ...but did they have to\throw me in jail?! Well?!!
+26.0f {B03}: Hey, you!\You looking for a fight?|{B03}: I'm a man!\Can't you tell by looking?!
+26.10 "They're all crazy in here! I'm\scared! Let me ooout!"
+26.11 "There he goes again, the old\geezer and his nonsense..."
+26.12 "I feel sorry for the old guy,\I guess..."|"...but maybe you're happier once\you're that far gone."
+26.13 "No one will believe me, but...\|The truth is, I am the real\{B09}."|"The one strutting around the\palace is an impostor."
+26.14 {B01}: The night before he left\on his journey...|{B01}: ...my father got drunk,\and he kept on saying...|{B01}: ...the same thing, over\and over: The {B09} is strange...|{B01}: ...these days. It's like\he's another person...
+26.15 {B01}: So I believe you!\I believe your story!
+26.16 "Tch...\Oh, well."
+26.17 "You're kidding...\That old geezer's the {B09}?"
+26.18 "I'm dreaming.\It's a dream, a dream!"
+26.19 "Oh, that was quick!\|So, did you bring me the\{D97}?"
+26.1a {B01} handed the\{D97} to the old man.|"Ohhh!\This is it, all right!"|"Hya ha ha ha!\I got the {D97}!!"
+26.1b "Oh! Well done!\...Wait, that was a lie!"|"Lying to your {B09}!\How utterly outrageous!"|"Go and get it at once!"
+26.1c "Then go! Go at once!\Off you go!"|"The {D97}!\Pret-ty please!"
+26.1e "Keep quiet in here!"
+26.1f "You never learn, do ya, old man?!\Back again?!"
+26.20 "He's not \"old man\"!\He's the {B09}!"
+26.21 "Wa ha ha ha! Oh, right!\He's the {B09}! Wa ha ha ha!"
+26.22 "At ease, everyone.\Make yourselves comfortable."
+26.23 "Ah ha ha ha!\|Man, this geezer cracks me up!"
+26.24 {B07}: I heard you, new guy!\Sounds like fun!|{B07}: Let me in on it, too!
+26.25 {B06}: Don't leave me out,\big bro!
+26.26 "Whoa, hey! You guys!\|Don't tell me you really believe\that geezer's nonsense!"
+26.27 {B03}: You're in the way.\Move, would you?
+26.28 "...It was probably magic.\|Magic turned me into this, and I\found myself outside the palace."|"But if you could sneak into the\royal palace..."|"...and bring back the\{D97}..."|"...from the Tower of Sonne..."
+26.29 "...its magic would surely return\me to my true form."
+26.2a {B07}: The Tower of Sonne?
+26.2b {B03}: The {D97}?
+26.2c "The soldier guarding the jail\actually believes me."|"If I ask him, I'm sure he'll let\you out of here."|"He can tell you the details."
+26.2d "If you succeed in bringing back\the {B23}..."|"...I shall release you from this\jail."|"Well? Will you do it?"
+26.2e Do It\Don't Do It
+26.2f "Good things are sure to happen if\you save your {B09}!"|"The people will thank you,\and respect you..."|"...and you'll even be famous!"
+26.30 {B01}: Well, anyway,\I'll give it my best shot!
+26.31 {B07}: Guess I'll tag along\with ya!
+26.32 {B06}: I'll come along, too,\big bro!
+26.33 {B03}: I'll keep you company,\too, just to kill time.
+26.34 "I shall wait here for the good\news."|"I'm counting on you!"
+26.37 {F68}: Keh keh keh! You guys\really are stupid!|{F68}: You think the real {B09}\would be in a place like this?|{F68}: You see, the seal of Sonne\gives us {B33}s trouble...|{F68}: ...so we tricked some\stupid humans like you...
+26.38 {F68}: ...into going to get the\{B23} for us!|{F68}: So, it'll be a pain if\anyone finds out...|{F68}: ...and as a token of my\thanks, I'm gonna kill you all!|{F68}: Keh keh keh!\Thank yooou!
+26.39 {F68}: Damn it! Why?!\Who are you guys?!
+26.3a {F68}: I'm saying I'm sorry!\Just spare my life! Okay?!
+26.3b {F68}: Ohh!! Thank you!\|{F68}: To thank you for sparing\me, I'll tell you one true thing!|{F68}: It's true that the {B09}\in the palace is a fake.|{F68}: The real {B09} is in a\cave called the {1015}...
+26.3c {F68}: ...maybe kinda locked up\or something like that...
+26.3d {F68}: It's a secret, so don't\tell anyone!
+26.3e "What did I go to the door for,\anyway?"|"I feel like I've been asleep\for ages..."|"Oh, well.\Nothing to report from the jail..."
+26.3f "Snrrrk...\Zzz... Zzz..."
+26.40 "The {D97} is at the\top of the Tower of Sonne..."|"Go north at the crossroads up\ahead to reach the tower."
+26.41 "Don't you feel really...\...really sleepy?"|"Hm...? Oh... I think I was asleep\just now... Yaaawn..."
+26.42 "Examine the mark of\Sonne..."|"Pretty please examine the\mark of Sonne..."|"The mark... of Sonne...\Mumble, mumble..."
+26.43 "Gasp...! Nothing to report,\sir..."|"Mumble, mumble..."
+26.44 The soldier is fast asleep...\|A {D104} is hanging from\his belt.|Take the {D104}?
+26.45 {B01} got the\{D104}!
+26.46 The soldier is fast asleep...
+26.47 "Snrk...?\|Mmmnnn...\Zzz... Zzz..."
+26.48 "I can't eat another bite, sir..."|"So... full...\Mumble, mumble..."
+26.49 "Hm? Who's there?"
+26.4a "Aah! Y-Your Highness!\|Let me through!\That's an order!!"|"Y-Yes, ma'am!"
+26.4b {B02}: Ewww!\It's filthy!
+26.4c "Well, it is a jail, so I'm not sure\about making it too clean..."
+26.4d {B02}: Ahem. I know that.\You may leave us.
+26.4e "But I can't leave you alone in a\place like this, Princess."
+26.4f {B02}: I don't mind.\Leave us. That's an order.
+26.50 "Yes, ma'am."
+26.51 {B02}: Execution, is it?\Serves you right!
+26.52 {B01}: Wh...\What did you say?!|{B01}: This whole thing\is all your fault!
+26.53 {B02}: My fault...?
+26.54 {B01}: You said you had\something to talk about...
+26.55 {B02}: You're the one who got the\wrong room!|{B02}: And of all people, with\Cathy, my lady-in-waiting...!
+26.56 {B01}: I didn't\do anything!
+26.57 {B02}: You were in each other's\arms!
+26.58 {B01}: That was because Cathy\just suddenly...
+26.59 {B02}: Liar!
+26.5a {B07}: This is so dumb...
+26.5b {B03}: A lovers' quarrel!\How wonderful!
+26.5c {B01}: If you won't understand,\then forget it!|{B01}: I don't care if I die!
+26.5d {B02}: I do understand!\|{B02}: That's why I came here\to see you like this!|{B02}: Honestly,\you're so dense!
+26.5e {B02}: Eeeeeeek!!!\Heeeeeelp!!!
+26.5f {B02}: The villains have\taken me hostage!
+26.60 "P-Princess!"
+26.61 {B01}: Out of the way!!\|{B01}: Or I'll kill the princess\and die with her!
+26.64 Nothing\A man?
+26.66 {B03}: So? What was that about\the {B09}?
+26.67 {B07}, {B06}, and\{B03} joined the party!
