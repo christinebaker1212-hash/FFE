@@ -2938,3 +2938,11 @@
 0f01fa Wind
 0f0204 Light
 0f020e Dark
+10e16c None
+10e35c None
+10e9b4 None
+10f0c8 None
+1137c0 None
+113e14 None
+119b48 None
+11b1d8 None

@@ -410,6 +410,14 @@ u32 *title_glyph_b(u8 *o, int l, int i, int ch, const u8 *f1, const u8 *f2) {
 }
 void title_a(u8 *o, const u16 *s) { tprep(s + 2); ((void(*)(u8*, const u16*))0x0805d135)(o, TT->tb - 2); }
 void title_b(u8 *o) { u16 **p = (u16**)(o + 4), *q = *p; tprep(q); *p = TT->tb; ((void(*)(u8*))0x08063d1d)(o); *p = q; }
+/* options, user game mode: the title is quoted there line by line; an English title is one line */
+u32 *title_quote(void) {
+    u32 *p = ((u32*(*)(void))0x08007cd1)(); const u16 *s = (const u16*)(*p + 4); u16 *t = (u16*)(DYN + 0x310); int i, n;
+    if (tok(s, &n) < 0) return p;
+    while (n > 1 && (s[n - 1] == FILL1 || s[n - 1] == FILL2)) n--;
+    for (i = 0; i < n; i++) t[i] = s[i];
+    t[n] = 0; *(u32*)(DYN + 0x300) = (u32)(t - 2); return (u32*)(DYN + 0x300);
+}
 
 /* 0x080e1958: memcpy of a help text into its typewriter box */
 void help_copy(u8 *d, const u8 *s, int n) { int i; for (i = 0; i < n; i += 2) *(u16*)(d + i) = *(const u16*)(s + i); finish((u16*)(d + 4)); }
