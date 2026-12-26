@@ -490,6 +490,13 @@ int needs(const u16 *s) {
     if (a <= 8 * n || b <= 8 * n) return n;
     a = (a + 7) >> 3; return a <= 26 ? a : (b + 7) >> 3;
 }
+/* exactly the cells a name covers, for centring */
+int maker_cells(const u16 *s) {
+    int n = ((int(*)(const u16*))0x0800ff1d)(s), k; struct pen p;
+    if (tok(s, &k) < 0) return n;
+    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 1; p.over = 0; p.whole = 0; p.max = 0; p.fg = 0; p.shift = 0;
+    units(&p, s, n, 1); k = (p.x + 6) >> 3; return k < n ? k : n;
+}
 /* replaces 0x080df048: a message as rows of 17 for the lists and pages of the editors; mode 1 = game title. Returns the number of lines */
 int rows(const u16 *src, u16 *dst, u32 mode) {
     int i, n, id, col = 0, ln = 0, w = ((const u16*)0x0812d138)[mode & 1];

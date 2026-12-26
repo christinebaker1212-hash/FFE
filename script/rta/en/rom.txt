@@ -53,12 +53,12 @@
 0fe822 Nearly all the data in a game can be made in "Make a Game"!|The one thing you can't make there is the title screen!|So when you make a game, make the title first of all! ♪|Okay, over to Switch!
 0fe902 Switch: And that's the end of the whole tutorial!|And this "Errand Quest" is almost over, too!|It's the last spurt! Good luck!
 # --- loading the tutorial (18/16/25 cells) ---
-0fe99c ^<20>Loading the tutorial data
-0fe9c2 WARNING!
-0fe9cc Your current data and play data
-0fe9ee will all be erased.
-0fea06 Load the tutorial's game data?
-0fea50 Loading data...
+0fe99c ^<18>Loading the tutorial data
+0fe9c2 ^<4>WARNING!
+0fe9cc ^<14>Your current data and play data
+0fe9ee ^<11>will all be erased.
+0fea06 ^<25>Load the tutorial's game data?
+0fea50 ^<14>Loading data...
 0fea6e ^<12>Data loaded.
 0fea88 ^<20>Loading the tutorial data
 0feab2 ^<20>Do not turn off the power.
