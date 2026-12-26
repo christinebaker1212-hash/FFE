@@ -6,7 +6,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 extern const u32 STR_OFF[];            /* offsets into STR_DATA by string id */
 extern const u8  STR_DATA[];           /* ASCII, 0x0a = new line, 0x0b-0x10 + n = name code, 0 = end;
                                           0x13 n = go to column n, 0x14 / 0x15 = condensed / normal letters;
-                                          2 = capitalise what follows, 3 = next name in capitals, 4 = centre this line;
+                                          2 = capitalise what follows, 3 = next name in capitals, 4 n = centre this line in n cells;
                                           { | } = heart, note, spade */
 extern const u8  FONT_ADV[2][96];
 extern const u8  FONT_ROW[2][96][12];
@@ -39,7 +39,7 @@ int tok(const u16 *s, int *n) {
 #define DYNID   16383
 static inline const u8 *str(int id) { return id == DYNID ? DYN : STR_DATA + STR_OFF[id]; }
 /* length of the item at t: letter, name code (kind, number) or raw glyph (1, high, low) */
-static inline int step(int c) { return c == 1 ? 3 : (c >= 0x0b && c <= 0x10) || c == 0x13 ? 2 : 1; }
+static inline int step(int c) { return c == 1 ? 3 : (c >= 0x0b && c <= 0x10) || c == 0x13 || c == 4 ? 2 : 1; }
 static inline int ascii(int c) {       /* JP glyph codes that have an English-font shape */
     if (c >= '0' && c <= '9') return c;
     if (c >= 'A' && c <= 'Z') return c;
@@ -116,7 +116,7 @@ static void line(struct pen *p, const u8 *t) {
         else if (c == 0x13) p->x = 8 * *t++;
         else if (c == 0x14 || c == 0x15) p->f = 0x15 - c;
         else if (c == 4) {
-            struct pen q = *p; q.dst = 0; q.rec = 0; q.x = 0; line(&q, t); p->x += (128 - q.x + 1) >> 1;
+            int w = 8 * *t++; struct pen q = *p; q.dst = 0; q.rec = 0; q.x = 0; line(&q, t); if (q.x < w) p->x += (w - q.x + 1) >> 1;
         }
         else put_en(p, c);
     }

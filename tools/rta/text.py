@@ -24,7 +24,7 @@ def plain(t, names):
     def f(m):
         s = names[(m.group(2), int(m.group(3)))]
         return s.upper() if m.group(1) == '*' else s[0].upper() + s[1:] if m.group(1) == '+' else s
-    return TOK.sub(f, t).replace('^', '').translate(SYM)
+    return re.sub(r'\^(<\d+>)?', '', TOK.sub(f, t)).translate(SYM)
 def tobytes(t):
     if t[0:1] == '@':                               # pattern: @1.. other piece, @L last piece, @n @m @o numbers
         out = bytearray(b'\5'); i = 1
@@ -41,9 +41,11 @@ def tobytes(t):
         if m:
             if m.group(1): out.append(2 if m.group(1) == '+' else 3)
             out += bytes([int(m.group(2), 16), int(m.group(3))]); i = m.end(); continue
+        if t[i] == '^':                             # ^ centred in 128 pixels, ^<20> in 20 cells
+            m = re.compile(r'\^(?:<(\d+)>)?').match(t, i); out += bytes([4, int(m.group(1) or 16)]); i = m.end(); continue
         c = t[i]; i += 1
-        c = {'♥': '{', '♪': '|', '♠': '}', '^': '\4'}.get(c, c)
-        assert c == '\n' or c == '\4' or (c in N and ord(c) < 128), (c, t)
+        c = {'♥': '{', '♪': '|', '♠': '}'}.get(c, c)
+        assert c == '\n' or (c in N and ord(c) < 128), (c, t)
         out += c.encode()
     return bytes(out)
 def strip(ts, cells):
