@@ -29,3 +29,7 @@ def apply(R, sym, hook, T):
     # windows that size themselves to their text
     for o in (0x651d6, 0x651e8, 0x6530c, 0x6531e, 0x7bb68, 0x7bb7a, 0x839aa, 0xa652c, 0xa653e, 0xa8e1e, 0xa8e2c, 0xa9044, 0xa9064,
               0xa915e, 0xa9168, 0xa9174, 0xa9180, 0xa918c, 0xa922a, 0xa9a52, 0xa9a82): bl(o, 0xff1c, 'needs')
+    # text slots of the windows (width in cells): room for the English words
+    for o, was, new in ((0x120350, (3, 9), (4, 10)), (0x120140, (2,) * 8, (3,) * 8), (0x120f60, (2,) * 5, (3,) * 5), (0x122ba6, (2, 2, 1, 1, 1), (3,) * 5),
+                        (0x11c04f, (7,), (9,)), (0x11c054, (14,), (16,))):
+        assert tuple(R[o:o + len(was)]) == was, hex(o); R[o:o + len(was)] = bytes(new)

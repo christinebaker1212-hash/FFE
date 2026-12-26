@@ -1305,8 +1305,8 @@
 11228c Airship
 112294 Carriage
 11229a Minecart
-1123e0 Adventurer:
-1123ea Townsfolk:
+1123e0 Traveler:
+1123ea Villager:
 1123f4 Castle:
 1123fe Animal:
 112408 Other:
@@ -1316,7 +1316,7 @@
 112446 Rise in defense
 112456 Rise in agility
 112466 Rise in MP
-112474 Rise in magic defense and magic success rate
+112474 Rise in magic defense/success rate
 1124ac Resistance to poison attacks
 1124cc Resistance to paralysis attacks
 1124ec Resistance to sleep attacks
@@ -1644,10 +1644,14 @@
 11436c Statue
 11437e Book
 114390 Animal Claw
-1143a2 Type:
+1143a2 Type: 
 1143aa Effect:
 # ---- editor: skill effects
-1143b2 Damage
+1143c4  Damage
+1143d6  Damage
+1143e8  Damage
+1143fa  Damage
+1143b2  Damage
 11440c Atk. + Poison
 11441e Atk. + Paralysis
 114430 Atk. + Sleep
@@ -1691,7 +1695,7 @@
 1146dc Speak
 1146ee Teleport
 114700 Go Outside
-114712 Deals elemental damage
+114712  damage to the target
 11472a Adds poison to attacks
 114744 Adds paralysis to attacks
 11475e Adds sleep to attacks
@@ -1749,7 +1753,7 @@
 114d6c turns
 114d78 Magic
 114d7e Special
-114d90 Target:
+114d90 Deals 
 # ---- editor: maps
 114d98 Field
 114da6 Town
@@ -1972,8 +1976,8 @@
 116848 Delete it?
 116858 Register it?
 116868 Resume Play from Here
-116882 Resume from the 
-116894 Original
+116882 Back and Resume
+116894 Go
 11689a Chosen
 1168a0 No Members
 1168ae Up
@@ -2318,7 +2322,7 @@
 118a00 Copied
 118a10 No event contents have been copied
 118a34 Caption
-118a3e Display Type
+118a3e Show Type
 118a4a Scroll
 118a56 Press a Button
 118a70 Letter Type
@@ -2330,7 +2334,7 @@
 118aca Number
 118ad0 Character
 118ade EXP
-118ae6  Restore
+118ae6  Heal
 118b00 HP
 118b06 MP
 118b14 Poison
@@ -2532,8 +2536,8 @@
 119880 Accessory
 # ---- editor: monster behavior
 1198a0 Attack Type
-1198ac Defense Type 1
-1198ba Defense Type 2
+1198ac Guard Type 1
+1198ba Guard Type 2
 1198c8 Escape Type 1
 1198d6 Escape Type 2
 1198e4 Random
@@ -2582,7 +2586,7 @@
 119e5a Used in battle when an ally is defeated
 119e78 Used in battle when all its allies are defeated
 119ea4 Used in battle when the party's HP drops to 1/2
-119f18 Magic Creature
+119f18 Magical
 119f24 Insect
 119f2a Plant
 119f32 Bird
