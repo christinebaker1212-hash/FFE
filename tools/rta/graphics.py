@@ -31,7 +31,7 @@ def sets(m):
     if m == 239: return [0, 130, 235], [1, 131, 236]
     if m == 136: return [0, 130, 137], [1, 131, 138]
     if m in (250, 253): return [0, 237], [1, 131, 238]
-    if m in (289, 290): return [0, 130, 288], [1, 131, 325]
+    if m in (289, 290, 324): return [0, 288], [1, 131, 325]
     if r((244, 256)): return [0, 130, 235], [1, 131, 236, 241]
     if r((260, 287)): return [0, 130, 258, 257], [1, 131, 259]
     if r((292, 295), (301, 305), (319, 319), (322, 323), (300, 300)): return [0, 130, 291], [1, 131, 325]
@@ -61,7 +61,7 @@ def labels(name='maps.txt'):
         ms, x, y, w, h, st, t = l.split(' ', 6)
         for m in ms.split(','): yield int(m), int(x), int(y), int(w), int(h), st, t, n
 def apply(R, JP, at, end, lzcomp, err):
-    Q = Res(JP); L = {}
+    Q = Res(JP); JQ = Res(JP); L = {}
     for l in labels(): L.setdefault(l[0], []).append(l)
     maps = [m for m in range(COUNT) if m > 72 and m not in TILES and m not in PALS and (lambda p: JP[p + 2] == 0 == JP[p + 3] and 0 < JP[p] <= 32 and 0 < JP[p + 1] <= 32)(Q.ent(m)[0])]
     def where(m, e):
@@ -189,8 +189,8 @@ def apply(R, JP, at, end, lzcomp, err):
             for z in (0, 1):
                 for (x, y), q in A.items():
                     if q == z:
-                        for i in (-1, 0, 1):
-                            for j in (-1, 0, 1): put(x + i, y + j, r2 if z else r)
+                        for i in (0, 1) if text == 'Left' else (-1, 0, 1):
+                            for j in (0, 1) if text == 'Left' else (-1, 0, 1): put(x + i, y + j, r2 if z else r)
             for (x, y), z in A.items(): put(x, y, b if z else a)
         elif k == 'B' and m < 381:
             for x, y in ring(): put(x, y, near((31, 30, 22)))
@@ -217,7 +217,7 @@ def apply(R, JP, at, end, lzcomp, err):
             i, j = (x - x0) * 8, (y - y0) * 8; q = [img[j + b][i + a] for b in range(8) for a in range(8)]
             d = bytes(q[t] | q[t + 1] << 4 for t in range(0, 64, 2)); e = c[y * w + x]
             t = where(m, e & 0x3ff)[0]; ss = sets(m)[0]; own = [u for u in ss if u not in (0, 306)]
-            t = 130 if st + text in ('SLeft', 's: Change') and y in (0, 19) and m not in (129, 343, 344, 345) else own[-1]
+            t = 130 if st + text in ('SLeft', 's: Change') and y in (0, 19) and m not in (129, 250, 289, 290, 324, 343, 344, 345) else own[-1]
             if (t, d) not in made:
                 hit = None
                 for u in ss:
@@ -240,12 +240,17 @@ def apply(R, JP, at, end, lzcomp, err):
     def store(b):
         nonlocal at
         a = at; at = at + len(b) + 3 & ~3; assert at <= end and set(R[a:at]) <= {255}; R[a:a + len(b)] = b; return a + 0x08000000
+    def put(n, b, room):                              # same size: in place, because the play screen reads some of them by address
+        a = struct.unpack_from('<I', R, TABLE + 8 * n)[0] - 0x08000000
+        if len(b) <= room: R[a:a + len(b)] = b
+        else: struct.pack_into('<I', R, TABLE + 8 * n, store(b))
     keyboard(R, Q, tile, free, used); wordtables(R, Q, free, used, err, store); savewords(R, store)
     if short: err.append(('no room for label tiles', dict(short)))
     print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
     for t in {t for t, n in used} | ({306} if any(t == 311 for t, n in used) else set()):
-        d, b, z = Q.tiles(t); struct.pack_into('<I', R, TABLE + 8 * t, store(lzcomp(bytes(d)) if z else struct.pack('<I', len(d)) + d))
-    for m, (w, h, c) in newmap.items(): struct.pack_into('<I', R, TABLE + 8 * m, store(struct.pack('<BBH%dH' % len(c), w, h, 0, *c)))
+        d, b, z = Q.tiles(t); put(t, lzcomp(bytes(d)) if z else struct.pack('<I', len(d)) + d, 4 + len(JQ.tiles(t)[0]) if not z else 0)
+    assert all(e & 0x3ff < 0xe0 for m in (289, 290) for e in newmap[m][2])          # the play screen loads 64 tiles of set 288 only
+    for m, (w, h, c) in newmap.items(): put(m, struct.pack('<BBH%dH' % len(c), w, h, 0, *c), 4 + 2 * len(JQ.map(m)[2]))
     return at
 KEYS = ('Enter', 'Erase', 'Hira.', 'Kata.', 'ABC', 'Kanji', 'Change', 'Done')
 def keyboard(R, Q, tile, free, used):
