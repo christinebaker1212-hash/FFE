@@ -805,7 +805,7 @@
 10f5f0 Hello there! I'm Switch\from the Tool Five!|I'll be giving you a hand\with making your game!|In "Make a Game," you\build your RPG as you go,|trying it out with Test Play!
 10f6b0 Before we start on the game,\we'll get a few things ready.|First, let's create the hero\of the story you'll make.|We'll begin by choosing\the hero's graphic!
 10f758 Next, let's give the\character a name!
-10f782 Before you start making the\game, form the first party!
+10f782 Before you make the game,\let's form the first party!
 10f7bc Now let's pick the field map\where your story takes place!
 10f7f4 Which map does the\story begin on?
 10f81a Last of all, decide on the\spot where the story starts!
@@ -1393,7 +1393,7 @@
 112d96 Agility
 112d9e Wisd.
 112da4 Mag. Def.
-112dae Spec.
+112dae Used
 112db6 Type
 112dbc Cost
 112dc2 Magic
@@ -1567,83 +1567,83 @@
 113df4 Medicine:
 113e04 Magic Item:
 # ---- editor: icons
-113e38 Key
-113e4a Letter
-113e5c Coin
-113e6e Bag
-113e80 Serpentine
-113e92 Crystal
-113ea4 Sword 1
-113eb6 Sword 2
-113ec8 Sword 3
-113eda Sword 4
-113eec Bow 1
-113efe Bow 2
-113f10 Spear 1
-113f22 Spear 2
-113f34 Axe 1
-113f46 Axe 2
-113f58 Axe 3
-113f6a Whip
-113f7c Claw
-113f8e Staff 1
-113fa0 Staff 2
-113fb2 Clothes 1
-113fc4 Clothes 2
-113fd6 Armor 1
-113fe8 Armor 2
-113ffa Robe
-11400c Shield 1
-11401e Shield 2
-114030 Gauntlet 1
-114042 Gauntlet 2
-114054 Helmet 1
-114066 Helmet 2
-114078 Hat
-11408a Tiara
-11409c Mask
-1140ae Bracelet
-1140c0 Ring 1
-1140d2 Ring 2
-1140e4 Pendant 1
-1140f6 Pendant 2
-114108 Shoes
-11411a Boots
-11412c Herb 1
-11413e Herb 2
-114150 Herb 3
-114162 Bottle 1
-114174 Bottle 2
-114186 Bottle 3
-114198 Bottle 4
-1141aa Drop
-1141bc Nut 1
-1141ce Nut 2
-1141e0 Scroll 1
-1141f2 Scroll 2
-114204 Scroll 3
-114216 Scroll 4
-114228 Scroll 5
-11423a Jewel 1
-11424c Jewel 2
-11425e Jewel 3
-114270 Jewel 4
-114282 Jewel 5
-114294 Orb 1
-1142a6 Orb 2
-1142b8 Orb 3
-1142ca Orb 4
-1142dc Orb 5
-1142ee Feather 1
-114300 Feather 2
-114312 Jar 1
-114324 Jar 2
-114336 Cup
-114348 Flute
-11435a Harp
-11436c Statue
-11437e Book
-114390 Animal Claw
+113e38  Key
+113e4a  Letter
+113e5c  Coin
+113e6e  Bag
+113e80  Serpentine
+113e92  Crystal
+113ea4  Sword 1
+113eb6  Sword 2
+113ec8  Sword 3
+113eda  Sword 4
+113eec  Bow 1
+113efe  Bow 2
+113f10  Spear 1
+113f22  Spear 2
+113f34  Axe 1
+113f46  Axe 2
+113f58  Axe 3
+113f6a  Whip
+113f7c  Claw
+113f8e  Staff 1
+113fa0  Staff 2
+113fb2  Clothes 1
+113fc4  Clothes 2
+113fd6  Armor 1
+113fe8  Armor 2
+113ffa  Robe
+11400c  Shield 1
+11401e  Shield 2
+114030  Gauntlet 1
+114042  Gauntlet 2
+114054  Helmet 1
+114066  Helmet 2
+114078  Hat
+11408a  Tiara
+11409c  Mask
+1140ae  Bracelet
+1140c0  Ring 1
+1140d2  Ring 2
+1140e4  Pendant 1
+1140f6  Pendant 2
+114108  Shoes
+11411a  Boots
+11412c  Herb 1
+11413e  Herb 2
+114150  Herb 3
+114162  Bottle 1
+114174  Bottle 2
+114186  Bottle 3
+114198  Bottle 4
+1141aa  Drop
+1141bc  Nut 1
+1141ce  Nut 2
+1141e0  Scroll 1
+1141f2  Scroll 2
+114204  Scroll 3
+114216  Scroll 4
+114228  Scroll 5
+11423a  Jewel 1
+11424c  Jewel 2
+11425e  Jewel 3
+114270  Jewel 4
+114282  Jewel 5
+114294  Orb 1
+1142a6  Orb 2
+1142b8  Orb 3
+1142ca  Orb 4
+1142dc  Orb 5
+1142ee  Feather 1
+114300  Feather 2
+114312  Jar 1
+114324  Jar 2
+114336  Cup
+114348  Flute
+11435a  Harp
+11436c  Statue
+11437e  Book
+114390  Animal Claw
 1143a2 Type: 
 1143aa Effect:
 # ---- editor: skill effects
@@ -1752,7 +1752,7 @@
 114d60 pts. down
 114d6c turns
 114d78 Magic
-114d7e Special
+114d7e `Special
 114d90 Deals 
 # ---- editor: maps
 114d98 Field
@@ -1807,9 +1807,9 @@
 11516e Canal
 115176 Facility
 11523a  Round Room
-115242  Shop (Facing Down)
-115250  Shop (Facing Right)
-11525e  Shop (Facing Left)
+115242  Shop (Down)
+115250  Shop (Right)
+11525e  Shop (Left)
 11526c  Holed Room
 115278  Bedroom
 115286  Crystal Room
@@ -1828,7 +1828,7 @@
 11530e  Altar
 115314  Bookcase
 11531a  Ice Pillar Room
-115326  Frozen Spring Room
+115326  Frozen Spring Rm.
 115336  Flooded Plaza
 115346  Seaweed Plaza
 115356  Wreckage Plaza
@@ -1908,9 +1908,9 @@
 115b68  Wooden M
 115b70  Ruined Wooden S
 115b7c  Ruined Wooden M
-115b88  Wooden Storehse. S
-115b94  Wooden Storehse. M
-115ba0  Wooden Storehse. L
+115b88  Wood Storehse. S
+115b94  Wood Storehse. M
+115ba0  Wood Storehse. L
 115bac  Barn S
 115bb6  Barn M
 115bc0  Barn L
@@ -2943,6 +2943,6 @@
 10e9b4 None
 10f0c8 None
 1137c0 None
-113e14 None
+113e14  None
 119b48 None
 11b1d8 None

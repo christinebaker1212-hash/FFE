@@ -44,6 +44,7 @@ def tobytes(t):
         if t[i] == '^':                             # ^ centred in 128 pixels, ^<20> in 20 cells
             m = re.compile(r'\^(?:<(\d+)>)?').match(t, i); out += bytes([4, int(m.group(1) or 16)]); i = m.end(); continue
         c = t[i]; i += 1
+        if c == '`': out.append(0x14); continue     # condensed letters from here on
         c = {'♥': '{', '♪': '|', '♠': '}'}.get(c, c)
         assert c == '\n' or (c in N and ord(c) < 128), (c, t)
         out += c.encode()
