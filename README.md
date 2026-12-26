@@ -1,8 +1,9 @@
-# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom)
+# FFE — Faithful English translations of Final Fantasy I, II and III (Famicom) and RPG Tsukuru Advance (GBA)
 
 A from-scratch English translation of the three Famicom Final Fantasy games,
 done directly from the Japanese ROM text. It does not use any existing human
-translation as a source.
+translation as a source. RPG Tsukuru Advance (RPGツクールアドバンス, "RPG Maker Advance") for the Game Boy Advance
+is translated the same way.
 
 ROM images are **not** included and must never be committed. The patches target:
 
@@ -10,6 +11,7 @@ ROM images are **not** included and must never be committed. The patches target:
 |---|---|---|
 | Final Fantasy I・II (Japan) | `Final Fantasy I, II (Japan).nes` | `4b22c2c88fc71eacf270ea51ef218944bb4c536a` |
 | Final Fantasy III (Japan) | `Final Fantasy III (Japan).nes` | `c4443fc24625e3c2bb859525eb44b6b3a80e7c35` |
+| RPG Tsukuru Advance (Japan) | `RPG Tsukuru Advance (Japan).gba` | `bb8781959c82e58963b40263061d4a3155f6e880` (no header) |
 
 ## Translation rules (set by the project owner — binding)
 
@@ -32,6 +34,8 @@ ROM images are **not** included and must never be committed. The patches target:
   - `emu/` — patch + script to build a headless emulator (cynes) with 512KB
     MMC1 support, used to check text in-game
   - `ff3/` — FF III character table and script extractor
+  - `rta/` — RPG Tsukuru Advance: extractors, English text engine (C), build, checks
+    (see `docs/rta-text-engine.md`)
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)

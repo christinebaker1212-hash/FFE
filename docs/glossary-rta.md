@@ -18,6 +18,7 @@ from `script/rta/*.json` as built.
 | さくせいモード, テストプレイ | Create Mode, Test Play | |
 | カートリッジ, 通信ケーブル | Game Pak, Game Link Cable | |
 | 登録しておわる | Register and End | the picture lettering says 登録をしておわる / 登録をしないでおわる (End without Registering) |
+| はじめから / つづきから | New Game / Continue | picture lettering |
 | セーブポイント | Save Point | |
 | 特技 | Skill | list of a character's actions |
 | スキル | Ability | passive trait of a class; カタカナ word in the original, kept apart from 特技 |
