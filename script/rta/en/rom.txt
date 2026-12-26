@@ -2306,9 +2306,9 @@
 1188fc Up
 11890c Staff Roll
 11891c 'Fin'
-118928 'End' (kana)
-118934 'The End' (kana)
-118942 'End' (kanji)
+118928 'The End'
+118934 'All Done'
+118942 'End'
 118960 No Animation
 11896c Animated
 118980 Where to copy from?

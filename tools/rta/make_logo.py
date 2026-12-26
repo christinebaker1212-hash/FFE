@@ -31,3 +31,12 @@ if __name__ == '__main__':
     o = open(sys.argv[1], 'w'); o.write('# big letter shapes, made by tools/rta/make_logo.py; row 0 is one row above the capitals\n')
     for t in T:
         m = mask(*t); o.write('@%s\n' % t[0] + '\n'.join(''.join('.#'[v] for v in r) for r in m) + '\n')
+def gray(text, font, size, out):
+    """smooth letters for the ending pictures, 16 levels"""
+    f = ImageFont.truetype(font, size * 4); b = f.getbbox(text); im = Image.new('L', (b[2] - b[0] + 16, b[3] - b[1] + 16), 0)
+    ImageDraw.Draw(im).text((8 - b[0], 8 - b[1]), text, font=f, fill=255); im = im.resize((im.width // 4 + 1, im.height // 4 + 1), Image.BOX)
+    out.write('@%s\n' % text)
+    for y in range(im.height): out.write(''.join('.123456789abcdef'[im.getpixel((x, y)) // 17] for x in range(im.width)) + '\n')
+if __name__ == '__main__' and len(sys.argv) > 2:
+    o = open(sys.argv[2], 'w'); o.write('# lettering of the ending pictures (levels 0-f), made by tools/rta/make_logo.py\n'); D = '/usr/share/fonts/opentype/inter/InterDisplay-'
+    gray('The End', D + 'Bold.otf', 25, o); gray('All Done', D + 'Black.otf', 30, o); gray('End', '/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf', 42, o)
