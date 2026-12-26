@@ -2012,8 +2012,8 @@
 116a88 The event starts automatically
 116aa6 The event starts when an item is used
 116ad0 The event starts when a skill is used
-116b0c Register
-116b16 Don't Register
+116b0c Add
+116b16 Don't Add
 116b2c Add Page
 116b38 Copy This Page
 116b4c Delete This Page
@@ -2034,7 +2034,7 @@
 116ca4 Many
 116caa Few
 116cc0 Change
-116cc8 Remove
+116cc8 Clear
 116cdc =
 116ce8 No more can be learned
 116d00 This skill is for monsters only

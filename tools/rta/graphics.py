@@ -198,6 +198,7 @@ def apply(R, JP, at, end, lzcomp, err):
         if k in 'st':
             a, b = (near((31, 31, 29)), near((28, 15, 20))) if blue else (near((11, 15, 11)), near((19, 13, 4)))
             if m == 129: a = near(hist.most_common(1)[0][0])
+            if m == 305 and '=' in st: a, b = 12, 14         # the white and red of the Japanese label; this page changes its colours
             for (x, y), z in A.items(): put(x, y, b if z else a)
         elif k in 'TSM':
             if blue: a, b, r, r2 = near((30, 26, 18)), near((31, 31, 29)), near((18, 14, 8)), near((13, 14, 29))
