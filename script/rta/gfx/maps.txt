@@ -295,3 +295,18 @@
 94 13 18 3 2 s~ Back
 94 20 18 5 2 s~ Order
 96 6 16 12 2 t=c {Save} Registered Data
+129 7 0 16 3 D~c Make Data
+129 3 3 7 2 Mc Character
+129 11 3 7 2 Mc Skill
+129 19 3 7 2 Mc Message
+129 3 7 7 2 Mc Class
+129 11 7 7 2 Mc Item
+129 19 7 7 2 Mc Keyword
+129 3 11 7 2 Mc Monster
+129 11 11 7 2 Mc Map
+129 19 11 7 2 Mc Title
+129 3 15 7 2 Mc Unit
+129 11 15 7 2 Mc System
+129 19 15 7 2 M=c Save
+129 6 19 7 1 s Clear Data
+129 20 19 3 1 S Left

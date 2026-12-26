@@ -107,7 +107,7 @@ def apply(R, JP, at, end, lzcomp, err):
             cells = [(x, y) for y in range(y0, y0 + lh) for x in range(x0, x0 + lw) if x < w and y < h]; bg = {}; hist = Counter(); old = {}; bank = Counter()
             for x, y in cells:
                 e = c[y * w + x]; o = old[x, y] = pix(e); cand = bpix
-                if '=' in st: bg[x, y] = o; bank[e >> 12] += 1; continue
+                if '=' in st: bg[x, y] = o; bank[e >> 12] += 1; hist.update(o); continue
                 rest = lambda js: {k for k, n in Counter(c[j] for j in js if not any(l[1] <= j % w < l[1] + l[3] and l[2] <= j // w < l[2] + l[4] for l in ls)).items() if n >= 2}
                 near_ = rest(range(y * w, y * w + w))
                 if '~' in st: cand = {k: pix(k) for k in near_}
@@ -131,7 +131,7 @@ def apply(R, JP, at, end, lzcomp, err):
         k = st[0]; dx = int((re.findall(r'\+(\d+)', st) or [0])[0]); o = k in 'TS'
         pts = None
         for f in {'s': (S,), 'S': (S,), 't': (N, C), 'T': (N, C), 'B': (bold(N), bold(C)), 'M': (bold(N), bold(C), N), 'D': (LOGO(),)}[k]:
-            q, n = lay(text, f)
+            q, n = lay(text, f) if k != 'D' else ([(x, y, 0) for x, y in f[text]], max(x for x, y in f[text]) + 1)
             if n + 2 * (k not in 'st') <= W - dx or pts is None: pts, n0 = q, n
             if n + 2 * (k not in 'st') <= W - dx: break
         if n0 + 2 * (k not in 'st') > W - dx: err.append(('layout %d' % m, text, n0 + 2 * (k not in 'st'), W - dx))
@@ -156,7 +156,7 @@ def apply(R, JP, at, end, lzcomp, err):
         elif k in 'TSM':
             if blue: a, b, r, r2 = near((30, 26, 18)), near((31, 31, 29)), near((18, 14, 8)), near((13, 14, 29))
             elif m in (381, 382): a, b, r = pick((15, 27, 31), (29, 26, 21)), near((31, 14, 14)), near((9, 13, 9)); r2 = r
-            elif m == 129: t = [q for q, n in hist.most_common(8)]; dark = min(t[:3], key=sum); r = r2 = near(dark); a = b = near(max((q for q in t if q != dark), key=lambda q: hist[q] * (q[0] - q[2] > 5)))
+            elif m == 129: t = [q for q, n in hist.most_common(8)]['=' in st:]; dark = min(t[:3], key=sum); r = r2 = near(dark); a = b = near(max((q for q in t if q != dark), key=lambda q: hist[q] * (q[0] - q[2] > 5)))
             else: a, r = pick((31, 26, 14), (18, 27, 31)), pick((19, 13, 4), (17, 16, 11), (21, 17, 11)); b, r2 = a, r
             for z in (0, 1):
                 for (x, y), q in A.items():
@@ -189,7 +189,7 @@ def apply(R, JP, at, end, lzcomp, err):
             i, j = (x - x0) * 8, (y - y0) * 8; q = [img[j + b][i + a] for b in range(8) for a in range(8)]
             d = bytes(q[t] | q[t + 1] << 4 for t in range(0, 64, 2)); e = c[y * w + x]
             t = where(m, e & 0x3ff)[0]; ss = sets(m)[0]; own = [u for u in ss if u not in (0, 306)]
-            t = 130 if st + text in ('SLeft', 's: Change') and y in (0, 19) and m not in (343, 344, 345) else own[-1]
+            t = 130 if st + text in ('SLeft', 's: Change') and y in (0, 19) and m not in (129, 343, 344, 345) else own[-1]
             if (t, d) not in made:
                 hit = None
                 for u in ss:
@@ -224,5 +224,10 @@ SPARE = {339: [(0x2ea, 0x2f2)], 71: [(0x2a0, 0x2aa), (0x2ed, 0x2f2), (0x380, 0x3
          150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
 LIMIT = {71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
 line = lambda q, m: q is not None and (sum(q) < 45 or q[0] > 24 if m <= 96 else q[2] < 16 or sum(q) < 58)
-def bold(f): return {c: (t, tuple(''.join('#' if a == '#' or b == '#' else '.' for a, b in zip(r + '.', '.' + r)) for r in rows)) for c, (t, rows) in f.items()}
-def LOGO(): return {}
+def bold(f):
+    q = {c: (t, tuple(''.join('#' if a == '#' or b == '#' else '.' for a, b in zip(r + '.', '.' + r)) for r in rows)) for c, (t, rows) in f.items()}
+    n = len(f['m'][1]); q['m'] = f['m'][0], ('#######.', '########') + ('##.##.##',) * (n - 2); n = len(f['w'][1]); q['w'] = f['w'][0], ('##.##.##',) * (n - 2) + ('########', '.##.###.')
+    return q
+def LOGO():
+    from sprites import shapes
+    return shapes()
