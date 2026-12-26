@@ -313,3 +313,12 @@
 129 19 15 7 2 M=c Save
 129 6 19 7 1 s Clear Data
 129 20 19 3 1 S Left
+# titles of the startup guide (played when a game has no party yet)
+371 6 3 18 3 Gc Make a Game!
+372 6 1 18 2 Tc Create a Character!
+373 6 0 18 2 Tc Form the Party!
+374 4 3 22 3 Gc Pick the Setting!
+375 0 3 30 3 Gc Decide Where It Starts!
+376 0 3 30 3 Gc Where Is It Set?
+377 0 3 30 3 Gc Time to Create!
+383 5 3 20 3 Gc Pick a Name!
