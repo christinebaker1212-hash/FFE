@@ -147,6 +147,7 @@ def main():
     hook(0x1023c, 'draw'); hook(0xdf220, 'expand')
     if os.path.exists(HERE + '/hooks.py'):
         import hooks; hooks.apply(R, sym, hook, T)
+    import graphics; graphics.apply(R, JP, 0x900000, 0x980000, lzcomp, err)
     R[0xbd] = -(sum(R[0xa0:0xbd]) + 0x19) & 255
     open(dst, 'wb').write(R)
     print('%d strings, %d bytes of text, %d bytes of code and tables' % (len(T.off), len(T.data), len(code)))

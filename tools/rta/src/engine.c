@@ -181,6 +181,18 @@ static void bgfill(u32 *dst, int len, int bg) {
     const u32 *b = BGPAT[bg];
     while (len-- > 0) { DMA3[0] = (u32)b; DMA3[1] = (u32)dst; DMA3[2] = 0x84000010; (void)DMA3[2]; dst += 16; }
 }
+/* font for line l of message string t: both lines of a page use the condensed one if either needs it */
+static int pagefont(const u8 *t, int l) {
+    int k;
+    for (k = l & ~1; k < (l & ~1) + 2; k++) {
+        const u8 *u = t; int j = k, c; struct pen p;
+        while (j > 0 && *u) { c = *u; if (c == 0x0a) j--; u += step(c); }
+        if (j) break;
+        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, u);
+        if (p.x - 1 > 128) return 1;
+    }
+    return 0;
+}
 /* message cell 01 LLL CCCC IIIIIII : line L, column C, 7 bits of the string id (low on even columns, high on odd) */
 #define ISCELL(c) (((c) & 0xc000) == 0x4000)
 static int cellid(const u16 *s) {
@@ -213,8 +225,8 @@ void draw(u32 *dst, const u16 *s, u32 len_, u32 bg_, u32 fg_) {
             while (i + k < len && ISCELL(s[i + k]) && (s[i + k] >> 7) == (c >> 7) + k && ((c >> 7) & 15) + k < 16) k++;
             if (id >= 0) {
                 t = nthline(str(id), (c >> 11) & 7);
-                p.f = 0; p.dst = 0; p.x = 0; line(&p, t);
-                if (p.x - 1 > 128) { p.f = 1; p.x = 0; line(&p, t); if (p.x - 1 > 128) rta_overflow(s, 16, p.x); }
+                p.f = pagefont(str(id), (c >> 11) & 7); p.dst = 0; p.x = 0; line(&p, t);
+                if (p.x - 1 > 128) rta_overflow(s, 16, p.x);
                 p.dst = dst + i * 16; p.max = k * 8; p.x = -8 * ((c >> 7) & 15); line(&p, t);
             }
             i += k; continue;
@@ -229,8 +241,7 @@ int cells(u16 *dst, int id, int room) {
     const u8 *t = str(id); int l = 0, n = 0;
     for (;;) {
         struct pen p; int k, c; const u8 *e = t;
-        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, t);
-        if (p.x - 1 > 128) { p.f = 1; p.x = 0; line(&p, t); }
+        p.dst = 0; p.x = 0; p.f = pagefont(str(id), l); p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, t);
         while ((c = *e) && c != 0x0a) e += step(c);
         k = (p.x - 1 + 7) >> 3; if (p.x <= 0) k = 0; else if (k < 2) k = 2; if (k > 16) k = 16;
         for (c = 0; c < k && n < room; c++) dst[n++] = 0x4000 | l << 11 | c << 7 | ((c & 1) ? id >> 7 : id & 127);

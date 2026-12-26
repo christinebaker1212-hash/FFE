@@ -1,7 +1,7 @@
 # English for the strings in the ROM (script/rta/rom.json); a line also covers every other string with the same Japanese.
 # "=" keeps the original (letters or symbols only).   \ line break   | next page of a message box   ^ centred line
 # --- tutorial narration ---
-0fc658 Nice to meet you! I'm Switch,\of the Tool Five!|In the tutorial that's about to start, we, the Tool Five...|...are going to teach you how to make a game!
+0fc658 Nice to meet you! I'm Switch,\of the Tool Five!|In the tutorial that's about to start, we, the Tool Five...|...will teach you how to make\games! I'm counting on you!
 0fc6f8 Saw: If you find us in the game, come and talk to us, okay?|In the tutorial, you'll be making a game together with us! ♥
 0fc776 Hammer: So you can't wait to make your own game!!|Then first reset, and go to "Make Data".|Press START for "Clear Data", pick "All Clear"...|...and wipe out the tutorial data!
 0fc844 Watt: In "Make a Game", hold R while you walk...|...to pass through obstacles.|You can also start and end a battle test with SELECT.|Please put these to good use in making your game.
@@ -910,7 +910,7 @@
 135fb4 Choose File to Load
 135fca Choose File to Delete
 # ---- objects
-10e0e0 Place the event egg   Contact:
+10e0e0 Place event egg   Contact:
 10e102 This size can't be placed!
 10e11c There is no free data!!
 10e136 Object Graphic

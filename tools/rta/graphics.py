@@ -1,0 +1,228 @@
+"""Redraws the Japanese lettering of the screen layouts in English (called by build.py).
+Resource table 0x0fb40c: 383 x (pointer, u16 first tile / palette, u8 1 = sprite tiles, u8 1 = LZ77).
+  tiles: u32 size + data (or LZ77 block)   palette: u32 size + colours   layout: u8 w, u8 h, u16 0, w*h map cells
+Labels come from script/rta/gfx/maps.txt.  A label clears its rectangle to the screen's own background and draws the English; the new
+tiles take the place of tiles that only the replaced lettering used."""
+import os, re, struct
+from collections import Counter
+from extract_games import lz77
+from font_en import N, C
+from font_small import S
+TABLE = 0xfb40c; COUNT = 383
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../script/rta/gfx/')
+TILES = [0, 2, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 71, 127, 130, 137, 143, 150, 163, 169, 181, 188, 204, 206, 219, 227, 235, 237, 257, 258, 288, 291, 296, 306, 311, 339, 340, 341, 350, 354, 357, 360, 364, 379]
+PALS = [1, 3, 72, 128, 131, 138, 151, 164, 182, 207, 220, 228, 236, 238, 241, 259, 325, 342, 351, 358, 361, 365, 380]
+class Res:
+    def __init__(s, R): s.R = R; s.t = {}
+    def ent(s, i): p, b, o, z = struct.unpack_from('<IHBB', s.R, TABLE + 8 * i); return p - 0x08000000, b, o, z
+    def tiles(s, i):
+        if i not in s.t:
+            p, b, o, z = s.ent(i); s.t[i] = (bytearray(lz77(s.R, p)[0] if z else s.R[p + 4:p + 4 + struct.unpack_from('<I', s.R, p)[0]]), b, z)
+        return s.t[i]
+    def pal(s, i): p, b, o, z = s.ent(i); n = struct.unpack_from('<I', s.R, p)[0] // 2; return struct.unpack_from('<%dH' % n, s.R, p + 4), b
+    def map(s, i): p = s.ent(i)[0]; w, h = s.R[p], s.R[p + 1]; return w, h, list(struct.unpack_from('<%dH' % (w * h), s.R, p + 4))
+def sets(m):
+    """tile sets and palettes a layout is shown with"""
+    r = lambda *a: any(x <= m <= y for x, y in a)
+    if r((73, 96)): return [0, 71], [1, 72]
+    if m == 129: return [0, 127], [1, 128]
+    if m in (381, 382): return [0, 379], [1, 380]
+    if m in (366, 367): return [0, 364], [1, 365]
+    if m == 239: return [0, 130, 235], [1, 131, 236]
+    if m in (250, 253, 289, 290): return [0, 130, 288], [1, 131, 325]
+    if r((244, 256)): return [0, 130, 235], [1, 131, 236, 241]
+    if r((260, 287)): return [0, 130, 258, 257], [1, 131, 259]
+    if r((292, 295), (301, 305), (319, 319), (322, 323)): return [0, 130, 291], [1, 131, 325]
+    if r((297, 300), (307, 310)): return [0, 130, 296], [1, 131, 325]
+    if r((312, 321)): return [0, 130, 306, 311], [1, 131, 325]
+    if r((343, 347)): return [0, 130, 339], [1, 131, 342]
+    if m in (132, 133, 134, 135, 136): return [0, 130], [1, 131]
+    t = max(i for i in TILES if i < m); p = min(i for i in PALS if i > t); return [0, 130, t], [1, 131, p]
+SAME = [(306, 311)]                                   # two versions of one set: labels must be good in both
+def rgb(v): return (v & 31, v >> 5 & 31, v >> 10 & 31)
+def lay(s, f):
+    """[(x, y, colour 0/1)] of the letters, width"""
+    out = []; x = 0; c = 0
+    for ch in s:
+        if ch in '{}': c = ch == '{'; continue
+        top, rows = f[ch]
+        for j, r in enumerate(rows):
+            for i, k in enumerate(r):
+                if k == '#': out.append((x + i, top + j, c))
+        x += len(rows[0]) + (ch != ' ')
+    return out, x - 1
+def labels(name='maps.txt'):
+    for n, l in enumerate(open(ROOT + name), 1):
+        l = l.rstrip('\n')
+        if not l or l[0] == '#': continue
+        ms, x, y, w, h, st, t = l.split(' ', 6)
+        for m in ms.split(','): yield int(m), int(x), int(y), int(w), int(h), st, t, n
+def apply(R, JP, at, end, lzcomp, err):
+    Q = Res(JP); L = {}
+    for l in labels(): L.setdefault(l[0], []).append(l)
+    maps = [m for m in range(COUNT) if m > 72 and m not in TILES and m not in PALS and (lambda p: JP[p + 2] == 0 == JP[p + 3] and 0 < JP[p] <= 32 and 0 < JP[p + 1] <= 32)(Q.ent(m)[0])]
+    def where(m, e):
+        for t in reversed(sets(m)[0]):
+            d, b, z = Q.tiles(t)
+            if b <= e < b + len(d) // 32: return t, e - b
+        return None, e
+    use = {}; seen = {}
+    for m in maps:
+        w, h, c = Q.map(m)
+        for i, e in enumerate(c):
+            r = any(l[1] <= i % w < l[1] + l[3] and l[2] <= i // w < l[2] + l[4] for l in L.get(m, ()))
+            t = where(m, e & 0x3ff); u = use.setdefault(t, [0, 0]); u[r] += 1
+    free = {}                                         # set -> tiles used by the replaced lettering only
+    for (t, i), (keep, gone) in use.items():
+        if gone and not keep and t not in (None, 0): free.setdefault(t, []).append(i)
+    for a, b in SAME:
+        f = sorted(set(free.get(a, [])) | set(free.get(b, []))); f = [i for i in f if not use.get((a, i), [0])[0] and not use.get((b, i), [0])[0]]; free[a] = free[b] = f
+    for t, rs in SPARE.items():
+        for a, b in rs: free.setdefault(t, []).extend(i - Q.tiles(t)[1] for i in range(a, b + 1))
+    free[306] = free[311]
+    for f in free.values(): f.sort(reverse=True)
+    grown = {}; used = set()
+    def tile(e, m):
+        t, i = where(m, e & 0x3ff); d = Q.tiles(t)[0] if t is not None else bytes(32) * (i + 1); q = d[i * 32:i * 32 + 32]
+        p = [q[y * 4 + x // 2] >> 4 * (x & 1) & 15 for y in range(8) for x in range(8)]
+        if e & 0x400: p = [p[y * 8 + 7 - x] for y in range(8) for x in range(8)]
+        if e & 0x800: p = [p[(7 - y) * 8 + x] for y in range(8) for x in range(8)]
+        return p
+    plan = []                                         # work from a snapshot: tiles are overwritten while labels are drawn
+    for m, ls in L.items():
+        w, h, c = Q.map(m); P = {}
+        for q in sets(m)[1]:
+            v, b = Q.pal(q)
+            for k, x in enumerate(v): P[b * 16 + k] = rgb(x)
+        col = lambda e, v: P.get((e >> 12) * 16 + v) if v else None
+        clean = lambda mm: (lambda w, h, c: [e for i, e in enumerate(c) if not any(l[1] <= i % w < l[1] + l[3] and l[2] <= i // w < l[2] + l[4] for l in L.get(mm, ()))])(*Q.map(mm))
+        blank = [e for e, n in Counter(clean(m)).most_common() if n >= 2]; common = Counter()
+        for mm in maps:
+            if sets(mm)[0][-1] == sets(m)[0][-1] or m in (132, 133, 134, 135): common.update(clean(mm))
+        blank += [e for e, n in common.most_common(120) if e not in blank and n >= 8]
+        blank = [e for e in blank if where(m, e & 0x3ff)[0] is not None and (len(set(tile(e, m))) <= 5 or e & 0x3ff == 0)]; assert blank, m
+        pix = lambda e: [col(e, v) for v in tile(e, m)]
+        bpix = {e: pix(e) for e in blank}
+        for _, x0, y0, lw, lh, st, text, ln in ls:
+            cells = [(x, y) for y in range(y0, y0 + lh) for x in range(x0, x0 + lw) if x < w and y < h]; bg = {}; hist = Counter(); old = {}; bank = Counter()
+            for x, y in cells:
+                e = c[y * w + x]; o = old[x, y] = pix(e); cand = bpix
+                if '=' in st: bg[x, y] = o; bank[e >> 12] += 1; continue
+                rest = lambda js: {k for k, n in Counter(c[j] for j in js if not any(l[1] <= j % w < l[1] + l[3] and l[2] <= j // w < l[2] + l[4] for l in ls)).items() if n >= 2}
+                near_ = rest(range(y * w, y * w + w))
+                if '~' in st: cand = {k: pix(k) for k in near_}
+                else: near_ |= rest(range(x, w * h, w)); cand = {k: v for k, v in bpix.items() if k in near_ or not any(line(q, m) for q in v)}
+                def score(b):                          # frame lines count only where the old picture really has them
+                    n = [p == q for p, q in zip(cand[b], o) if line(p, m)]
+                    return sum(p == q for p, q in zip(cand[b], o)) - (0 if not n or '~' in st else 5 if sum(n) >= .97 * len(n) else 64)
+                b = max(cand, key=score); bg[x, y] = cand[b]
+                for j in range(64):
+                    if o[j] != cand[b][j]: hist[o[j]] += 1; bank[e >> 12] += 1
+            plan.append((m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank.most_common(1)[0][0] if bank else 14))
+    newmap = {}; made = {}; short = Counter()
+    for m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank in plan:
+        c = newmap.setdefault(m, (w, h, list(c)))[2]
+        inv = {}
+        for k in range(15, 0, -1):
+            if bank * 16 + k in P: inv[P[bank * 16 + k]] = k
+        near = lambda q: 0 if q is None else inv[q] if q in inv else min(inv.items(), key=lambda t: sum((a - b) ** 2 for a, b in zip(t[0], q)))[1]
+        pick = lambda *o: near(max(o, key=lambda q: (hist[q], -o.index(q))))
+        W, H = lw * 8, lh * 8; img = [[near(bg[x0 + x // 8, y0 + y // 8][y % 8 * 8 + x % 8]) if (x0 + x // 8, y0 + y // 8) in bg else 0 for x in range(W)] for y in range(H)]
+        k = st[0]; dx = int((re.findall(r'\+(\d+)', st) or [0])[0]); o = k in 'TS'
+        pts = None
+        for f in {'s': (S,), 'S': (S,), 't': (N, C), 'T': (N, C), 'B': (bold(N), bold(C)), 'M': (bold(N), bold(C), N), 'D': (LOGO(),)}[k]:
+            q, n = lay(text, f)
+            if n + 2 * (k not in 'st') <= W - dx or pts is None: pts, n0 = q, n
+            if n + 2 * (k not in 'st') <= W - dx: break
+        if n0 + 2 * (k not in 'st') > W - dx: err.append(('layout %d' % m, text, n0 + 2 * (k not in 'st'), W - dx))
+        X = dx + (k not in 'st'); X = (W - n0) // 2 if 'c' in st else W - n0 - (k not in 'st') if 'r' in st else X
+        Y = (H - (8 if k in 'sS' else 12 if k != 'D' else 20)) // 2 if H > 8 else 0
+        Y -= int((re.findall(r'\^(\d+)', st) or [0])[0])
+        if k == 'D': Y = 1
+        A = {}
+        for x, y, z in pts: A[X + x, Y + y] = z
+        def put(x, y, v):
+            if 0 <= x < W and 0 <= y < H: img[y][x] = v
+        ring = lambda n=1: {(x + i, y + j) for x, y in A for i in range(-n, n + 1) for j in range(-n, n + 1)}
+        blue = m <= 96
+        if '=' in st:
+            f = Counter(v for x, y in cells for v in old[x, y]).most_common(1)[0][0]
+            for y in range(1, 14):
+                for x in range(3, W - 5): put(x, y, near(f))
+        if k in 'st':
+            a, b = (near((31, 31, 29)), near((28, 15, 20))) if blue else (near((11, 15, 11)), near((19, 13, 4)))
+            if m == 129: a = near(hist.most_common(1)[0][0])
+            for (x, y), z in A.items(): put(x, y, b if z else a)
+        elif k in 'TSM':
+            if blue: a, b, r, r2 = near((30, 26, 18)), near((31, 31, 29)), near((18, 14, 8)), near((13, 14, 29))
+            elif m in (381, 382): a, b, r = pick((15, 27, 31), (29, 26, 21)), near((31, 14, 14)), near((9, 13, 9)); r2 = r
+            elif m == 129: t = [q for q, n in hist.most_common(8)]; dark = min(t[:3], key=sum); r = r2 = near(dark); a = b = near(max((q for q in t if q != dark), key=lambda q: hist[q] * (q[0] - q[2] > 5)))
+            else: a, r = pick((31, 26, 14), (18, 27, 31)), pick((19, 13, 4), (17, 16, 11), (21, 17, 11)); b, r2 = a, r
+            for z in (0, 1):
+                for (x, y), q in A.items():
+                    if q == z:
+                        for i in (-1, 0, 1):
+                            for j in (-1, 0, 1): put(x + i, y + j, r2 if z else r)
+            for (x, y), z in A.items(): put(x, y, b if z else a)
+        elif k == 'B' and m < 381:
+            for x, y in ring(): put(x, y, near((31, 30, 22)))
+            for x, y in A: put(x + 1, y + 1, near((22, 21, 17))); 
+            for x, y in A:
+                if (x + 1, y) not in A: put(x + 1, y, near((19, 17, 13)))
+                if (x, y + 1) not in A: put(x, y + 1, near((21, 17, 11)))
+            for x, y in A: put(x, y, near((11, 9, 4)))
+        else:
+            if k == 'B': rim, shade = [(9, 13, 9)], (19, 23, 16)
+            else: rim = [q for q, n in hist.most_common() if q and q[0] - q[2] > 20][:1] + [q for q, n in hist.most_common() if q and max(q) - min(q) < 6 and sum(q) < 45][:1]; shade = None
+            skip = set(rim) | {shade, None}; rows = []
+            for y in range(H):
+                t = Counter(q for x, yy in cells if yy == y0 + y // 8 for q, z in zip(old[x, yy][y % 8 * 8:][:8], bg[x, yy][y % 8 * 8:][:8]) if q != z and q not in skip and (k == 'B' or q[2] >= q[0] + 3))
+                rows.append(t.most_common(1)[0][0] if t else None)
+            for y in range(1, H): rows[y] = rows[y] or rows[y - 1]
+            for y in range(H - 2, -1, -1): rows[y] = rows[y] or rows[y + 1]
+            if shade:
+                for x, y in ring(): put(x + 1, y + 1, near(shade))
+            for n in range(len(rim), 0, -1):
+                for x, y in ring(n): put(x, y, near(rim[n - 1]))
+            for x, y in A: put(x, y, near(rows[min(max(y, 0), H - 1)]))
+        for x, y in cells:
+            i, j = (x - x0) * 8, (y - y0) * 8; q = [img[j + b][i + a] for b in range(8) for a in range(8)]
+            d = bytes(q[t] | q[t + 1] << 4 for t in range(0, 64, 2)); e = c[y * w + x]
+            t = where(m, e & 0x3ff)[0]; ss = sets(m)[0]; own = [u for u in ss if u not in (0, 306)]
+            t = 130 if st + text in ('SLeft', 's: Change') and y in (0, 19) and m not in (343, 344, 345) else own[-1]
+            if (t, d) not in made:
+                hit = None
+                for u in ss:
+                    if u == 306: continue
+                    z = Q.tiles(u)[0]
+                    for n in range(0, len(z), 32):
+                        if z[n:n + 32] == d and not (u != 0 and n // 32 in free.get(u, ())): hit = (u, n // 32); break
+                    if hit and u == 311 and Q.tiles(306)[0][hit[1] * 32:hit[1] * 32 + 32] != d: hit = None
+                    if hit: break
+                if not hit:
+                    if free.get(t): n = free[t].pop(); free[306] = free[311] if t == 311 else free.get(306)
+                    else:
+                        n = len(Q.tiles(t)[0]) // 32
+                        if Q.tiles(t)[1] + n >= LIMIT.get(t, 0x400): short[t] += 1; n = 0
+                        else: grown[t] = grown.get(t, 0) + 1; Q.tiles(t)[0].extend(bytes(32))
+                    for u in (306, 311) if t == 311 else (t,): Q.tiles(u)[0][n * 32:n * 32 + 32] = d
+                    hit = (t, n); used.add((t, n))
+                made[t, d] = hit
+            u, n = made[t, d]; c[y * w + x] = bank << 12 | Q.tiles(u)[1] + n
+    if short: err.append(('no room for label tiles', dict(short)))
+    print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
+    def store(b):
+        nonlocal at
+        a = at; at = at + len(b) + 3 & ~3; assert at <= end and set(R[a:at]) <= {255}; R[a:a + len(b)] = b; return a + 0x08000000
+    for t in {t for t, n in used} | ({306} if any(t == 311 for t, n in used) else set()):
+        d, b, z = Q.tiles(t); struct.pack_into('<I', R, TABLE + 8 * t, store(lzcomp(bytes(d)) if z else struct.pack('<I', len(d)) + d))
+    for m, (w, h, c) in newmap.items(): struct.pack_into('<I', R, TABLE + 8 * m, store(struct.pack('<BBH%dH' % len(c), w, h, 0, *c)))
+    return at
+# left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
+SPARE = {339: [(0x2ea, 0x2f2)], 71: [(0x2a0, 0x2aa), (0x2ed, 0x2f2), (0x380, 0x398), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
+         311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3e9, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
+         150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
+LIMIT = {71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
+line = lambda q, m: q is not None and (sum(q) < 45 or q[0] > 24 if m <= 96 else q[2] < 16 or sum(q) < 58)
+def bold(f): return {c: (t, tuple(''.join('#' if a == '#' or b == '#' else '.' for a, b in zip(r + '.', '.' + r)) for r in rows)) for c, (t, rows) in f.items()}
+def LOGO(): return {}
