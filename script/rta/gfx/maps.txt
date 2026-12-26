@@ -311,3 +311,4 @@
 129 19 15 7 2 M=c Save
 129 6 19 7 1 s Clear Data
 129 20 19 3 1 S Left
+136 2 1 14 1 s Load Sample

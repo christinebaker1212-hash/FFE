@@ -29,16 +29,19 @@ def sets(m):
     if m in (381, 382): return [0, 379], [1, 380]
     if m in (366, 367): return [0, 364], [1, 365]
     if m == 239: return [0, 130, 235], [1, 131, 236]
-    if m in (250, 253, 289, 290): return [0, 130, 288], [1, 131, 325]
+    if m in (136, 147): return [0, 130, 137], [1, 131, 138]
+    if m in (250, 253): return [0, 130, 237], [1, 131, 238]
+    if m in (289, 290): return [0, 130, 288], [1, 131, 325]
     if r((244, 256)): return [0, 130, 235], [1, 131, 236, 241]
     if r((260, 287)): return [0, 130, 258, 257], [1, 131, 259]
-    if r((292, 295), (301, 305), (319, 319), (322, 323)): return [0, 130, 291], [1, 131, 325]
-    if r((297, 300), (307, 310)): return [0, 130, 296], [1, 131, 325]
+    if r((292, 295), (301, 305), (319, 319), (322, 323), (300, 300)): return [0, 130, 291], [1, 131, 325]
+    if r((297, 299), (307, 310)): return [0, 130, 296], [1, 131, 325]
     if r((312, 321)): return [0, 130, 306, 311], [1, 131, 325]
     if r((343, 347)): return [0, 130, 339], [1, 131, 342]
-    if m in (132, 133, 134, 135, 136): return [0, 130], [1, 131]
+    if m in (132, 133, 134, 135): return [0, 130], [1, 131]
     t = max(i for i in TILES if i < m); p = min(i for i in PALS if i > t); return [0, 130, t], [1, 131, p]
 SAME = [(306, 311)]                                   # two versions of one set: labels must be good in both
+FAMILY = {137: 143}                                   # sets with the same background tiles
 def rgb(v): return (v & 31, v >> 5 & 31, v >> 10 & 31)
 def lay(s, f):
     """[(x, y, colour 0/1)] of the letters, width"""
@@ -98,7 +101,7 @@ def apply(R, JP, at, end, lzcomp, err):
         clean = lambda mm: (lambda w, h, c: [e for i, e in enumerate(c) if not any(l[1] <= i % w < l[1] + l[3] and l[2] <= i // w < l[2] + l[4] for l in L.get(mm, ()))])(*Q.map(mm))
         blank = [e for e, n in Counter(clean(m)).most_common() if n >= 2]; common = Counter()
         for mm in maps:
-            if sets(mm)[0][-1] == sets(m)[0][-1] or m in (132, 133, 134, 135): common.update(clean(mm))
+            if FAMILY.get(sets(mm)[0][-1], sets(mm)[0][-1]) == FAMILY.get(sets(m)[0][-1], sets(m)[0][-1]) or m in (132, 133, 134, 135): common.update(clean(mm))
         blank += [e for e, n in common.most_common(120) if e not in blank and n >= 8]
         blank = [e for e in blank if where(m, e & 0x3ff)[0] is not None and (len(set(tile(e, m))) <= 5 or e & 0x3ff == 0)]; assert blank, m
         if m == 77: blank = [e for e in blank if e not in Q.map(80)[2]]     # crowns
@@ -106,6 +109,7 @@ def apply(R, JP, at, end, lzcomp, err):
         bpix = {e: pix(e) for e in blank}
         for _, x0, y0, lw, lh, st, text, ln in ls:
             cells = [(x, y) for y in range(y0, y0 + lh) for x in range(x0, x0 + lw) if x < w and y < h]; bg = {}; hist = Counter(); old = {}; bank = Counter()
+            seen_ = Counter(); weak = []
             for x, y in cells:
                 e = c[y * w + x]; o = old[x, y] = pix(e); cand = bpix
                 if '=' in st: bg[x, y] = o; bank[e >> 12] += 1; hist.update(o); continue
@@ -116,9 +120,15 @@ def apply(R, JP, at, end, lzcomp, err):
                 def score(b):                          # frame lines count only where the old picture really has them
                     n = [p == q for p, q in zip(cand[b], o) if line(p, m)]
                     return sum(p == q for p, q in zip(cand[b], o)) - (0 if not n or '~' in st else 5 if sum(n) >= .97 * len(n) else 64)
-                b = max(cand, key=score); bg[x, y] = cand[b]
+                b = max(cand, key=score); n = score(b)
+                if n < 8 and '~' not in st: weak.append((x, y, n, {k: score(k) for k in cand}, cand))
+                else: seen_[b, y] += n
+                bg[x, y] = cand[b]
                 for j in range(64):
                     if o[j] != cand[b][j]: hist[o[j]] += 1; bank[e >> 12] += 1
+            for x, y, n, sc, cand in weak:             # letters cover nearly the whole cell: go by the rest of the row
+                k = [b for (b, yy), _ in seen_.most_common() if yy == y and sc.get(b, -99) >= n - 2]
+                if k: bg[x, y] = cand[k[0]]
             plan.append((m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank.most_common(1)[0][0] if bank else 14))
     newmap = {}; made = {}; short = Counter()
     for m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank in plan:
@@ -243,6 +253,9 @@ WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Norma
          (71, 1, 0x201, (*range(0x380, 0x399),), 0x201, [((0x12c1b4,), 7, 'Game'), ((0x12c1c4,), 7, 'Sample'), ((0x12c1d4,), 7, 'Maker'), ((0x12c1e4,), 7, 'Tutorial'), ((0x12c1f4,), 7, 'Can save')]),
          (379, 2, -1, (*range(0x30a, 0x313), *range(0x316, 0x31b)), 0x201, [((0x110b44, 0x110cbc), 7, 'Save Point'), ((0x110b5a, 0x110cd2), 4, 'User'), ((0x110b64, 0x110cdc), 4, 'Sample'), ((0x110b6e, 0x110ce6), 4, 'Maker')]),
          (311, 2, -1, (*range(0x3e9, 0x3f5),), 0x201, [((0x124870 + 4 * i,), -4, t) for i, t in enumerate(('None', 'Yes', '', 'Normal', 'Fast', 'Slow'))]),
+         (360, 12, -10, (*range(0x3dc, 0x3e5),), 0x201, [((0x111810,), 4, 'User'), ((0x111818,), 4, 'Sample'), ((0x111820,), 4, 'Maker')]),
+         (130, 12, -10, (*range(0x2c3, 0x2c8),), 0x201, [((0x11b800,), 8, 'By Event')]), (130, 12, 0x241, (*range(0x2cc, 0x2d1),), 0x241, [((0x11b816,), 8, 'By Event')]),
+         (0, 2, -1, (*range(0x238, 0x23d),), 0x201, [((0x11b828,), 5, 'Edit')]),
          (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Movement', 'Event', 'Other Events', 'Screen', 'Screen Change', 'Sound'))])]
 def savewords(R, store):
     """the raw strip 0x5d0270 (19 tiles) of the save point window and of the load list: English words on a longer strip.
@@ -272,7 +285,7 @@ def savewords(R, store):
 def wordtables(R, Q, free, used, err, store):
     for s, ink, back, pool, blank, rows in WORDS:
         d, b, z = Q.tiles(s); pool = list(pool); made = {}
-        bg = [d[(back - b) * 32 + j // 2] >> 4 * (j & 1) & 15 for j in range(64)] if back > 0 else [-back] * 64
+        bg = [(d[(back - b) * 32 + j // 2] if back >= b else Q.tiles(0)[0][(back - Q.tiles(0)[1]) * 32 + j // 2]) >> 4 * (j & 1) & 15 for j in range(64)] if back > 0 else [-back] * 64
         for at, cells, text in rows:
             A, n = lay(text, S) if text else ([], 0); A = {(x + (s != 258), y) for x, y, _ in A}; n += s != 258; cs = []
             for c in range(abs(cells) or (n + 7) // 8):
@@ -291,7 +304,7 @@ def wordtables(R, Q, free, used, err, store):
                 else: struct.pack_into('<I', R, a, store(struct.pack('<%dH' % (len(cs) + 1), *cs, 0)))
     if struct.unpack_from('<H', R, 0x98472)[0] == 0x2303: struct.pack_into('<H', R, 0x98472, 0x2304)
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
-SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
+SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c8, 0x2ca), (0x2d1, 0x2d3), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
          311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3f5, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
          150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
 LIMIT = {70: 0x400, 71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
