@@ -1251,8 +1251,8 @@
 112062  Townsfolk (Mid., F)
 112074  Townsfolk (Old, M)
 112086  Townsfolk (Old, F)
-112098  Townsfolk (Young, M)
-1120aa  Townsfolk (Young, F)
+112098  Townsfolk (Yng., M)
+1120aa  Townsfolk (Yng., F)
 1120bc  Townsfolk (Boy)
 1120ce  Townsfolk (Girl)
 1120e0  Baby
@@ -1463,7 +1463,7 @@
 11331a Kills the target instantly
 11332c Restores HP
 11333c Restores MP
-11334c Cures poison/paralysis/confusion/silence/sleep/blindness
+11334c Cures all status ailments except death
 11337a Cures death
 11338e Raises the user's power
 1133a4 Raises the user's stamina
@@ -1482,7 +1482,7 @@
 1134dc Lowers the target's agility
 1134f2 Lowers the target's magic defense
 11350a Undoes drops in ability stats
-11352c No damage from attacks and special moves for 3 turns
+11352c No damage from attacks/special moves for 3 turns
 113556 No damage from magic for 3 turns
 113578 Removes ability and barrier effects
 113596 Lets you revive at once, one time only
@@ -1715,7 +1715,7 @@
 1148e6 Kills the target instantly
 1148f8 Restores HP
 114908 Restores MP
-114918 Cures poison/paralysis/confusion/silence/sleep/blindness
+114918 Cures all status ailments except death
 114946 Cures death
 11495a Raises the target's attack power
 114970 Raises the target's defense
@@ -1729,7 +1729,7 @@
 114a38 Undoes drops in ability stats
 114a5a Doubles attack damage for the next turn only
 114a82 Doubles magic damage for the next turn only
-114aaa No damage from attacks and special moves for 3 turns
+114aaa No damage from attacks/special moves for 3 turns
 114ad4 No damage from magic for 3 turns
 114af6 Removes ability and barrier effects
 114b14 Attacks twice in a row in one turn
