@@ -22,6 +22,8 @@ typedef int (*namefn)(u16*, int, int);
 
 #define FILL1 0x00ff
 #define FILL2 0x08ff
+#define FILL3 0x00fe                    /* one in eight: 16 bytes ff at the start of a 4 KB block mean an erased save chip to the game */
+#define FILL(c) ((c) == FILL1 || (c) == FILL2 || (c) == FILL3)
 
 __attribute__((noinline)) void rta_overflow(const u16 *s, int len, int w) { __asm__ volatile("" : : "r"(s), "r"(len), "r"(w)); }
 
@@ -32,7 +34,7 @@ int tok(const u16 *s, int *n) {
     else if (c >= 0x860 && c < 0x8ff) { id = c - 0x860; *n = 1; }
     else if (c > 0x900 && c < 0xa00 && (s[1] & 0xff) >= 0x20) { id = ((c & 0xff) - 1) * 224 + (s[1] & 0xff) - 0x20; *n = 2; }
     else return -1;
-    while (s[*n] == FILL1 || s[*n] == FILL2) ++*n;
+    while (FILL(s[*n])) ++*n;
     return id;
 }
 #define DYN     ((u8*)0x02011b38)       /* 0x500 bytes taken from the start of the heap (literal at 0x080eb6f8) */
@@ -416,7 +418,7 @@ void title_b(u8 *o) { u16 **p = (u16**)(o + 4), *q = *p; tprep(q); *p = TT->tb; 
 u32 *title_quote(void) {
     u32 *p = ((u32*(*)(void))0x08007cd1)(); const u16 *s = (const u16*)(*p + 4); u16 *t = (u16*)(DYN + 0x310); int i, n;
     if (tok(s, &n) < 0) return p;
-    while (n > 1 && (s[n - 1] == FILL1 || s[n - 1] == FILL2)) n--;
+    while (n > 1 && FILL(s[n - 1])) n--;
     for (i = 0; i < n; i++) t[i] = s[i];
     t[n] = 0; *(u32*)(DYN + 0x300) = (u32)(t - 2); return (u32*)(DYN + 0x300);
 }
@@ -469,7 +471,7 @@ int encode(const u16 *s, u8 *d, int room) {
             int id = tok(s, &n);
             if (n == 1 && id < 159) { id += 0x860; *o++ = id >> 8; *o++ = id; s++; room--; continue; }      /* one glyph: two bytes */
             *o++ = 9; *o++ = id / 224 + 1; *o++ = id % 224 + 0x20;
-            s += n; room -= n; for (n -= 3; n > 0; n--) *o++ = 0xff; continue;
+            s += n; room -= n; for (n -= 3; n > 0; n--) *o++ = n & 7 ? 0xff : 0xfe; continue;
         }
         if (c >> 8) *o++ = c >> 8;
         *o++ = c; s++; room--;

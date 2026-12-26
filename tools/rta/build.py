@@ -52,7 +52,7 @@ def compact(i, n, u):
     if n >= 3:
         r = n - 3; assert i // 224 + 1 < 256
         two = min(max(r - (u - 2), 0), r // 2)
-        return bytes([9, i // 224 + 1, i % 224 + 0x20]) + b'\x08\xff' * two + b'\xff' * (r - 2 * two)
+        return bytes([9, i // 224 + 1, i % 224 + 0x20]) + b'\x08\xff' * two + bytes(0xfe if j % 8 == 7 else 0xff for j in range(r - 2 * two))      # never 16 ff in a row: at the start of a flash block that reads as an erased chip
     assert n == 2 and i < 159, (i, n)
     return bytes([8, 0x60 + i])
 
@@ -98,6 +98,7 @@ def main():
             t = message(g + ' ' + k, t, nm, err) if r['id'].startswith('msg') else t.replace('\\', '\n')
             i = T.id(tobytes(t)); assert len(cstr(B, o)) == n and B[o + n] == 0
             B[o:o + n] = compact(i, n, len(r['ja']) if '{' not in r['ja'] else len(TOK.sub('.', re.sub(r'\{9..\}', '.', r['ja']))))
+        assert b'\xff' * 15 not in B, g
         if g == 'samples': R[SAMPLES[0]:SAMPLES[1]] = B; continue
         z = lzcomp(bytes(B)); assert lz77(z, 0)[0] == bytes(B); a = GAMEAT[g]; R[a:a + len(z)] = z
         old = GAMES[g][0] + 0x08000000; p = GAMEPTR[g]; assert struct.unpack_from('<I', R, p)[0] == old; struct.pack_into('<I', R, p, a + 0x08000000)
