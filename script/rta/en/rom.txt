@@ -659,7 +659,7 @@
 12a2ba Attack All
 12a2f0 Heal
 12a314 Great Heal
-12a326 Status Cure
+12a326 Cure Status
 12a338 Nullify Attacks
 12a34a Nullify Magic
 12a35c Status Attack
@@ -938,12 +938,12 @@
 10e21a Tower
 10e21e Temple Ruins
 10e228 Pyramid
-10e234 S. Whirlpool
-10e244 L. Whirlpool
-10e254 S. Sand Whirl
-10e264 L. Sand Whirl
-10e274 Mountain
-10e27a Snowy Peak
+10e234 Small Whirlpool
+10e244 Large Whirlpool
+10e254 Small Sand Whirl
+10e264 Large Sand Whirl
+10e274 Earth Mountain
+10e27a Snowy Mountain
 10e280 Volcano
 10e286 Tree
 10e28a Dead Tree
@@ -955,9 +955,9 @@
 10e362 Up Stairs (V1)
 10e374 Up Stairs (V2)
 10e386 Up Stairs (H)
-10e396 Dn. Stairs (V1)
-10e3a8 Dn. Stairs (V2)
-10e3ba Dn. Stairs (H)
+10e396 Stairs Down (V1)
+10e3a8 Stairs Down (V2)
+10e3ba Stairs Down (H)
 10e3ca Bridge
 10e3d8 Chest
 10e3de Chest (Open)
@@ -980,7 +980,7 @@
 10e494 Armor Sign
 10e4a0 Church Sign
 10e4aa Tavern Sign
-10e4b4 Jewel
+10e4b4 Gem
 10e4ba Float Floor Base
 10e4c8 Save Point
 10e4d8 Lever (Up)
@@ -1022,7 +1022,7 @@
 10e7ba Wooden Door
 10e7e0 Jungle Flower
 10e7ea Spider Web
-10e7fa Lg. Wooden Door
+10e7fa Large Wooden Door
 10e834 Seaweed
 10e83a Coral
 10e854 Rusty Door
@@ -1048,7 +1048,7 @@
 10eba4 Bronze Statue
 10ebaa Broken Statue
 10ebb6 Bench
-10ebc8 Broken Fancy Dr.
+10ebc8 Broken Fancy Door
 10ebd8 Castle Gate
 10ebde Broken Gate
 10ec46 Puddle
@@ -1056,7 +1056,7 @@
 10ec7c Large Puddle
 10ec9c Large Stump
 10ecfe Snowy Door
-10ed0a Broken Snowy Dr.
+10ed0a Broken Snowy Door
 10ed32 Curtain
 10ed3c Snowman
 10edca Torn Curtain
@@ -1306,7 +1306,7 @@
 112294  Carriage
 11229a  Minecart
 1123e0 Traveler:
-1123ea Villager:
+1123ea `Villager:
 1123f4 Castle:
 1123fe Animal:
 112408 Other:
@@ -1762,7 +1762,7 @@
 114dd6 Earth
 114ddc Ruins
 114de2 Ice
-114de8 Undersea
+114de8 Sea Floor
 114dee Jungle
 114df4 Castle
 114e80 Add
