@@ -943,7 +943,7 @@
 10e254 S. Sand Whirl
 10e264 L. Sand Whirl
 10e274 Mountain
-10e27a Snowy Mtn.
+10e27a Snowy Peak
 10e280 Volcano
 10e286 Tree
 10e28a Dead Tree
@@ -1247,14 +1247,14 @@
 112026  Evil Sorcerer (F)
 112038  Merchant (M)
 112044  Merchant (F)
-112050  Townsfolk (Mid., M)
-112062  Townsfolk (Mid., F)
-112074  Townsfolk (Old, M)
-112086  Townsfolk (Old, F)
-112098  Townsfolk (Yng., M)
-1120aa  Townsfolk (Yng., F)
-1120bc  Townsfolk (Boy)
-1120ce  Townsfolk (Girl)
+112050  Midlife Townsman
+112062  Midlife Townswoman
+112074  Old Townsman
+112086  Old Townswoman
+112098  Young Townsman
+1120aa  Young Townswoman
+1120bc  Town Boy
+1120ce  Town Girl
 1120e0  Baby
 1120e8  Bartender
 1120f6  Bunny Girl
@@ -1866,7 +1866,7 @@
 1159d8  Ruined House S
 1159e2  Ruined House M
 1159ec  Ruined House L
-1159f6  Ruined Hse. Parts
+1159f6  House Ruin Parts
 115a04  House
 115a08  Ruined House
 115a10  Chapel S
@@ -1899,8 +1899,8 @@
 115b00  Ruined Annex S
 115b0c  Ruined Annex M
 115b18  Ruined Annex L
-115b24  Ruined Side An. S
-115b32  Ruined Side An. M
+115b24  Ruin Side Annex S
+115b32  Ruin Side Annex M
 115b40  Tower S
 115b46  Tower M
 115b4c  Ruined Tower S
@@ -1909,9 +1909,9 @@
 115b68  Wooden M
 115b70  Ruined Wooden S
 115b7c  Ruined Wooden M
-115b88  Wood Storehse. S
-115b94  Wood Storehse. M
-115ba0  Wood Storehse. L
+115b88  Wood Storage S
+115b94  Wood Storage M
+115ba0  Wood Storage L
 115bac  Barn S
 115bb6  Barn M
 115bc0  Barn L
@@ -1953,8 +1953,8 @@
 115d76  Lighthouse S
 115d7e  Lighthouse M
 115d86  Ruined Plaza
-115d90  Ruined Annex Rt.
-115d9c  Ruined Annex Lt.
+115d90  Right Annex Ruin
+115d9c  Left Annex Ruin
 115da8  Side Annex L
 115db2  Annex Right
 115dba  Annex Left
