@@ -39,3 +39,8 @@ ROM images are **not** included and must never be committed. The patches target:
 - `docs/` — technical notes on each game's text engine
 - `script/` — extracted Japanese script and English translation, one file per
   table (JSON: `id`, `ja`, `en`)
+
+## Credits
+
+RPG Tsukuru Advance: original game ©2002 ENTERBRAIN, INC. English translation, English text engine and redrawn
+lettering: this repository. The game itself carries no translation credit; its staff roll lists the original staff only.
