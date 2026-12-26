@@ -57,14 +57,14 @@ static int typed(int c) {              /* and back: the glyph code a player coul
     return c;
 }
 int letters(u16 *dst, const u16 *s, int room);
-struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over; };  /* dst 0 = measure only */
+struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over, whole; };  /* dst 0 = measure only */
 
 static void put_en(struct pen *p, int ch) {
     int i;
     if (p->cap) { if (ch >= 'a' && ch <= 'z') ch -= 32; if (p->cap == 1) p->cap = 0; }
     i = ch - 0x20;
     if (p->rec) *p->rec++ = ch;
-    if (p->dst && ch != ' ' && p->x < p->max && p->x > -8) {
+    if (p->dst && ch != ' ' && p->x < p->max && p->x > -8 && !(p->whole && p->x + FONT_ADV[p->f][i] - 1 > p->max)) {
         const u8 *r = FONT_ROW[p->f][i]; int x = p->x, y;
         for (y = 2; y < 14; y++) {
             u32 b = *r++;
@@ -98,7 +98,8 @@ static void template(struct pen *p, const u16 *s, int len, const u8 *t);
 /* the name a control code stands for, as glyph codes / tokens */
 static void getname(u16 *b, int kind, int n) {
     int i; for (i = 0; i < 20; i++) b[i] = 0;
-    if (kind == 0x0b && n >= 1 && n <= 8) {
+    if (kind == 0x0b && n >= 1 && n <= 8 && !CTX) GETNAME(b, 1, n);       /* data editors: no game is running */
+    else if (kind == 0x0b && n >= 1 && n <= 8) {
         const u16 *h = (const u16*)(CTX + 0x41c + (n - 1) * 0x60);
         if (!h[0]) { b[0] = 0x20; return; }
         for (i = 0; i < 6; i++) b[i] = h[i];
@@ -153,11 +154,15 @@ static void template(struct pen *p, const u16 *s, int len, const u8 *t) {
 /* With p->grid (a line of a table) blanks keep what follows them on its original column, and numbers keep their 8 pixel digits. */
 static void units(struct pen *p, const u16 *s, int len, int en) {
     int i = 0, n, grid = p->grid, num = 0; p->grid = 0;
+    for (; i < len && s[i]; i++) {                          /* pieces around a pattern: the pattern is the whole text */
+        int id = tok(s + i, &n);
+        if (id >= 0) { const u8 *t = str(id); if (*t == 5) { template(p, s, len, t + 1); p->grid = grid; return; } i += n - 1; }
+    }
+    i = 0;
     while (i < len && s[i]) {
         int id = tok(s + i, &n);
         if (id >= 0) {
             const u8 *t = str(id); int c;
-            if (*t == 5) { template(p, s, len, t + 1); break; }
             for (;;) { line(p, t); while ((c = *t) && c != 0x0a) t += step(c); if (!c) break; t++; put_en(p, ' '); }
             i += n; num = 0; continue;
         }
@@ -188,7 +193,7 @@ static int pagefont(const u8 *t, int l) {
         const u8 *u = t; int j = k, c; struct pen p;
         while (j > 0 && *u) { c = *u; if (c == 0x0a) j--; u += step(c); }
         if (j) break;
-        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, u);
+        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; p.whole = 0; line(&p, u);
         if (p.x - 1 > 128) return 1;
     }
     return 0;
@@ -208,7 +213,7 @@ void draw(u32 *dst, const u16 *s, u32 len_, u32 bg_, u32 fg_) {
     struct pen p; u32 fg = 0x22222222u << shift;
     bgfill(dst, len, bg);
     for (i = 0; i < len && s[i]; i++) { if (ISCELL(s[i])) { has = 2; break; } if (tok(s + i, &n) >= 0) { has = 1; break; } }
-    p.fg = fg; p.shift = shift; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 1; p.over = 0;
+    p.fg = fg; p.shift = shift; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 1; p.over = 0; p.whole = 0;
     if (has == 1) {
         p.dst = 0; p.x = 0; units(&p, s, len, 1);
         if (p.x - 1 > len * 8 || p.over) {
@@ -227,7 +232,10 @@ void draw(u32 *dst, const u16 *s, u32 len_, u32 bg_, u32 fg_) {
                 t = nthline(str(id), (c >> 11) & 7);
                 p.f = pagefont(str(id), (c >> 11) & 7); p.dst = 0; p.x = 0; line(&p, t);
                 if (p.x - 1 > 128) rta_overflow(s, 16, p.x);
-                p.dst = dst + i * 16; p.max = k * 8; p.x = -8 * ((c >> 7) & 15); line(&p, t);
+                p.dst = dst + i * 16; p.max = k * 8; p.x = -8 * ((c >> 7) & 15);
+                /* cut off for good (a preview, not a line being typed out): leave out the letter that does not fit */
+                p.whole = !(ISCELL(s[i + k]) && (s[i + k] >> 7) == (c >> 7) + k); if (((c >> 7) & 15) + k == 16) p.whole = 0;
+                line(&p, t); p.whole = 0;
             }
             i += k; continue;
         }
@@ -241,7 +249,7 @@ int cells(u16 *dst, int id, int room) {
     const u8 *t = str(id); int l = 0, n = 0;
     for (;;) {
         struct pen p; int k, c; const u8 *e = t;
-        p.dst = 0; p.x = 0; p.f = pagefont(str(id), l); p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, t);
+        p.dst = 0; p.x = 0; p.f = pagefont(str(id), l); p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; p.whole = 0; line(&p, t);
         while ((c = *e) && c != 0x0a) e += step(c);
         k = (p.x - 1 + 7) >> 3; if (p.x <= 0) k = 0; else if (k < 2) k = 2; if (k > 16) k = 16;
         for (c = 0; c < k && n < room; c++) dst[n++] = 0x4000 | l << 11 | c << 7 | ((c & 1) ? id >> 7 : id & 127);
@@ -314,7 +322,7 @@ void finish(u16 *b) {
     if (first == -1) return;
     if (first >= 0 && *str(first) != 5) { for (i = 0; i < 128; i++) b[i] = 0; cells(b, first, 127); return; }
     /* 1. write it out; a line break in a piece stays one */
-    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = DYN; p.grid = 0; p.over = 0; p.max = 0; p.fg = 0; p.shift = 0;
+    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = DYN; p.grid = 0; p.over = 0; p.whole = 0; p.max = 0; p.fg = 0; p.shift = 0;
     for (i = 0; i < 128 && b[i]; ) {
         int id = tok(b + i, &n);
         if (id >= 0) {
@@ -455,4 +463,41 @@ int encode(const u16 *s, u8 *d, int room) {
         *o++ = c; s++; room--;
     }
     *o++ = 0; return o - d;
+}
+
+/* cells a string needs in a window that takes its size from the text (menus, notices); the Japanese length if that is enough */
+int needs(const u16 *s) {
+    int n = ((int(*)(const u16*))0x0800ff1d)(s), i, k, has = 0, a, b; struct pen p;
+    for (i = 0; i < n; i++) if (tok(s + i, &k) >= 0) has = 1;
+    if (!has) return n;
+    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 1; p.over = 0; p.whole = 0; p.max = 0; p.fg = 0; p.shift = 0;
+    units(&p, s, n, 1); a = p.x - 1;
+    p.f = 1; p.x = 0; units(&p, s, n, 1); b = p.x - 1;
+    if (a <= 8 * n || b <= 8 * n) return n;
+    a = (a + 7) >> 3; return a <= 26 ? a : (b + 7) >> 3;
+}
+/* replaces 0x080df048: a message as rows of 17 for the lists and pages of the editors; mode 1 = game title. Returns the number of lines */
+int rows(const u16 *src, u16 *dst, u32 mode) {
+    int i, n, id, col = 0, ln = 0, w = ((const u16*)0x0812d138)[mode & 1];
+    for (i = 0; i < 136; i++) dst[i] = 0;
+    id = tok(src, &n);
+    if (id >= 0) {
+        u16 b[130]; for (i = 0; i < 130; i++) b[i] = 0;
+        cells(b, id, 128);
+        for (i = 0; b[i] && ln < 8; i++) {
+            if (b[i] == 0x0a) { if (col < 16) dst[ln * 17 + col] = 0x0a; ln++; col = 0; }
+            else {
+                int l = (b[i] >> 11) & 7; if (l != ln) { ln = l; col = 0; }    /* a full line has no line break */
+                dst[ln * 17 + col++] = b[i];
+            }
+        }
+        return ln < 8 ? ln + 1 : 8;
+    }
+    for (i = 0; i < 128 && src[i]; i++) {
+        int c = src[i]; u16 b[20], e[20]; int j = 0; e[1] = 0; e[0] = c;
+        if (c >= 0xb00 && c < 0x1100) { getname(b, c >> 8, c & 255); letters(e, b, 18); }
+        if (c == 0x0a) { dst[ln * 17 + col] = c; col = 0; if (++ln > 7) return 7; continue; }
+        for (; e[j]; j++) { dst[ln * 17 + col] = e[j]; if (++col >= w) { col = 0; if (++ln > 7) return 7; } }
+    }
+    return col ? ln + 1 : ln;
 }
