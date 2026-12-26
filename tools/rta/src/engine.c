@@ -35,7 +35,7 @@ int tok(const u16 *s, int *n) {
     while (s[*n] == FILL1 || s[*n] == FILL2) ++*n;
     return id;
 }
-#define DYN     ((u8*)0x02011b38)       /* 0x400 bytes taken from the start of the heap (literal at 0x080eb6f8) */
+#define DYN     ((u8*)0x02011b38)       /* 0x500 bytes taken from the start of the heap (literal at 0x080eb6f8) */
 #define DYNID   16383
 static inline const u8 *str(int id) { return id == DYNID ? DYN : STR_DATA + STR_OFF[id]; }
 /* length of the item at t: letter, name code (kind, number) or raw glyph (1, high, low) */
@@ -56,6 +56,7 @@ static int typed(int c) {              /* and back: the glyph code a player coul
         case '\'': case '"': return 0x858; case '/': return 0x85a; case ';': return ','; case '&': return '+'; case '*': return 0x2a; }
     return c;
 }
+int letters(u16 *dst, const u16 *s, int room);
 struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over; };  /* dst 0 = measure only */
 
 static void put_en(struct pen *p, int ch) {
@@ -311,7 +312,7 @@ void finish(u16 *b) {
             for (;;) { int c; line(&p, s); while ((c = *s) && c != 0x0a) s += step(c); if (!c) break; s++; *p.rec++ = 0x0a; }
             i += n;
         } else { int a = ascii(b[i]); if (b[i] == 0x0a) *p.rec++ = 0x0a; else if (a) put_en(&p, a); else put_jp(&p, b[i]); i++; }
-        if (p.rec > DYN + 0x300) break;
+        if (p.rec > DYN + 0x2c0) break;
     }
     *p.rec = 0;
     /* 2. wrap at spaces */
@@ -328,3 +329,68 @@ void finish(u16 *b) {
     for (i = 0; i < 128; i++) b[i] = 0;
     cells(b, DYNID, 127);
 }
+
+/* ---- game titles: 16 pixel letters, every one a sprite, 12 to a line ----
+ * A line of letters and digits only is put together from the game's own Latin letters and cut into 16 pixel slices, each passed on as one "character" (0xe000 | line << 5 | slice). */
+#define TCODE1 ((const u16*)0x0810fed8)     /* 256 characters, widths at 0x08110108 */
+#define TCODE2 ((const u16*)0x081100d8)     /* 24 more, widths at 0x08110308 */
+#define TW1 ((const u16*)0x08110108)
+#define TW2 ((const u16*)0x08110308)
+struct title { u16 tb[32]; u16 g[2][32]; u32 buf[32]; };
+#define TT ((struct title*)(DYN + 0x300))
+static int tglyph(int c) { int i; if (c == 0x20) return 999; for (i = 0; i < 256; i++) if (TCODE1[i] == c) return i; for (i = 0; i < 23; i++) if (TCODE2[i] == c) return 256 + i; return -1; }
+static int tadv(int g) { return g == 999 ? 6 : (g < 256 ? TW1[g] : TW2[g - 256]) - 1; }
+static void tprep(const u16 *s) {
+    u16 t[64]; int i = 0, l, k = 0, n = 0;
+    struct title *T = TT;
+    letters(t, s, 60);
+    for (l = 0; l < 2; l++) {
+        int j = i, x = 0, sp = -1, spx = 0, lat = 1, a, m = 0;
+        for (; t[j] && t[j] != 0x0a; j++) {
+            if (!ascii(t[j])) lat = 0;
+            if (t[j] == 0x20) { sp = j; spx = x; }
+            if ((a = tglyph(t[j])) < 0) lat = 0; else x += tadv(a);
+            if (lat ? x > 192 && !l && sp > i : 0) { j = sp; x = spx; break; }
+        }
+        if (lat && j > i) {
+            for (a = i; a < j && m < 31; a++) T->g[l][m++] = tglyph(t[a]);
+            T->g[l][m] = 0xffff; n = (x + 1 + 15) >> 4; if (n > 12) n = 12;
+            for (a = 0; a < n; a++) T->tb[k++] = 0xe000 | l << 5 | a;
+        } else {
+            if (j > i + 12) j = i + 12;
+            for (a = i, n = 0; a < j; a++, n++) T->tb[k++] = t[a];
+        }
+        i = j; if (t[i] == 0x0a || (lat && t[i] == 0x20)) i++;
+        if (!l) { if (n < 12 || (t[i - 1] == 0x0a && i)) T->tb[k++] = 0x0a; }
+    }
+    T->tb[k] = 0;
+}
+static u32 *tslice(u8 *w, u8 *adv, int ch, const u8 *f1, const u8 *f2) {
+    struct title *T = TT; const u16 *g = T->g[(ch >> 5) & 1]; int x = -16 * (ch & 31), i, y, r, end;
+    for (i = 0; i < 32; i++) T->buf[i] = 0;
+    for (; *g != 0xffff; x += tadv(*g++)) {
+        const u32 *f; if (*g == 999 || x <= -16 || x >= 16) continue;
+        f = (const u32*)(*g < 256 ? f1 + *g * 128 : f2 + (*g - 256) * 128);
+        for (y = 0; y < 16; y++) for (i = 0; i < 16; i++) {
+            int v = f[(y >> 3) * 16 + (i >> 3) * 8 + (y & 7)] >> 4 * (i & 7) & 15, px = x + i;
+            if (v && px >= 0 && px < 16) { u32 *d = &T->buf[(y >> 3) * 16 + (px >> 3) * 8 + (y & 7)]; r = 4 * (px & 7); *d = (*d & ~(15u << r)) | (u32)v << r; }
+        }
+    }
+    end = x + 1; if (end > 16) end = 16; if (end < 1) end = 1;
+    *(u16*)w += end; *adv = end;
+    return T->buf;
+}
+typedef u32 *(*tgfn)(u8*, int, int, int, const u8*, const u8*);
+u32 *title_glyph_a(u8 *o, int l, int i, int ch, const u8 *f1, const u8 *f2) {
+    if ((ch & 0xf000) == 0xe000) return tslice(o + 28 + 2 * l, o + 80 + i, ch, f1, f2);
+    return ((tgfn)0x0805d361)(o, l, i, ch, f1, f2);
+}
+u32 *title_glyph_b(u8 *o, int l, int i, int ch, const u8 *f1, const u8 *f2) {
+    if ((ch & 0xf000) == 0xe000) return tslice(o + 16 + 2 * l, o + 68 + i, ch, f1, f2);
+    return ((tgfn)0x0805d429)(o, l, i, ch, f1, f2);
+}
+void title_a(u8 *o, const u16 *s) { tprep(s + 2); ((void(*)(u8*, const u16*))0x0805d135)(o, TT->tb - 2); }
+void title_b(u8 *o) { u16 **p = (u16**)(o + 4), *q = *p; tprep(q); *p = TT->tb; ((void(*)(u8*))0x08063d1d)(o); *p = q; }
+
+/* 0x080e1958: memcpy of a help text into its typewriter box */
+void help_copy(u8 *d, const u8 *s, int n) { int i; for (i = 0; i < n; i += 2) *(u16*)(d + i) = *(const u16*)(s + i); finish((u16*)(d + 4)); }

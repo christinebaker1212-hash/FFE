@@ -1,7 +1,25 @@
 """Patches to the game's own code (called by build.py)."""
 import struct
+VENEER = [0x1024c, 0x10414]                       # body of the replaced draw function: room for calls into the expanded ROM
 def apply(R, sym, hook, T):
+    at = [VENEER[0]]; made = {}
     def w32(o, old, new):
         assert struct.unpack_from('<I', R, o)[0] == old, hex(o); struct.pack_into('<I', R, o, new)
-    w32(0xeb6f8, 0x02011b38, 0x02011f38)          # heap starts 0x400 later: text buffer of the engine
+    def target(o):
+        a, b = struct.unpack_from('<HH', R, o); assert a >> 11 == 30 and b >> 11 == 31, hex(o)
+        d = (a & 0x7ff) << 11 | (b & 0x7ff); d -= (d >> 21) << 22
+        return o + 4 + 2 * d
+    def bl(o, old, fn):
+        """call at o, which went to old, now goes to fn"""
+        assert target(o) == old, (hex(o), hex(target(o)))
+        if fn not in made:
+            v = made[fn] = at[0]; at[0] += 16; assert at[0] <= VENEER[1]; hook(v, fn)
+        d = (made[fn] - o - 4) >> 1 & 0x3fffff
+        struct.pack_into('<HH', R, o, 0xf000 | d >> 11, 0xf800 | d & 0x7ff)
+    w32(0xeb6f8, 0x02011b38, 0x02012038)          # heap starts 0x500 later: text buffers of the engine
     hook(0x41c68, 'msgbox_init')
+    bl(0xe1958, 0xeb008, 'help_copy')
+    for o in (0x5c916, 0x5ffbc): bl(o, 0x5d134, 'title_a')
+    bl(0xa13be, 0x63d1c, 'title_b')
+    for o in (0x5d24c, 0x5d282): bl(o, 0x5d360, 'title_glyph_a')
+    for o in (0x63e2c, 0x63e62): bl(o, 0x5d428, 'title_glyph_b')

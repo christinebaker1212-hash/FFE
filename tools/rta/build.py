@@ -113,7 +113,7 @@ def main():
             i = T.id(strip(strips[o], FIELDS[o])); n = sum(FIELDS[o]); struct.pack_into('<%dH' % n, R, o, *([0x8000 + i] + [0xff] * (n - 1)))
             continue
         if t == '=': continue                          # nothing to translate
-        if r['group'] in ('narration', 'chatter', 'tutorial', 'startup'): t = message(r['id'], t, G['tutorial'][2], err)
+        if r['group'] in ('narration', 'chatter', 'tutorial', 'startup') or r['id'][:4] in ('135a', '135b'): t = message(r['id'], t, G['tutorial'][2], err)
         else: t = t.replace('\\', '\n')
         o = int(r['id'], 16); n = max(r['cells'], min(r['room'], 0 if r['cells'] == r['room'] else r['room']))
         i = T.id(tobytes(t)); u = [0x8000 + i] + [0xff] * (r['cells'] - 1); struct.pack_into('<%dH' % len(u), R, o, *u)
