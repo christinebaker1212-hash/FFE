@@ -29,8 +29,8 @@ def sets(m):
     if m in (381, 382): return [0, 379], [1, 380]
     if m in (366, 367): return [0, 364], [1, 365]
     if m == 239: return [0, 130, 235], [1, 131, 236]
-    if m in (136, 147): return [0, 130, 137], [1, 131, 138]
-    if m in (250, 253): return [0, 130, 237], [1, 131, 238]
+    if m == 136: return [0, 130, 137], [1, 131, 138]
+    if m in (250, 253): return [0, 237], [1, 131, 238]
     if m in (289, 290): return [0, 130, 288], [1, 131, 325]
     if r((244, 256)): return [0, 130, 235], [1, 131, 236, 241]
     if r((260, 287)): return [0, 130, 258, 257], [1, 131, 259]
@@ -41,7 +41,7 @@ def sets(m):
     if m in (132, 133, 134, 135): return [0, 130], [1, 131]
     t = max(i for i in TILES if i < m); p = min(i for i in PALS if i > t); return [0, 130, t], [1, 131, p]
 SAME = [(306, 311)]                                   # two versions of one set: labels must be good in both
-FAMILY = {137: 143}                                   # sets with the same background tiles
+BOXSETS = (137, 150, 163, 181, 206, 235); BOXTILES = (0x2e0, *range(0x2e2, 0x2e8))      # window 136 opens on six screens
 def rgb(v): return (v & 31, v >> 5 & 31, v >> 10 & 31)
 def lay(s, f):
     """[(x, y, colour 0/1)] of the letters, width"""
@@ -75,6 +75,8 @@ def apply(R, JP, at, end, lzcomp, err):
         for i, e in enumerate(c):
             r = any(l[1] <= i % w < l[1] + l[3] and l[2] <= i // w < l[2] + l[4] for l in L.get(m, ()))
             t = where(m, e & 0x3ff); u = use.setdefault(t, [0, 0]); u[r] += 1
+    for u in BOXSETS:                                 # tiles of the "Load Sample" title: the same numbers in all its sets
+        for n in BOXTILES: use[u, n - Q.tiles(u)[1]] = [1, 0]
     free = {}                                         # set -> tiles used by the replaced lettering only
     for (t, i), (keep, gone) in use.items():
         if gone and not keep and t not in (None, 0): free.setdefault(t, []).append(i)
@@ -101,7 +103,7 @@ def apply(R, JP, at, end, lzcomp, err):
         clean = lambda mm: (lambda w, h, c: [e for i, e in enumerate(c) if not any(l[1] <= i % w < l[1] + l[3] and l[2] <= i // w < l[2] + l[4] for l in L.get(mm, ()))])(*Q.map(mm))
         blank = [e for e, n in Counter(clean(m)).most_common() if n >= 2]; common = Counter()
         for mm in maps:
-            if FAMILY.get(sets(mm)[0][-1], sets(mm)[0][-1]) == FAMILY.get(sets(m)[0][-1], sets(m)[0][-1]) or m in (132, 133, 134, 135): common.update(clean(mm))
+            if sets(mm)[0][-1] == sets(m)[0][-1] or m in (132, 133, 134, 135): common.update(clean(mm))
         blank += [e for e, n in common.most_common(120) if e not in blank and n >= 8]
         blank = [e for e in blank if where(m, e & 0x3ff)[0] is not None and (len(set(tile(e, m))) <= 5 or e & 0x3ff == 0)]; assert blank, m
         if m == 77: blank = [e for e in blank if e not in Q.map(80)[2]]     # crowns
@@ -131,6 +133,13 @@ def apply(R, JP, at, end, lzcomp, err):
                 if k: bg[x, y] = cand[k[0]]
             plan.append((m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank.most_common(1)[0][0] if bank else 14))
     newmap = {}; made = {}; short = Counter()
+    w, h, c = Q.map(136); assert [e & 0x3ff for e in c[w + 1:w + 9]] == [0x2e0, 0x2c5, 0x2e2, 0x2e3, 0x2e5, 0x2e4, 0x2e6, 0x2e7]
+    A, n = lay('Load Sample', S); assert n <= 56; A = {(x, y) for x, y, _ in A}
+    for k, t in enumerate(BOXTILES):
+        px = [12 if (k * 8 + x, y) in A else 10 for y in range(8) for x in range(8)]; q = bytes(px[i] | px[i + 1] << 4 for i in range(0, 64, 2))
+        for u in BOXSETS: i = (t - Q.tiles(u)[1]) * 32; Q.tiles(u)[0][i:i + 32] = q; used.add((u, i // 32))
+        c[w + 1 + k] = 0xe000 | t
+    c[w + 8] = c[w + 9]; newmap[136] = (w, h, c)
     for m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank in plan:
         c = newmap.setdefault(m, (w, h, list(c)))[2]
         inv = {}
