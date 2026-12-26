@@ -20,6 +20,9 @@ NOISE = set('‼倍培斧穀よ嬢飲亜哀')
 FIELDS = {0x10442c: (2, 3), 0x104684: (6, 7, 2, 2, 3), 0x104930: (2, 3), 0x104a7c: (2, 3), 0x104a86: (2, 2, 3, 2, 3),
           0x104ab0: (3, 2, 2, 1, 4, 2), 0x104ade: (3, 2, 2, 1, 4, 2)}
 
+# save point window: drawn by a fixed count, no terminators
+COUNTED = [(0x10fe02, 7, 'save'), (0x10fe10, 6, 'save'), (0x10fe1c, 7, 'save')]
+
 def main(rom):
     R = open(rom, 'rb').read(); assert hashlib.sha1(R).hexdigest() == SHA1, 'not the untouched Japanese ROM'
     u = lambda o: R[o] | R[o + 1] << 8
@@ -55,6 +58,7 @@ def main(rom):
                     for k in FIELDS[a]: add(p, k, grp, k); p += 2 * k
                     if p < b: add(p, (b - p) // 2, grp, (b - p) // 2)
                 else: add(a, (b - a) // 2, grp, (b - a) // 2 if b != o else max((b - a) // 2, (e - a) // 2 - 1))
+    for a, n, grp in COUNTED: add(a, n, grp, n)
     return R, out
 
 def merge(path, rows):

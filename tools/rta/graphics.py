@@ -213,7 +213,7 @@ def apply(R, JP, at, end, lzcomp, err):
     def store(b):
         nonlocal at
         a = at; at = at + len(b) + 3 & ~3; assert at <= end and set(R[a:at]) <= {255}; R[a:a + len(b)] = b; return a + 0x08000000
-    keyboard(R, Q, tile, free, used); wordtables(R, Q, free, used, err, store)
+    keyboard(R, Q, tile, free, used); wordtables(R, Q, free, used, err, store); savewords(R, store)
     if short: err.append(('no room for label tiles', dict(short)))
     print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
     for t in {t for t, n in used} | ({306} if any(t == 311 for t, n in used) else set()):
@@ -241,9 +241,34 @@ def keyboard(R, Q, tile, free, used):
 # words the code places tile by tile: (tile set, ink, background tile or colour, own tiles, blank cell, [(tables, cells, text)]); cells 0: pointer, new list ended by 0
 WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Normal'), ((0x12a634,), 5, 'Dead'), ((0x12a640,), 5, 'Paralyzed'), ((0x12a64c,), 5, 'Poison'), ((0x12a658,), 5, 'Critical')]),
          (71, 1, 0x201, (*range(0x380, 0x399),), 0x201, [((0x12c1b4,), 7, 'Game'), ((0x12c1c4,), 7, 'Sample'), ((0x12c1d4,), 7, 'Maker'), ((0x12c1e4,), 7, 'Tutorial'), ((0x12c1f4,), 7, 'Can save')]),
-         (379, 2, -1, (*range(0x30a, 0x313), *range(0x316, 0x31b)), 0x201, [((0x110b44, 0x110cbc, 0x110910), 7, 'Save Point'), ((0x110b5a, 0x110cd2, 0x110926), 4, 'User'), ((0x110b64, 0x110cdc, 0x110930), 4, 'Sample'), ((0x110b6e, 0x110ce6, 0x11093a), 4, 'Maker')]),
+         (379, 2, -1, (*range(0x30a, 0x313), *range(0x316, 0x31b)), 0x201, [((0x110b44, 0x110cbc), 7, 'Save Point'), ((0x110b5a, 0x110cd2), 4, 'User'), ((0x110b64, 0x110cdc), 4, 'Sample'), ((0x110b6e, 0x110ce6), 4, 'Maker')]),
          (311, 2, -1, (*range(0x3e9, 0x3f5),), 0x201, [((0x124870 + 4 * i,), -4, t) for i, t in enumerate(('None', 'Yes', '', 'Normal', 'Fast', 'Slow'))]),
          (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Movement', 'Event', 'Other Events', 'Screen', 'Screen Change', 'Sound'))])]
+def savewords(R, store):
+    """the raw strip 0x5d0270 (19 tiles) of the save point window and of the load list: English words on a longer strip.
+    LV and NEW stay at their places; the save point window gets the strip at tile 0xc0 (unused there), its own tables follow"""
+    d = bytearray(R[0x5d0270:0x5d0270 + 19 * 32]); pool = [*range(0, 9), *range(12, 17)]; made = {}; N = 28
+    d += bytes([0x11]) * 32 * (N - 19); pool += range(19, N)
+    def words(at, base, blank, was):
+        for a, cells, text in at:
+            A, n = lay(text, S); A = {(x + 1, y) for x, y, _ in A}; assert n < 8 * cells, text; cs = []
+            for c in range(cells):
+                if not any(c * 8 <= x < c * 8 + 8 for x, y in A): cs.append(blank); continue
+                px = [2 if (c * 8 + x, y) in A else 1 for y in range(8) for x in range(8)]; q = bytes(px[k] | px[k + 1] << 4 for k in range(0, 64, 2))
+                if q not in made: made[q] = pool.pop(0); d[made[q] * 32:made[q] * 32 + 32] = q
+                cs.append(base + made[q])
+            struct.pack_into('<%dH' % cells, R, a, *cs)
+        for a, n in was:
+            v = struct.unpack_from('<%dH' % n, R, a); struct.pack_into('<%dH' % n, R, a, *(x + base - (0x39 if base == 0xc0 else 0x100) if x > 1 else x for x in v))
+    T = ('Save Point', 'User', 'Sample', 'Maker')
+    words(zip((0x10fe2a, 0x10fe40, 0x10fe4a, 0x10fe54), (7, 4, 4, 4), T), 0xc0, 1, ((0x10fe3a, 2), (0x10fe5e, 4)))
+    words(zip((0x110910, 0x110926, 0x110930, 0x11093a), (7, 4, 4, 4), T), 0x100, 0, ())
+    at = store(bytes(d)) ; n = 0
+    for lit in range(0x50000, 0x70000, 4):
+        if struct.unpack_from('<I', R, lit)[0] == 0x085d0270: struct.pack_into('<I', R, lit, at); n += 1
+    assert n == 2 and struct.unpack_from('<I', R, 0x5a094)[0] == 0x06008720; struct.pack_into('<I', R, 0x5a094, 0x06008000 + 0xc0 * 32)
+    for a in (0x5a038, 0x617f2):
+        assert R[a] == 0x98; R[a] = N * 32 // 4
 def wordtables(R, Q, free, used, err, store):
     for s, ink, back, pool, blank, rows in WORDS:
         d, b, z = Q.tiles(s); pool = list(pool); made = {}
@@ -262,7 +287,7 @@ def wordtables(R, Q, free, used, err, store):
             if n > 8 * len(cs): err.append(('word tiles', text, n, 8 * len(cs)))
             for a in at:
                 if cells > 0:
-                    struct.pack_into('<%dH' % cells, R, a, *(cs if a != 0x110910 and a != 0x110926 and a != 0x110930 and a != 0x11093a else (0 if t == blank else t - 0x20a for t in cs)))
+                    struct.pack_into('<%dH' % cells, R, a, *cs)
                 else: struct.pack_into('<I', R, a, store(struct.pack('<%dH' % (len(cs) + 1), *cs, 0)))
     if struct.unpack_from('<H', R, 0x98472)[0] == 0x2303: struct.pack_into('<H', R, 0x98472, 0x2304)
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)

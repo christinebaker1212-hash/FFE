@@ -3271,5 +3271,8 @@
 {"id": "135f90", "group": "main", "ja": "ブロックの　空き", "cells": 8, "room": 8, "en": ""},
 {"id": "135fa2", "group": "main", "ja": "セーブファイル名", "cells": 8, "room": 8, "en": ""},
 {"id": "135fb4", "group": "main", "ja": "ロードファイル　選択", "cells": 10, "room": 10, "en": ""},
-{"id": "135fca", "group": "main", "ja": "削除ファイル選択", "cells": 8, "room": 8, "en": ""}
+{"id": "135fca", "group": "main", "ja": "削除ファイル選択", "cells": 8, "room": 8, "en": ""},
+{"id": "10fe02", "group": "save", "ja": "セーブできます", "cells": 7, "room": 7, "en": ""},
+{"id": "10fe10", "group": "save", "ja": "セーブ中です", "cells": 6, "room": 6, "en": ""},
+{"id": "10fe1c", "group": "save", "ja": "セーブしました", "cells": 7, "room": 7, "en": ""}
 ]

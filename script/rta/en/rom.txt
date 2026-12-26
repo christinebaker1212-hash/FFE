@@ -2921,3 +2921,6 @@
 135894 =
 135998 You have no items
 1359b2 You have no skills you can use
+10fe02 ^<7>Can save
+10fe10 ^<6>Saving
+10fe1c ^<7>Saved.
