@@ -1233,8 +1233,8 @@
 111f5c Warrior (F)
 111f68 Priest (M)
 111f74 Priest (F)
-111f80 Wizard (M)
-111f90 Wizard (F)
+111f80 Magician (M)
+111f90 Magician (F)
 111fa0 Martial Artist (M)
 111fae Martial Artist (F)
 111fbc Thief (M)
@@ -2648,7 +2648,7 @@
 11a14e Boy
 11a156 Girl
 11a15e Hero
-11a164 Wizard
+11a164 Magician
 11a16e Priest
 11a174 Soldier
 11a17a Thief

@@ -1,0 +1,386 @@
+# English for the sample data of the editors ("Load Sample"; script/rta/samples.json)
+# S M L H W F LL in front of a monster is the size of its picture
+element0094 Fire
+element0097 Water
+element009a Wind
+element009d Light
+element00a0 Dark
+hero00c1 Hero (M)
+hero00d7 Warrior (M)
+hero00ed Priest (M)
+hero0103 Magician (F)
+hero011a Thief (M)
+hero0130 M. Artist (F)
+hero0148 Minstrel
+hero015c Dancer
+class016e Hero
+class017e Warrior
+class018d Priest
+class019c Magician
+class01af Thief
+class01bf Martial Artist
+class01d1 Magic Swordsman
+class01e5 Minstrel
+class01f9 Dancer
+class020a Pow: No Ability
+class021c Pow: Counter
+class022f Pow: Aimed Shot
+class0243 Pow: Dodge
+class0254 Pow: Drowse
+class0266 Pow: Confusion
+class0278 Pow: Conf./Dodge
+class028e Pow: Scapegoat
+class02a2 Pow: Revive
+class02b4 Pow: Aimed/Dodge
+class02c9 Pow: Aim/Ctr./HP
+class02e1 Sta: No Ability
+class02f3 Sta: No Ability+
+class0307 Sta: Counter
+class031a Sta: Glare
+class032b Sta: Dodge
+class033c Sta: Blindf./Dodge
+class0353 Sta: Scapegoat
+class0367 Sta: Poison Attack
+class037b Pro: No Ability
+class038d Pro: No Ability+
+class03a1 Pro: MP Shield
+class03b5 Pro: Scapegoat
+class03c9 Pro: Self-Sacrif.
+class03df Pro: HP Recov.
+class03f3 Pro: Revive
+class0405 Pro: MP Sh./Recov.
+class041c Agi: No Ability
+class042e Agi: Counter
+class0441 Agi: Dodge
+class0452 Agi: Glare/Dodge
+class0467 Agi: Steal/Evade
+class047c Agi: Steal/Flee
+class0492 Agi: Evade
+class04a3 Mag: No Ability
+class04b5 Mag: No Ability+
+class04c9 Mag: Gag
+class04dc Mag: Deathblow
+class04ee Mag: Dodge
+class04ff Mag: Gag/MP Sh.
+class0516 Mag: Dthbl./MP Rc.
+monster0532 S Slime
+monster0549 S Bubble Slime
+monster0563 S Poison Slime
+monster057d S Ant
+monster0593 S Fire Ant
+monster05ad S Wasp
+monster05c3 S Hornet
+monster05db S Butterfly
+monster05f3 S Stunner
+monster060a M Scorpion
+monster0623 L Mantis
+monster063b S Toad
+monster0651 S Poison Toad
+monster066b H Oak
+monster0681 H Treant
+monster0698 M Mush
+monster06af M Poison Mush
+monster06c9 M Mandragora
+monster06e2 M Red Creeper
+monster06fc M Vulture
+monster0714 M Maim Bird
+monster072e S Bat
+monster0744 L Cockatrice
+monster075c M Harpy
+monster0773 M Wolf
+monster0789 L Werewolf
+monster07a2 H Grizzly
+monster07ba L Unicorn
+monster07d2 L Pegasus
+monster07e9 L Gorgon
+monster0800 L Cerberus
+monster0818 L Manticore
+monster0831 L Centaur
+monster084a M Crab
+monster0860 M Poison Crab
+monster087a W Octopus
+monster0896 W Nyarlathotep
+monster08b4 S Killer Gill
+monster08cc H Merman
+monster08e3 L Siren
+monster08fb L Jelly
+monster0911 W Red Shark
+monster092b W Alligator
+monster0944 M Anaconda
+monster0957 M Lizardman
+monster0970 F Hydra
+monster0986 F Jabberwock
+monster09a0 H Shenlong
+monster09b8 W Leviathan
+monster09d2 L Wyvern
+monster09ea M Mimic
+monster0a01 M Man-Eater
+monster0a1a M Living Rock
+monster0a34 S Living Pot
+monster0a4e L Gargoyle
+monster0a66 M Hero
+monster0a7d M Warrior
+monster0a94 M Priest
+monster0aab M Soldier
+monster0ac2 M Thief
+monster0ad9 M Magician
+monster0af3 M Shaman
+monster0b0b M King
+monster0b22 M Shadow
+monster0b37 M Chief
+monster0b4d M Henchman
+monster0b64 M Naughty Boy
+monster0b7f M Tomboy
+monster0b98 M Zombie
+monster0bae M Skeleton
+monster0bc6 M Mummy
+monster0bdc S Ghost
+monster0bf3 L Vampire
+monster0c0c L Reaper
+monster0c23 M Elf
+monster0c39 M Dark Elf
+monster0c52 S Plasma Ball
+monster0c6c L Ifrit
+monster0c84 W Salamander
+monster0c9d M Gnome
+monster0cb3 M Sylph
+monster0cc9 M Undine
+monster0ce3 L Minotaur
+monster0cfc L Troll
+monster0d13 H Earth Golem
+monster0d2d H Giant Demon
+monster0d4e F Creata
+monster0d66 M Automaton
+monster0d7f S Imp
+monster0d95 M Succubus
+monster0dad M Elisabeth
+monster0dc6 F Demon
+monster0ddd F Fiend
+monster0df5 LL Diabolos
+monster0e0f L Angel
+monster0e27 L Fallen Angel
+monster0e40 M Valkyrie
+monster0e59 LL Odin
+monster0e72 LL Diva
+skill0e85 Fire Damage One
+skill0e98 Fire Damage All
+skill0eac Fire Damage One
+skill0ec0 Fire Damage All
+skill0ed4 Fire Damage All
+skill0ee8 Ice Damage One
+skill0efc Ice Damage One
+skill0f10 Ice Damage All
+skill0f24 Ice Damage One
+skill0f38 Ice Damage All
+skill0f4c Wind Damage One
+skill0f60 Wind Damage One
+skill0f74 Wind Damage One
+skill0f88 Wind Damage All
+skill0f9c Wind Damage All
+skill0fb0 Light Damage One
+skill0fc4 Light Damage One
+skill0fd8 Light Damage All
+skill0fec Light Damage All
+skill1000 Light Damage All
+skill1014 Earth Damage One
+skill1028 Earth Damage One
+skill103c Earth Damage One
+skill1050 Earth Damage All
+skill1064 Earth Damage All
+skill1078 HP Drain One
+skill108e MP Drain One
+skill10a4 Self-Destruct
+skill10af Poison One
+skill10bf Paralysis One
+skill10cf Sleep One
+skill10e0 Confusion One
+skill10f2 Confusion All
+skill1104 Silence One
+skill1116 Blind One
+skill1129 Blind All
+skill113c Death One
+skill114e Death All
+skill1160 HP Recovery One
+skill1174 HP Recovery All
+skill1188 HP Recovery All
+skill119c MP Recovery One
+skill11b0 Cure Ps/Si/Bl One
+skill11c6 Cure Pa/Co/Sl One
+skill11db Cure Death
+skill11eb Attack Up All
+skill1200 Defense Up All
+skill1215 Agility Up All
+skill122b Mag. Def. Up All
+skill1240 Attack Down All
+skill1255 Defense Down All
+skill126a Agility Down All
+skill1280 Mag. Def. Down All
+skill1295 Berserk
+skill12a5 Undo Drops All
+skill12b9 Double Attack
+skill12cc Double Magic
+skill12df Null Attacks All
+skill12f7 Null Magic One
+skill130f No Support One
+skill1327 Teleport
+skill1333 Go Outside
+skill1340 Revive
+skill134c Defend
+skill1357 Poison Attack One
+skill136b Poison Attack All
+skill137f Poison Attack All
+skill1393 Paralysis Attack All
+skill13a7 Paralysis Attack All
+skill13bb Sleep Attack One
+skill13d0 Sleep Attack One
+skill13e5 Sleep Attack All
+skill13fa Confuse Attack One
+skill1410 Confuse Attack One
+skill1426 Confuse Attack All
+skill143c Silence Attack One
+skill1452 Silence Attack All
+skill1468 Blind Attack One
+skill147f Blind Attack All
+skill1496 Death Attack One
+skill14ab Death Attack One
+skill14c0 Death Attack All
+skill14d5 HP Drain One
+skill14eb MP Drain One
+skill1501 HP Recovery All
+skill1515 Cure Status One
+skill1528 Attack Up One
+skill153d Defense Up One
+skill1552 Agility Up One
+skill1568 Mag. Def. Up One
+skill157d Attack Down One
+skill1592 Defense Down One
+skill15a7 Agility Down One
+skill15bd Mag. Def. Down One
+skill15d2 Null Attacks One
+skill15ea Revive
+skill15f6 Run Away
+skill1602 Defend
+item160b Dagger
+item1619 Butterfly Knife
+item162d Assassin Knife
+item1640 Long Sword
+item1651 Bastard Sword
+item1664 Great Sword
+item1676 Dragon Killer
+item1689 Masamune
+item1698 Muramasa
+item16a8 Short Bow
+item16b9 Gothic Bow
+item16ca Crossbow
+item16da Spear
+item16e8 Trident
+item16fa Hammer
+item1709 Battle Axe
+item171b Cleaver
+item172c Polearm
+item173d Gungnir
+item174e Leather Whip
+item1761 Queen Whip
+item1775 Iron Claw
+item1787 Silver Claw
+item179a Magic Staff
+item17ae Rune Staff
+item17c1 Caduceus
+item17d2 Clothes
+item17de Robe
+item17ec Holy Robe
+item17fe Rune Robe
+item180f Leather Armor
+item1821 Breastplate
+item1834 Plate Armor
+item1847 Plate Mail
+item1859 Silver Armor
+item186d Dress
+item187c Dancer's Veil
+item1892 Leather Suit
+item18a4 Gi
+item18b4 Leotard
+item18c5 Wood Shield
+item18d7 Small Shield
+item18ea Round Shield
+item18fd Tower Shield
+item190f Mirror Shield
+item1922 Aegis Shield
+item1935 Hood
+item1942 Iron Helmet
+item1954 Armet
+item1964 Crown Helm
+item1977 Tiara
+item1987 Circlet
+item1999 Bunny Band
+item19ab Witch Hat
+item19be Headband
+item19ce Anklet
+item19e0 Leather Boots
+item19f0 Plate Boots
+item1a02 Mail Boots
+item1a13 Boots of Hermes
+item1a26 Light Ring
+item1a38 Rune Ring
+item1a49 Guard Ring
+item1a5b Magic Ring
+item1a6d Engagement Ring
+item1a80 Amulet
+item1a91 Talisman
+item1aa1 Teardrop
+item1ab3 Bunny Tie
+item1ac4 Adamant
+item1ad4 Blaze Scroll
+item1ae5 Cold Scroll
+item1af6 Fissure Scroll
+item1b08 Gale Scroll
+item1b19 Poison Mist Scroll
+item1b2a Binding Scroll
+item1b3a Drowse Scroll
+item1b4b Madness Scroll
+item1b5b Sealing Scroll
+item1b6b Dazzle Scroll
+item1b7b Potion
+item1b8a High Potion
+item1b9b Spirit Stone
+item1bab Mana Crystal
+item1bbb Sky Fragment
+item1bcd Holy Water
+item1bda Smelling Salts
+item1be9 Angel Feather
+item1bfa Defense Stone
+item1c09 Antimagic Pebble
+item1c1a Negating Stone
+item1c2b Phoenix Tail
+item1c3d Smoke Ball
+item1c4a Transfer Wings
+item1c59 World Map
+item1c67 Ticket
+item1c71 Bronze Key
+item1c7c Master Key
+item1c88 Goddess Statue
+map1c9d Town
+map1d15 Castle Town
+map1e18 Village
+map1e9f Valley Village
+map1f2b Snowy Town
+map1fb7 Poor Village
+map206d Jungle
+map20e8 Desert Village
+map2156 Marina
+map21ee Seaside Village
+map226b Ruined Town
+map22e7 Slums
+map2371 Snow Castle Town
+map2458 Cave
+map24c2 Abandoned Mine
+map25a6 Underground Ruins
+map2628 Ritual Tower
+map26ef Ice Temple
+map2776 Underground Lake
+map282c Seaside Cave
+map28ce Deep-Sea Temple
+map29b4 Lost Forest
+map2a7a Jungle Ruins
+map2b4c Castle
+map2c34 Demon Castle

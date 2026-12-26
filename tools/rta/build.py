@@ -5,7 +5,7 @@ import sys, os, struct, subprocess, hashlib, json
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from text import *
 from extract_rom import SHA1, FIELDS
-from extract_games import GAMES, KINDS, MAPS, lz77, sections, cstr
+from extract_games import GAMES, KINDS, SAMPLES, lz77, sections, cstr
 CODE = 0x800000; GAMEAT = {'tutorial': 0x8c0000, 'jewel': 0x8e0000}; GAMEPTR = {'tutorial': 0x18bc8, 'jewel': 0xfeb0}
 
 class Strings:
@@ -56,7 +56,7 @@ def compact(i, n, u):
 
 def names_of(game):
     """(kind, id) -> English, for measuring"""
-    en = load(game); B, _ = lz77(open(sys.argv[1], 'rb').read(), GAMES[game][0]); S = sections(B); out = {}
+    R = open(sys.argv[1], 'rb').read(); en = load(game); B = R[slice(*SAMPLES)] if game == 'samples' else lz77(R, GAMES[game][0])[0]; S = sections(B); out = {}
     for i, (kind, off) in KINDS.items():
         o, n = S[i]; e = o + n
         while o < e:
@@ -64,8 +64,10 @@ def names_of(game):
             if off < B[o + 1] and k in en:
                 out[(kind, B[o])] = en[k]
             o += B[o + 1]
-    o, n = S[11]; e = o + n; p = MAPS[o]
-    while p < e: out[('map', B[p])] = en.get('map%04x' % (p + 11 + (B[p + 3] == 2)), '?'); p += B[p + 1] | B[p + 2] << 8
+    o, n = S[11]; e = o + n; p = o
+    while p < e:
+        if B[p + 3]: out[('map', B[p])] = en.get('map%04x' % (p + 11 + (B[p + 3] == 2)), '?')
+        p += B[p + 1] | B[p + 2] << 8
     r = {}
     for (kind, i), t in out.items():
         for c, k in KIND.items():
@@ -78,7 +80,7 @@ def main():
     R = bytearray(open(src, 'rb').read()); assert hashlib.sha1(R).hexdigest() == SHA1, 'not the untouched Japanese ROM'
     JP = bytes(R); R += b'\xff' * (0x1000000 - len(R)); T = Strings(); err = []; missing = []
     G = {}
-    for g in GAMES: G[g] = (load(g), rows(g)) + names_of(g)
+    for g in [*GAMES, 'samples']: G[g] = (load(g), rows(g)) + names_of(g)
     # two-byte names can only hold one of the first 159 ids
     for g, (en, rs, nm, B) in G.items():
         for r in rs:
@@ -94,6 +96,7 @@ def main():
             t = message(g + ' ' + k, t, nm, err) if r['id'].startswith('msg') else t.replace('\\', '\n')
             i = T.id(tobytes(t)); assert len(cstr(B, o)) == n and B[o + n] == 0
             B[o:o + n] = compact(i, n, len(r['ja']) if '{' not in r['ja'] else len(TOK.sub('.', re.sub(r'\{9..\}', '.', r['ja']))))
+        if g == 'samples': R[SAMPLES[0]:SAMPLES[1]] = B; continue
         z = lzcomp(bytes(B)); assert lz77(z, 0)[0] == bytes(B); a = GAMEAT[g]; R[a:a + len(z)] = z
         old = GAMES[g][0] + 0x08000000; p = GAMEPTR[g]; assert struct.unpack_from('<I', R, p)[0] == old; struct.pack_into('<I', R, p, a + 0x08000000)
     # strings in the ROM

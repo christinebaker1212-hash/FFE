@@ -4,6 +4,7 @@ import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from table import MAP
 from extract_rom import merge, SHA1
+SAMPLES = 0x71b2b4, 0x71ee14                              # sample data of the editors: the same format, not compressed
 GAMES = {'tutorial': (0x79ed28, 0x7a4523), 'jewel': (0x71ee14, 0x72a859)}
 KINDS = {1: ('title', 7), 3: ('hero', 10), 4: ('class', 9), 5: ('monster', 12), 6: ('skill', 6), 7: ('item', 4), 9: ('keyword', 2)}
 def lz77(b, o):
@@ -45,9 +46,10 @@ def rows(B):
             if i == 1: add('author', o + off + len(cstr(B, o + off)) + 1)
             o += B[o + 1]
         assert o == end, (i, hex(o), hex(end))
-    o, n = S[11]; end = o + n; p = MAPS[S[11][0]]           # maps: [id u8][length u16][type 1/2] ... name
+    o, n = S[11]; end = o + n; p = o                       # maps: [id u8][length u16][type: 0 field, 1/2] ... name
     while p < end:
-        add('map', p + 11 + (B[p + 3] == 2)); p += B[p + 1] | B[p + 2] << 8
+        if B[p + 3]: add('map', p + 11 + (B[p + 3] == 2))
+        p += B[p + 1] | B[p + 2] << 8
     o, n = S[12]; end = o + n                                # messages: banks [id][length u16][count], records [id][length u16][face] text
     while o < end:
         bank, ln, p = B[o], B[o + 1] | B[o + 2] << 8, o + 4
@@ -58,9 +60,9 @@ def rows(B):
             p += l
         assert p == o + ln; o = p
     return out, S
-MAPS = {0x8f9: 0x905, 0x18b5: 0x18c1}
 if __name__ == '__main__':
     R = open(sys.argv[1], 'rb').read()
     for g, (a, e) in GAMES.items():
         B, end = lz77(R, a); assert end == e or end <= e, hex(end)
         merge(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../script/rta/%s.json' % g), rows(B)[0])
+    merge(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../script/rta/samples.json'), rows(R[slice(*SAMPLES)])[0])
