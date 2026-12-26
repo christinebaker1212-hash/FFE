@@ -23,3 +23,5 @@ def apply(R, sym, hook, T):
     bl(0xa13be, 0x63d1c, 'title_b')
     for o in (0x5d24c, 0x5d282): bl(o, 0x5d360, 'title_glyph_a')
     for o in (0x63e2c, 0x63e62): bl(o, 0x5d428, 'title_glyph_b')
+    hook(0xff74, 'encode')
+    bl(0xdba42, 0xde7dc, 'kb_load'); bl(0xdc07e, 0xde850, 'kb_store'); bl(0xdba8a, 0x15acc, 'kb_tiles')

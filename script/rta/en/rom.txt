@@ -1168,7 +1168,7 @@
 111b28 Skill
 111b2e Monster
 111b3a Map
-111b42 There wasn't enough left!!
+111b42 Not enough space left!!
 111b5c There is no free data!!
 111b76 There are no free "?"s!!
 111b92 It can't be registered while the remainder is negative!!

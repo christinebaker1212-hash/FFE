@@ -405,3 +405,50 @@ void title_b(u8 *o) { u16 **p = (u16**)(o + 4), *q = *p; tprep(q); *p = TT->tb; 
 
 /* 0x080e1958: memcpy of a help text into its typewriter box */
 void help_copy(u8 *d, const u8 *s, int n) { int i; for (i = 0; i < n; i += 2) *(u16*)(d + i) = *(const u16*)(s + i); finish((u16*)(d + 4)); }
+
+/* ---- text entry screen (object o: +0x5c parameters {type, page | flags, .., u16 *text}, +0x60 page, +0x1aa text being typed) ---- */
+#define KBTMP ((u16*)(DYN + 0x300))
+static const u16 *kb_text(u8 *o, u16 *dst) {   /* the text as typed letters; messages wrapped at the 16 letters of a line */
+    u8 *par = *(u8**)(o + 0x5c); const u16 *s = *(const u16**)(par + 4); int i, n, has = 0, k, col, sp;
+    for (i = 0; i < 128 && s[i]; i++) if (tok(s + i, &n) >= 0) has = 1;
+    if (!has) return 0;
+    n = letters(dst, s, 128); if (n > 128) n = 128;
+    if (par[0] == 11) {
+        for (k = col = 0, sp = -1; k < n; k++) {
+            if (dst[k] == 0x0a) { col = 0; sp = -1; continue; }
+            if (dst[k] == 0x20) sp = k;
+            if (++col > 16) { if (sp >= 0) { dst[sp] = 0x0a; col = k - sp; sp = -1; } else col = 1; }
+        }
+    }
+    return dst;
+}
+void kb_load(u8 *o) {
+    u8 *par = *(u8**)(o + 0x5c); u16 **p = (u16**)(par + 4), *q = *p; u16 *t = (u16*)kb_text(o, KBTMP);
+    if (t) *p = t;
+    ((void(*)(u8*))0x080de7dd)(o); *p = q;
+}
+void kb_store(u8 *o) {                 /* text left as it was stays the original string */
+    const u16 *t = kb_text(o, KBTMP), *b = (const u16*)(o + 0x1aa); int i;
+    if (t) { for (i = 0; i < 128 && t[i] == b[i] && t[i]; i++); if (i == 128 || t[i] == b[i]) return; }
+    ((void(*)(u8*))0x080de851)(o);
+}
+/* tiles of the first keyboard page: a screen that would open on the first kana page opens on the letters */
+void kb_tiles(u8 *o, int id, int base) {
+    void (*load)(u8*, int, int) = (void(*)(u8*, int, int))0x08015acd;
+    load(o, id, base); if (o[0x60] == 0) o[0x60] = 2;
+    if (o[0x60] == 2) load(o, 341, base); else if (o[0x60] == 1) load(o, 340, base);
+}
+
+/* replaces 0x0800ff74: glyph codes -> save bytes; a ROM string becomes the 3-byte token 09 hh ll */
+int encode(const u16 *s, u8 *d, int room) {
+    u8 *o = d; int c, n;
+    while (room > 0 && (c = *s)) {
+        if (c & 0x8000) {
+            int id = tok(s, &n); *o++ = 9; *o++ = id / 224 + 1; *o++ = id % 224 + 0x20;
+            s += n; room -= n; for (n -= 3; n > 0; n--) *o++ = 0xff; continue;
+        }
+        if (c >> 8) *o++ = c >> 8;
+        *o++ = c; s++; room--;
+    }
+    *o++ = 0; return o - d;
+}

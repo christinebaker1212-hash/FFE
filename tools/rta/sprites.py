@@ -88,6 +88,24 @@ def buttons(R, JP):
         for x, y in A: o.put(x, y, 1)
         o.store()
     R[p + 4:p + 4 + n] = d
+def title_menu(R, JP):
+    """New Game / Continue / Options buttons of a game's title screen: background tiles 0x311-0x33c at ROM 0x4f494c + (n - 0x300) * 32.
+    The three share their left column; every button is 8 x 2 tiles."""
+    import graphics as g
+    A0 = 0x4f494c - 0x300 * 32
+    for t, a, b in (('New Game', 0x312, 0x31a), ('Continue', 0x321, 0x328), ('Options', 0x32f, 0x336)):
+        def at(x, y): n = (a if y < 8 else b) + x // 8 - 1; return A0 + n * 32 + y % 8 * 4 + x % 8 // 2, 4 * (x & 1)
+        im = {(x, y): JP[at(x, y)[0]] >> at(x, y)[1] & 15 for y in range(16) for x in range(8, 64)}
+        for y in range(1, 14):                         # empty button, from the unlettered right end of the frame
+            for x in range(8, 58 - (y == 1) ): im[x, y] = 12 if y < 12 - x // 32 else 11
+        q, w = g.lay(t, g.N); assert w <= 47, (t, w); X = 8 + (50 - w) // 2; L = {(x + X, y + 2) for x, y, _ in q}; O = ring(L)
+        for k, v in ((2, 11), (1, 10)):
+            for x, y in O:
+                if (x + k, y + k) in im and x + k < 58 and y + k < 14: im[x + k, y + k] = v
+        for x, y in O: im[x, y] = 1
+        for x, y in L: im[x, y] = 4 if y < 7 else 5 if y < 10 else 6
+        for (x, y), v in im.items():
+            o, k = at(x, y); R[o] = R[o] & (15 << 4 - k) | v << k
 def gray():
     out = {}; k = None
     for l in open(ROOT + 'endings.txt'):
@@ -147,7 +165,7 @@ def series(d, JP):
         if (e & 1023) == 0x24a: assert v == 9 or m.count(e) == 1, (x, y); continue
         d[o] = d[o] & (15 << 4 * (1 - x % 2)) | v << 4 * (x % 2)
 def apply(R, JP, at, end, lzcomp, err):
-    buttons(R, JP)
+    buttons(R, JP); title_menu(R, JP)
     for slot, d in endings(JP):
         z = lzcomp(d); assert lz77(z, 0)[0] == d and at + len(z) <= end; struct.pack_into('<I', R, slot, 0x08000000 + at); R[at:at + len(z)] = z; at += len(z) + 3 & ~3
     for src, f in ((0x5d04d0, main_menu), (0x716d98, lambda d: series(d, JP))):

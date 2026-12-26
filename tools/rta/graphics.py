@@ -209,6 +209,7 @@ def apply(R, JP, at, end, lzcomp, err):
                     hit = (t, n); used.add((t, n))
                 made[t, d] = hit
             u, n = made[t, d]; c[y * w + x] = bank << 12 | Q.tiles(u)[1] + n
+    keyboard(R, Q, tile, free, used)
     if short: err.append(('no room for label tiles', dict(short)))
     print('labels: free tiles left', {t: len(f) for t, f in free.items()}, 'grown', grown)
     def store(b):
@@ -218,8 +219,26 @@ def apply(R, JP, at, end, lzcomp, err):
         d, b, z = Q.tiles(t); struct.pack_into('<I', R, TABLE + 8 * t, store(lzcomp(bytes(d)) if z else struct.pack('<I', len(d)) + d))
     for m, (w, h, c) in newmap.items(): struct.pack_into('<I', R, TABLE + 8 * m, store(struct.pack('<BBH%dH' % len(c), w, h, 0, *c)))
     return at
+KEYS = ('Enter', 'Erase', 'Hira.', 'Kata.', 'ABC', 'Kanji', 'Change', 'Done')
+def keyboard(R, Q, tile, free, used):
+    """button help of the text entry screen: table 0x12d004, entry = 4 tiles; tile set 339"""
+    d, b, z = Q.tiles(339); T = [list(struct.unpack_from('<4H', R, 0x12d004 + 8 * i)) for i in range(8)]
+    pool = sorted({x for t in T for x in t if x >= b}) + list(range(0x2ea, 0x2f3)); bg = tile(0xe241, 343); made = {}
+    v, pb = Q.pal(131); P = {}
+    for q in (131, 342):
+        v, pb = Q.pal(q)
+        for k, x in enumerate(v): P[pb * 16 + k] = rgb(x)
+    ink = min((k for k in range(1, 16) if 14 * 16 + k in P), key=lambda k: sum((a - c) ** 2 for a, c in zip(P[14 * 16 + k], (11, 15, 11))))
+    for i, text in enumerate(KEYS):
+        A, n = lay(text, S); assert n <= 31, (text, n); A = {(x + 1, y) for x, y, _ in A}
+        for c in range(4):
+            px = [ink if (c * 8 + x, y) in A else bg[y * 8 + x] for y in range(8) for x in range(8)]; q = bytes(px[k] | px[k + 1] << 4 for k in range(0, 64, 2))
+            if not any(c * 8 <= x < c * 8 + 8 for x, y in A): t = 0
+            elif q in made: t = made[q]
+            else: t = made[q] = pool.pop(0); d[(t - b) * 32:(t - b) * 32 + 32] = q; used.add((339, t - b))
+            struct.pack_into('<H', R, 0x12d004 + 8 * i + 2 * c, t)
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
-SPARE = {339: [(0x2ea, 0x2f2)], 71: [(0x2a0, 0x2aa), (0x2ed, 0x2f2), (0x380, 0x398), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
+SPARE = {71: [(0x2a0, 0x2aa), (0x2ed, 0x2f2), (0x380, 0x398), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c3, 0x2c4), (0x2c6, 0x2ca), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
          311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3e9, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
          150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
 LIMIT = {71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
