@@ -5,6 +5,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 /* ---- tables written by build.py ---- */
 extern const u32 STR_OFF[];            /* offsets into STR_DATA by string id */
 extern const u8  STR_DATA[];           /* ASCII, 0x0a = new line, 0x0b-0x10 + n = name code, 0 = end;
+                                          0x13 n = go to column n, 0x14 / 0x15 = condensed / normal letters;
                                           2 = capitalise what follows, 3 = next name in capitals, 4 = centre this line;
                                           { | } = heart, note, spade */
 extern const u8  FONT_ADV[2][96];
@@ -38,14 +39,14 @@ int tok(const u16 *s, int *n) {
 #define DYNID   16383
 static inline const u8 *str(int id) { return id == DYNID ? DYN : STR_DATA + STR_OFF[id]; }
 /* length of the item at t: letter, name code (kind, number) or raw glyph (1, high, low) */
-static inline int step(int c) { return c == 1 ? 3 : c >= 0x0b && c <= 0x10 ? 2 : 1; }
+static inline int step(int c) { return c == 1 ? 3 : (c >= 0x0b && c <= 0x10) || c == 0x13 ? 2 : 1; }
 static inline int ascii(int c) {       /* JP glyph codes that have an English-font shape */
     if (c >= '0' && c <= '9') return c;
     if (c >= 'A' && c <= 'Z') return c;
     if (c >= 'a' && c <= 'z') return c;
     switch (c) { case 0x20: case '!': case '%': case '+': case ',': case '-': case '.': case ':': case '?': return c; case 0x40: return '~';
         case 0x833: return '('; case 0x834: return ')'; case 0x837: return '='; case 0x842: return '<'; case 0x843: return '>'; case 0x846: return '$';
-        case 0x847: return '{'; case 0x848: return '}'; case 0x84a: return '|'; case 0x858: return '\''; case 0x85a: return '/'; }
+        case 0x847: return '{'; case 0x848: return '}'; case 0x84a: return '|'; case 0x857: case 0x858: return '\''; case 0x85a: return '/'; }
     return 0;
 }
 
@@ -55,7 +56,7 @@ static int typed(int c) {              /* and back: the glyph code a player coul
         case '\'': case '"': return 0x858; case '/': return 0x85a; case ';': return ','; case '&': return '+'; case '*': return 0x2a; }
     return c;
 }
-struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; };  /* dst 0 = measure only */
+struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over; };  /* dst 0 = measure only */
 
 static void put_en(struct pen *p, int ch) {
     int i;
@@ -111,6 +112,8 @@ static void line(struct pen *p, const u8 *t) {
         if (c >= 0x0b && c <= 0x10) { u16 b[20]; getname(b, c, *t++); units(p, b, 18, 1); if (p->cap != 1) p->cap = 0; }
         else if (c == 1) { put_jp(p, (t[0] & 127) << 7 | (t[1] & 127)); t += 2; }
         else if (c == 2 || c == 3) p->cap = c - 1;
+        else if (c == 0x13) p->x = 8 * *t++;
+        else if (c == 0x14 || c == 0x15) p->f = 0x15 - c;
         else if (c == 4) {
             struct pen q = *p; q.dst = 0; q.rec = 0; q.x = 0; line(&q, t); p->x += (128 - q.x + 1) >> 1;
         }
@@ -146,17 +149,28 @@ static void template(struct pen *p, const u16 *s, int len, const u8 *t) {
         }
     }
 }
+/* With p->grid (a line of a table) blanks keep what follows them on its original column, and numbers keep their 8 pixel digits. */
 static void units(struct pen *p, const u16 *s, int len, int en) {
-    int i = 0, n;
+    int i = 0, n, grid = p->grid, num = 0; p->grid = 0;
     while (i < len && s[i]) {
         int id = tok(s + i, &n);
         if (id >= 0) {
             const u8 *t = str(id); int c;
-            if (*t == 5) { template(p, s, len, t + 1); return; }
+            if (*t == 5) { template(p, s, len, t + 1); break; }
             for (;;) { line(p, t); while ((c = *t) && c != 0x0a) t += step(c); if (!c) break; t++; put_en(p, ' '); }
-            i += n;
-        } else { int a = en ? ascii(s[i]) : 0; if (a) put_en(p, a); else put_jp(p, s[i]); i++; }
+            i += n; num = 0; continue;
+        }
+        if (grid && s[i] == 0x20) {
+            int j = i; while (j < len && s[j] == 0x20) j++;
+            num = j < len && s[j] >= '0' && s[j] <= '9';
+            if (j < len && s[j] && (num || j - i > 1)) { if (p->x > 8 * j) { p->over = 1; put_en(p, ' '); } else p->x = 8 * j; }
+            else put_en(p, ' ');
+            i = j; continue;
+        }
+        if (s[i] < '0' || s[i] > '9') num = 0;
+        { int a = en && !num ? ascii(s[i]) : 0; if (a) put_en(p, a); else put_jp(p, s[i]); i++; }
     }
+    p->grid = grid;
 }
 static const u8 *nthline(const u8 *t, int k) {
     while (k > 0 && *t) { int c = *t; if (c == 0x0a) k--; t += step(c); }
@@ -181,10 +195,10 @@ void draw(u32 *dst, const u16 *s, u32 len_, u32 bg_, u32 fg_) {
     struct pen p; u32 fg = 0x22222222u << shift;
     bgfill(dst, len, bg);
     for (i = 0; i < len && s[i]; i++) { if (ISCELL(s[i])) { has = 2; break; } if (tok(s + i, &n) >= 0) { has = 1; break; } }
-    p.fg = fg; p.shift = shift; p.f = 0; p.cap = 0; p.rec = 0;
+    p.fg = fg; p.shift = shift; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 1; p.over = 0;
     if (has == 1) {
         p.dst = 0; p.x = 0; units(&p, s, len, 1);
-        if (p.x - 1 > len * 8) {
+        if (p.x - 1 > len * 8 || p.over) {
             p.f = 1; p.x = 0; units(&p, s, len, 1);
             if (p.x - 1 > len * 8) rta_overflow(s, len, p.x);
         }
@@ -214,7 +228,7 @@ int cells(u16 *dst, int id, int room) {
     const u8 *t = str(id); int l = 0, n = 0;
     for (;;) {
         struct pen p; int k, c; const u8 *e = t;
-        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; line(&p, t);
+        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; p.grid = 0; p.over = 0; line(&p, t);
         if (p.x - 1 > 128) { p.f = 1; p.x = 0; line(&p, t); }
         while ((c = *e) && c != 0x0a) e += step(c);
         k = (p.x - 1 + 7) >> 3; if (p.x <= 0) k = 0; else if (k < 2) k = 2; if (k > 16) k = 16;
@@ -237,7 +251,9 @@ int letters(u16 *dst, const u16 *s, int room) {
             t++;
             if (c >= 0x0b && c <= 0x10) c = c << 8 | *t++;
             else if (c == 1) { c = (t[0] & 127) << 7 | (t[1] & 127); t += 2; }
+            else if (c == 0x13) { while (k < 8 * 16 && k < *t && k < room) dst[k++] = 0x20; t++; }
             else if (c >= 2 && c <= 4) continue;
+            else if (c >= 0x14 && c < 0x20) continue;
             else c = typed(c);
             dst[k++] = c;
         }
@@ -286,7 +302,7 @@ void finish(u16 *b) {
     if (first == -1) return;
     if (first >= 0 && *str(first) != 5) { for (i = 0; i < 128; i++) b[i] = 0; cells(b, first, 127); return; }
     /* 1. write it out; a line break in a piece stays one */
-    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = DYN; p.max = 0; p.fg = 0; p.shift = 0;
+    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = DYN; p.grid = 0; p.over = 0; p.max = 0; p.fg = 0; p.shift = 0;
     for (i = 0; i < 128 && b[i]; ) {
         int id = tok(b + i, &n);
         if (id >= 0) {

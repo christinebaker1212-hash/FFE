@@ -17,7 +17,8 @@ RANGES = [(0x0fc658, 0x0fe99c, 'narration'), (0x0fe99c, 0x0fead2, 'tutorial'), (
 SKIP = {0x10e05c}
 NOISE = set('‼倍培斧穀よ嬢飲亜哀')
 # runs of cells with no terminators between the fields: address -> field lengths
-FIELDS = {0x104930: (2, 3), 0x104a7a: (2, 3, 2, 2, 3, 2, 3), 0x10442c: (2, 3), 0x104684: (6, 7, 2, 2, 3)}
+FIELDS = {0x10442c: (2, 3), 0x104684: (6, 7, 2, 2, 3), 0x104930: (2, 3), 0x104a7c: (2, 3), 0x104a86: (2, 2, 3, 2, 3),
+          0x104ab0: (3, 2, 2, 1, 4, 2), 0x104ade: (3, 2, 2, 1, 4, 2)}
 
 def main(rom):
     R = open(rom, 'rb').read(); assert hashlib.sha1(R).hexdigest() == SHA1, 'not the untouched Japanese ROM'
@@ -32,7 +33,7 @@ def main(rom):
         t = text(o, n)
         if '{' in t or o in SKIP or set(t) <= NOISE | set('　・') : return
         if not re.search('[ぁ-んァ-ヶ一-龠○]', t): 
-            if not re.search('[A-Za-z]{2}|個/', t): return
+            if not re.search('[A-Za-z]{2}|[個計]', t): return
         out.append(dict(id='%06x' % o, group=grp, ja=t, cells=n, room=cap))
     for lo, hi, grp in RANGES:
         o = lo
@@ -48,9 +49,8 @@ def main(rom):
             n = (o - s) // 2
             # unpointed terminators: a run may hold several pointed-to strings
             cuts = [s] + [p for p in range(s + 2, o, 2) if p in refs and grp not in ('narration',)] + [o]
-            if len(cuts) > 2 and s in FIELDS: cuts = [s, o]
             for a, b in zip(cuts, cuts[1:]):
-                if a in FIELDS or (a == s and s in FIELDS):
+                if a in FIELDS:
                     p = a
                     for k in FIELDS[a]: add(p, k, grp, k); p += 2 * k
                     if p < b: add(p, (b - p) // 2, grp, (b - p) // 2)

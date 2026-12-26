@@ -46,6 +46,13 @@ def tobytes(t):
         assert c == '\n' or c == '\4' or (c in N and ord(c) < 128), (c, t)
         out += c.encode()
     return bytes(out)
+def strip(ts, cells):
+    """fields at fixed columns: 13 column, 14 / 15 condensed / normal letters"""
+    out = b''; col = 0
+    for t, n in zip(ts, cells):
+        if col: out += bytes([0x13, col])
+        out += (b'\x14' if width(t, N) - 1 > 8 * n else b'\x15') + tobytes(t); col += n
+    return out
 W = 128
 def fits(t, names, w=W): return width(plain(t, names), C) - 1 <= w
 def nice(t, names, w=W): return width(plain(t, names), N) - 1 <= w

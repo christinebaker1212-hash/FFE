@@ -1,0 +1,82 @@
+# Two-line help of the event commands: entry number in the pointer tables 0x117df4 (first line) and 0x1185c4 (second line).
+# The Japanese shares second lines between commands; the English gives every command its own pair.
+2 Shows faces and text\in a window.
+3 Shows text at the top\of the screen.
+4 Shows just one of the lines\set for each character, at random.
+5 Splits the event in two and\runs it by "Yes" or "No."
+6 Has the player choose one of\two message lines, and branches.
+7 The player enters a\character's name during the game.
+8 Has the player enter a password\during the game, and branches.
+9 Gives items\to the party.
+10 Takes items away from\what the party is carrying.
+11 Adds to the party's money.
+12 Takes away from the party's money.
+13 Gives EXP\to party members.
+14 Restores the HP\of party members.
+15 Reduces the HP\of party members.
+16 Restores the MP\of party members.
+17 Reduces the MP\of party members.
+18 Poisons party members.
+19 Cures party members of poison.
+20 Cures party members of paralysis.
+21 Brings party members who\have died back to life.
+22 Fully restores the status\of the whole party.
+23 Adds a character\to the party.
+24 Removes a character\from the party.
+25 Changes the order\of the party.
+26 Changes a\character's class.
+27 Has a character\learn a skill.
+28 Has a character\forget a skill.
+29 Takes the party off the screen.\"Show Party" brings it back.
+30 Undoes the state set by\"Hide Party."
+31 Warps the party\to another place.
+32 Moves the party\in the chosen direction.
+33 Changes the way the party faces.
+34 Plays an animation\of the party.
+35 Shows a speech balloon\over the party's heads.
+36 Moves the event\from where it is now.
+37 Changes the way the event faces.
+38 Plays an animation\of the event.
+39 Shows a speech balloon\over the event.
+40 Goes on to run a chosen page\of another event.
+41 Moves another event on this floor\from where it is now.
+42 Changes the way another event\on this floor faces.
+43 Plays an animation of another\event on this floor.
+44 Shows a speech balloon over\another event on this floor.
+45 Changes the color of the screen.\"Reset Screen" undoes it.
+46 Shows weather\on the screen.
+47 Returns the various\screen effects to normal.
+48 Turns the screen white for an\instant, then back to normal.
+49 For a moment, shakes the whole\screen that is on display.
+50 Shows one chosen picture on the\screen. "Scene OFF" removes it.
+51 Shows the title screen\made in "Make Data."
+52 Ends the scene and returns\to the game screen.
+53 Fades out the screen and leaves\it with nothing on display.
+54 Fades in the screen.\Undoes the state set by "Fade Out."
+55 Scrolls the game screen some steps.\It goes back after the event ends.
+56 Restores the whole party\for a chosen price.
+57 Sells chosen items\in the game.
+58 Revives characters and\cures their ailments.
+59 Fights a battle against\a chosen monster unit.
+60 Branches the event by winning or\losing the battle with a unit.
+61 Shows a save window on the screen,\where play data can be saved.
+62 Shows the names of the staff\on the game screen.
+63 Makes it a Game Over.
+64 Shows the ending\of the game.
+65 Changes the travel BGM to another.\It goes on even on other maps.
+66 Changes the BGM now playing back\to the BGM set for the map.
+67 Plays a chosen sound effect.
+68 Raises the speed of the BGM\playing in the game.
+69 Lowers the speed of the BGM\playing in the game.
+70 Raises the pitch of the BGM\playing in the game.
+71 Lowers the pitch of the BGM\playing in the game.
+72 Returns the changed tempo\and pitch of the BGM to normal.
+73 Turns ON a switch that\starts an event.
+74 Turns OFF a switch that\starts an event.
+75 Sets a time on the timer.
+76 Moves the time set on\the timer up or down.
+77 Starts the timer's\display and count.
+78 Stops the timer\that is running.
+79 Stops the screen until\a key is pressed.
+80 Stops the screen\for the time set.
+81 Erases the event until\the party leaves the floor.

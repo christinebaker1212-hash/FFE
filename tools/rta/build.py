@@ -99,15 +99,33 @@ def main():
     en = load('rom'); rs = rows('rom'); byja = {}
     for r in rs:
         if r['id'] in en: byja.setdefault((r['group'], r['ja']), en[r['id']]); byja.setdefault(r['ja'], en[r['id']])
-    out = {}
+    strips = {}; at = {}                               # strings whose fields are shown tile by tile: fields keep their columns
+    for o, f in FIELDS.items():
+        p = o
+        for k, n in enumerate(f): at['%06x' % p] = (o, k, n); p += 2 * n
     for r in rs:
         t = en.get(r['id'], byja.get((r['group'], r['ja']), byja.get(r['ja'])))
         if t is None: missing.append(('rom', r['id'])); continue
+        if r['id'] in at:
+            o, k, n = at[r['id']]; assert r['cells'] == n; strips.setdefault(o, []).append(t)
+            if width(t, C) - 1 > 8 * n: err.append((r['id'], t, 'too wide for its tiles'))
+            if k < len(FIELDS[o]) - 1: continue
+            i = T.id(strip(strips[o], FIELDS[o])); n = sum(FIELDS[o]); struct.pack_into('<%dH' % n, R, o, *([0x8000 + i] + [0xff] * (n - 1)))
+            continue
         if t == '=': continue                          # nothing to translate
-        if r['group'] in ('narration', 'chatter', 'tutorial'): t = message(r['id'], t, G['tutorial'][2], err)
+        if r['group'] in ('narration', 'chatter', 'tutorial', 'startup'): t = message(r['id'], t, G['tutorial'][2], err)
         else: t = t.replace('\\', '\n')
         o = int(r['id'], 16); n = max(r['cells'], min(r['room'], 0 if r['cells'] == r['room'] else r['room']))
         i = T.id(tobytes(t)); u = [0x8000 + i] + [0xff] * (r['cells'] - 1); struct.pack_into('<%dH' % len(u), R, o, *u)
+    # two-line help of the event commands: own strings behind the pointer tables (ptr.txt), entry n >= 2
+    at = 0x7f9fc0
+    for k, t in load('ptr').items():
+        ls = t.split('\\'); assert len(ls) <= 2
+        for tab, t in zip((0x117df0, 0x1185c0), ls + [''] * (2 - len(ls))):
+            if width(t, C) - 1 > 160: err.append(('ptr', k, t, width(t, C)))
+            if not t: assert not struct.unpack_from('<H', R, struct.unpack_from('<I', JP, tab + 4 * int(k))[0] - 0x08000000)[0]; continue
+            assert set(R[at:at + 42]) <= {0, 255}
+            struct.pack_into('<21H', R, at, 0x8000 + T.id(tobytes(t)), *[0xff] * 19, 0); struct.pack_into('<I', R, tab + 4 * int(k), at + 0x08000000); at += 42
     # tables and code
     W_ = lambda n, b: open(os.path.join(work, n), 'wb').write(b)
     W_('str_off.bin', struct.pack('<%dI' % len(T.off), *T.off)); W_('str_data.bin', bytes(T.data))
