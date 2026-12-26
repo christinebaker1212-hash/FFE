@@ -371,7 +371,7 @@
 1046de Whom shall I call back\to this world?
 10470a You must not jest!\That person is alive!
 10473e  has come back to life!
-104752 Then we ask you to offer 
+104752 Then we ask you to offer\
 10476a  G to our church.
 10477a Alas, you do not have\enough money to donate...
 1047ae Whose condition\shall I cure?
