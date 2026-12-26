@@ -53,7 +53,7 @@
 52 Ends the scene and returns\to the game screen.
 53 Fades out the screen and leaves\it with nothing on display.
 54 Fades in the screen.\Undoes the state set by "Fade Out."
-55 Scrolls the game screen some steps.\It goes back after the event ends.
+55 Scrolls the game screen some tiles.\It goes back after the event ends.
 56 Restores the whole party\for a chosen price.
 57 Sells chosen items\in the game.
 58 Revives characters and\cures their ailments.

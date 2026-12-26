@@ -44,7 +44,8 @@ def sets(m):
     if m in (250, 253): return [0, 237], [1, 131, 238]
     if m in (289, 290, 324): return [0, 288], [1, 131, 325]
     if r((244, 256)): return [0, 130, 235], [1, 131, 236, 241]
-    if r((260, 287)): return [0, 130, 258, 257], [1, 131, 259]
+    if r((261, 287)): return [0, 258], [1, 131, 259]    # windows: their layer has no other set
+    if m == 260: return [0, 130, 258, 257], [1, 131, 259]
     if r((292, 295), (301, 305), (319, 319), (322, 323), (300, 300)): return [0, 130, 291], [1, 131, 325]
     if r((297, 299), (307, 310)): return [0, 130, 296], [1, 131, 325]
     if r((312, 321)): return [0, 130, 306, 311], [1, 131, 325]
@@ -353,7 +354,7 @@ def wordtables(R, Q, free, used, err, store):
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
 SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c8, 0x2ca), (0x2d1, 0x2d3)], 291: [(0x306, 0x30b)],
          311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3f5, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
-         150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
+         150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 258: [(0x1f5, 0x1fb)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
 LIMIT = {70: 0x400, 71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400, 368: 0x3cc, 369: 0x3a0}
 line = lambda q, m: q is not None and (sum(q) < 45 or q[0] > 24 if m <= 96 else q[2] < 16 or sum(q) < 58)
 def bold(f):

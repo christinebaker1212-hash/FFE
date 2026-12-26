@@ -423,7 +423,7 @@
 104d02 I'm terribly sorry.\I'm ashamed to say it, but\we're completely sold out\at the moment......
 104d64 It seems you can't carry\any more of those.
 # ---- event list, equipment effects
-12a5dc Field:
+12a5dc Field: 
 12a5ea Dungeon:
 12a5f8 Town:
 12a606 Event:
@@ -889,7 +889,7 @@
 135dae Not enough free banks.
 135dc6 Cannot save to the Game Pak.
 135de6 The file is damaged.
-135e00 Please change the battery.
+135e00 Please swap the battery.
 135e18 Save
 135e20 Load
 135e28 Delete
@@ -1227,84 +1227,84 @@
 111f22 Norm.
 111f2a Slow
 # ---- editor: character graphics
-111f38 Hero (M)
-111f44 Hero (F)
-111f50 Warrior (M)
-111f5c Warrior (F)
-111f68 Priest (M)
-111f74 Priest (F)
-111f80 Magician (M)
-111f90 Magician (F)
-111fa0 Martial Artist (M)
-111fae Martial Artist (F)
-111fbc Thief (M)
-111fc8 Thief (F)
-111fd4 Evil Swordsman (M)
-111fe4 Evil Swordsman (F)
-111ff4 Evil Priest (M)
-112004 Evil Priest (F)
-112014 Evil Sorcerer (M)
-112026 Evil Sorcerer (F)
-112038 Merchant (M)
-112044 Merchant (F)
-112050 Townsfolk (Mid., M)
-112062 Townsfolk (Mid., F)
-112074 Townsfolk (Old, M)
-112086 Townsfolk (Old, F)
-112098 Townsfolk (Young, M)
-1120aa Townsfolk (Young, F)
-1120bc Townsfolk (Boy)
-1120ce Townsfolk (Girl)
-1120e0 Baby
-1120e8 Bartender
-1120f6 Bunny Girl
-1120fe Dancer
-112106 Minstrel
-112110 Clown
-112118 King
-11211c Queen
-112122 Prince
-112128 Princess
-11212e Butler
-112134 Maid
-11213a Heavy Armor
-11214a Armored Soldier
-112150 Cleric
-112156 Sister
-112160 Shadow
-112164 Fortune-teller (F)
-112172 God
-112176 Goddess
-11217c Animal (Dog)
-112188 Animal (Cat)
-112194 Animal (Cow)
-1121a0 Animal (Chicken)
-1121ac Animal (Monkey)
-1121b8 Animal (Horse)
-1121c4 Animal (Penguin)
-1121d6 Dryad
-1121e2 Fireball
-1121ea Slime
-1121f4 Skeleton
-112200 Ghost
-11220a Elf
-112212 Angel
-112218 Little Devil
-112220 Dragon
-11222a Demon
-112234 Demon King
-11223a Mermaid
-112246 Octopus
-11224c Manticore
-11225a Giant
-112260 Minotaur
-11226e Robot
-112278 Raft
-112280 Sailing Ship
-112286 Balloon
-11228c Airship
-112294 Carriage
-11229a Minecart
+111f38  Hero (M)
+111f44  Hero (F)
+111f50  Warrior (M)
+111f5c  Warrior (F)
+111f68  Priest (M)
+111f74  Priest (F)
+111f80  Magician (M)
+111f90  Magician (F)
+111fa0  Martial Artist (M)
+111fae  Martial Artist (F)
+111fbc  Thief (M)
+111fc8  Thief (F)
+111fd4  Evil Swordsman (M)
+111fe4  Evil Swordsman (F)
+111ff4  Evil Priest (M)
+112004  Evil Priest (F)
+112014  Evil Sorcerer (M)
+112026  Evil Sorcerer (F)
+112038  Merchant (M)
+112044  Merchant (F)
+112050  Townsfolk (Mid., M)
+112062  Townsfolk (Mid., F)
+112074  Townsfolk (Old, M)
+112086  Townsfolk (Old, F)
+112098  Townsfolk (Young, M)
+1120aa  Townsfolk (Young, F)
+1120bc  Townsfolk (Boy)
+1120ce  Townsfolk (Girl)
+1120e0  Baby
+1120e8  Bartender
+1120f6  Bunny Girl
+1120fe  Dancer
+112106  Minstrel
+112110  Clown
+112118  King
+11211c  Queen
+112122  Prince
+112128  Princess
+11212e  Butler
+112134  Maid
+11213a  Heavy Armor
+11214a  Armored Soldier
+112150  Cleric
+112156  Sister
+112160  Shadow
+112164  Fortune-teller (F)
+112172  God
+112176  Goddess
+11217c  Animal (Dog)
+112188  Animal (Cat)
+112194  Animal (Cow)
+1121a0  Animal (Chicken)
+1121ac  Animal (Monkey)
+1121b8  Animal (Horse)
+1121c4  Animal (Penguin)
+1121d6  Dryad
+1121e2  Fireball
+1121ea  Slime
+1121f4  Skeleton
+112200  Ghost
+11220a  Elf
+112212  Angel
+112218  Little Devil
+112220  Dragon
+11222a  Demon
+112234  Demon King
+11223a  Mermaid
+112246  Octopus
+11224c  Manticore
+11225a  Giant
+112260  Minotaur
+11226e  Robot
+112278  Raft
+112280  Sailing Ship
+112286  Balloon
+11228c  Airship
+112294  Carriage
+11229a  Minecart
 1123e0 Traveler:
 1123ea Villager:
 1123f4 Castle:
@@ -1758,7 +1758,7 @@
 114d98 Field
 114da6 Town
 114db4 Dungeon
-114dd0 Left
+114dd0  Left
 114dd6 Earth
 114ddc Ruins
 114de2 Ice
@@ -1776,7 +1776,7 @@
 114ed4 Change
 114edc Place
 114ee4 Move
-114f04 Field:
+114f04 Field: 
 114f12 Can
 114f1a Can't
 114f28 Registering the map data...
@@ -1806,45 +1806,45 @@
 115166 Sea Floor
 11516e Canal
 115176 Facility
-11523a Round Room
-115242 Shop (Facing Down)
-115250 Shop (Facing Right)
-11525e Shop (Facing Left)
-11526c Holed Room
-115278 Bedroom
-115286 Crystal Room
-115296 Stepped Room
-1152a6 Rocky Room
-1152b0 Stump Room
-1152be Spring Room
-1152c8 Maze Room
-1152d4 Lava Room
-1152de Magic Circle
-1152e8 Relief
-1152f2 Grave
-1152f8 Stone Coffin
-115300 Monument
-115308 Rooftop
-11530e Altar
-115314 Bookcase
-11531a Ice Pillar Room
-115326 Frozen Spring Room
-115336 Flooded Plaza
-115346 Seaweed Plaza
-115356 Wreckage Plaza
-115366 Coral Plaza
-115374 Canal
-11537a Canal (Dry)
-11538a Flower Plaza
-115394 Great Tree Plaza
-1153a0 Fountain Plaza
-1153aa Armory
-1153b2 Throne Room
-1153bc Ruins
-1153c6 Watchtower
-1153d0 Jail
-1153d6 Dining Hall
-1153dc Inn
+11523a  Round Room
+115242  Shop (Facing Down)
+115250  Shop (Facing Right)
+11525e  Shop (Facing Left)
+11526c  Holed Room
+115278  Bedroom
+115286  Crystal Room
+115296  Stepped Room
+1152a6  Rocky Room
+1152b0  Stump Room
+1152be  Spring Room
+1152c8  Maze Room
+1152d4  Lava Room
+1152de  Magic Circle
+1152e8  Relief
+1152f2  Grave
+1152f8  Stone Coffin
+115300  Monument
+115308  Rooftop
+11530e  Altar
+115314  Bookcase
+11531a  Ice Pillar Room
+115326  Frozen Spring Room
+115336  Flooded Plaza
+115346  Seaweed Plaza
+115356  Wreckage Plaza
+115366  Coral Plaza
+115374  Canal
+11537a  Canal (Dry)
+11538a  Flower Plaza
+115394  Great Tree Plaza
+1153a0  Fountain Plaza
+1153aa  Armory
+1153b2  Throne Room
+1153bc  Ruins
+1153c6  Watchtower
+1153d0  Jail
+1153d6  Dining Hall
+1153dc  Inn
 1158d4 Brick
 1158dc Chalk
 1158e2 Mansion
@@ -1858,110 +1858,110 @@
 11591a White Wall
 115920 Dark Castle
 115928 Ruins
-1159bc House S
-1159c2 House M
-1159c8 House L
-1159ce House Parts
-1159d8 Ruined House S
-1159e2 Ruined House M
-1159ec Ruined House L
-1159f6 Ruined Hse. Parts
-115a04 House
-115a08 Ruined House
-115a10 Chapel S
-115a1a Chapel L
-115a24 Ruined Chapel S
-115a32 Ruined Chapel L
-115a40 Storehouse S
-115a48 Storehouse M
-115a50 Storehouse L
-115a58 Ruined Mansion
-115a60 Storehouse
-115a66 Church S
-115a6e Church L
-115a76 Ruined Church S
-115a82 Ruined Church L
-115a8e Shop
-115a94 Hall
-115a9c Academy
-115aa2 Clock Tower S
-115aac Clock Tower M
-115ab6 Plaza
-115abc Shrine
-115ac4 Main House
-115aca Annex S
-115ad2 Annex M
-115ada Annex L
-115ae2 Side Annex S
-115aec Side Annex M
-115af6 Ruined Main House
-115b00 Ruined Annex S
-115b0c Ruined Annex M
-115b18 Ruined Annex L
-115b24 Ruined Side An. S
-115b32 Ruined Side An. M
-115b40 Tower S
-115b46 Tower M
-115b4c Ruined Tower S
-115b56 Ruined Tower M
-115b60 Wooden S
-115b68 Wooden M
-115b70 Ruined Wooden S
-115b7c Ruined Wooden M
-115b88 Wooden Storehse. S
-115b94 Wooden Storehse. M
-115ba0 Wooden Storehse. L
-115bac Barn S
-115bb6 Barn M
-115bc0 Barn L
-115bd4 Ladder Platform
-115be4 Great Tree
-115bea Hollow Great Tree
-115bf8 Ice House S
-115c02 Ice House M
-115c0c Snow Hut
-115c20 Stilt House S
-115c2a Stilt House M
-115c34 Stilt House L
-115c3e Ruined Stilt S
-115c4c Ruined Stilt M
-115c5a Ruined Stilt L
-115c68 Log House S
-115c76 Log House M
-115c84 Ruined Log House
-115ca4 Trunk House
-115cb0 Tent S
-115cba Tent M
-115cc4 Tent L
-115cce Ruined Tent S
-115cdc Ruined Tent M
-115cea Ruined Tent L
-115cf8 Flea Market S
-115d02 Flea Market M
-115d0c Flea Market L
-115d16 Ruined Market S
-115d24 Ruined Market M
-115d32 Ruined Market L
-115d40 Spring S
-115d46 Spring M
-115d4c Spring L
-115d52 White Wall S
-115d5a White Wall M
-115d62 White Wall L
-115d6a White Wall Parts
-115d76 Lighthouse S
-115d7e Lighthouse M
-115d86 Ruined Plaza
-115d90 Ruined Annex Rt.
-115d9c Ruined Annex Lt.
-115da8 Side Annex L
-115db2 Annex Right
-115dba Annex Left
-115dc2 Tower
-115dc6 Ruined Tower
-115dce Ruined Shop
-115dd8 Dark Hall
-115de6 Ruined Dark Hall
+1159bc  House S
+1159c2  House M
+1159c8  House L
+1159ce  House Parts
+1159d8  Ruined House S
+1159e2  Ruined House M
+1159ec  Ruined House L
+1159f6  Ruined Hse. Parts
+115a04  House
+115a08  Ruined House
+115a10  Chapel S
+115a1a  Chapel L
+115a24  Ruined Chapel S
+115a32  Ruined Chapel L
+115a40  Storehouse S
+115a48  Storehouse M
+115a50  Storehouse L
+115a58  Ruined Mansion
+115a60  Storehouse
+115a66  Church S
+115a6e  Church L
+115a76  Ruined Church S
+115a82  Ruined Church L
+115a8e  Shop
+115a94  Hall
+115a9c  Academy
+115aa2  Clock Tower S
+115aac  Clock Tower M
+115ab6  Plaza
+115abc  Shrine
+115ac4  Main House
+115aca  Annex S
+115ad2  Annex M
+115ada  Annex L
+115ae2  Side Annex S
+115aec  Side Annex M
+115af6  Ruined Main House
+115b00  Ruined Annex S
+115b0c  Ruined Annex M
+115b18  Ruined Annex L
+115b24  Ruined Side An. S
+115b32  Ruined Side An. M
+115b40  Tower S
+115b46  Tower M
+115b4c  Ruined Tower S
+115b56  Ruined Tower M
+115b60  Wooden S
+115b68  Wooden M
+115b70  Ruined Wooden S
+115b7c  Ruined Wooden M
+115b88  Wooden Storehse. S
+115b94  Wooden Storehse. M
+115ba0  Wooden Storehse. L
+115bac  Barn S
+115bb6  Barn M
+115bc0  Barn L
+115bd4  Ladder Platform
+115be4  Great Tree
+115bea  Hollow Great Tree
+115bf8  Ice House S
+115c02  Ice House M
+115c0c  Snow Hut
+115c20  Stilt House S
+115c2a  Stilt House M
+115c34  Stilt House L
+115c3e  Ruined Stilt S
+115c4c  Ruined Stilt M
+115c5a  Ruined Stilt L
+115c68  Log House S
+115c76  Log House M
+115c84  Ruined Log House
+115ca4  Trunk House
+115cb0  Tent S
+115cba  Tent M
+115cc4  Tent L
+115cce  Ruined Tent S
+115cdc  Ruined Tent M
+115cea  Ruined Tent L
+115cf8  Flea Market S
+115d02  Flea Market M
+115d0c  Flea Market L
+115d16  Ruined Market S
+115d24  Ruined Market M
+115d32  Ruined Market L
+115d40  Spring S
+115d46  Spring M
+115d4c  Spring L
+115d52  White Wall S
+115d5a  White Wall M
+115d62  White Wall L
+115d6a  White Wall Parts
+115d76  Lighthouse S
+115d7e  Lighthouse M
+115d86  Ruined Plaza
+115d90  Ruined Annex Rt.
+115d9c  Ruined Annex Lt.
+115da8  Side Annex L
+115db2  Annex Right
+115dba  Annex Left
+115dc2  Tower
+115dc6  Ruined Tower
+115dce  Ruined Shop
+115dd8  Dark Hall
+115de6  Ruined Dark Hall
 # ---- editor: events
 116794 Egg
 11679c Person
@@ -2275,20 +2275,20 @@
 11857e the screen is stopped.
 1185a2 the event is erased.
 1185b8  is set.
-118788 points
+118788  points
 118792  steps
 118796  min.
 11879a  sec.
 1187a6  times
-1187aa  steps
+1187aa  tiles
 1187b4 No Effect
 1187c4 With Effect
 1187dc Back
 1187e2 Front
 1187e8 Left
 1187f0 Right
-118808 All
-118810 Lead
+118808 All 
+118810 Lead 
 118820 Jump
 11882a Spin
 118832 Blink
@@ -2331,10 +2331,11 @@
 118a8e Alphabet
 118a9e Alphabet & Numbers
 118ac0 Item
-118aca Number
+118aca Qty.
 118ad0 Character
 118ade EXP
 118ae6  Heal
+118aee Lose
 118b00 HP
 118b06 MP
 118b14 Poison
@@ -2343,13 +2344,14 @@
 118b4c Effect
 118b58 No
 118b5e Yes
-118b6c Equipment
+118b6c Equip
 118b72 Keep On
 118b7c Remove
 118b8c Class
 118b92 Skill
 118ba0 Scroll Direction
 118bb0 Scroll Amount
+118bbe tiles
 118bc4 Clerk's Face
 118bce Price
 118bd4 Member
@@ -2365,8 +2367,8 @@
 118c78 Steps
 118c8c Character Order
 118ca0 Event
-118cb2 Go
-118cb6 ods
+118cb2 Item
+118cb6  
 118cba Sound
 118cc2 Wait
 118ccc Yes
@@ -2600,101 +2602,101 @@
 119f6a Demon
 119f72 God
 # ---- editor: monster graphics
-119fac Slime A
-119fb8 Slime B
-119fc4 Pot
-119fca Mimic
-119fd4 Rock
-119fd8 Gargoyle
-119fe4 Ant
-119fea Bee
-119ff0 Butterfly
-119ff4 Frog
-119ffc Scorpion
-11a004 Mantis
-11a00e Giant Mushroom
-11a01a Mandragora
-11a028 Treant
-11a032 Bat
-11a040 Cockatrice
-11a04c Harpy
-11a056 Wolf
-11a060 Unicorn
-11a06c Pegasus
-11a076 Gorgon
-11a080 Cerberus
-11a08c Manticore
-11a09a Centaur
-11a0a8 Werewolf
-11a0b4 Bear
-11a0b8 Magic Beast
-11a0be Fish
-11a0c2 Crab
-11a0c8 Shellfish
-11a0cc Jellyfish
-11a0d4 Merman
-11a0de Siren
-11a0ea Octopus
-11a0f0 Shark
-11a0f6 Crocodile
-11a0fc Snake
-11a102 Dinosaur
-11a108 Lizardman
-11a116 Hydra
-11a11e Wyvern
-11a12a Dragon A
-11a136 Dragon B
-11a142 Serpent
-11a14e Boy
-11a156 Girl
-11a15e Hero
-11a164 Magician
-11a16e Priest
-11a174 Soldier
-11a17a Thief
-11a180 Shaman
-11a18c Psychic
-11a196 King
-11a19c Shadow
-11a1a0 Boss
-11a1a6 Henchman
-11a1ac Father
-11a1b6 Mother
-11a1c0 Grandfather
-11a1cc Grandmother
-11a1d8 Ghost
-11a1e2 Zombie
-11a1ea Skeleton
-11a1f6 Mummy
-11a1fe Vampire
-11a20a Reaper
-11a210 Dragon Zombie
-11a220 Fireball
-11a228 Elf
-11a230 Gnome
-11a238 Sylph
-11a240 Ifrit
-11a24c Salamander
-11a25a Goblin
-11a264 Robot
-11a26e Ancient Robot
-11a27c Minotaur
-11a28a Troll
-11a292 Golem
-11a29c Imp
-11a2a4 Little Devil
-11a2ac Succubus
-11a2b8 Demon
-11a2c2 Evil High Priest
-11a2cc Demon King
-11a2d2 Valkyrie
-11a2de Angel
-11a2e4 Queen of Fire
-11a2ee King of Wind
-11a2f6 Maiden of Water
-11a300 King of Earth
-11a30a God
-11a30e Goddess
+119fac  Slime A
+119fb8  Slime B
+119fc4  Pot
+119fca  Mimic
+119fd4  Rock
+119fd8  Gargoyle
+119fe4  Ant
+119fea  Bee
+119ff0  Butterfly
+119ff4  Frog
+119ffc  Scorpion
+11a004  Mantis
+11a00e  Giant Mushroom
+11a01a  Mandragora
+11a028  Treant
+11a032  Bat
+11a040  Cockatrice
+11a04c  Harpy
+11a056  Wolf
+11a060  Unicorn
+11a06c  Pegasus
+11a076  Gorgon
+11a080  Cerberus
+11a08c  Manticore
+11a09a  Centaur
+11a0a8  Werewolf
+11a0b4  Bear
+11a0b8  Magic Beast
+11a0be  Fish
+11a0c2  Crab
+11a0c8  Shellfish
+11a0cc  Jellyfish
+11a0d4  Merman
+11a0de  Siren
+11a0ea  Octopus
+11a0f0  Shark
+11a0f6  Crocodile
+11a0fc  Snake
+11a102  Dinosaur
+11a108  Lizardman
+11a116  Hydra
+11a11e  Wyvern
+11a12a  Dragon A
+11a136  Dragon B
+11a142  Serpent
+11a14e  Boy
+11a156  Girl
+11a15e  Hero
+11a164  Magician
+11a16e  Priest
+11a174  Soldier
+11a17a  Thief
+11a180  Shaman
+11a18c  Psychic
+11a196  King
+11a19c  Shadow
+11a1a0  Boss
+11a1a6  Henchman
+11a1ac  Father
+11a1b6  Mother
+11a1c0  Grandfather
+11a1cc  Grandmother
+11a1d8  Ghost
+11a1e2  Zombie
+11a1ea  Skeleton
+11a1f6  Mummy
+11a1fe  Vampire
+11a20a  Reaper
+11a210  Dragon Zombie
+11a220  Fireball
+11a228  Elf
+11a230  Gnome
+11a238  Sylph
+11a240  Ifrit
+11a24c  Salamander
+11a25a  Goblin
+11a264  Robot
+11a26e  Ancient Robot
+11a27c  Minotaur
+11a28a  Troll
+11a292  Golem
+11a29c  Imp
+11a2a4  Little Devil
+11a2ac  Succubus
+11a2b8  Demon
+11a2c2  Evil High Priest
+11a2cc  Demon King
+11a2d2  Valkyrie
+11a2de  Angel
+11a2e4  Queen of Fire
+11a2ee  King of Wind
+11a2f6  Maiden of Water
+11a300  King of Earth
+11a30a  God
+11a30e  Goddess
 # ---- editor: music and sound effects
 11a4ac =
 11a4d8 Field
@@ -2928,6 +2930,7 @@
 10fe02 ^<7>Can save
 10fe10 ^<6>Saving
 10fe1c ^<7>Saved.
+111f32  None
 
 # default skill element names of a blank project
 0f01e6 Fire
