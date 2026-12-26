@@ -1157,8 +1157,8 @@
 # ---- editor: saving, warnings
 10fc2c You can't learn any more skills!! Pick a skill to forget.
 10fc66 : is it all right to forget it?
-10fc80 Now
-10fc86 =
+10fc80 Now 
+10fc86 
 10fd2c Returning to the Main Menu!!
 10fd4a Save registered data and go back
 10fd6a Go back without saving registered data
@@ -2475,7 +2475,7 @@
 119282 : message
 119290 : cost
 119298 : unit no. 
-11929e =
+11929e 
 1192aa "Change Name": character
 1192cc "Add Items": item
 1192ee "Add Items": number
