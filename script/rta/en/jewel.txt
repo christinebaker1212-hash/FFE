@@ -391,7 +391,7 @@ map220e Altgrinne
 05.01 "This is the sea of trees they\call {1019}."|"But as you can see, a landslide's\blocked the way in."
 05.02 "Whoa! {D91}!\You've got some rare stuff!"|"Come to think of it, the {B10} of\the {B25} in {1014}..."|"...was looking for those!"
 05.03 "Well, the landslide's cleared up,\so I'll go home and sleep..."
-05.04 There's a button on the\pedestal...\|Press it?
+05.04 There's a button on the\pedestal...|Press it?
 06.01 {B01}: Looks like nobody's\here...
 06.02 {B02}: It looks like no one's\here...
 06.03 {B03}: Looks like there's not\a soul here...
@@ -630,7 +630,7 @@ map220e Altgrinne
 13.08 "Next thing you know, they might be\executing us, too..."
 13.09 "This is {1006},\the town below the royal palace."
 13.0a "They say somebody's kidnapped\{+B34} {B02}!"
-13.0d "This is the gate of the royal\palaaace!\|The {B09} is seeing no one!\Begooone!"
+13.0d "This is the gate of the royal\palaaace!|The {B09} is seeing no one!\Begooone!"
 13.0e "Why did the {B09} order Sir\{B21} to slay a dragon...?"|"I mean, are there even such things\as dragons?"|"It's a funny story, if you ask me."
 13.0f "Shhh!\Don't talk to me!"|"This is the home of the family of\the knight {B21}..."|"I'm keeping watch in case that\idiot son of his shows up."
 13.10 "Care for some fine drinks and\a meal?"|"We have soft beds ready for you,\too!"
@@ -638,7 +638,7 @@ map220e Altgrinne
 13.12 "Have you ever heard of the\legendary weapons?"
 13.13 "I see. Then I've nothing more to\tell you."
 13.14 "The most famous one of all must be\the holy lance, Holibad."|"The legendary Saint Yonk is said\to have used it to slay a fiend."|"There's also Tempest, the wind\god's demon blade..."|"...and Gefrieren, the cursed blade\of cruelty. Those are famous, too."
-13.15 "This is the manor of House\Lasagna.\|A noble family that has produced\royal knights for generations..."
+13.15 "This is the manor of House\Lasagna.|A noble family that has produced\royal knights for generations..."
 13.16 "Oh my! Young master!\If it isn't the young master!"|"You're safe!\Welcome home!"
 13.18 "I'm afraid the head of the house,\Master {B21}, is away..."|"...on a long journey."
 13.19 "No matter what anyone says...\|...we believe the young master's\innocent!"
@@ -650,11 +650,11 @@ map220e Altgrinne
 13.1f "Is it true {+B34} {B02}\was kidnapped?"
 13.20 "What?! The one who kidnapped the\{B34} is that Sir {B21}'s son?"
 13.21 "The {B34} gets kidnapped, and\the {B09} doesn't even..."|"...do anything about it?\Isn't that a little strange?"
-13.22 "The noble House Lasagna's had one\disaster after another lately."|"I guess that's what they mean by\\"what goes up must come down.\""
+13.22 "The noble House Lasagna's had one\disaster after another lately."|"I guess that's what they mean by\'what goes up must come down.'"
 13.23 "The {B09}'s been shut up in the\castle, and I haven't seen him..."|"...for ages. It feels like something\bad is going to happen. I'm scared."
 13.24 "I heard a rumor...\|...that somewhere in this world,\there's a flightless bird..."|"...they call a {B14}!"
 13.25 "Look, it's Sir {B21}'s\idiot son..."|"They were going to execute him, so\he got desperate..."|"...and of all people, he kidnapped\the {B34} and ran, they say."|"They should have just hurried up\and executed him."
-13.26 "There were rumors he wasn't really\Sir {B21}'s own child...\|They say he was left on the\doorstep of the manor."
+13.26 "There were rumors he wasn't really\Sir {B21}'s own child...|They say he was left on the\doorstep of the manor."
 13.27 "I came to see the royal palace,\but the mood in town's not good."|"It seems a bit dangerous...\Maybe I should hurry home..."
 13.28 "It's the real {B09}!"
 13.29 "It's the new queen!"
@@ -662,7 +662,7 @@ map220e Altgrinne
 13.2b And so the young man who was\nearly executed, {B01}...|...saved the one he loved, and\saved the world while he was at it.|After that, {B01} and {+B34}\{B02} lived happily...|...ever after. And that's the end\of the tale!
 14.02 "I hear the ship anchored at the\pier is up for sale."
 14.03 "Where'd you come from?\Got any interesting stories?"
-14.04 "If you're going to travel, nothing\beats a ship!\|The land is crawling with\monsters!"
+14.04 "If you're going to travel, nothing\beats a ship!|The land is crawling with\monsters!"
 14.05 "Hey there, young sir!\Tired from your voyage?"|"How about loosening up with some\fine liquor?"
 14.06 "Welcome to {1007},\the city of water!"
 14.07 "Oh, I haven't seen you before.\Are you a traveler?"
@@ -675,7 +675,7 @@ map220e Altgrinne
 14.0e Paulo: Won't somebody buy my\ship from me...?
 14.0f "Let's see... If you want to know\who's the wisest in this town..."|"...that'd be the old twins, Keen\and Gean!"
 14.10 "They say that fellow over there,\Don Paulo, wants to sell a ship."|"If only I had the money, I'd\buy it myself."
-14.11 "The north wind goes whoosh, whoosh!\♪ Winter's coming, coming! ♪"|"It comes blowing through\{1011} Cave! ♪"
+14.11 "The north wind goes whoosh! ♪\Winter's coming, coming! ♪"|"It comes blowing through\{1011} Cave! ♪"
 14.12 "My, what a lovely couple. Do have\your wedding at our church!"
 14.13 "The god of good fortune has no\hair on the back of his head."|"Once he's passed by, it's too late\to turn around and grab him."
 14.14 "According to legend, a lance called\{D19}..."|"...is the strongest weapon\in the world."
@@ -697,7 +697,7 @@ map220e Altgrinne
 14.28 "I'm a pupil of that famous\magician, {B04} the Heat Haze."|"My master was terribly worried\that something dreadful..."|"...is about to happen in this\world."|"I was told to go to {1038} and\make sure the {B23}..."
 14.29 "...is safe, but..."|"Man, I must be amazing to be\given such an important mission!"
 14.2a "{B04} the Heat Haze?\The great master of fire magic?"|"The super-duper famous {B04}?\That {B04}?"
-14.2b "They say those who wish to make a\name as a knight all head north."|"{1011} Cave leads through to the\other side..."|"...and beyond it lies a den of\monsters called the {1015}..."
+14.2b "They say those who wish to make a\name as a knight all head north."|"{1011} Cave leads through to the\other side..."|"...and past it lies a den of\monsters, the {1015}..."
 14.2c "Here we go! Party coming in!"
 14.30 Paulo: Hm...? What's this?|{B01} handed over the\{D96}.|Paulo: Oh! This letter...!
 14.31 Paulo: Mm-hmm...\I see, I see...
@@ -747,7 +747,7 @@ map220e Altgrinne
 15.4d Margarita: The {B09} is dashing\even when he's minding the shop...
 15.55 {B09}: Oh, it's you! You were a\great help the other day.|{B09}: My, running a shop\is quite fun!|{B09}: I shall stay here a while\and do a roaring trade! Wa ha ha!
 15.59 {B10}: If you find any other\wings, bring 'em here!|{B10}: There are five sets of\wings in all. I'm counting on you!|{B10}: All right!\Things are gettin' busy now!
-15.5c "What? You wanna know about the\five sets of wings?"|"That's a famous story about\building {B27}s!"|"Pegasus, chicken, penguin..."|"And there was some weird one\called \"night\" or something."
+15.5c "What? You wanna know about the\five sets of wings?"|"That's a famous story about\building {B27}s!"|"Pegasus, chicken, penguin..."|"And there was some weird one,\'night' or something."
 15.5d "A long, long time ago,\{B10} said it."|"What an {B27} needs is love,\he said. Love!"
 15.5e "That {B09} fellow hasn't got a\clue about business."
 15.5f "Big sis always plays with the\{B09}..."|"...and never ever plays with me!\That's so boring!"
@@ -767,7 +767,7 @@ map220e Altgrinne
 15.6f {B10}: Oh! You brought 'em!\{D92}, huh?|{B10}: Good, good!\Keep collectin' 'em like that!
 15.70 "Huh? The {D101}?\|Ga ha ha ha!\That chicken's a king?"|"Wa ha ha ha!\What are you talkin' about?"
 15.71 {B10}: Whoa! You brought 'em!\Now we've got 'em all!|{B10}: Huh? There's only four?\|{B10}: You numbskull!\We've already got 'em all!
-15.72 {B10}: The last ones are the\wings of love!|{B10}: I dunno who it is you're\smitten with, but behind you...|{B10}: ...I can see a splendid\pair of wings of love...|{B10}: ...that yearn for your\sweetheart! Gah! Look what you made me say!
+15.72 {B10}: The last ones are the\wings of love!|{B10}: I dunno who it is you're\smitten with, but behind you...|{B10}: ...I can see a splendid\pair of wings of love...|{B10}: ...that yearn for your\girl! Gah! What are you makin' me say?!
 15.73 {B10}: All right, you lot!\First big job in ages!|{B10}: Follow me, all of ya!
 15.74 "Yes, Boss!"
 15.75 {B10}: Phew... It's finished!\The {B27}'s out front.|{B10}: Since you showed me such\splendid wings of love...|{B10}: ...that {B27}'s a present\for you and your girl!
@@ -791,7 +791,7 @@ map220e Altgrinne
 16.05 "Are you a traveler? Then I'll tell\you something good."|"In a place called {1021} lives\an amazing magician!"
 16.08 "Man, this tavern is just full of\cute girls!"
 16.0a "The wings of a flightless bird...\|...are filled with its longing for\the sky!"
-16.0b "A monkey built a bridge? Who'd\believe a cock-and-bull story\like that?"|"Still, thanks to that, I got to\see my brother."|"Here's a little something to say\thanks. Go on, take it."|Got the <{D76}>!
+16.0b "A monkey built a bridge?\Who'd believe a yarn like that?"|"Still, thanks to that, I got to\see my brother."|"Here's a little something to say\thanks. Go on, take it."|Got the <{D76}>!
 16.0c "Thanks!\You were a big help."
 16.0d "I couldn't believe my eyes!\A monkey, building a bridge!"
 16.0e "Go south through the sea of trees\and you'll reach {1020}."|"There's said to be a tower-like\ruin at the edge of town."
@@ -823,7 +823,7 @@ map220e Altgrinne
 17.25 "We are grateful, sir! Grateful!\|Now the {1031}\will be at peace, sir!"
 17.28 "To think the {B09} is missing...\Where in the world could he be...?"
 17.29 "Ahh, what a relief! I'm so glad\the {B09} is safe!"
-17.30 Please do not\feed the {B18}s.\^- The Priest
+17.30 Please do not feed the {B18}s.\^- The Priest
 17.35 {B11}: If you're lucky, he'll\build a bridge...|{B11}: ...to the place you want to\go, so why not give it a try?
 18.01 "Cluck...\Cluck-a-buuuck!"
 18.02 Man: {+B17} {+B16}
@@ -853,7 +853,7 @@ map220e Altgrinne
 18.20 "They say you need a holy weapon to\defeat the {B19}."
 18.21 "Grandpaaa!\Oh, Grandpaaa!"|"That's funny... Maybe he's in the\stable again?"
 18.22 Ten: ...Hm? Are you folks\looking for a ship?
-18.23 Ten: I've got a little brother who\lives in the town of {1007}...|Ten: ...and he's been saying for\years he wants to sell his ship.|Ten: I've put in a good word for\you in this letter.|Ten: Take it with you and show it\to a man named Paulo. Yes, show it\to him.
+18.23 Ten: I've got a little brother who\lives in the town of {1007}...|Ten: ...and he's been saying for\years he wants to sell his ship.|Ten: I've put in a good word for\you in this letter.|Ten: Take it and show it to a man\called Paulo. Yes, show it to him.
 18.27 Ten: When you get to {1007},\say hello to my brother for me.
 18.28 "My head hurts for some reason.\I don't feel like working."
 18.2c "Oh, looks like you found a ship\all right."
@@ -876,7 +876,7 @@ map220e Altgrinne
 19.05 "At this church, we do more than\raise the dead."|"We also take reservations\for weddings."|"Be sure to reserve early!"
 19.06 "They say that two people who\exchange vows..."|"...in this great cathedral will be\joined forever!"|"How romantic!"
 19.07 "I bet the wings of flightless\birds..."|"...are filled with their longing\for the sky!"
-19.0b "They say that across the sea,\there's a village of flightless\birds."
+19.0b "They say that across the sea,\lies a village of flightless birds."
 20.01 "They say there's a ghost in this\village!"|"But it just won't show itself\to me."
 21.01 "Eeeeek!!\I'm scaaared!"|"This is the town of {1025}!"
 21.03 "That old castle towering to the\north is the monster's lair!"
@@ -1016,7 +1016,7 @@ map220e Altgrinne
 26.1c "Then go! Go at once!\Off you go!"|"The {D97}!\Pret-ty please!"
 26.1e "Keep quiet in here!"
 26.1f "You never learn, do ya, old man?!\Back again?!"
-26.20 "He's not \"old man\"!\He's the {B09}!"
+26.20 "He's not 'old man'!\He's the {B09}!"
 26.21 "Wa ha ha ha! Oh, right!\He's the {B09}! Wa ha ha ha!"
 26.22 "At ease, everyone.\Make yourselves comfortable."
 26.23 "Ah ha ha ha!\|Man, this geezer cracks me up!"
@@ -1024,7 +1024,7 @@ map220e Altgrinne
 26.25 {B06}: Don't leave me out,\big bro!
 26.26 "Whoa, hey! You guys!\|Don't tell me you really believe\that geezer's nonsense!"
 26.27 {B03}: You're in the way.\Move, would you?
-26.28 "...It was probably magic.\|Magic turned me into this, and I\found myself outside the palace."|"But if you could sneak into the\royal palace..."|"...and bring back the\{D97}..."|"...from the Tower of Sonne..."
+26.28 "...It was magic, I think. It turned\me into this, outside the palace."|"But if you could sneak into the\royal palace..."|"...and bring back the\{D97}..."|"...from the Tower of Sonne..."
 26.29 "...its magic would surely return\me to my true form."
 26.2a {B07}: The Tower of Sonne?
 26.2b {B03}: The {D97}?

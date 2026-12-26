@@ -5,19 +5,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from table import MAP, REV
 SHA1 = 'bb8781959c82e58963b40263061d4a3155f6e880'
 # (low, high, group).  0x12d168-0x134b8c is the kana -> kanji dictionary of the name editor and stays Japanese.
-RANGES = [(0x0fc656, 0x0fe99c, 'narration'), (0x0fe99c, 0x0fead2, 'tutorial'), (0x0ffaac, 0x103800, 'chatter'), (0x103dd4, 0x103e74, 'field'),
+RANGES = [(0x0fc658, 0x0fe99c, 'narration'), (0x0fe99c, 0x0fead2, 'tutorial'), (0x0ffaac, 0x103800, 'chatter'), (0x103dc0, 0x103ea4, 'field'), (0x10442c, 0x104438, 'field'), (0x104684, 0x1046ae, 'church'),
           (0x1046ae, 0x104894, 'church'), (0x104930, 0x104a34, 'inn'), (0x104a7a, 0x104d7e, 'shop'), (0x10a9bc, 0x10ad80, 'staff'), (0x10e076, 0x10f5a4, 'objects'),
-          (0x10f6b0, 0x10f9c0, 'startup'), (0x10fc60, 0x10fc88, 'editor'), (0x10fd4a, 0x10fd98, 'editor'), (0x1104b0, 0x1105f2, 'cable'), (0x1106b0, 0x1107ee, 'options'),
-          (0x110900, 0x11090e, 'play'), (0x110970, 0x11097c, 'play'), (0x110a10, 0x110a1c, 'play'), (0x110a80, 0x110b2c, 'play'), (0x110c00, 0x110ca4, 'play'), (0x110d40, 0x110f4c, 'play'),
-          (0x110f7c, 0x1110c0, 'options'), (0x1110dc, 0x111226, 'options'), (0x111254, 0x11139c, 'cable'), (0x111418, 0x1114f0, 'play'),
+          (0x10f5f0, 0x10f9c0, 'startup'), (0x10fc2c, 0x10fc88, 'editor'), (0x10fd2c, 0x10fd98, 'editor'), (0x1104a0, 0x1105f2, 'cable'), (0x1106a4, 0x1107ee, 'options'),
+          (0x110900, 0x11090e, 'play'), (0x110970, 0x11097c, 'play'), (0x110a10, 0x110a1c, 'play'), (0x110a70, 0x110b2c, 'play'), (0x110be8, 0x110ca4, 'play'), (0x110d28, 0x110f4c, 'play'),
+          (0x110f78, 0x1110c0, 'options'), (0x1110dc, 0x111226, 'options'), (0x11124c, 0x11139c, 'cable'), (0x1113ec, 0x1114f0, 'play'),
           (0x111550, 0x1116a0, 'main'), (0x111b04, 0x11a500, 'editor'), (0x11a500, 0x11b780, 'editor'), (0x1260f0, 0x126454, 'backgrounds'),
           (0x129500, 0x129540, 'battle'), (0x1296d0, 0x129d78, 'effects'), (0x129f40, 0x129f80, 'battle'), (0x12a118, 0x12a3b8, 'battle'), (0x12a440, 0x12a4c4, 'battle'),
-          (0x12a5e6, 0x12a620, 'field'), (0x12a710, 0x12a97c, 'field'), (0x12aa10, 0x12aef4, 'field'), (0x12b174, 0x12b260, 'field'), (0x12b3dc, 0x12b908, 'field'),
-          (0x12bb00, 0x12bbf0, 'field'), (0x12c3d6, 0x12c404, 'save'), (0x12c460, 0x12c474, 'save'), (0x135780, 0x1359f0, 'editor'), (0x135a90, 0x135fe4, 'main')]
+          (0x12a5dc, 0x12a620, 'field'), (0x12a710, 0x12a97c, 'field'), (0x12aa10, 0x12aef4, 'field'), (0x12b160, 0x12b260, 'field'), (0x12b3dc, 0x12b908, 'field'),
+          (0x12baec, 0x12bbf0, 'field'), (0x12bc0c, 0x12bc16, 'field'), (0x12bd98, 0x12bda2, 'field'), (0x12be30, 0x12be3a, 'field'), (0x12bedc, 0x12bee6, 'field'), (0x12bf88, 0x12bf92, 'field'), (0x12c038, 0x12c042, 'field'), (0x12c3c0, 0x12c404, 'save'), (0x12c44c, 0x12c474, 'save'), (0x135780, 0x1359f0, 'editor'), (0x135a90, 0x135fe4, 'main')]
 SKIP = {0x10e05c}
 NOISE = set('‼倍培斧穀よ嬢飲亜哀')
 # runs of cells with no terminators between the fields: address -> field lengths
-FIELDS = {0x104930: (2, 3), 0x104a7a: (2, 3, 2, 2, 3, 2, 3)}
+FIELDS = {0x104930: (2, 3), 0x104a7a: (2, 3, 2, 2, 3, 2, 3), 0x10442c: (2, 3), 0x104684: (6, 7, 2, 2, 3)}
 
 def main(rom):
     R = open(rom, 'rb').read(); assert hashlib.sha1(R).hexdigest() == SHA1, 'not the untouched Japanese ROM'
@@ -39,7 +39,7 @@ def main(rom):
         while o < hi:
             if u(o) == 0: o += 2; continue
             s = o
-            while u(o) and o < hi: o += 2
+            while u(o): o += 2
             e = o
             while u(e) == 0 and e < hi: e += 2
             # pointer tables in front of a string: skip pairs whose high half is 0x0810-0x0813
@@ -54,7 +54,7 @@ def main(rom):
                     p = a
                     for k in FIELDS[a]: add(p, k, grp, k); p += 2 * k
                     if p < b: add(p, (b - p) // 2, grp, (b - p) // 2)
-                else: add(a, (b - a) // 2, grp, (b - a) // 2 if b != o else (e - a) // 2 - 1)
+                else: add(a, (b - a) // 2, grp, (b - a) // 2 if b != o else max((b - a) // 2, (e - a) // 2 - 1))
     return R, out
 
 def merge(path, rows):

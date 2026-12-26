@@ -4,7 +4,9 @@ typedef unsigned char u8; typedef unsigned short u16; typedef unsigned int u32; 
 
 /* ---- tables written by build.py ---- */
 extern const u32 STR_OFF[];            /* offsets into STR_DATA by string id */
-extern const u8  STR_DATA[];           /* ASCII, 0x0a = new line, 0x0b-0x10 + n = name code, 0 = end */
+extern const u8  STR_DATA[];           /* ASCII, 0x0a = new line, 0x0b-0x10 + n = name code, 0 = end;
+                                          2 = capitalise what follows, 3 = next name in capitals, 4 = centre this line;
+                                          { | } = heart, note, spade */
 extern const u8  FONT_ADV[2][96];
 extern const u8  FONT_ROW[2][96][12];
 extern const u32 NIB[256];             /* 8 pixels -> 8 nibbles of 0xf */
@@ -32,19 +34,34 @@ int tok(const u16 *s, int *n) {
     while (s[*n] == FILL1 || s[*n] == FILL2) ++*n;
     return id;
 }
-static inline const u8 *str(int id) { return STR_DATA + STR_OFF[id]; }
+#define DYN     ((u8*)0x02011b38)       /* 0x400 bytes taken from the start of the heap (literal at 0x080eb6f8) */
+#define DYNID   16383
+static inline const u8 *str(int id) { return id == DYNID ? DYN : STR_DATA + STR_OFF[id]; }
+/* length of the item at t: letter, name code (kind, number) or raw glyph (1, high, low) */
+static inline int step(int c) { return c == 1 ? 3 : c >= 0x0b && c <= 0x10 ? 2 : 1; }
 static inline int ascii(int c) {       /* JP glyph codes that have an English-font shape */
     if (c >= '0' && c <= '9') return c;
     if (c >= 'A' && c <= 'Z') return c;
     if (c >= 'a' && c <= 'z') return c;
-    switch (c) { case 0x20: case '!': case '%': case '+': case ',': case '-': case '.': case ':': case '?': return c; case 0x40: return '~'; }
+    switch (c) { case 0x20: case '!': case '%': case '+': case ',': case '-': case '.': case ':': case '?': return c; case 0x40: return '~';
+        case 0x833: return '('; case 0x834: return ')'; case 0x837: return '='; case 0x842: return '<'; case 0x843: return '>'; case 0x846: return '$';
+        case 0x847: return '{'; case 0x848: return '}'; case 0x84a: return '|'; case 0x858: return '\''; case 0x85a: return '/'; }
     return 0;
 }
 
-struct pen { u32 *dst; int x, max; u32 fg; int shift, f, only; };  /* dst 0 = measure only */
+static int typed(int c) {              /* and back: the glyph code a player could type */
+    switch (c) { case '~': return 0x40; case '(': case '[': return 0x833; case ')': case ']': return 0x834; case '=': return 0x837;
+        case '<': return 0x842; case '>': return 0x843; case '$': return 0x846; case '{': return 0x847; case '}': return 0x848; case '|': return 0x84a;
+        case '\'': case '"': return 0x858; case '/': return 0x85a; case ';': return ','; case '&': return '+'; case '*': return 0x2a; }
+    return c;
+}
+struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; };  /* dst 0 = measure only */
 
 static void put_en(struct pen *p, int ch) {
-    int i = ch - 0x20;
+    int i;
+    if (p->cap) { if (ch >= 'a' && ch <= 'z') ch -= 32; if (p->cap == 1) p->cap = 0; }
+    i = ch - 0x20;
+    if (p->rec) *p->rec++ = ch;
     if (p->dst && ch != ' ' && p->x < p->max && p->x > -8) {
         const u8 *r = FONT_ROW[p->f][i]; int x = p->x, y;
         for (y = 2; y < 14; y++) {
@@ -61,10 +78,11 @@ static void put_en(struct pen *p, int ch) {
     p->x += FONT_ADV[p->f][i];
 }
 static void put_jp(struct pen *p, int c) {
+    if (p->rec) { *p->rec++ = 1; *p->rec++ = 128 | c >> 7; *p->rec++ = 128 | (c & 127); }
     if (p->dst && c != 0x20 && p->x < p->max && p->x > -8) {
         const u32 *g = JPFONT + (c >> 1) * 12, *k = JPMASK + (c >> 2) * 12; int x = p->x, y, cx = x < 0 ? 0 : x, s = (cx & 7) * 4;
         for (y = 2; y < 14; y++) {
-            u32 v = ((*g++ >> (2 * (c & 1))) & 0x33333333) << p->shift, m = ((*k++ >> (c & 3)) & 0x11111111) * 15, *d = p->dst + (cx >> 3) * 16 + y;
+            u32 v = ((*g++ >> (2 * (c & 1))) & 0x33333333) << p->shift, m = ((~*k++ >> (c & 3)) & 0x11111111) * 15, *d = p->dst + (cx >> 3) * 16 + y;
             if (x < 0) { v >>= -x * 4; m >>= -x * 4; }
             *d = (*d & ~(m << s)) | (v << s);
             if (s && (cx >> 3) * 8 + 8 < p->max) { d += 16; *d = (*d & ~(m >> (32 - s))) | (v >> (32 - s)); }
@@ -74,6 +92,7 @@ static void put_jp(struct pen *p, int c) {
 }
 
 static void units(struct pen *p, const u16 *s, int len, int en);
+static void template(struct pen *p, const u16 *s, int len, const u8 *t);
 /* the name a control code stands for, as glyph codes / tokens */
 static void getname(u16 *b, int kind, int n) {
     int i; for (i = 0; i < 20; i++) b[i] = 0;
@@ -89,8 +108,42 @@ static void getname(u16 *b, int kind, int n) {
 static void line(struct pen *p, const u8 *t) {
     int c;
     while ((c = *t++) && c != 0x0a) {
-        if (c >= 0x0b && c <= 0x10) { u16 b[20]; getname(b, c, *t++); units(p, b, 18, 1); }
+        if (c >= 0x0b && c <= 0x10) { u16 b[20]; getname(b, c, *t++); units(p, b, 18, 1); if (p->cap != 1) p->cap = 0; }
+        else if (c == 1) { put_jp(p, (t[0] & 127) << 7 | (t[1] & 127)); t += 2; }
+        else if (c == 2 || c == 3) p->cap = c - 1;
+        else if (c == 4) {
+            struct pen q = *p; q.dst = 0; q.rec = 0; q.x = 0; line(&q, t); p->x += (128 - q.x + 1) >> 1;
+        }
         else put_en(p, c);
+    }
+}
+/* A string put together from pieces, one of which is an English pattern (first byte 5): the pattern is drawn, with
+ * 6 'k' = the k-th other piece ('L' = the last), 7 = the first number, 8 = the second number, 9 = the third. */
+static int piece(const u16 *s, int len, int i, int *num) {      /* end of the piece at i */
+    int n, j = i;
+    if (tok(s + i, &n) >= 0) { *num = 0; return i + n; }
+    *num = 1;
+    while (j < len && s[j] && tok(s + j, &n) < 0) { if (s[j] != 0x20 && (s[j] < '0' || s[j] > '9')) *num = 0; j++; }
+    return j;
+}
+static void template(struct pen *p, const u16 *s, int len, const u8 *t) {
+    int c;
+    for (; (c = *t); t++) {
+        int want, i, e, num, k = 0, last = -1, lend = 0;
+        if (c < 6 || c > 9) {
+            if (c == 1) { put_jp(p, (t[1] & 127) << 7 | (t[2] & 127)); t += 2; } else if (c == 2) p->cap = 1; else put_en(p, c);
+            continue;
+        }
+        want = c == 6 ? *++t : c - 7 + '1';
+        for (i = 0; i < len && s[i]; i = e) {
+            int id = tok(s + i, &num); if (id >= 0 && *str(id) == 5) { e = i + num; continue; }
+            e = piece(s, len, i, &num);
+            if ((c != 6) == num) { k++; last = i; lend = e; if (k == want - '0') break; }
+        }
+        if (last >= 0 && (k == want - '0' || want == 'L')) {
+            if (num && c != 6) { while (last < lend && s[last] == 0x20) last++; }
+            units(p, s + last, lend - last, 1);
+        }
     }
 }
 static void units(struct pen *p, const u16 *s, int len, int en) {
@@ -99,13 +152,14 @@ static void units(struct pen *p, const u16 *s, int len, int en) {
         int id = tok(s + i, &n);
         if (id >= 0) {
             const u8 *t = str(id); int c;
-            for (;;) { line(p, t); while ((c = *t) && c != 0x0a) t += (c >= 0x0b && c <= 0x10) ? 2 : 1; if (!c) break; t++; put_en(p, ' '); }
+            if (*t == 5) { template(p, s, len, t + 1); return; }
+            for (;;) { line(p, t); while ((c = *t) && c != 0x0a) t += step(c); if (!c) break; t++; put_en(p, ' '); }
             i += n;
         } else { int a = en ? ascii(s[i]) : 0; if (a) put_en(p, a); else put_jp(p, s[i]); i++; }
     }
 }
 static const u8 *nthline(const u8 *t, int k) {
-    while (k > 0 && *t) { int c = *t++; if (c == 0x0a) k--; else if (c >= 0x0b && c <= 0x10) t++; }
+    while (k > 0 && *t) { int c = *t; if (c == 0x0a) k--; t += step(c); }
     return t;
 }
 static void bgfill(u32 *dst, int len, int bg) {
@@ -127,7 +181,7 @@ void draw(u32 *dst, const u16 *s, u32 len_, u32 bg_, u32 fg_) {
     struct pen p; u32 fg = 0x22222222u << shift;
     bgfill(dst, len, bg);
     for (i = 0; i < len && s[i]; i++) { if (ISCELL(s[i])) { has = 2; break; } if (tok(s + i, &n) >= 0) { has = 1; break; } }
-    p.fg = fg; p.shift = shift; p.f = 0;
+    p.fg = fg; p.shift = shift; p.f = 0; p.cap = 0; p.rec = 0;
     if (has == 1) {
         p.dst = 0; p.x = 0; units(&p, s, len, 1);
         if (p.x - 1 > len * 8) {
@@ -160,9 +214,9 @@ int cells(u16 *dst, int id, int room) {
     const u8 *t = str(id); int l = 0, n = 0;
     for (;;) {
         struct pen p; int k, c; const u8 *e = t;
-        p.dst = 0; p.x = 0; p.f = 0; line(&p, t);
+        p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = 0; line(&p, t);
         if (p.x - 1 > 128) { p.f = 1; p.x = 0; line(&p, t); }
-        while ((c = *e) && c != 0x0a) e += (c >= 0x0b && c <= 0x10) ? 2 : 1;
+        while ((c = *e) && c != 0x0a) e += step(c);
         k = (p.x - 1 + 7) >> 3; if (p.x <= 0) k = 0; else if (k < 2) k = 2; if (k > 16) k = 16;
         for (c = 0; c < k && n < room; c++) dst[n++] = 0x4000 | l << 11 | c << 7 | ((c & 1) ? id >> 7 : id & 127);
         l++;
@@ -182,7 +236,9 @@ int letters(u16 *dst, const u16 *s, int room) {
         while ((c = *t) && k < room) {
             t++;
             if (c >= 0x0b && c <= 0x10) c = c << 8 | *t++;
-            else if (c == '~') c = 0x40; else if (c == '\'') c = 0xe8; 
+            else if (c == 1) { c = (t[0] & 127) << 7 | (t[1] & 127); t += 2; }
+            else if (c >= 2 && c <= 4) continue;
+            else c = typed(c);
             dst[k++] = c;
         }
         i += n;
@@ -201,7 +257,7 @@ int expand(const u16 *src, u16 *dst, u8 *ctx) {
         if (c >= 0xb00 && c < 0x1100) {
             u16 b[20], e[20]; int j; getname(b, c >> 8, c & 255); letters(e, b, 18);
             if (!b[0]) continue;
-            for (j = 0; e[j] && j < 9; j++) {
+            for (j = 0; e[j]; j++) {
                 dst[k++] = e[j]; if (k == 128) return ln;
                 if (++col > 15) { col = 0; if (++ln > 7) return 7; }
             }
@@ -212,4 +268,47 @@ int expand(const u16 *src, u16 *dst, u8 *ctx) {
         else if (++col > 15) { col = 0; if (++ln > 7) return 7; }
     }
     return ln;
+}
+
+/* Text the game has put together in a message box buffer: names, numbers and ROM strings, one after another.
+ * If any of it is ours, write it out as one English text (DYN), wrap it and lay it out as cells. */
+#define ISTEXT(c) (!ISCELL(c))
+static int wide(const u8 *a, const u8 *b, int f) {
+    int x = 0; while (a < b) { if (*a == 1) x += 8; else if (*a >= 0x20) x += FONT_ADV[f][*a - 0x20]; a += step(*a); } return x - 1;
+}
+void finish(u16 *b) {
+    int i, n, has = 0, first = -1; struct pen p; u8 *o, *t, *w;
+    if ((u32)b >> 24 != 2 && (u32)b >> 24 != 3) return;
+    for (i = 0; i < 128 && b[i]; i++) {
+        if (ISCELL(b[i])) return;
+        if ((n = tok(b + i, &has)) >= 0) { if (!i && !b[has]) { first = n; i += has; break; } first = -2; break; }
+    }
+    if (first == -1) return;
+    if (first >= 0 && *str(first) != 5) { for (i = 0; i < 128; i++) b[i] = 0; cells(b, first, 127); return; }
+    /* 1. write it out; a line break in a piece stays one */
+    p.dst = 0; p.x = 0; p.f = 0; p.cap = 0; p.rec = DYN; p.max = 0; p.fg = 0; p.shift = 0;
+    for (i = 0; i < 128 && b[i]; ) {
+        int id = tok(b + i, &n);
+        if (id >= 0) {
+            const u8 *s = str(id);
+            if (*s == 5) { p.rec = DYN; template(&p, b, 128, s + 1); break; }
+            for (;;) { int c; line(&p, s); while ((c = *s) && c != 0x0a) s += step(c); if (!c) break; s++; *p.rec++ = 0x0a; }
+            i += n;
+        } else { int a = ascii(b[i]); if (b[i] == 0x0a) *p.rec++ = 0x0a; else if (a) put_en(&p, a); else put_jp(&p, b[i]); i++; }
+        if (p.rec > DYN + 0x300) break;
+    }
+    *p.rec = 0;
+    /* 2. wrap at spaces */
+    for (o = DYN, w = 0, t = DYN; ; ) {
+        int c = *t;
+        if (c == 0 || c == 0x0a || c == ' ') {
+            if (w && wide(o, t, 0) > 128) { *w = 0x0a; o = w + 1; w = 0; }
+            if (c == ' ') w = t;
+            if (c == 0x0a) { o = t + 1; w = 0; }
+            if (!c) break;
+        }
+        t += step(c);
+    }
+    for (i = 0; i < 128; i++) b[i] = 0;
+    cells(b, DYNID, 127);
 }

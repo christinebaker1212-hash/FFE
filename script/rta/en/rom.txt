@@ -1,0 +1,354 @@
+# English for the strings in the ROM (script/rta/rom.json); a line also covers every other string with the same Japanese.
+# "=" keeps the original (letters or symbols only).   \ line break   | next page of a message box   ^ centred line
+# --- tutorial narration ---
+0fc658 Nice to meet you! I'm Switch,\of the Tool Five!|In the tutorial that's about to start, we, the Tool Five...|...are going to teach you how to make a game!
+0fc6f8 Saw: If you find us in the game, come and talk to us, okay?|In the tutorial, you'll be making a game together with us! ♥
+0fc776 Hammer: So you can't wait to make your own game!!|Then first reset, and go to "Make Data".|Press START for "Clear Data", pick "All Clear"...|...and wipe out the tutorial data!
+0fc844 Watt: In "Make a Game", hold R while you walk...|...to pass through obstacles.|You can also start and end a battle test with SELECT.|Please put these to good use in making your game.
+0fc8fe Takt: Oh, and even if you lose a battle, you can go on from there!|Whoops! The tutorial is about to start!|See you out there on your adventure! ♪
+0fc99e Switch: Press A where there's nothing during Test Play...|...and you can place any picture you like on the map!|Press R to choose from pictures of people, not just things.|Go on, put one wherever you want!
+0fca7a Switch: The people and happenings in a game are called events.|Let's make a "person", the most basic kind of event.|First, press START to switch to Create Mode!
+0fcb3c Switch: See all those different marks on the screen?|Those are the "events" I just told you about.|Press A where there's no event to make a new one!|Go ahead, try pressing A!
+0fcc0a Switch: The two kinds of event you'll use most...|...are person events and object events.|Person events make all the people who aren't characters.|To make one, pick the person mark from the icons in the window.
+0fcce6 Switch: This is the data for a person event.|The blank at top left is where the person's graphic goes.|Next to it is how the person moves.|Let's set the graphic first.
+0fcd86 Switch: This is the list of graphics.|You can choose which way the person faces, too.|Once you've picked a graphic, press B to go back to Test Play.
+0fce1c Switch: Now you've placed a person event.|But as it is, talking to them won't get you any answer.|Next, let's make this event talk.|Press START to switch to Create Mode!
+0fcee0 Switch: Now put the cursor on your person event and press A!|You'll see "Make", "Copy", "Move", and "Delete".|Pick "Make" from those.
+0fcf8e Switch: Next, we'll make what the event does.|Choose "Event Contents" at the bottom!
+0fcfe2 Switch: This is where you set what the event does!|Let's set it up so that the person talks.|First, press A.
+0fd066 Switch: A person event can do lots of things...|...but this time, let's choose "Message", at the very top!
+0fd0c8 Switch: Messages can be "Normal", for this map only...|...or "Frequent", for use anywhere. Choose "Normal" this time.|Next, you'll see a list of messages.|Pick the icon at top left, and try making a new message.
+0fd1b2 Switch: This is the message settings screen!|For "Face" on the left, choose the graphic you gave the event.|Then make the event's message with "Text".
+0fd25e Switch: Here you choose letters to make up a message.|At the end, press B and choose "Register and End"!|Then set your message in the Event Contents...|...and go back to Test Play!
+0fd328 Switch: And that's a talking person event, all done!|Last of all, I'll teach you how to save your data!|Switch to Create Mode and press A...|...then pick the icon at the very bottom of the left window.
+0fd406 Switch: To save, choose "Save Registered Data" on this screen!|When I'm done explaining, go ahead and save!
+0fd47e Switch: This message is used in the game, so don't change it!|Make a new one instead!
+0fd4ea Hammer: Hey! Looks like your game's coming along nicely!|Let's leave events for now and learn about the other game data!|I'll explain while we make a weapon for {B03}!|All right, it's our good old friend, Create Mode!
+0fd5d6 Hammer: Press A where there's nothing!
+0fd612 Hammer: Choose the Party Menu, at the top on the left.
+0fd64e Hammer: In the Party Menu, you can swap party members...|...or change where Test Play is.|You can make new data from each of the items here, too!|This time, choose "Items" at the bottom of the screen!
+0fd726 Hammer: Every item in the game shows up here.|You can change how many you have of the items already registered.|Now, to make a new item, choose the button at top left!
+0fd7e0 Hammer: This is the Item screen. For a weapon...|...choose a weapon for both "Type" and "Icon"!|Set "Type" to a weapon, and you can set its power and who equips it!|When you've made your weapon, switch to Test Play.
+0fd8ce Hammer: An item's name can be up to 8 letters long.|When you're done with the name, choose the item's "Type"!
+0fd95a Hammer: To make a weapon, press button 2 on the left...|...and choose "Weapon". That's your item, all done!|Last, pick your weapon on the Items screen and turn 0 into 1...|...to add it to your bag! Equip it in Test Play!
+0fda4a Hammer: To add an item you made to the party's bag...|...just raise its number in "Items" on the menu.|Once you're back in Test Play, have {B03} equip it right away!
+0fdafe Watt: The event where {B03} leaves began by itself just now, didn't it?|There is a little knack to making an event like that.|In this tutorial, I shall explain events that start by themselves.|Please go to Create Mode.
+0fdbe8 Watt: This time, I'll use {B03}'s event as an example...|...and give a tutorial of explanations only.|Please choose the person event at the town entrance with A.
+0fdc7e Watt: To make an event that starts by itself...|...set the event's "Start Type" to "Auto Start".|You will also need a setting that stops the Auto Start.|Now, go to Event Contents, at the bottom of the screen.
+0fdd62 Watt: To end an Auto Start, first make an empty page...|...whose condition is the switch set at the end of the Auto Start.|In this event, page 2 is the empty page that stops page 1.|Now, let us go back to Test Play.
+0fde56 Watt: Unlike the other start types, with Auto Start...|...the same event may repeat over and over if you aren't careful.|If that happens, press START and SELECT together.|After a moment, it will switch to Create Mode by itself.
+0fdf4c Saw: The guild door won't open?|Then you can't get your membership card, or go on your errand!|Let's fix the door to open after you talk to the plaza's gatekeeper! ♥|Now, press START to switch to Create Mode, okay?
+0fe034 Saw: By adding pages to an event...|...you can switch its graphic and contents!|Choose the tall "!" event at the guild entrance...|...and pick "Make", just like with a person event.
+0fe110 Saw: This is the door's event. The numbers on the left are pages!|A single event can have lots of different contents.|Those are what we call pages!|Try choosing the round icon under the numbers with A! ♥
+0fe1ee Saw: When you press this icon, you can edit pages!|This time, choose "Add Page", at the very top.|The new page has "Conditions for This Page"...|...so change pages, and choose condition "1".
+0fe2c2 Saw: On page 2 of an event, you can set something page 1 doesn't have...|..."Conditions for This Page"!|Let's make a page for after you talk to the gatekeeper!|Try choosing the icon part of page condition "1".
+0fe38e Saw: There are lots of conditions, but this time it's "Switch Is ON"!|We won't know the switch number without the gatekeeper's event...|...so choose "Switch Is ON", then go back to Test Play!
+0fe448 Now, let's pick up where we left off!|In Create Mode, choose the gatekeeper's event...|...and look at page 1!
+0fe4b4 Saw: Choose the Event Contents of page 1 here!
+0fe4ea Saw: Page 1 is for the first time you talk to the gatekeeper.|It turns switch number 12 ON at the very start.|So all you need is to use that as the door event's condition!|Now, go all the way back to the guild door again! ♥
+0fe5b6 Saw: I know all this back and forth is confusing, but we're nearly there!|Switch to Create Mode, and choose the door event from before.|Then choose the window next to page 2's condition!
+0fe666 Saw: I'll go on ahead, near the gatekeeper!|Talk to me when you want me to go on explaining!
+0fe6d0 Saw: Change the condition switch on page 2 from number 1 to 12...|...and take away the door graphic...|...and that's your door that opens after you talk to him, all done!|Check in Test Play that the door is open, okay?
+0fe7a0 Takt: Last of all, I'll explain the game's "Title"! ♪|You can set the title with "Title", in "Make Data"! ♪
+0fe822 Nearly all the data in a game can be made in "Make a Game"!|The one thing you can't make there is the title screen!|So when you make a game, make the title first of all! ♪|Okay, over to Switch!
+0fe902 Switch: And that's the end of the whole tutorial!|And this "Errand Quest" is almost over, too!|It's the last spurt! Good luck!
+# --- loading the tutorial (18/16/25 cells) ---
+0fe99c Loading the tutorial data
+0fe9c2 WARNING!
+0fe9cc Your current data and play data
+0fe9ee will all be erased.
+0fea06 Load the tutorial's game data?
+0fea50 Loading data...
+0fea6e Data loaded.
+0fea88 Loading the tutorial data
+0feab2 ^Do not turn off the power.
+# --- sample messages for characters ---
+0ffac4 =
+0ffafc =
+0ffb5e The secret to beating monsters? One, "wisdom"! Two, "courage"!
+0ffb9a Someday I'll beat the Demon King! ...But I'm not too sure of myself. ♠
+0ffbce I'll go on fighting, until the day peace returns!
+0ffbfa O light! Gather in my hand!!|..............................|You know, this is actually pretty embarrassing. ♠
+0ffc66 Cockroaches scare me more than monsters do...
+0ffc90 Who's that calling me a "wild filly" and a "tomboy"?
+0ffcd0 I'll protect you! ...Wait, isn't it usually the other way around? ♠
+0ffd06 I'm always covered in cuts, so taking care of my skin is tough!
+0ffd3e Whatever monster I fight, I'm sure I can win!
+0ffd72 Every wound makes you stronger... Scars are a warrior's medals.
+0ffdaa Magic sure looks handy. I'd like to try using it, too!
+0ffde2 What matters most is wishing to become stronger.
+0ffe0e Eek! Sheesh, you scared me! I thought you were a monster!
+0ffe48 I practice with my sword every day. It's good for my diet, too!
+0ffe80 Sometimes I wish I could fall in love and dress up, like a normal girl...
+0ffec2 My type? A man who's stronger than me! ♥
+0ffee8 God is watching over us, whenever and wherever we may be.
+0fff24 The truth is... I'm... afraid of ghosts. My, how embarrassing... ♠
+0fff62 You do not believe in God?|What blasphemy!!
+0fff98 ...I swatted a fly during my prayers just now. ♠|Oh, Lord...! Forgive this sinner!
+0ffffc I have sworn to believe in and love God until I am called to Heaven.
+10003a I am still in training. Please forgive my many shortcomings.
+10007c Knowledge and magic are built up day by day. I never miss a day of study.
+1000be The kind of man I like...?|...Let me see. I suppose I prefer someone wholesome, after all.
+10010e It's all research lately... I'd like to go adventuring, as in the old days.
+10014a I won't be beaten by you youngsters just yet!
+100170 If there is something you don't know, just ask me.
+100192 Honestly, young people these days... They can't learn even a single spell!
+1001d4 Hiyaaa! Fireball!! ......Just kidding! Did I scare you?
+100214 When you let off a big spell, ka-BOOOM, it feels sooo good!
+100256 With magic, you go mumble-mumble, and then, KABOOM, out it comes!|...Hey, do you get it?
+1002a6 I don't like support magic! It's so plain and boring!
+1002e0 I'm off to meet someone stronger than me! ......Or maybe not. ♠
+100320 I don't fight zombies or slimes. I mean, I don't want to touch them. ♠
+100362 Want to take me on sometime? At arm wrestling, of course!
+100398 I guess it is cooler to shout your move's name when you attack, right?
+1003d8 Don't underestimate me just because I'm a woman!|Let your guard down, and it could cost you your life!
+10042a If I train too much, my legs'll get fat... Oh, what'll I dooo? ♠
+100460 Some guy tried to pick me up, so I threw him across the street. ♠
+100494 Spot an opening, then finish them in one blow! Cool, huh?!
+1004c8 Yo! Raking it in?\...Heh heh.
+1004f0 Don't lump me in with some sneak thief. I've got my pride, you know.
+100532 Someday, I'll find a treasure that'll knock the whole world's socks off!
+10056a Opening chests isn't my only job.|I'm an old hand at disarming traps and picking locks, too.
+1005bc The more impossible a thing is to steal, the more I want it.|Like someone's heart, for instance... ♥
+1005f8 For quick feet and a sharp eye for goods, no one can beat me!
+100630 In this world, one slip and you're done. In stealing, and with men. ♥
+100666 It's always the ones who go "I'll save the world!!"...|...who walk right into the cheapest traps...
+1006ca ...You want something from me?
+1006e0 So it's true that the more useless they are, the more they talk.
+100710 I've got no time to waste on brats.
+10073a You'd better stay away from me... if you want to live a long life.
+100770 The soft-hearted die young.
+10078a Hmph... You're just a chick. I hate weaklings.
+1007bc Hmmm... So you act grown-up on the surface, at least?
+1007ea What's with that cheeky look...? Do you want to get hurt?
+100824 Self-sacrifice? I possess no such thing.
+100860 Did you think you could get by in this world on pretty words?
+100892 I'm better at curses, you see. Care to try one out on your own body?
+1008d0 God wishes for servants... that is to say, loyal slaves.
+10090a Unfortunately for you, I'm no Madonna.
+100932 Did you think I'd heal you for free? Life isn't that easy.
+100970 Divine punishment? As if that would ever fall on me!
+10099c Our Lord, who art in Heaven... Just kidding. How ridiculous.
+1009d8 Oh...? Just in time. Now I have the last of my sacrifices.
+100a0a Consider it an honor! You get to die by my magic!
+100a3e However much you struggle, you will only suffer for nothing.
+100a72 Accept your death quietly. And curse your own powerlessness!
+100ab4 Oh, did you want something? ...Shall I turn you into a toad?
+100af4 Call me a witch, I won't get mad... unless I'm in a bad mood.
+100b30 You must have a death wish, talking to me.
+100b66 Those who won't learn from words... I teach with fire.
+100ba8 Times are hard. Maybe it's time I changed jobs, too.|A hero, or a warrior... Hmmm, a dancer is hard to pass up, too...
+100c1c Welcome! ...Oh! Sorry, force of habit... ♠
+100c58 I never overcharge. But then, I don't sell on credit, either.
+100c94 I sell my wares as I travel, so I run into danger, too!
+100ccc Step right up and take a look!
+100cec Business is terrible lately. Can't something be done about it...?
+100d26 Just in time! I've got a real find in stock!
+100d54 There's more to business than just making money.
+100d7c There's nothing better than a drink after work!
+100da0 My old lady's scary when she's mad.|I wouldn't dare to cross her.
+100de4 The best thing for a kid is to be full of energy.|Too much energy is a problem, too, though.
+100e20 Let's work hard again today!
+100e44 It feels nice when the weather's good.
+100e64 I'd better go shopping soon.
+100e86 Eat well, work well, and sleep well.|That's the secret to never getting sick!
+100ec8 Playing is a child's job.|But I won't stand for any mischief.
+100f00 I won't be beaten by you youngsters just yet!
+100f22 I'm going on a date with my old lady soon.|I'm looking forward to it!
+100f56 On sunny days, I put my back into working the fields.
+100f7e On rainy days, nothing beats reading at home.
+100fa2 Have you seen my cat anywhere?
+100fc6 My legs ache when it's cold.
+100fe2 My grandchild's the cutest in the world!|I just can't get enough of the little darling!
+101028 I don't need excitement. An ordinary life is best.
+101058 I guess I really should get a job soon...
+101080 All they have to do is play. I envy kids.
+1010b6 I wish I'd get a girlfriend soon, too...
+1010de I'm going to set out on an adventure, too!|...Once all the monsters are gone, that is...
+10112e What do I think of this place?|To put it nicely, it's peaceful. To put it badly, it's boring.
+101174 Ahh, I wish my prince would hurry up and come for me...|...not that I've ever met him...
+1011c4 There's been absolutely nothing to make my heart flutter lately...
+1011f4 You want to know about me?|If I feel like it, I'll tell you! ♥
+10122e When I grow up, I wanna be a hero, and a king...|...and a warrior, and a magician!!|And, um, a fortune-teller... and I wanna be a merchant, too!
+1012b4 Hey, hey, let's play! Let's play, let's play, let's plaaay!
+1012ee We all made a secret base the other day!|I won't tell you where, 'cause it's a secret!
+101356 I want to have a dog, but Mom hates dogs.|What should I do?
+10139c I help out around the house every single day!|Aren't I good?
+1013d4 You know what? I love, love, love warm milk!
+101408 I like Daddy, too, but I like Mommy best of all!
+10143a Isn't this doll cute?|She's my treasure!
+10147c Ba-buuu!\Babu-babu!
+101492 Baa-boo?
+10149e ......\Boo...|Waaaaaaaah!!\Waaah! Waaah!
+1014e4 Baa-boo, ba-boo!\Goo-goo, ga-ga!
+101508 We've got some dragon ale in. Care for a glass?
+101532 Any good stories?\|Not really, no.
+101564 Having a drink after work...\|...is what gets me through tomorrow!
+1015a4 Tell me if you're hungry. I'll make you something good.
+1015da Aren't these ears cute?\|For a bunny girl, the ears are everything!
+101620 It's me, everybody's idol!\Bunny Girl!!
+101650 Bunny Girl is so haaappy!|She'd be even haaappier if you'd treat her to a yummy dinner! ♥
+1016ba Even Bunny Girl has her worries, you knooow!|But what they are is a secret! ♥
+101716 Someday I'll dance on a great big stage! That's my dream! ♥
+10174c Oh...! Don't tell me you saw me dancing just now?|Oh, nooo! I messed it all up! How embarrassing! ♠
+1017a2 Can a dance really bewitch monsters?
+1017dc My costume's so thin, in winter it gets really co... Achoo! ♠
+101818 I am a poet, a weaver of words. Would you care for a song?
+101846 Someday, I would like to sing of your adventures, too.
+101876 Ahem! Aaah! I sang a little too much, and my throat... ♠
+1018a6 Sometimes I completely forget the words, I'm afraid... ♠|When that happens, I somehow bluff my way through... ♠
+10190a How's my makeup? Pretty good, huh?
+101936 You might think being a clown is easy...|...but it's hard! I mean it!
+10198c It's fun, traveling to all sorts of countries!
+1019b4 I hate the tightrope. It's scary.
+1019dc I am so busy every day. I would love to slip away for a while.
+101a0c How do you like this castle? Take your time and enjoy your stay.
+101a3c If only my castle had a treasure I could boast about...
+101a68 Lately my minister is always scolding me.|It's a little pathetic, for a king...
+101ab2 The king is a very wise man.
+101ad2 The king wants everyone to be able to walk freely in the castle.
+101b18 Even lavish meals grow tiresome when you have them every day.
+101b46 Flowers, jewels... I do love beautiful things.
+101b70 I'll protect this country forever and ever!!|No matter what happens, I'll never, ever lose!!
+101bc6 I want to go and play with everyone, too...
+101bf6 I'm better at swordplay than I am at studying!
+101c1c I'd like to go to another country, just once.
+101c48 Hey, tell me about the outside world sometime, okay?
+101c7e See? My hair is always silky smooth! Do you want to touch it?
+101cba I love my father and my mother sooo much!
+101cdc Isn't this dress lovely?|The frilly skirt is my favorite part!
+101d28 I shall protect my master, even at the cost of my life.
+101d50 Would you care for some tea?
+101d6c If there is anything you need, please ask me.
+101d98 My master's orders are absolute.
+101dbe Cleaning, cleaning! La la la! ♪|Honestly, if I didn't sing, I'd never get through this.
+101e1c I'm quite confident in my cooking!
+101e3c The worst part of doing laundry is hanging it all up.
+101e60 I hate clearing up after meals.|At least let me have a rest first!
+101e9e An attack like that doesn't work on me one bit!
+101ed6 I have one little complaint about this armor.|It's that nobody gets to see my face.
+101f26 Just between you and me, my weak point is that I can't move fast.
+101f5e It's h-heavy...\|What is? The armor, of course!
+101f92 Being on patrol is tough.\|At night, I get so sleepy I can hardly stand it.
+101fcc I train every day, so I'll be ready when the time comes!|Training sure is tiring, though...
+10201c You've got to use your head to slack off without the captain noticing.
+102054 I'm starving... When does my shift end?
+10207a Let us pray for a world where everyone can live in peace.
+1020b0 You must not rely on God for everything.|First, you must make an effort yourself.
+1020fc You must never forget to be grateful.
+102120 Those who blaspheme against God shall surely be punished.
+10215a Let us pray that you may live in good health.
+10218c God is with us always.
+1021ba It is a forgiving heart that builds a peaceful world.
+1021e4 When you have done wrong, come and confess.|Tell God everything.
+102232 I'm just a guy who lives in the shadows.
+102252 When night comes, everyone ignores me.|I wonder why?
+102292 I can't stand sunlight.|If that stuff hit me, I'd vanish into thin air!
+1022e2 Can you guess what game I hate?
+102310 I can divine what lies behind things, even your sweetheart's feelings.
+102350 It's a rule that fortune-tellers must not tell their own fortunes.
+102388 Hmmm...... Oh! You're actually wearing a wig, aren't you?!
+1023c0 My crystal ball cracked just now...\I have a bad feeling about this...
+1023fa Ho ho ho! It's good to see you're lively!
+102424 Phew, dear me. Even a god needs a little break now and then.
+10246a I'd like to be on the asking side for once.
+10249a An honest heart is best.\|You mustn't tell lies.\No lies, you hear...?
+1024ce Loving others is a wonderful thing, isn't it?
+1024f4 Is my beauty a sin, after all?
+102524 Take good care of your friends.
+10253a I know I'm beautiful...|...but it embarrasses me when you stare so!
+10258a Woof! Woof!\Woof! Woof! Woof!
+1025b2 Grrrrrr...
+1025c2 Yelp! Yelp!
+1025d6 Whiiine... Whiiine...
+1025ee Meooow!
+1025f8 Hisss!!
+102604 Purrr...
+102612 ...\|.........It's ignoring me.
+10263c Moooooo!
+10264c Moo?
+102654 Mooo! Mooo!
+102664 Bmoooooooooo!
+10267e Cluck, cluck, cluck!
+102696 Buh-gaaaaaawk!!
+1026b2 Cluck-cluck?
+1026c0 Cock-a-doodle-dooooooooooooooo oooooooooooo!
+102702 Ook? Ook-ook!
+102718 Eeeeeeeeeek!!
+102732 Ook-ook! Eee-ook-ook-ook!\Ook! Eee-ook-eeek!!
+10276c Ook-ook?
+102778 Neigh!
+102782 Neiiiiiiigh!!
+10279a Brrr!
+1027a4 Neigh! Neiiiiiigh!!
+1027c6 Pupeh?
+1027d0 Pupepeeeen!
+1027e4 Pupeeen...
+1027f2 Haaah... What a drag... Hm?\......!!|Pu... Pu-pu...\Pupeeen? ♥ Pu-peh? ♥
+10284a I am a fairy of the grass. Please be kind to plants.
+10287a I'm cute? ...Mm, mmmmm! You're making me blush!
+1028a6 I'm really happy when you're nice to me! ♪
+1028d0 I get kind of shy in front of people...
+102902 It's floating softly in midair...
+102924 ...? ...... ... .............!|...It's trying to say something, but you can't quite hear it.
+102982 Something like a flame is flickering and swaying...
+1029b6 It jiggles like jelly, and looks delicious.
+1029e4 ...\......|It's silently hopping up and down...
+102a1e Its round eyes are staring straight at you.
+102a56 You touched it gently... It feels moist and smooth.
+102a94 My bones ache when it gets cold. Poor circulation is rough!
+102aca Fwaaah!\(Aaaaah!)|Fy jaw hav cumb off!\(My jaw has come off!)|I cam't shpeak pvofervy!!\(I can't speak properly!!)
+102b4c I finally found the bone I lost the other day!
+102b7c Brrrrr! The wind goes right through my belly!|There's too much of a draft in here...
+102bc0 Summers keep me so busy, but in\winter, there's nothing to do...
+102c02 Lately not many kids get scared when they see a ghost. It's a problem.
+102c3c "I'll haunt yooou"? No, no, no! That's so out of date!
+102c72 For once, I'd like to see a human and be scared myself...
+102c9c Our people live in the forest.
+102cbe We show no mercy to anyone who harms the forest, whoever they are.
+102cfe Did you know that we live far longer than humans?
+102d3a My, humans have such short ears. It looks kind of strange...
+102d72 We are servants of God... Take my words as the words of the Lord.
+102dae In the name of Heaven and our Father, may your path be blessed.
+102dec Child of man, do not be afraid. The light is with you.
+102e2e When it is hard, when you feel like giving up...|...think of those you must protect.|Surely that will give you strength...
+102e96 Did you think I had come for you? Too bad. It is not yet your time.
+102ed6 I know not what has happened among humans, but I've been busy lately...
+102f18 This scythe parts soul from flesh. None but I can wield it.
+102f58 Death is not to be taken lightly, nor is it a way out.|So many get that wrong. It is a nuisance.
+102fb2 Feeble one, what do you want?
+102fc8 If you wish to speak with me, show me your heart.|Only then will I listen.
+103004 Do not worry. I won't eat you right away.|Depending on how you behave, though, I make no promises...
+103054 ...\......|...It appears... that I am being ignored...
+10308e It's pretty rough, you know, always playing the bad guy.
+1030b8 I don't feel nothing when I make humans miserable, you know.
+1030f0 Once I've made a contract, I'll never betray you till you die...|...and I'm on your side, whatever happens!
+103142 I guess it's only natural people hate me when I look like this. ♠
+103174 It seems to me humans do far more wicked things than we do...?
+1031b2 Wouldn't a story where evil wins in the end be nice for once?
+1031f4 Whoa!! Don't scare me!! Don't stand behind me!
+10322a I, too, grow weary at times, and I get hurt.|Will nobody comfort me...?
+103280 I'm always fresh and lively! ♥
+10329e I believe that my prince will come for me someday! ♥
+1032dc Ahh... I wish I could run around on the beach, too...
+103310 The sea is so big, but there's nothing in it. I'm bored...
+103342 Slurpy slurp! ♪ Slurp, slurpy?\(Hello! ♪ Oh, a human?)
+103380 Sluuurp, sluuurp! Slurp, slurpy?|(Did you know that octopuses have no bones?)
+1033d0 Slurp, slurp, slurpy-slurpy, slurp-slurpa?|(Why can't humans live in the sea?)
+10342c Slurpyyyyyyyy!!\(Waaah!! Don't eat meee!)
+10346e ...What does a mere human want with me?
+10348c What do you wish of me?\Wisdom? Power?|...Or terror? Destruction?\Any of those is too much for you.
+1034f2 Hmph. How trivial. Talking with you is a waste of time.
+103520 How long have I lived? I stopped counting at 800 years.
+103558 Don't you make fun of me 'cause I'm big! It's you who's small!
+1035a6 Towns are so cramped. I keep bangin' into things, and it hurts!
+1035e0 Hmph... You may be small, but you've got big guts...
+10361a I'm so tall, I can't see my feet. It's real dangerous!
+10365c Graaawr!! The blood's gone to my head!!
+103692 Graaawr!! Fresh meeeat!! Meat! Meat! Meeeat!!
+1036d2 Graaaaawr!! I don't care what it is, just let me rampaaage!!
+103712 I'm like a cow?! Graaawr!! That's a sore spot! You'll pay!
+103754 BEEP! BEEP!\CONTACT CONFIRMED!
+103784 TARGET IDENTIFIED AS B-02
+1037ae PLEASE PRESENT YOUR ID.
+1037d0 TARGET DANGER RATING: LEVEL D.\CHANGING TO MODE TYPE B.

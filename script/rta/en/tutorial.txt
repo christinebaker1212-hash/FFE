@@ -303,7 +303,7 @@ keyword08f3 Old Man:
 09.13 M... My b-back...!\It gave out from shock... ♠
 09.01 Hey, hey, big boys!\Play with me!|Papa and Mama are busy,\so I'm always all alone...
 09.0d The master is very strict when it\comes to checking the {B13}.
-10.08 There is writing carved in\the door.\|"Offer the magic of flame to the\candlestick, and the way opens."
+10.08 There is writing carved in\the door.|"Offer the magic of flame to the\candlestick, and the way opens."
 10.0b "To slay the dragon, use the dragon\sword. The door shall open..."|"...and power return to the blade."
 10.0d "Choose wind in the room of earth,\flame in the room of water..."|"...water in the room of flame,\earth in the room of wind."|"To those who choose rightly, the\next path shall be opened."
 10.0f "To begin anew, touch me."
@@ -315,7 +315,7 @@ keyword08f3 Old Man:
 10.16 Flame\Water
 10.17 To gain treasure, choose water.\To gain passage, choose flame.
 10.18 Water\Flame
-10.21 There is writing carved in\the wall.\|"Whoever touches the treasure\chest shall surely meet ruin."
+10.21 There is writing carved in\the wall.|"Whoever touches the treasure\chest shall surely meet ruin."
 10.22 "If you wish to go on, slay the\dragon with the dragon sword."|...it says.
 10.25 "Light the fires, and it opens.\Put them out, and it shuts."|...it says.
 10.2d "In this room, you may recover\your health."|...it says.
