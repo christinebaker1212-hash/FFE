@@ -1,0 +1,404 @@
+# English for the tutorial game "Errand Quest" (script/rta/tutorial.json).  | = next page, \ = forced line break, ^ = centred line
+title00b0 Tutorial\~Errand Quest~
+author00c3 Enterbrain
+hero00e3 Assam
+hero00fe Tip
+hero0116 Leaf
+class0167 Plant (Normal)
+class017d Plant (Event)
+class0193 Bug (Speed)
+class01a7 Bug (Power)
+class01ba Magic Creature
+class01cd Wild Animal
+class01df Village Child
+class01f0 Magician
+class0201 Explorer
+class0211 Spirit
+class0220 Slime
+class022e Warrior
+class023c Magic Beast
+class024a Robot
+class0256 Magic Creature+
+monster026e Peaberry
+monster0280 Supremo
+monster0291 Typica
+monster02a2 Nel
+monster02b1 Montica
+monster02c3 Shade Tree
+monster02db Robot
+monster02f0 Shade Tree
+monster0304 Guamadera
+monster0318 Toraja
+monster032f Dripper
+monster0343 Decafe
+monster0357 Gruma
+monster036a Roaster
+monster037b Percolator
+monster0393 Parchment
+monster03a8 Alturer
+monster03ba Luwak
+monster03cd Demia
+monster03e1 Toraja
+monster03fa Ibrik
+skill040a Flame
+skill0417 Flare
+skill0425 Flarem
+skill0434 Hurricane
+skill0443 Blazard
+skill0453 Spirit Shot
+skill0464 Rock
+skill0471 Storm
+skill047f Round Storm
+skill0491 Spin Slash
+skill04a2 Lasso
+skill04b1 Gale Slash
+skill04c1 Poison Drop
+skill04d3 Shriek
+skill04e1 Treat
+skill04ef Treatle
+skill04fe Cure-All
+skill050b Quick March
+skill0519 Howl
+skill0528 Piercing Cry
+skill0538 Trap
+skill0546 Rage
+skill0551 Run Away
+item055a Leather Whip
+item056a Chain Whip
+item057b Captain Hook
+item058e Bowie Knife
+item059f Survival Knife
+item05b2 Scimitar
+item05c3 Oak Staff
+item05d3 Magician's Staff
+item05e9 Ash Staff
+item05fb Villager's Clothes
+item060c Leather Jacket
+item061f Ranger Suit
+item0632 Worn-out Armor
+item0647 Brand-new Armor
+item0659 Robe
+item0667 Crimson Robe
+item067b Dress
+item068a Ten-gallon Hat
+item069d Iron Helmet
+item06ad Tiara
+item06bc Pirate's Crest
+item06cf Knight's Choker
+item06e3 Mana Ring
+item06f2 Bread
+item06fe Tasty Bread
+item070e Big Bread
+item071e Juice
+item072c Mixed Juice
+item073e Chamomile
+item074c Log
+item0756 Tea Money
+item0765 High-grade Tea
+item0773 Assam's Card
+item0784 Tip's Card
+item0795 Warrior's Card
+item07a9 Explorer's Card
+item07bf Darj Tea
+item07cb Uva Tea
+item07d7 Keetan Tea
+item07e4 Dragon Killer
+map0910 Opening
+map09a3 Earl Town
+map0a1f Logging Camp
+map0a30 Plaza
+map0a4e Ruhuna Forest
+map0a84 Tunnel
+map0abc Dimbula Town
+map0b49 Mayor's House
+map0b6b Cave
+map0c52 Ending
+map0c82 Tea Fields
+keyword08ae Mother:
+keyword08b6 Mayor:
+keyword08be tea
+keyword08c5 guild
+keyword08cb membership card
+keyword08d4 class change
+keyword08db class
+keyword08e2 tasting
+keyword08ec mayor
+keyword08f3 Old Man:
+# messages: {B01} = name code, {+B13} = with a capital, {*B16} = in capitals
+00.01 Rest in the bed?
+00.02 Health restored!
+00.03 {B01} received\{D32}!
+00.05 {B01} received 20G!
+00.06 {B02} joined the party!!
+00.07 You received a {B16}!!
+00.08 {B01} got {D31}!
+00.09 {B01} showed the\{B16}!
+00.0a {B02} flaunted the\{B16}!
+00.0c {B03} joined\the party!
+00.0d Crystal-clear spring water is\overflowing...|Take a drink?
+00.0e You got {D41}!
+00.0f {B01} received\{D33}!
+00.10 {B01} received\{D25}!
+00.11 {B01} and friends feel\better!
+00.04 {B02}: Now you're talking!
+00.0b ...Grrrrrrrrrr...!!
+00.12 Tutorial game over.|Try the event again?
+01.05 ^- {1006} -
+01.06 ^- {1008} -
+01.07 ^- {1003} -
+01.01 {B02}: Wh-What? What is it?!
+01.03 {B02}: Huh...\So that's how it is...
+01.04 {B02}: {B01}...\That's the wrong way, isn't it?
+01.02 {B03}: Around here, damp\wind blows in off the sea...|...so we get a lot of fog.|The fog helps the {B13} leaves\grow nice and tasty.
+02.01 A perfectly ordinary town in a\certain country, {1003}.|This is the tale of a small\adventure that befell...|...an ordinary boy living in\just such a town...
+02.02 ^A few years later...
+02.05 ^But that is another story.
+02.04 {B02}: This is bad...\{B01}, what do we do?
+02.03 {B03}: Ngh!\Magic doesn't work on it!
+03.18 It doesn't seem to be open yet...
+03.24 ^"Beware of vicious bees!"\|...it says.
+03.25 ^"North Gate - To Logging Camp"\|...it says.
+03.2f ...It doesn't seem to be running.
+03.39 "To beat the robot...\|1: Fighting spirit!\2: Guts!!|Recommended level:\4 or higher."
+03.3a ^Adventurers' {+B15}\^Let us check your {B18}!
+03.48 {B01} came back to life!
+03.0d {B02}: ...Tch! They treat us like\kids everywhere we go!|What are we going to do,\{B01}?!
+03.1f {B02}: Hey, {B01}!\Perfect timing!|I made up a special move!\It's called "{E17}"!|I'd love to show you right now,\but Mom yelled at me...
+03.20 {B02}: Hey, {B01}!\Perfect timing!|I made up a special move! It's\called "{E17}"!|I'd love to show you right now,\but just a while ago...|...Huh? Never mind that, you\want a tree cut down?
+03.21 {B02}: I'll cut it for you!\Time to test my skill!!
+03.27 {B02}: Um... Well...|We'd like to get a {B16},\please...
+03.29 {B02}: So it's a test\of skill...?
+03.33 {B02}: We did it!!
+03.16 This is a quiet, peaceful town.|I think I can see why your dad\chose to live here, {B01}.
+03.17 {1008} is a town that grew\rich on the {B13} trade.|They say it's always bustling\with people who come to buy {B13}.
+03.22 Oh! {B01}, dear!\Come on in!
+03.23 That's right, {B02}. If you want\to horse around, do it outside!|And don't you go causing your\friend any trouble!!
+03.3e !! What on earth?!\You get over here right now!
+03.46 I don't mind you boys playing\rough, but don't overdo it.
+03.47 Well then, Father...\I leave him in your hands.
+03.19 Oh, is that you, {B01}?\The gate's broken right now...|Sorry to ask, but could you go to\the camp outside town...|...and cut some wood for me?
+03.1a The camp's a long way north,\straight out the north gate.|There are bugs outside that attack\people, so go well prepared.
+03.1b Hey, {B01} and {B02}!\Did you bring me the wood?|This'll do fine! Thank you!\Now I can get back to work!|Ah... That reminds me, {B01}.\Your mom was just here...|...looking for you. You'd better\go back home for a bit.
+03.1c Oh, right. Could you bring me a\saw so I can cut this wood?|Ha ha ha! Just kidding!\I've got one of those!|Anyway, shouldn't you be going\to see your mom?
+03.1d Hey, you two!\The gate's all fixed!|It's all thanks to you two.\I'm much obliged!|Here's a little something to\thank you.
+03.1e Well, the gate's fixed, so I think\I'll go take a break at the {1005}.
+03.01 {B09} {B01}!!|How long are you going to sleep?!
+03.02 {B09} Good morning, {B01}.\Today your father's coming...|...home from his adventures for\the first time in ages.|It's fine to go out and play, but\eat your breakfast first.
+03.03 {B09} The weather's really\lovely today.|Why don't you go out and play\with {B02}?
+03.04 {B09} Let's see, for dinner I'll\make your father's favorite...|Oh, that's right! I need to get\the drinks ready, too.
+03.05 {B09} Oh, there you are!\I have an errand for you.|Could you go to {1008} and\buy some {B13} for me?
+03.06 {B09} You know how your father\loves {B13}, don't you?|I'd completely forgotten that\we've just run out.
+03.07 {B09} You'll find {1008}\by going out of the {1005}...|...and through {1006}.|Here, take this with you.
+03.08 I'm counting on you!
+03.09 {B09} You'll find {1008}\by going out of the {1005}...|...and through {1006}.
+03.0b {B09} A {B15} {B16}?\Well, your father has one.|But it's very important, so I\can't lend it to you two.
+03.0c {B09} Oh, look at you two!|You seem to have grown stronger\somehow... Or is it just me?
+03.3c {B09} {B01}!\At least eat your breakfast!
+03.3d {B09} Oh my! How awful!\Wait right there!
+03.42 {B09} If you ever die, come\here to be brought back to life.|And please be more careful\from now on.
+03.43 {B09} Well then, Father...\I leave him in your hands.
+03.14 My, my, {B01}!\You look awfully happy.|Is your father coming home from\his travels?
+03.15 Oh? Running an errand all\the way to {1008}?|It's dangerous out there, so you\take care, all right?
+03.0f Hey, the gate by the {1005}\is broken.|{B01}, go take a look at it!\|Huh? By the {1005}? Isn't that\the south gate?|This is the north gate!
+03.10 Hey, {B01}! So they asked you\to do it after all, huh?|Good luck out there!
+03.11 To be honest, it would've been\better if I could go...|...but I'm busy, you know...
+03.12 {B01}, your old man's a\{C03}, right...?|You know, every guy dreams of a\{B18} like that once in his life.
+03.13 Whenever I get my {B18} checked at\the {B15}, I'm always a villager.|Does this mean...\...that I'm just plain ordinary?
+03.26 Hello!\How may I help you today?
+03.28 You're new here? Then please go\to the room next door...|...and take the combat test\against the robot.|Defeat the robot, and we will\issue you a {B16}.
+03.2a Once your {B16} is issued,\you receive the benefit of...|...a {B17} to the {B18}\that suits you.|So by all means, do your best!
+03.2b Please win the combat test against\the robot in the room next door.|Do your best!
+03.2c Congratulations!|Please accept your\{B16}.
+03.2d Also, a {B17} will be useful\on your adventures...|...so I highly recommend that you\give it a try.
+03.2e Congratulations!\You did splendidly!
+03.44 Don't push your luck next time.
+03.45 Well then, Father...\Please take care of him.
+03.30 SYSTEM STARTING UP...\|COMMENCING COMBAT TEST.\ARE YOU READY?
+03.31 THEN LET US BEGIN.\PLEASE GO EASY ON ME.
+03.32 OUCH... CONGRATULATIONS.\I THOUGHT I WOULD BE SCRAPPED.|RECEIVE YOUR {*B16} AT\THE DESK AND COME BACK.
+03.34 HOW UNFORTUNATE.\PLEASE TRY AGAIN.
+03.35 ...SYSTEM ENTERING SLEEP...
+03.36 RECEIVE YOUR {*B16} AT\THE DESK AND COME BACK.
+03.37 FROM HERO TO VILLAGER...\YOU MAY CHANGE TO...|...THE CLASS THAT SUITS YOU\PERFECTLY.|WILL YOU CHANGE CLASS?
+03.38 {*B01} IS NOW: {*C03}!\{*B02} IS NOW: {*C02}!|YOUR CLASSES WILL ALSO BE\ENTERED ON YOUR CARDS.|PLEASE CONTINUE TO DEVOTE\YOURSELVES.
+04.01 ^"Logging Camp"
+04.02 A tree thin enough to cut\with a sword...
+04.07 Without {B02}, the tree can't be\cut...
+04.03 {B02}: So this is the tree\you want cut?
+04.04 {B02}: Hmmm...\Well, let's just try cutting it...
+04.05 {B02}: ...Th-Th-This tree!\It moved by itself!!
+04.06 {B02}: Looks like it was a\monster shaped like a tree...|...Whew... That scared me!
+05.02 {B02}: Actually...
+05.0d {B02}: ...Hey, {B01}...\...We'll be fine, right?|...What do I mean? W-Well, we'd\never get beaten...|...by some monster, of course,\but still...
+05.0e ...Look, that "armor guy"...|Hasn't he been glaring at us\this whole time?
+05.0f So beautiful, every time I see\it... Uh, the fountain, I mean!!
+05.0b I heard a rumor that a monster has\appeared outside town lately...|What a frightful story.
+05.0a This fountain's so pretty, every\time I see it! ♥
+05.0c The armor guy won't let us out!\He says it's too dangerous...|...for kids. This is so boring!!
+05.01 Hm? Do you two have business\outside town?
+05.03 Hmm, I see... But I can't let you\through right now.|A monster no one's ever seen has\appeared in {1006}.|So we can't let the townspeople\outside.
+05.04 Well, I'd let you by if you had\a {B15} {B16} or something...|...but I guess that's still\beyond you two.
+05.05 Without a {B16}, I can't\let you through here.
+05.06 Hm? You two again?\If you haven't got a card...
+05.07 Ah! This is...
+05.08 ...No doubt about it, this is a\{B15} {B16}...|Right, then! I'll open the gate,\so hang on a moment.
+05.09 Be careful, now. If it gets\dangerous, come right back.
+05.10 Honestly, pushing yourselves like\this... Hold on, I'll take you...|...to the church.
+06.01 "{1006} starts here.\Beware of bugs and plants!"|...it says.
+06.07 ^- {1007} -
+06.02 {B02}: H-Hey... {B01}!\Is that what I think...?!
+06.03 {B02}: H-Hey! Did you see that?!\That's a monster!!
+06.04 {B02}: Wh-Whoa, whoa!\It's coming this way!!
+06.09 {B02}: We did it!!
+06.08 Yip! Yiiipe!!
+07.01 {B02}: Huh?\It's pitch-dark...
+07.03 {B02}: Who are you?\Did you light this place up, too?
+07.05 {B02}: Wow, magic, huh...\Oh, that's right!|I'm {B02}, and this is {B01}.|We're on our way to {1008}\to buy some {B13}.
+07.02 ???: Who's there?
+07.04 ???: I'm {B03}, a magician.|This light? That was my magic,\too.
+07.06 {B03}: Whaaat?!\I live in {1008}!|I was just on my way home,\so let's go together!
+08.04 ^{+B13} Storehouse
+08.0f If you wish for fine {B13},\please go on ahead.  - Mayor
+08.02 {B02}: Sold out, huh...
+08.05 {B02}: Is this {B03}'s house...?\Heeey! {B03}!
+08.09 {B02}: Actually...
+08.0b {B02}: That's right.\...So, {B03}, is there a place...|...around here where monsters\might show up?
+08.12 {B02}: Hm? {B01}, you want to\go to the {1013}?|Good point. Let's at least go\and take a look.
+08.18 {B02}: {B01}, we haven't\finished our shopping yet.
+08.19 {B02}: Aren't we going to\{B03}'s house?
+08.01 {B03}: Well, I'll be heading\back home.|My house is near the {B13} shop.|Once you're done shopping,\come over to my place!
+08.06 {B03}: Coming!\Oh, {B01} and {B02}!|I'm cleaning my room right now,\so come back later, okay?
+08.08 {B03}: Welcome to my home!
+08.0a {B03}: ...I see. And now\you're going to save the girl.
+08.0c {B03}: I'm coming, too!\I'd worry if it's just you two!
+08.10 {B03}: ...Huh?\What's wrong?|It looks like you haven't done\your shopping yet...
+08.11 {B03}: ...Hmmm...\I haven't heard of one.|The only thing around here is the\{1013}...
+08.07 The {B13} of {1008} goes\on the shelves only after...|...the mayor has checked\its quality.
+08.0e You want some {B13}, do you?\It's sold out everywhere now.|If you simply must have some, go\ask the mayor in person.|You'll know the mayor's house\when you get to the north gate.
+08.14 When you go up the mountain,\watch out for the fog.|You can't see what's around you,\so it's dangerous.
+08.17 {1008} without its {B13}\is a rather lonely place...
+08.0d Before {B13} is sold, a {B19}\is held.|A {B19} is a test to check\the taste and aroma of {B13}.
+08.13 Have you been to the {1013}\at the foot of the north hill?|That's where the {B13} of\{1008} is grown.
+08.15 When I was little, Grandma told me\that under the {B13} fields...|...there's a man-made cave that\was dug a really long time ago.
+08.16 I saw a girl together with a\monster just now...|...or were my eyes playing\tricks on me?
+08.1a I came all this way to buy {B13}\as a gift, and it's sold out!|Aw, man...
+08.1b Rumors of monsters have spread,\and towns everywhere...|...are shutting their gates.|For us traveling merchants,\business is ruined... Sigh...
+09.05 I'm here to buy {B13}\It's nothing
+09.07 {B02}: {B01}, let's go wait\at {B03}'s house.
+09.0a {B02}: ...Yes.\We couldn't save her...
+09.0c {B02}: This is no time to be\buying {B13}...|{B01}, let's go look for the girl!|If we find her safe and sound, the\mayor will feel better, too.|For now, let's try going to\{B03}'s house.
+09.0f {B02}: Ah! That's him!\The monster from the forest!
+09.10 {B02}: Ah! Hey!\Let go of that girl!
+09.11 {B02}: He... He vanished...\So he can use magic, too?!|!!\We've got to tell the {B20}!
+09.15 {B02}: Hang on, {B01}. We still\have things to do, don't we?
+09.03 {B12} Hmmm... This one's good.\Hmmm... This one's no good.
+09.04 {B12} Oh, pardon me.\Did you need me for something?
+09.06 {B12} I'm checking the quality\of the {B13} at the moment...|...so please wait a little\longer.
+09.08 {B12} I see.\Well, I'm busy, so...
+09.09 {B12} My daughter's been carried\off by a monster?!
+09.0b {B12} Ohhh... How could this\happen...
+09.0e Oh, do we have guests?\My husband's in the living room.
+09.12 To think that a monster carried\her off...
+09.02 This house belongs to the mayor.|The girl playing over there is the\mayor's daughter.
+09.13 M... My b-back...!\It gave out from shock...
+09.01 Hey, hey, big boys!\Play with me!|Papa and Mama are busy,\so I'm always all alone...
+09.0d The master is very strict when it\comes to checking the {B13}.
+10.08 There is writing carved in\the door.\|"Offer the magic of flame to the\candlestick, and the way opens."
+10.0b "To slay the dragon, use the dragon\sword. The door shall open..."|"...and power return to the blade."
+10.0d "Choose wind in the room of earth,\flame in the room of water..."|"...water in the room of flame,\earth in the room of wind."|"To those who choose rightly, the\next path shall be opened."
+10.0f "To begin anew, touch me."
+10.11 To gain treasure, choose earth.\To gain passage, choose wind.
+10.12 Earth\Wind
+10.13 To gain treasure, choose wind.\To gain passage, choose earth.
+10.14 Wind\Earth
+10.15 To gain treasure, choose flame.\To gain passage, choose water.
+10.16 Flame\Water
+10.17 To gain treasure, choose water.\To gain passage, choose flame.
+10.18 Water\Flame
+10.21 There is writing carved in\the wall.\|"Whoever touches the treasure\chest shall surely meet ruin."
+10.22 "If you wish to go on, slay the\dragon with the dragon sword."|...it says.
+10.25 "Light the fires, and it opens.\Put them out, and it shuts."|...it says.
+10.2d "In this room, you may recover\your health."|...it says.
+10.2f Move the lever?
+10.30 ^"Follow the arrows."
+10.37 ???: Who goes there?\What are you doing?
+10.48 There's something inside\the treasure chest...
+10.49 {B01} got\{D41}!
+10.4a It's empty...
+10.4c The fire is blazing away...
+10.4d {B01} tried to put out\the fire!!
+10.50 Power is overflowing from the\shining jewel...|Touch the jewel?
+10.53 "Heal your body for now, and\take up the challenge anew."
+10.0a {B02}: The dragon statue\vanished...
+10.0c {B02}: By "dragon sword"...\...do they mean this one?|Let's try taking a swing at it...\...Hiyah!!
+10.19 {B02}: ...Didn't it just sound\like a door opened?
+10.1b {B02}: Didn't it sound like\something opened on the left?
+10.1c {B02}: Whoa, whoa, whoaaa!!
+10.1f {B02}: ...Th-That was close!!\Thanks, {B01}!|I never thought a monster would\come out of a treasure chest!
+10.20 {B02}: Come to think of it, there\was something in the chest.|Let's open it up properly this\time!
+10.23 {B02}: Hey, {B01}!\Let's take a rest here!|...Hm?\I wonder what this button is...
+10.24 {B02}: ...I-I'm...\...trapped in here?!
+10.28 {B02}: {B03}! I got trapped\in this room!|{B01} can tell you the details!
+10.2b {B02}: All right!\Thanks, {B01}! Thanks, {B03}!
+10.2e {B02}: Hey! It looks like we can\rest in this room.
+10.32 {B02}: We've come to save you!
+10.34 {B02}: Look! Never mind why,\just get away from the monster!
+10.36 {B02}: P... Po...\Pochiii?!?!
+10.3c {B02}: ...Ch-Child?!
+10.3f {B02}: Th-Then why does he\attack people?
+10.44 {B02}: {B01}!! I totally forgot,\but we're not done...|...with our shopping yet!!\We've got to hurry!
+10.47 {B02}: Hey, a treasure chest!\Let's see what's inside! ♪
+10.4b {B02}: Look, {B01}! There's a\candlestick in the middle of...|...ah... ahh... aaahh...\...ACHOO!!
+10.09 {B03}: Flame... magic?\Do they want me to use magic?
+10.0e {B03}: I don't really get it, but\if we do something in this order...|...I think we'll be able to go\deeper past the contraptions.
+10.10 {B03}: ...Something just glowed.\Is that what a right answer does?
+10.1a {B03}: Phew, that gave me a scare!\I wonder what that was...
+10.26 {B03}: {B01}, is that you?\Thank goodness, I finally...
+10.27 ...Huh? Where's {B02}?
+10.29 {B03}: Whaaat?!\{B01}, what happened?
+10.2a {B03}: So we just have to light\the candlestick?|Then if I use my flame magic\on it, it'll light up!
+10.2c {B03}: Now all three of us are\together again.|When I lost you two, I didn't know\what I was going to do.
+10.39 {B03}: Well, um... You see...\Where should I begin...?
+10.41 {B03}: You're right... If we get\scared for no reason...|...just because it's a monster,\the monster gets scared, too.
+10.45 {B03}: That's right. Well then,\let's go back to town!|We're sorry to have troubled you,\sir.
+10.4e {B03}: {B01}!!\You're not going to...
+10.4f {B03}: Here goes!!
+10.51 {B03}: {B01}!!!
+10.38 ???: Now this is...\What in the world happened?
+10.3a ???: Could you tell me all\about it?
+10.3b {B21} I see... So all this\happened because...|...my child went into town.\You youngsters and the townsfolk...|...were put to a great deal of\trouble. I am sorry.
+10.3d {B21} That's right. Back when I\was still young, this little one...|...was sealed away in this cave.\When I broke the seal...|...he took quite a liking to me.
+10.3e {B21} It seems he had been sealed\away for some reason or other.|I felt sorry for him and couldn't\leave him, so I raised him.
+10.40 {B21} That is because he was\scared of you.|It's just the same as you being\scared when you saw him.|He's a gentle child, you know. He\wouldn't normally hurt a fly.
+10.43 {B21} That's right. I think this\has been a good lesson...|...for this little one, and for\you, too.|...Now, you'd better get going, or\your families will worry.
+10.46 Old Man: Oh, no, no. You're\welcome to come again.|Next time, not for an adventure,\but just to visit!
+10.31 Huuuh? Big boys!\What are you doing here?
+10.33 Save...??\Save me??
+10.35 Stop it!\Don't you pick on Pochi!
+10.42 Pochi's face is scary, but he's a\really, really nice boy!|Why do you decide he's scary just\from how he looks?
+10.1d Keh-heh-heh-heh-heh!\Didn't you read the warning?|Well, it's too late to say that\now, isn't it? ♪|Just sit there quietly and let\lil' ol' me finish you off!
+10.1e ...N-Nooooo!\Lil' ol' me lost?!
+11.0d That night, {B01}...\|...told his parents about the\day's events.|It was short,\and yet felt so long...|...this adventure they call\"running an errand"...
+11.07 {B02}: Good going, {B01}!\Now our mission's complete!
+11.0a {B02}: Thanks!\You helped us out a lot.
+11.01 {B03}: ...And so, that's how\it happened...
+11.09 {B03}: Well, I'll say goodbye\to you here.|It's evening, so be careful on\your way home.
+11.0b {B03}: Come visit me again!\Promise!
+11.02 {B12} So then, my daughter\wasn't carried off...|...but went along of her own free\will... Sorry for all the trouble!|Still, we have been looking at\monsters in a warped way.|I suppose the problem was partly\with us, too...
+11.04 {B12} ...Hmmm...\Well, once in a while, maybe...
+11.06 {B12} Thank you all for helping\my daughter.|It isn't much of a reward, but\please accept this.
+11.08 {B12} Thank you so very much.|Please feel free to come and see\us anytime.
+11.0c {B09} Welcome home, {B01}!\Your father's been waiting.
+11.03 Papa, can I play with Pochi\from now on, too?
+11.05 Yaaay!\I love you, Papa! ♥
+12.0e You can't leave the two of\them behind!
+12.01 {B02}: {B03}...\What is this place?
+12.03 {B02}: Wow...\I never knew that...
+12.04 {B02}: This fog's something else.\I can hardly see ahead.
+12.08 {B02}: Huh?\Where did {B03} go?
+12.09 {B02}: Heeey! {B03}!\...Whoa!
+12.0c {B02}: Ow, ow, ow, ow...\{B01}! {B03}! Where are you?!
+12.0f {B02}: Heeey! {B03}!\Where are you?!!
+12.02 {B03}: This is the "{1013}",\where the {B13} plants grow.|All of {1008}'s {B13}\is raised here.
+12.05 {B03}: Huuuh? {B01}? {B02}?\Where are you?|...Eek!
+12.0d {B03}: Owww!!\Where are you two?!
