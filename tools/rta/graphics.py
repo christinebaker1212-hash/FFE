@@ -96,8 +96,13 @@ def apply(R, JP, at, end, lzcomp, err):
     for t, rs in SPARE.items():
         for a, b in rs: free.setdefault(t, []).extend(i - Q.tiles(t)[1] for i in range(a, b + 1))
     free[306] = free[311]
-    for f in free.values(): f.sort(reverse=True)
-    grown = {}; used = set()
+    own = {(w[0], i - Q.tiles(w[0])[1]) for w in WORDS for i in w[3]} | {(t, i) for t, i, *_ in FIXED for i in (i, i + 1)}
+    for t in free: free[t] = sorted({i for i in free[t] if (t, i) not in own}, reverse=True)
+    for t, i, ink, bg, text in FIXED:                 # two tiles the code places by number
+        A, n = lay(text, S); assert n <= 16, (text, n); A = {(x, y) for x, y, _ in A}
+        for k in (0, 1):
+            px = [ink if (k * 8 + x, y) in A else bg for y in range(8) for x in range(8)]; Q.tiles(t)[0][(i + k) * 32:(i + k) * 32 + 32] = bytes(px[j] | px[j + 1] << 4 for j in range(0, 64, 2))
+    grown = {}; used = {(t, i + k) for t, i, *_ in FIXED for k in (0, 1)}
     def tile(e, m):
         t, i = where(m, e & 0x3ff); d = Q.tiles(t)[0] if t is not None else bytes(32) * (i + 1); q = d[i * 32:i * 32 + 32]
         p = [q[y * 4 + x // 2] >> 4 * (x & 1) & 15 for y in range(8) for x in range(8)]
@@ -288,6 +293,8 @@ def keyboard(R, Q, tile, free, used):
             elif q in made: t = made[q]
             else: t = made[q] = pool.pop(0); d[(t - b) * 32:(t - b) * 32 + 32] = q; used.add((339, t - b))
             struct.pack_into('<H', R, 0x12d004 + 8 * i + 2 * c, t)
+# drawn by code (0x8016da0) as two consecutive tiles: (tile set, first tile, ink, background, text): event list of the map, sound list
+FIXED = [(288, 0x55, 2, 1, 'Left'), (257, 0x5a, 12, 10, 'Play')]
 # words the code places tile by tile: (tile set, ink, background tile or colour, own tiles, blank cell, [(tables, cells, text)]); cells 0: pointer, new list ended by 0
 WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Normal'), ((0x12a634,), 5, 'Dead'), ((0x12a640,), 5, 'Paralyzed'), ((0x12a64c,), 5, 'Poison'), ((0x12a658,), 5, 'Critical')]),
          (71, 1, 0x201, (*range(0x380, 0x399),), 0x201, [((0x12c1b4,), 7, 'Game'), ((0x12c1c4,), 7, 'Sample'), ((0x12c1d4,), 7, 'Maker'), ((0x12c1e4,), 7, 'Tutorial'), ((0x12c1f4,), 7, 'Can save')]),
@@ -296,7 +303,7 @@ WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Norma
          (360, 12, -10, (*range(0x3dc, 0x3e5),), 0x201, [((0x111810,), 4, 'User'), ((0x111818,), 4, 'Sample'), ((0x111820,), 4, 'Maker')]),
          (130, 12, -10, (*range(0x2c3, 0x2c8),), 0x201, [((0x11b800,), 8, 'By Event')]), 
          (0, 2, -1, (*range(0x238, 0x23d),), 0x201, [((0x11b828,), 5, 'Edit')]),
-         (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Movement', 'Event', 'Other Events', 'Screen', 'Screen Change', 'Sound'))])]
+         (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Moves', 'Event', 'Other Events', 'Screen', 'Screen  Change', 'Sound'))])]
 def savewords(R, store):
     """the raw strip 0x5d0270 (19 tiles) of the save point window and of the load list: English words on a longer strip.
     LV and NEW stay at their places; the save point window gets the strip at tile 0xc0 (unused there), its own tables follow"""

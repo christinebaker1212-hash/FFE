@@ -2367,7 +2367,7 @@
 118ca0 Event
 118cb2 Go
 118cb6 ods
-118cba Sound Effect
+118cba Sound
 118cc2 Wait
 118ccc Yes
 118cd2 No
@@ -2555,8 +2555,8 @@
 119ada Otherwise, it defends or runs away.
 119b4e 50% Each Turn
 119b5a Battle Start
-119b66 Surprising Foe
-119b72 Behind the Foe
+119b66 On Surprise
+119b72 From Behind
 119b7e Turn 3
 119b8a Turn 6
 119b96 HP 1/2 or Less
