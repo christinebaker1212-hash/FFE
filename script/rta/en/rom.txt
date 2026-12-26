@@ -1777,8 +1777,8 @@
 114edc Place
 114ee4 Move
 114f04 Field: 
-114f12 Can
-114f1a Can't
+114f12 Yes
+114f1a No
 114f28 Registering the map data...
 114f7c You can't build any more houses!!
 114f92 This erases the building and its event data
