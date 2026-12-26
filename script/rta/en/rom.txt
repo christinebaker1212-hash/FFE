@@ -1207,7 +1207,7 @@
 111e30 LV x
 111e38 Fixed Amount
 111e46 LV x Amount
-111e5c No Data
+111e5c No Data 
 111e68 This character can't equip it.
 111e8e Poison
 111e98 Paral.
@@ -1645,7 +1645,7 @@
 11437e  Book
 114390  Animal Claw
 1143a2 Type: 
-1143aa Effect:
+1143aa Effect: 
 # ---- editor: skill effects
 1143c4  Damage
 1143d6  Damage
@@ -1756,9 +1756,9 @@
 114d90 Deals 
 # ---- editor: maps
 114d98 Field
-114da6 Town
-114db4 Dungeon
-114dd0  Left
+114da6 Town`7
+114db4 Dungeon`7
+114dd0 `5Left`8
 114dd6 Earth
 114ddc Ruins
 114de2 Ice
@@ -1793,19 +1793,20 @@
 11509e   placed outside the new field's area can no
 1150ce   longer be edited or deleted.
 1150e6   Change the field map right now?
-115116 S. Room
-11511e M. Room
-115126 L. Room
+115116 `S. Room
+11511e `M. Room
+115126 `L. Room
 11512e Scene
 115136 Steps
 11513e Lava
-115146 Rooftop
+115146 `Rooftop
 11514e Altar
 115156 Spring
 11515e Flora
 115166 Sea Floor
 11516e Canal
-115176 Facility
+115176 `Facility
+115234  Room
 11523a  Round Room
 115242  Shop (Down)
 115250  Shop (Right)
@@ -1976,9 +1977,9 @@
 116848 Delete it?
 116858 Register it?
 116868 Resume Play from Here
-116882 Back and Resume
-116894 Go
-11689a Chosen
+116882 Resume at
+116894 Original Position
+11689a Chosen Position
 1168a0 No Members
 1168ae Up
 1168b6 Down
@@ -2275,12 +2276,12 @@
 11857e the screen is stopped.
 1185a2 the event is erased.
 1185b8  is set.
-118788  points
-118792  steps
+118788  point`s
+118792  step`s
 118796  min.
 11879a  sec.
-1187a6  times
-1187aa  tiles
+1187a6  time`s
+1187aa  tile`s
 1187b4 No Effect
 1187c4 With Effect
 1187dc Back

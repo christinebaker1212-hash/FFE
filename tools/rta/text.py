@@ -44,7 +44,11 @@ def tobytes(t):
         if t[i] == '^':                             # ^ centred in 128 pixels, ^<20> in 20 cells
             m = re.compile(r'\^(?:<(\d+)>)?').match(t, i); out += bytes([4, int(m.group(1) or 16)]); i = m.end(); continue
         c = t[i]; i += 1
-        if c == '`': out.append(0x14); continue     # condensed letters from here on
+        if t[i - 1:i + 1] == '`s': out.append(0x16); i += 1; continue      # plural s: not drawn after the number 1
+        if c == '`':                                # `5 = column 5; ` alone = condensed letters from here on
+            if t[i:i + 1].isdigit(): out += bytes([0x13, int(t[i])]); i += 1
+            else: out.append(0x14)
+            continue
         c = {'♥': '{', '♪': '|', '♠': '}'}.get(c, c)
         assert c == '\n' or (c in N and ord(c) < 128), (c, t)
         out += c.encode()

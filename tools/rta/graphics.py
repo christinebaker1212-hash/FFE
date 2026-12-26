@@ -304,7 +304,8 @@ WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Norma
          (360, 12, -10, (*range(0x3dc, 0x3e5),), 0x201, [((0x111810,), 4, 'User'), ((0x111818,), 4, 'Sample'), ((0x111820,), 4, 'Maker')]),
          (130, 12, -10, (*range(0x2c3, 0x2c8),), 0x201, [((0x11b800,), 8, 'By Event')]), 
          (0, 2, -1, (*range(0x238, 0x23d),), 0x201, [((0x11b828,), 5, 'Edit')]),
-         (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Moves', 'Event', 'Other Events', 'Screen', 'Screen  Change', 'Sound'))])]
+         (258, 12, -10, (*range(0x1d7, 0x1f5), 0x1c1, 0x1c2, 0x1c3), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Moves', 'Event', 'Other Events', 'Screen', 'Screen  Change', 'Sound', 'Game Control', 'By Event'))])]
+SHIFT = {'Game Control': 1, 'By Event': 4}              # pixels these headings (set 258) start further right, so that they share tiles with the others
 def savewords(R, store):
     """the raw strip 0x5d0270 (19 tiles) of the save point window and of the load list: English words on a longer strip.
     LV and NEW stay at their places; the save point window gets the strip at tile 0xc0 (unused there), its own tables follow"""
@@ -335,7 +336,7 @@ def wordtables(R, Q, free, used, err, store):
         d, b, z = Q.tiles(s); pool = list(pool); made = {}
         bg = [(d[(back - b) * 32 + j // 2] if back >= b else Q.tiles(0)[0][(back - Q.tiles(0)[1]) * 32 + j // 2]) >> 4 * (j & 1) & 15 for j in range(64)] if back > 0 else [-back] * 64
         for at, cells, text in rows:
-            A, n = lay(text, S) if text else ([], 0); A = {(x + (s != 258), y) for x, y, _ in A}; n += s != 258; cs = []
+            A, n = lay(text, S) if text else ([], 0); o = SHIFT.get(text, 0) if s == 258 else 1; A = {(x + o, y) for x, y, _ in A}; n += o; cs = []
             for c in range(abs(cells) or (n + 7) // 8):
                 if not any(c * 8 <= x < c * 8 + 8 for x, y in A): cs.append(blank); continue
                 px = [ink if (c * 8 + x, y) in A else bg[y * 8 + x] for y in range(8) for x in range(8)]; q = bytes(px[k] | px[k + 1] << 4 for k in range(0, 64, 2))

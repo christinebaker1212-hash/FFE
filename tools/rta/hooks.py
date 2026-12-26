@@ -30,11 +30,11 @@ def apply(R, sym, hook, T):
     # windows that size themselves to their text
     for o in (0x651d6, 0x651e8, 0x6530c, 0x6531e, 0x7bb68, 0x7bb7a, 0x839aa, 0xa652c, 0xa653e, 0xa8e1e, 0xa8e2c, 0xa9044, 0xa9064,
               0xa915e, 0xa9168, 0xa9174, 0xa9180, 0xa918c, 0xa922a, 0xa9a52, 0xa9a82): bl(o, 0xff1c, 'needs')
-    assert R[0x12334a:0x12334e] == bytes((2, 3, 2, 2)) and R[0x83bde] == 2; R[0x12334a:0x12334e] = bytes((3,) * 4); R[0x83bde] = 3; assert R[0xa2420] == 10; R[0xa2420] = 8; assert R[0x844cc] == 16; R[0x844cc] = 15     # popup menus: cells drawn per word
+    assert R[0x12334a:0x12334e] == bytes((2, 3, 2, 2)) and R[0x83bde] == 2; R[0x12334a:0x12334e] = bytes((3,) * 4); R[0x83bde] = 3; assert R[0xa2420] == 10; R[0xa2420] = 8; assert R[0x844cc] == 16; R[0x844cc] = 15; assert R[0x8bd4a] == 2 and R[0x8bd6a] == 4; R[0x8bd4a] = 7; R[0x8bd6a] = 2     # popup menus: cells drawn per word
     # text slots of the windows (width in cells): room for the English words
-    for o, was, new in ((0x120350, (3, 9), (4, 10)), (0x120140, (2,) * 8, (3,) * 8), (0x120f60, (2,) * 5, (3,) * 5), (0x122ba6, (2, 2, 1, 1, 1), (3,) * 5),
+    for o, was, new in ((0x120350, (3, 9), (4, 10)), (0x120140, (2,) * 8, (3,) * 8), (0x120f60, (2,) * 5, (3,) * 5), (0x122ba6, (2, 2, 1, 1, 1), (7, 3, 3, 3, 3)),
                         (0x11c04f, (7,), (9,)), (0x11c054, (14,), (16,)),
                         (0x124774, (4,) * 7, (6,) * 7), (0x124d82, (2, 4, 4, 2), (3, 4, 4, 3)), (0x124e62, (2, 4, 4, 2), (3, 4, 4, 3)),
                         (0x124b7f, (2,), (3,)), (0x124bb7, (2,), (3,)), (0x124c62, (4,), (5,)), (0x124c9f, (2,), (3,)), (0x124d3b, (2,), (3,)),
-                        (0x124e22, (2,), (3,)), (0x124ebb, (2,), (3,)), (0x124ef3, (2,), (3,)), (0x12518c, (2,), (4,)), (0x124f72, (1,), (2,)), (0x12100c, (4,), (5,))):
+                        (0x124e22, (2,), (3,)), (0x124ebb, (2,), (3,)), (0x124ef3, (2,), (3,)), (0x12518c, (2,), (4,)), (0x124f72, (1,), (2,)), (0x12100c, (4,), (5,)), (0x122ba1, (8,), (5,))):
         assert tuple(R[o:o + len(was)]) == was, hex(o); R[o:o + len(was)] = bytes(new)

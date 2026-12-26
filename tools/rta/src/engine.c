@@ -57,7 +57,7 @@ static int typed(int c) {              /* and back: the glyph code a player coul
     return c;
 }
 int letters(u16 *dst, const u16 *s, int room);
-struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over, whole; };  /* dst 0 = measure only */
+struct pen { u32 *dst; int x, max; u32 fg; int shift, f, cap; u8 *rec; int grid, over, whole, one; };  /* dst 0 = measure only */
 
 static void put_en(struct pen *p, int ch) {
     int i;
@@ -116,6 +116,7 @@ static void line(struct pen *p, const u8 *t) {
         else if (c == 2 || c == 3) p->cap = c - 1;
         else if (c == 0x13) p->x = 8 * *t++;
         else if (c == 0x14 || c == 0x15) p->f = 0x15 - c;
+        else if (c == 0x16) { if (!p->one) put_en(p, 's'); }
         else if (c == 4) {
             int w = 8 * *t++; struct pen q = *p; q.dst = 0; q.rec = 0; q.x = 0; line(&q, t); if (q.x < w) p->x += (w - q.x + 1) >> 1;
         }
@@ -163,6 +164,7 @@ static void units(struct pen *p, const u16 *s, int len, int en) {
         int id = tok(s + i, &n);
         if (id >= 0) {
             const u8 *t = str(id); int c;
+            p->one = i > 0 && s[i - 1] == '1' && (i < 2 || s[i - 2] < '0' || s[i - 2] > '9');       /* "1 step", "2 steps" */
             for (;;) { line(p, t); while ((c = *t) && c != 0x0a) t += step(c); if (!c) break; t++; put_en(p, ' '); }
             i += n; num = 0; continue;
         }

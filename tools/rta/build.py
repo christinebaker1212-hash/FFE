@@ -8,7 +8,7 @@ from extract_rom import SHA1, FIELDS
 from extract_games import GAMES, KINDS, SAMPLES, lz77, sections, cstr
 CODE = 0x800000; GAMEAT = {'tutorial': 0x8c0000, 'jewel': 0x8e0000}; GAMEPTR = {'tutorial': 0x18bc8, 'jewel': 0xfeb0}
 
-AFTERNO = ((0x113e14, 0x114396), (0x111f38, 0x11229a), (0x11523a, 0x1153dc), (0x1159bc, 0x115de6), (0x119fac, 0x11a340))    # names shown right after a number: they start with a space
+AFTERNO = ((0x113e14, 0x114396), (0x111f38, 0x11229a), (0x115234, 0x1153dc), (0x1159bc, 0x115de6), (0x119fac, 0x11a340))    # names shown right after a number: they start with a space
 
 class Strings:
     def __init__(s): s.ids = {}; s.data = bytearray(); s.off = []

@@ -51,8 +51,11 @@ class Gba:
     def w16(s, a, v): s.l.drv_write16(a, v)
     def w32(s, a, v): s.l.drv_write32(a, v)
     def save(s):
-        b = C.create_string_buffer(s.l.drv_statesize()); s.l.drv_save(b); return b.raw
-    def load(s, b): s.l.drv_load(b)
+        b = C.create_string_buffer(s.l.drv_statesize()); s.l.drv_save(b); return b.raw + s.sram()          # state + save chip
+    def load(s, b):
+        n = s.l.drv_statesize()
+        if len(b) > n: s.setsram(b[n:])
+        s.l.drv_load(b[:n])
     def sram(s):
         p = C.c_void_p(); n = s.l.drv_sram(C.byref(p)); return C.string_at(p, n)
     def setsram(s, b): s.l.drv_setsram(b, len(b))
