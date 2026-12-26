@@ -426,6 +426,10 @@ void kb_load(u8 *o) {
     u8 *par = *(u8**)(o + 0x5c); u16 **p = (u16**)(par + 4), *q = *p; u16 *t = (u16*)kb_text(o, KBTMP);
     if (t) *p = t;
     ((void(*)(u8*))0x080de7dd)(o); *p = q;
+    if (t) {                           /* room is what the Japanese text took, not what the typed letters take */
+        int (*bytes)(const u16*) = (int(*)(const u16*))0x0800ffbd; int a = bytes(q), b = bytes(t);
+        if (a > b) *(u16*)(o + 0x70) += a - b;
+    }
 }
 void kb_store(u8 *o) {                 /* text left as it was stays the original string */
     const u16 *t = kb_text(o, KBTMP), *b = (const u16*)(o + 0x1aa); int i;

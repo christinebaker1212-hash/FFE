@@ -398,7 +398,7 @@
 104aba Qty
 104abe =
 104ac0 Total
-104ac8 /
+104ac8    /
 104ace Sell Items
 104ade All
 104afc Attack
@@ -620,18 +620,18 @@
 12951c Money
 129526 EXP Earned
 129536 EXP
-129ce8   Skills
-129cf4  Items
-129d00   Attack
-129d0c Other Actions
-129d18  Run
-129d24   Defend
-129d30  Advance
-129d3c Fall Back
-129d48  Whole Party
-129d5a All Monsters
-129f44 There are no items to use.
-129f60  There are no skills to use.
+129ce8 ^<6>Skills
+129cf4 ^<6>Items
+129d00 ^<6>Attack
+129d0c ^<6>Other Actions
+129d18 ^<6>Run
+129d24 ^<6>Defend
+129d30 ^<6>Advance
+129d3c ^<6>Fall Back
+129d48 ^<8>Whole Party
+129d5a ^<8>All Monsters
+129f44 ^<13>There are no items to use.
+129f60 ^<13>There are no skills to use.
 129f7c =
 12a11c None
 12a12e Aimed Shot

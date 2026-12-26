@@ -271,12 +271,12 @@
 87,88,89 23 19 6 1 s Next Page
 88 14 5 5 2 Tn Skills
 88 1 8 5 2 Tn Ability
-89 2 7 7 2 Tn Power
-89 2 9 7 2 Tn Stamina
-89 2 11 7 2 Tn Protection
-89 2 13 7 2 Tn Wisdom
-89 2 15 7 2 Tn Magic
-89 2 17 7 2 Tn Agility
+89 1 7 5 2 Tn+1 Power
+89 1 9 5 2 Tn+1 Stamina
+89 1 11 5 2 Tn+1 Protection
+89 1 13 5 2 Tn+1 Wisdom
+89 1 15 5 2 Tn+1 Magic
+89 1 17 5 2 Tn+1 Agility
 89 15 8 4 2 Tn Next
 90 5 6 4 2 T Skills
 90 11 6 7 2 Tc Worn Gear
@@ -292,7 +292,7 @@
 91 17 18 5 2 Tn Mag. Def.
 93 19 0 8 1 s~ SELECT: Name
 94 7 0 18 2 T~+12 Change Party Order
-94 9 18 3 2 s~ Front
+94 8 18 4 2 s~+5 Front
 94 13 18 3 2 s~ Back
 94 20 18 5 2 s~ Order
 96 6 16 12 2 t=c {Save} Registered Data
