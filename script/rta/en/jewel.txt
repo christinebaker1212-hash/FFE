@@ -1083,3 +1083,8 @@ map220e Altgrinne
 26.64 Nothing\A man?
 26.66 {B03}: So? What was that about\the {B09}?
 26.67 {B07}, {B06}, and\{B03} joined the party!
+element0094 Flame
+element0099 Ice
+element009c Wind
+element009f Holy
+element00a4 Dark

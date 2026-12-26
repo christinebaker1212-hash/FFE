@@ -83,6 +83,7 @@ def main():
     for g, (en, rs, nm, B) in G.items():
         for r in rs:
             if r['bytes'] == 2: T.id(tobytes(en[key(r['id'])]))
+    for k in ('0f01e6', '0f01f0', '0f01fa', '0f0204', '0f020e'): T.id(tobytes(load('rom')[k]))   # default element names
     assert len(T.off) < 159
     for g, (en, rs, nm, B) in G.items():
         B = bytearray(B)

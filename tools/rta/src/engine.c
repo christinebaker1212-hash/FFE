@@ -456,7 +456,9 @@ int encode(const u16 *s, u8 *d, int room) {
     u8 *o = d; int c, n;
     while (room > 0 && (c = *s)) {
         if (c & 0x8000) {
-            int id = tok(s, &n); *o++ = 9; *o++ = id / 224 + 1; *o++ = id % 224 + 0x20;
+            int id = tok(s, &n);
+            if (n == 1 && id < 159) { id += 0x860; *o++ = id >> 8; *o++ = id; s++; room--; continue; }      /* one glyph: two bytes */
+            *o++ = 9; *o++ = id / 224 + 1; *o++ = id % 224 + 0x20;
             s += n; room -= n; for (n -= 3; n > 0; n--) *o++ = 0xff; continue;
         }
         if (c >> 8) *o++ = c >> 8;

@@ -21,7 +21,8 @@ FIELDS = {0x10442c: (2, 3), 0x104684: (6, 7, 2, 2, 3), 0x104930: (2, 3), 0x104a7
           0x104ab0: (3, 2, 2, 1, 4, 2), 0x104ade: (3, 2, 2, 1, 4, 2)}
 
 # save point window: drawn by a fixed count, no terminators; and two strings hidden behind pointers
-COUNTED = [(0x110e30, 7, 'play'), (0x11bb74, 5, 'editor'), (0x10fe02, 7, 'save'), (0x10fe10, 6, 'save'), (0x10fe1c, 7, 'save')]
+COUNTED = [(0x110e30, 7, 'play'), (0x11bb74, 5, 'editor'), (0x10fe02, 7, 'save'), (0x10fe10, 6, 'save'), (0x10fe1c, 7, 'save'),
+           *((0xf01e6 + 10 * i, 1, 'editor') for i in range(5))]             # default skill element names of a blank project
 
 def main(rom):
     R = open(rom, 'rb').read(); assert hashlib.sha1(R).hexdigest() == SHA1, 'not the untouched Japanese ROM'

@@ -1,4 +1,9 @@
 [
+{"id": "element:0094", "ja": "炎", "bytes": 2, "en": ""},
+{"id": "element:0097", "ja": "水", "bytes": 2, "en": ""},
+{"id": "element:009a", "ja": "風", "bytes": 2, "en": ""},
+{"id": "element:009d", "ja": "光", "bytes": 2, "en": ""},
+{"id": "element:00a0", "ja": "土", "bytes": 2, "en": ""},
 {"id": "title:00b0", "ja": "チュートリアル\n~おつかいクエスト~", "bytes": 18, "en": ""},
 {"id": "author:00c3", "ja": "エンターブレイン", "bytes": 8, "en": ""},
 {"id": "hero:00e3", "ja": "アッサム", "bytes": 4, "en": ""},

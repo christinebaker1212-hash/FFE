@@ -2924,3 +2924,10 @@
 10fe02 ^<7>Can save
 10fe10 ^<6>Saving
 10fe1c ^<7>Saved.
+
+# default skill element names of a blank project
+0f01e6 Fire
+0f01f0 Water
+0f01fa Wind
+0f0204 Light
+0f020e Dark

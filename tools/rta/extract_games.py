@@ -36,6 +36,8 @@ def rows(B):
     def add(kind, o):
         b = cstr(B, o)
         if b: out.append(dict(id='%s:%04x' % (kind, o), ja=decode(b), bytes=len(b)))
+    p = S[0][0] + 4                                          # system record: names of the five skill elements
+    for i in range(5): add('element', p); p += len(cstr(B, p)) + 1
     for i in sorted(KINDS):
         k, off = KINDS[i]; o, n = S[i]; end = o + n
         while o < end:

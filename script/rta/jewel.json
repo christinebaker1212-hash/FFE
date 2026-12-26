@@ -1,4 +1,9 @@
 [
+{"id": "element:0094", "ja": "火炎", "bytes": 4, "en": ""},
+{"id": "element:0099", "ja": "氷", "bytes": 2, "en": ""},
+{"id": "element:009c", "ja": "風", "bytes": 2, "en": ""},
+{"id": "element:009f", "ja": "神聖", "bytes": 4, "en": ""},
+{"id": "element:00a4", "ja": "暗黒", "bytes": 4, "en": ""},
 {"id": "title:00b6", "ja": "ジュエルキーパー", "bytes": 8, "en": ""},
 {"id": "author:00bf", "ja": "エンターブレイン", "bytes": 8, "en": ""},
 {"id": "hero:00f4", "ja": "主人公", "bytes": 6, "en": ""},

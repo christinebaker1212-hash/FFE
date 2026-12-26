@@ -402,3 +402,8 @@ keyword08f3 Old Man:
 12.02 {B03}: This is the "{1013}",\where the {B13} plants grow.|All of {1008}'s {B13}\is raised here.
 12.05 {B03}: Huuuh? {B01}? {B02}?\Where are you?|...Eek!
 12.0d {B03}: Owww!!\Where are you two?!
+element0094 Fire
+element0097 Water
+element009a Wind
+element009d Light
+element00a0 Earth
