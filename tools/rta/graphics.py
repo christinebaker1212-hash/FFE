@@ -140,6 +140,14 @@ def apply(R, JP, at, end, lzcomp, err):
         for u in BOXSETS: i = (t - Q.tiles(u)[1]) * 32; Q.tiles(u)[0][i:i + 32] = q; used.add((u, i // 32))
         c[w + 1 + k] = 0xe000 | t
     c[w + 8] = c[w + 9]; newmap[136] = (w, h, c)
+    # "?: By Event" on the patterned number window: layout 135 and the table of the same words share their tiles
+    w, h, c = Q.map(135); assert [e & 0x3ff for e in c[5 * w + 3:5 * w + 11]] == [*range(0x2cc, 0x2d4)]
+    A, n = lay('By Event', S); assert n <= 40; A = {(x, y) for x, y, _ in A}; d, b, z = Q.tiles(130); g = tile(0xe241, 135)
+    for k in range(8):
+        px = [12 if (k * 8 + x, y) in A else g[y * 8 + x] for y in range(8) for x in range(8)]; t = 0x2cc + k if k < 5 else 0x241
+        if k < 5: i = t - b; d[i * 32:i * 32 + 32] = bytes(px[j] | px[j + 1] << 4 for j in range(0, 64, 2)); used.add((130, i))
+        c[5 * w + 3 + k] = 0xe000 | t; struct.pack_into('<H', R, 0x11b816 + 2 * k, t)
+    newmap[135] = (w, h, c)
     for m, ln, x0, y0, lw, lh, st, text, cells, bg, hist, old, P, c, w, h, bank in plan:
         c = newmap.setdefault(m, (w, h, list(c)))[2]
         inv = {}
@@ -263,7 +271,7 @@ WORDS = [(70, 2, 0x201, (*range(0x2a0, 0x2ab),), 0x201, [((0x12a628,), 5, 'Norma
          (379, 2, -1, (*range(0x30a, 0x313), *range(0x316, 0x31b)), 0x201, [((0x110b44, 0x110cbc), 7, 'Save Point'), ((0x110b5a, 0x110cd2), 4, 'User'), ((0x110b64, 0x110cdc), 4, 'Sample'), ((0x110b6e, 0x110ce6), 4, 'Maker')]),
          (311, 2, -1, (*range(0x3e9, 0x3f5),), 0x201, [((0x124870 + 4 * i,), -4, t) for i, t in enumerate(('None', 'Yes', '', 'Normal', 'Fast', 'Slow'))]),
          (360, 12, -10, (*range(0x3dc, 0x3e5),), 0x201, [((0x111810,), 4, 'User'), ((0x111818,), 4, 'Sample'), ((0x111820,), 4, 'Maker')]),
-         (130, 12, -10, (*range(0x2c3, 0x2c8),), 0x201, [((0x11b800,), 8, 'By Event')]), (130, 12, 0x241, (*range(0x2cc, 0x2d1),), 0x241, [((0x11b816,), 8, 'By Event')]),
+         (130, 12, -10, (*range(0x2c3, 0x2c8),), 0x201, [((0x11b800,), 8, 'By Event')]), 
          (0, 2, -1, (*range(0x238, 0x23d),), 0x201, [((0x11b828,), 5, 'Edit')]),
          (258, 12, -10, (*range(0x1d7, 0x1f5),), 0, [((0x1230d4 + 4 * i,), 0, t) for i, t in enumerate(('Words', 'Party Status', 'Party Movement', 'Event', 'Other Events', 'Screen', 'Screen Change', 'Sound'))])]
 def savewords(R, store):
@@ -313,7 +321,7 @@ def wordtables(R, Q, free, used, err, store):
                 else: struct.pack_into('<I', R, a, store(struct.pack('<%dH' % (len(cs) + 1), *cs, 0)))
     if struct.unpack_from('<H', R, 0x98472)[0] == 0x2303: struct.pack_into('<H', R, 0x98472, 0x2304)
 # left-over tiles that no layout shows and no code names (checked against every constant of the menu and editor code)
-SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c8, 0x2ca), (0x2d1, 0x2d3), (0x2d4, 0x2db)], 291: [(0x306, 0x30b)],
+SPARE = {70: [(0x2ed, 0x2f2), (0x22d, 0x22f), (0x25d, 0x25f), (0x36b, 0x36c)], 71: [(0x2ed, 0x2f2), (0x3c2, 0x3ed)], 130: [(0x2b3, 0x2b3), (0x2bf, 0x2bf), (0x2c1, 0x2c1), (0x2c8, 0x2ca), (0x2d1, 0x2d3)], 291: [(0x306, 0x30b)],
          311: [(0x365, 0x368), (0x370, 0x373), (0x3a7, 0x3b6), (0x3f5, 0x3fa)], 143: [(0x30a, 0x30b), (0x391, 0x394), (0x39a, 0x39d), (0x3cf, 0x3df)],
          150: [(0x2e2, 0x2ff), (0x316, 0x316), (0x37a, 0x37f)], 188: [(0x388, 0x38b), (0x392, 0x39f)], 288: [(0xf7, 0xff)], 257: [(0x33c, 0x33f)], 364: [(0x28c, 0x2b1), (0x2c3, 0x2ca)]}
 LIMIT = {70: 0x400, 71: 0x400, 130: 0x2e0, 127: 0x3c0, 288: 0x140, 257: 0x400}
