@@ -105,6 +105,9 @@ module pkv_player (
     reg  [31:0] sh, magic, jlen, aword; reg [15:0] nsamp, sleft; reg [8:0] pos; reg flag0;
     reg  [2:0] wait_c;
     reg  a_push; wire a_full;
+    reg  started = 0;                     // a packet has been read since the last jump
+    reg  [31:0] here = 0;                 // sector being read
+    wire file_done = here >= total_sectors;
     wire [31:0] base = seek_req ? tgt : cur;
     wire [31:0] lastent = entries - 32'd1;
     wire playing = cs >= C_PKT && cs <= C_END;
@@ -235,8 +238,6 @@ module pkv_player (
         if (s_start) here <= s_sector;
         else if (b_take && &pos) here <= here + 32'd1;
     end
-    reg started = 0; reg [31:0] here = 0;
-    wire file_done = here >= total_sectors;
 
     // ---------------------------------------------------------------- progress bar
     // progress = cur * (width - 32) / entries, by shift-and-subtract, continuously.

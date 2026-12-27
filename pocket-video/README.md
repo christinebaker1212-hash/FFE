@@ -45,15 +45,27 @@ A dark red screen means the file is not a valid `.pkv`.
 
 ## Building the core
 
-Needs Quartus Prime Lite and Analogue's core template (neither is included here).
-
-1. Copy the template, add `rtl/pkv_*.sv` and `rtl/pocket_video.sdc`.
-2. Connect the player as described in `rtl/core_top_wiring.sv`.
-3. Compile, then make the SD card zip:
+Needs a Windows or Linux PC with [Quartus Prime Lite](https://www.altera.com/downloads) (free),
+installed with Cyclone V support, plus Python 3 and git. From this folder:
 
 ```bash
-python3 package.py path/to/ap_core.rbf
+git clone https://github.com/open-fpga/core-template
 ```
+
+```bash
+python3 setup_project.py core-template
+```
+
+Open `project/ap_core.qpf` in Quartus and choose Processing > Start Compilation. Check that the
+Timing Analyzer reports no negative slack, then make the SD card zip:
+
+```bash
+python3 package.py project/output_files/ap_core.rbf
+```
+
+Unzip it onto the root of the SD card. `setup_project.py` copies Analogue's template (their
+licence, so it is not stored here) and replaces its example logic with the player. The Standard
+edition of Quartus is not needed; it asks for a paid licence.
 
 Estimated use (Yosys, not Quartus): about 5,000 look-up tables and roughly 250 of 308 memory blocks.
 

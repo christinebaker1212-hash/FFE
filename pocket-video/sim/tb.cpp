@@ -58,7 +58,7 @@ int main(int argc, char **argv) {
             if (!wq.empty()) {
                 if (now >= next_word) {
                     d->bridge_wr = 1; d->bridge_addr = wq.front().a; d->bridge_wr_data = wq.front().d; wq.pop_front();
-                    next_word = now + 16 * T74;
+                    next_word = now + 88 * T74;             // the framework's fastest rate, 3.4 MB/s
                 }
             } else if (rdw) {                                   // read: data must be there by the next strobe
                 if (--rdw == 0) rdq = d->bridge_rd_data;

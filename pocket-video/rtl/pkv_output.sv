@@ -93,7 +93,7 @@ module pkv_output (
     wire in_edge  = x >= 14 && x < w - 14 && y >= h - 18 && y < h - 8;
     wire in_pause = pausd && y >= 12 && y < 28 && ((x >= 14 && x < 19) || (x >= 23 && x < 28));
 
-    reg [5:1] pde, pvs, phs; reg [1:0] ov1, ov2, ov3, ov4;
+    reg [5:1] pde, pvs, phs; reg [1:0] ov1, ov2, ov3, ov4, ov5;
     reg signed [8:0]  yy, uu, vv;
     reg signed [18:0] r, gg, b;
     function automatic [7:0] clip(input signed [18:0] v);
@@ -104,7 +104,7 @@ module pkv_output (
         pvs <= {pvs[4:1], fclk == 0};
         phs <= {phs[4:1], hc == 9'd4 && line < TOP + {2'd0, h} + 12'd4};
         ov1 <= !sos[2] ? 2'd0 : (in_fill | in_pause) ? 2'd3 : in_track ? 2'd2 : in_edge ? 2'd1 : 2'd0;
-        ov2 <= ov1; ov3 <= ov2; ov4 <= ov3;
+        ov2 <= ov1; ov3 <= ov2; ov4 <= ov3; ov5 <= ov4;
         // address at stage 1, memory data at stage 3
         yy <= {1'b0, fb_y}; uu <= {1'b0, fb_u} - 9'd128; vv <= {1'b0, fb_v} - 9'd128;     // 4
         r  <= yy * 19'sd256 + vv * 19'sd359 + 19'sd128;                                  // 5
@@ -120,8 +120,6 @@ module pkv_output (
             else if (!black) rgb <= {clip(r), clip(gg), clip(b)};
         end else if (de) rgb <= {8'd0, sl, 13'd0};               // end of line: scaler slot
     end
-    reg [1:0] ov5;
-    always @(posedge clk) ov5 <= ov4;
 
     // ---------------------------------------------------------------- sound (I2S, 48 kHz)
     reg [7:0] ac = 0; reg [15:0] left = 0, right = 0;
