@@ -1,0 +1,58 @@
+{
+  "video": {
+    "magic": "APF_VER_1",
+    "scaler_modes": [
+      {
+        "width": 320,
+        "height": 240,
+        "aspect_w": 4,
+        "aspect_h": 3,
+        "rotation": 0,
+        "mirror": 0
+      },
+      {
+        "width": 368,
+        "height": 208,
+        "aspect_w": 16,
+        "aspect_h": 9,
+        "rotation": 0,
+        "mirror": 0
+      },
+      {
+        "width": 416,
+        "height": 176,
+        "aspect_w": 239,
+        "aspect_h": 100,
+        "rotation": 0,
+        "mirror": 0
+      },
+      {
+        "width": 272,
+        "height": 272,
+        "aspect_w": 1,
+        "aspect_h": 1,
+        "rotation": 0,
+        "mirror": 0
+      },
+      {
+        "width": 208,
+        "height": 368,
+        "aspect_w": 9,
+        "aspect_h": 16,
+        "rotation": 0,
+        "mirror": 0
+      },
+      {
+        "width": 240,
+        "height": 320,
+        "aspect_w": 3,
+        "aspect_h": 4,
+        "rotation": 0,
+        "mirror": 0
+      }
+    ],
+    "defaults": {
+      "sharpness": 0
+    }
+  }
+}

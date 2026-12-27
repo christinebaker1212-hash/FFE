@@ -1,0 +1,18 @@
+{
+  "data": {
+    "magic": "APF_VER_1",
+    "data_slots": [
+      {
+        "name": "Video",
+        "id": 1,
+        "required": true,
+        "parameters": 9,
+        "deferload": true,
+        "extensions": [
+          "pkv"
+        ],
+        "address": "0x10000000"
+      }
+    ]
+  }
+}

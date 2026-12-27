@@ -242,6 +242,9 @@ def t_seek():
     assert (pcm[i:i + len(want) - 1] == want[1:]).all()
     at = next(s[0] for s, k in zip(scr, ids) if k == jumps[0][1])
     assert abs(i / 48 - at / 1000) < 3, 'A/V offset after seek'
+    pic = next(q[2] for q, k in zip(scr, ids) if k == jumps[0][1] + 1)
+    bar = (pic[p.h - 13, 16:p.w - 16] == 255).all(1).sum()
+    assert abs(bar - 10 * (p.w - 32) // p.entries) <= 1, f'progress bar {bar}'
     return f'jumps {jumps}, first picture {at / 1000 - 200:.0f} ms after the press, sound in step'
 
 
@@ -335,6 +338,16 @@ def t_damaged():
     assert any(tail), 'did not recover after damaged pictures'
     heard(pcm, np.concatenate(p.pcm), 400 * 48)                    # sound unaffected
     return 'skips ahead over lost data; bad pictures do not stop playback'
+
+
+def t_definition_files():
+    """The converter's sizes and the core's scaler modes are the same list."""
+    sys.path.insert(0, os.path.dirname(CONV))
+    import json, pkvconv
+    p = os.path.join(HERE, '..', 'dist', 'Cores', 'homebrew.PocketVideo', 'video.json')
+    m = [(x['width'], x['height'], x['aspect_w'], x['aspect_h']) for x in json.load(open(p))['video']['scaler_modes']]
+    assert m == pkvconv.MODES and all(w * h <= 76800 and w % 16 == h % 16 == 0 for w, h, _, _ in m)
+    return f'{len(m)} scaler modes'
 
 
 def t_not_a_video():
